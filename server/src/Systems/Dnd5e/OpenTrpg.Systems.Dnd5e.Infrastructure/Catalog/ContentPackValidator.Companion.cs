@@ -40,6 +40,7 @@ internal sealed partial class ContentPackValidator
             Growth = CompanionGrowthOf($"{path}.growth", companion.Growth),
             Group = CompanionGroupOf($"{path}.group", companion.Group, ownerVocabulary),
         };
+        rule = CompanionControlOf(path, companion, rule);
         return _errors.Count == errors ? rule.ToJson() : null;
     }
 

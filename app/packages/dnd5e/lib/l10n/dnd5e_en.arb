@@ -6925,5 +6925,69 @@
     }
   },
   "counterPreventedLabel": "Prevented",
-  "counterPreventedAdd": "Add prevented"
+  "counterPreventedAdd": "Add prevented",
+  "companionTurn": "{turn, select, ownerTurn{Acts on your turn} beforeOrAfterOwner{Acts just before or after you, as you choose} other{{turn}}}",
+  "@companionTurn": {
+    "placeholders": {
+      "turn": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCommand": "{cost, select, none{Commanding it costs nothing} bonusAction{Commanding it costs a bonus action} ownerActionForReactionAttack{Your action or bonus action lets it attack with its reaction} other{{cost}}}",
+  "@companionCommand": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCommandOncePerTurn": "{command}, once per turn",
+  "@companionCommandOncePerTurn": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "companionWithoutOrders": "Without orders: {text}",
+  "@companionWithoutOrders": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "companionSharedTitle": "Shared by all companions each round",
+  "companionSharedLeft": "{label}: {left} of {count}",
+  "@companionSharedLeft": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionSharedSpend": "Spend",
+  "companionSpellChannel": "{excludeTouch, select, true{Your spells can be cast through it, except Touch range} other{Your spells can be cast through it}}",
+  "@companionSpellChannel": {
+    "placeholders": {
+      "excludeTouch": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsThroughCompanion": "Through {name}",
+  "@spellsThroughCompanion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

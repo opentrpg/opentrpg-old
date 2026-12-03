@@ -99,6 +99,13 @@
   rolled total of the hit dice. A player changing the creature, ability or archetype of an active
   character sends it to the DM. The card asks the new dice roll when `hitDice.pending` and offers
   the improvements dialog while `improvements.used` is below `earned`.
+- `CompanionOrders` shows, once for the group, the declared turn, command cost and spell channel,
+  the behaviour text while `withoutOrders.active`, and the counters shared per round with a spend
+  button. The counters are the owner's resources (`sharedPerRound[].resourceId`): uses come from
+  the resource list, so the resources section and the companion block stay in step.
+- `SpellChannelToggle` adds a "Through <companion>" chip per companion to the owner's spell rows
+  while the feature has `spellChannel`; with `excludeTouch` it is left out of spells whose range
+  starts with "Touch". It only marks the spell; nothing is computed from it.
 
 - Counters (`counter_row.dart`) sit above the resources: value over the maximum, a bar with a mark
   per threshold, the active row labels and the reset rule; +/− and the set dialog send

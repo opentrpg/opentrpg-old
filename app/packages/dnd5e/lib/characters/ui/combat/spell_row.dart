@@ -12,6 +12,7 @@ import '../../domain/spell_combat.dart';
 import '../../models.dart';
 import 'combat_rows.dart';
 import 'spell_row_casting.dart';
+import 'spell_row_channel.dart';
 import 'spell_row_data.dart';
 import 'spell_row_facts.dart';
 import 'spell_row_rolls.dart';
@@ -71,6 +72,7 @@ class _SpellRowState extends ConsumerState<SpellRow>
         l.spellsRitual,
     ].where((e) => e.isNotEmpty).join(' · ');
     final small = theme.textTheme.bodySmall;
+    final channel = spellChannelNames(widget.character, d);
     final offerRitual =
         !rolls &&
         isRitualSpell &&
@@ -152,6 +154,7 @@ class _SpellRowState extends ConsumerState<SpellRow>
           ),
       ],
       actions: [
+        if (channel.isNotEmpty) SpellChannelToggle(spellIndex: spellIndex, names: channel),
         if (rolls && d.attackType != null)
           FilledButton(
             key: Key('spell-attack-$spellIndex'),

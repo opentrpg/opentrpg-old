@@ -2665,6 +2665,7 @@ class that grants the feature) and `self:` (the creature's stat block).
 | `stats.saveDc` | `string?` | Replaces the DC of the creature's actions that call for a save. |
 | `stats.speed.<mode>` | `string?` | Replaces (or adds) that speed: `walk`, `swim`, `fly`, `climb`, `burrow`. |
 | `growth`, `group` | `object?` | Growth and group limits, see [companions: growth and groups](#companions-growth-and-group-limits). |
+| `turn`, `command`, `sharedPerRound`, `withoutOrders`, `spellChannel` | `string?`, `object?`, `object[]?` | How the companions act, see [companions: turn, orders and spell channel](#companions-turn-orders-and-spell-channel). |
 
 Every stat formula takes the names of the [formula table](#formulas) in the `owner:` and `self:` scopes, plus
 `mod:$<abilityChoice.key>`; only `stats.hitPoints` may have dice. Each stat travels with its breakdown, one line
@@ -2692,7 +2693,8 @@ In the API:
   index, name, type, size and CR of the listed creatures), `abilityChoice`, `stats` (formula texts by stat:
   `hitPoints`, `armorClass`, `attackBonus`, `damageBonus`, `saves`, `saveDc`, `speed.<mode>`),
   `abilityImprovements`, `archetypes[]` (`key`, `name`, `features[]`), `group` (`maxCount`, `maxCountText`,
-  `challengeBudget`, `challengeBudgetText`) and `features` (common texts reached)), `companionPending`
+  `challengeBudget`, `challengeBudgetText`), `features` (common texts reached), `turn`, `command`, `sharedPerRound`,
+  `withoutOrders` and `spellChannel`), `companionPending`
   (feature reached and no companion), `companions[]` (oldest first) and `companion` (the first): `beastIndex`,
   `beastName`, `name`, `type`, `hitPointsCurrent`, `hitPointsMax`, `armorClass`, `speeds`, `abilities` (with
   the improvements), `savingThrows`, `skills`, `attacks[]` (`attackBonus`, `attackBreakdown`, `damage[]` with
@@ -2927,6 +2929,64 @@ In the API:
   of the companion's ability bonuses, positive whole numbers with an even total of at most 2 × the improvements
   earned (`improvements.earned`). The owner adds points without approval; taking points back is for a DM (403
   for a player). 409 without `abilityImprovements`.
+
+### Companions: turn, orders and spell channel
+
+`levels[].features[].companion` also accepts (all optional). Turn, command cost, behaviour without orders and spell
+channel are declared data: the app shows them as labels and text; nothing changes the encounter order or the attacks.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `turn` | `string?` | `ownerTurn` (acts on the owner's turn) or `beforeOrAfterOwner` (just before or just after the owner, as the owner chooses). |
+| `command.cost` | `string` | **Required** with `command`: what commanding them costs the owner: `none`, `bonusAction` or `ownerActionForReactionAttack` (an action or bonus action of the owner lets the companion attack with its reaction). |
+| `command.oncePerTurn` | `bool?` | The command works once per turn (default `false`). |
+| `sharedPerRound` | `object[]?` | Up to 5 `{ "key", "label", "count"? }` shared by every companion of the group (one reaction and one bonus action per round...). `key`: lowercase letters, digits and hyphens, unique; `label` ≤ 100; `count` 1–20 (default 1). |
+| `withoutOrders.when` | `string[]` | **Required** with `withoutOrders`, 1 or 2 of `ownerIncapacitated` and `ownerAbsent`. |
+| `withoutOrders.text` | `string` | **Required**, ≤ 2000: what they do without orders. |
+| `spellChannel.excludeTouch` | `bool?` | The owner's spells can be cast through a companion; `true` leaves out spells whose range starts with "Touch". |
+| `spellChannel.text` | `string?` | ≤ 2000, shown with the channel. |
+
+Each `sharedPerRound` entry is a real resource of the owner while the feature is reached (even before any companion is
+chosen): an automatic resource with key `companion.<feature index>.<key>`, name `label`, maximum `count` and
+recharge `RoundStart` (see [recharge values](#recharge-values)). It is spent and restored through the usual resource
+routes and recovered by a new round of a fight the owner is in, by rolling initiative, by the end of a fight and by
+any rest. `withoutOrders` applies (`active`) for `ownerIncapacitated` while the owner is at 0 HP or has the condition
+`incapacitated`, `paralyzed`, `petrified`, `stunned` or `unconscious`. `ownerAbsent` has no state on the server: it
+is shown as text and never makes `active` true.
+
+```json
+"companion": {
+  "creatures": { "filter": { "types": ["undead"], "maxChallengeRating": 0.25 } },
+  "group": { "maxCount": "owner:prof" },
+  "turn": "beforeOrAfterOwner",
+  "command": { "cost": "none" },
+  "sharedPerRound": [
+    { "key": "reaccion", "label": "Reacción del séquito", "count": 1 },
+    { "key": "adicional", "label": "Acción adicional del séquito" }
+  ],
+  "withoutOrders": { "when": ["ownerIncapacitated"], "text": "Texto de ejemplo: defienden tu cuerpo sin atacar." }
+}
+```
+
+```json
+"companion": {
+  "creatures": { "filter": { "maxChallengeRating": 0, "sizes": ["Tiny"] } },
+  "stats": { "attackBonus": "owner:spellAttack" },
+  "turn": "beforeOrAfterOwner",
+  "command": { "cost": "ownerActionForReactionAttack", "oncePerTurn": true },
+  "spellChannel": { "excludeTouch": true, "text": "Texto de ejemplo: lanzas a través del familiar." }
+}
+```
+
+Errors with a path: `...companion.turn`, `...command.cost`, `...sharedPerRound` (more than 5),
+`...sharedPerRound[0].key` (pattern or repeated), `...sharedPerRound[0].label`, `...sharedPerRound[0].count`,
+`...withoutOrders.when`, `...withoutOrders.when[0]`, `...withoutOrders.text` and `...spellChannel.text`.
+
+In the API, `companionFeature` carries `turn`, `command` (`cost`, `oncePerTurn`), `sharedPerRound[]` (`key`, `label`,
+`count`, `used` and `resourceId`: the owner's resource to spend), `withoutOrders` (`when`, `text`, `active`) and
+`spellChannel` (`excludeTouch`, `text`). The companion block shows the turn and command labels, the counters with a
+spend button and the text without orders while it applies; the owner's spell rows get a "Through <companion>"
+toggle per companion while the feature has `spellChannel`.
 
 ### Vehicles and forms (`entity`)
 

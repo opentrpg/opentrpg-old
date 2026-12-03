@@ -2101,5 +2101,14 @@
   "counterAddDealt": "Sumar {amount} a {names}",
   "counterAdded": "Sumado a {names}.",
   "counterPreventedLabel": "Evitado",
-  "counterPreventedAdd": "Sumar evitado"
+  "counterPreventedAdd": "Sumar evitado",
+  "companionTurn": "{turn, select, ownerTurn{Actúa en tu turno} beforeOrAfterOwner{Actúa justo antes o justo después de ti, a tu elección} other{{turn}}}",
+  "companionCommand": "{cost, select, none{Darle órdenes no cuesta nada} bonusAction{Darle órdenes cuesta una acción adicional} ownerActionForReactionAttack{Tu acción o acción adicional le deja atacar con su reacción} other{{cost}}}",
+  "companionCommandOncePerTurn": "{command}, una vez por turno",
+  "companionWithoutOrders": "Sin órdenes: {text}",
+  "companionSharedTitle": "Compartido por todos los compañeros cada ronda",
+  "companionSharedLeft": "{label}: {left} de {count}",
+  "companionSharedSpend": "Gastar",
+  "companionSpellChannel": "{excludeTouch, select, true{Puedes lanzar tus conjuros a través de él, salvo los de alcance de toque} other{Puedes lanzar tus conjuros a través de él}}",
+  "spellsThroughCompanion": "A través de {name}"
 }

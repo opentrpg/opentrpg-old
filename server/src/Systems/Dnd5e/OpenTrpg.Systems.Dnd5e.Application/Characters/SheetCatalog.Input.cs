@@ -56,6 +56,7 @@ public sealed partial class SheetCatalog
         var choices = character.Choices.Count == 0 ? null : ChoiceEffects.Build(character, Option, _grantedSpellNames.GetValueOrDefault);
         var featureResources = ChoiceEffects.ClassResources(character, Class)
             .Concat(ChoiceEffects.FeatureResources(character, _featureResources))
+            .Concat(CompanionGrants.SharedResources(Companion(character)))
             .Concat(TraitResources(character))
             .Concat(ChoiceEffects.EnhancementResources(character, Option))
             .ToList();

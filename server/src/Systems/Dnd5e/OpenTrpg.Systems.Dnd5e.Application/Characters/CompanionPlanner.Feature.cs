@@ -31,8 +31,25 @@ public sealed partial class CompanionPlanner
             Archetypes = [.. rule.Growth.Archetypes.Select(a => new CompanionArchetypeDto(a.Key, a.Name, Texts(a.FeaturesByLevel, int.MaxValue)))],
             Group = new CompanionGroupDto(rule.MaxCountAt(owner.Group), rule.Group.MaxCount, budget, budget is { } b ? CreatureDto.FormatChallengeRating(b) : null),
             Features = Texts(rule.Growth.FeaturesByLevel, grant.ClassLevel),
+            Turn = rule.Turn,
+            Command = rule.Command is { } command ? new CompanionCommandDto(command.Cost, command.OncePerTurn) : null,
+            SharedPerRound = SharedDtos(grant, owner.Character),
+            WithoutOrders = rule.WithoutOrders is { } orders
+                ? new CompanionWithoutOrdersDto(orders.When, orders.Text, rule.WithoutOrdersActive(owner.Character.HitPointsCurrent, owner.Character.Conditions.Select(c => c.Index)))
+                : null,
+            SpellChannel = rule.SpellChannel is { } channel ? new CompanionSpellChannelDto(channel.ExcludeTouch, channel.Text) : null,
         };
     }
+
+    private static List<CompanionSharedDto> SharedDtos(CompanionGrant grant, Dnd5eCharacter character) =>
+    [
+        .. grant.Rule.SharedPerRound.Select(c =>
+        {
+            var key = CompanionGrants.SharedKey(grant.Feature.Index, c.Key);
+            var resource = character.Resources.FirstOrDefault(r => r.IsAuto && r.Key == key);
+            return new CompanionSharedDto(c.Key, c.Label, resource?.Max ?? c.Count, resource?.Used ?? 0, resource?.Id);
+        }),
+    ];
 
     private static IReadOnlyDictionary<string, string> StatTexts(CompanionStats stats)
     {

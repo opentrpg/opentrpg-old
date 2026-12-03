@@ -12711,6 +12711,60 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Add prevented'**
   String get counterPreventedAdd;
+
+  /// No description provided for @companionTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'{turn, select, ownerTurn{Acts on your turn} beforeOrAfterOwner{Acts just before or after you, as you choose} other{{turn}}}'**
+  String companionTurn(String turn);
+
+  /// No description provided for @companionCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'{cost, select, none{Commanding it costs nothing} bonusAction{Commanding it costs a bonus action} ownerActionForReactionAttack{Your action or bonus action lets it attack with its reaction} other{{cost}}}'**
+  String companionCommand(String cost);
+
+  /// No description provided for @companionCommandOncePerTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'{command}, once per turn'**
+  String companionCommandOncePerTurn(String command);
+
+  /// No description provided for @companionWithoutOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Without orders: {text}'**
+  String companionWithoutOrders(String text);
+
+  /// No description provided for @companionSharedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by all companions each round'**
+  String get companionSharedTitle;
+
+  /// No description provided for @companionSharedLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {left} of {count}'**
+  String companionSharedLeft(String label, int left, int count);
+
+  /// No description provided for @companionSharedSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend'**
+  String get companionSharedSpend;
+
+  /// No description provided for @companionSpellChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'{excludeTouch, select, true{Your spells can be cast through it, except Touch range} other{Your spells can be cast through it}}'**
+  String companionSpellChannel(String excludeTouch);
+
+  /// No description provided for @spellsThroughCompanion.
+  ///
+  /// In en, this message translates to:
+  /// **'Through {name}'**
+  String spellsThroughCompanion(String name);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

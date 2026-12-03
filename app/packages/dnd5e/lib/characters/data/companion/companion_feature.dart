@@ -1,8 +1,10 @@
 import '../../../l10n/dnd5e_l10n.dart';
 import 'companion_character.dart';
+import 'companion_control.dart';
 import 'companion_feature_parts.dart';
 import 'companion_json.dart';
 
+export 'companion_control.dart';
 export 'companion_feature_parts.dart';
 
 String companionSizeLabel(Dnd5eLocalizations l, String size) => switch (size) {
@@ -30,6 +32,11 @@ class CompanionFeature {
     this.archetypes = const [],
     this.group = const CompanionGroup(),
     this.features = const [],
+    this.turn,
+    this.command,
+    this.sharedPerRound = const [],
+    this.withoutOrders,
+    this.spellChannel,
   });
   factory CompanionFeature.fromJson(Map<String, dynamic> json) {
     final creatures = companionMap(json['creatures']);
@@ -54,6 +61,11 @@ class CompanionFeature {
       archetypes: companionObjects(json['archetypes'], CompanionArchetype.fromJson),
       group: CompanionGroup.fromJson(companionMap(json['group'])),
       features: companionObjects(json['features'], CompanionFeatureText.fromJson),
+      turn: companionStrOrNull(json['turn']),
+      command: companionObject(json['command'], CompanionCommand.fromJson),
+      sharedPerRound: companionObjects(json['sharedPerRound'], CompanionShared.fromJson),
+      withoutOrders: companionObject(json['withoutOrders'], CompanionWithoutOrders.fromJson),
+      spellChannel: companionObject(json['spellChannel'], CompanionSpellChannel.fromJson),
     );
   }
   final String featureIndex;
@@ -69,6 +81,11 @@ class CompanionFeature {
   final List<CompanionArchetype> archetypes;
   final CompanionGroup group;
   final List<CompanionFeatureText> features;
+  final String? turn;
+  final CompanionCommand? command;
+  final List<CompanionShared> sharedPerRound;
+  final CompanionWithoutOrders? withoutOrders;
+  final CompanionSpellChannel? spellChannel;
 
   int get maxCount => group.maxCount;
   double? get challengeBudget => group.challengeBudget;

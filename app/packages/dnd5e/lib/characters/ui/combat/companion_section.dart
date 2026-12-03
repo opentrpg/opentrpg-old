@@ -8,6 +8,7 @@ import '../../models.dart';
 import 'combat_support.dart';
 import 'companion_actions.dart';
 import 'companion_card.dart';
+import 'companion_orders.dart';
 
 export 'companion_actions.dart';
 export 'companion_attack_tile.dart';
@@ -18,6 +19,7 @@ export 'companion_growth.dart';
 export 'companion_improvements_dialog.dart';
 export 'companion_name_dialog.dart';
 export 'companion_number_dialog.dart';
+export 'companion_orders.dart';
 export 'companion_picker_page.dart';
 
 class CompanionSection extends ConsumerWidget {
@@ -55,6 +57,7 @@ class CompanionSection extends ConsumerWidget {
               canEdit: canEdit,
               isDm: isDm,
             ),
+          if (feature != null) CompanionOrders(character: c, feature: feature, canEdit: canEdit),
           if (feature != null && feature.maxCount > 1)
             Padding(
               padding: const EdgeInsets.only(top: 4, bottom: 8),

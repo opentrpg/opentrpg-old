@@ -18,7 +18,25 @@ public sealed record CompanionFeatureDto(
     public CompanionGroupDto Group { get; init; } = new(1, null, null, null);
 
     public IReadOnlyList<CompanionFeatureTextDto> Features { get; init; } = [];
+
+    public string? Turn { get; init; }
+
+    public CompanionCommandDto? Command { get; init; }
+
+    public IReadOnlyList<CompanionSharedDto> SharedPerRound { get; init; } = [];
+
+    public CompanionWithoutOrdersDto? WithoutOrders { get; init; }
+
+    public CompanionSpellChannelDto? SpellChannel { get; init; }
 }
+
+public sealed record CompanionCommandDto(string Cost, bool OncePerTurn);
+
+public sealed record CompanionSharedDto(string Key, string Label, int Count, int Used, Guid? ResourceId);
+
+public sealed record CompanionWithoutOrdersDto(IReadOnlyList<string> When, string Text, bool Active);
+
+public sealed record CompanionSpellChannelDto(bool ExcludeTouch, string? Text);
 
 public sealed record CompanionCreaturesDto(IReadOnlyList<string> Indexes, CompanionFilterDto? Filter, IReadOnlyList<CompanionCreatureDto> Options);
 

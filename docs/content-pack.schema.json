@@ -1553,6 +1553,30 @@
         },
         "group": {
           "$ref": "#/$defs/CompanionGroup"
+        },
+        "turn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "command": {
+          "$ref": "#/$defs/CompanionCommand"
+        },
+        "sharedPerRound": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CompanionShared"
+          }
+        },
+        "withoutOrders": {
+          "$ref": "#/$defs/CompanionWithoutOrders"
+        },
+        "spellChannel": {
+          "$ref": "#/$defs/CompanionSpellChannel"
         }
       },
       "additionalProperties": false
@@ -1640,6 +1664,27 @@
         "scale": {
           "type": [
             "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionCommand": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "cost": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "oncePerTurn": {
+          "type": [
+            "boolean",
             "null"
           ]
         }
@@ -1765,6 +1810,56 @@
       },
       "additionalProperties": false
     },
+    "CompanionShared": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "count": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionSpellChannel": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "excludeTouch": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "CompanionStats": {
       "type": [
         "object",
@@ -1818,6 +1913,33 @@
               "null"
             ]
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionWithoutOrders": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "when": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false

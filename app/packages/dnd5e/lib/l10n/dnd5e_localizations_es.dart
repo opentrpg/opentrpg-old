@@ -7980,4 +7980,60 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get counterPreventedAdd => 'Sumar evitado';
+
+  @override
+  String companionTurn(String turn) {
+    String _temp0 = intl.Intl.selectLogic(turn, {
+      'ownerTurn': 'Actúa en tu turno',
+      'beforeOrAfterOwner': 'Actúa justo antes o justo después de ti, a tu elección',
+      'other': '$turn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionCommand(String cost) {
+    String _temp0 = intl.Intl.selectLogic(cost, {
+      'none': 'Darle órdenes no cuesta nada',
+      'bonusAction': 'Darle órdenes cuesta una acción adicional',
+      'ownerActionForReactionAttack': 'Tu acción o acción adicional le deja atacar con su reacción',
+      'other': '$cost',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionCommandOncePerTurn(String command) {
+    return '$command, una vez por turno';
+  }
+
+  @override
+  String companionWithoutOrders(String text) {
+    return 'Sin órdenes: $text';
+  }
+
+  @override
+  String get companionSharedTitle => 'Compartido por todos los compañeros cada ronda';
+
+  @override
+  String companionSharedLeft(String label, int left, int count) {
+    return '$label: $left de $count';
+  }
+
+  @override
+  String get companionSharedSpend => 'Gastar';
+
+  @override
+  String companionSpellChannel(String excludeTouch) {
+    String _temp0 = intl.Intl.selectLogic(excludeTouch, {
+      'true': 'Puedes lanzar tus conjuros a través de él, salvo los de alcance de toque',
+      'other': 'Puedes lanzar tus conjuros a través de él',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spellsThroughCompanion(String name) {
+    return 'A través de $name';
+  }
 }

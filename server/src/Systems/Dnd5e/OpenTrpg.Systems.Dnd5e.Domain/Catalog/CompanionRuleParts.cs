@@ -54,3 +54,11 @@ public sealed record CompanionGroup
 
     public CompanionChallengeBudget? ChallengeBudget { get; init; }
 }
+
+public sealed record CompanionCommand(string Cost, bool OncePerTurn = false);
+
+public sealed record CompanionSharedCounter(string Key, string Label, int Count);
+
+public sealed record CompanionWithoutOrders(IReadOnlyList<string> When, string Text);
+
+public sealed record CompanionSpellChannel(bool ExcludeTouch, string? Text = null);

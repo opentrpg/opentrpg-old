@@ -16,7 +16,7 @@ VoidCallback? resourceOriginOpener(
   void sheet() =>
       showRulesTextSheet(context, resource.name, description ?? l.resourcesNoDescription);
   switch (resource.sourceKind) {
-    case 'feature' when index != null:
+    case 'feature' || 'companion' when index != null:
       return () => openFeatureDetail(context, index);
     case 'spell' when index != null:
       return () => openSpellDetail(context, index);

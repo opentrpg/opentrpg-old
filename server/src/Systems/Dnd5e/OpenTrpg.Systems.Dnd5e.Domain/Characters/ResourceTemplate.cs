@@ -87,4 +87,6 @@ public static class ResourceSourceKinds
     public const string NaturalWeapon = "naturalWeapon";
 
     public const string ItemEnhancement = "itemEnhancement";
+
+    public const string Companion = "companion";
 }

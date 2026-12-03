@@ -42,7 +42,9 @@ and built from JSON in a `*Pack` helper; each test imports it into its own datab
 - Companions: a creature filter (types, challenge rating, size) or a closed creature list; every stat is a formula
   over the owner and the creature (familiar, thralls and cohort packs); hit dice follow the owner's hit point mode;
   improvements follow the owner's ability score improvement choices; a long rest restores them; a player change of
-  creature, ability or archetype needs DM approval, the DM acts directly.
+  creature, ability or archetype needs DM approval, the DM acts directly. Turn, command cost, behaviour without orders
+  and spell channel are declared data (`CompanionControlPackTests`); the counters shared per round are spent through
+  the resource route and recovered only by a new round of the encounter.
 - Resource spending through the usual endpoint needs no approval; a resource info button opens the feature that grants it.
 - Expertise choices must refer to skills the character has; a language choice without `from` lists the catalog
   languages the character does not speak.

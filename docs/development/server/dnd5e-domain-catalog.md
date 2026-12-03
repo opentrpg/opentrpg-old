@@ -90,7 +90,12 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   stat into a breakdown, one part per top-level term (`CompanionTermLabels`); the dice of the hit points count
   half the die plus one (as fixed level-up hit points), or the rolled total entered for that dice count in `Roll` mode (`HitDiceCount`
   remembers the count so a larger one is pending). Group limits evaluate `maxCount` over the owner and read the
-  budget table by `classLevel`, `level` or `prof`.
+  budget table by `classLevel`, `level` or `prof`. `turn`, `command`, `withoutOrders` and `spellChannel` are declared
+  data (no turn engine and no companion combatant rows). `sharedPerRound` becomes automatic `RoundStart` resources of
+  the owner (`CompanionGrants.SharedResources`, key `companion.<feature>.<key>`, source kind `companion`), so the
+  usual spend and restore routes and the round change of an encounter (`RechargeScopes.RoundStart`) handle them.
+  `withoutOrders.active` holds for `ownerIncapacitated` while the owner is at 0 HP or has `incapacitated`,
+  `paralyzed`, `petrified`, `stunned` or `unconscious`; `ownerAbsent` has no state behind it and stays text.
 - Encounters: at most 60 combatants and 9999 rounds; turn order is initiative, then bonus, then insertion order.
   A creature added twice gets a numeric suffix.
 

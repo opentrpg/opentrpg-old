@@ -11,6 +11,16 @@ internal sealed class PackCompanionJson
     public PackCompanionGrowthJson? Growth { get; set; }
 
     public PackCompanionGroupJson? Group { get; set; }
+
+    public string? Turn { get; set; }
+
+    public PackCompanionCommandJson? Command { get; set; }
+
+    public List<PackCompanionSharedJson?>? SharedPerRound { get; set; }
+
+    public PackCompanionWithoutOrdersJson? WithoutOrders { get; set; }
+
+    public PackCompanionSpellChannelJson? SpellChannel { get; set; }
 }
 
 internal sealed class PackCompanionCreaturesJson

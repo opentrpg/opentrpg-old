@@ -7967,4 +7967,61 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get counterPreventedAdd => 'Add prevented';
+
+  @override
+  String companionTurn(String turn) {
+    String _temp0 = intl.Intl.selectLogic(turn, {
+      'ownerTurn': 'Acts on your turn',
+      'beforeOrAfterOwner': 'Acts just before or after you, as you choose',
+      'other': '$turn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionCommand(String cost) {
+    String _temp0 = intl.Intl.selectLogic(cost, {
+      'none': 'Commanding it costs nothing',
+      'bonusAction': 'Commanding it costs a bonus action',
+      'ownerActionForReactionAttack':
+          'Your action or bonus action lets it attack with its reaction',
+      'other': '$cost',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionCommandOncePerTurn(String command) {
+    return '$command, once per turn';
+  }
+
+  @override
+  String companionWithoutOrders(String text) {
+    return 'Without orders: $text';
+  }
+
+  @override
+  String get companionSharedTitle => 'Shared by all companions each round';
+
+  @override
+  String companionSharedLeft(String label, int left, int count) {
+    return '$label: $left of $count';
+  }
+
+  @override
+  String get companionSharedSpend => 'Spend';
+
+  @override
+  String companionSpellChannel(String excludeTouch) {
+    String _temp0 = intl.Intl.selectLogic(excludeTouch, {
+      'true': 'Your spells can be cast through it, except Touch range',
+      'other': 'Your spells can be cast through it',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spellsThroughCompanion(String name) {
+    return 'Through $name';
+  }
 }

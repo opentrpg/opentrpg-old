@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../motion/page_transitions.dart';
 import 'app_style.dart';
 import 'components.dart';
+import 'components_navigation.dart';
 import 'contrast.dart';
 import 'palettes.dart';
 import 'tokens.dart';
@@ -28,6 +29,7 @@ export 'palettes.dart';
 export 'resin.dart';
 export 'row_icon.dart';
 export 'stripe.dart';
+export 'style_widgets.dart';
 export 'textures.dart' show GrainBackground, GrainPainter, RuneCard;
 export 'tokens.dart';
 export 'typography.dart'
@@ -111,7 +113,7 @@ abstract final class AppTheme {
     final tokens = palette.tokens(brightness);
     final scheme = AppTheme.scheme(palette, brightness);
     final text = AppTypography.textTheme(tokens, fonts);
-    final components = AppComponentThemes(tokens, scheme, text, fonts);
+    final components = AppComponentThemes(tokens, scheme, text, fonts, style.tokens);
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
@@ -138,6 +140,7 @@ abstract final class AppTheme {
       segmentedButtonTheme: components.segmentedButton,
       bottomSheetTheme: components.bottomSheet,
       popupMenuTheme: components.popupMenu,
+      inputDecorationTheme: components.input,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
           TargetPlatform.android: FadeSlidePageTransitionsBuilder(),

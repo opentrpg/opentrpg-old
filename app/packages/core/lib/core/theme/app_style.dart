@@ -1,28 +1,32 @@
 import 'package:material_ui/material_ui.dart';
 
-enum RowIconFrame { none, outlined, filled }
+import 'style_tokens.dart';
+
+export 'style_tokens.dart';
 
 @immutable
 class AppStyle extends ThemeExtension<AppStyle> {
   const AppStyle({
+    this.kind = AppStyleKind.notebook,
     this.classColors = true,
     this.textures = true,
-    this.rowIconFrame = RowIconFrame.outlined,
   });
+
+  final AppStyleKind kind;
 
   final bool classColors;
 
   final bool textures;
 
-  final RowIconFrame rowIconFrame;
-
   static const standard = AppStyle();
 
+  StyleTokens get tokens => StyleTokens.of(kind);
+
   @override
-  AppStyle copyWith({bool? classColors, bool? textures, RowIconFrame? rowIconFrame}) => AppStyle(
+  AppStyle copyWith({AppStyleKind? kind, bool? classColors, bool? textures}) => AppStyle(
+    kind: kind ?? this.kind,
     classColors: classColors ?? this.classColors,
     textures: textures ?? this.textures,
-    rowIconFrame: rowIconFrame ?? this.rowIconFrame,
   );
 
   @override
@@ -34,14 +38,16 @@ class AppStyle extends ThemeExtension<AppStyle> {
   @override
   bool operator ==(Object other) =>
       other is AppStyle &&
+      other.kind == kind &&
       other.classColors == classColors &&
-      other.textures == textures &&
-      other.rowIconFrame == rowIconFrame;
+      other.textures == textures;
 
   @override
-  int get hashCode => Object.hash(classColors, textures, rowIconFrame);
+  int get hashCode => Object.hash(kind, classColors, textures);
 }
 
 extension AppStyleContext on BuildContext {
   AppStyle get appStyle => Theme.of(this).extension<AppStyle>() ?? AppStyle.standard;
+
+  StyleTokens get styleTokens => appStyle.tokens;
 }

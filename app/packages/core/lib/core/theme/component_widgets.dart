@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_style.dart';
 import 'contrast.dart';
 import 'textures.dart';
 import 'tokens.dart';
@@ -79,16 +80,33 @@ class SectionHeader extends StatelessWidget {
 
   final Widget? trailing;
 
+  static TextStyle styleOf(BuildContext context) {
+    final tokens = context.tokens;
+    return switch (context.styleTokens.titleCase) {
+      SectionTitleCase.smallCaps => AppTypography.sans(
+        weight: FontWeight.w700,
+        fontSize: 12,
+        color: tokens.boneMuted,
+      ).copyWith(letterSpacing: 0.6),
+      SectionTitleCase.sentence => AppTypography.sans(
+        weight: FontWeight.w700,
+        fontSize: 16,
+        color: tokens.bone,
+      ),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final smallCaps = context.styleTokens.titleCase == SectionTitleCase.smallCaps;
     return Padding(
       padding: padding,
       child: Row(
         children: [
           Expanded(
             child: Text(
-              title,
-              style: Theme.of(context).textTheme.titleMedium,
+              smallCaps ? title.toUpperCase() : title,
+              style: styleOf(context),
               semanticsLabel: title,
             ),
           ),

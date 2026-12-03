@@ -33,7 +33,7 @@ void main() {
 
     testWidgets('the equipment mode blocks until every choice is complete', (tester) async {
       await toEquipment(tester);
-      expect(find.text('Starting equipment'), findsOneWidget);
+      expect(find.text('STARTING EQUIPMENT'), findsOneWidget);
       final dagger = find.byKey(const Key('equipment-default-dagger'));
       expect(dagger, findsOneWidget);
       expect(find.descendant(of: dagger, matching: find.text('Quantity: 2')), findsOneWidget);

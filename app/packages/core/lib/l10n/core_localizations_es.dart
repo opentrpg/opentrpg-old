@@ -2240,6 +2240,23 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get appearancePaletteOk => 'OK';
 
   @override
+  String get appearanceSectionStyle => 'Estilo';
+
+  @override
+  String get appearanceStyleNotebook => 'Cuaderno';
+
+  @override
+  String get appearanceStyleNotebookHint =>
+      'Cuadrícula tenue, tarjetas con marco y casillas que se tachan.';
+
+  @override
+  String get appearanceStyleSignage => 'Señalética';
+
+  @override
+  String get appearanceStyleSignageHint =>
+      'Tarjetas rellenas, números grandes e íconos con el color de su significado.';
+
+  @override
   String get appearanceSectionMeanings => 'Colores de significado';
 
   @override

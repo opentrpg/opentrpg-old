@@ -37,8 +37,7 @@
 - Selected filters and badges: filters take the set's resin, never gold. Gold is reserved
   (`ReservedGold`, DESIGN.md) for what waits for a decision, a turn, or the brand; tests walk the tree
   and expect every golden element under a `ReservedGold`.
-- Hairlines use the set's line colour, never gold. Cards use polished-resin corners (12), not carved
-  stone.
+- Hairlines use the set's line colour, never gold. Corner radii come from the style (below).
 - Tonal buttons (`tonalButtonColors`): 16 % of the tone over `stone`, a border of the tone and text of
   the tone moved towards `bone` until it reaches WCAG AA. Chip selection and the scheme containers use
   the same 16 %.
@@ -49,6 +48,29 @@
   page (connection, offline) are `StripeBand`. `RuneCard(stripe:)` puts the same stripe on a card
   (the class panel). The page transition theme keeps the iOS back swipe.
 - Text button colour: the first of ember, blood or text colour that reads on the page.
+
+## Styles
+- Two visual styles over the same navigation, order and palettes: **Notebook** (default) and
+  **Signage**. `AppStyleKind` is stored with the appearance settings (`appearance.style`) and
+  resolves to `StyleTokens` on `AppStyle` (`context.styleTokens`): card, control, chip, field and
+  dialog radii, card fill or frame, the 16 px grid, the key-number size, the section title case,
+  the use-marker shape, the HP display and the row-icon container, and whether the main button is
+  ink (`bone`, Notebook) or the accent (Signage).
+- `AppTheme` passes the style to the Material component themes (cards, buttons, segmented buttons,
+  chips, fields, dialogs, popups), so a plain `Card` or `FilledButton` already follows it.
+- **Screens never branch on the style; they use the shared widgets**, which read only the style and
+  the tokens: `StyledCard` (frame or raised fill; `stripe:` puts a 4 px start edge on the raised
+  surface, as the To do tray does in old gold), `UseMarkers` (crossed boxes or dots: available
+  first, spent last), `HpMeter` (a row of at most 20 boxes, each a fraction of the maximum, or a
+  bar on a `rune` track), `RowIcon` (outlined square with the icon in its meaning, or a square
+  filled with the meaning and the icon in whichever of page or text colour reads best; neutral is
+  `rune`), `SectionHeader` (small caps or sentence case, always the body face), `BigNumber` and
+  `StyleBackground` (the faint grid, `rune` at 30 %, behind a Notebook screen body).
+- Small caps are upper case text (the bundled body faces have no `smcp`); the original string stays
+  the semantics label.
+- `RuneCard`, `StoneCard` and `GrainBackground` belong to the previous look and are replaced by the
+  shared widgets as each screen moves.
+- `style_contrast_test.dart` measures the pairings a style changes in every palette variant.
 
 ## Resin and textures
 - The resin fill (swirl plus glitter) is reserved for the HP bar, the dice button, the portrait ring
@@ -70,9 +92,9 @@
   `file`.
 - Families by name prefix: `condition*`, `damage*`, `ability*`, `school*`, `item*`, `action*`,
   `block*`; a test checks names are unique and each family is complete.
-- `RowIcon` is the only place that draws the box of a row icon. `AppStyle.rowIconFrame` picks
-  `none`, `outlined` (thin `edge` square, the default) or `filled` (16 % of the tint over the card);
-  the container carries the key `row-icon-frame`.
+- `RowIcon` is the only place that draws the box of a row icon; the style's `StyleTokens.rowIcon`
+  picks the outlined or the filled box, and `RowIcon.extentOf` gives its width to rows that indent
+  under it.
 - `IconLabel` (icon, 6 px, text that ellipsizes) and `IconTab` (a `Tab` holding an `IconLabel`)
   put an icon before a short label; tabs keep their height.
 - Buttons that roll dice carry `AppIcons.dice` as their icon (`FilledButton.icon`, `TextButton.icon`).

@@ -39,7 +39,7 @@ void main() {
           expect(theme.colorScheme.outline, t.edge);
           expect(theme.colorScheme.outlineVariant, t.rune);
           expect(theme.scaffoldBackgroundColor, t.obsidian);
-          expect(theme.cardTheme.color, t.stone);
+          expect(theme.cardTheme.color, Colors.transparent);
           final pageDarker = relativeLuminance(t.obsidian) < relativeLuminance(t.bone);
           expect(pageDarker, brightness == Brightness.dark);
           expect(

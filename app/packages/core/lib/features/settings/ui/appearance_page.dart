@@ -8,11 +8,13 @@ import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/appearance_controller.dart';
 import 'appearance_choice.dart';
+import 'appearance_choices.dart';
 import 'appearance_font_option.dart';
 import 'appearance_meanings.dart';
 import 'appearance_motion.dart';
 import 'appearance_palette.dart';
 import 'appearance_preview.dart';
+import 'appearance_style.dart';
 import 'appearance_units.dart';
 
 class AppearancePage extends ConsumerWidget {
@@ -55,36 +57,21 @@ class AppearancePage extends ConsumerWidget {
                   padding: const EdgeInsets.only(bottom: 24),
                   children: [
                     SectionHeader(strings.appearanceSectionMode),
-                    AppearanceChoice<ThemeMode>(
-                      key: const Key('appearance-theme'),
+                    AppearanceModeChoice(
                       selected: settings.themeMode,
                       onChanged: appearance.selectThemeMode,
-                      options: [
-                        (
-                          ThemeMode.system,
-                          strings.appearanceModeSystem,
-                          AppIcons.gear,
-                          'appearance-theme-system',
-                        ),
-                        (
-                          ThemeMode.dark,
-                          strings.appearanceModeDark,
-                          AppIcons.moon,
-                          'appearance-theme-dark',
-                        ),
-                        (
-                          ThemeMode.light,
-                          strings.appearanceModeLight,
-                          AppIcons.sun,
-                          'appearance-theme-light',
-                        ),
-                      ],
                     ),
                     SectionHeader(strings.appearanceSectionPalette),
                     AppearancePaletteGrid(
                       selected: settings.palette,
                       brightness: brightness,
                       onChanged: appearance.selectPalette,
+                    ),
+                    SectionHeader(strings.appearanceSectionStyle),
+                    AppearanceStyleChoice(
+                      settings: settings,
+                      brightness: brightness,
+                      onChanged: appearance.selectStyle,
                     ),
                     SectionHeader(strings.appearanceSectionMeanings),
                     const AppearanceMeanings(),
@@ -123,30 +110,9 @@ class AppearancePage extends ConsumerWidget {
                       ),
                     ],
                     SectionHeader(strings.appearanceSectionTextSize),
-                    AppearanceChoice<TextSizePreference>(
-                      key: const Key('appearance-text-size'),
+                    AppearanceTextSizeChoice(
                       selected: settings.textSize,
                       onChanged: appearance.selectTextSize,
-                      options: [
-                        (
-                          TextSizePreference.normal,
-                          strings.appearanceTextSizeNormal,
-                          AppIcons.book,
-                          'appearance-text-normal',
-                        ),
-                        (
-                          TextSizePreference.large,
-                          strings.appearanceTextSizeLarge,
-                          AppIcons.scroll,
-                          'appearance-text-large',
-                        ),
-                        (
-                          TextSizePreference.extraLarge,
-                          strings.appearanceTextSizeExtraLarge,
-                          AppIcons.spellbook,
-                          'appearance-text-xlarge',
-                        ),
-                      ],
                     ),
                     SectionHeader(strings.appearanceSectionSurfaces),
                     SwitchListTile(

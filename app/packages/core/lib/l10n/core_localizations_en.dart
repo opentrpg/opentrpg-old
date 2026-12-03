@@ -2236,6 +2236,22 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get appearancePaletteOk => 'OK';
 
   @override
+  String get appearanceSectionStyle => 'Style';
+
+  @override
+  String get appearanceStyleNotebook => 'Notebook';
+
+  @override
+  String get appearanceStyleNotebookHint => 'A faint grid, framed cards and boxes you cross out.';
+
+  @override
+  String get appearanceStyleSignage => 'Signage';
+
+  @override
+  String get appearanceStyleSignageHint =>
+      'Filled cards, large numbers and icons in their meaning color.';
+
+  @override
   String get appearanceSectionMeanings => 'Meaning colors';
 
   @override

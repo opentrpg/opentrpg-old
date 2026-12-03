@@ -4,46 +4,7 @@ import 'package:opentrpg_core/core/theme/app_theme.dart';
 
 import 'helpers/theme_helpers.dart';
 
-ThemeData _withFrame(RowIconFrame frame) {
-  final theme = AppTheme.dark();
-  final style = theme.extension<AppStyle>() ?? AppStyle.standard;
-  return theme.copyWith(
-    extensions: [
-      ...theme.extensions.values,
-      style.copyWith(rowIconFrame: frame),
-    ],
-  );
-}
-
-BoxDecoration? _frameOf(WidgetTester tester) {
-  final frame = find.byKey(const Key('row-icon-frame'));
-  if (frame.evaluate().isEmpty) return null;
-  return tester.widget<Container>(frame).decoration as BoxDecoration?;
-}
-
 void main() {
-  testWidgets('RowIcon draws its box from the style, in one place', (tester) async {
-    await tester.pumpWidget(themed(AppTheme.dark(), const RowIcon(AppIcons.itemWeapon)));
-    final standard = _frameOf(tester)!;
-    expect(standard.border, isNotNull);
-    expect(standard.color, isNull);
-
-    await tester.pumpWidget(
-      themed(_withFrame(RowIconFrame.filled), const RowIcon(AppIcons.itemWeapon)),
-    );
-    await tester.pumpAndSettle();
-    final filled = _frameOf(tester)!;
-    expect(filled.color, isNotNull);
-    expect(filled.border, isNull);
-
-    await tester.pumpWidget(
-      themed(_withFrame(RowIconFrame.none), const RowIcon(AppIcons.itemWeapon)),
-    );
-    await tester.pumpAndSettle();
-    expect(_frameOf(tester), isNull);
-    expect(find.byType(AppIcon), findsOneWidget);
-  });
-
   testWidgets('IconLabel and IconTab put the icon before the text', (tester) async {
     await tester.pumpWidget(
       themed(

@@ -3,18 +3,26 @@ import 'package:material_ui/material_ui.dart';
 import 'component_widgets.dart' show tonalAlpha;
 import 'contrast.dart';
 import 'stripe.dart';
+import 'style_tokens.dart';
 import 'tokens.dart';
 import 'typography.dart';
 
 export 'component_widgets.dart';
 
 class AppComponentThemes {
-  AppComponentThemes(this.tokens, this.scheme, this.textTheme, [this.fonts = AppFontSet.standard]);
+  AppComponentThemes(
+    this.tokens,
+    this.scheme,
+    this.textTheme, [
+    this.fonts = AppFontSet.standard,
+    this.style = StyleTokens.notebook,
+  ]);
 
   final AppTokens tokens;
   final ColorScheme scheme;
   final TextTheme textTheme;
   final AppFontSet fonts;
+  final StyleTokens style;
 
   TextStyle _label() => AppTypography.sans(weight: FontWeight.w600, fonts: fonts);
 
@@ -22,21 +30,28 @@ class AppComponentThemes {
       candidates.where((c) => contrastRatio(c, background) >= 4.5).firstOrNull ??
       bestOn(background, candidates);
 
-  Color get _hairline => tokens.rune.withValues(alpha: 0.8);
+  Color get hairline => tokens.rune.withValues(alpha: 0.8);
 
-  static const _radius = 12.0;
+  Color get primaryFill => style.inkPrimary ? tokens.bone : tokens.ember;
+
+  Color get onPrimaryFill => style.inkPrimary
+      ? bestOn(tokens.bone, [tokens.obsidian, scheme.onPrimary])
+      : scheme.onPrimary;
+
+  RoundedRectangleBorder _control([BorderSide side = BorderSide.none]) =>
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(style.controlRadius), side: side);
 
   static ShapeBorder _rounded(double radius, BorderSide side) =>
       RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius), side: side);
 
   CardThemeData get card => CardThemeData(
-    color: tokens.stone,
+    color: style.cardFilled ? tokens.stoneRaised : Colors.transparent,
     surfaceTintColor: Colors.transparent,
     elevation: 0,
     margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(_radius),
-      side: BorderSide(color: _hairline),
+      borderRadius: BorderRadius.circular(style.cardRadius),
+      side: style.cardFilled ? BorderSide.none : BorderSide(color: hairline),
     ),
   );
 
@@ -47,15 +62,16 @@ class AppComponentThemes {
     surfaceTintColor: Colors.transparent,
     scrolledUnderElevation: 0,
     titleTextStyle: textTheme.titleLarge?.copyWith(fontSize: 21, color: tokens.bone),
-    shape: Border(bottom: BorderSide(color: _hairline)),
+    shape: Border(bottom: BorderSide(color: hairline)),
   );
 
   FilledButtonThemeData get filledButton => FilledButtonThemeData(
     style: FilledButton.styleFrom(
-      backgroundColor: tokens.ember,
-      foregroundColor: scheme.onPrimary,
+      backgroundColor: primaryFill,
+      foregroundColor: onPrimaryFill,
+      iconColor: onPrimaryFill,
       textStyle: _label(),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: _control(),
     ),
   );
 
@@ -64,7 +80,7 @@ class AppComponentThemes {
       foregroundColor: tokens.bone,
       side: BorderSide(color: tokens.edge),
       textStyle: _label(),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: _control(),
     ),
   );
 
@@ -85,54 +101,12 @@ class AppComponentThemes {
     shape: _rounded(16, BorderSide.none),
   );
 
-  TabBarThemeData get tabBar => TabBarThemeData(
-    indicator: UnderlineTabIndicator(
-      borderSide: BorderSide(color: tokens.ember, width: 3),
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(3)),
-    ),
-    indicatorSize: TabBarIndicatorSize.label,
-    labelColor: tokens.bone,
-    unselectedLabelColor: tokens.boneMuted,
-    labelStyle: AppTypography.sans(weight: FontWeight.w700, fontSize: 15, fonts: fonts),
-    unselectedLabelStyle: AppTypography.sans(weight: FontWeight.w600, fontSize: 15, fonts: fonts),
-    dividerColor: _hairline,
-  );
-
   ChipThemeData get chip => ChipThemeData(
     selectedColor: Color.alphaBlend(tokens.ember.withValues(alpha: tonalAlpha), tokens.stone),
     checkmarkColor: tokens.bone,
     side: BorderSide(color: tokens.edge),
     labelStyle: textTheme.labelLarge,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-  );
-
-  NavigationBarThemeData get navigationBar => NavigationBarThemeData(
-    backgroundColor: tokens.stoneRaised,
-    surfaceTintColor: Colors.transparent,
-    indicatorColor: tokens.ember.withValues(alpha: 0.28),
-    labelTextStyle: WidgetStatePropertyAll(
-      AppTypography.sans(weight: FontWeight.w600, color: tokens.bone, fontSize: 12, fonts: fonts),
-    ),
-  );
-
-  NavigationRailThemeData get navigationRail => NavigationRailThemeData(
-    backgroundColor: tokens.stoneRaised,
-    indicatorColor: tokens.ember.withValues(alpha: 0.28),
-    selectedIconTheme: IconThemeData(color: tokens.bone),
-    unselectedIconTheme: IconThemeData(color: tokens.boneMuted),
-    selectedLabelTextStyle: AppTypography.sans(
-      weight: FontWeight.w700,
-      color: tokens.bone,
-      fontSize: 12,
-      fonts: fonts,
-    ),
-    unselectedLabelTextStyle: AppTypography.sans(
-      weight: FontWeight.w600,
-      color: tokens.boneMuted,
-      fontSize: 12,
-      fonts: fonts,
-    ),
-    labelType: NavigationRailLabelType.all,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(style.chipRadius)),
   );
 
   SegmentedButtonThemeData get segmentedButton => SegmentedButtonThemeData(
@@ -142,20 +116,8 @@ class AppComponentThemes {
       selectedBackgroundColor: tokens.ember.withValues(alpha: 0.28),
       side: BorderSide(color: tokens.edge),
       textStyle: _label(),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: _control(),
     ),
-  );
-
-  ProgressIndicatorThemeData get progress => ProgressIndicatorThemeData(
-    color: tokens.ember,
-    linearTrackColor: tokens.stoneRaised,
-    circularTrackColor: tokens.stoneRaised,
-  );
-
-  BadgeThemeData get badge => BadgeThemeData(
-    backgroundColor: tokens.oldGold,
-    textColor: bestOn(tokens.oldGold, [tokens.obsidian, tokens.bone, Colors.black, Colors.white]),
-    textStyle: AppTypography.sans(weight: FontWeight.w700, fontSize: 11, fonts: fonts),
   );
 
   DividerThemeData get divider => DividerThemeData(color: tokens.rune, thickness: 1, space: 1);
@@ -166,7 +128,7 @@ class AppComponentThemes {
     actionTextColor: _firstReadable(tokens.stoneRaised, [tokens.ember, tokens.bone]),
     shape: StripeBorder(
       stripe: tokens.ember,
-      side: BorderSide(color: _hairline),
+      side: BorderSide(color: hairline),
     ),
   );
 
@@ -174,7 +136,7 @@ class AppComponentThemes {
     backgroundColor: tokens.stone,
     surfaceTintColor: Colors.transparent,
     titleTextStyle: textTheme.titleLarge?.copyWith(color: tokens.bone),
-    shape: _rounded(20, BorderSide(color: _hairline)),
+    shape: _rounded(style.dialogRadius, BorderSide(color: hairline)),
   );
 
   BottomSheetThemeData get bottomSheet => BottomSheetThemeData(
@@ -187,9 +149,10 @@ class AppComponentThemes {
     color: tokens.stoneRaised,
     surfaceTintColor: Colors.transparent,
     textStyle: textTheme.bodyLarge,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(10),
-      side: BorderSide(color: _hairline),
-    ),
+    shape: _control(BorderSide(color: hairline)),
+  );
+
+  InputDecorationThemeData get input => InputDecorationThemeData(
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(style.fieldRadius)),
   );
 }

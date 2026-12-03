@@ -39,7 +39,7 @@ RenderParagraph paragraphRemainingScreens(WidgetTester tester, Finder finder) =>
 int primaryFilledRemainingScreens(WidgetTester tester) {
   var count = 0;
   for (final element in find.byType(FilledButton).evaluate()) {
-    final primary = Theme.of(element).colorScheme.primary;
+    final primary = Theme.of(element).filledButtonTheme.style!.backgroundColor!.resolve(const {});
     final material = tester.widget<Material>(
       find.descendant(of: find.byWidget(element.widget), matching: find.byType(Material)).first,
     );

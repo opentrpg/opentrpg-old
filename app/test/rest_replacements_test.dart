@@ -50,7 +50,7 @@ void main() {
     await tapKeyAndSettle(tester, 'player-subview-detail');
     await tapKeyAndSettle(tester, 'rest-request-short');
     expect(characters.replacementKinds, ['short']);
-    expect(find.text('Replacements'), findsOneWidget);
+    expect(find.text('REPLACEMENTS'), findsOneWidget);
     expect(find.byKey(const Key('rest-replace-new-senas-descanso-0')), findsNothing);
     expect(find.byKey(const Key('rest-replace-old-senas-descanso-1')), findsOneWidget);
 

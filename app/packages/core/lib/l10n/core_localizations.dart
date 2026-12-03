@@ -3933,6 +3933,36 @@ abstract class CoreLocalizations {
   /// **'OK'**
   String get appearancePaletteOk;
 
+  /// No description provided for @appearanceSectionStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get appearanceSectionStyle;
+
+  /// No description provided for @appearanceStyleNotebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Notebook'**
+  String get appearanceStyleNotebook;
+
+  /// No description provided for @appearanceStyleNotebookHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A faint grid, framed cards and boxes you cross out.'**
+  String get appearanceStyleNotebookHint;
+
+  /// No description provided for @appearanceStyleSignage.
+  ///
+  /// In en, this message translates to:
+  /// **'Signage'**
+  String get appearanceStyleSignage;
+
+  /// No description provided for @appearanceStyleSignageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled cards, large numbers and icons in their meaning color.'**
+  String get appearanceStyleSignageHint;
+
   /// No description provided for @appearanceSectionMeanings.
   ///
   /// In en, this message translates to:

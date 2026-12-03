@@ -25,6 +25,7 @@ class AppearanceSettings {
     this.palette = AppPalette.ember,
     this.titleFont = TitleFont.cinzel,
     this.bodyFont = BodyFont.atkinsonHyperlegibleNext,
+    this.styleKind = AppStyleKind.notebook,
     this.classColors = true,
     this.textures = true,
     this.units,
@@ -35,6 +36,7 @@ class AppearanceSettings {
   final AppPalette palette;
   final TitleFont titleFont;
   final BodyFont bodyFont;
+  final AppStyleKind styleKind;
 
   final bool classColors;
 
@@ -46,7 +48,7 @@ class AppearanceSettings {
 
   AppFontSet get fonts => AppFontSet(title: titleFont, body: bodyFont);
 
-  AppStyle get style => AppStyle(classColors: classColors, textures: textures);
+  AppStyle get style => AppStyle(kind: styleKind, classColors: classColors, textures: textures);
 
   AppearanceSettings copyWith({
     ThemeMode? themeMode,
@@ -54,6 +56,7 @@ class AppearanceSettings {
     AppPalette? palette,
     TitleFont? titleFont,
     BodyFont? bodyFont,
+    AppStyleKind? styleKind,
     bool? classColors,
     bool? textures,
     MeasureUnits? units,
@@ -63,6 +66,7 @@ class AppearanceSettings {
     palette: palette ?? this.palette,
     titleFont: titleFont ?? this.titleFont,
     bodyFont: bodyFont ?? this.bodyFont,
+    styleKind: styleKind ?? this.styleKind,
     classColors: classColors ?? this.classColors,
     textures: textures ?? this.textures,
     units: units ?? this.units,
@@ -76,13 +80,23 @@ class AppearanceSettings {
       other.palette == palette &&
       other.titleFont == titleFont &&
       other.bodyFont == bodyFont &&
+      other.styleKind == styleKind &&
       other.classColors == classColors &&
       other.textures == textures &&
       other.units == units;
 
   @override
-  int get hashCode =>
-      Object.hash(themeMode, textSize, palette, titleFont, bodyFont, classColors, textures, units);
+  int get hashCode => Object.hash(
+    themeMode,
+    textSize,
+    palette,
+    titleFont,
+    bodyFont,
+    styleKind,
+    classColors,
+    textures,
+    units,
+  );
 }
 
 const themeModeKey = 'appearance.theme';
@@ -90,6 +104,7 @@ const textSizeKey = 'appearance.textSize';
 const paletteKey = 'appearance.palette';
 const titleFontKey = 'appearance.titleFont';
 const bodyFontKey = 'appearance.bodyFont';
+const styleKindKey = 'appearance.style';
 const classColorsKey = 'appearance.classColors';
 const texturesKey = 'appearance.textures';
 const unitsKey = 'appearance.units';
@@ -100,6 +115,7 @@ const appearanceKeys = [
   paletteKey,
   titleFontKey,
   bodyFontKey,
+  styleKindKey,
   classColorsKey,
   texturesKey,
   unitsKey,
@@ -126,6 +142,7 @@ class AppearanceController extends Notifier<AppearanceSettings> {
       palette: parse(AppPalette.values, paletteKey, defaults.palette),
       titleFont: parse(TitleFont.values, titleFontKey, defaults.titleFont),
       bodyFont: parse(BodyFont.values, bodyFontKey, defaults.bodyFont),
+      styleKind: parse(AppStyleKind.values, styleKindKey, defaults.styleKind),
       classColors: flag(classColorsKey, defaults.classColors),
       textures: flag(texturesKey, defaults.textures),
       units: MeasureUnits.values.where((u) => u.name == prefs?.getString(unitsKey)).firstOrNull,
@@ -161,6 +178,11 @@ class AppearanceController extends Notifier<AppearanceSettings> {
   void selectBodyFont(BodyFont font) {
     state = state.copyWith(bodyFont: font);
     _store(bodyFontKey, font.name);
+  }
+
+  void selectStyle(AppStyleKind kind) {
+    state = state.copyWith(styleKind: kind);
+    _store(styleKindKey, kind.name);
   }
 
   void setClassColors(bool enabled) {

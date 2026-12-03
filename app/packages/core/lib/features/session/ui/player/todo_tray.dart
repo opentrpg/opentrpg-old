@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/systems/game_system_ui.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/reserved_gold.dart';
-import '../../../../core/theme/textures.dart';
+import '../../../../core/theme/styled_card.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../characters/data/characters_controller.dart';
@@ -26,10 +26,10 @@ class TodoTray extends ConsumerWidget {
     final theme = Theme.of(context);
     return ReservedGold(
       reason: GoldReason.pending,
-      child: RuneCard(
+      child: StyledCard(
         key: const Key('todo-tray'),
         margin: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-        borderColor: context.tokens.oldGold,
+        stripe: context.tokens.oldGold,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -33,7 +33,7 @@ void main() {
         expect(find.byType(Card), findsOneWidget);
         expect(find.byType(RuneCard), findsNWidgets(2));
         expect(find.byType(FilledButton), findsOneWidget);
-        expect(find.text('Sección'), findsOneWidget);
+        expect(find.text('SECCIÓN'), findsOneWidget);
         expect(find.byType(RuneDivider), findsOneWidget);
 
         await tester.tap(find.text('Pergamino'));
@@ -41,12 +41,20 @@ void main() {
       });
     }
 
-    testWidgets('the Card uses the stone fill of the active brightness', (tester) async {
-      await tester.pumpWidget(themed(AppTheme.dark(), const Card(child: Text('x'))));
-      final material = tester.widget<Material>(
-        find.descendant(of: find.byType(Card), matching: find.byType(Material)).first,
-      );
-      expect(material.color, AppTokens.dark.stone);
+    testWidgets('the Card is a frame in Notebook and raised stone in Signage', (tester) async {
+      for (final (kind, fill) in [
+        (AppStyleKind.notebook, Colors.transparent),
+        (AppStyleKind.signage, AppTokens.dark.stoneRaised),
+      ]) {
+        await tester.pumpWidget(
+          themed(AppTheme.dark(style: AppStyle(kind: kind)), const Card(child: Text('x'))),
+        );
+        await tester.pumpAndSettle();
+        final material = tester.widget<Material>(
+          find.descendant(of: find.byType(Card), matching: find.byType(Material)).first,
+        );
+        expect(material.color, fill, reason: kind.name);
+      }
     });
 
     testWidgets('RuneCard and StoneCard paint stone and raised stone', (tester) async {

@@ -31,8 +31,8 @@ void main() {
       location: '/campaigns/c1/characters',
     );
 
-    expect(find.text('Your characters'), findsOneWidget);
-    expect(find.text('The party'), findsOneWidget);
+    expect(find.text('YOUR CHARACTERS'), findsOneWidget);
+    expect(find.text('THE PARTY'), findsOneWidget);
     expect(_top(tester, 'characters-mine'), lessThan(_top(tester, 'character-mine1')));
     expect(_top(tester, 'character-mine2'), lessThan(_top(tester, 'characters-party')));
     expect(_top(tester, 'characters-party'), lessThan(_top(tester, 'character-other1')));
@@ -41,7 +41,7 @@ void main() {
     expect(find.text('Human · Fighter 3 · Level 3'), findsNWidgets(3));
     expect(find.byKey(const Key('character-draft2')), findsNothing);
     expect(find.byKey(const Key('character-npc1')), findsNothing);
-    expect(find.text('NPCs'), findsNothing);
+    expect(find.text('NPCS'), findsNothing);
   });
 
   testWidgets('the DM sees the player characters first and the NPCs in their own section', (
@@ -54,8 +54,8 @@ void main() {
       role: CampaignRole.dm,
     );
 
-    expect(find.text('Your characters'), findsNothing);
-    expect(find.text('The party'), findsNothing);
+    expect(find.text('YOUR CHARACTERS'), findsNothing);
+    expect(find.text('THE PARTY'), findsNothing);
     expect(_top(tester, 'character-other1'), lessThan(_top(tester, 'characters-npcs')));
     expect(_top(tester, 'characters-npcs'), lessThan(_top(tester, 'character-npc1')));
   });

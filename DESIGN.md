@@ -260,6 +260,16 @@ Map: desktop/
 Map: app/assets/brand/opentrpg-mark.svg
 Map: app/packages/dnd5e/lib/i18n/glossary.dart
 
+## Styles
+
+Two styles share navigation, order, palettes and meanings; the user picks one in Personalization
+after the palette. **Notebook** (default): a faint 16 px grid, cards as frames, 3 px corners, the
+main button in ink, small-caps section titles, spent things crossed out in boxes (HP as a row of
+20). **Signage**: no grid, filled raised cards, rounder corners, very large key numbers, an HP bar,
+uses as dots (filled available, ring spent), row pictograms in a square filled with their meaning.
+Screens use the shared widgets (`StyledCard`, `UseMarkers`, `HpMeter`, `RowIcon`, `SectionHeader`,
+`BigNumber`, `StyleBackground`) and never branch on the style.
+
 ## Colour
 
 Two layers. The **palette** (what the user picks) gives the surfaces, the text, the lines and one
@@ -295,9 +305,9 @@ The values live in `app/packages/core/lib/core/theme/palettes.dart` and `meaning
   page 16:1 (13.4:1 on cards), secondary text 6.4:1, primary button text 6.5:1, meanings on cards
   4.6:1, `edge` on every surface 3.35:1.
 - **Personalization** lists, in this order: Mode (System, the default, first; then Dark and Light),
-  Palette (each card shows its page, an "Aa" sample and its button, nothing else), the meaning colours
-  once, the fonts, the class colour switch, then text size, surfaces and animations. Each is its own
-  section so a new one can slot in between.
+  Palette (each card shows its page, an "Aa" sample and its button, nothing else), the style, the
+  meaning colours once, the fonts, the class colour switch, then text size, surfaces and animations.
+  Each is its own section so a new one can slot in between.
 
 ## Icons
 
@@ -307,7 +317,7 @@ The project's own set (`app/assets/icons/`, drawing rules in its `ATTRIBUTION.md
   every typed row (item by category, spell by school, action by type, class panel block), every
   condition and every damage type shows its icon before its label.
 - **Row icons** go through `RowIcon`; its box (none, thin outlined square or filled square) comes
-  from the style (`AppStyle.rowIconFrame`), never from the screen.
+  from the style (`StyleTokens.rowIcon`), never from the screen.
 - **Chips, tabs and short labels** use `IconLabel` / `IconTab`, or the chip's own avatar.
 - Families: conditions, damage types, abilities, schools of magic, item categories, action types
   and the class panel blocks; the mapping from SRD index to icon lives in

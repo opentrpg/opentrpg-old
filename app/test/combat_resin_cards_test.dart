@@ -68,7 +68,8 @@ void main() {
       final card = find.byKey(const Key('attack-0'));
       final buttons = find.descendant(of: card, matching: find.byType(FilledButton));
       expect(buttons, findsNWidgets(2));
-      final primary = Theme.of(tester.element(card)).colorScheme.primary;
+      final primary = Theme.of(tester.element(card)).filledButtonTheme.style!.backgroundColor!
+          .resolve({});
       Color fill(Finder button) => tester
           .widget<Material>(find.descendant(of: button, matching: find.byType(Material)).first)
           .color!;

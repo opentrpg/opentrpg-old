@@ -7,7 +7,9 @@ import '../../../core/network/api_error.dart';
 import '../../../core/network/connectivity.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/components.dart';
+import '../../../core/theme/styled_card.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/theme/typography.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../characters/data/characters_controller.dart';
@@ -111,14 +113,14 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
                   style: theme.textTheme.titleMedium,
                 ),
               for (final character in pending)
-                StoneCard(
+                StyledCard(
                   key: Key('assign-${character.id}'),
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(character.name, style: theme.textTheme.titleMedium),
+                      Text(character.name, style: AppTypography.name(theme.textTheme.titleMedium)),
                       Text(
                         l10n.assignCharactersPrevious('${character.previousOwnerName}'),
                         style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),

@@ -13,9 +13,11 @@ class AttitudeFilter extends StatelessWidget {
     required this.combatants,
     required this.value,
     required this.onChanged,
+    this.dense = false,
   });
 
   final List<Combatant> combatants;
+  final bool dense;
 
   final Attitude? value;
   final ValueChanged<Attitude?> onChanged;
@@ -32,11 +34,12 @@ class AttitudeFilter extends StatelessWidget {
             label: context.l5e.attitudeAll,
             count: combatants.length,
             selected: value == null,
+            dense: dense,
             onPressed: () => onChanged(null),
           ),
         ),
         for (final a in Attitude.values) ...[
-          const SizedBox(width: 6),
+          SizedBox(width: dense ? 4 : 6),
           Expanded(
             child: _FilterSegment(
               key: Key('attitude-filter-${a.name}'),
@@ -44,6 +47,7 @@ class AttitudeFilter extends StatelessWidget {
               count: count(a),
               attitude: a,
               selected: value == a,
+              dense: dense,
               onPressed: count(a) == 0 && value != a
                   ? null
                   : () => onChanged(value == a ? null : a),
@@ -63,6 +67,7 @@ class _FilterSegment extends StatelessWidget {
     required this.selected,
     required this.onPressed,
     this.attitude,
+    this.dense = false,
   });
 
   final String label;
@@ -71,6 +76,7 @@ class _FilterSegment extends StatelessWidget {
   final VoidCallback? onPressed;
 
   final Attitude? attitude;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -91,8 +97,8 @@ class _FilterSegment extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          minimumSize: Size(0, dense ? 36 : 48),
+          padding: EdgeInsets.symmetric(horizontal: dense ? 2 : 4, vertical: dense ? 0 : 4),
           side: BorderSide(color: selected ? color : tokens.rune),
           backgroundColor: selected
               ? Color.alphaBlend(color.withValues(alpha: 0.18), tokens.stoneRaised)
@@ -107,7 +113,7 @@ class _FilterSegment extends StatelessWidget {
                   ?.merge(AppTypography.numeric)
                   .copyWith(
                     color: countColor,
-                    fontSize: 17,
+                    fontSize: dense ? 14 : 17,
                     fontWeight: FontWeight.w700,
                     height: 1.1,
                   ),

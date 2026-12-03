@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/motion/rest_animations.dart';
 import 'package:opentrpg_core/core/motion/rest_celebration.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/use_markers.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/combat_support.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/vitals_section.dart';
@@ -58,7 +59,7 @@ void main() {
     });
 
     for (final reduced in [false, true]) {
-      testWidgets('a spent pip is crossed out (${reduced ? 'reduced' : 'all'})', (tester) async {
+      testWidgets('a spent use is crossed out (${reduced ? 'reduced' : 'all'})', (tester) async {
         final filled = ValueNotifier(3);
         addTearDown(filled.dispose);
         await tester.pumpWidget(
@@ -70,29 +71,24 @@ void main() {
             reduced: reduced,
           ),
         );
-        PipPainter painterOf(int index) =>
-            tester
-                    .widget<CustomPaint>(
-                      find
-                          .descendant(
-                            of: find.byType(Pip).at(index),
-                            matching: find.byType(CustomPaint),
-                          )
-                          .first,
-                    )
-                    .painter!
-                as PipPainter;
+        UseMarkerPainter painterOf(int index) => tester
+            .widgetList<CustomPaint>(
+              find.descendant(of: find.byType(UseMarkers), matching: find.byType(CustomPaint)),
+            )
+            .map((p) => p.painter)
+            .whereType<UseMarkerPainter>()
+            .elementAt(index);
 
-        expect(painterOf(2).spending, isFalse);
+        expect(painterOf(2).crossing, isFalse);
         filled.value = 2;
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 80));
-        expect(painterOf(2).spending, reduced ? isFalse : isTrue);
-        expect(painterOf(1).spending, isFalse);
+        expect(painterOf(2).crossing, reduced ? isFalse : isTrue);
+        expect(painterOf(1).crossing, isFalse);
 
-        await tester.pump(Pip.strokeDuration);
-        expect(painterOf(2).spending, isFalse);
-        expect(tester.widget<Pip>(find.byType(Pip).at(2)).filled, isFalse);
+        await tester.pump(UseMarkers.strokeDuration);
+        expect(painterOf(2).crossing, isFalse);
+        expect(painterOf(2).spent, isTrue);
       });
     }
 

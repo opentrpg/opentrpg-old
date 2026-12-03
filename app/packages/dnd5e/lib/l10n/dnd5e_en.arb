@@ -501,6 +501,7 @@
   "encounterAddParty": "Add the party",
   "encounterAddCreature": "+ Monster",
   "encounterAddGroup": "+ Whole party",
+  "encounterAddMenu": "Add to the fight",
   "encounterShortcutShiftT": "Shift+T",
   "encounterShortcutShiftI": "Shift+I",
   "encounterHintGroupFight": "Combat",

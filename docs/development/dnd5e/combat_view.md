@@ -25,7 +25,8 @@
   lines with "View more" (`ClampedDescription`, `showRulesTextSheet`), info button and the main
   action. With large text or a narrow row the action moves to the wrap of extra buttons.
 - `CombatGroup` is a titled card of rows; `CombatCard` a titled card with an optional feature info
-  button; `PipRow` / `Pip` the rune pips, with the stroke-off animation unless motion is reduced.
+  button; `PipRow` the tappable `UseMarkers` of slots and uses (spell slots in `arcane`), with a
+  48 dp target.
 - `runCombat` runs an action with the combat error texts (`describeCombatError`: network failures
   say nothing changed, a 400 shows the server's reason). Without a context the texts come from the
   device locale. `promptNumber` asks for a whole number.
@@ -40,17 +41,18 @@
 ## Hit points and states
 - `HpStrip`: large tabular figures (" / max" edits the maximum as the `hitPointsMax` override,
   merged with the other overrides; a player's edit of an active character goes to the DM), the
-  temporary hit points on the same line, then the resin `HpBar`. The band shakes with blood when hit
-  points go down and pulses in moss when they go up. With `solid` (wide layout) damage, amount and
-  healing are a compact block of solid buttons under the bar. In the narrow layout (phones) one
-  "± HP" button sits beside the bar and opens `HpAdjustSheet`: a signed amount (`−7` damages, `+5`
-  heals, Apply or Enter) and Damage, Heal and Temporary buttons that use the amount's size (1 when
-  empty); the sheet keeps the dice button's clearance at the bottom.
+  temporary hit points on the same line, then the `HpMeter` (`HpBar`). The current figure is a
+  `BigNumber`. The band shakes with blood when hit points go down and pulses in moss when they go
+  up. With `solid` (wide layout) damage, amount and healing are a compact block of solid buttons
+  under the bar. In the narrow layout (phones) one "± HP" button sits beside the bar and opens
+  `HpAdjustSheet`: a signed amount (`−7` damages, `+5` heals, Apply or Enter) and Damage, Heal and
+  Temporary buttons that use the amount's size (1 when empty); the sheet keeps the dice button's
+  clearance at the bottom.
 - Damage goes through the server, which says what it meant for the concentration. Healing from 0
-  clears the death saves. At 0 hit points `DeathSavesStrip` replaces the bar (success pips over as
-  many failure pips as the sheet's `deathSaveFailuresToDie`) and `DeathSaveBanner` asks for the
-  save. A roll of 10 or more is a success, a 1 two failures and a 20 brings the character back with
-  1 hit point.
+  clears the death saves. At 0 hit points `DeathSavesStrip` replaces the bar (success markers over
+  as many failure markers as the sheet's `deathSaveFailuresToDie`, `UseMarkers(tally: true)`) and
+  `DeathSaveBanner` asks for the save. A roll of 10 or more is a success, a 1 two failures and a 20
+  brings the character back with 1 hit point.
 - `combatStatesOf` joins the concentration (as a spell or as the plain condition), the conditions
   and the exhaustion with its level. `StatesSummary` shows them on one line, `ConditionsPanel` as
   chips in the Status tab; removing the concentration chip ends the spell. `showConditionPicker`

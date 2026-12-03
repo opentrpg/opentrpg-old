@@ -1,14 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
-import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/data/models.dart' show SpellDetail;
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../../ui/action_type.dart';
+import '../../../ui/rule_icons.dart';
 import '../../../ui/spell_category.dart';
 import '../../domain/spell_combat.dart';
 import '../../models.dart';
@@ -19,8 +21,6 @@ import 'spell_row_data.dart';
 import 'spell_row_facts.dart';
 import 'spell_row_rolls.dart';
 import 'slot_trigger_prompt.dart';
-
-import '../../../ui/rule_icons.dart';
 
 class SpellRow extends ConsumerStatefulWidget {
   const SpellRow({
@@ -37,7 +37,6 @@ class SpellRow extends ConsumerStatefulWidget {
   final CharacterSpell spell;
   final SpellDetail detail;
   final bool canEdit;
-
   final bool castable;
   final bool showRolls;
 
@@ -83,6 +82,7 @@ class _SpellRowState extends ConsumerState<SpellRow>
 
     return CombatActionRow(
       icon: schoolIcon(d.school) ?? AppIcons.spellbook,
+      iconColor: context.tokens.arcane,
       title: d.name,
       actionKind: d.castingTime == null ? null : timing.kind,
       actionLabel: d.castingTime == null ? null : timing.label,

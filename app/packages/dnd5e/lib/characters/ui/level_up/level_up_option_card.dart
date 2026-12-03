@@ -3,7 +3,7 @@ import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show optionTitleStyle;
 import 'package:opentrpg_core/core/theme/icons.dart';
-import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal;
 
@@ -38,11 +38,10 @@ class LevelUpOptionCard extends StatelessWidget {
     final structured = option.requirements.isNotEmpty;
     return Opacity(
       opacity: available ? 1 : 0.55,
-      child: RuneCard(
+      child: StyledCard(
         margin: const EdgeInsets.symmetric(vertical: 4),
         padding: const EdgeInsets.all(12),
-        color: selected ? tokens.ember.withValues(alpha: 0.16) : null,
-        borderColor: selected ? tokens.ember : null,
+        selected: selected,
         onTap: enabled ? onTap : null,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

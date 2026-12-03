@@ -18,7 +18,6 @@ export 'components.dart'
         controlTextStyle,
         RuneDivider,
         SectionHeader,
-        StoneCard,
         tonalAlpha,
         tonalButtonColors,
         tonalButtonStyle;
@@ -26,11 +25,9 @@ export 'contrast.dart';
 export 'icon_label.dart';
 export 'icons.dart';
 export 'palettes.dart';
-export 'resin.dart';
 export 'row_icon.dart';
 export 'stripe.dart';
 export 'style_widgets.dart';
-export 'textures.dart' show GrainBackground, GrainPainter, RuneCard;
 export 'tokens.dart';
 export 'typography.dart'
     show AppFontSet, AppFonts, AppTypography, BodyFont, BodyFontLabel, TitleFont, TitleFontLabel;

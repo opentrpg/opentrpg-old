@@ -74,7 +74,7 @@ void main() {
     testWidgets('inspiration shows its die and uses; Cutting Words spends one', (tester) async {
       final repo = panelsRepo(bardClasses, [bardJson()]);
       await pumpClassPanels(tester, characters: repo);
-      expect(find.textContaining('(level 9)'), findsOneWidget);
+      expect(find.textContaining('(LEVEL 9)'), findsOneWidget);
       expect(find.text('2 / 3 uses'), findsNWidgets(2));
       expect(find.byKey(const Key('song-of-rest-die')), findsOneWidget);
       await tapClassPanels(tester, 'cutting-words-use');

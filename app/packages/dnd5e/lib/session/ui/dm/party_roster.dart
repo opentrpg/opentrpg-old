@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 
 import '../../../catalog/data/models.dart' show Condition;
 import '../../../l10n/dnd5e_l10n.dart';
@@ -36,7 +36,7 @@ class PartyRoster extends StatelessWidget {
       );
     }
     final names = {for (final c in conditions) c.index: c.displayName};
-    return RuneCard(
+    return StyledCard(
       key: cardKey,
       margin: const EdgeInsets.symmetric(vertical: 4),
       child: Column(

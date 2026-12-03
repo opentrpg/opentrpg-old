@@ -7,6 +7,7 @@ import '../../../core/cache/stale_data.dart';
 import '../../../core/characters/models.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/style_background.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/detail_widgets.dart' show docksDiceButton;
 import '../../../core/ui/offline_widgets.dart';
@@ -182,9 +183,11 @@ class CharacterPageBodyState extends ConsumerState<CharacterPageBody>
       appBar: short ? null : AppBar(title: title, actions: actions, bottom: tabBar),
       floatingActionButton: docked ? null : dice,
       bottomNavigationBar: docked ? DiceDock(child: dice) : null,
-      body: OfflineBannerLayout(
-        scopes: [staleTree(CharactersRepository.characterPath(character.id))],
-        child: body,
+      body: StyleBackground(
+        child: OfflineBannerLayout(
+          scopes: [staleTree(CharactersRepository.characterPath(character.id))],
+          child: body,
+        ),
       ),
     );
   }

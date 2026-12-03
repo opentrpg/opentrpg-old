@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/reserved_gold.dart';
-import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
@@ -64,7 +64,7 @@ class _OwnInitiativeCardState extends ConsumerState<OwnInitiativeCard> {
     final bonus = combatant.initiativeBonus >= 0
         ? '+${combatant.initiativeBonus}'
         : '−${-combatant.initiativeBonus}';
-    return RuneCard(
+    return StyledCard(
       key: const Key('own-initiative-card'),
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
       padding: const EdgeInsets.all(12),

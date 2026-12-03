@@ -12,6 +12,7 @@ import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 
+import 'combat_fixtures.dart' show hpShown;
 import 'combat_resin_fixtures.dart';
 
 void main() {
@@ -33,7 +34,7 @@ void main() {
       await tester.tap(find.byKey(const Key('hp-minus')));
       await tester.pumpAndSettle();
       expect(repo.damageCalls, [5]);
-      expect(find.text('18 / 28'), findsOneWidget);
+      expect(hpShown(18, 28), findsOneWidget);
       expect(find.text('+ temp'), findsOneWidget);
 
       await openHpSheet(tester);
@@ -41,7 +42,7 @@ void main() {
       await tester.tap(find.byKey(const Key('hp-plus')));
       await tester.pumpAndSettle();
       expect(repo.combatPatches.last.hitPointsCurrent, 22);
-      expect(find.text('22 / 28'), findsOneWidget);
+      expect(hpShown(22, 28), findsOneWidget);
 
       await openHpSheet(tester);
       await tester.enterText(find.byKey(const Key('hp-amount')), '−7');
@@ -72,11 +73,17 @@ void main() {
         final bar = rect('hp-bar');
         expect(bar.top >= hp.bottom, isTrue);
         expect(bar.width, greaterThan(band.width / 2));
-        expect(rect('hp-bar-fill').width / bar.width, closeTo(20 / 28, 0.01));
-        expect(
-          find.descendant(of: find.byKey(const Key('hp-bar')), matching: find.byType(ResinSurface)),
-          findsOneWidget,
-        );
+        final meter =
+            tester
+                    .widget<CustomPaint>(
+                      find.descendant(
+                        of: find.byKey(const Key('hp-bar')),
+                        matching: find.byType(CustomPaint),
+                      ),
+                    )
+                    .painter!
+                as HpMeterPainter;
+        expect(meter.filled, HpMeter.filledBoxes(20, 28));
         expect(rect('hp-adjust').left >= bar.right, isTrue);
         expect(find.text('No states'), findsOneWidget);
         expect(
@@ -129,7 +136,7 @@ void main() {
       await tester.runAsync(resinLoadFonts);
       await resinPump(tester, scale: 1.3, theme: AppTheme.dark());
       expect(tester.takeException(), isNull);
-      for (final label in ['± HP', 'State', 'No states', '+3 temp', '20 / 28']) {
+      for (final label in ['± HP', 'State', 'No states', '+3 temp', ' / 28']) {
         final text = find.descendant(
           of: find.byKey(const Key('combat-status')),
           matching: find.text(label),

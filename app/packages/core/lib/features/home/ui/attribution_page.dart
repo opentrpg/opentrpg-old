@@ -26,7 +26,7 @@ class AttributionPage extends ConsumerWidget {
             for (final credit in credits) _RulesCredit(credit: credit),
           ],
           SectionHeader(l.attributionPageFonts),
-          RuneCard(
+          StyledCard(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,7 +85,7 @@ class _RulesCredit extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final serverText = credit.serverText;
     final text = serverText == null ? null : ref.watch(serverText).value;
-    return RuneCard(
+    return StyledCard(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

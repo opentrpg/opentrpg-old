@@ -31,6 +31,8 @@ void main() {
       ),
     );
 
+    await tester.tap(find.byKey(const Key('encounter-add')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('encounter-add-group')));
     await tester.pumpAndSettle();
 

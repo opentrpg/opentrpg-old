@@ -96,7 +96,7 @@ void main() {
       await tester.pumpAndSettle();
       final group = find.descendant(
         of: find.byKey(const Key('combat-attacks')),
-        matching: find.byType(RuneCard),
+        matching: find.byType(StyledCard),
       );
       expect(tester.getSize(group.first).height, lessThanOrEqualTo(260));
       final tops = {
@@ -112,14 +112,12 @@ void main() {
 
     testWidgets('the subtitle uses the Spanish names of the class and the race', (tester) async {
       await resinPumpFighter(tester);
-      expect(find.text('Fighter (level 3)'), findsOneWidget);
+      expect(find.text('FIGHTER (LEVEL 3)'), findsOneWidget);
       final subtitle = tester.widget<Text>(find.byKey(const Key('character-compact-subtitle')));
       expect(subtitle.data, 'Fighter 3 · Human');
     });
 
-    testWidgets('Detail does not repeat the name and the portrait has a resin ring', (
-      tester,
-    ) async {
+    testWidgets('Detail does not repeat the name and the portrait has a ring', (tester) async {
       await resinPump(tester);
       await tester.tap(find.byKey(const Key('tab-detail')));
       await tester.pumpAndSettle();
@@ -129,10 +127,10 @@ void main() {
       expect(find.byKey(const Key('character-edit')), findsOneWidget);
     });
 
-    testWidgets('the dice button is a resin die without a shadow', (tester) async {
+    testWidgets('the dice button is a flat die without a shadow', (tester) async {
       await resinPump(tester);
       final fab = find.byKey(const Key('dice-fab'));
-      expect(find.descendant(of: fab, matching: find.byType(ResinSurface)), findsOneWidget);
+      expect(find.descendant(of: fab, matching: find.byType(AppIcon)), findsOneWidget);
       expect(tester.widget<FloatingActionButton>(fab).elevation, 0);
     });
   });

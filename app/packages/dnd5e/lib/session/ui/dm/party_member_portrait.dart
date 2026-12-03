@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/files/authenticated_image.dart';
-import 'package:opentrpg_core/core/theme/resin.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../party_models.dart';
@@ -21,11 +20,13 @@ class PartyMemberPortrait extends StatelessWidget {
     return SizedBox(
       width: _size + 2 * _ring,
       height: _size + 2 * _ring,
-      child: ResinSurface(
+      child: DecoratedBox(
         key: Key('party-ring-${member.id}'),
-        shape: const CircleBorder(),
-        seed: 11,
-        glitter: 0.6,
+        decoration: ShapeDecoration(
+          shape: CircleBorder(
+            side: BorderSide(color: context.tokens.rune, width: _ring),
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(_ring),
           child: ClipOval(

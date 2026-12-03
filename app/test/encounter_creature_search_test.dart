@@ -54,6 +54,8 @@ void main() {
     });
     await pumpEncounter(tester, fakes: AppFakes(catalog: catalog));
 
+    await tester.tap(find.byKey(const Key('encounter-add')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('encounter-add-creature')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('creature-search')), 'ésqueleto');

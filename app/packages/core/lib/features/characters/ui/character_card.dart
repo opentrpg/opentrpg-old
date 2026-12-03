@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/characters/models.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/typography.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../l10n/core_l10n.dart';
 
@@ -43,7 +44,9 @@ class CharacterCard extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Expanded(child: Text(c.name, style: theme.textTheme.titleMedium)),
+                  Expanded(
+                    child: Text(c.name, style: AppTypography.name(theme.textTheme.titleMedium)),
+                  ),
                   if (c.ownerUserId == null) ...[
                     const SizedBox(width: 8),
                     Chip(

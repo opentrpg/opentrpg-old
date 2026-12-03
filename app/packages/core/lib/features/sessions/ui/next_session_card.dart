@@ -8,7 +8,7 @@ import '../../../core/characters/models.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
-import '../../../core/theme/textures.dart';
+import '../../../core/theme/styled_card.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
 import '../../../l10n/core_l10n.dart';
@@ -43,7 +43,7 @@ class NextSessionCard extends ConsumerWidget {
     final role = campaigns?.where((c) => c.id == s.campaignId).firstOrNull?.myRole;
     final confirmed = s.counts.yes;
 
-    return RuneCard(
+    return StyledCard(
       key: const Key('next-session-card'),
       margin: margin ?? const EdgeInsets.fromLTRB(16, 12, 16, 0),
       onTap: () => context.push(AppRoutes.session(s.campaignId, s.id)),

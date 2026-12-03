@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal;
 
@@ -26,7 +26,7 @@ class LevelUpNewFeatures extends StatelessWidget {
           child: Text(l.levelUpReviewNewFeatures, style: theme.textTheme.titleMedium),
         ),
         for (final feature in features)
-          RuneCard(
+          StyledCard(
             key: Key('levelup-new-feature-${feature.name}'),
             margin: const EdgeInsets.symmetric(vertical: 4),
             padding: const EdgeInsets.all(12),
@@ -70,10 +70,10 @@ class LevelUpReviewRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = context.tokens;
-    return RuneCard(
+    return StyledCard(
       margin: const EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
-      borderColor: error == null ? null : tokens.blood,
+      outline: error == null ? null : tokens.blood,
       child: Row(
         children: [
           Expanded(

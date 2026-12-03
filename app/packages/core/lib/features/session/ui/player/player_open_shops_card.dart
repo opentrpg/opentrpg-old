@@ -5,7 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/icons.dart';
-import '../../../../core/theme/textures.dart';
+import '../../../../core/theme/row_icon.dart';
+import '../../../../core/theme/styled_card.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../items/data/items_controllers.dart';
@@ -25,7 +26,7 @@ class PlayerOpenShopsCard extends ConsumerWidget {
       for (final s in shops.value ?? const [])
         if (s.isOpen) s,
     ];
-    return RuneCard(
+    return StyledCard(
       key: const Key('player-shops'),
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.all(12),
@@ -64,7 +65,7 @@ class PlayerOpenShopsCard extends ConsumerWidget {
               ListTile(
                 key: Key('player-shop-${shop.id}'),
                 contentPadding: EdgeInsets.zero,
-                leading: const AppIcon(AppIcons.treasure),
+                leading: const RowIcon(AppIcons.treasure),
                 title: Text(shop.name),
                 subtitle: shop.description == null || shop.description!.isEmpty
                     ? null

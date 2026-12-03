@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/systems/table_delivery.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/icons.dart';
-import '../../../../core/theme/textures.dart';
+import '../../../../core/theme/styled_card.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/arrow_text.dart';
 import '../../../../l10n/core_l10n.dart';
@@ -21,7 +21,7 @@ class DmSentCard extends ConsumerWidget {
     final strings = context.l10n;
     final theme = Theme.of(context);
     final deliveries = ref.watch(tableDeliveriesProvider(campaignId));
-    return RuneCard(
+    return StyledCard(
       key: const Key('dm-sent'),
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),

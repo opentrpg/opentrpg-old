@@ -10,7 +10,7 @@ import 'helpers/theme_helpers.dart';
 void main() {
   group('themes', () {
     for (final entry in {'claro': AppTheme.light(), 'oscuro': AppTheme.dark()}.entries) {
-      testWidgets('the ${entry.key} theme draws Card, RuneCard and FilledButton', (tester) async {
+      testWidgets('the ${entry.key} theme draws Card, StyledCard and FilledButton', (tester) async {
         var tapped = 0;
         await tester.pumpWidget(
           themed(
@@ -19,8 +19,8 @@ void main() {
               children: [
                 const Card(child: Text('Tarjeta')),
                 FilledButton(onPressed: () {}, child: const Text('Acción')),
-                RuneCard(onTap: () => tapped++, child: const Text('Pergamino')),
-                const StoneCard(child: Text('Piedra')),
+                StyledCard(onTap: () => tapped++, child: const Text('Pergamino')),
+                StyledCard(stripe: AppTokens.dark.oldGold, child: const Text('Piedra')),
                 const SectionHeader('Sección'),
                 const RuneDivider(),
               ],
@@ -31,7 +31,7 @@ void main() {
 
         expect(tester.takeException(), isNull);
         expect(find.byType(Card), findsOneWidget);
-        expect(find.byType(RuneCard), findsNWidgets(2));
+        expect(find.byType(StyledCard), findsNWidgets(2));
         expect(find.byType(FilledButton), findsOneWidget);
         expect(find.text('SECCIÓN'), findsOneWidget);
         expect(find.byType(RuneDivider), findsOneWidget);
@@ -57,32 +57,38 @@ void main() {
       }
     });
 
-    testWidgets('RuneCard and StoneCard paint stone and raised stone', (tester) async {
+    testWidgets('a selected StyledCard has an ember edge and an outline keeps its colour', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         themed(
           AppTheme.dark(),
-          const Column(
+          Column(
             children: [
-              RuneCard(child: Text('a')),
-              StoneCard(child: Text('b')),
+              const StyledCard(selected: true, child: Text('a')),
+              StyledCard(outline: AppTokens.dark.blood, child: const Text('b')),
             ],
           ),
         ),
       );
-      Color fillOf(String text) => tester
-          .widget<Material>(
-            find.ancestor(of: find.text(text), matching: find.byType(Material)).first,
-          )
-          .color!;
-      expect(fillOf('a'), AppTokens.dark.stone);
-      expect(fillOf('b'), AppTokens.dark.stoneRaised);
+      BorderSide sideOf(String text) =>
+          (tester
+                      .widget<Material>(
+                        find.ancestor(of: find.text(text), matching: find.byType(Material)).first,
+                      )
+                      .shape!
+                  as RoundedRectangleBorder)
+              .side;
+      expect(sideOf('a').color, AppTokens.dark.ember);
+      expect(sideOf('b').color, AppTokens.dark.blood);
     });
 
-    test('titles use Cinzel and the body Atkinson Hyperlegible Next', () {
+    test('Cinzel is kept for names; titles and the body use Atkinson Hyperlegible Next', () {
       final theme = AppTheme.light();
-      expect(theme.textTheme.titleLarge?.fontFamily, 'Cinzel');
-      expect(theme.textTheme.headlineMedium?.fontFamily, 'Cinzel');
+      expect(theme.textTheme.titleLarge?.fontFamily, 'AtkinsonHyperlegibleNext');
+      expect(theme.textTheme.headlineMedium?.fontFamily, 'AtkinsonHyperlegibleNext');
       expect(theme.textTheme.displayLarge?.fontFamily, 'Cinzel');
+      expect(AppTypography.name(theme.textTheme.titleMedium).fontFamily, 'Cinzel');
       expect(theme.textTheme.bodyMedium?.fontFamily, 'AtkinsonHyperlegibleNext');
       expect(theme.textTheme.labelLarge?.fontFamily, 'AtkinsonHyperlegibleNext');
       expect(theme.textTheme.bodyMedium?.fontVariations, [const FontVariation.weight(400)]);

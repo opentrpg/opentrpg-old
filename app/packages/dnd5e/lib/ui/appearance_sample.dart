@@ -43,7 +43,9 @@ class Dnd5eAppearanceSample extends ConsumerWidget {
                     key: const Key('appearance-preview-title'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium,
+                    style: theme.textTheme.titleMedium?.merge(
+                      AppearanceSampleScope.nameOf(context),
+                    ),
                   ),
                   Text(
                     strings.appearancePreviewClass,
@@ -86,17 +88,7 @@ class Dnd5eAppearanceSample extends ConsumerWidget {
       const SizedBox(width: 6),
       Text('27 / 31', style: theme.textTheme.titleMedium?.merge(numeric)),
       const SizedBox(width: 10),
-      Expanded(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(3),
-          child: LinearProgressIndicator(
-            value: 27 / 31,
-            minHeight: 6,
-            color: tokens.mossText,
-            backgroundColor: tokens.stoneRaised,
-          ),
-        ),
-      ),
+      const Expanded(child: HpMeter(current: 27, max: 31)),
     ],
   );
 

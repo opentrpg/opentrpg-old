@@ -124,6 +124,7 @@
   "encounterAddParty": "Sumar al grupo",
   "encounterAddCreature": "+ Monstruo",
   "encounterAddGroup": "+ Todo el grupo",
+  "encounterAddMenu": "Añadir al combate",
   "encounterShortcutShiftT": "Mayús+T",
   "encounterShortcutShiftI": "Mayús+I",
   "encounterHintGroupFight": "Combate",

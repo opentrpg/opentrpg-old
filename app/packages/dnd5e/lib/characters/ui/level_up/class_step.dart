@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
-import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 
 import '../../../catalog/ui/detail_widgets.dart' show NameWithOriginal, Paragraphs;
 import '../../../l10n/dnd5e_l10n.dart';
@@ -106,7 +106,7 @@ class LevelUpClassStep extends ConsumerWidget {
           )
         else
           for (final feature in features)
-            RuneCard(
+            StyledCard(
               key: Key('levelup-feature-${feature.index}'),
               margin: const EdgeInsets.symmetric(vertical: 4),
               padding: const EdgeInsets.symmetric(horizontal: 12),

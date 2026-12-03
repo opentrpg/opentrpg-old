@@ -7,6 +7,7 @@ import '../../../../core/auth/auth_state.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/components.dart';
+import '../../../../core/theme/typography.dart';
 import '../../../../core/ui/offline_widgets.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../content_packs/ui/campaign_content_packs_section.dart';
@@ -32,7 +33,7 @@ class CampaignSettingsSection extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text(campaign.name, style: theme.textTheme.headlineSmall),
+        Text(campaign.name, style: AppTypography.name(theme.textTheme.headlineSmall)),
         const SizedBox(height: 4),
         Text(
           l10n.campaignSettingsMeta(

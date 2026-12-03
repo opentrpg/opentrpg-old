@@ -121,7 +121,7 @@ void main() {
         );
         final card = find.descendant(
           of: find.byKey(const Key('long-group')),
-          matching: find.byType(RuneCard),
+          matching: find.byType(StyledCard),
         );
         expect(tester.getSize(card).height, lessThan(260));
         final text = tester.widget<Text>(find.byKey(const Key('long-feature')));

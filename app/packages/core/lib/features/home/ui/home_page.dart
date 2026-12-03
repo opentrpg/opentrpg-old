@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/brand.dart';
+import '../../../core/theme/style_background.dart';
 import '../../../core/cache/stale_data.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
@@ -31,17 +32,19 @@ class HomePage extends ConsumerWidget {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          OfflineBanner(
-            scopes: [
-              staleExact(CampaignsRepository.listPath),
-              staleTree(SessionsRepository.mySessionsPath),
-            ],
-          ),
-          const NextSessionCard(),
-          const Expanded(child: CampaignsPage()),
-        ],
+      body: StyleBackground(
+        child: Column(
+          children: [
+            OfflineBanner(
+              scopes: [
+                staleExact(CampaignsRepository.listPath),
+                staleTree(SessionsRepository.mySessionsPath),
+              ],
+            ),
+            const NextSessionCard(),
+            const Expanded(child: CampaignsPage()),
+          ],
+        ),
       ),
     );
   }

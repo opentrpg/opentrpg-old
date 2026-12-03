@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
@@ -47,6 +48,7 @@ class SpellSlotsSection extends ConsumerWidget {
       key: Key('$key-pips'),
       total: slot.max,
       filled: slot.max - slot.used,
+      color: context.tokens.arcane,
       semanticLabel: l.resourcesSlotsAvailable(label, slot.max - slot.used, slot.max),
       onTap: canEdit ? () => _spend(context, ref, level, slot) : null,
       onLongPress: canEdit ? () => _restore(context, ref, level, slot) : null,
@@ -73,6 +75,7 @@ class SpellSlotsSection extends ConsumerWidget {
         : CombatActionRow(
             key: Key(key),
             icon: AppIcons.blockUses,
+            iconColor: context.tokens.arcane,
             title: label,
             cost: '${slot.max - slot.used} / ${slot.max}',
             subtitle: subtitle,

@@ -101,14 +101,14 @@ class _InitiativeListState extends State<InitiativeList> {
     return SingleChildScrollView(
       key: const Key('initiative-list'),
       controller: _scroll,
-      padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
+      padding: const EdgeInsets.fromLTRB(8, 2, 8, 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final c in widget.combatants)
             Padding(
               key: c.id == active ? _activeKey : ValueKey(c.id),
-              padding: const EdgeInsets.only(bottom: 4),
+              padding: const EdgeInsets.only(bottom: 2),
               child: CombatantRow(
                 combatant: c,
                 active: c.id == active,

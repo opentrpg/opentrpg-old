@@ -519,6 +519,9 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterAddGroup => '+ Todo el grupo';
 
   @override
+  String get encounterAddMenu => 'Añadir al combate';
+
+  @override
   String get encounterShortcutShiftT => 'Mayús+T';
 
   @override

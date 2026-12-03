@@ -104,6 +104,9 @@ abstract final class AppTypography {
     );
   }
 
+  static TextStyle name([TextStyle? base]) =>
+      (base ?? const TextStyle()).merge(title(weight: base?.fontWeight ?? FontWeight.w700));
+
   static TextTheme textTheme(AppTokens t, [AppFontSet fonts = AppFontSet.standard]) {
     TextStyle heading(Color color, [FontWeight weight = FontWeight.w700]) =>
         title(weight: weight, color: color, fonts: fonts);
@@ -114,12 +117,12 @@ abstract final class AppTypography {
       displayLarge: heading(t.bone, FontWeight.w400),
       displayMedium: heading(t.bone, FontWeight.w400),
       displaySmall: heading(t.bone, FontWeight.w400),
-      headlineLarge: heading(t.bone),
-      headlineMedium: heading(t.bone),
-      headlineSmall: heading(t.bone),
-      titleLarge: heading(t.bone),
-      titleMedium: heading(t.bone),
-      titleSmall: heading(t.bone),
+      headlineLarge: body(t.bone, FontWeight.w700),
+      headlineMedium: body(t.bone, FontWeight.w700),
+      headlineSmall: body(t.bone, FontWeight.w700),
+      titleLarge: body(t.bone, FontWeight.w700),
+      titleMedium: body(t.bone, FontWeight.w700),
+      titleSmall: body(t.bone, FontWeight.w700),
       bodyLarge: body(t.bone),
       bodyMedium: body(t.bone),
       bodySmall: body(t.boneMuted),

@@ -1,11 +1,11 @@
 # D&D 5e module: session widgets
 
 ## Party roster (DM table)
-- One row per active character: selection checkbox for the party actions, portrait in a resin
+- One row per active character: selection checkbox for the party actions, portrait in a `rune`
   ring, name and classes, a thin hit point bar and the hit points in tabular figures. Tapping
   the row opens the DM sheet.
-- The bar paints current hit points in resin, or in `blood` at 25 % of the maximum or less
-  (`HpBar.isLow`), then temporary hit points in the arcane colour over the missing track.
+- The bar is an `HpMeter`: current hit points in `moss`, or in `blood` at 25 % of the maximum or
+  less (`HpBar.isLow`), then temporary hit points in the arcane colour.
 - The stats line wraps below the hit points when the row is too narrow (phones).
 - Player characters come first. NPCs (no owner) stay behind the "NPCs (n)" link at the right of
   the header, which opens them in a second roster below; their rows select like any other.

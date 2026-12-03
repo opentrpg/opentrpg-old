@@ -72,7 +72,7 @@ class PartyMemberRow extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           m.name,
-                          style: theme.textTheme.titleMedium,
+                          style: AppTypography.name(theme.textTheme.titleMedium),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),

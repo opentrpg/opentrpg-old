@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_style.dart';
 import 'contrast.dart';
-import 'textures.dart';
 import 'tokens.dart';
 import 'typography.dart';
 
@@ -45,40 +44,21 @@ TextStyle optionTitleStyle(BuildContext context) {
   );
 }
 
-class StoneCard extends StatelessWidget {
-  const StoneCard({super.key, required this.child, this.margin, this.padding, this.onTap});
-
-  final Widget child;
-  final EdgeInsetsGeometry? margin;
-  final EdgeInsetsGeometry? padding;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    return RuneCard(
-      color: tokens.stoneRaised,
-      borderColor: tokens.rune,
-      margin: margin,
-      padding: padding,
-      onTap: onTap,
-      child: child,
-    );
-  }
-}
-
 class SectionHeader extends StatelessWidget {
   const SectionHeader(
     this.title, {
     super.key,
     this.padding = const EdgeInsets.fromLTRB(16, 20, 16, 8),
     this.trailing,
+    this.leading,
   });
 
   final String title;
   final EdgeInsetsGeometry padding;
 
   final Widget? trailing;
+
+  final Widget? leading;
 
   static TextStyle styleOf(BuildContext context) {
     final tokens = context.tokens;
@@ -103,6 +83,7 @@ class SectionHeader extends StatelessWidget {
       padding: padding,
       child: Row(
         children: [
+          if (leading != null) ...[leading!, const SizedBox(width: 8)],
           Expanded(
             child: Text(
               smallCaps ? title.toUpperCase() : title,

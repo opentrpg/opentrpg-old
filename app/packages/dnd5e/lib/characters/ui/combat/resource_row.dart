@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
-import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/ui/catalog_detail_links.dart';

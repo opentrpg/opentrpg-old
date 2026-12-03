@@ -86,7 +86,7 @@ void main() {
       expect(app.theme!.extension<AppTokens>(), same(AppPalette.graphite.light));
       expect(app.darkTheme!.extension<AppTokens>(), same(AppPalette.graphite.dark));
       expect(app.darkTheme!.colorScheme.primary, AppPalette.graphite.dark.ember);
-      expect(app.darkTheme!.textTheme.titleLarge!.fontFamily, 'Cinzel');
+      expect(app.darkTheme!.textTheme.displayLarge!.fontFamily, 'Cinzel');
       expect(app.darkTheme!.textTheme.bodyMedium!.fontFamily, 'AtkinsonHyperlegibleNext');
       expect(app.theme!.textTheme.labelLarge!.fontFamily, 'AtkinsonHyperlegibleNext');
       expect(
@@ -115,8 +115,8 @@ void main() {
 
       final context = tester.element(find.byKey(const Key('home-page')));
       expect(context.tokens, same(AppPalette.forest.dark));
-      expect(Theme.of(context).textTheme.titleLarge!.fontFamily, 'IMFellEnglish');
-      expect(Theme.of(context).textTheme.titleLarge!.fontWeight, FontWeight.w400);
+      expect(Theme.of(context).textTheme.displayLarge!.fontFamily, 'IMFellEnglish');
+      expect(AppTypography.name().fontWeight, FontWeight.w400);
       expect(prefs.getString(paletteKey), 'forest');
     });
   });

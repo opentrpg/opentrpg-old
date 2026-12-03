@@ -85,10 +85,10 @@ Rules for anyone changing this repository. How a change reaches `master` is in
 - "Resin dice" identity: six palettes with dark and light variants
   (`app/packages/core/lib/core/theme/palettes.dart`, measured contrast checked by a test; Nebula by
   default, Onyx the sober one); damage, healing, magic and pending keep the same colour in every
-  palette; Cinzel for titles and Atkinson Hyperlegible Next for text by default. The user picks
-  mode (System by default), palette and fonts in Personalization. No colour outside the tokens;
-  gold only for what awaits a decision or the turn (`ReservedGold`); class colours only on the
-  class stripe and icon.
+  palette; Cinzel for campaign and character names and Atkinson Hyperlegible Next for text by
+  default. The user picks mode (System by default), palette and fonts in Personalization. No
+  colour outside the tokens; gold only for what awaits a decision or the turn (`ReservedGold`);
+  class colours only on the class stripe and icon.
 - Bundled fonts and icons: Almendra, Cinzel and IM Fell English (titles), Source Sans 3,
   Atkinson Hyperlegible Next and Lora (text), all SIL OFL with their license notice in
   `app/assets/licenses/`, and the project's **own** icons in `app/assets/icons/` (project license).

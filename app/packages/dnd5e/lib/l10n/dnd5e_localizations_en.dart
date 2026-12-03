@@ -509,6 +509,9 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get encounterAddGroup => '+ Whole party';
 
   @override
+  String get encounterAddMenu => 'Add to the fight';
+
+  @override
   String get encounterShortcutShiftT => 'Shift+T';
 
   @override

@@ -6,6 +6,7 @@ import '../../../core/realtime/realtime_status_icon.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/theme/typography.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../desktop/data/desktop_workspace.dart';
 import '../domain/campaign_models.dart';
@@ -41,7 +42,9 @@ PreferredSizeWidget buildCampaignAppBar(
       : campaignRoleTitle(role, ref.watchGm(context, campaignId), l10n);
   final theme = Theme.of(context);
   final tokens = context.tokens;
-  final nameStyle = theme.textTheme.titleMedium!.copyWith(color: tokens.bone, height: 1.2);
+  final nameStyle = AppTypography.name(
+    theme.textTheme.titleMedium!.copyWith(color: tokens.bone, height: 1.2),
+  );
   final subtitleStyle = theme.textTheme.labelMedium!.copyWith(color: tokens.boneMuted);
   final height = CampaignTitle.heightFor(
     context,

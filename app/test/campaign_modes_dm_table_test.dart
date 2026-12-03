@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/theme/hp_meter.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_dnd5e/session/party_models.dart';
 
@@ -19,7 +20,7 @@ void main() {
       );
 
       expect(find.text('HP 20 / 28 (+3 temp.)'), findsOneWidget);
-      expect(find.byKey(const Key('party-temp-bar-ch1')), findsOneWidget);
+      expect(tester.widget<HpMeter>(find.byKey(const Key('party-hp-bar-ch1'))).temporary, 3);
       expect(find.byKey(const Key('party-condition-ch1-poisoned')), findsOneWidget);
       expect(find.text('Envenenado'), findsOneWidget);
       expect(find.byKey(const Key('party-concentration-ch1')), findsOneWidget);
@@ -45,10 +46,11 @@ void main() {
       );
 
       expect(find.byKey(const Key('party-ring-ch1')), findsOneWidget);
-      expect(find.byKey(const Key('party-hp-low-ch1')), findsNothing);
-      expect(tester.getSize(find.byKey(const Key('party-hp-fill-ch1'))).height, 6);
-      expect(find.byKey(const Key('party-hp-low-ch2')), findsOneWidget);
       final tokens = tester.element(find.byKey(const Key('party-roster'))).tokens;
+      HpMeter meter(String id) => tester.widget<HpMeter>(find.byKey(Key('party-hp-bar-$id')));
+      expect(meter('ch1').color, tokens.moss);
+      expect(tester.getSize(find.byKey(const Key('party-hp-bar-ch1'))).height, 6);
+      expect(meter('ch2').color, tokens.blood);
       Color? colorOf(String key) => tester.widget<Text>(find.byKey(Key(key))).style?.color;
       expect(colorOf('party-hp-ch2'), tokens.bloodText);
       expect(colorOf('party-hp-ch1'), isNot(tokens.bloodText));

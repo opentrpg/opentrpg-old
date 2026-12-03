@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import 'motion_settings.dart';
 
-const pageTransitionDuration = Duration(milliseconds: 220);
+const pageTransitionDuration = Duration(milliseconds: 200);
 
 const pageTransitionOffset = 12.0;
 

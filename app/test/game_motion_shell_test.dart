@@ -39,27 +39,28 @@ void main() {
       expect(find.byType(PulseSeal), findsOneWidget);
     });
 
-    testWidgets('the campaign pages carry grain and the General cards carry glyphs', (
-      tester,
-    ) async {
-      await pumpRealApp(tester, location: '/campaigns/c1/general');
+    testWidgets(
+      'the campaign pages carry the style background and the General cards carry glyphs',
+      (tester) async {
+        await pumpRealApp(tester, location: '/campaigns/c1/general');
 
-      expect(find.byType(GrainBackground), findsOneWidget);
-      for (final section in CampaignSection.values) {
-        if (section == CampaignSection.characters) continue;
-        final card = find.byKey(Key('general-${section.path}'));
-        expect(card, findsOneWidget, reason: section.path);
-        final icon = find.descendant(of: card, matching: find.byType(AppIcon));
-        expect(icon, findsOneWidget, reason: section.path);
-        expect(tester.widget<AppIcon>(icon).icon, section.icon);
-        expect(find.descendant(of: card, matching: find.byType(Icon)), findsNothing);
-        expect(tester.widget(card), isA<RuneCard>(), reason: section.path);
-      }
-      expect(
-        find.descendant(of: find.byKey(const Key('nav-general')), matching: find.byType(AppIcon)),
-        findsOneWidget,
-      );
-    });
+        expect(find.byType(StyleBackground), findsOneWidget);
+        for (final section in CampaignSection.values) {
+          if (section == CampaignSection.characters) continue;
+          final card = find.byKey(Key('general-${section.path}'));
+          expect(card, findsOneWidget, reason: section.path);
+          final icon = find.descendant(of: card, matching: find.byType(AppIcon));
+          expect(icon, findsOneWidget, reason: section.path);
+          expect(tester.widget<AppIcon>(icon).icon, section.icon);
+          expect(find.descendant(of: card, matching: find.byType(Icon)), findsNothing);
+          expect(tester.widget(card), isA<StyledCard>(), reason: section.path);
+        }
+        expect(
+          find.descendant(of: find.byKey(const Key('nav-general')), matching: find.byType(AppIcon)),
+          findsOneWidget,
+        );
+      },
+    );
 
     testWidgets('the new message notice carries the seal', (tester) async {
       final (fakes: _, characters: _, :hub) = await motionPumpPlayer(

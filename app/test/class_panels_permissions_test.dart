@@ -31,8 +31,8 @@ void main() {
         find.descendant(of: panel, matching: find.byType(AppIcon)).first,
       );
       expect(icon.color, accent);
-      final card = tester.widget<RuneCard>(
-        find.descendant(of: panel, matching: find.byType(RuneCard)).first,
+      final card = tester.widget<StyledCard>(
+        find.descendant(of: panel, matching: find.byType(StyledCard)).first,
       );
       expect(card.stripe, accent);
 

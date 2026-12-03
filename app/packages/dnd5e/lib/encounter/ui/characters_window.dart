@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
-import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/empty_state.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
@@ -80,13 +80,9 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
+    return SectionHeader(
+      context.l5e.charactersWindowHeading(title, count),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-      child: Text(
-        context.l5e.charactersWindowHeading(title, count),
-        style: theme.textTheme.labelLarge?.copyWith(color: context.tokens.boneMuted),
-      ),
     );
   }
 }

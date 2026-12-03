@@ -44,7 +44,7 @@ class AppearancePage extends ConsumerWidget {
           ),
         ],
       ),
-      body: GrainBackground(
+      body: StyleBackground(
         child: Material(
           type: MaterialType.transparency,
           child: Column(

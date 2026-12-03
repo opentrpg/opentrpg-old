@@ -101,7 +101,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final body = theme.textTheme.bodyLarge!.fontFamily;
-      expect(body, isNot(theme.textTheme.titleMedium!.fontFamily));
+      expect(body, isNot(theme.textTheme.displayLarge!.fontFamily));
       for (final key in ['compendium-source', 'filter-spell-level', 'filter-spell-class']) {
         final selected = find.descendant(of: find.byKey(Key(key)), matching: find.byType(Text));
         final style = DefaultTextStyle.of(tester.element(selected.first)).style;

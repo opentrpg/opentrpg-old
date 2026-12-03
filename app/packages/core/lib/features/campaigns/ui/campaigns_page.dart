@@ -64,6 +64,7 @@ class CampaignsPage extends ConsumerWidget {
         (ref.watch(myInvitationsControllerProvider).value?.isEmpty ?? true);
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       floatingActionButton: empty
           ? null
           : OfflineAwareFab(

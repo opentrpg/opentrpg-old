@@ -7,7 +7,7 @@
   changed (a realtime event, a resolved rest request). Views of a game system that derive from
   the characters (the party of the DM table) watch it, so the core refreshes them without
   knowing them.
-- A portrait ring uses the resin surface. Owner and DM can change the portrait.
+- A portrait ring is a 2 px `rune` circle. Owner and DM can change the portrait.
 - `CharacterPermissions`: the DM edits in any state; the owner edits in Draft or sends a request.
   Without the campaign loaded the user counts as a plain player.
 - Heights and weights are free data without mechanical effect. They are stored in inches and

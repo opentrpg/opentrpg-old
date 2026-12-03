@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
-import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal;
 
@@ -42,10 +42,10 @@ class EquipmentOptionCard extends StatelessWidget {
             foldForSearch(equipmentItemName(only)) == foldForSearch(title)
         ? only
         : null;
-    return RuneCard(
+    return StyledCard(
       margin: const EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.all(12),
-      borderColor: selected ? tokens.ember : null,
+      selected: selected,
       onTap: onTap,
       child: Row(
         crossAxisAlignment: single != null ? CrossAxisAlignment.center : CrossAxisAlignment.start,

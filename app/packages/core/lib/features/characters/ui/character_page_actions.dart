@@ -6,6 +6,7 @@ import '../../../core/characters/models.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/game_system_ui.dart';
+import '../../../core/theme/typography.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
@@ -74,6 +75,7 @@ Widget buildCharacterTitle(BuildContext context, GameSystemUi system, CharacterD
       Text(
         character.name,
         key: const Key('character-title'),
+        style: AppTypography.name(),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),

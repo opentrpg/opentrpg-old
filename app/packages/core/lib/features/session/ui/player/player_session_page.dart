@@ -8,6 +8,7 @@ import '../../../../core/network/api_error.dart';
 import '../../../../core/systems/system_registry.dart';
 import '../../../../core/systems/system_ui_types.dart' show characterOptionLabel;
 import '../../../../core/theme/components.dart';
+import '../../../../core/theme/typography.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../campaigns/data/campaigns_controller.dart';
 import '../../../characters/data/characters_controller.dart';
@@ -104,7 +105,7 @@ class _PlayerSessionPageState extends ConsumerState<PlayerSessionPage> {
                             )
                           : Text(
                               selected.name,
-                              style: theme.textTheme.titleMedium,
+                              style: AppTypography.name(theme.textTheme.titleMedium),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),

@@ -7,7 +7,7 @@ import '../../../core/network/api_error.dart';
 import '../../../core/realtime/connection_banner.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_registry.dart';
-import '../../../core/theme/textures.dart';
+import '../../../core/theme/style_background.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/campaign_sounds.dart';
@@ -111,7 +111,7 @@ class _CampaignShellState extends ConsumerState<CampaignShell>
           role: role,
           onHome: _goHome,
         ),
-        body: GrainBackground(
+        body: StyleBackground(
           child: Column(
             children: [
               ConnectionBanner(campaignId: campaignId),

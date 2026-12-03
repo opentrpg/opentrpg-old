@@ -62,6 +62,11 @@
   bottom island and follows the window when it grows. A height the DM drags by hand is kept
   (`fixedHeight`). Its list scrolls the active turn into view when the turn moves, when the order
   changes (rolls, typed initiatives) and when the panel changes height.
+- On the wide table the fight controls of the initiative are an `InitiativeToolbar` of two 36 px
+  rows: previous turn, the turn pill and next turn; then the attitude filter (`dense`), roll
+  initiative and end combat as icon buttons with tooltips, and an add menu (monster, whole party).
+  Rows have 4 px padding with the hit point bar under the name, so seven rows fit at 1600x900
+  (a test keeps the controls within 140 px). The phone layout keeps the full buttons.
 - Every window remembers, on this device and for the campaign, where it floats, its size,
   whether it was open and whether it was docked (`table.<campaign>.window.<tool>`), and the side
   panel widths and order (`table.<campaign>.dock`). A bad value is dropped. A stored layout

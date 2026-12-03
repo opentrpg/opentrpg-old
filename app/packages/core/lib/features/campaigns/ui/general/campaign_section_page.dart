@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/cache/stale_data.dart';
 import '../../../../core/network/api_error.dart';
 import '../../../../core/theme/icons.dart';
+import '../../../../core/theme/style_background.dart';
 import '../../../../core/ui/adaptive_scaffold.dart';
 import '../../../../core/ui/offline_widgets.dart';
 import '../../../../l10n/core_l10n.dart';
@@ -79,29 +80,31 @@ class CampaignSectionPage extends ConsumerWidget {
     return Scaffold(
       key: Key('section-${section.path}'),
       appBar: AppBar(title: Text(section.labelIn(context.l10n))),
-      body: OfflineBannerLayout(
-        scopes: [staleTree(CampaignsRepository.campaignPath(campaignId))],
-        child: detail.when(
-          skipLoadingOnReload: true,
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(describeCampaignError(error), textAlign: TextAlign.center),
-                  const SizedBox(height: 12),
-                  FilledButton.icon(
-                    onPressed: () => ref.invalidate(campaignDetailControllerProvider(campaignId)),
-                    icon: const Icon(Icons.refresh),
-                    label: Text(context.l10n.campaignSectionRetry),
-                  ),
-                ],
+      body: StyleBackground(
+        child: OfflineBannerLayout(
+          scopes: [staleTree(CampaignsRepository.campaignPath(campaignId))],
+          child: detail.when(
+            skipLoadingOnReload: true,
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, _) => Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(describeCampaignError(error), textAlign: TextAlign.center),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: () => ref.invalidate(campaignDetailControllerProvider(campaignId)),
+                      icon: const Icon(Icons.refresh),
+                      label: Text(context.l10n.campaignSectionRetry),
+                    ),
+                  ],
+                ),
               ),
             ),
+            data: (campaign) => _content(context, section, campaign),
           ),
-          data: (campaign) => _content(context, section, campaign),
         ),
       ),
     );

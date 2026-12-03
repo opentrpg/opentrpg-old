@@ -8,7 +8,7 @@ import '../../../../core/motion/rest_celebration.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/systems/game_system_ui.dart';
 import '../../../../core/systems/system_registry.dart';
-import '../../../../core/theme/textures.dart';
+import '../../../../core/theme/styled_card.dart';
 import '../../../../core/theme/icons.dart';
 import '../../../../core/theme/reserved_gold.dart';
 import '../../../../core/theme/tokens.dart';
@@ -137,9 +137,9 @@ class DmPendingApprovalsCard extends ConsumerWidget {
 
     return ReservedGold(
       reason: GoldReason.pending,
-      child: RuneCard(
+      child: StyledCard(
         key: const Key('dm-pending'),
-        borderColor: tokens.oldGold,
+        stripe: tokens.oldGold,
         margin: const EdgeInsets.symmetric(vertical: 6),
         padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
         child: Column(

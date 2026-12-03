@@ -33,7 +33,7 @@ void main() {
     );
     expect(characters.bottom, lessThan(tester.getRect(find.byKey(const Key('island-tools'))).top));
 
-    expect(find.text('Players · 1'), findsOneWidget);
+    expect(find.text('PLAYERS · 1'), findsOneWidget);
     expect(find.text('NPC · 1'), findsOneWidget);
     expect(find.byKey(const Key('characters-window-fighting-ch1')), findsOneWidget);
     await tester.tap(find.byKey(const Key('characters-window-add-ch2')));

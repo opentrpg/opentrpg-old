@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/big_number.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
@@ -47,11 +48,6 @@ class HpStripBody extends StatelessWidget {
     final tokens = context.tokens;
     final down = c.hitPointsCurrent == 0;
     final low = fraction <= .25;
-    final figures = numericStyle(theme.textTheme.headlineMedium)?.copyWith(
-      color: low ? tokens.bloodText : tokens.bone,
-      fontWeight: FontWeight.w700,
-      height: 1.1,
-    );
     final muted = numericStyle(theme.textTheme.titleMedium)?.copyWith(color: tokens.boneMuted);
     final temp = c.temporaryHitPoints;
     return Column(
@@ -61,31 +57,27 @@ class HpStripBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(right: 6),
-              child: Text(
-                l.vitalsHpShort,
-                style: theme.textTheme.labelLarge?.copyWith(color: tokens.boneMuted),
+            Semantics(
+              label: l.vitalsHpSemantics(c.hitPointsCurrent, max),
+              excludeSemantics: true,
+              child: BigNumber(
+                '${c.hitPointsCurrent}',
+                key: const Key('combat-hp'),
+                color: low ? tokens.bloodText : null,
               ),
             ),
             KeyedSubtree(
               key: const Key('hp-max-edit'),
               child: Text.rich(
                 TextSpan(
-                  children: [
-                    TextSpan(text: '${c.hitPointsCurrent}'),
-                    TextSpan(
-                      text: ' / $max',
-                      recognizer: canEdit ? maxTap : null,
-                      mouseCursor: canEdit ? SystemMouseCursors.click : null,
-                    ),
-                  ],
+                  text: ' / $max',
+                  recognizer: canEdit ? maxTap : null,
+                  mouseCursor: canEdit ? SystemMouseCursors.click : null,
                 ),
-                key: const Key('combat-hp'),
-                style: figures,
-                semanticsLabel: l.vitalsHpSemantics(c.hitPointsCurrent, max),
+                style: muted,
               ),
             ),
+            Text(' ${l.vitalsHpShort}', style: muted),
             OverrideMark(character: c, field: hitPointsMaxField),
             const SizedBox(width: 4),
             if (temp > 0 || canEdit)

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/big_number.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 
@@ -21,20 +22,18 @@ class HitPointsFigure extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
       children: [
-        Text(
-          '${c.hitPointsCurrent}',
-          key: Key('sheet-hp-${c.id}'),
-          style: theme.textTheme.headlineMedium
-              ?.merge(AppTypography.numeric)
-              .copyWith(color: low ? tokens.bloodText : null, fontWeight: FontWeight.w700),
+        Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: BigNumber(
+              '${c.hitPointsCurrent}',
+              key: Key('sheet-hp-${c.id}'),
+              unit: context.l5e.combatantHpOutOf(c.hitPointsMax),
+              color: low ? tokens.bloodText : null,
+            ),
+          ),
         ),
-        Text(
-          ' ${context.l5e.combatantHpOutOf(c.hitPointsMax)}',
-          style: theme.textTheme.titleSmall
-              ?.merge(AppTypography.numeric)
-              .copyWith(color: tokens.boneMuted),
-        ),
-        const Spacer(),
         if (c.temporaryHitPoints > 0)
           Text(
             context.l5e.combatantTemporaryFigure(c.temporaryHitPoints),

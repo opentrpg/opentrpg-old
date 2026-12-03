@@ -837,6 +837,12 @@ abstract class Dnd5eLocalizations {
   /// **'+ Whole party'**
   String get encounterAddGroup;
 
+  /// No description provided for @encounterAddMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the fight'**
+  String get encounterAddMenu;
+
   /// No description provided for @encounterShortcutShiftT.
   ///
   /// In en, this message translates to:

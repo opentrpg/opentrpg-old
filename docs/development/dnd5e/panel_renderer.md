@@ -110,9 +110,11 @@ reads no providers. `PanelView(rows:, panel:)` draws one widget per kind with ke
   `end: true` and ends the concentration, as it ends `state` effects.
 
 ## Look
-Blocks only compose three style pieces, so a visual style swaps them in one place: the use box (`Pip` in
-`pip.dart` with `PipPainter`, a box crossed out when spent; `PipRow` lays them out), the block frame
-(`PanelFrame` in `panel/panel_frame.dart`) and the active stripe (`PanelStripe` in `panel/panel_stripe.dart`).
+Blocks draw nothing of their own; they compose the shared styled widgets, so the visual style
+(Notebook or Signage) reaches them without panel code: the use boxes are `UseMarkers` laid out by
+`PipRow` (48 dp tap target), the block row is `PanelFrame` (`panel/panel_frame.dart`, an adapter
+over `CombatActionRow` with its `RowIcon`) and the active stripe is `PanelStripe`
+(`panel/panel_stripe.dart`, a `StyledCard` with `stripe:`, gold under `ReservedGold` or arcane).
 
 ## Host (`panel_host/`)
 - `combat.panels[]` is parsed in `CombatSummary` (`models/combat_panels.dart`). A malformed element

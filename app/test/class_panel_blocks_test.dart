@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_json.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_rows.dart';
-import 'package:opentrpg_dnd5e/characters/ui/combat/pip.dart';
+import 'package:opentrpg_core/core/theme/use_markers.dart';
 
 import 'class_panel_blocks_fixtures.dart';
 
@@ -57,8 +57,18 @@ void main() {
     final restored = await pumpBlocks(tester, [
       {'id': 'vow', 'kind': 'boxes', 'label': 'Vow', 'resource': 'vow', 'uses': blocksUses(3, 1)},
     ], runner);
-    expect(find.byType(Pip), findsNWidgets(3));
-    expect(tester.widgetList<Pip>(find.byType(Pip)).where((p) => !p.filled), hasLength(1));
+    final markers = tester
+        .widgetList<CustomPaint>(
+          find.descendant(
+            of: find.byKey(const Key('vow-boxes')),
+            matching: find.byType(CustomPaint),
+          ),
+        )
+        .map((p) => p.painter)
+        .whereType<UseMarkerPainter>();
+    expect(markers, hasLength(3));
+    expect(markers.where((m) => m.spent), hasLength(1));
+    expect(tester.getSize(find.byKey(const Key('vow-boxes'))).height, greaterThanOrEqualTo(48));
     expect(find.text('Short rest'), findsOneWidget);
     await tester.tap(find.byKey(const Key('vow-boxes')));
     expect(runner.calls.single.row.id, 'vow');

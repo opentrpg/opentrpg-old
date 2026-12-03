@@ -9,6 +9,7 @@ import '../../l10n/dnd5e_l10n.dart';
 import '../encounter_models.dart';
 import 'attitude_controls.dart';
 import 'initiative_panel.dart';
+import 'initiative_toolbar.dart';
 
 final encounterAddButtonStyle = OutlinedButton.styleFrom(
   minimumSize: const Size(0, 40),
@@ -19,7 +20,8 @@ class InitiativeColumn extends StatelessWidget {
   const InitiativeColumn({
     super.key,
     required this.titled,
-    required this.turns,
+    required this.onPrevious,
+    required this.onNext,
     required this.encounter,
     required this.visible,
     required this.selected,
@@ -36,7 +38,8 @@ class InitiativeColumn extends StatelessWidget {
 
   final bool titled;
 
-  final Widget? turns;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
   final Encounter encounter;
   final List<Combatant> visible;
   final Set<String> selected;
@@ -53,6 +56,7 @@ class InitiativeColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l5e;
+    final compact = !titled && !encounter.isEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -62,9 +66,20 @@ class InitiativeColumn extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           )
         else
-          const SizedBox(height: 12),
-        ?turns,
-        if (!encounter.isEmpty) ...[
+          const SizedBox(height: 4),
+        if (compact)
+          InitiativeToolbar(
+            encounter: encounter,
+            filter: filter,
+            onFilter: onFilter,
+            onPrevious: onPrevious,
+            onNext: onNext,
+            onRoll: onRoll,
+            onEnd: onEnd,
+            onAddCreature: onAddCreature,
+            onAddGroup: onAddGroup,
+          )
+        else if (!encounter.isEmpty) ...[
           OfflineAware(
             builder: (context, canWrite) => Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
@@ -139,37 +154,43 @@ class InitiativeColumn extends StatelessWidget {
                   onEditInitiative: onEditInitiative,
                 ),
         ),
-        const Divider(height: 1),
-        OfflineAware(
-          builder: (context, canWrite) => Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    key: const Key('encounter-add-creature'),
-                    onPressed: canWrite ? onAddCreature : null,
-                    style: encounterAddButtonStyle,
-                    child: Text(
-                      l.encounterAddCreature,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+        if (!compact) ...[
+          const Divider(height: 1),
+          OfflineAware(
+            builder: (context, canWrite) => Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const Key('encounter-add-creature'),
+                      onPressed: canWrite ? onAddCreature : null,
+                      style: encounterAddButtonStyle,
+                      child: Text(
+                        l.encounterAddCreature,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton(
-                    key: const Key('encounter-add-group'),
-                    onPressed: canWrite ? onAddGroup : null,
-                    style: encounterAddButtonStyle,
-                    child: Text(l.encounterAddGroup, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const Key('encounter-add-group'),
+                      onPressed: canWrite ? onAddGroup : null,
+                      style: encounterAddButtonStyle,
+                      child: Text(
+                        l.encounterAddGroup,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
+        ],
       ],
     );
   }

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
-import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/arrow_text.dart';
 
@@ -37,12 +37,11 @@ class LevelUpClassCard extends ConsumerWidget {
         : l.levelUpClassLevels(option.currentLevel, option.currentLevel + 1);
     return Opacity(
       opacity: option.allowed ? 1 : 0.55,
-      child: RuneCard(
+      child: StyledCard(
         key: Key('levelup-class-${option.classIndex}'),
         margin: const EdgeInsets.symmetric(vertical: 4),
         padding: const EdgeInsets.all(12),
-        color: selected ? tokens.ember.withValues(alpha: 0.16) : null,
-        borderColor: selected ? tokens.ember : null,
+        selected: selected,
         onTap: option.allowed ? onTap : null,
         child: Row(
           children: [

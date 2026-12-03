@@ -12,26 +12,15 @@ import 'helpers/fakes.dart' show dnd5eSystemsOverride;
 import 'helpers/theme_helpers.dart';
 
 void main() {
-  group('texturas', () {
-    test('the grain is deterministic and cached', () {
-      final a = GrainPainter(color: Colors.white, seed: 3);
-      final b = GrainPainter(color: Colors.black, seed: 3);
-      final c = GrainPainter(color: Colors.white, seed: 4);
-      expect(identical(a.points, b.points), isTrue);
-      expect(a.points, isNot(equals(c.points)));
-      expect(a.points.length, (128 * 128 * 0.012).round() * 2);
-      expect(a.shouldRepaint(GrainPainter(color: Colors.white, seed: 3)), isFalse);
-      expect(a.shouldRepaint(c), isTrue);
-    });
-
+  group('textures', () {
     for (final entry in {'claro': AppTheme.light(), 'oscuro': AppTheme.dark()}.entries) {
-      testWidgets('GrainBackground paints in the ${entry.key} theme', (tester) async {
+      testWidgets('StyleBackground paints the page in the ${entry.key} theme', (tester) async {
         await tester.pumpWidget(
-          themed(entry.value, const GrainBackground(child: SizedBox.expand())),
+          themed(entry.value, const StyleBackground(child: SizedBox.expand())),
         );
         expect(tester.takeException(), isNull);
         final box = tester.widget<ColoredBox>(
-          find.descendant(of: find.byType(GrainBackground), matching: find.byType(ColoredBox)),
+          find.descendant(of: find.byType(StyleBackground), matching: find.byType(ColoredBox)),
         );
         expect(box.color, entry.value.extension<AppTokens>()!.obsidian);
       });

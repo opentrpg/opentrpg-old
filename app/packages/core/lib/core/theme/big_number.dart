@@ -17,7 +17,7 @@ class BigNumber extends StatelessWidget {
     fontSize: context.styleTokens.numberSize,
     fontWeight: FontWeight.w700,
     fontVariations: const [FontVariation.weight(700)],
-    height: 1.1,
+    height: 1.0,
     color: context.tokens.bone,
   );
 

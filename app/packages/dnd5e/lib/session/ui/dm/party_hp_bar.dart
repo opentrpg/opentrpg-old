@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/theme/resin.dart';
+import 'package:opentrpg_core/core/theme/hp_meter.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -24,49 +24,17 @@ class HpBar extends StatelessWidget {
     final max = member.hitPointsMax < 1 ? 1 : member.hitPointsMax;
     final current = member.hitPointsCurrent.clamp(0, max);
     final temp = member.temporaryHitPoints < 0 ? 0 : member.temporaryHitPoints;
-    final low = isLow(member);
     return Semantics(
       label: l.hpBarLabel,
       value: l.hpBarValue(current, max),
-      child: ClipRRect(
+      excludeSemantics: true,
+      child: HpMeter(
         key: Key('party-hp-bar-${member.id}'),
-        borderRadius: BorderRadius.circular(height / 2),
-        child: SizedBox(
-          height: height,
-          child: ColoredBox(
-            color: tokens.stoneRaised,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (current > 0)
-                  Expanded(
-                    flex: current,
-                    child: low
-                        ? ColoredBox(
-                            key: Key('party-hp-low-${member.id}'),
-                            color: tokens.blood,
-                            child: const SizedBox.expand(),
-                          )
-                        : ResinSurface(
-                            key: Key('party-hp-fill-${member.id}'),
-                            shape: const RoundedRectangleBorder(),
-                            seed: 7,
-                          ),
-                  ),
-                if (temp > 0)
-                  Expanded(
-                    flex: temp,
-                    child: ColoredBox(
-                      key: Key('party-temp-bar-${member.id}'),
-                      color: tokens.arcane,
-                      child: const SizedBox.expand(),
-                    ),
-                  ),
-                if (max - current > 0) Spacer(flex: max - current),
-              ],
-            ),
-          ),
-        ),
+        current: current,
+        max: max,
+        temporary: temp,
+        height: height,
+        color: isLow(member) ? tokens.blood : tokens.moss,
       ),
     );
   }

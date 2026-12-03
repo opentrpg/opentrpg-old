@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
-import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 
 import 'combat_support.dart';
 
@@ -23,25 +23,11 @@ class CombatGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (children.isEmpty) return const SizedBox.shrink();
-    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (leading == null)
-          SectionHeader(title, padding: combatSectionPadding, trailing: trailing)
-        else
-          Padding(
-            padding: combatSectionPadding,
-            child: Row(
-              children: [
-                leading!,
-                const SizedBox(width: 8),
-                Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
-                ?trailing,
-              ],
-            ),
-          ),
-        RuneCard(
+        SectionHeader(title, padding: combatSectionPadding, leading: leading, trailing: trailing),
+        StyledCard(
           stripe: stripe,
           margin: const EdgeInsets.symmetric(vertical: 4),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),

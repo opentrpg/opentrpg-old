@@ -35,17 +35,17 @@ typography:
     fontWeight: 400
     lineHeight: 1.22
   headline:
-    fontFamily: "Cinzel, serif"
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
     fontSize: "28px"
     fontWeight: 700
     lineHeight: 1.29
   title:
-    fontFamily: "Cinzel, serif"
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
     fontSize: "22px"
     fontWeight: 700
     lineHeight: 1.27
   title-section:
-    fontFamily: "Cinzel, serif"
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
     fontSize: "16px"
     fontWeight: 700
     lineHeight: 1.5
@@ -226,7 +226,7 @@ components:
 <!-- impeccable:design-map -->
 Name: OpenTRPG
 Colors: primary: ember #BD9FF2; secondary: old-gold #EBC166; tertiary: arcane #7AAEEF; neutral: obsidian #100D18; semantic: moss #73CB87; primary: ember-light #664893 (+20 more in the sidecar)
-Fonts: Cinzel (display, headline, title, title-section); Atkinson Hyperlegible Next (hp-figure, numeric, body, body-small, label, tab, nav-label, badge)
+Fonts: Cinzel (display: campaign and character names); Atkinson Hyperlegible Next (headline, title, title-section, hp-figure, numeric, body, body-small, label, tab, nav-label, badge)
 Spacing: xs 4px, sm 8px, md 16px, lg 20px, touch 48px, fab-clearance 96px, list-pane 420px
 Radius: field 4px, tab-indicator 3px, hp-bar 6px, chip 8px, control 10px, card 12px, resin 16px, dialog 20px, full 9999px
 North Star: "The resin dice set on the night table"
@@ -239,12 +239,12 @@ Elevation:
 Don't:
 - Don't use gold (`old-gold`) as a border, rule, section icon or ornament; it is reserved for whatever awaits your decision or your turn, inside a `ReservedGold`.
 - Don't put more than one icon action in a campaign's bar; the rest go in the menu with text.
-- Don't use resin (`ResinSurface`) outside the HP bar, the dice button, the portrait ring and the logo.
+- Don't use a resin fill or grain; surfaces are flat tokens.
 - Don't write a fixed colour (`Color(0x…)`) in a screen; no colour outside the tokens.
 - Don't go back to the obsidian, ember and parchment skin with a runic border on every card.
 - Don't fall into the grey banking-app sheet with a timid accent.
 - Don't put a shadow or ring on the dice button.
-- Don't use Cinzel in tabs, buttons or chips.
+- Don't use Cinzel for anything but campaign and character names.
 - Don't add a palette or variant without it passing the measured contrast test.
 - Don't paint a class colour on a button or a value; it goes only on the class stripe and icon.
 - Don't fill a band or a snackbar with an accent; use the raised surface with a 4 px stripe.
@@ -268,7 +268,9 @@ main button in ink, small-caps section titles, spent things crossed out in boxes
 20). **Signage**: no grid, filled raised cards, rounder corners, very large key numbers, an HP bar,
 uses as dots (filled available, ring spent), row pictograms in a square filled with their meaning.
 Screens use the shared widgets (`StyledCard`, `UseMarkers`, `HpMeter`, `RowIcon`, `SectionHeader`,
-`BigNumber`, `StyleBackground`) and never branch on the style.
+`BigNumber`, `StyleBackground`) and never branch on the style. Cinzel is only for campaign and
+character names; every other title uses the body face. A spent use is crossed out in 180 ms and
+pages fade in 200 ms without overshoot, none of it when motion is reduced.
 
 ## Colour
 

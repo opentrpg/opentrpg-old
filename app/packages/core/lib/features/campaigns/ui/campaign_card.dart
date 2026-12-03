@@ -47,7 +47,7 @@ class CampaignCard extends ConsumerWidget {
                       Text(
                         campaign.name,
                         key: Key('campaign-name-${campaign.id}'),
-                        style: theme.textTheme.titleMedium?.copyWith(
+                        style: AppTypography.name(theme.textTheme.titleMedium).copyWith(
                           fontWeight: FontWeight.w400,
                           fontVariations: const [FontVariation.weight(400)],
                         ),

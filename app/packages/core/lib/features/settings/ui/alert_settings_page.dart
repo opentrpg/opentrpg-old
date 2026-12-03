@@ -38,7 +38,7 @@ class AlertSettingsPage extends ConsumerWidget {
     return Scaffold(
       key: const Key('settings-alerts'),
       appBar: AppBar(title: Text(l.alertSettingsTitle)),
-      body: GrainBackground(
+      body: StyleBackground(
         child: Material(
           type: MaterialType.transparency,
           child: ListView(

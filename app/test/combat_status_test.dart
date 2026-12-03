@@ -125,8 +125,8 @@ void main() {
       final ink = find.descendant(of: pips, matching: find.byType(InkWell));
       final inkRect = tester.getRect(ink);
       final dots = tester.getRect(find.descendant(of: pips, matching: find.byType(Wrap)));
-      expect(dots.width, 56);
-      expect(inkRect.width, 72);
+      expect(dots.width, 38);
+      expect(inkRect.width, 54);
       expect(inkRect.height, 48);
       expect(dots.center, inkRect.center);
       expect(tester.getRect(pips), inkRect);

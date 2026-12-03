@@ -60,4 +60,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(shown('k0'), isTrue);
   });
+
+  testWidgets('the controls stay compact so seven rows fit at 1600x900', (tester) async {
+    final encounter = FakeEncounterRepository(
+      activeId: 'k0',
+      combatants: [
+        for (var i = 0; i < 16; i++)
+          makeCreatureCombatant(id: 'k$i', name: 'Goblin $i', initiative: 40 - i),
+      ],
+    );
+    await pumpCombatTable(tester, encounter: encounter);
+    final panel = tester.getRect(find.byKey(const Key('encounter-panel')));
+    final list = tester.getRect(find.byKey(const Key('initiative-list')));
+    expect(panel.height - list.height, lessThanOrEqualTo(140));
+    final shown = [
+      for (var i = 0; i < 16; i++)
+        if (tester.getRect(find.byKey(Key('combatant-row-k$i'))) case final row
+            when row.top >= list.top - 0.5 && row.bottom <= list.bottom + 0.5)
+          i,
+    ];
+    expect(shown.length, greaterThanOrEqualTo(7));
+  });
 }

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/theme/components.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
@@ -111,7 +111,7 @@ class EncounterDock extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 12),
-              StoneCard(
+              StyledCard(
                 margin: EdgeInsets.zero,
                 padding: const EdgeInsets.all(12),
                 child: HitPointsChangeCard(

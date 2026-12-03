@@ -12,7 +12,7 @@ void main() {
     testWidgets('the preview changes when choosing palette and font', (tester) async {
       await pumpAppearancePage(tester, await appearancePrefs());
 
-      expect(previewFill(tester), AppPalette.ember.dark.stone);
+      expect(previewFill(tester), AppPalette.ember.dark.obsidian);
       expect(previewTitleStyle(tester).fontFamily, 'Cinzel');
       expect(
         tester.widget<AppIcon>(find.byKey(const Key('appearance-preview-class-icon'))).color,
@@ -20,7 +20,7 @@ void main() {
       );
 
       await tapAppearance(tester, 'palette-graphite');
-      expect(previewFill(tester), AppPalette.graphite.dark.stone);
+      expect(previewFill(tester), AppPalette.graphite.dark.obsidian);
 
       await tapAppearance(tester, 'title-font-almendra');
       expect(previewTitleStyle(tester).fontFamily, 'Almendra');
@@ -30,7 +30,7 @@ void main() {
       expect(previewTitleStyle(tester).fontFamily, 'Lora');
 
       await tapAppearance(tester, 'appearance-theme-light');
-      expect(previewFill(tester), AppPalette.graphite.light.stone);
+      expect(previewFill(tester), AppPalette.graphite.light.obsidian);
 
       await tapAppearance(tester, 'appearance-class-colors');
       expect(
@@ -40,7 +40,7 @@ void main() {
 
       final grain = find.descendant(
         of: find.byKey(const Key('appearance-preview-area')),
-        matching: find.byWidgetPredicate((w) => w is CustomPaint && w.painter is GrainPainter),
+        matching: find.byWidgetPredicate((w) => w is CustomPaint && w.painter is StyleGridPainter),
       );
       expect(grain, findsOneWidget);
       await tapAppearance(tester, 'appearance-textures');

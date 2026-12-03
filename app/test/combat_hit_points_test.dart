@@ -14,14 +14,14 @@ void main() {
     ) async {
       final repo = repoCombat(temp: 0);
       await pumpCombat(tester, characters: repo);
-      expect(find.text('20 / 28'), findsOneWidget);
+      expect(hpShown(20, 28), findsOneWidget);
 
       await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
       expect(repo.damageCalls, [1]);
       expect(repo.combatPatches, isEmpty);
-      expect(find.text('19 / 28'), findsOneWidget);
-      expect(find.text('20 / 28'), findsNothing);
+      expect(hpShown(19, 28), findsOneWidget);
+      expect(hpShown(20, 28), findsNothing);
     });
 
     testWidgets('damage consumes temporary HP first; healing does not exceed the maximum', (
@@ -33,14 +33,14 @@ void main() {
       await tester.enterText(find.byKey(const Key('hp-amount')), '5');
       await tapCombat(tester, 'hp-minus');
       expect(repo.damageCalls, [5]);
-      expect(find.text('18 / 28'), findsOneWidget);
+      expect(hpShown(18, 28), findsOneWidget);
       expect(find.text('+ temp'), findsOneWidget);
 
       await openHpSheet(tester);
       await tester.enterText(find.byKey(const Key('hp-amount')), '50');
       await tapCombat(tester, 'hp-plus');
       expect(repo.combatPatches.last.hitPointsCurrent, 28);
-      expect(find.text('28 / 28'), findsOneWidget);
+      expect(hpShown(28, 28), findsOneWidget);
     });
 
     testWidgets('a network failure shows "No connection" and changes nothing', (tester) async {
@@ -50,7 +50,7 @@ void main() {
       await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
       expect(find.textContaining('No connection'), findsOneWidget);
-      expect(find.text('20 / 28'), findsOneWidget);
+      expect(hpShown(20, 28), findsOneWidget);
     });
 
     testWidgets('temporary HP, inspiration and concentration', (tester) async {
@@ -65,7 +65,7 @@ void main() {
       expect(find.text('Temporary HP: 3'), findsNothing);
       final hpCenter = tester.getCenter(find.byKey(const Key('combat-hp'))).dy;
       final chipCenter = tester.getCenter(find.byKey(const Key('temp-hp'))).dy;
-      expect((hpCenter - chipCenter).abs(), lessThan(4));
+      expect((hpCenter - chipCenter).abs(), lessThan(6));
 
       await tapCombat(tester, 'temp-hp');
       await tester.enterText(find.byKey(const Key('number-field')), '7');

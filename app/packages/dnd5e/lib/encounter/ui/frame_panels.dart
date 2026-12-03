@@ -15,7 +15,6 @@ import 'frame_state.dart';
 import 'frame_windows.dart';
 import 'initiative_column.dart';
 import 'tool_rail.dart';
-import 'turn_strip.dart';
 
 mixin FramePanels on FrameWindows {
   List<Widget> buildSidePanel(
@@ -108,13 +107,8 @@ mixin FramePanels on FrameWindows {
       ];
       return InitiativeColumn(
         titled: !wide,
-        turns: wide && !encounter.isEmpty
-            ? TurnStrip(
-                encounter: encounter,
-                onPrevious: () => runTableAction(context, controller.previousTurn),
-                onNext: () => runTableAction(context, controller.nextTurn),
-              )
-            : null,
+        onPrevious: () => runTableAction(context, controller.previousTurn),
+        onNext: () => runTableAction(context, controller.nextTurn),
         encounter: encounter,
         visible: visible,
         selected: selected,

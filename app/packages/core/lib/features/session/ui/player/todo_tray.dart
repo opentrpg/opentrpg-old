@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/systems/game_system_ui.dart';
-import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/reserved_gold.dart';
+import '../../../../core/theme/row_icon.dart';
 import '../../../../core/theme/styled_card.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
@@ -77,7 +77,7 @@ class _TodoRow extends ConsumerWidget {
     final subtitle = [if (item.characterName.isNotEmpty) item.characterName, ?detail].join(' · ');
     return ListTile(
       key: Key('todo-${item.key}'),
-      leading: AppIcon(
+      leading: RowIcon(
         item.icon,
         color: item.kind == PendingKinds.message ? tokens.arcane : tokens.oldGold,
       ),

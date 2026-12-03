@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/theme/icons.dart';
+import '../../../../core/theme/row_icon.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/arrow_text.dart';
 import '../../../../core/ui/offline_widgets.dart';
@@ -78,10 +78,7 @@ class DmPendingRow extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: AppIcon(icon, size: 22, color: context.tokens.boneMuted),
-              ),
+              RowIcon(icon, color: context.tokens.oldGold),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

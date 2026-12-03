@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/big_number.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
@@ -50,10 +51,27 @@ class DmSheetHitPoints extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(
-                '${l.partyMemberHp(m.hitPointsCurrent, m.hitPointsMax)}$temporary',
-                key: const Key('dm-sheet-hp'),
-                style: theme.textTheme.titleMedium?.merge(AppTypography.numeric),
+              child: Semantics(
+                label: '${l.partyMemberHp(m.hitPointsCurrent, m.hitPointsMax)}$temporary',
+                excludeSemantics: true,
+                child: Wrap(
+                  key: const Key('dm-sheet-hp'),
+                  crossAxisAlignment: WrapCrossAlignment.end,
+                  children: [
+                    BigNumber(
+                      '${m.hitPointsCurrent}',
+                      unit: l.combatantHpOutOf(m.hitPointsMax),
+                      color: HpBar.isLow(m) ? tokens.bloodText : null,
+                    ),
+                    if (temporary.isNotEmpty)
+                      Text(
+                        temporary,
+                        style: theme.textTheme.titleMedium
+                            ?.merge(AppTypography.numeric)
+                            .copyWith(color: tokens.arcaneText),
+                      ),
+                  ],
+                ),
               ),
             ),
             OfflineAware(

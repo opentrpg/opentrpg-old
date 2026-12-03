@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/hp_meter.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
@@ -55,11 +56,10 @@ class CompanionHpTracker extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 6),
-        LinearProgressIndicator(
+        HpMeter(
           key: const Key('companion-hp-bar'),
-          value: fraction,
-          minHeight: 10,
-          borderRadius: BorderRadius.circular(5),
+          current: p.hitPointsCurrent,
+          max: max,
           color: barColor,
         ),
         const SizedBox(height: 10),

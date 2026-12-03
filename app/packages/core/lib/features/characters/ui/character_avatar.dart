@@ -5,8 +5,8 @@ import '../../../core/characters/models.dart';
 import '../../../core/files/authenticated_image.dart';
 import '../../../core/files/image_upload.dart';
 import '../../../core/files/stored_file.dart';
+import '../../../core/theme/tokens.dart';
 import '../../../core/network/api_error.dart';
-import '../../../core/theme/resin.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/ui/feedback.dart';
 import '../data/characters_controller.dart';
@@ -107,11 +107,13 @@ class CharacterAvatar extends ConsumerWidget {
     final ringed = SizedBox(
       width: radius * 2 + _ring * 2,
       height: radius * 2 + _ring * 2,
-      child: ResinSurface(
+      child: DecoratedBox(
         key: const Key('character-avatar-ring'),
-        shape: const CircleBorder(),
-        seed: 11,
-        glitter: 0.6,
+        decoration: ShapeDecoration(
+          shape: CircleBorder(
+            side: BorderSide(color: context.tokens.rune, width: _ring),
+          ),
+        ),
         child: Padding(padding: const EdgeInsets.all(_ring), child: avatar),
       ),
     );

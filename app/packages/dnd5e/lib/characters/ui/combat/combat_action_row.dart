@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/theme/row_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/row_icon.dart';
 import 'package:opentrpg_core/core/ui/detail_widgets.dart';
 
 import '../../../ui/action_type.dart';
@@ -13,6 +13,7 @@ class CombatActionRow extends StatelessWidget {
     required this.title,
     this.original,
     this.icon,
+    this.iconColor,
     this.actionKind,
     this.actionLabel,
     this.cost,
@@ -30,6 +31,8 @@ class CombatActionRow extends StatelessWidget {
 
   final String? original;
   final AppIcons? icon;
+
+  final Color? iconColor;
 
   final ActionKind? actionKind;
 
@@ -94,7 +97,10 @@ class CombatActionRow extends StatelessWidget {
               Row(
                 children: [
                   if (icon != null)
-                    Padding(padding: const EdgeInsets.only(right: 8), child: RowIcon(icon!)),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: RowIcon(icon!, color: iconColor),
+                    ),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

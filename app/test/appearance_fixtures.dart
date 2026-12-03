@@ -57,15 +57,14 @@ Set<T> selectedSegments<T>(WidgetTester tester, String key) => tester
     .selected;
 
 Color previewFill(WidgetTester tester) => tester
-    .widgetList<Material>(
+    .widgetList<ColoredBox>(
       find.descendant(
-        of: find.byKey(const Key('appearance-preview')),
-        matching: find.byType(Material),
+        of: find.byKey(const Key('appearance-preview-area')),
+        matching: find.byType(ColoredBox),
       ),
     )
-    .map((m) => m.color)
-    .whereType<Color>()
-    .first;
+    .first
+    .color;
 
 TextStyle previewTitleStyle(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const Key('appearance-preview-title'))).style!;

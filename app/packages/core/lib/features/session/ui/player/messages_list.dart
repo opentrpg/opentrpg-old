@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/icons.dart';
+import '../../../../core/theme/row_icon.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/search_filter_bar.dart';
 import '../../../../l10n/core_l10n.dart';
@@ -104,8 +104,8 @@ class _MessagesListState extends State<MessagesList> {
       key: Key('message-${m.id}'),
       contentPadding: EdgeInsets.zero,
       leading: m.isRead
-          ? AppIcon(AppIcons.envelope, color: tokens.boneMuted)
-          : AppIcon(AppIcons.seal, color: tokens.arcaneText),
+          ? const RowIcon(AppIcons.envelope)
+          : RowIcon(AppIcons.seal, color: tokens.arcane),
       title: Text(
         m.body.split('\n').first,
         maxLines: 1,

@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
-import '../../../core/theme/resin.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/detail_widgets.dart' show diceDockHeight;
 import '../../../l10n/core_l10n.dart';
@@ -38,30 +37,17 @@ class DiceFab extends StatelessWidget {
 
   final VoidCallback onPressed;
 
-  static const _shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16)));
-
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
     return FloatingActionButton(
       key: const Key('dice-fab'),
       tooltip: context.l10n.characterDiceTooltip,
       onPressed: onPressed,
-      backgroundColor: tokens.ember,
-      foregroundColor: tokens.bone,
       elevation: 0,
       focusElevation: 0,
       hoverElevation: 0,
       highlightElevation: 0,
-      shape: _shape,
-      clipBehavior: Clip.antiAlias,
-      child: SizedBox.expand(
-        child: ResinSurface(
-          key: const Key('dice-fab-resin'),
-          shape: _shape,
-          child: Center(child: AppIcon(AppIcons.dice, size: 30, color: tokens.bone)),
-        ),
-      ),
+      child: const AppIcon(AppIcons.dice, size: 30),
     );
   }
 }

@@ -79,7 +79,7 @@ void main() {
       find.descendant(of: panel, matching: find.byKey(const Key('encounter-previous'))),
       findsOneWidget,
     );
-    expect(find.byKey(const Key('encounter-add-creature')), findsOneWidget);
+    expect(find.byKey(const Key('encounter-add')), findsOneWidget);
     expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Combat');
   });
 

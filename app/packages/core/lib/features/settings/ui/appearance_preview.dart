@@ -33,12 +33,13 @@ class AppearancePreview extends StatelessWidget {
       data: data,
       child: AppearanceSampleScope(
         numeric: AppTypography.numericOf(fonts),
+        name: AppTypography.title(fonts: fonts),
         child: Builder(
-          builder: (context) => GrainBackground(
+          builder: (context) => StyleBackground(
             key: const Key('appearance-preview-area'),
             child: Padding(
               padding: const EdgeInsets.only(top: 4, bottom: 4),
-              child: RuneCard(
+              child: StyledCard(
                 key: const Key('appearance-preview'),
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),

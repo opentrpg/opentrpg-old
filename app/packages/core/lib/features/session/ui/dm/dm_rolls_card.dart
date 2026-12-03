@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/icons.dart';
-import '../../../../core/theme/textures.dart';
+import '../../../../core/theme/styled_card.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../activity/roll_history.dart';
@@ -41,7 +41,7 @@ class DmRollsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = context.l10n;
     final theme = Theme.of(context);
-    return RuneCard(
+    return StyledCard(
       key: const Key('dm-rolls'),
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),

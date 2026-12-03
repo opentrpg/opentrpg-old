@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
-import 'package:opentrpg_core/core/theme/components.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/stat_tiles.dart';
@@ -110,7 +110,7 @@ class CombatantSheetBody extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
       children: [
         if (attitude != null) ...[attitude!, const SizedBox(height: 12)],
-        StoneCard(
+        StyledCard(
           margin: EdgeInsets.zero,
           padding: const EdgeInsets.all(12),
           child: Column(

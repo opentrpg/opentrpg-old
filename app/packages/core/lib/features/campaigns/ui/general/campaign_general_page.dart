@@ -7,7 +7,7 @@ import '../../../../core/systems/system_registry.dart';
 import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
-import '../../../../core/theme/textures.dart';
+import '../../../../core/theme/styled_card.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../items/data/items_controllers.dart';
@@ -122,7 +122,7 @@ class _SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    return RuneCard(
+    return StyledCard(
       key: Key('general-${section.path}'),
       margin: const EdgeInsets.all(4),
       onTap: onTap,

@@ -15,8 +15,9 @@ class StyleBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
+    final child = Material(type: MaterialType.transparency, child: this.child);
     final background = ColoredBox(color: color ?? tokens.obsidian, child: child);
-    if (!context.styleTokens.grid) return background;
+    if (!context.styleTokens.grid || !context.appStyle.textures) return background;
     return ColoredBox(
       color: color ?? tokens.obsidian,
       child: CustomPaint(

@@ -29,6 +29,9 @@
 - `AppFonts.active` holds the fonts of the theme built last (`AppTheme` sets it) for helpers without
   `BuildContext`; light and dark themes always share the same fonts.
 - A title font without a real bold (`titleBold` 400) avoids a synthesized bold.
+- The title font is only for campaign and character names (`AppTypography.name`, and the
+  `display*` styles); headline and title styles, app bars and dialogs use the body face in bold.
+  The appearance sample gets the chosen title font from `AppearanceSampleScope.nameOf`.
 - Numbers that change in place use tabular figures so digits keep their width.
 
 ## Components
@@ -45,8 +48,9 @@
   replaces the bar from 840 dp.
 - Snack bars are dark: raised surface, text colour and a 4 px stripe painted by `StripeBorder`
   (`ember`; `showAppMessage(stripe:)` changes it, `arcane` for secret messages). Bands across the
-  page (connection, offline) are `StripeBand`. `RuneCard(stripe:)` puts the same stripe on a card
-  (the class panel). The page transition theme keeps the iOS back swipe.
+  page (connection, offline) are `StripeBand`. `StyledCard(stripe:)` puts the same stripe on a card
+  (the class panel). The page transition theme keeps the iOS back swipe; pages fade and slide in
+  200 ms without overshoot, and not at all when motion is reduced.
 - Text button colour: the first of ember, blood or text colour that reads on the page.
 
 ## Styles
@@ -68,16 +72,31 @@
   `StyleBackground` (the faint grid, `rune` at 30 %, behind a Notebook screen body).
 - Small caps are upper case text (the bundled body faces have no `smcp`); the original string stays
   the semantics label.
-- `RuneCard`, `StoneCard` and `GrainBackground` belong to the previous look and are replaced by the
-  shared widgets as each screen moves.
+- `StyledCard` also takes `selected:` (an `ember` edge over a 16 % `ember` tint, for a picked
+  option) and `outline:` (an edge in a meaning, such as `blood` for an invalid row). Meaning edges
+  on the session screens: `oldGold` for what awaits a decision (To do, DM pending approvals),
+  `arcane` for the secret messages inbox, the class colour for a class panel.
+- `HpMeter` takes `temporary:` (temporary hit points after the current ones, in `arcane`: more boxes
+  or a longer bar) and `height:`; screens pass `blood` at 25 % or less and `moss` otherwise. It draws
+  every HP display: the sheet band, the DM sheet and roster, encounter rows, the combatant sheet,
+  companions and the appearance sample. `BigNumber` shows the main figure of the sheet band, the DM
+  sheet and the combatant sheet.
+- `UseMarkers` draws spell slots, resource uses, once-per-rest uses and death saves. A spent marker
+  crosses (or empties) in 180 ms unless motion is reduced. `tally:` counts marks up instead of
+  spending them (death saves): a marked box is crossed in the use colour and a marked dot is filled.
+  Tappable markers sit inside a 48 dp target (`PipRow`, the death save boxes).
+- `RowIcon` starts the rows of actions, spells and slots (`arcane`), resources, combat items, To do
+  (`oldGold`, `arcane` for a message), DM pending requests (`oldGold`), messages (`arcane` while
+  unread) and open shops; `CombatActionRow(icon:, iconColor:)` passes it through.
+- `StyleBackground` sits once at the scaffold level: the campaign shell (every campaign page, the
+  DM table and the desktop tabs, which route through it), the campaign section pages, the
+  character sheet, home, profile and Personalization. The grid follows the textures switch.
+- `RuneCard`, `StoneCard`, `GrainBackground`, `ResinSurface` and the rune pips are gone.
 - `style_contrast_test.dart` measures the pairings a style changes in every palette variant.
 
-## Resin and textures
-- The resin fill (swirl plus glitter) is reserved for the HP bar, the dice button, the portrait ring
-  and the logo; everything else is flat tokens. Glitter positions are cached per seed.
-- Grain dots are computed once per (seed, density, tile) and cached; the grain sits in its own layer
-  so it is not repainted with content, and is left out when textures are off.
-- Cards carry no gold and no wobble; ornament is reserved for what carries meaning.
+## Ornament
+- Everything is flat tokens; there is no resin fill or grain. Cards carry no gold and no wobble;
+  ornament is reserved for what carries meaning.
 
 ## Brand
 - The mark is `assets/brand/opentrpg-mark.svg` (same art as the launcher icon). The wordmark glosses

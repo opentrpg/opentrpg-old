@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 import 'breakdown.dart';
-import '../theme/components.dart';
+import '../theme/styled_card.dart';
 import '../theme/typography.dart';
 import 'stat_value.dart';
 
@@ -122,7 +122,7 @@ class StatTile extends StatelessWidget {
     final theme = Theme.of(context);
     final valueStyle =
         theme.textTheme.titleLarge?.merge(AppTypography.numeric) ?? AppTypography.numeric;
-    Widget tile = StoneCard(
+    Widget tile = StyledCard(
       key: Key('tile-$statKey'),
       margin: EdgeInsets.zero,
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),

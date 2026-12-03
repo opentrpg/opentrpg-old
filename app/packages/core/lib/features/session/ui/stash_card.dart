@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
-import '../../../core/theme/textures.dart';
+import '../../../core/theme/styled_card.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
@@ -39,7 +39,7 @@ class PartyStashCard extends ConsumerWidget {
       takerCharacterId: takerCharacterId,
     );
 
-    return RuneCard(
+    return StyledCard(
       key: const Key('stash-card'),
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.all(12),

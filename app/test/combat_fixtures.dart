@@ -11,6 +11,7 @@ import 'package:opentrpg_core/features/activity/activity_repository.dart';
 import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
+import 'package:opentrpg_core/core/theme/big_number.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_repository.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
@@ -150,3 +151,15 @@ class AdapterCombat implements HttpClientAdapter {
   @override
   void close({bool force = false}) {}
 }
+
+Finder hpShown(int current, int max) => find.byWidgetPredicate(
+  (w) =>
+      w is Row &&
+      w.children.length > 1 &&
+      w.children.whereType<Semantics>().any(
+        (s) => s.child is BigNumber && (s.child! as BigNumber).value == '$current',
+      ) &&
+      w.children.whereType<KeyedSubtree>().any(
+        (k) => k.child is Text && (k.child as Text).textSpan?.toPlainText() == ' / $max',
+      ),
+);

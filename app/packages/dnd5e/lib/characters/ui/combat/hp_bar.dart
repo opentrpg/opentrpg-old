@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/theme/resin.dart';
+import 'package:opentrpg_core/core/theme/hp_meter.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -13,32 +13,17 @@ class HpBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const radius = BorderRadius.all(Radius.circular(6));
+    final tokens = context.tokens;
     return Semantics(
       label: context.l5e.vitalsBarLabel,
       value: context.l5e.vitalsBarValue(current, max),
-      child: ClipRRect(
+      excludeSemantics: true,
+      child: HpMeter(
         key: const Key('hp-bar'),
-        borderRadius: radius,
-        child: SizedBox(
-          height: 12,
-          child: ColoredBox(
-            color: context.tokens.stoneRaised,
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: FractionallySizedBox(
-                key: const Key('hp-bar-fill'),
-                widthFactor: fraction,
-                heightFactor: 1,
-                child: ResinSurface(
-                  shape: const RoundedRectangleBorder(borderRadius: radius),
-                  seed: 7,
-                  depth: fraction <= .25 ? 0.7 : 1,
-                ),
-              ),
-            ),
-          ),
-        ),
+        current: current,
+        max: max,
+        height: 12,
+        color: fraction <= .25 ? tokens.blood : tokens.moss,
       ),
     );
   }

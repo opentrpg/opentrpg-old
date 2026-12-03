@@ -62,7 +62,7 @@ class CombatantRow extends StatelessWidget {
           key: Key('combatant-row-${c.id}'),
           onTap: () => onSelect(_modeFromKeyboard()),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(4, 8, 12, 8),
+            padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -90,6 +90,8 @@ class CombatantRow extends StatelessWidget {
                             ),
                           ),
                           AttitudeLine(combatant: c),
+                          const SizedBox(height: 3),
+                          CombatantHpBar(combatant: c),
                         ],
                       ),
                     ),
@@ -123,11 +125,6 @@ class CombatantRow extends StatelessWidget {
                     padding: const EdgeInsets.only(left: 46),
                     child: CombatantEntityLine(combatantId: c.id, entity: entity),
                   ),
-                const SizedBox(height: 6),
-                Padding(
-                  padding: const EdgeInsets.only(left: 46),
-                  child: CombatantHpBar(combatant: c),
-                ),
               ],
             ),
           ),

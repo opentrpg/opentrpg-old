@@ -4,7 +4,6 @@ import 'package:opentrpg_core/core/motion/flash.dart';
 import 'package:opentrpg_core/core/motion/shake.dart';
 import 'package:opentrpg_core/core/motion/vignette.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
-import 'package:opentrpg_dnd5e/characters/ui/combat/combat_support.dart';
 
 import 'class_panel_renderer_fixtures.dart' show paladinFullJson;
 import 'combat_server_panels_fixtures.dart';
@@ -37,7 +36,7 @@ void main() {
       expect(tester.widget<ShakeAndTint>(find.byKey(const Key('hp-shake'))).trigger, isNull);
     });
 
-    testWidgets('at 0 HP the dark vignette covers the session and the saves are pips', (
+    testWidgets('at 0 HP the dark vignette covers the session and the saves are use markers', (
       tester,
     ) async {
       await motionPumpPlayer(tester);
@@ -50,13 +49,14 @@ void main() {
       expect(tester.widget<DarkVignette>(vignette).active, isTrue);
       final saves = find.byKey(const Key('death-saves'));
       expect(saves, findsOneWidget);
-      expect(find.descendant(of: saves, matching: find.byType(Pip)), findsNWidgets(6));
+      Iterable<UseMarkerPainter> markers() => tester
+          .widgetList<CustomPaint>(find.descendant(of: saves, matching: find.byType(CustomPaint)))
+          .map((p) => p.painter)
+          .whereType<UseMarkerPainter>();
+      expect(markers(), hasLength(6));
 
       await motionTapKey(tester, 'death-success-0');
-      final marked = tester
-          .widgetList<Pip>(find.descendant(of: saves, matching: find.byType(Pip)))
-          .where((p) => !p.filled);
-      expect(marked, hasLength(1));
+      expect(markers().where((m) => m.spent), hasLength(1));
 
       await motionDamage(tester, 5, button: 'hp-plus');
       expect(tester.widget<DarkVignette>(vignette).active, isFalse);

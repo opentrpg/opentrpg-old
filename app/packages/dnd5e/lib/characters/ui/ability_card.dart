@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_core/core/theme/icon_label.dart';
@@ -25,7 +25,7 @@ class AbilityCard extends StatelessWidget {
     final l = context.l5e;
     final theme = Theme.of(context);
     final ability = character.sheet.ability(abilityKey);
-    return RuneCard(
+    return StyledCard(
       key: Key('ability-$abilityKey'),
       margin: EdgeInsets.zero,
       padding: const EdgeInsets.all(8),

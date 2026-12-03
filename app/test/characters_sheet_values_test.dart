@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_core/core/theme/components.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 
 import 'helpers/character_fakes.dart';
@@ -52,7 +52,7 @@ void main() {
           reason: key,
         );
       }
-      expect(find.descendant(of: grid, matching: find.byType(StoneCard)), findsNWidgets(9));
+      expect(find.descendant(of: grid, matching: find.byType(StyledCard)), findsNWidgets(9));
       expect(
         find.descendant(of: find.byKey(const Key('tile-hp')), matching: find.text('Max HP')),
         findsOneWidget,

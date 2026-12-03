@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
-import 'package:opentrpg_dnd5e/characters/ui/combat/combat_support.dart' show Pip;
+import 'package:opentrpg_core/core/theme/use_markers.dart';
 
 import 'helpers/character_fakes.dart';
 import 'helpers/combat_tabs.dart';
@@ -16,7 +16,12 @@ void main() {
       await openCombatSection(tester, 'spells');
       Finder pips({required bool filled}) => find.descendant(
         of: find.byKey(const Key('combat-slot-1')),
-        matching: find.byWidgetPredicate((w) => w is Pip && w.filled == filled),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is CustomPaint &&
+              w.painter is UseMarkerPainter &&
+              (w.painter! as UseMarkerPainter).spent != filled,
+        ),
       );
       expect(pips(filled: true), findsNWidgets(2));
 

@@ -27,7 +27,7 @@ class EntityInstallPicker extends ConsumerWidget {
         key: const Key('entity-install-picker'),
         shrinkWrap: true,
         children: [
-          ListTile(title: Text(l.entityInstallPickTitle)),
+          ListTile(title: Text(l.entityInstallPickTitle(slot.name))),
           if (inventory.isLoading)
             const Center(child: CircularProgressIndicator())
           else if (candidates.isEmpty)

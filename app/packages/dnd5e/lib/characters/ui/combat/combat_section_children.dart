@@ -32,7 +32,8 @@ mixin CombatSectionChildren on ConsumerState<CombatView> {
       ],
       CombatSection.more => [
         CompanionSection(character: c, canEdit: canEdit, isDm: isDm),
-        if (EntitySection.shows(c)) EntitySection(character: c, canEdit: canEdit, isDm: isDm),
+        if (EntitySection.shows(c) || canEdit)
+          EntitySectionBlock(character: c, canEdit: canEdit, isDm: isDm),
         if (widget.inSession)
           CombatItemsSection(character: c, canEdit: canEdit)
         else

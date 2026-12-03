@@ -2,20 +2,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/auth/auth_controller.dart';
+import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/core/characters/models.dart';
 import 'package:opentrpg_core/core/network/connectivity.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/features/items/data/inventory_repository.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
+import 'package:opentrpg_dnd5e/characters/models.dart' show OpenSeatVehicle;
 import 'package:opentrpg_dnd5e/characters/repository/entity_api.dart';
 import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/character_fakes.dart';
+import 'helpers/fakes_auth.dart';
 import 'helpers/item_fakes.dart';
 
 class FakeEntityRepository implements EntityRepository {
   final List<Invocation> calls = [];
   Object? error;
+  List<OpenSeatVehicle> seats = const [];
+
+  @override
+  Future<List<OpenSeatVehicle>> openSeats(String campaignId) async => seats;
 
   List<String> get names => [for (final c in calls) c.memberName.toString().split('"')[1]];
 
@@ -31,6 +39,7 @@ Map<String, dynamic> vehicleJson({
   String status = 'active',
   bool windowOpen = true,
   List<Map<String, dynamic>> pilots = const [],
+  Map<String, bool>? permissions,
 }) => {
   'id': 'e1',
   'ownerCharacterId': 'ch1',
@@ -96,6 +105,7 @@ Map<String, dynamic> vehicleJson({
   'slots': [
     {
       'key': 'brazo',
+      'name': 'Brazo',
       'count': 2,
       'allowed': {
         'kinds': ['weapon'],
@@ -110,6 +120,9 @@ Map<String, dynamic> vehicleJson({
   ],
   'changeWindow': 'longRest',
   'slotWindowOpen': windowOpen,
+  'permissions':
+      permissions ??
+      {'canRepair': true, 'canSeat': true, 'canInstall': windowOpen, 'canToggle': true},
   'toggles': [
     {'key': 'plegado', 'name': 'Plegado', 'on': false, 'size': 'Medium', 'blocksEntering': true},
   ],
@@ -170,6 +183,7 @@ Future<void> pumpEntityWidget(
         entityRepositoryProvider.overrideWithValue(entities),
         inventoryRepositoryProvider.overrideWithValue(inventory ?? FakeInventoryRepository()),
         canWriteProvider.overrideWithValue(online),
+        authControllerProvider.overrideWith(() => FixedAuthController(AuthSignedIn(makeUser()))),
         ...overrides,
       ],
       child: MaterialApp(

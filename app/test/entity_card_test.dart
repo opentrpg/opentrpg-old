@@ -49,7 +49,7 @@ void main() {
     expect(find.byKey(const Key('entity-enter-e1-banco')), findsNothing);
     expect(find.text('Change window open · opens after a long rest'), findsOneWidget);
     expect(
-      find.text('2 slots · martial weapons · wielded two-handed · reload: action'),
+      find.text('Brazo · 2 slots · martial weapons · wielded two-handed · reload: action'),
       findsOneWidget,
     );
     expect(find.text('Mazo de ejemplo'), findsOneWidget);

@@ -33,8 +33,7 @@ class EntityCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l5e;
     final e = entity;
-    final owner = e.ownerCharacterId == character.id;
-    final manage = canEdit && owner;
+    final can = e.permissions;
     Widget part(String title, Widget child) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -52,12 +51,15 @@ class EntityCard extends ConsumerWidget {
     return CombatCard(
       key: Key('entity-card-${e.id}'),
       title: e.name,
-      trailing: manage && !e.isForm ? EntityMenu(entity: e) : null,
+      trailing: can.canRepair && !e.isForm ? EntityMenu(entity: e) : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           EntityVitals(entity: e),
-          if (manage && e.status == EntityStatus.inactive && e.repairs.hasQuick && !e.quickRepair)
+          if (can.canRepair &&
+              e.status == EntityStatus.inactive &&
+              e.repairs.hasQuick &&
+              !e.quickRepair)
             Align(
               alignment: Alignment.centerLeft,
               child: OfflineAware(
@@ -75,7 +77,7 @@ class EntityCard extends ConsumerWidget {
                 ),
               ),
             ),
-          if (canEdit) EntityHpTracker(entity: e, canRepair: manage),
+          if (canEdit) EntityHpTracker(entity: e, canRepair: can.canRepair),
           if (e.isForm && character.occupancy?.entity.id == e.id)
             Align(
               alignment: Alignment.centerRight,
@@ -100,12 +102,14 @@ class EntityCard extends ConsumerWidget {
               EntitySeats(entity: e, character: character, canEdit: canEdit, isDm: isDm),
             ),
           if (e.order case final order? when order.orders.isNotEmpty)
-            part(l.entityOrdersTitle, EntityOrders(entity: e, order: order, canEdit: manage)),
-          if (e.slots.isNotEmpty)
-            part(l.entitySlotsTitle, EntitySlots(entity: e, canEdit: manage, isDm: isDm)),
+            part(
+              l.entityOrdersTitle,
+              EntityOrders(entity: e, order: order, canEdit: can.canToggle),
+            ),
+          if (e.slots.isNotEmpty) part(l.entitySlotsTitle, EntitySlots(entity: e)),
           if (e.upgrades.isNotEmpty) part(l.entityUpgradesTitle, EntityUpgrades(entity: e)),
           if (e.toggles.isNotEmpty)
-            part(l.entityTogglesTitle, EntityToggles(entity: e, canEdit: manage)),
+            part(l.entityTogglesTitle, EntityToggles(entity: e, canEdit: can.canToggle)),
           if (!e.repairs.isEmpty || e.replacement != null)
             part(l.entityRepairsTitle, EntityRepairsInfo(entity: e)),
         ],

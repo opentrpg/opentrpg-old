@@ -33,6 +33,7 @@ class EntitySeats extends ConsumerWidget {
     return OfflineAware(
       builder: (context, canWrite) {
         final can = canWrite && canEdit;
+        final seatOthers = canWrite && e.permissions.canSeat;
         Widget row(String label, {Key? key, Widget? badge, Widget? action}) => Padding(
           padding: const EdgeInsets.only(left: 8),
           child: Row(
@@ -77,7 +78,7 @@ class EntitySeats extends ConsumerWidget {
                               )
                             : TextButton(
                                 key: Key('entity-unseat-${o.characterId}'),
-                                onPressed: can && e.ownerCharacterId == character.id
+                                onPressed: seatOthers
                                     ? () => runEntity(
                                         context,
                                         ref,
@@ -94,11 +95,18 @@ class EntitySeats extends ConsumerWidget {
                         action: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            if (isDm)
+                            if (e.permissions.canSeat)
                               TextButton(
                                 key: Key('entity-seat-other-${e.id}-${seat.key}'),
-                                onPressed: can
-                                    ? () => seatOther(context, ref, character.campaignId, e, seat)
+                                onPressed: seatOthers
+                                    ? () => seatOther(
+                                        context,
+                                        ref,
+                                        character.campaignId,
+                                        e,
+                                        seat,
+                                        everyone: isDm,
+                                      )
                                     : null,
                                 child: Text(l.entitySeatOther),
                               ),

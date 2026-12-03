@@ -5,7 +5,9 @@ class CombatantEntity {
     this.armorClass,
     this.hitPointsCurrent = 0,
     this.hitPointsMax = 0,
+    this.hitPointsTemp = 0,
     this.cover = false,
+    this.coverText,
   });
 
   static CombatantEntity? maybeFromJson(Object? raw) {
@@ -19,7 +21,9 @@ class CombatantEntity {
       armorClass: number(raw['armorClass']),
       hitPointsCurrent: number(raw['hitPointsCurrent']) ?? 0,
       hitPointsMax: number(raw['hitPointsMax']) ?? 0,
+      hitPointsTemp: number(raw['hitPointsTemp']) ?? 0,
       cover: raw['cover'] == true,
+      coverText: raw['coverText']?.toString(),
     );
   }
 
@@ -28,5 +32,7 @@ class CombatantEntity {
   final int? armorClass;
   final int hitPointsCurrent;
   final int hitPointsMax;
+  final int hitPointsTemp;
   final bool cover;
+  final String? coverText;
 }

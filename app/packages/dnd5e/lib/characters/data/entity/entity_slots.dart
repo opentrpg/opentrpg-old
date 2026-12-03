@@ -15,6 +15,7 @@ class EntityInstalledItem {
 class EntitySlot {
   const EntitySlot({
     required this.key,
+    String? name,
     this.count = 1,
     this.kinds = const [],
     this.categories = const [],
@@ -22,11 +23,12 @@ class EntitySlot {
     this.twoHanded = false,
     this.reloadLabels = const [],
     this.items = const [],
-  });
+  }) : name = name ?? key;
   factory EntitySlot.fromJson(Map<String, dynamic> json) {
     final allowed = jsonMap(json['allowed']) ?? const {};
     return EntitySlot(
       key: jsonStr(json['key']),
+      name: jsonStrOrNull(json['name']),
       count: jsonInt(json['count']) ?? 1,
       kinds: jsonStrings(allowed['kinds']),
       categories: jsonStrings(allowed['categories']),
@@ -37,6 +39,7 @@ class EntitySlot {
     );
   }
   final String key;
+  final String name;
   final int count;
   final List<String> kinds;
   final List<String> categories;

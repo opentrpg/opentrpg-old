@@ -118,7 +118,7 @@ class EncounterController extends AsyncNotifier<Encounter> {
                 HitPointsChange(
                   combatantId: c.id,
                   setCurrent: entity?.hitPointsCurrent ?? c.hitPointsCurrent,
-                  setTemporary: entity == null ? c.temporaryHitPoints : null,
+                  setTemporary: entity?.hitPointsTemp ?? c.temporaryHitPoints,
                   entityId: entity?.id,
                 ),
             ],

@@ -31,12 +31,16 @@ mixin RestActions on ConsumerState<RestSection> {
 
   Future<void> shortRest() async {
     final l = context.l5e;
-    final spent = await showDialog<Map<String, int>>(
+    final answer = await showDialog<ShortRestAnswer>(
       context: context,
       builder: (_) => ShortRestDialog(character: character),
     );
-    if (spent == null || !mounted) return;
-    await runCombat(context, () => controller.shortRest(hitDice: spent), success: l.restShortDone);
+    if (answer == null || !mounted) return;
+    await runCombat(
+      context,
+      () => controller.shortRest(hitDice: answer.hitDice, entityHitDice: answer.entityHitDice),
+      success: l.restShortDone,
+    );
   }
 
   Future<void> longRest() async {

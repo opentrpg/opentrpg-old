@@ -84,3 +84,34 @@ class EntityControlInfo {
   final List<EntityLabel> convertedActions;
   final String? text;
 }
+
+class EntityPermissions {
+  const EntityPermissions({
+    this.canRepair = false,
+    this.canSeat = false,
+    this.canInstall = false,
+    this.canToggle = false,
+  });
+  factory EntityPermissions.fromJson(Map<String, dynamic>? json) => json == null
+      ? const EntityPermissions()
+      : EntityPermissions(
+          canRepair: jsonBool(json['canRepair']),
+          canSeat: jsonBool(json['canSeat']),
+          canInstall: jsonBool(json['canInstall']),
+          canToggle: jsonBool(json['canToggle']),
+        );
+  final bool canRepair;
+  final bool canSeat;
+  final bool canInstall;
+  final bool canToggle;
+}
+
+class EntityFormChoice {
+  const EntityFormChoice({required this.index, required this.name});
+  factory EntityFormChoice.fromJson(Map<String, dynamic> json) => EntityFormChoice(
+    index: jsonStr(json['index']),
+    name: jsonStr(json['name'], jsonStr(json['index'])),
+  );
+  final String index;
+  final String name;
+}

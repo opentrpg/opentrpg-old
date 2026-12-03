@@ -6508,6 +6508,25 @@
   "entitySeatUnseat": "Unseat",
   "entitySeatOther": "Seat a character",
   "entitySeatPickTitle": "Who sits here?",
+  "entityOpenSeatsButton": "Enter a vehicle",
+  "entityOpenSeatsTitle": "Free seats",
+  "entityOpenSeatsNone": "No vehicle has a free seat.",
+  "entityOpenSeatsOwner": "Owned by {name}",
+  "@entityOpenSeatsOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityFormPickTitle": "{name}: choose a form",
+  "@entityFormPickTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "entityEntered": "{name} is inside.",
   "@entityEntered": {
     "placeholders": {
@@ -6575,7 +6594,14 @@
   "entitySlotInstall": "Install",
   "entitySlotUninstall": "Uninstall",
   "entitySlotEnhance": "Enhance",
-  "entityInstallPickTitle": "Install a weapon from the inventory",
+  "entityInstallPickTitle": "Install a weapon in {slot}",
+  "@entityInstallPickTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
   "entityInstallNone": "No item in the inventory fits this slot.",
   "entityInstalled": "{item} installed.",
   "@entityInstalled": {
@@ -6708,7 +6734,7 @@
       }
     }
   },
-  "combatantEntityHp": "{current}/{max} HP",
+  "combatantEntityHp": "HP {current} / {max}",
   "@combatantEntityHp": {
     "placeholders": {
       "current": {

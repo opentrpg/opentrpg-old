@@ -6,9 +6,10 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 
 class EntityCoverBadge extends StatelessWidget {
-  const EntityCoverBadge({super.key, this.text});
+  const EntityCoverBadge({super.key, this.text, this.compact = false});
 
   final String? text;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -22,16 +23,18 @@ class EntityCoverBadge extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          padding: EdgeInsets.symmetric(horizontal: compact ? 3 : 6, vertical: 2),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               AppIcon(AppIcons.shield, size: 14, color: tokens.boneMuted),
-              const SizedBox(width: 4),
-              Text(
-                l.entityCover,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: tokens.bone),
-              ),
+              if (!compact) ...[
+                const SizedBox(width: 4),
+                Text(
+                  l.entityCover,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: tokens.bone),
+                ),
+              ],
             ],
           ),
         ),

@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/auth/auth_controller.dart';
+import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -11,9 +13,12 @@ Future<void> seatOther(
   WidgetRef ref,
   String campaignId,
   CharacterEntity entity,
-  EntitySeat seat,
-) async {
+  EntitySeat seat, {
+  bool everyone = false,
+}) async {
   final l = context.l5e;
+  final auth = ref.read(authControllerProvider);
+  final me = auth is AuthSignedIn ? auth.user.id : null;
   final inside = {for (final o in entity.occupants) o.characterId};
   final picked = await showModalBottomSheet<CharacterSummary>(
     context: context,
@@ -28,7 +33,7 @@ Future<void> seatOther(
             children: [
               ListTile(title: Text(l.entitySeatPickTitle)),
               for (final c in roster)
-                if (!inside.contains(c.id))
+                if (!inside.contains(c.id) && (everyone || c.ownerUserId == me))
                   ListTile(
                     key: Key('entity-seat-pick-${c.id}'),
                     title: Text(c.name),

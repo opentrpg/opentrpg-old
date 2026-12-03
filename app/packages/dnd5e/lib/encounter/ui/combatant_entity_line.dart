@@ -6,11 +6,13 @@ import '../../characters/ui/entity/entity_cover_badge.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../encounter_models.dart';
 
-String combatantEntityText(Dnd5eLocalizations l, CombatantEntity e) => [
-  e.name,
-  if (e.armorClass case final ac?) l.combatantEntityArmorClass(ac),
+String combatantEntityStats(Dnd5eLocalizations l, CombatantEntity e) => [
   l.combatantEntityHp(e.hitPointsCurrent, e.hitPointsMax),
+  if (e.armorClass case final ac?) l.combatantEntityArmorClass(ac),
 ].join(' · ');
+
+String combatantEntityText(Dnd5eLocalizations l, CombatantEntity e) =>
+    '${combatantEntityStats(l, e)} · ${e.name}';
 
 class CombatantEntityLine extends StatelessWidget {
   const CombatantEntityLine({super.key, required this.combatantId, required this.entity});
@@ -21,25 +23,37 @@ class CombatantEntityLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tokens = context.tokens;
+    final style = theme.textTheme.bodySmall
+        ?.merge(AppTypography.numeric)
+        .copyWith(color: context.tokens.boneMuted, fontWeight: FontWeight.w400);
     return Padding(
-      padding: const EdgeInsets.only(top: 2),
+      key: Key('combatant-entity-$combatantId'),
+      padding: const EdgeInsets.only(top: 4),
       child: Row(
         children: [
+          Text(
+            '${combatantEntityStats(context.l5e, entity)} · ',
+            key: Key('combatant-entity-hp-$combatantId'),
+            style: style,
+            maxLines: 1,
+            softWrap: false,
+          ),
           Flexible(
             child: Text(
-              combatantEntityText(context.l5e, entity),
-              key: Key('combatant-entity-$combatantId'),
-              style: theme.textTheme.bodySmall
-                  ?.merge(AppTypography.numeric)
-                  .copyWith(color: tokens.boneMuted, fontWeight: FontWeight.w400),
+              entity.name,
+              key: Key('combatant-entity-name-$combatantId'),
+              style: style,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           if (entity.cover) ...[
             const SizedBox(width: 6),
-            EntityCoverBadge(key: Key('combatant-cover-$combatantId')),
+            EntityCoverBadge(
+              key: Key('combatant-cover-$combatantId'),
+              text: entity.coverText,
+              compact: true,
+            ),
           ],
         ],
       ),

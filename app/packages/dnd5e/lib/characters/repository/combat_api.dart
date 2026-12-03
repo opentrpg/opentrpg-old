@@ -122,14 +122,17 @@ mixin CharacterCombatApi on Dnd5eRepositoryBase {
     await client.dio.delete<void>('$dnd5eRoot/characters/$id/resources/$resourceId');
   }
 
-  Future<CharacterDetail> shortRest(String id, {Map<String, int> hitDice = const {}}) async =>
-      CharacterDetail.fromJson(
-        await jsonRequest(
-          'POST',
-          '$dnd5eRoot/characters/$id/rest/short',
-          data: {'hitDice': hitDice},
-        ),
-      );
+  Future<CharacterDetail> shortRest(
+    String id, {
+    Map<String, int> hitDice = const {},
+    Map<String, Object>? entityHitDice,
+  }) async => CharacterDetail.fromJson(
+    await jsonRequest(
+      'POST',
+      '$dnd5eRoot/characters/$id/rest/short',
+      data: {'hitDice': hitDice, 'entityHitDice': ?entityHitDice},
+    ),
+  );
 
   Future<CharacterDetail> longRest(String id) async =>
       CharacterDetail.fromJson(await jsonRequest('POST', '$dnd5eRoot/characters/$id/rest/long'));

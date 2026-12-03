@@ -38,6 +38,7 @@ String entityWindowLabel(Dnd5eLocalizations l, CharacterEntity e) => [
 ].join(' · ');
 
 String entitySlotLine(Dnd5eLocalizations l, EntitySlot slot) => [
+  slot.name,
   l.entitySlotCount(slot.count),
   switch (slot.categories) {
     ['martial'] => l.entitySlotMartial,

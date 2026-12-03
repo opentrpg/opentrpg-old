@@ -2036,7 +2036,7 @@
   "entitySlotInstall": "Instalar",
   "entitySlotUninstall": "Desinstalar",
   "entitySlotEnhance": "Mejorar",
-  "entityInstallPickTitle": "Instalar un arma del inventario",
+  "entityInstallPickTitle": "Instalar un arma en {slot}",
   "entityInstallNone": "Ningún objeto del inventario cabe en este hueco.",
   "entityInstalled": "{item} instalado.",
   "entityUninstalled": "{item} vuelve al inventario.",
@@ -2059,7 +2059,7 @@
   "entityAttackAbility": "Característica",
   "entityAttackAbilitySaved": "Los ataques usan {ability}.",
   "combatantEntityArmorClass": "CA {value}",
-  "combatantEntityHp": "{current}/{max} PG",
+  "combatantEntityHp": "PG {current} / {max}",
   "restRequestEntityRepair": "Reparar {name} con dados de golpe",
   "companionChoicesTitle": "Elecciones del compañero",
   "companionAbilityLabel": "Característica",
@@ -2113,5 +2113,10 @@
   "spellsThroughCompanion": "A través de {name}",
   "sheetSummarySenses": "Sentidos",
   "sheetSummaryAttacksPerAction": "Ataques por acción",
-  "panelResultCounter": "{name}: +{value} (ahora {total})."
+  "panelResultCounter": "{name}: +{value} (ahora {total}).",
+  "entityOpenSeatsButton": "Subir a un vehículo",
+  "entityOpenSeatsTitle": "Asientos libres",
+  "entityOpenSeatsNone": "Ningún vehículo tiene asientos libres.",
+  "entityOpenSeatsOwner": "De {name}",
+  "entityFormPickTitle": "{name}: elige una forma"
 }

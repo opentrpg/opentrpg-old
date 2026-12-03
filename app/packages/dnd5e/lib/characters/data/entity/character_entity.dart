@@ -44,6 +44,7 @@ class CharacterEntity {
     this.slotWindowOpen = false,
     this.toggles = const [],
     this.upgrades = const [],
+    this.permissions = const EntityPermissions(),
   });
   factory CharacterEntity.fromJson(Map<String, dynamic> json) => CharacterEntity(
     id: jsonStr(json['id']),
@@ -77,6 +78,7 @@ class CharacterEntity {
     slotWindowOpen: jsonBool(json['slotWindowOpen']),
     toggles: jsonObjects(json['toggles'], EntityToggle.fromJson),
     upgrades: jsonObjects(json['upgrades'], EntityUpgrade.fromJson),
+    permissions: EntityPermissions.fromJson(jsonMap(json['permissions'])),
   );
   final String id;
   final String ownerCharacterId;
@@ -105,6 +107,7 @@ class CharacterEntity {
   final bool slotWindowOpen;
   final List<EntityToggle> toggles;
   final List<EntityUpgrade> upgrades;
+  final EntityPermissions permissions;
   bool get hasPilot => seats.any((s) => s.role == EntityRole.pilot && s.occupants.isNotEmpty);
   Iterable<EntityOccupant> get occupants => seats.expand((s) => s.occupants);
 }

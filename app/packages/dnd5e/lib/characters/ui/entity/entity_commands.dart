@@ -17,5 +17,6 @@ Future<bool> runEntity(
 }) => runCombat(context, () async {
   await action(ref.read(entityRepositoryProvider));
   ref.invalidate(characterControllerProvider);
+  ref.invalidate(entityOpenSeatsProvider);
   if (inventoryOf != null) ref.invalidate(inventoryControllerProvider(inventoryOf));
 }, success: success);

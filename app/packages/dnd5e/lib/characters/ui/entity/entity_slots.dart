@@ -9,11 +9,9 @@ import 'entity_install_picker.dart';
 import 'entity_labels.dart';
 
 class EntitySlots extends ConsumerWidget {
-  const EntitySlots({super.key, required this.entity, required this.canEdit, this.isDm = false});
+  const EntitySlots({super.key, required this.entity});
 
   final CharacterEntity entity;
-  final bool canEdit;
-  final bool isDm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,7 +25,7 @@ class EntitySlots extends ConsumerWidget {
     ];
     return OfflineAware(
       builder: (context, canWrite) {
-        final can = canWrite && canEdit && (e.slotWindowOpen || isDm);
+        final can = canWrite && e.permissions.canInstall;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -43,7 +41,7 @@ class EntitySlots extends ConsumerWidget {
                 if (e.slotWindowOpen)
                   TextButton(
                     key: Key('entity-window-close-${e.id}'),
-                    onPressed: canWrite && canEdit
+                    onPressed: can
                         ? () => runEntity(
                             context,
                             ref,

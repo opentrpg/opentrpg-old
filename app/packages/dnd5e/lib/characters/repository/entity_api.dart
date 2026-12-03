@@ -2,6 +2,8 @@ import 'package:dio/dio.dart' show Options;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_client.dart';
 
+import '../data/entity_models.dart';
+import '../models/json_support.dart';
 import 'repository_base.dart';
 
 enum EntityHpKind { heal, repair }
@@ -23,8 +25,18 @@ class EntityRepository {
 
   Future<void> create(String ownerId, String key) => _send('POST', _root(ownerId), {'key': key});
 
-  Future<void> enterForm(String ownerId, String key) =>
-      _send('POST', '${_root(ownerId)}/${Uri.encodeComponent(key)}/enter', const {});
+  Future<void> enterForm(String ownerId, String key, {String? formIndex}) => _send(
+    'POST',
+    '${_root(ownerId)}/${Uri.encodeComponent(key)}/enter',
+    {'formIndex': ?formIndex},
+  );
+
+  Future<List<OpenSeatVehicle>> openSeats(String campaignId) async {
+    final response = await client.dio.get<List<Object?>>(
+      '$dnd5eRoot/campaigns/$campaignId/entities/open-seats',
+    );
+    return jsonObjects(response.data, OpenSeatVehicle.fromJson);
+  }
 
   Future<void> enterSeat(String occupantId, String entityId, String seatKey) =>
       _send('POST', '${_root(occupantId)}/$entityId/seats/${Uri.encodeComponent(seatKey)}/enter');
@@ -87,4 +99,9 @@ class EntityRepository {
 
 final entityRepositoryProvider = Provider<EntityRepository>(
   (ref) => EntityRepository(ref.watch(apiClientProvider)),
+);
+
+final entityOpenSeatsProvider = FutureProvider.autoDispose.family<List<OpenSeatVehicle>, String>(
+  (ref, campaignId) => ref.watch(entityRepositoryProvider).openSeats(campaignId),
+  retry: (_, _) => null,
 );

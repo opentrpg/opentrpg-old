@@ -10,6 +10,7 @@ mixin FakeCombatTrackingOps on FakeCharactersBase {
   final List<({String id, int amount})> resourceSpends = [];
   final List<({String id, int amount})> resourceRestores = [];
   final List<Map<String, int>> shortRests = [];
+  final List<Map<String, Object>> shortRestEntityHitDice = [];
   int longRests = 0;
 
   @override
@@ -112,9 +113,14 @@ mixin FakeCombatTrackingOps on FakeCharactersBase {
   }
 
   @override
-  Future<CharacterDetail> shortRest(String id, {Map<String, int> hitDice = const {}}) async {
+  Future<CharacterDetail> shortRest(
+    String id, {
+    Map<String, int> hitDice = const {},
+    Map<String, Object>? entityHitDice,
+  }) async {
     failIfConfigured();
     shortRests.add(hitDice);
+    if (entityHitDice != null) shortRestEntityHitDice.add(entityHitDice);
     return get(id);
   }
 

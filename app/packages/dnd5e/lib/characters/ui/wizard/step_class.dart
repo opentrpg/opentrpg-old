@@ -8,6 +8,7 @@ import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import '../../domain/class_theme.dart';
+import '../level_up/hp_mode_chooser.dart';
 import 'wizard_widgets.dart';
 
 class ClassStep extends ConsumerWidget {
@@ -69,6 +70,17 @@ class ClassStep extends ConsumerWidget {
               )
             else
               WizardClassSummary(state: state, controller: controller),
+          ],
+          if (state.hitPointModes.length > 1) ...[
+            const SizedBox(height: 16),
+            Text(l.wizardHpModeTitle, style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 8),
+            HpModeChooser(
+              keyPrefix: 'wizard-hp-mode',
+              modes: state.hitPointModes,
+              selected: state.hpMode,
+              onSelected: controller.setHpMode,
+            ),
           ],
         ],
       ),

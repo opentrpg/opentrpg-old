@@ -9,6 +9,8 @@ import 'package:opentrpg_core/features/items/data/models.dart' show ItemOverride
 
 import '../dnd5e_characters_repository.dart';
 import '../domain/device_l10n.dart';
+import '../domain/hp_mode_patch.dart';
+import '../models.dart' show HpMode, Saved;
 import 'wizard/wizard_ability_actions.dart';
 import 'wizard/wizard_background_actions.dart';
 import 'wizard/wizard_controller_base.dart';
@@ -76,7 +78,16 @@ class CharacterWizardController extends Notifier<WizardState>
   Future<void> _loadRules() async {
     try {
       final rules = await ref.read(dnd5eCharactersRepositoryProvider).campaignRules(campaignId);
-      if (!ref.mounted || !rules.offersStarterFeat) return;
+      if (!ref.mounted) return;
+      final modes = rules.allowedHitPointModes;
+      if (modes.isNotEmpty) {
+        final fixed = modes.any((m) => m.mode == HpMode.fixed);
+        state = state.copyWith(
+          hitPointModes: modes,
+          hpMode: fixed ? HpMode.fixed : modes.first.mode,
+        );
+      }
+      if (!rules.offersStarterFeat) return;
       state = state.copyWith(offersStarterFeat: true);
     } catch (_) {}
   }
@@ -87,6 +98,8 @@ class CharacterWizardController extends Notifier<WizardState>
       if (ref.mounted) setAbilityMethods(methods);
     } catch (_) {}
   }
+
+  void setHpMode(HpMode mode) => state = state.copyWith(hpMode: mode);
 
   Future<String> submit() async {
     final error = state.validate(state.steps.length - 1);
@@ -106,7 +119,10 @@ class CharacterWizardController extends Notifier<WizardState>
       createdId = id;
     }
     if (!sheetSaved) {
-      await dnd5e.patchSheet(id, s.toPatch());
+      final saved = await dnd5e.patchSheet(id, s.toPatch());
+      if (s.hpMode == HpMode.roll && saved is Saved) {
+        await dnd5e.patchSheet(id, hpModePatch(saved.detail, HpMode.roll));
+      }
       sheetSaved = true;
     }
     if (!originSaved && s.toOriginAnswers().isNotEmpty) {

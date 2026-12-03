@@ -64,6 +64,7 @@ extension LevelUpStateRules on LevelUpState {
   int get hitDie => plan?.hitDie ?? 8;
 
   int? get hitPointsRolled {
+    if (hpMode == HpMode.fixed) return fixedHitPoints(hitDie);
     final value = int.tryParse(hitPointsText.trim());
     if (value == null || value < 1 || value > hitDie) return null;
     return value;
@@ -106,3 +107,5 @@ extension LevelUpStateRules on LevelUpState {
     return needed + (selectionOf(choice.key).replaced == null ? 0 : 1);
   }
 }
+
+int fixedHitPoints(int die) => die ~/ 2 + 1;

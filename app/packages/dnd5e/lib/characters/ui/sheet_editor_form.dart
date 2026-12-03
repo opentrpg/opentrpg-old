@@ -9,6 +9,7 @@ import '../../catalog/data/models.dart' show ClassSummary;
 import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
 import '../../i18n/glossary.dart' show goldCoinLabel;
 import '../../l10n/dnd5e_l10n.dart';
+import '../../session/campaign_rules.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
 import 'sheet_editor_actions.dart';
@@ -44,6 +45,18 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm>
   }
 
   Widget _saveLabel(Dnd5eLocalizations l) => Text(l.sheetEditorSave);
+
+  List<HitPointMode> get _campaignModes =>
+      ref.watch(campaignRulesControllerProvider(initial.campaignId)).value?.hitPointModes ??
+      const [];
+
+  bool _hpModeShown(HpMode m) {
+    final modes = _campaignModes;
+    return modes.isEmpty || m == initial.hpMode || modes.any((c) => c.mode == m && c.allowed);
+  }
+
+  String _hpModeLabel(HpMode m) =>
+      _campaignModes.where((c) => c.mode == m).firstOrNull?.displayName ?? m.labelOf(context.l5e);
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +115,8 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm>
                 key: const Key('editor-hp-mode'),
                 showSelectedIcon: false,
                 segments: [
-                  for (final m in HpMode.values) ButtonSegment(value: m, label: Text(m.labelOf(l))),
+                  for (final m in HpMode.values)
+                    if (_hpModeShown(m)) ButtonSegment(value: m, label: Text(_hpModeLabel(m))),
                 ],
                 selected: {hpMode},
                 onSelectionChanged: (s) => setState(() {

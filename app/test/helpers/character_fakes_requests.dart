@@ -13,6 +13,8 @@ mixin FakeChangeRequestOps on FakeCharactersBase {
 
   final List<List<OptionalRuleChange>> optionalRulesSaves = [];
 
+  final List<List<String>> hitPointModesSaves = [];
+
   @override
   Future<CampaignRules> campaignRules(String campaignId) async {
     return campaignRulesById[campaignId] ?? const CampaignRules();
@@ -23,10 +25,12 @@ mixin FakeChangeRequestOps on FakeCharactersBase {
     String campaignId, {
     required bool starterFeatsEnabled,
     List<OptionalRuleChange>? optionalRules,
+    List<String>? hitPointModes,
   }) async {
     failIfConfigured();
     rulesSaves.add((campaignId: campaignId, starterFeatsEnabled: starterFeatsEnabled));
     if (optionalRules != null) optionalRulesSaves.add(optionalRules);
+    if (hitPointModes != null) hitPointModesSaves.add(hitPointModes);
     final old = campaignRulesById[campaignId] ?? const CampaignRules();
     final changes = {for (final c in optionalRules ?? const <OptionalRuleChange>[]) c.index: c};
     return campaignRulesById[campaignId] = CampaignRules(
@@ -38,6 +42,12 @@ mixin FakeChangeRequestOps on FakeCharactersBase {
             r.copyWith(enabled: c.enabled, values: c.values)
           else
             r,
+      ],
+      hitPointModes: [
+        for (final m in old.hitPointModes)
+          hitPointModes == null
+              ? m
+              : m.copyWith(allowed: hitPointModes.contains(kindOfHpMode(m.mode))),
       ],
     );
   }

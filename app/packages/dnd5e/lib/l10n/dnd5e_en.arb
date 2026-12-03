@@ -267,6 +267,8 @@
   "campaignRulesForbidden": "Only the owner or a DM can change the campaign rules.",
   "campaignRulesStarterFeats": "Starter feats",
   "campaignRulesStarterFeatsHint": "When a character is created, offers to choose a starter feat from the active packs (optional, level 1 only).",
+  "campaignRulesHpModesTitle": "Level-up hit points",
+  "campaignRulesHpModesHint": "The ways to gain hit points players may use. At least one stays on.",
   "levelUpCardTitle": "You can go up to level {level}!",
   "@levelUpCardTitle": {
     "placeholders": {
@@ -1609,6 +1611,23 @@
       }
     }
   },
+  "levelUpHpFixedSubtitle": "You gain the fixed value of the d{die}",
+  "@levelUpHpFixedSubtitle": {
+    "placeholders": {
+      "die": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpHpFixedValue": "Fixed value: {value}",
+  "@levelUpHpFixedValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpHpModePending": "The DM must approve the hit point mode change first.",
   "levelUpHpRange": "Between 1 and {die}",
   "@levelUpHpRange": {
     "placeholders": {
@@ -1986,6 +2005,7 @@
   "wizardRacialBonuses": "Apply racial bonuses",
   "wizardRacialBonusesHint": "They are added to the base scores.",
   "wizardClassStartLevel": "Starting level: 1",
+  "wizardHpModeTitle": "Hit points when leveling up",
   "wizardClassHitDie": "Hit die d{die}",
   "@wizardClassHitDie": {
     "placeholders": {

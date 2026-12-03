@@ -1,3 +1,4 @@
+import '../../../session/hit_point_modes.dart';
 import '../../models.dart';
 import 'level_up_selection.dart';
 
@@ -10,6 +11,8 @@ class LevelUpState {
     this.character,
     this.step = 0,
     this.hitPointsText = '',
+    this.hitPointModes = const [],
+    this.hpMode,
     this.selections = const {},
     this.submitting = false,
     this.submitError,
@@ -30,6 +33,10 @@ class LevelUpState {
 
   final String hitPointsText;
 
+  final List<HitPointMode> hitPointModes;
+
+  final HpMode? hpMode;
+
   final Map<String, LevelUpSelection> selections;
 
   final bool submitting;
@@ -46,6 +53,8 @@ class LevelUpState {
     Object? character = levelUpUnset,
     int? step,
     String? hitPointsText,
+    List<HitPointMode>? hitPointModes,
+    Object? hpMode = levelUpUnset,
     Map<String, LevelUpSelection>? selections,
     bool? submitting,
     Object? submitError = levelUpUnset,
@@ -58,6 +67,8 @@ class LevelUpState {
     character: character == levelUpUnset ? this.character : character as CharacterDetail?,
     step: step ?? this.step,
     hitPointsText: hitPointsText ?? this.hitPointsText,
+    hitPointModes: hitPointModes ?? this.hitPointModes,
+    hpMode: hpMode == levelUpUnset ? this.hpMode : hpMode as HpMode?,
     selections: selections ?? this.selections,
     submitting: submitting ?? this.submitting,
     submitError: submitError == levelUpUnset ? this.submitError : submitError as String?,

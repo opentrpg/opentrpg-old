@@ -6,7 +6,9 @@ import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/ui/rules/optional_rules_list.dart';
 
 import '../l10n/dnd5e_l10n.dart';
+import '../characters/models.dart' show HpMode;
 import 'campaign_rules.dart';
+import 'hit_point_modes_section.dart';
 
 class CampaignRulesSection extends ConsumerStatefulWidget {
   const CampaignRulesSection({super.key, required this.campaignId});
@@ -33,6 +35,9 @@ class _CampaignRulesSectionState extends ConsumerState<CampaignRulesSection> {
 
   Future<void> _setOptional(List<OptionalRule> rules) =>
       _save(() => _controller.setOptionalRules(rules), null);
+
+  Future<void> _setHpModes(Set<HpMode> modes) =>
+      _save(() => _controller.setHitPointModes(modes), null);
 
   Future<void> _save(Future<void> Function() save, String? done) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -72,6 +77,12 @@ class _CampaignRulesSectionState extends ConsumerState<CampaignRulesSection> {
             enabled: canWrite && !_saving,
             onChanged: _setOptional,
           ),
+          if (rules.hitPointModes.isNotEmpty)
+            HitPointModesSection(
+              modes: rules.hitPointModes,
+              enabled: canWrite && !_saving,
+              onChanged: _setHpModes,
+            ),
         ],
       ),
     );

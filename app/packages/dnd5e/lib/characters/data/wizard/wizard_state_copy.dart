@@ -1,5 +1,6 @@
 import '../../../catalog/data/models.dart'
     show AbilityScoreMethod, Background, ClassDetail, EquipmentCategoryItem, RaceDetail, Trinket;
+import '../../../session/hit_point_modes.dart';
 import '../../models.dart';
 import 'wizard_enums.dart';
 import 'wizard_state.dart';
@@ -45,6 +46,8 @@ extension WizardStateCopy on WizardState {
     bool? originLoading,
     Object? originError = wizardUnset,
     bool? offersStarterFeat,
+    List<HitPointMode>? hitPointModes,
+    HpMode? hpMode,
     Object? trinketTable = wizardUnset,
     Object? trinketRoll = wizardUnset,
     String? trinketText,
@@ -101,6 +104,8 @@ extension WizardStateCopy on WizardState {
     originLoading: originLoading ?? this.originLoading,
     originError: identical(originError, wizardUnset) ? this.originError : originError as String?,
     offersStarterFeat: offersStarterFeat ?? this.offersStarterFeat,
+    hitPointModes: hitPointModes ?? this.hitPointModes,
+    hpMode: hpMode ?? this.hpMode,
     trinketTable: identical(trinketTable, wizardUnset)
         ? this.trinketTable
         : trinketTable as List<Trinket>?,

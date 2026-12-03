@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart' show AbilityScoreMethod;
+import 'package:opentrpg_dnd5e/session/campaign_rules.dart';
 import 'package:opentrpg_dnd5e/characters/ui/wizard/character_wizard_page.dart';
 
 import 'dice_test.dart' show SequenceRandom;
@@ -39,8 +40,10 @@ Future<WizardSetup> pumpWizard(
   int face = 4,
   Size size = const Size(800, 2400),
   List<AbilityScoreMethod> methods = const [],
+  CampaignRules? rules,
 }) async {
   final characters = FakeCharactersRepository(isDm: role.isAtLeastDm);
+  if (rules != null) characters.campaignRulesById['c1'] = rules;
   final inventory = FakeInventoryRepository();
   final router = await pumpRealApp(
     tester,

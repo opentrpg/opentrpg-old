@@ -239,6 +239,13 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
       'When a character is created, offers to choose a starter feat from the active packs (optional, level 1 only).';
 
   @override
+  String get campaignRulesHpModesTitle => 'Level-up hit points';
+
+  @override
+  String get campaignRulesHpModesHint =>
+      'The ways to gain hit points players may use. At least one stays on.';
+
+  @override
   String levelUpCardTitle(String level) {
     return 'You can go up to level $level!';
   }
@@ -2054,6 +2061,19 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
+  String levelUpHpFixedSubtitle(int die) {
+    return 'You gain the fixed value of the d$die';
+  }
+
+  @override
+  String levelUpHpFixedValue(int value) {
+    return 'Fixed value: $value';
+  }
+
+  @override
+  String get levelUpHpModePending => 'The DM must approve the hit point mode change first.';
+
+  @override
   String levelUpHpRange(int die) {
     return 'Between 1 and $die';
   }
@@ -2435,6 +2455,9 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get wizardClassStartLevel => 'Starting level: 1';
+
+  @override
+  String get wizardHpModeTitle => 'Hit points when leveling up';
 
   @override
   String wizardClassHitDie(int die) {

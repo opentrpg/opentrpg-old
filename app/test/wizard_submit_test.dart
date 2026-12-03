@@ -6,6 +6,7 @@ import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 
 import 'helpers/app_pump.dart';
+import 'helpers/hit_point_mode_fakes.dart';
 import 'wizard_fixtures.dart';
 
 void main() {
@@ -36,6 +37,29 @@ void main() {
       await wizardNext(tester);
       expect(find.byKey(const Key('step-review')), findsOneWidget);
     }
+
+    testWidgets('a campaign that only allows rolling sets the rolled mode after the sheet', (
+      tester,
+    ) async {
+      final setup = await pumpWizard(tester, rules: inventedHitPointRules(fixed: false));
+      await toReview(tester);
+      expect(find.byKey(const Key('wizard-hp-mode')), findsNothing);
+      await wizardTap(tester, find.byKey(const Key('wizard-submit')));
+
+      final patches = setup.characters.patches;
+      expect(patches, hasLength(2));
+      expect(patches.first.hpMode, isNull);
+      expect(patches.last.toJson()['hpMode'], 'Roll');
+      expect(patches.last.overrides!.single.field, 'hitPointsMax');
+    });
+
+    testWidgets('with both modes allowed the class step offers them by name', (tester) async {
+      final setup = await pumpWizard(tester, rules: inventedHitPointRules());
+      await toReview(tester);
+      await wizardTap(tester, find.byKey(const Key('wizard-submit')));
+      expect(setup.characters.patches, hasLength(1));
+      expect(setup.characters.patches.single.hpMode, isNull);
+    });
 
     testWidgets('a DM creates an NPC by default: the review says NPC, never "Yo"', (tester) async {
       final setup = await pumpWizard(tester, role: CampaignRole.dm);

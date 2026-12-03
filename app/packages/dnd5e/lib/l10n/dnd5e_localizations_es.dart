@@ -240,6 +240,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'Al crear un personaje, ofrece elegir una dote inicial de los paquetes activos (opcional, solo a nivel 1).';
 
   @override
+  String get campaignRulesHpModesTitle => 'Puntos de golpe al subir de nivel';
+
+  @override
+  String get campaignRulesHpModesHint =>
+      'Las formas de ganar puntos de golpe que pueden usar los jugadores. Al menos una sigue activa.';
+
+  @override
   String levelUpCardTitle(String level) {
     return '¡Puedes subir a nivel $level!';
   }
@@ -2061,6 +2068,20 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
+  String levelUpHpFixedSubtitle(int die) {
+    return 'Ganas el valor fijo del d$die';
+  }
+
+  @override
+  String levelUpHpFixedValue(int value) {
+    return 'Valor fijo: $value';
+  }
+
+  @override
+  String get levelUpHpModePending =>
+      'El DM debe aprobar antes el cambio de modo de puntos de golpe.';
+
+  @override
   String levelUpHpRange(int die) {
     return 'Entre 1 y $die';
   }
@@ -2442,6 +2463,9 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get wizardClassStartLevel => 'Nivel inicial: 1';
+
+  @override
+  String get wizardHpModeTitle => 'Puntos de golpe al subir de nivel';
 
   @override
   String wizardClassHitDie(int die) {

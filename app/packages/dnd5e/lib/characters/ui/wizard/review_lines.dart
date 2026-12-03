@@ -29,6 +29,8 @@ List<String> reviewClassLines(Dnd5eLocalizations l, WizardState state) {
         detail?.subclasses.where((s) => s.index == state.subclassIndex).firstOrNull?.displayName ??
             state.subclassIndex!,
     ].join(' · '),
+    if (state.hitPointModes.length > 1)
+      ?state.hitPointModes.where((m) => m.mode == state.hpMode).firstOrNull?.displayName,
   ];
 }
 

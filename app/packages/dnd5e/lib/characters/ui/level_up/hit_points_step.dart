@@ -10,7 +10,11 @@ import 'package:opentrpg_core/features/dice/ui/roll_input_button.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
+import '../../models.dart' show HpMode;
+import 'hp_mode_chooser.dart';
 import 'level_up_widgets.dart';
+
+export '../../data/level_up_controller.dart' show fixedHitPoints;
 
 String hitPointsPreview(Dnd5eLocalizations l, {required int? rolled, required int conModifier}) {
   final con = conModifier >= 0
@@ -20,8 +24,6 @@ String hitPointsPreview(Dnd5eLocalizations l, {required int? rolled, required in
   final total = rolled + conModifier < 1 ? 1 : rolled + conModifier;
   return l.levelUpHpTotal(con, total);
 }
-
-int fixedHitPoints(int die) => die ~/ 2 + 1;
 
 class LevelUpHitPointsStep extends ConsumerStatefulWidget {
   const LevelUpHitPointsStep({super.key, required this.characterId});
@@ -60,9 +62,14 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
     final con = state.plan?.conModifier ?? 0;
     final rolled = state.hitPointsRolled;
     final outOfRange = _text.text.trim().isNotEmpty && rolled == null;
+    final fixed = state.hpMode == HpMode.fixed;
+    final legacy = state.hitPointModes.isEmpty;
     return LevelUpStepList(
       children: [
-        LevelUpHeading(l.levelUpHpTitle, subtitle: l.levelUpHpSubtitle(die)),
+        LevelUpHeading(
+          l.levelUpHpTitle,
+          subtitle: fixed ? l.levelUpHpFixedSubtitle(die) : l.levelUpHpSubtitle(die),
+        ),
         Center(
           child: SizedBox.square(
             dimension: 120,
@@ -82,59 +89,78 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
             ),
           ),
         ),
+        if (state.hitPointModes.length > 1) ...[
+          const SizedBox(height: 16),
+          HpModeChooser(
+            modes: state.hitPointModes,
+            selected: state.hpMode,
+            onSelected: controller.setHpMode,
+          ),
+        ],
         const SizedBox(height: 16),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const SizedBox(width: 48),
-            SizedBox(
-              width: 160,
-              child: TextField(
-                key: const Key('levelup-hp-field'),
-                controller: _text,
-                keyboardType: TextInputType.number,
-                textAlign: TextAlign.center,
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(2),
-                ],
-                style: theme.textTheme.displaySmall?.merge(AppTypography.numeric),
-                decoration: InputDecoration(
-                  hintText: '1-$die',
-                  errorText: outOfRange ? l.levelUpHpRange(die) : null,
+        if (fixed)
+          Center(
+            child: Text(
+              l.levelUpHpFixedValue(fixedHitPoints(die)),
+              key: const Key('levelup-hp-fixed-value'),
+              style: theme.textTheme.titleMedium,
+            ),
+          ),
+        if (!fixed)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(width: 48),
+              SizedBox(
+                width: 160,
+                child: TextField(
+                  key: const Key('levelup-hp-field'),
+                  controller: _text,
+                  keyboardType: TextInputType.number,
+                  textAlign: TextAlign.center,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(2),
+                  ],
+                  style: theme.textTheme.displaySmall?.merge(AppTypography.numeric),
+                  decoration: InputDecoration(
+                    hintText: '1-$die',
+                    errorText: outOfRange ? l.levelUpHpRange(die) : null,
+                  ),
+                  onChanged: (value) {
+                    controller.setHitPoints(value);
+                    setState(() {});
+                  },
                 ),
-                onChanged: (value) {
-                  controller.setHitPoints(value);
-                  setState(() {});
-                },
               ),
-            ),
-            RollInputButton(
-              key: const Key('levelup-hp-roll'),
-              expression: '1d$die',
-              label: state.plan == null
-                  ? l.levelUpHpRollLabel
-                  : l.levelUpHpRollLabelLevel(state.plan!.targetLevel),
-              onRolled: (total, _) => _fill(total),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Center(
-          child: OutlinedButton(
-            key: const Key('levelup-hp-fixed'),
-            onPressed: () => _fill(fixedHitPoints(die)),
-            child: Text(l.levelUpHpUseFixed(fixedHitPoints(die))),
+              RollInputButton(
+                key: const Key('levelup-hp-roll'),
+                expression: '1d$die',
+                label: state.plan == null
+                    ? l.levelUpHpRollLabel
+                    : l.levelUpHpRollLabelLevel(state.plan!.targetLevel),
+                onRolled: (total, _) => _fill(total),
+              ),
+            ],
           ),
-        ),
-        Center(
-          child: Text(
-            l.levelUpHpFixedHint,
-            key: const Key('levelup-hp-fixed-hint'),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
+        if (legacy) ...[
+          const SizedBox(height: 8),
+          Center(
+            child: OutlinedButton(
+              key: const Key('levelup-hp-fixed'),
+              onPressed: () => _fill(fixedHitPoints(die)),
+              child: Text(l.levelUpHpUseFixed(fixedHitPoints(die))),
+            ),
           ),
-        ),
+          Center(
+            child: Text(
+              l.levelUpHpFixedHint,
+              key: const Key('levelup-hp-fixed-hint'),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         Center(
           child: Text(

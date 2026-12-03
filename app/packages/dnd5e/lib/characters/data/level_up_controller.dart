@@ -5,6 +5,8 @@ import 'package:opentrpg_core/features/characters/data/characters_repository.dar
 
 import '../dnd5e_characters_repository.dart';
 import '../domain/device_l10n.dart';
+import '../domain/hp_mode_patch.dart';
+import '../models.dart';
 import 'level_up/level_up_request.dart';
 import 'level_up/level_up_selection_actions.dart';
 import 'level_up/level_up_state.dart';
@@ -18,7 +20,10 @@ export 'level_up/level_up_state.dart';
 export 'level_up/level_up_state_rules.dart';
 export 'level_up/level_up_validation.dart';
 
+class HpModePendingException implements Exception {}
+
 String describeLevelUpError(Object error) =>
+    (error is HpModePendingException ? deviceDnd5eL10n().levelUpHpModePending : null) ??
     problemMessage(error) ??
     describeCharacterError(
       error,
@@ -46,8 +51,24 @@ class LevelUpController extends Notifier<LevelUpState> with LevelUpSelectionActi
   Future<void> _loadCharacter() async {
     try {
       final character = await _repository.get(characterId);
-      if (ref.mounted) state = state.copyWith(character: character);
+      if (!ref.mounted) return;
+      state = state.copyWith(character: character);
+      final modes = (await _dnd5e.campaignRules(character.campaignId)).allowedHitPointModes;
+      if (!ref.mounted || modes.isEmpty) return;
+      final current = modes.any((m) => m.mode == character.hpMode) ? character.hpMode : null;
+      state = state.copyWith(hitPointModes: modes, hpMode: current ?? modes.first.mode);
     } catch (_) {}
+  }
+
+  void setHpMode(HpMode mode) => state = state.copyWith(hpMode: mode);
+
+  Future<void> _applyHpMode() async {
+    final mode = state.hpMode;
+    final character = state.character;
+    if (mode == null || character == null || character.hpMode == mode) return;
+    final saved = await _dnd5e.patchSheet(characterId, hpModePatch(character, mode));
+    if (saved is PendingApproval) throw HpModePendingException();
+    if (saved is Saved) state = state.copyWith(character: saved.detail);
   }
 
   Future<void> _loadPlan(String? classIndex) async {
@@ -101,6 +122,7 @@ class LevelUpController extends Notifier<LevelUpState> with LevelUpSelectionActi
     if (!state.canConfirm) return false;
     state = state.copyWith(submitting: true, submitError: null);
     try {
+      await _applyHpMode();
       final detail = await _dnd5e.applyLevelUp(characterId, state.request);
       if (!ref.mounted) return true;
       state = state.copyWith(submitting: false, completed: detail);

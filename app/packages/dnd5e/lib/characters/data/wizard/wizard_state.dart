@@ -1,5 +1,6 @@
 import '../../../catalog/data/models.dart'
     show AbilityScoreMethod, Background, ClassDetail, EquipmentCategoryItem, RaceDetail, Trinket;
+import '../../../session/hit_point_modes.dart';
 import '../../models.dart';
 import 'wizard_enums.dart';
 import 'wizard_support.dart';
@@ -44,6 +45,8 @@ class WizardState {
     this.originLoading = false,
     this.originError,
     this.offersStarterFeat = false,
+    this.hitPointModes = const [],
+    this.hpMode,
     this.trinketTable,
     this.trinketRoll,
     this.trinketText = '',
@@ -136,6 +139,10 @@ class WizardState {
   final String? originError;
 
   final bool offersStarterFeat;
+
+  final List<HitPointMode> hitPointModes;
+
+  final HpMode? hpMode;
 
   final List<Trinket>? trinketTable;
 

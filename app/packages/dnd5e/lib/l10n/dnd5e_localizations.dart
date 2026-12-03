@@ -453,6 +453,18 @@ abstract class Dnd5eLocalizations {
   /// **'When a character is created, offers to choose a starter feat from the active packs (optional, level 1 only).'**
   String get campaignRulesStarterFeatsHint;
 
+  /// No description provided for @campaignRulesHpModesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level-up hit points'**
+  String get campaignRulesHpModesTitle;
+
+  /// No description provided for @campaignRulesHpModesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The ways to gain hit points players may use. At least one stays on.'**
+  String get campaignRulesHpModesHint;
+
   /// No description provided for @levelUpCardTitle.
   ///
   /// In en, this message translates to:
@@ -3459,6 +3471,24 @@ abstract class Dnd5eLocalizations {
   /// **'Roll 1d{die} and write the result'**
   String levelUpHpSubtitle(int die);
 
+  /// No description provided for @levelUpHpFixedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You gain the fixed value of the d{die}'**
+  String levelUpHpFixedSubtitle(int die);
+
+  /// No description provided for @levelUpHpFixedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed value: {value}'**
+  String levelUpHpFixedValue(int value);
+
+  /// No description provided for @levelUpHpModePending.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM must approve the hit point mode change first.'**
+  String get levelUpHpModePending;
+
   /// No description provided for @levelUpHpRange.
   ///
   /// In en, this message translates to:
@@ -4052,6 +4082,12 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Starting level: 1'**
   String get wizardClassStartLevel;
+
+  /// No description provided for @wizardHpModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit points when leveling up'**
+  String get wizardHpModeTitle;
 
   /// No description provided for @wizardClassHitDie.
   ///

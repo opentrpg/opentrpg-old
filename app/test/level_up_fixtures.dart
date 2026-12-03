@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
+import 'package:opentrpg_dnd5e/session/campaign_rules.dart';
 
 import 'dice_test.dart' show SequenceRandom;
 import 'helpers/app_pump.dart';
@@ -49,9 +50,15 @@ Future<({FakeCharactersRepository characters, GoRouter router})> pumpLevelUp(
   int face = 6,
   FakeCatalogRepository? catalog,
   Size? size,
+  bool isDm = false,
+  CampaignRules? rules,
 }) async {
-  final characters = FakeCharactersRepository(characters: [character ?? levelUpCharacterJson()]);
+  final characters = FakeCharactersRepository(
+    characters: [character ?? levelUpCharacterJson()],
+    isDm: isDm,
+  );
   characters.levelUpPlans[''] = plan;
+  if (rules != null) characters.campaignRulesById['c1'] = rules;
   final fakes = AppFakes(
     campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
     characters: characters,

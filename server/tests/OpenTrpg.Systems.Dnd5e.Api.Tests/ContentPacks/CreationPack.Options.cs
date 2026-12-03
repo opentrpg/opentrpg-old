@@ -22,6 +22,7 @@ internal static partial class CreationPack
         ["auxiliary"] = true,
         ["prerequisites"] = new JsonObject { ["characterLevel"] = 3 },
         ["prerequisitesText"] = "Nivel 3 y haber escuchado un eco (texto ficticio).",
+        ["localized"] = new JsonObject { ["es"] = new JsonObject { ["prerequisitesText"] = "Nivel 3 y un eco escuchado (traducción ficticia)." } },
         ["levels"] = new JsonArray(new JsonObject { ["level"] = 1 }),
     });
 

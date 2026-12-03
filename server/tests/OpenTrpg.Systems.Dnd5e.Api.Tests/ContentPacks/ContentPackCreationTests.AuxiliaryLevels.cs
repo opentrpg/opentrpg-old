@@ -40,6 +40,10 @@ public partial class ContentPackCreationTests
         Assert.False(tamerOption.Allowed);
         Assert.Equal("Nivel 3 y haber escuchado un eco (texto ficticio).", tamerOption.PrerequisitesText);
         Assert.False(early.Single(c => c.ClassIndex == veil).Allowed);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("es");
+        var spanish = (await PlanAsync(s.Player, fighter.Id)).Classes.Single(c => c.ClassIndex == tamer);
+        Assert.Equal("Nivel 3 y un eco escuchado (traducción ficticia).", spanish.PrerequisitesText);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.Clear();
 
         var wizard = await DraftAsync(s, "wizard", 2, new { str = 8, dex = 14, con = 14, @int = 16, wis = 12, cha = 10 });
         await GrantAsync(s, wizard.Id);

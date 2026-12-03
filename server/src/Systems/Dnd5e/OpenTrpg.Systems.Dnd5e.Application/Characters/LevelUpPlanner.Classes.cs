@@ -45,7 +45,7 @@ public sealed partial class LevelUpPlanner
                 entry.SubclassIndex)
             {
                 Auxiliary = definition?.IsAuxiliary == true,
-                PrerequisitesText = definition?.PrerequisitesText,
+                PrerequisitesText = definition is null ? null : texts.For(definition.Source, definition.LocalizedJson).NullableText("prerequisitesText", definition.PrerequisitesText),
             });
         }
 
@@ -70,7 +70,7 @@ public sealed partial class LevelUpPlanner
             result.Add(new LevelUpClassDto(definition.Index, NameOf(definition.Index), reason is null, reason, definition.HitDie, true, 0, null)
             {
                 Auxiliary = definition.IsAuxiliary,
-                PrerequisitesText = definition.PrerequisitesText,
+                PrerequisitesText = texts.For(definition.Source, definition.LocalizedJson).NullableText("prerequisitesText", definition.PrerequisitesText),
             });
         }
 

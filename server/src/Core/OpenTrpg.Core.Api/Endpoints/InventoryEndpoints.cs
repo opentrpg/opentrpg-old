@@ -10,7 +10,6 @@ using OpenTrpg.Core.Application.Common;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Inventory and money of a character.</summary>
 public static class InventoryEndpoints
 {
     public static IEndpointRouteBuilder MapInventoryEndpoints(this IEndpointRouteBuilder app)
@@ -26,7 +25,7 @@ public static class InventoryEndpoints
         group.MapGet("/inventory", async (Guid id, ClaimsPrincipal user, GetInventoryHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("GetInventory")
-            .WithSummary("Inventario del personaje con dinero, peso total, capacidad de carga y objetos sintonizados. Dueño y DMs.");
+            .WithSummary("Character inventory with money, total weight, carrying capacity and attuned items. Owner and DMs.");
 
         group.MapPost("/inventory", async Task<Results<Created<CharacterItemDto>, Accepted<ChangeRequestDto>>> (
                 Guid id, AddInventoryItemRequest request, ClaimsPrincipal user, AddInventoryItemHandler handler, CancellationToken ct) =>
@@ -37,19 +36,19 @@ public static class InventoryEndpoints
                     : TypedResults.Created($"/api/v1/characters/{id}/inventory/{result.Item!.Id}", result.Item);
             })
             .WithName("AddInventoryItem")
-            .WithSummary("Añade un objeto: 201 si se aplica (DM o dueño en borrador); 202 con la solicitud AddItem/CustomItem si el personaje está activo.")
+            .WithSummary("Adds an item: 201 if applied (DM or owner while draft); 202 with the AddItem/CustomItem request if the character is active.")
             .ProducesValidationProblem();
 
         group.MapPatch("/inventory/{itemId:guid}", async (Guid id, Guid itemId, UpdateInventoryItemRequest request, ClaimsPrincipal user, UpdateInventoryItemHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, itemId, request, ct)))
             .WithName("UpdateInventoryItem")
-            .WithSummary("Equipa, sintoniza (máx. 3), anota, reordena o fija las cargas de un objeto, sin aprobación (dueño o DM).")
+            .WithSummary("Equips, attunes (max. 3), annotates, reorders or sets the charges of an item, without approval (owner or DM).")
             .ProducesValidationProblem();
 
         group.MapPost("/inventory/{itemId:guid}/use", async (Guid id, Guid itemId, AmountRequest? request, ClaimsPrincipal user, UseInventoryItemHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, itemId, request, ct)))
             .WithName("UseInventoryItem")
-            .WithSummary("Usa un objeto: resta cargas o cantidad (un consumible agotado desaparece). Devuelve el inventario.")
+            .WithSummary("Uses an item: subtracts charges or quantity (a depleted consumable disappears). Returns the inventory.")
             .ProducesValidationProblem();
 
         group.MapDelete("/inventory/{itemId:guid}", async Task<Results<NoContent, Accepted<ChangeRequestDto>>> (
@@ -61,7 +60,6 @@ public static class InventoryEndpoints
                 RemoveInventoryItemHandler handler,
                 CancellationToken ct) =>
             {
-                // The quantity travels in the body ({ quantity }); ?quantity= is accepted for clients that cannot send a DELETE body.
                 var request = body ?? (quantity is null ? null : new RemoveInventoryItemRequest(quantity));
                 var changeRequest = await handler.HandleAsync(user.GetUserId(), id, itemId, request, ct);
                 return changeRequest is null
@@ -69,7 +67,7 @@ public static class InventoryEndpoints
                     : TypedResults.Accepted($"/api/v1/change-requests/{changeRequest.Id}", changeRequest);
             })
             .WithName("RemoveInventoryItem")
-            .WithSummary("Quita unidades de un objeto (todas si no se indica quantity): 204 si se aplica (DM o borrador); 202 con la solicitud RemoveItem si el personaje está activo.")
+            .WithSummary("Removes units of an item (all if quantity is not given): 204 if applied (DM or draft); 202 with the RemoveItem request if the character is active.")
             .ProducesValidationProblem();
 
         group.MapPost("/money", async Task<Results<Ok<InventoryDto>, Accepted<ChangeRequestDto>>> (
@@ -81,7 +79,7 @@ public static class InventoryEndpoints
                     : TypedResults.Ok(result.Inventory!);
             })
             .WithName("AdjustMoney")
-            .WithSummary("Ajusta el dinero (deltaCp en piezas de cobre): 200 con el inventario si se aplica (DM o borrador); 202 con la solicitud AdjustMoney si el personaje está activo.")
+            .WithSummary("Adjusts the money (deltaCp in copper pieces): 200 with the inventory if applied (DM or draft); 202 with the AdjustMoney request if the character is active.")
             .ProducesValidationProblem();
 
         return app;

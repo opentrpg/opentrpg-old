@@ -4,7 +4,6 @@ using OpenTrpg.Core.Api.Realtime;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Realtime diagnostics for the app's "Probar conexión".</summary>
 public static class RealtimeEndpoints
 {
     public static IEndpointRouteBuilder MapRealtimeEndpoints(this IEndpointRouteBuilder app)
@@ -14,7 +13,7 @@ public static class RealtimeEndpoints
             .WithTags("Realtime")
             .RequireAuthorization()
             .WithName("GetRealtimeStatus")
-            .WithSummary("Conexiones abiertas del usuario al hub de tiempo real y transporte de la última (WebSockets, ServerSentEvents o LongPolling).")
+            .WithSummary("Open connections of the user to the realtime hub and the transport of the latest one (WebSockets, ServerSentEvents or LongPolling).")
             .ProducesProblem(StatusCodes.Status401Unauthorized);
 
         return app;

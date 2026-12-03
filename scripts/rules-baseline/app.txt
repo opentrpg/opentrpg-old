@@ -339,7 +339,6 @@ comments app/test/trust_store_test.dart
 comments app/test/update/update_fakes.dart
 comments app/test/update/update_ui_test.dart
 comments app/test/wizard_test.dart
-comments deploy/backup.sh
 comments desktop/lib/projector/multi_window_projector.dart
 comments desktop/lib/projector/projector_app.dart
 comments desktop/lib/secret_service_probe.dart

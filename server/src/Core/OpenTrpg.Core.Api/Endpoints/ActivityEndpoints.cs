@@ -5,7 +5,6 @@ using OpenTrpg.Core.Application.Activity;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>What the players do at the table (rolls, abilities), live for the DMs.</summary>
 public static class ActivityEndpoints
 {
     public static IEndpointRouteBuilder MapActivityEndpoints(this IEndpointRouteBuilder app)
@@ -23,14 +22,14 @@ public static class ActivityEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("LogActivity")
-            .WithSummary("Registra una tirada (kind roll) o el uso de una habilidad (kind ability) de un personaje propio (DMs: de cualquiera). Los DMs reciben activity.logged.")
+            .WithSummary("Logs a roll (kind roll) or an ability use (kind ability) for the user's own character (DMs: any character). DMs receive activity.logged.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
         group.MapGet("", async (Guid campaignId, ClaimsPrincipal user, ListActivityHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, ct)))
             .WithName("ListActivity")
-            .WithSummary("Las últimas 200 tiradas y habilidades de la campaña, las más recientes primero (en memoria: se vacía al reiniciar el servidor). Requiere al menos DM.")
+            .WithSummary("The last 200 rolls and abilities of the campaign, most recent first (in memory: cleared when the server restarts). Requires at least DM.")
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
         return app;

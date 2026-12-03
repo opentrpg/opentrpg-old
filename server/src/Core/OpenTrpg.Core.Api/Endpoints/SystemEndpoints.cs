@@ -13,7 +13,7 @@ public static class SystemEndpoints
 
         group.MapGet("/", (ListSystemsHandler handler) => TypedResults.Ok(handler.Handle()))
             .WithName("ListGameSystems")
-            .WithSummary("Sistemas de juego registrados en la instancia (id, nombre, versión y cuál es el predeterminado).");
+            .WithSummary("Game systems registered in the instance (id, name, version and which one is the default).");
 
         return app;
     }

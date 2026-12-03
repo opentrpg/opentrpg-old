@@ -3,17 +3,12 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Api.Abstractions.Resources;
 
 namespace OpenTrpg.Core.Api.Filters;
 
-/// <summary>
-/// Endpoint filters that scope the routes of a game system (<c>/api/v1/systems/{systemId}/...</c>) to the
-/// campaigns of that system: a character or campaign of another system answers <c>404</c>, as if it did not
-/// exist. A missing character or campaign is left to the handler, which answers its own 404.
-/// </summary>
 public static class GameSystemFilters
 {
-    /// <summary>The route belongs to a character (route value <paramref name="routeParameter"/>) of a campaign of <paramref name="systemId"/>.</summary>
     public static TBuilder RequireCharacterSystem<TBuilder>(this TBuilder builder, string systemId, string routeParameter = "id")
         where TBuilder : IEndpointConventionBuilder =>
         builder.AddEndpointFilter(async (context, next) =>
@@ -25,14 +20,13 @@ public static class GameSystemFilters
                     .GetOwnershipAsync(characterId, http.RequestAborted);
                 if (ownership is not null)
                 {
-                    await EnsureSystemAsync(http, ownership.CampaignId, systemId, "El personaje no existe.");
+                    await EnsureSystemAsync(http, ownership.CampaignId, systemId, Strings.CharacterNotFound);
                 }
             }
 
             return await next(context);
         });
 
-    /// <summary>The route belongs to a campaign (route value <paramref name="routeParameter"/>) of <paramref name="systemId"/>.</summary>
     public static TBuilder RequireCampaignSystem<TBuilder>(this TBuilder builder, string systemId, string routeParameter = "campaignId")
         where TBuilder : IEndpointConventionBuilder =>
         builder.AddEndpointFilter(async (context, next) =>
@@ -40,7 +34,7 @@ public static class GameSystemFilters
             var http = context.HttpContext;
             if (TryGetGuid(http, routeParameter, out var campaignId))
             {
-                await EnsureSystemAsync(http, campaignId, systemId, "La campaña no existe.");
+                await EnsureSystemAsync(http, campaignId, systemId, Strings.CampaignNotFound);
             }
 
             return await next(context);

@@ -20,7 +20,7 @@ public static class CharacterEndpoints
         campaigns.MapGet("", async (Guid campaignId, ClaimsPrincipal user, ListCharactersHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, ct)))
             .WithName("ListCampaignCharacters")
-            .WithSummary("Resumen de los personajes de la campaña. Los PG solo se muestran al dueño y a los DMs.");
+            .WithSummary("Summary of the campaign's characters. NPCs are only shown to the owner and the DMs.");
 
         campaigns.MapPost("", async (Guid campaignId, CreateCharacterRequest request, ClaimsPrincipal user, CreateCharacterHandler handler, CancellationToken ct) =>
             {
@@ -28,7 +28,7 @@ public static class CharacterEndpoints
                 return TypedResults.Created($"/api/v1/characters/{character.Id}", character);
             })
             .WithName("CreateCharacter")
-            .WithSummary("Crea un personaje en borrador. Un jugador crea el suyo; un DM no tiene personajes propios y debe indicar ownerUserId: un jugador de la campaña o null para un PNJ (400 si falta o es él mismo u otro DM).")
+            .WithSummary("Creates a draft character. A player creates their own; a DM has no characters of their own and must give ownerUserId: a player of the campaign or null for an NPC (400 if missing or if it is themselves or another DM).")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
@@ -43,7 +43,7 @@ public static class CharacterEndpoints
         group.MapGet("", async (Guid id, ClaimsPrincipal user, GetCharacterHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("GetCharacter")
-            .WithSummary("Hoja completa del personaje. Solo el dueño y los DMs.");
+            .WithSummary("Full character sheet. Owner and DMs only.");
 
         group.MapPost("/submit", async (Guid id, ClaimsPrincipal user, SubmitCharacterHandler handler, CancellationToken ct) =>
             {
@@ -51,27 +51,27 @@ public static class CharacterEndpoints
                 return TypedResults.Created($"/api/v1/change-requests/{request.Id}", request);
             })
             .WithName("SubmitCharacter")
-            .WithSummary("El dueño de un borrador pide al DM que lo active (solicitud Activate). 400 (code origin-choices-incomplete) si faltan elecciones de raza, trasfondo o de nivel 1 de la clase.")
+            .WithSummary("The owner of a draft asks the DM to activate it (Activate request). 400 (code origin-choices-incomplete) if race, background or class level 1 choices are missing.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/activate", async (Guid id, ClaimsPrincipal user, ActivateCharacterHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("ActivateCharacter")
-            .WithSummary("Un DM activa el personaje directamente; entra en juego con los PG al máximo. 400 (code origin-choices-incomplete) si faltan elecciones de raza, trasfondo o de nivel 1 de la clase.")
+            .WithSummary("A DM activates the character directly; it enters play with full HP. 400 (code origin-choices-incomplete) if race, background or class level 1 choices are missing.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPatch("/portrait", async (Guid id, SetPortraitRequest request, ClaimsPrincipal user, SetPortraitHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("SetCharacterPortrait")
-            .WithSummary("Fija (o quita, con fileId: null) el retrato del personaje con un fichero Portrait de la campaña. Dueño o DM.")
+            .WithSummary("Sets (or removes, with fileId: null) the character's portrait using a Portrait file of the campaign. Owner or DM.")
             .ProducesValidationProblem();
 
         group.MapPut("/owner", async (Guid id, SetCharacterOwnerRequest request, ClaimsPrincipal user, SetCharacterOwnerHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("SetCharacterOwner")
-            .WithSummary("Un DM reasigna el personaje a un jugador de la campaña ({ ownerUserId }) o lo convierte en PNJ ({ ownerUserId: null }), sin aprobación.")
+            .WithSummary("A DM reassigns the character to a player of the campaign ({ ownerUserId }) or turns it into an NPC ({ ownerUserId: null }), without approval.")
             .ProducesValidationProblem();
 
         group.MapDelete("", async (Guid id, ClaimsPrincipal user, DeleteCharacterHandler handler, CancellationToken ct) =>
@@ -80,7 +80,7 @@ public static class CharacterEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("DeleteCharacter")
-            .WithSummary("Borra el personaje: un DM siempre; el dueño solo en borrador.");
+            .WithSummary("Deletes the character: a DM always; the owner only while it is a draft.");
 
         return app;
     }

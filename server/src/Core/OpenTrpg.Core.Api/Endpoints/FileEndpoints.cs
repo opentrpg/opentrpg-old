@@ -5,20 +5,14 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Files;
 using OpenTrpg.Core.Domain.Users;
 using Microsoft.Net.Http.Headers;
+using OpenTrpg.Core.Api.Resources;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Multipart body of <c>POST /api/v1/files</c> (documentation only; the endpoint reads the form itself).</summary>
-/// <param name="File">The content.</param>
-/// <param name="Kind">MapImage | Portrait | LoreAttachment | LibraryDocument | AppRelease.</param>
-/// <param name="CampaignId">Campaign of MapImage and LoreAttachment files.</param>
-/// <param name="CharacterId">Character of Portrait files.</param>
 public sealed record UploadFileForm(IFormFile File, string Kind, Guid? CampaignId, Guid? CharacterId);
 
-/// <summary>Upload and download of stored files (map images, portraits, lore attachments, library PDFs, APK releases).</summary>
 public static class FileEndpoints
 {
-    /// <summary>Room above the maximum file size for the rest of the multipart body (field values, boundaries).</summary>
     public const long MultipartOverheadBytes = 1024 * 1024;
 
     public static IEndpointRouteBuilder MapFileEndpoints(this IEndpointRouteBuilder app)
@@ -34,7 +28,7 @@ public static class FileEndpoints
             .Accepts<UploadFileForm>("multipart/form-data")
             .Produces<StoredFileDto>(StatusCodes.Status201Created)
             .WithName("UploadFile")
-            .WithSummary("Sube un fichero (multipart: file, kind, campaignId?, characterId?). MapImage y LoreAttachment: DM; Portrait: dueño del personaje o DM; LibraryDocument y AppRelease: administrador.")
+            .WithSummary("Uploads a file (multipart: file, kind, campaignId?, characterId?). MapImage and LoreAttachment: DM; Portrait: character owner or DM; LibraryDocument and AppRelease: administrator.")
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status413PayloadTooLarge);
@@ -43,7 +37,7 @@ public static class FileEndpoints
             .Produces(StatusCodes.Status200OK, contentType: "application/octet-stream")
             .Produces(StatusCodes.Status206PartialContent, contentType: "application/octet-stream")
             .WithName("DownloadFile")
-            .WithSummary("Contenido del fichero con ETag y soporte de Range. Los de campaña, solo para miembros; los globales, para cualquier usuario.");
+            .WithSummary("File content with ETag and Range support. Campaign files, members only; global files, any user.");
 
         return app;
     }
@@ -56,7 +50,7 @@ public static class FileEndpoints
         CancellationToken cancellationToken)
     {
         var form = await ReadUploadFormAsync(request, storage, cancellationToken);
-        var file = form.Files.GetFile("file") ?? throw AppException.Validation("file", "Falta el fichero.");
+        var file = form.Files.GetFile("file") ?? throw AppException.Validation("file", Strings.FileMissing);
         var command = new UploadFileCommand(
             file.OpenReadStream(),
             file.FileName,
@@ -72,13 +66,9 @@ public static class FileEndpoints
         }
     }
 
-    /// <summary>
-    /// Reads a multipart upload, answering 413 when it exceeds the maximum upload size and 400 when the
-    /// request is not a valid multipart form. Shared by the endpoints that accept a file.
-    /// </summary>
     internal static async Task<IFormCollection> ReadUploadFormAsync(HttpRequest request, IFileStorage storage, CancellationToken cancellationToken)
     {
-        var tooLarge = $"El fichero supera el tamaño máximo permitido ({storage.MaxUploadBytes / (1024 * 1024)} MB).";
+        var tooLarge = string.Format(Strings.FileTooLarge, storage.MaxUploadBytes / (1024 * 1024));
         if (request.ContentLength > storage.MaxUploadBytes + MultipartOverheadBytes)
         {
             throw AppException.PayloadTooLarge(tooLarge);
@@ -86,7 +76,7 @@ public static class FileEndpoints
 
         if (!request.HasFormContentType)
         {
-            throw AppException.Validation("file", "La petición debe ser multipart/form-data.");
+            throw AppException.Validation("file", Strings.UploadNotMultipart);
         }
 
         try
@@ -95,12 +85,11 @@ public static class FileEndpoints
         }
         catch (InvalidDataException) when (request.ContentLength is null)
         {
-            // The multipart reader refused a part larger than its limit (set from the maximum upload size).
             throw AppException.PayloadTooLarge(tooLarge);
         }
         catch (InvalidDataException)
         {
-            throw AppException.Validation("file", "El formulario no es válido.");
+            throw AppException.Validation("file", Strings.FormInvalid);
         }
         catch (BadHttpRequestException exception) when (exception.StatusCode == StatusCodes.Status413PayloadTooLarge)
         {
@@ -112,7 +101,6 @@ public static class FileEndpoints
     {
         var file = await handler.HandleAsync(user.GetUserId(), id, cancellationToken);
 
-        // Files never change once stored, so they can be cached by the client for a day.
         http.Response.Headers.CacheControl = "private, max-age=86400";
         http.Response.Headers.XContentTypeOptions = "nosniff";
         return Results.File(
@@ -131,6 +119,6 @@ public static class FileEndpoints
             return null;
         }
 
-        return Guid.TryParse(value, out var id) ? id : throw AppException.Validation(field, "El identificador no es válido.");
+        return Guid.TryParse(value, out var id) ? id : throw AppException.Validation(field, Strings.IdentifierInvalid);
     }
 }

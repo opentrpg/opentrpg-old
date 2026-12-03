@@ -2,10 +2,10 @@ using System.Security.Claims;
 using OpenTrpg.Core.Api.Auth;
 using OpenTrpg.Core.Application.Archive;
 using OpenTrpg.Core.Domain.Users;
+using OpenTrpg.Core.Api.Resources;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Export and import of whole campaigns as <c>.otrpg</c> archives (phase 39B, ADR 0012).</summary>
 public static class CampaignArchiveEndpoints
 {
     public static IEndpointRouteBuilder MapCampaignArchiveEndpoints(this IEndpointRouteBuilder app)
@@ -23,7 +23,7 @@ public static class CampaignArchiveEndpoints
             })
             .Produces(StatusCodes.Status200OK, contentType: "application/zip")
             .WithName("ExportCampaign")
-            .WithSummary("Descarga la campaña como archivo .otrpg (ZIP). Solo el propietario o un administrador.")
+            .WithSummary("Downloads the campaign as an .otrpg file (ZIP). Owner or administrator only.")
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
@@ -34,7 +34,7 @@ public static class CampaignArchiveEndpoints
             .Produces<CampaignArchivePreviewDto>()
             .Produces<CampaignArchiveImportResultDto>(StatusCodes.Status201Created)
             .WithName("ImportCampaign")
-            .WithSummary("Importa un archivo .otrpg como campaña nueva del usuario (multipart, campo file). dryRun=true devuelve la vista previa sin escribir nada; si faltan paquetes de contenido hace falta allowMissingPacks=true.")
+            .WithSummary("Imports an .otrpg file as a new campaign of the user (multipart, field file). dryRun=true returns the preview without writing anything; if content packs are missing, allowMissingPacks=true is required.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status413PayloadTooLarge);
@@ -51,9 +51,8 @@ public static class CampaignArchiveEndpoints
         ImportCampaignHandler handler,
         CancellationToken cancellationToken)
     {
-        var tooLarge = $"El archivo supera el tamaño máximo ({limits.MaxArchiveBytes / (1024 * 1024)} MB).";
+        var tooLarge = string.Format(Strings.ArchiveTooLarge, limits.MaxArchiveBytes / (1024 * 1024));
         var path = Path.Combine(Path.GetTempPath(), $"opentrpg-upload-{Guid.NewGuid():N}{CampaignArchiveFormat.FileExtension}");
-        // Streamed to a temporary file (deleted on close) so the ZIP can be read without holding it in memory.
         await using var archive = new FileStream(
             path, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 81_920, FileOptions.Asynchronous | FileOptions.DeleteOnClose);
         await RequestBodies.CopyLimitedAsync(request, archive, limits.MaxArchiveBytes, tooLarge, cancellationToken);

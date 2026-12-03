@@ -3,7 +3,6 @@ using OpenTrpg.Core.Application.Setup;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>First-boot setup of the instance. Anonymous: it only works while there are no users.</summary>
 public static class SetupEndpoints
 {
     public static IEndpointRouteBuilder MapSetupEndpoints(this IEndpointRouteBuilder app)
@@ -16,13 +15,13 @@ public static class SetupEndpoints
                 TypedResults.Ok(await handler.HandleAsync(ct)))
             .AllowAnonymous()
             .WithName("GetSetupStatus")
-            .WithSummary("Indica si la instancia necesita crear su primer administrador.");
+            .WithSummary("Tells whether the instance needs to create its first administrator.");
 
         group.MapPost("/admin", async (CreateInitialAdminRequest request, CreateInitialAdminHandler handler, CancellationToken ct) =>
                 TypedResults.Created((string?)null, await handler.HandleAsync(request, ct)))
             .AllowAnonymous()
             .WithName("CreateInitialAdmin")
-            .WithSummary("Crea el primer administrador (solo si aún no hay usuarios).")
+            .WithSummary("Creates the first administrator (only if there are no users yet).")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

@@ -248,7 +248,7 @@ public class ContentPackEndpointsTests(ContentPackApiFactory factory) : IClassFi
 
         // A multipart form without the file field.
         using var form = new MultipartFormDataContent { { new StringContent("x"), "other" } };
-        Assert.Equal(["file: Falta el fichero del paquete."], await ReadErrorsAsync(await admin.PostAsync(PacksUrl, form)));
+        Assert.Equal(["file: The content pack file is missing."], await ReadErrorsAsync(await admin.PostAsync(PacksUrl, form)));
     }
 
     [Fact]
@@ -357,7 +357,7 @@ public class ContentPackEndpointsTests(ContentPackApiFactory factory) : IClassFi
     {
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var problem = await response.ReadProblemAsync();
-        Assert.Equal("El paquete de contenido no es válido.", problem.GetProperty("title").GetString());
+        Assert.Equal("The content pack is not valid.", problem.GetProperty("title").GetString());
         return problem.GetProperty("errors").EnumerateArray().Select(e => e.GetString()!).ToList();
     }
 }

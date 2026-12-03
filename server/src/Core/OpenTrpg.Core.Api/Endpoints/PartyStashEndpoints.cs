@@ -5,7 +5,6 @@ using OpenTrpg.Core.Application.Items;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Party stash of a campaign: shared loot and gold.</summary>
 public static class PartyStashEndpoints
 {
     public static IEndpointRouteBuilder MapPartyStashEndpoints(this IEndpointRouteBuilder app)
@@ -21,7 +20,7 @@ public static class PartyStashEndpoints
         group.MapGet("", async (Guid campaignId, ClaimsPrincipal user, GetStashHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, ct)))
             .WithName("GetPartyStash")
-            .WithSummary("Alijo del grupo: oro común y objetos que aún no son de nadie. Cualquier miembro.");
+            .WithSummary("Party stash: shared gold and items that belong to nobody yet. Any member.");
 
         group.MapPost("/items", async (Guid campaignId, AddStashItemRequest request, ClaimsPrincipal user, AddStashItemHandler handler, CancellationToken ct) =>
             {
@@ -29,13 +28,13 @@ public static class PartyStashEndpoints
                 return TypedResults.Created($"/api/v1/campaigns/{campaignId}/stash/items/{item.Id}", item);
             })
             .WithName("AddPartyStashItem")
-            .WithSummary("Añade botín al alijo (objeto del catálogo de la campaña y/o personalizado). Requiere al menos DM.")
+            .WithSummary("Adds loot to the stash (campaign catalog item and/or custom). Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapPatch("/items/{itemId:guid}", async (Guid campaignId, Guid itemId, UpdateStashItemRequest request, ClaimsPrincipal user, UpdateStashItemHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, itemId, request, ct)))
             .WithName("UpdatePartyStashItem")
-            .WithSummary("Cambia la cantidad o las notas de un objeto del alijo. Requiere al menos DM.")
+            .WithSummary("Changes the quantity or notes of a stash item. Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapDelete("/items/{itemId:guid}", async (Guid campaignId, Guid itemId, ClaimsPrincipal user, DeleteStashItemHandler handler, CancellationToken ct) =>
@@ -44,33 +43,33 @@ public static class PartyStashEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("DeletePartyStashItem")
-            .WithSummary("Quita un objeto del alijo. Requiere al menos DM.");
+            .WithSummary("Removes an item from the stash. Requires at least DM.");
 
         group.MapPost("/items/{itemId:guid}/take", async (Guid campaignId, Guid itemId, TakeStashItemRequest request, ClaimsPrincipal user, TakeStashItemHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, itemId, request, ct)))
             .WithName("TakePartyStashItem")
-            .WithSummary("Pasa unidades del alijo al inventario de un personaje: el jugador con uno propio si la campaña lo permite; el DM con cualquiera. Devuelve el alijo.")
+            .WithSummary("Moves units from the stash to a character's inventory: the player with one of their own if the campaign allows it; the DM with any. Returns the stash.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/items/return", async (Guid campaignId, ReturnStashItemRequest request, ClaimsPrincipal user, ReturnStashItemHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("ReturnPartyStashItem")
-            .WithSummary("Devuelve unidades de un objeto del inventario al alijo (mismos permisos que tomar; no sintonizados). Devuelve el alijo.")
+            .WithSummary("Returns units of an inventory item to the stash (same permissions as taking; not attuned). Returns the stash.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/gold", async (Guid campaignId, StashGoldRequest request, ClaimsPrincipal user, StashGoldHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("AdjustPartyStashGold")
-            .WithSummary("Añade (deltaCp positivo) o retira (negativo, sin bajar de 0) oro común en piezas de cobre. Requiere al menos DM.")
+            .WithSummary("Adds (positive deltaCp) or withdraws (negative, not below 0) shared gold in copper pieces. Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/gold/split", async (Guid campaignId, SplitStashGoldRequest? request, ClaimsPrincipal user, SplitStashGoldHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request ?? new SplitStashGoldRequest(), ct)))
             .WithName("SplitPartyStashGold")
-            .WithSummary("Reparte el oro común a partes iguales (en pc) entre los personajes activos o los indicados; el resto queda en el alijo. Requiere al menos DM.")
+            .WithSummary("Splits the shared gold equally (in cp) among the active or given characters; the remainder stays in the stash. Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

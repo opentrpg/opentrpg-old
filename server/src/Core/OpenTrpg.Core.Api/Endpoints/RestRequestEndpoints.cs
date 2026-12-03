@@ -5,7 +5,6 @@ using OpenTrpg.Core.Application.Characters;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Rests asked to the DM: the owner asks (or cancels), a DM approves or rejects.</summary>
 public static class RestRequestEndpoints
 {
     public static IEndpointRouteBuilder MapRestRequestEndpoints(this IEndpointRouteBuilder app)
@@ -24,7 +23,7 @@ public static class RestRequestEndpoints
                 return TypedResults.Created($"/api/v1/rest-requests/{created.Id}", created);
             })
             .WithName("CreateRestRequest")
-            .WithSummary("El dueño pide un descanso al DM ({ kind: short|long, hitDice?: { clase: n } }). 409 si ya hay uno pendiente o el personaje no está activo.")
+            .WithSummary("The owner asks the DM for a rest ({ kind: short|long, hitDice?: { class: n } }). 409 if one is already pending or the character is not active.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
@@ -34,7 +33,7 @@ public static class RestRequestEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("CancelRestRequest")
-            .WithSummary("El dueño cancela el descanso pendiente de su personaje (404 si no hay ninguno).");
+            .WithSummary("The owner cancels their character's pending rest (404 if there is none).");
 
         app.MapGet("/api/v1/campaigns/{campaignId:guid}/rest-requests", async (
                 Guid campaignId, string? status, ClaimsPrincipal user, ListRestRequestsHandler handler, CancellationToken ct) =>
@@ -42,7 +41,7 @@ public static class RestRequestEndpoints
             .WithTags("RestRequests")
             .RequireAuthorization()
             .WithName("ListRestRequests")
-            .WithSummary("Peticiones de descanso de la campaña (DM: todas; jugador: las de sus personajes). Filtro opcional ?status=Pending.")
+            .WithSummary("Rest requests of the campaign (DM: all; player: those of their characters). Optional filter ?status=Pending.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status404NotFound);
@@ -58,19 +57,19 @@ public static class RestRequestEndpoints
         group.MapGet("", async (Guid id, ClaimsPrincipal user, GetRestRequestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("GetRestRequest")
-            .WithSummary("Detalle de una petición de descanso: DMs y el dueño del personaje.");
+            .WithSummary("Rest request detail: DMs and the character's owner.");
 
         group.MapPost("/approve", async (Guid id, ResolveRestRequestRequest? request, ClaimsPrincipal user, ApproveRestRequestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("ApproveRestRequest")
-            .WithSummary("Un DM aprueba el descanso y se aplica con las reglas del PHB (el corto gasta los dados pedidos que queden). 409 si ya no está pendiente.")
+            .WithSummary("A DM approves the rest and it is applied with the PHB rules (a short rest spends the requested dice that remain). 409 if it is no longer pending.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/reject", async (Guid id, ResolveRestRequestRequest? request, ClaimsPrincipal user, RejectRestRequestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("RejectRestRequest")
-            .WithSummary("Un DM rechaza el descanso ({ comment? } opcional). 409 si ya no está pendiente.")
+            .WithSummary("A DM rejects the rest (optional { comment? }). 409 if it is no longer pending.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

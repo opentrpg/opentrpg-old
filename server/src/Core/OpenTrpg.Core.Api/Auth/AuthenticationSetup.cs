@@ -9,7 +9,6 @@ namespace OpenTrpg.Core.Api.Auth;
 
 public static class AuthenticationSetup
 {
-    /// <summary>Path prefix of the SignalR hubs, where the token may come in the query string.</summary>
     public const string HubsPathPrefix = "/hubs";
 
     public const string AccessTokenQueryParameter = "access_token";
@@ -18,7 +17,6 @@ public static class AuthenticationSetup
     {
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
 
-        // Configured lazily from JwtOptions so configuration overrides (env vars, tests) apply.
         services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
             .Configure<IOptions<JwtOptions>>((bearer, jwtOptions) =>
             {
@@ -39,8 +37,6 @@ public static class AuthenticationSetup
                     RoleClaimType = JwtClaimTypes.Role,
                 };
 
-                // WebSockets and server-sent events cannot carry an Authorization header from browsers and some
-                // clients: SignalR sends the token as ?access_token=, accepted only on the hub paths.
                 bearer.Events = new JwtBearerEvents
                 {
                     OnMessageReceived = context =>

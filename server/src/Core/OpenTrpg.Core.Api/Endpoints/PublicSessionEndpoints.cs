@@ -3,10 +3,6 @@ using OpenTrpg.Core.Application.Sessions;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>
-/// Anonymous endpoints behind the link of the session emails: the signed <c>token</c> identifies the
-/// member, so attendance can be answered without the app.
-/// </summary>
 public static class PublicSessionEndpoints
 {
     public static IEndpointRouteBuilder MapPublicSessionEndpoints(this IEndpointRouteBuilder app)
@@ -21,12 +17,12 @@ public static class PublicSessionEndpoints
         group.MapGet("", async (Guid id, string? token, GetPublicSessionHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(id, token, ct)))
             .WithName("GetPublicSession")
-            .WithSummary("Sesión vista por el miembro al que se emitió el token del enlace. 401 si el token no es válido.");
+            .WithSummary("Session as seen by the member the link token was issued to. 401 if the token is not valid.");
 
         group.MapPost("/rsvp", async (Guid id, string? token, PublicRsvpRequest request, PublicRsvpHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(id, token, request, ct)))
             .WithName("RespondToPublicSession")
-            .WithSummary("Responde Yes, No o Maybe en nombre del miembro del token. 401 si el token no es válido.")
+            .WithSummary("Answers Yes, No or Maybe on behalf of the token's member. 401 if the token is not valid.")
             .ProducesValidationProblem();
 
         return app;

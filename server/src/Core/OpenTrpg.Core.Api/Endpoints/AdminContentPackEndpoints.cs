@@ -2,17 +2,15 @@ using OpenTrpg.Core.Api.Auth;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.ContentPacks;
+using OpenTrpg.Core.Api.Resources;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Multipart body of <c>POST /api/v1/admin/content-packs</c> (documentation only; the endpoint reads the request itself).</summary>
-/// <param name="File">The pack JSON (docs/content-packs.md), at most 20 MB.</param>
 public sealed record ImportContentPackForm(IFormFile File);
 
-/// <summary>Administration of the private content packs of the instance (ADR 0007).</summary>
 public static class AdminContentPackEndpoints
 {
-    public const string ValidationTitle = "El paquete de contenido no es válido.";
+    public static string ValidationTitle => Strings.ContentPackInvalidTitle;
 
     public static IEndpointRouteBuilder MapAdminContentPackEndpoints(this IEndpointRouteBuilder app)
     {
@@ -25,14 +23,14 @@ public static class AdminContentPackEndpoints
         group.MapGet("", async (ListContentPacksHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(ct)))
             .WithName("ListContentPacks")
-            .WithSummary("Paquetes de contenido de la instancia (el base de cada sistema primero): id, sistema, nombre, versión, versión de formato, isBase, fecha de importación, recuentos y requires.");
+            .WithSummary("Content packs of the instance (each system's base pack first): id, system, name, version, format version, isBase, import date, counts and requires.");
 
         group.MapPost("", ImportAsync)
             .DisableAntiforgery()
             .Accepts<ImportContentPackForm>("multipart/form-data", "application/json")
             .Produces<ContentPackImportResultDto>(StatusCodes.Status201Created)
             .WithName("ImportContentPack")
-            .WithSummary("Importa o reemplaza un paquete de contenido (formato 3): multipart con file, o el JSON del paquete como cuerpo. No se activa en ninguna campaña. 400 con errors: lista de \"ruta: mensaje\".")
+            .WithSummary("Imports or replaces a content pack (format 3): multipart with file, or the pack JSON as the body. It is not enabled in any campaign. 400 with errors: list of \"path: message\".")
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status413PayloadTooLarge);
 
@@ -42,7 +40,7 @@ public static class AdminContentPackEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("DeleteContentPack")
-            .WithSummary("Borra el contenido del paquete y su activación en las campañas. Los personajes conservan sus índices y la ficha lo marca como no disponible (catalogMissing). 409 base-pack para el paquete base.")
+            .WithSummary("Deletes the pack content and its activation in campaigns. Characters keep their indexes and the sheet flags it as unavailable (catalogMissing). 409 base-pack for the base pack.")
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
 
@@ -67,7 +65,6 @@ public static class AdminContentPackEndpoints
         }
         catch (AppException exception) when (exception.Kind == AppErrorKind.Validation)
         {
-            // Same shape as the pack errors (a list of "path: message") for a missing file or a bad form.
             var errors = (exception.Errors ?? new Dictionary<string, string[]>())
                 .SelectMany(e => e.Value.Select(message => $"{e.Key}: {message}"))
                 .ToList();
@@ -82,7 +79,6 @@ public static class AdminContentPackEndpoints
             detail: detail,
             extensions: new Dictionary<string, object?> { ["errors"] = errors });
 
-    /// <summary>The pack from the <c>file</c> field of a multipart form or from a JSON body, buffered and size-checked.</summary>
     private static async Task<MemoryStream> ReadPackAsync(HttpRequest request, IFileStorage storage, CancellationToken cancellationToken)
     {
         if (request.HasJsonContentType())
@@ -96,7 +92,7 @@ public static class AdminContentPackEndpoints
         }
 
         var form = await FileEndpoints.ReadUploadFormAsync(request, storage, cancellationToken);
-        var file = form.Files.GetFile("file") ?? throw AppException.Validation("file", "Falta el fichero del paquete.");
+        var file = form.Files.GetFile("file") ?? throw AppException.Validation("file", Strings.ContentPackFileMissing);
         if (file.Length > ContentPackLimits.MaxFileBytes)
         {
             throw TooLarge();
@@ -127,5 +123,5 @@ public static class AdminContentPackEndpoints
     }
 
     private static AppException TooLarge() =>
-        AppException.PayloadTooLarge($"El paquete supera el tamaño máximo permitido ({ContentPackLimits.MaxFileBytes / (1024 * 1024)} MB).");
+        AppException.PayloadTooLarge(string.Format(Strings.ContentPackTooLarge, ContentPackLimits.MaxFileBytes / (1024 * 1024)));
 }

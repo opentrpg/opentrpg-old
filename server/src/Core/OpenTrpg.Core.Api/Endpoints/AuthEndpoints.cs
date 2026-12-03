@@ -20,7 +20,7 @@ public static class AuthEndpoints
             .RequireRateLimiting(RateLimitingSetup.LoginPolicy)
             .AddEndpointFilter<LoginAccountRateLimitFilter>()
             .WithName("Login")
-            .WithSummary("Inicia sesión con email y contraseña. 429 tras demasiados intentos por IP o por cuenta.")
+            .WithSummary("Signs in with email and password. 429 after too many attempts per IP or per account.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status429TooManyRequests);
@@ -29,7 +29,7 @@ public static class AuthEndpoints
                 TypedResults.Ok(await handler.HandleAsync(request, ct)))
             .AllowAnonymous()
             .WithName("RefreshToken")
-            .WithSummary("Rota el refresh token y emite un nuevo access token.")
+            .WithSummary("Rotates the refresh token and issues a new access token.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
 
@@ -40,7 +40,7 @@ public static class AuthEndpoints
             })
             .RequireAuthorization()
             .WithName("Logout")
-            .WithSummary("Revoca el refresh token indicado.")
+            .WithSummary("Revokes the given refresh token.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
 
@@ -51,7 +51,7 @@ public static class AuthEndpoints
             })
             .AllowAnonymous()
             .WithName("ForgotPassword")
-            .WithSummary("Envía un enlace para restablecer la contraseña. Responde 202 siempre.")
+            .WithSummary("Sends a link to reset the password. Always responds 202.")
             .ProducesValidationProblem();
 
         group.MapPost("/password/set", async (SetPasswordRequest request, SetPasswordHandler handler, CancellationToken ct) =>
@@ -61,7 +61,7 @@ public static class AuthEndpoints
             })
             .AllowAnonymous()
             .WithName("SetPassword")
-            .WithSummary("Establece la contraseña con un token de alta o de restablecimiento.")
+            .WithSummary("Sets the password with a welcome or reset token.")
             .ProducesValidationProblem();
 
         group.MapGet("/me", async (ClaimsPrincipal user, GetMeHandler handler, CancellationToken ct) =>
@@ -75,7 +75,7 @@ public static class AuthEndpoints
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), request, ct)))
             .RequireAuthorization()
             .WithName("UpdateMe")
-            .WithSummary("Edita el nombre visible y si el usuario recibe correos (notificationsEnabled).")
+            .WithSummary("Edits the display name and whether the user receives emails (notificationsEnabled).")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
 

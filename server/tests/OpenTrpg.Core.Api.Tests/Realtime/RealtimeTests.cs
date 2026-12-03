@@ -32,7 +32,7 @@ public sealed class RealtimeTests(ApiFactory factory) : IClassFixture<ApiFactory
         var exception = await Assert.ThrowsAsync<HubException>(() => connection.InvokeAsync("JoinCampaign", other.CampaignId));
         await connection.InvokeAsync("LeaveCampaign", s.CampaignId);
 
-        Assert.Contains("No perteneces a esta campaña.", exception.Message);
+        Assert.Contains("You do not belong to this campaign.", exception.Message);
     }
 
     [Fact]
@@ -234,7 +234,7 @@ public sealed class RealtimeTests(ApiFactory factory) : IClassFixture<ApiFactory
                 error = e;
             }
 
-            Assert.Contains("Demasiadas conexiones abiertas.", error?.Message);
+            Assert.Contains("Too many open connections.", error?.Message);
             Assert.Equal(5, (await user.Client.GetFromJsonAsync<RealtimeStatusDto>("/api/v1/realtime/status"))!.Connections);
         }
         finally
@@ -276,7 +276,7 @@ public sealed class RealtimeTests(ApiFactory factory) : IClassFixture<ApiFactory
         }
 
         var rejoin = await Assert.ThrowsAsync<HubException>(() => playerConnection.InvokeAsync("JoinCampaign", s.CampaignId));
-        Assert.Contains("No perteneces a esta campaña.", rejoin.Message);
+        Assert.Contains("You do not belong to this campaign.", rejoin.Message);
     }
 
     [Fact]
@@ -313,7 +313,7 @@ public sealed class RealtimeTests(ApiFactory factory) : IClassFixture<ApiFactory
             error = e;
         }
 
-        Assert.Contains("La cuenta está desactivada.", error?.Message);
+        Assert.Contains("The account is deactivated.", error?.Message);
     }
 
     [Fact]

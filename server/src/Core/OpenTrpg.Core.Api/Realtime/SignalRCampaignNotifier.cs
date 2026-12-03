@@ -3,10 +3,6 @@ using Microsoft.AspNetCore.SignalR;
 
 namespace OpenTrpg.Core.Api.Realtime;
 
-/// <summary>
-/// <see cref="ICampaignNotifier"/> over <see cref="CampaignHub"/>. A failed send is logged and swallowed:
-/// the change is already saved and clients catch up on their next fetch.
-/// </summary>
 internal sealed class SignalRCampaignNotifier(IHubContext<CampaignHub> hub, ILogger<SignalRCampaignNotifier> logger) : ICampaignNotifier
 {
     public Task NotifyAsync(CampaignEvent e, CancellationToken cancellationToken = default) =>

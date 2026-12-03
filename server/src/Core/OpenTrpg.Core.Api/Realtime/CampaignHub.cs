@@ -4,13 +4,12 @@ using OpenTrpg.Core.Infrastructure.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Connections.Features;
 using Microsoft.AspNetCore.SignalR;
+using OpenTrpg.Core.Api.Resources;
 
 namespace OpenTrpg.Core.Api.Realtime;
 
-/// <summary>SignalR group names and the client method that receives the events.</summary>
 public static class CampaignGroups
 {
-    /// <summary>Client method invoked with a <see cref="CampaignEvent"/>.</summary>
     public const string EventMethod = "campaignEvent";
 
     public static string Campaign(Guid campaignId) => $"campaign:{campaignId}";
@@ -18,22 +17,14 @@ public static class CampaignGroups
     public static string User(Guid userId) => $"user:{userId}";
 }
 
-/// <summary>
-/// Realtime hub (<c>/hubs/campaign</c>). It only notifies (see <see cref="ICampaignNotifier"/>): every
-/// connection joins <c>user:{id}</c> on connect and <c>campaign:{id}</c> through
-/// <see cref="JoinCampaign"/> once membership is checked. Authenticated with the API's JWT (the
-/// <c>access_token</c> query parameter is accepted on this path). Inactive users are refused and each
-/// user may keep at most <see cref="RealtimeOptions.MaxConnectionsPerUser"/> connections
-/// (<see cref="ConnectionTracker"/>).
-/// </summary>
 [Authorize]
 public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, ConnectionTracker tracker) : Hub
 {
     public const string Path = "/hubs/campaign";
 
-    public const string TooManyConnectionsMessage = "Demasiadas conexiones abiertas.";
+    public static string TooManyConnectionsMessage => Strings.HubTooManyConnections;
 
-    public const string InactiveAccountMessage = "La cuenta está desactivada.";
+    public static string InactiveAccountMessage => Strings.HubInactiveAccount;
 
     public override async Task OnConnectedAsync()
     {
@@ -56,7 +47,6 @@ public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, C
         }
         catch
         {
-            // OnDisconnectedAsync is not called when OnConnectedAsync fails: release the slot here.
             tracker.Unregister(userId, Context.ConnectionId);
             throw;
         }
@@ -72,14 +62,11 @@ public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, C
         return base.OnDisconnectedAsync(exception);
     }
 
-    /// <summary>Starts receiving the events of a campaign the user is a member of.</summary>
     public async Task JoinCampaign(Guid campaignId)
     {
         var userId = CurrentUserId();
         await EnsureMemberAsync(campaignId, userId);
 
-        // Marked before joining so a concurrent removal finds the connection; checked again afterwards
-        // in case the membership ended in between.
         tracker.MarkJoined(userId, Context.ConnectionId, campaignId);
         await Groups.AddToGroupAsync(Context.ConnectionId, CampaignGroups.Campaign(campaignId), Context.ConnectionAborted);
         try
@@ -93,7 +80,6 @@ public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, C
         }
     }
 
-    /// <summary>Stops receiving the events of a campaign.</summary>
     public Task LeaveCampaign(Guid campaignId)
     {
         tracker.MarkLeft(CurrentUserId(), Context.ConnectionId, campaignId);
@@ -104,12 +90,12 @@ public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, C
     {
         if (await access.GetRoleAsync(campaignId, userId, Context.ConnectionAborted) is null)
         {
-            throw new HubException("No perteneces a esta campaña.");
+            throw new HubException(Strings.HubNotCampaignMember);
         }
     }
 
     private Guid CurrentUserId() =>
         Context.User is { } user && Guid.TryParse(user.FindFirst(JwtClaimTypes.Subject)?.Value, out var id)
             ? id
-            : throw new HubException("La sesión no es válida.");
+            : throw new HubException(Strings.HubSessionInvalid);
 }

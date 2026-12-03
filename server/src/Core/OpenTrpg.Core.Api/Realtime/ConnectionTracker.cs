@@ -4,16 +4,8 @@ using Microsoft.Extensions.Options;
 
 namespace OpenTrpg.Core.Api.Realtime;
 
-/// <summary>Realtime state of a user: open hub connections and the transport of the latest one.</summary>
-/// <param name="Transport">"WebSockets", "ServerSentEvents" or "LongPolling"; null without connections.</param>
 public sealed record RealtimeStatusDto(int Connections, string? Transport);
 
-/// <summary>
-/// Open connections of the campaign hub by user (singleton, single instance): enforces
-/// <see cref="RealtimeOptions.MaxConnectionsPerUser"/>, remembers the campaign groups each connection
-/// joined so a removed member can be taken out of them, and closes every connection of a deactivated
-/// user. Never throws from <see cref="IRealtimeConnections"/>: failures are logged.
-/// </summary>
 public sealed class ConnectionTracker(
     IOptions<RealtimeOptions> options,
     IHubContext<CampaignHub> hub,
@@ -23,7 +15,6 @@ public sealed class ConnectionTracker(
     private readonly Dictionary<Guid, Dictionary<string, TrackedConnection>> _byUser = [];
     private long _sequence;
 
-    /// <summary>Registers a connection; false (and nothing registered) when the user already has the maximum.</summary>
     public bool TryRegister(Guid userId, HubCallerContext context, string? transport)
     {
         lock (_gate)
@@ -60,7 +51,6 @@ public sealed class ConnectionTracker(
         }
     }
 
-    /// <summary>Remembers that the connection joined the campaign group (call before adding it to the group).</summary>
     public void MarkJoined(Guid userId, string connectionId, Guid campaignId)
     {
         lock (_gate)
@@ -148,7 +138,6 @@ public sealed class ConnectionTracker(
 
         public string? Transport { get; } = transport;
 
-        /// <summary>Registration order: the latest connection gives the reported transport.</summary>
         public long Sequence { get; } = sequence;
 
         public HashSet<Guid> Campaigns { get; } = [];

@@ -5,7 +5,6 @@ using OpenTrpg.Core.Application.Library;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>PDF library of the instance and the documents each campaign recommends.</summary>
 public static class LibraryEndpoints
 {
     public static IEndpointRouteBuilder MapLibraryEndpoints(this IEndpointRouteBuilder app)
@@ -19,7 +18,7 @@ public static class LibraryEndpoints
         library.MapGet("", async ([AsParameters] ListLibraryQuery query, ListLibraryHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(query, ct)))
             .WithName("ListLibrary")
-            .WithSummary("Documentos de la biblioteca de la instancia (cualquier usuario), con búsqueda y categoría.")
+            .WithSummary("Documents of the instance library (any user), with search and category.")
             .ProducesValidationProblem();
 
         library.MapPost("", async (CreateLibraryDocumentRequest request, ClaimsPrincipal user, CreateLibraryDocumentHandler handler, CancellationToken ct) =>
@@ -29,7 +28,7 @@ public static class LibraryEndpoints
             })
             .RequireAuthorization(AuthPolicies.Admin)
             .WithName("CreateLibraryDocument")
-            .WithSummary("Publica en la biblioteca un PDF subido como LibraryDocument. Solo administradores.")
+            .WithSummary("Publishes in the library a PDF uploaded as LibraryDocument. Administrators only.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
@@ -37,7 +36,7 @@ public static class LibraryEndpoints
                 TypedResults.Ok(await handler.HandleAsync(id, request, ct)))
             .RequireAuthorization(AuthPolicies.Admin)
             .WithName("UpdateLibraryDocument")
-            .WithSummary("Edita título, descripción o categoría. Solo administradores.")
+            .WithSummary("Edits title, description or category. Administrators only.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound);
@@ -49,7 +48,7 @@ public static class LibraryEndpoints
             })
             .RequireAuthorization(AuthPolicies.Admin)
             .WithName("DeleteLibraryDocument")
-            .WithSummary("Borra el documento y su fichero. Los documentos del sistema no se borran (400). Solo administradores.")
+            .WithSummary("Deletes the document and its file. System documents are not deleted (400). Administrators only.")
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound);
@@ -64,7 +63,7 @@ public static class LibraryEndpoints
         campaign.MapGet("", async (Guid campaignId, ClaimsPrincipal user, ListCampaignLibraryHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, ct)))
             .WithName("ListCampaignLibrary")
-            .WithSummary("Documentos que los DM recomiendan en la campaña, con su nota.");
+            .WithSummary("Documents the DMs recommend in the campaign, with their note.");
 
         campaign.MapPut("/{documentId:guid}", async (Guid campaignId, Guid documentId, RecommendDocumentRequest? request, ClaimsPrincipal user, RecommendDocumentHandler handler, CancellationToken ct) =>
             {
@@ -72,7 +71,7 @@ public static class LibraryEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("RecommendLibraryDocument")
-            .WithSummary("Recomienda un documento en la campaña o cambia su nota (cuerpo opcional). Requiere al menos DM.")
+            .WithSummary("Recommends a document in the campaign or changes its note (optional body). Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
@@ -82,7 +81,7 @@ public static class LibraryEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("RemoveLibraryRecommendation")
-            .WithSummary("Quita la recomendación. Requiere al menos DM.")
+            .WithSummary("Removes the recommendation. Requires at least DM.")
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
         return app;

@@ -5,7 +5,6 @@ using OpenTrpg.Core.Application.Lore;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Campaign lore: a tree of entries with markdown content and attachments.</summary>
 public static class LoreEndpoints
 {
     public static IEndpointRouteBuilder MapLoreEndpoints(this IEndpointRouteBuilder app)
@@ -20,7 +19,7 @@ public static class LoreEndpoints
         campaigns.MapGet("", async (Guid campaignId, [AsParameters] ListLoreQuery query, ClaimsPrincipal user, ListLoreHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, query, ct)))
             .WithName("ListLore")
-            .WithSummary("Entradas de lore de la campaña en una lista plana (parentId arma el árbol). Los jugadores solo ven las de visibilidad Players.")
+            .WithSummary("Lore entries of the campaign as a flat list (parentId builds the tree). Players only see those with Players visibility.")
             .ProducesValidationProblem();
 
         campaigns.MapPost("", async (Guid campaignId, CreateLoreRequest request, ClaimsPrincipal user, CreateLoreHandler handler, CancellationToken ct) =>
@@ -29,7 +28,7 @@ public static class LoreEndpoints
                 return TypedResults.Created($"/api/v1/lore/{entry.Id}", entry);
             })
             .WithName("CreateLoreEntry")
-            .WithSummary("Crea una entrada; el slug sale del título (con sufijo numérico si ya existe). Requiere al menos DM.")
+            .WithSummary("Creates an entry; the slug is derived from the title (with a numeric suffix if it already exists). Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
@@ -44,12 +43,12 @@ public static class LoreEndpoints
         group.MapGet("", async (Guid id, ClaimsPrincipal user, GetLoreHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("GetLoreEntry")
-            .WithSummary("Entrada con sus adjuntos. 404 para jugadores si es DmOnly.");
+            .WithSummary("Entry with its attachments. 404 for players if it is DmOnly.");
 
         group.MapPatch("", async (Guid id, UpdateLoreRequest request, ClaimsPrincipal user, UpdateLoreHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("UpdateLoreEntry")
-            .WithSummary("Edición parcial (parentId: null la pasa a la raíz). El slug no cambia. Requiere al menos DM.")
+            .WithSummary("Partial edit (parentId: null moves it to the root). The slug does not change. Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapDelete("", async (Guid id, ClaimsPrincipal user, DeleteLoreHandler handler, CancellationToken ct) =>
@@ -58,12 +57,12 @@ public static class LoreEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("DeleteLoreEntry")
-            .WithSummary("Borra la entrada y sus adjuntos; sus hijas pasan a la raíz. Requiere al menos DM.");
+            .WithSummary("Deletes the entry and its attachments; its children move to the root. Requires at least DM.");
 
         group.MapPost("/attachments", async (Guid id, AddLoreAttachmentRequest request, ClaimsPrincipal user, AddLoreAttachmentHandler handler, CancellationToken ct) =>
                 TypedResults.Created((string?)null, await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("AddLoreAttachment")
-            .WithSummary("Adjunta un fichero LoreAttachment de la campaña. Requiere al menos DM.")
+            .WithSummary("Attaches a LoreAttachment file of the campaign. Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapDelete("/attachments/{attachmentId:guid}", async (Guid id, Guid attachmentId, ClaimsPrincipal user, DeleteLoreAttachmentHandler handler, CancellationToken ct) =>

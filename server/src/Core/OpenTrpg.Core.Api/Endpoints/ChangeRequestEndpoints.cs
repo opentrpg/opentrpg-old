@@ -15,7 +15,7 @@ public static class ChangeRequestEndpoints
             .WithTags("ChangeRequests")
             .RequireAuthorization()
             .WithName("ListChangeRequests")
-            .WithSummary("Solicitudes de cambio de la campaña (DM: todas; jugador: las suyas). Filtro opcional ?status=Pending.")
+            .WithSummary("Change requests of the campaign (DM: all; player: their own). Optional filter ?status=Pending.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status404NotFound);
@@ -31,26 +31,26 @@ public static class ChangeRequestEndpoints
         group.MapGet("", async (Guid id, ClaimsPrincipal user, GetChangeRequestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("GetChangeRequest")
-            .WithSummary("Detalle de una solicitud: DMs, quien la hizo y el dueño del personaje.");
+            .WithSummary("Request detail: DMs, the requester and the character's owner.");
 
         group.MapPost("/approve", async (Guid id, ApproveChangeRequestRequest? request, ClaimsPrincipal user, ApproveChangeRequestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("ApproveChangeRequest")
-            .WithSummary("Un DM aprueba la solicitud y se aplica su contenido. 409 si ya no está pendiente.")
+            .WithSummary("A DM approves the request and its content is applied. 409 if it is no longer pending.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/reject", async (Guid id, RejectChangeRequestRequest request, ClaimsPrincipal user, RejectChangeRequestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("RejectChangeRequest")
-            .WithSummary("Un DM rechaza la solicitud indicando el motivo.")
+            .WithSummary("A DM rejects the request, giving the reason.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/cancel", async (Guid id, ClaimsPrincipal user, CancelChangeRequestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("CancelChangeRequest")
-            .WithSummary("Quien hizo la solicitud la retira mientras está pendiente.")
+            .WithSummary("The requester withdraws the request while it is pending.")
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         return app;

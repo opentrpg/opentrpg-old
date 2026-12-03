@@ -12,6 +12,48 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ArchiveFileMissing" xml:space="preserve">
+    <value>Falta el archivo.</value>
+  </data>
+  <data name="ArchiveTooLarge" xml:space="preserve">
+    <value>El archivo supera el tamaño máximo ({0} MB).</value>
+  </data>
+  <data name="ContentPackFileMissing" xml:space="preserve">
+    <value>Falta el fichero del paquete.</value>
+  </data>
+  <data name="ContentPackInvalidTitle" xml:space="preserve">
+    <value>El paquete de contenido no es válido.</value>
+  </data>
+  <data name="ContentPackTooLarge" xml:space="preserve">
+    <value>El paquete supera el tamaño máximo permitido ({0} MB).</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>Falta el fichero.</value>
+  </data>
+  <data name="FileTooLarge" xml:space="preserve">
+    <value>El fichero supera el tamaño máximo permitido ({0} MB).</value>
+  </data>
+  <data name="FogTooLarge" xml:space="preserve">
+    <value>La niebla supera el tamaño máximo ({0} MB).</value>
+  </data>
+  <data name="FormInvalid" xml:space="preserve">
+    <value>El formulario no es válido.</value>
+  </data>
+  <data name="HubInactiveAccount" xml:space="preserve">
+    <value>La cuenta está desactivada.</value>
+  </data>
+  <data name="HubNotCampaignMember" xml:space="preserve">
+    <value>No perteneces a esta campaña.</value>
+  </data>
+  <data name="HubSessionInvalid" xml:space="preserve">
+    <value>La sesión no es válida.</value>
+  </data>
+  <data name="HubTooManyConnections" xml:space="preserve">
+    <value>Demasiadas conexiones abiertas.</value>
+  </data>
+  <data name="IdentifierInvalid" xml:space="preserve">
+    <value>El identificador no es válido.</value>
+  </data>
   <data name="ProblemConcurrencyDetail" xml:space="preserve">
     <value>Los datos han cambiado mientras se procesaba la operación. Vuelve a intentarlo.</value>
   </data>
@@ -47,5 +89,23 @@
   </data>
   <data name="RateLimitTitle" xml:space="preserve">
     <value>Demasiadas peticiones.</value>
+  </data>
+  <data name="ReleaseBodyInvalidJson" xml:space="preserve">
+    <value>El cuerpo de la petición no es un JSON válido.</value>
+  </data>
+  <data name="ReleaseBodyMissing" xml:space="preserve">
+    <value>Falta el cuerpo de la petición.</value>
+  </data>
+  <data name="ReleaseBooleanInvalid" xml:space="preserve">
+    <value>El valor debe ser true o false.</value>
+  </data>
+  <data name="ReleaseBuildNumberInvalid" xml:space="preserve">
+    <value>El número de compilación debe ser un entero positivo.</value>
+  </data>
+  <data name="UploadNotMultipart" xml:space="preserve">
+    <value>La petición debe ser multipart/form-data.</value>
+  </data>
+  <data name="UserArchiveTooLarge" xml:space="preserve">
+    <value>El archivo de usuarios supera el tamaño máximo (5 MB).</value>
   </data>
 </root>

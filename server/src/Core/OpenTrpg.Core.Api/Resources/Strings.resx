@@ -12,6 +12,48 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ArchiveFileMissing" xml:space="preserve">
+    <value>The file is missing.</value>
+  </data>
+  <data name="ArchiveTooLarge" xml:space="preserve">
+    <value>The file exceeds the maximum size ({0} MB).</value>
+  </data>
+  <data name="ContentPackFileMissing" xml:space="preserve">
+    <value>The content pack file is missing.</value>
+  </data>
+  <data name="ContentPackInvalidTitle" xml:space="preserve">
+    <value>The content pack is not valid.</value>
+  </data>
+  <data name="ContentPackTooLarge" xml:space="preserve">
+    <value>The content pack exceeds the maximum allowed size ({0} MB).</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>The file is missing.</value>
+  </data>
+  <data name="FileTooLarge" xml:space="preserve">
+    <value>The file exceeds the maximum allowed size ({0} MB).</value>
+  </data>
+  <data name="FogTooLarge" xml:space="preserve">
+    <value>The fog exceeds the maximum size ({0} MB).</value>
+  </data>
+  <data name="FormInvalid" xml:space="preserve">
+    <value>The form is not valid.</value>
+  </data>
+  <data name="HubInactiveAccount" xml:space="preserve">
+    <value>The account is deactivated.</value>
+  </data>
+  <data name="HubNotCampaignMember" xml:space="preserve">
+    <value>You do not belong to this campaign.</value>
+  </data>
+  <data name="HubSessionInvalid" xml:space="preserve">
+    <value>The session is not valid.</value>
+  </data>
+  <data name="HubTooManyConnections" xml:space="preserve">
+    <value>Too many open connections.</value>
+  </data>
+  <data name="IdentifierInvalid" xml:space="preserve">
+    <value>The identifier is not valid.</value>
+  </data>
   <data name="ProblemConcurrencyDetail" xml:space="preserve">
     <value>The data changed while the operation was being processed. Try again.</value>
   </data>
@@ -47,5 +89,23 @@
   </data>
   <data name="RateLimitTitle" xml:space="preserve">
     <value>Too many requests.</value>
+  </data>
+  <data name="ReleaseBodyInvalidJson" xml:space="preserve">
+    <value>The request body is not valid JSON.</value>
+  </data>
+  <data name="ReleaseBodyMissing" xml:space="preserve">
+    <value>The request body is missing.</value>
+  </data>
+  <data name="ReleaseBooleanInvalid" xml:space="preserve">
+    <value>The value must be true or false.</value>
+  </data>
+  <data name="ReleaseBuildNumberInvalid" xml:space="preserve">
+    <value>The build number must be a positive integer.</value>
+  </data>
+  <data name="UploadNotMultipart" xml:space="preserve">
+    <value>The request must be multipart/form-data.</value>
+  </data>
+  <data name="UserArchiveTooLarge" xml:space="preserve">
+    <value>The user file exceeds the maximum size (5 MB).</value>
   </data>
 </root>

@@ -16,7 +16,7 @@ public static class UserEndpoints
         group.MapGet("/search", async ([AsParameters] SearchUsersQuery query, SearchUsersHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(query, ct)))
             .WithName("SearchUsers")
-            .WithSummary("Busca usuarios activos por email o nombre (mínimo 2 caracteres).")
+            .WithSummary("Searches active users by email or name (minimum 2 characters).")
             .ProducesValidationProblem();
 
         return app;

@@ -4,7 +4,6 @@ using OpenTrpg.Core.Application.Campaigns;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Campaign invitations of the current user (the DM side lives in <see cref="CampaignEndpoints"/>).</summary>
 public static class InvitationEndpoints
 {
     public static IEndpointRouteBuilder MapInvitationEndpoints(this IEndpointRouteBuilder app)
@@ -17,12 +16,12 @@ public static class InvitationEndpoints
         group.MapGet("/me/invitations", async (ClaimsPrincipal user, ListMyInvitationsHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), ct)))
             .WithName("ListMyInvitations")
-            .WithSummary("Invitaciones a campañas pendientes del usuario actual.");
+            .WithSummary("Pending campaign invitations of the current user.");
 
         group.MapPost("/invitations/{id:guid}/accept", async (Guid id, ClaimsPrincipal user, AcceptInvitationHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("AcceptInvitation")
-            .WithSummary("Acepta la invitación: el usuario entra en la campaña con el rol invitado.")
+            .WithSummary("Accepts the invitation: the user joins the campaign with the invited role.")
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
 
@@ -32,7 +31,7 @@ public static class InvitationEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("DeclineInvitation")
-            .WithSummary("Rechaza la invitación.")
+            .WithSummary("Declines the invitation.")
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         return app;

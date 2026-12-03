@@ -5,10 +5,10 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Maps;
 using OpenTrpg.Core.Domain.Maps;
 using Microsoft.Net.Http.Headers;
+using OpenTrpg.Core.Api.Resources;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
-/// <summary>Campaign maps (an image) with their pins.</summary>
 public static class MapEndpoints
 {
     public static IEndpointRouteBuilder MapMapEndpoints(this IEndpointRouteBuilder app)
@@ -23,7 +23,7 @@ public static class MapEndpoints
         campaigns.MapGet("", async (Guid campaignId, ClaimsPrincipal user, ListMapsHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, ct)))
             .WithName("ListMaps")
-            .WithSummary("Mapas de la campaña. Los jugadores solo ven los de visibilidad Players.");
+            .WithSummary("Maps of the campaign. Players only see those with Players visibility.");
 
         campaigns.MapPost("", async (Guid campaignId, CreateMapRequest request, ClaimsPrincipal user, CreateMapHandler handler, CancellationToken ct) =>
             {
@@ -31,7 +31,7 @@ public static class MapEndpoints
                 return TypedResults.Created($"/api/v1/maps/{map.Id}", map);
             })
             .WithName("CreateMap")
-            .WithSummary("Crea un mapa a partir de una imagen MapImage de la campaña; el servidor toma su ancho y alto. Emite map.updated. Requiere al menos DM.")
+            .WithSummary("Creates a map from a MapImage image of the campaign; the server takes its width and height. Emits map.updated. Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
@@ -46,7 +46,7 @@ public static class MapEndpoints
         group.MapGet("", async (Guid id, ClaimsPrincipal user, GetMapHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("GetMap")
-            .WithSummary("Mapa con sus pines; los jugadores no reciben los DmOnly ni los que quedan bajo la niebla (cobertura ≥ 140), y linkedMapId es null si el mapa enlazado no es visible para ellos (404 si el mapa es DmOnly).");
+            .WithSummary("Map with its pins; players do not receive the DmOnly ones nor those under the fog (coverage ≥ 140), and linkedMapId is null if the linked map is not visible to them (404 if the map is DmOnly).");
 
         group.MapPatch("", async (Guid id, UpdateMapRequest request, ClaimsPrincipal user, UpdateMapHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
@@ -60,7 +60,7 @@ public static class MapEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("DeleteMap")
-            .WithSummary("Borra el mapa, sus pines y su imagen. Emite map.updated. Requiere al menos DM.");
+            .WithSummary("Deletes the map, its pins and its image. Emits map.updated. Requires at least DM.");
 
         group.MapPost("/pins", async (Guid id, CreatePinRequest request, ClaimsPrincipal user, CreatePinHandler handler, CancellationToken ct) =>
             {
@@ -68,13 +68,13 @@ public static class MapEndpoints
                 return TypedResults.Created($"/api/v1/maps/{id}", pin);
             })
             .WithName("CreateMapPin")
-            .WithSummary("Añade un pin (x, y relativos entre 0 y 1). Emite map.updated. Requiere al menos DM.")
+            .WithSummary("Adds a pin (x, y relative, between 0 and 1). Emits map.updated. Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapPatch("/pins/{pinId:guid}", async (Guid id, Guid pinId, UpdatePinRequest request, ClaimsPrincipal user, UpdatePinHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, pinId, request, ct)))
             .WithName("UpdateMapPin")
-            .WithSummary("Edición parcial de un pin (mover, renombrar, cambiar icono o visibilidad). Emite map.updated. Requiere al menos DM.")
+            .WithSummary("Partial edit of a pin (move, rename, change icon or visibility). Emits map.updated. Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapDelete("/pins/{pinId:guid}", async (Guid id, Guid pinId, ClaimsPrincipal user, DeletePinHandler handler, CancellationToken ct) =>
@@ -88,12 +88,11 @@ public static class MapEndpoints
         group.MapGet("/fog", async (Guid id, ClaimsPrincipal user, HttpContext http, GetMapFogHandler handler, CancellationToken ct) =>
             {
                 var fog = await handler.HandleAsync(user.GetUserId(), id, ct);
-                // The URL never changes but the mask does: clients revalidate with the ETag.
                 http.Response.Headers.CacheControl = "private, no-cache";
                 return Results.File(fog.Png, "image/png", entityTag: new EntityTagHeaderValue(fog.ETag));
             })
             .WithName("GetMapFog")
-            .WithSummary("Máscara de niebla del mapa: PNG en escala de grises (255 cubierto, 0 despejado) estirado sobre toda la imagen. 404 si el mapa no tiene niebla.")
+            .WithSummary("Fog mask of the map: grayscale PNG (255 covered, 0 clear) stretched over the whole image. 404 if the map has no fog.")
             .Produces(StatusCodes.Status200OK, contentType: "image/png");
 
         group.MapPut("/fog", async (Guid id, HttpRequest request, ClaimsPrincipal user, PutMapFogHandler handler, CancellationToken ct) =>
@@ -105,7 +104,7 @@ public static class MapEndpoints
             })
             .Accepts<byte[]>("image/png")
             .WithName("PutMapFog")
-            .WithSummary("Reemplaza la máscara de niebla (cuerpo: PNG en escala de grises de 8 bits, sin entrelazado, con la proporción del mapa ±2 %, como mucho 2 MB y 4096 px por lado) y activa la niebla. Con If-Match distinto del ETag actual → 412. Devuelve la nueva fogVersion. Emite map.fog.updated. Requiere al menos DM.")
+            .WithSummary("Replaces the fog mask (body: 8-bit grayscale PNG, non-interlaced, with the map's aspect ratio +/-2 %, at most 2 MB and 4096 px per side) and enables the fog. With an If-Match different from the current ETag => 412. Returns the new fogVersion. Emits map.fog.updated. Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status412PreconditionFailed)
             .ProducesProblem(StatusCodes.Status413PayloadTooLarge);
@@ -116,14 +115,14 @@ public static class MapEndpoints
                 return TypedResults.NoContent();
             })
             .WithName("DeleteMapFog")
-            .WithSummary("Quita la niebla del mapa: todo queda visible. Emite map.fog.updated. Requiere al menos DM.");
+            .WithSummary("Removes the map's fog: everything becomes visible. Emits map.fog.updated. Requires at least DM.");
 
         return app;
     }
 
     private static async Task<byte[]> ReadFogBodyAsync(HttpRequest request, CancellationToken cancellationToken)
     {
-        var tooLarge = $"La niebla supera el tamaño máximo ({MapFog.MaxBytes / (1024 * 1024)} MB).";
+        var tooLarge = string.Format(Strings.FogTooLarge, MapFog.MaxBytes / (1024 * 1024));
         if (request.ContentLength > MapFog.MaxBytes)
         {
             throw AppException.PayloadTooLarge(tooLarge);

@@ -1,8 +1,3 @@
-// Rasterizes app/assets/brand/launcher/*.svg into the Android launcher PNGs.
-// The SVG goes inline in the page (loading it as a file shows the browser's
-// "broken image" glyph instead). Run from the repo root:
-//   node tool/rasterize_launcher_icons.js "$PWD"
-// Needs Playwright with Chromium. app/test/launcher_icon_test.dart checks the result.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const repo = process.argv[2];

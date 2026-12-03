@@ -70,7 +70,11 @@ public sealed record Dnd5eCharacterDetailDto
 
     public int InspirationPoints { get; init; }
 
-    public int DesperationPoints { get; init; }
+    public int InspirationMax { get; init; } = 1;
+
+    public int? DesperationPoints { get; init; }
+
+    public int? DesperationMax { get; init; }
 
     public required IReadOnlyDictionary<string, int> HitDiceUsed { get; init; }
 

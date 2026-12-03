@@ -154,6 +154,7 @@ internal sealed partial class ContentPackValidator
         ForEach("creatures", pack.Creatures, (path, creature) => Creature(path, creature, rows));
         ForEach("conditions", pack.Conditions, (path, condition) => Condition(path, condition, rows));
         ForEach("rules", pack.Rules, (path, rule) => Rule(path, rule, rows));
+        ForEach("optionalRules", pack.OptionalRules, (path, rule) => OptionalRule(path, rule, rows));
         Reference(pack.Reference, rows);
         CheckLevelChoiceReferences(rows);
         CheckClassSpellListReferences(rows);

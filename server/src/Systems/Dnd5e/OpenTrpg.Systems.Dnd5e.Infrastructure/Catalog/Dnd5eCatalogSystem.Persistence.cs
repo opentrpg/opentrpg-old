@@ -45,6 +45,7 @@ internal sealed partial class Dnd5eCatalogSystem
         db.Set<CreatureDefinition>().AddRange(rows.Creatures);
         db.Set<ConditionDefinition>().AddRange(rows.Conditions);
         db.Set<RuleDefinition>().AddRange(rows.Rules);
+        db.Set<Domain.Rules.OptionalRuleDefinition>().AddRange(rows.OptionalRules);
         db.Set<ReferenceEntry>().AddRange(rows.ReferenceEntries);
         db.Set<EquipmentCategory>().AddRange(rows.EquipmentCategories);
         db.Set<SpellTag>().AddRange(rows.SpellTags);
@@ -77,6 +78,7 @@ internal sealed partial class Dnd5eCatalogSystem
         await db.Set<CreatureDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<ConditionDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<RuleDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
+        await db.Set<Domain.Rules.OptionalRuleDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<ReferenceEntry>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<EquipmentCategory>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<SpellTag>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);

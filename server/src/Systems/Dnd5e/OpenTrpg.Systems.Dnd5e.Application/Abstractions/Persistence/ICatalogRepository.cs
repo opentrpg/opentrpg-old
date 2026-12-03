@@ -48,6 +48,8 @@ public interface ICatalogRepository
 
     Task<IReadOnlyList<ConditionDefinition>> ListConditionsAsync(CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<Domain.Rules.OptionalRuleDefinition>> ListOptionalRulesAsync(CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<SkillDefinition>> ListSkillsAsync(CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<BackgroundDefinition>> ListBackgroundsAsync(CancellationToken cancellationToken = default);

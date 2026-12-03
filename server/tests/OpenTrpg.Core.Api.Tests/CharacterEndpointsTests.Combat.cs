@@ -135,24 +135,22 @@ public partial class CharacterEndpointsTests
     }
 
     [Fact]
-    public async Task Inspiration_and_desperation_points_are_given_by_the_dm_and_inspiration_spent_by_the_player()
+    public async Task Without_optional_rules_inspiration_is_one_point_and_desperation_does_not_exist()
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Inspirada" });
 
-        var given = await PatchCombatAsync(s.Dm, character.Id, new { inspirationPoints = 2, desperationPoints = 1 });
-        Assert.Equal((2, 1, true), (given.InspirationPoints, given.DesperationPoints, given.Inspiration));
+        var given = await PatchCombatAsync(s.Dm, character.Id, new { inspirationPoints = 1 });
+        Assert.Equal((1, true, 1, null, null), (given.InspirationPoints, given.Inspiration, given.InspirationMax, given.DesperationPoints, given.DesperationMax));
+        var stacked = await s.Dm.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { inspirationPoints = 2 });
+        var desperation = await s.Dm.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { desperationPoints = 1 });
+        Assert.Equal((HttpStatusCode.BadRequest, HttpStatusCode.BadRequest), (stacked.StatusCode, desperation.StatusCode));
 
-        var spent = await PatchCombatAsync(s.Player, character.Id, new { inspirationPoints = 1 });
-        Assert.Equal(1, spent.InspirationPoints);
-        var gain = await s.Player.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { inspirationPoints = 3 });
-        Assert.Equal(HttpStatusCode.Forbidden, gain.StatusCode);
-        var clear = await s.Player.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { desperationPoints = 0 });
-        Assert.Equal(HttpStatusCode.Forbidden, clear.StatusCode);
-
-        var applied = await PatchCombatAsync(s.Dm, character.Id, new { desperationPoints = 0 });
-        Assert.Equal((1, 0), (applied.InspirationPoints, applied.DesperationPoints));
-        var legacy = await PatchCombatAsync(s.Player, character.Id, new { inspiration = false });
-        Assert.Equal((0, false), (legacy.InspirationPoints, legacy.Inspiration));
+        var gain = await s.Player.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { inspirationPoints = 1 });
+        Assert.Equal(HttpStatusCode.OK, gain.StatusCode);
+        var spent = await PatchCombatAsync(s.Player, character.Id, new { inspiration = false });
+        Assert.Equal((0, false), (spent.InspirationPoints, spent.Inspiration));
+        var regain = await s.Player.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { inspirationPoints = 1 });
+        Assert.Equal(HttpStatusCode.Forbidden, regain.StatusCode);
     }
 }

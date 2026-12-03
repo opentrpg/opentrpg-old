@@ -513,6 +513,9 @@
   <data name="PackOnlyWithTableProgression" xml:space="preserve">
     <value>Solo se admite con "progression": "table" (o "pact"); las demás progresiones calculan los espacios.</value>
   </data>
+  <data name="PackOptionalRuleParameterMissing" xml:space="preserve">
+    <value>La regla necesita el parámetro '{0}'.</value>
+  </data>
   <data name="PackOptionChoicesNoLevel" xml:space="preserve">
     <value>Las elecciones de una opción se hacen al tomarla: sin level (usa levelChoices para niveles posteriores).</value>
   </data>

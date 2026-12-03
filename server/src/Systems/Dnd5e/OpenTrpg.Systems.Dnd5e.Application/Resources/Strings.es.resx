@@ -12,6 +12,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="CampaignOptionalRuleUnknown" xml:space="preserve">
+    <value>La regla opcional '{0}' no existe en los paquetes de la campaña.</value>
+  </data>
+  <data name="CampaignOptionalRuleValueInvalid" xml:space="preserve">
+    <value>El valor '{0}' no es válido para la regla '{1}'.</value>
+  </data>
   <data name="CatalogBeastNotFound" xml:space="preserve">
     <value>Bestia no encontrada.</value>
   </data>
@@ -951,8 +957,14 @@
   <data name="CharTrackDeathSavesRange" xml:space="preserve">
     <value>Las salvaciones contra muerte deben estar entre 0 y {0}.</value>
   </data>
+  <data name="CharTrackDesperationAboveMax" xml:space="preserve">
+    <value>Los puntos de desesperación pueden ser como máximo {0} en esta campaña.</value>
+  </data>
   <data name="CharTrackDesperationDmOnly" xml:space="preserve">
     <value>Solo el DM da o quita puntos de desesperación.</value>
+  </data>
+  <data name="CharTrackDesperationOff" xml:space="preserve">
+    <value>Esta campaña no tiene la regla de puntos de desesperación.</value>
   </data>
   <data name="CharTrackDesperationRange" xml:space="preserve">
     <value>Los puntos de desesperación deben estar entre 0 y {0}.</value>
@@ -965,6 +977,9 @@
   </data>
   <data name="CharTrackHitPointsNegative" xml:space="preserve">
     <value>Los puntos de golpe no pueden ser negativos.</value>
+  </data>
+  <data name="CharTrackInspirationAboveMax" xml:space="preserve">
+    <value>La inspiración puede ser como máximo {0} en esta campaña.</value>
   </data>
   <data name="CharTrackInspirationDmOnly" xml:space="preserve">
     <value>Solo el DM da puntos de inspiración.</value>

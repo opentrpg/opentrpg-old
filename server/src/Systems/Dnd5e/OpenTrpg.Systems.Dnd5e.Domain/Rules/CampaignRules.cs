@@ -10,6 +10,10 @@ public sealed class Dnd5eCampaignRules
 
     public bool StarterFeatsEnabled { get; private set; }
 
+    public string OptionalRulesJson { get; private set; } = "[]";
+
+    public IReadOnlyList<EnabledOptionalRule> OptionalRules => EnabledOptionalRule.ParseAll(OptionalRulesJson);
+
     public DateTimeOffset UpdatedAt { get; private set; }
 
     public static Dnd5eCampaignRules Create(Guid campaignId, DateTimeOffset now) => new()
@@ -17,6 +21,20 @@ public sealed class Dnd5eCampaignRules
         CampaignId = campaignId,
         UpdatedAt = now,
     };
+
+    public bool SetOptionalRules(IReadOnlyList<EnabledOptionalRule> rules, DateTimeOffset now)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        var json = EnabledOptionalRule.Serialize(rules);
+        if (json == OptionalRulesJson)
+        {
+            return false;
+        }
+
+        OptionalRulesJson = json;
+        UpdatedAt = now;
+        return true;
+    }
 
     public bool SetStarterFeats(bool enabled, DateTimeOffset now)
     {

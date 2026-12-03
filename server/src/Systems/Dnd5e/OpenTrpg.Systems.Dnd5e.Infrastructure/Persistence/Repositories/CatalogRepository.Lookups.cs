@@ -64,6 +64,9 @@ internal sealed partial class CatalogRepository
     public async Task<IReadOnlyList<ConditionDefinition>> ListConditionsAsync(CancellationToken cancellationToken = default) =>
         await Scoped(db.Set<ConditionDefinition>().AsNoTracking()).OrderBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Domain.Rules.OptionalRuleDefinition>> ListOptionalRulesAsync(CancellationToken cancellationToken = default) =>
+        await Scoped(db.Set<Domain.Rules.OptionalRuleDefinition>().AsNoTracking()).OrderBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<SkillDefinition>> ListSkillsAsync(CancellationToken cancellationToken = default) =>
         await db.Set<SkillDefinition>().AsNoTracking().OrderBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken);
 

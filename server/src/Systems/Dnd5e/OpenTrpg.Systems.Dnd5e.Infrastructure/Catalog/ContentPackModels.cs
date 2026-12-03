@@ -31,6 +31,8 @@ internal sealed class PackJson
 
     public List<PackRuleJson?>? Rules { get; set; }
 
+    public List<PackOptionalRuleJson?>? OptionalRules { get; set; }
+
     public PackReferenceJson? Reference { get; set; }
 
     public List<PackItemJson?>? Items { get; set; }

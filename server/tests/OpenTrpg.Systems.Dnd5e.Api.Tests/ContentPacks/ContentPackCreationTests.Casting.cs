@@ -24,7 +24,7 @@ public partial class ContentPackCreationTests
         var s = await ScenarioAsync();
         var rulesUrl = $"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/rules";
         var rules = await GetAsync<CampaignRulesDto>(s.Player.Client, rulesUrl);
-        Assert.Equal(new CampaignRulesDto(false, true), rules);
+        Assert.Equal((false, true), (rules!.StarterFeatsEnabled, rules.StarterFeatsAvailable));
         Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PutAsJsonAsync(rulesUrl, new { starterFeatsEnabled = true })).StatusCode);
 
         var draft = await OriginDraftAsync(s, "human", null, "barbarian", 1);
@@ -35,7 +35,8 @@ public partial class ContentPackCreationTests
         Assert.Equal("starter-feat-not-allowed", (await refused.ReadProblemAsync()).GetProperty("code").GetString());
 
         var enabled = await s.Dm.Client.PutAsJsonAsync(rulesUrl, new { starterFeatsEnabled = true });
-        Assert.Equal(new CampaignRulesDto(true, true), await enabled.Content.ReadFromJsonAsync<CampaignRulesDto>());
+        var enabledRules = (await enabled.Content.ReadFromJsonAsync<CampaignRulesDto>())!;
+        Assert.Equal((true, true), (enabledRules.StarterFeatsEnabled, enabledRules.StarterFeatsAvailable));
 
         var choices = await GetAsync<OriginChoicesDto>(s.Player.Client, OriginUrl(draft.Id));
         var choice = choices.Choices.Single(c => c.Key == "campaign.starterFeat");
@@ -55,7 +56,8 @@ public partial class ContentPackCreationTests
         Assert.Equal("starter-feat-not-allowed", (await late.ReadProblemAsync()).GetProperty("code").GetString());
 
         var other = await factory.CreateCampaignScenarioAsync();
-        Assert.Equal(new CampaignRulesDto(false, false), await GetAsync<CampaignRulesDto>(other.Dm.Client, $"/api/v1/systems/dnd5e/campaigns/{other.CampaignId}/rules"));
+        var otherRules = await GetAsync<CampaignRulesDto>(other.Dm.Client, $"/api/v1/systems/dnd5e/campaigns/{other.CampaignId}/rules");
+        Assert.Equal((false, false), (otherRules.StarterFeatsEnabled, otherRules.StarterFeatsAvailable));
     }
 
     [Fact]

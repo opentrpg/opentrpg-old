@@ -349,6 +349,7 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `creatures` | `Creature[]?` | Compendium creatures; beasts can serve as an animal companion ([see below](#creature)). |
 | `conditions` | `Condition[]?` | New conditions ([see below](#condition)). |
 | `rules` | `Rule[]?` | Rules documents with no mechanical effect ([see below](#rule)). |
+| `optionalRules` | `OptionalRule[]?` | House rules a campaign can turn on, with a mechanical effect ([see below](#optionalrule)). |
 | `reference` | `Reference?` | Vocabularies: languages, weapon properties, equipment categories, damage types, schools of magic and tools ([see below](#reference)). |
 
 ### `Class`
@@ -1301,6 +1302,37 @@ the app shows them in the compendium's **Rules** tab, with search.
 
 `GET /api/v1/systems/dnd5e/catalog/rules` (filters `q=` and `category=`) returns
 `[{ index, title, category, tags, source }]`; `GET .../rules/{index}` adds `body`.
+
+### `OptionalRule`
+
+A house rule with a mechanical effect that a campaign turns on (DM or Owner) in its rules
+(`GET/PUT /api/v1/systems/dnd5e/campaigns/{id}/rules`). The base SRD pack declares none: SRD 5.1
+inspiration is one point, and desperation points do not exist without a rule.
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `index` | `string` | **Required**, with prefix. |
+| `kind` | `string` | **Required**: `inspirationStack` (inspiration points up to `max`) or `desperationPoints` (the desperation meter exists, up to `max`). Anything else is an error; new kinds come with code. |
+| `name`, `localizedNames` | `string`, `object?` | **Required** `name` (≤ 200) and its translations (`{ "es": "…" }`). |
+| `description` | `string[]` | **Required**: at least one paragraph. |
+| `parameters` | `Param[]` | Up to 5. Both kinds **require** a `max` parameter. `Param` = `{ index, min, max, default }` (integers 0–20, `min ≤ default ≤ max`, all **required**). |
+
+```json
+"optionalRules": [
+  { "index": "mi-pack-inspiracion", "kind": "inspirationStack", "name": "Stacked inspiration",
+    "localizedNames": { "es": "Inspiración acumulable" }, "description": ["Inspiration points stack."],
+    "parameters": [{ "index": "max", "min": 2, "max": 10, "default": 3 }] }
+]
+```
+
+**Campaign.** `GET …/rules` adds `optionalRules: [{ index, kind, name, localizedNames, description,
+source, parameters, enabled, values }]` with the rules of the campaign's active packs (`values` are the
+campaign's, or the defaults while off). `PUT …/rules` takes `optionalRules: [{ index, enabled, values? }]`;
+an unknown index or a value outside the parameter's range is a 400. A rule of a pack the campaign
+disables stops applying. Effects: the character detail and the party carry `inspirationMax` (1 without
+`inspirationStack`), `desperationPoints` and `desperationMax` (both `null` without `desperationPoints`);
+`PATCH …/combat` with inspiration above the maximum, or desperation points without the rule or above its
+maximum, is a 400.
 
 ### `Reference`
 

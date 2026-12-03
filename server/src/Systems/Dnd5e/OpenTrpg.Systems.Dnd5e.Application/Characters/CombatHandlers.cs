@@ -47,7 +47,7 @@ public sealed class CharacterTracker(
         notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);
 }
 
-public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogRepository catalog, IDateTimeProvider clock)
+public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogRepository catalog, Campaigns.CampaignPointLimitsReader limits, IDateTimeProvider clock)
 {
     public async Task<CharacterDetailDto> HandleAsync(Guid currentUserId, Guid characterId, CombatUpdateRequest request, CancellationToken cancellationToken = default)
     {
@@ -64,6 +64,19 @@ public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogReposi
             {
                 throw AppException.Forbidden(Strings.CharTrackDesperationDmOnly);
             }
+        }
+
+        var campaignLimits = await limits.ForCampaignAsync(character.CampaignId, cancellationToken);
+        if (request.InspirationPoints > campaignLimits.InspirationMax)
+        {
+            throw AppException.Validation("inspirationPoints", string.Format(Strings.CharTrackInspirationAboveMax, campaignLimits.InspirationMax));
+        }
+
+        if (request.DesperationPoints is { } points && (campaignLimits.DesperationMax is not { } desperationMax || points > desperationMax))
+        {
+            throw AppException.Validation("desperationPoints", campaignLimits.DesperationMax is { } max
+                ? string.Format(Strings.CharTrackDesperationAboveMax, max)
+                : Strings.CharTrackDesperationOff);
         }
 
         var spellIndex = string.IsNullOrWhiteSpace(request.ConcentratingOnSpellIndex) ? null : request.ConcentratingOnSpellIndex.Trim();

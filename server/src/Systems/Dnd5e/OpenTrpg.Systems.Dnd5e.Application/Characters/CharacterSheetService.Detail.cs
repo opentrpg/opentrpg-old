@@ -34,6 +34,7 @@ public sealed partial class CharacterSheetService
         await scope.UseCampaignAsync(character.CampaignId, cancellationToken);
         var sheetCatalog = await SheetCatalog.LoadAsync(catalog, [character], includeSpells: true, cancellationToken);
         var sheet = await CalculateAsync(character, sheetCatalog, cancellationToken);
+        var campaignLimits = await limits.ForCampaignAsync(character.CampaignId, cancellationToken);
         var lists = PanelLists.NeedsBeasts(character, sheetCatalog) ? new PanelListData(await beasts.ListAsync(cancellationToken)) : PanelListData.Empty;
         var pendingRest = (await restRequests.ListPendingAsync([character.Id], cancellationToken)).FirstOrDefault();
         var templates = await InventoryView.LoadTemplatesAsync(itemTemplates, character.Items.Select(i => i.TemplateId), cancellationToken);
@@ -140,7 +141,9 @@ public sealed partial class CharacterSheetService
             ConcentratingOnSpellIndex = character.ConcentratingOnSpellIndex,
             Inspiration = character.Inspiration,
             InspirationPoints = character.InspirationPoints,
-            DesperationPoints = character.DesperationPoints,
+            InspirationMax = campaignLimits.InspirationMax,
+            DesperationPoints = campaignLimits.DesperationMax is null ? null : character.DesperationPoints,
+            DesperationMax = campaignLimits.DesperationMax,
             HitDiceUsed = character.HitDiceUsed,
             BackgroundDetail = character.BackgroundDetail,
             Classes = classes,

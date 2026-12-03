@@ -135,6 +135,13 @@ CatalogLevelChoiceRules.SubclassIndex character varying(100) YES
 CatalogOptionSets.Name character varying(200) NO
 CatalogOptionSets.SetId character varying(100) NO
 CatalogOptionSets.Source character varying(60) NO
+CatalogOptionalRules.Description text NO
+CatalogOptionalRules.Index character varying(100) NO
+CatalogOptionalRules.Kind character varying(100) NO
+CatalogOptionalRules.LocalizedNamesJson text YES
+CatalogOptionalRules.Name character varying(200) NO
+CatalogOptionalRules.ParametersJson text NO
+CatalogOptionalRules.Source character varying(60) NO
 CatalogOptions.AbilityIncreaseJson text YES
 CatalogOptions.Category character varying(40) YES
 CatalogOptions.ChoicesJson text YES
@@ -394,6 +401,7 @@ DirectMessages.RecipientUserId uuid NO
 DirectMessages.SenderUserId uuid NO
 DirectMessages.SentAt timestamp with time zone NO
 Dnd5eCampaignRules.CampaignId uuid NO
+Dnd5eCampaignRules.OptionalRulesJson text NO
 Dnd5eCampaignRules.StarterFeatsEnabled boolean NO
 Dnd5eCampaignRules.UpdatedAt timestamp with time zone NO
 Dnd5eCharacters.Alignment character varying(50) YES
@@ -738,6 +746,7 @@ CREATE INDEX "IX_CatalogItemDescriptionOverrides_ItemIndex" ON public."CatalogIt
 CREATE INDEX "IX_CatalogLevelChoiceRules_ClassIndex_Level" ON public."CatalogLevelChoiceRules" USING btree ("ClassIndex", "Level")
 CREATE INDEX "IX_CatalogLevelChoiceRules_Source" ON public."CatalogLevelChoiceRules" USING btree ("Source")
 CREATE INDEX "IX_CatalogOptionSets_Source" ON public."CatalogOptionSets" USING btree ("Source")
+CREATE INDEX "IX_CatalogOptionalRules_Source" ON public."CatalogOptionalRules" USING btree ("Source")
 CREATE INDEX "IX_CatalogOptions_SetId" ON public."CatalogOptions" USING btree ("SetId")
 CREATE INDEX "IX_CatalogOptions_Source" ON public."CatalogOptions" USING btree ("Source")
 CREATE INDEX "IX_CatalogRaceExtensions_RaceIndex" ON public."CatalogRaceExtensions" USING btree ("RaceIndex")
@@ -865,6 +874,7 @@ CREATE UNIQUE INDEX "PK_CatalogFeatures" ON public."CatalogFeatures" USING btree
 CREATE UNIQUE INDEX "PK_CatalogItemDescriptionOverrides" ON public."CatalogItemDescriptionOverrides" USING btree ("Source", "ItemIndex")
 CREATE UNIQUE INDEX "PK_CatalogLevelChoiceRules" ON public."CatalogLevelChoiceRules" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CatalogOptionSets" ON public."CatalogOptionSets" USING btree ("SetId")
+CREATE UNIQUE INDEX "PK_CatalogOptionalRules" ON public."CatalogOptionalRules" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogOptions" ON public."CatalogOptions" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogRaceExtensions" ON public."CatalogRaceExtensions" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CatalogRaces" ON public."CatalogRaces" USING btree ("Index")
@@ -947,6 +957,7 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "CatalogItemDescriptionOverrides" PK_CatalogItemDescriptionOverrides PRIMARY KEY ("Source", "ItemIndex")
 "CatalogLevelChoiceRules" PK_CatalogLevelChoiceRules PRIMARY KEY ("Id")
 "CatalogOptionSets" PK_CatalogOptionSets PRIMARY KEY ("SetId")
+"CatalogOptionalRules" PK_CatalogOptionalRules PRIMARY KEY ("Index")
 "CatalogOptions" PK_CatalogOptions PRIMARY KEY ("Index")
 "CatalogRaceExtensions" FK_CatalogRaceExtensions_CatalogRaces_RaceIndex FOREIGN KEY ("RaceIndex") REFERENCES "CatalogRaces"("Index") ON DELETE CASCADE
 "CatalogRaceExtensions" PK_CatalogRaceExtensions PRIMARY KEY ("Id")

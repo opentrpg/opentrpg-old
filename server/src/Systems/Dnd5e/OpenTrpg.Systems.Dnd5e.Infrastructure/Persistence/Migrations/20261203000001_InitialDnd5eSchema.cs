@@ -143,6 +143,23 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "CatalogOptionalRules",
+                columns: table => new
+                {
+                    Index = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Kind = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                    LocalizedNamesJson = table.Column<string>(type: "text", nullable: true),
+                    Description = table.Column<string>(type: "text", nullable: false),
+                    ParametersJson = table.Column<string>(type: "text", nullable: false),
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CatalogOptionalRules", x => x.Index);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "CatalogOptions",
                 columns: table => new
                 {
@@ -324,6 +341,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 {
                     CampaignId = table.Column<Guid>(type: "uuid", nullable: false),
                     StarterFeatsEnabled = table.Column<bool>(type: "boolean", nullable: false),
+                    OptionalRulesJson = table.Column<string>(type: "text", nullable: false),
                     UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
@@ -930,6 +948,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 column: "Source");
 
             migrationBuilder.CreateIndex(
+                name: "IX_CatalogOptionalRules_Source",
+                table: "CatalogOptionalRules",
+                column: "Source");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_CatalogOptions_SetId",
                 table: "CatalogOptions",
                 column: "SetId");
@@ -1164,6 +1187,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "CatalogLevelChoiceRules");
+
+            migrationBuilder.DropTable(
+                name: "CatalogOptionalRules");
 
             migrationBuilder.DropTable(
                 name: "CatalogOptions");

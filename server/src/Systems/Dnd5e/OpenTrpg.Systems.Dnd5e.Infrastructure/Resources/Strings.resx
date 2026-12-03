@@ -513,6 +513,9 @@
   <data name="PackOnlyWithTableProgression" xml:space="preserve">
     <value>Only allowed with "progression": "table" (or "pact"); the other progressions calculate the slots.</value>
   </data>
+  <data name="PackOptionalRuleParameterMissing" xml:space="preserve">
+    <value>The rule needs the parameter '{0}'.</value>
+  </data>
   <data name="PackOptionChoicesNoLevel" xml:space="preserve">
     <value>The choices of an option are made when taking it: no level (use levelChoices for later levels).</value>
   </data>

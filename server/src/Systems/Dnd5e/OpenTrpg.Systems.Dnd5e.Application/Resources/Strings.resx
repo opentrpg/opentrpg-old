@@ -12,6 +12,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="CampaignOptionalRuleUnknown" xml:space="preserve">
+    <value>The optional rule '{0}' does not exist in the campaign's packs.</value>
+  </data>
+  <data name="CampaignOptionalRuleValueInvalid" xml:space="preserve">
+    <value>The value '{0}' is not valid for the rule '{1}'.</value>
+  </data>
   <data name="CatalogBeastNotFound" xml:space="preserve">
     <value>Beast not found.</value>
   </data>
@@ -951,8 +957,14 @@
   <data name="CharTrackDeathSavesRange" xml:space="preserve">
     <value>Death saves must be between 0 and {0}.</value>
   </data>
+  <data name="CharTrackDesperationAboveMax" xml:space="preserve">
+    <value>Desperation points can be at most {0} in this campaign.</value>
+  </data>
   <data name="CharTrackDesperationDmOnly" xml:space="preserve">
     <value>Only the DM gives or takes away desperation points.</value>
+  </data>
+  <data name="CharTrackDesperationOff" xml:space="preserve">
+    <value>This campaign has no desperation points rule.</value>
   </data>
   <data name="CharTrackDesperationRange" xml:space="preserve">
     <value>Desperation points must be between 0 and {0}.</value>
@@ -965,6 +977,9 @@
   </data>
   <data name="CharTrackHitPointsNegative" xml:space="preserve">
     <value>Hit points cannot be negative.</value>
+  </data>
+  <data name="CharTrackInspirationAboveMax" xml:space="preserve">
+    <value>Inspiration can be at most {0} in this campaign.</value>
   </data>
   <data name="CharTrackInspirationDmOnly" xml:space="preserve">
     <value>Only the DM gives inspiration points.</value>

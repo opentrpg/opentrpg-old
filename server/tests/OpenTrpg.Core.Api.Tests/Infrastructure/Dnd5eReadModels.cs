@@ -54,7 +54,11 @@ public static class Dnd5eReadModels
         public string? ConcentratingOnSpellIndex => d.System().ConcentratingOnSpellIndex;
         public bool Inspiration => d.System().Inspiration;
         public int InspirationPoints => d.System().InspirationPoints;
-        public int DesperationPoints => d.System().DesperationPoints;
+        public int? DesperationPoints => d.System().DesperationPoints;
+
+        public int InspirationMax => d.System().InspirationMax;
+
+        public int? DesperationMax => d.System().DesperationMax;
         public IReadOnlyDictionary<string, int> HitDiceUsed => d.System().HitDiceUsed;
         public string BackgroundDetail => d.System().BackgroundDetail;
         public IReadOnlyList<CharacterClassDto> Classes => d.System().Classes;

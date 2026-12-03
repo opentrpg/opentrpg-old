@@ -47,6 +47,7 @@ public sealed partial class CharacterSheetService(
     IRestRequestRepository restRequests,
     IItemTemplateRepository itemTemplates,
     Catalog.IBeastCatalog beasts,
+    Campaigns.CampaignPointLimitsReader limits,
     ICharacterCompanionRepository companions,
     CompanionPlanner companionPlanner,
     Items.ItemEnhancementPlanner enhancementPlanner,
@@ -75,6 +76,7 @@ public sealed partial class CharacterSheetService(
         var owners = await users.GetDisplayNamesAsync(characters.Select(c => c.OwnerUserId).OfType<Guid>().Distinct().ToList(), cancellationToken);
         var pendingRests = (await restRequests.ListPendingAsync(characters.Select(c => c.Id).ToList(), cancellationToken))
             .ToDictionary(r => r.CharacterId);
+        var campaignLimits = characters.Count == 0 ? Campaigns.CampaignPointLimits.Base : await limits.ForCampaignAsync(characters[0].CampaignId, cancellationToken);
 
         return characters
             .OrderBy(c => c.Name, StringComparer.InvariantCultureIgnoreCase)
@@ -121,7 +123,9 @@ public sealed partial class CharacterSheetService(
                     c.SpellPreparationPending,
                     c.SpellPreparationReason?.ToString(),
                     c.InspirationPoints,
-                    c.DesperationPoints);
+                    campaignLimits.DesperationMax is null ? null : c.DesperationPoints,
+                    campaignLimits.InspirationMax,
+                    campaignLimits.DesperationMax);
             })
             .ToList();
     }

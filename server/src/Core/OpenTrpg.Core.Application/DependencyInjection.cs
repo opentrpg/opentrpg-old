@@ -1,5 +1,4 @@
 using OpenTrpg.Core.Application.Archive;
-using System.Globalization;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Auth;
 using OpenTrpg.Core.Application.Campaigns;
@@ -29,7 +28,6 @@ public static partial class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("es");
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
 
         services.AddScoped<AuthSessionIssuer>();

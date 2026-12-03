@@ -15,3 +15,5 @@
   message is kept in a `static readonly` field.
 - Keys are `<Area><Element>` in PascalCase. Every key is used (`Strings.Key`) by its project and
   both files hold the same keys; a test checks both, and that fixed files keep no loose text.
+- FluentValidation's own messages follow the request UI culture too (no fixed language manager
+  culture).

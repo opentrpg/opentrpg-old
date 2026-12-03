@@ -11367,6 +11367,18 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'The table {name} is not in the catalog.'**
   String panelRollTableMissing(String name);
+
+  /// No description provided for @appearanceBodyFontSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll 1d20 + 5 to attack: 17 against AC 15.'**
+  String get appearanceBodyFontSample;
+
+  /// No description provided for @levelUpCelebrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up!'**
+  String get levelUpCelebrationTitle;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

@@ -7058,4 +7058,10 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String panelRollTableMissing(String name) {
     return 'The table $name is not in the catalog.';
   }
+
+  @override
+  String get appearanceBodyFontSample => 'Roll 1d20 + 5 to attack: 17 against AC 15.';
+
+  @override
+  String get levelUpCelebrationTitle => 'Level up!';
 }

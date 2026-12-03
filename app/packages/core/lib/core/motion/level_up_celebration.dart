@@ -128,15 +128,18 @@ class _LevelUpCelebrationState extends State<LevelUpCelebration>
   }
 }
 
-Future<void> showLevelUpCelebration(BuildContext context, {required int level}) {
+Future<void> showLevelUpCelebration(BuildContext context, {required int level, String? title}) {
   final reduced = MotionScope.reducedOf(context);
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: false,
     barrierColor: const Color(0x00000000),
     transitionDuration: reduced ? Duration.zero : const Duration(milliseconds: 200),
-    pageBuilder: (dialogContext, _, _) =>
-        LevelUpCelebration(level: level, onDismiss: () => Navigator.of(dialogContext).pop()),
+    pageBuilder: (dialogContext, _, _) => LevelUpCelebration(
+      level: level,
+      title: title,
+      onDismiss: () => Navigator.of(dialogContext).pop(),
+    ),
     transitionBuilder: (context, animation, _, child) =>
         FadeTransition(opacity: animation, child: child),
   );

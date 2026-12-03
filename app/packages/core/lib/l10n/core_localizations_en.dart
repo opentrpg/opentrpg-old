@@ -2006,9 +2006,6 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get appearanceTitleFontSample => 'The crypt of the forgotten king';
 
   @override
-  String get appearanceBodyFontSample => 'Roll 1d20 + 5 to attack: 17 against AC 15.';
-
-  @override
   String get appearanceBodyFontSampleGeneric => 'Roll 2d6 + 3: the result is 11.';
 
   @override

@@ -1138,7 +1138,6 @@
   "appearanceSectionTitleFont": "Title font",
   "appearanceSectionBodyFont": "Text font",
   "appearanceTitleFontSample": "The crypt of the forgotten king",
-  "appearanceBodyFontSample": "Roll 1d20 + 5 to attack: 17 against AC 15.",
   "appearanceBodyFontSampleGeneric": "Roll 2d6 + 3: the result is 11.",
   "appearanceSectionTextSize": "Text size",
   "appearanceTextSizeNormal": "Normal",

@@ -54,7 +54,7 @@ class _LevelUpPageState extends ConsumerState<LevelUpPage> {
     final campaignId = state.character?.campaignId;
     final ok = await _controller.submit();
     if (!ok || !mounted) return;
-    await showLevelUpCelebration(context, level: level);
+    await showLevelUpCelebration(context, level: level, title: context.l5e.levelUpCelebrationTitle);
     if (!mounted) return;
     if (context.canPop()) {
       context.pop();

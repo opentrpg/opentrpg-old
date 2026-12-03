@@ -7069,4 +7069,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String panelRollTableMissing(String name) {
     return 'La tabla $name no está en el catálogo.';
   }
+
+  @override
+  String get appearanceBodyFontSample => 'Tira 1d20 + 5 para atacar: 17 contra CA 15.';
+
+  @override
+  String get levelUpCelebrationTitle => '¡Subes de nivel!';
 }

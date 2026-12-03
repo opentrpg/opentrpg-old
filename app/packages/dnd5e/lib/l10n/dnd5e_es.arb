@@ -1877,5 +1877,7 @@
   "panelResultStateStarted": "{name} iniciado.",
   "panelResultStateEnded": "{name} terminado.",
   "panelResultConcentrating": "Concentración: {name}.",
-  "panelRollTableMissing": "La tabla {name} no está en el catálogo."
+  "panelRollTableMissing": "La tabla {name} no está en el catálogo.",
+  "appearanceBodyFontSample": "Tira 1d20 + 5 para atacar: 17 contra CA 15.",
+  "levelUpCelebrationTitle": "¡Subes de nivel!"
 }

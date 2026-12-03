@@ -591,7 +591,6 @@
   "appearanceSectionTitleFont": "Fuente de títulos",
   "appearanceSectionBodyFont": "Fuente de texto",
   "appearanceTitleFontSample": "La cripta del rey olvidado",
-  "appearanceBodyFontSample": "Tira 1d20 + 5 para atacar: 17 contra CA 15.",
   "appearanceBodyFontSampleGeneric": "Tira 2d6 + 3: el resultado es 11.",
   "appearanceSectionTextSize": "Tamaño de texto",
   "appearanceTextSizeNormal": "Normal",

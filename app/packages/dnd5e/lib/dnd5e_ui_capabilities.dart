@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:opentrpg_core/core/characters/rest_models.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
-import 'package:opentrpg_core/l10n/core_l10n.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
 
 import 'catalog/domain/content_types.dart';
@@ -84,7 +83,7 @@ mixin Dnd5eCapabilitiesUi on GameSystemUi {
   Widget appearanceSample(BuildContext context) => const Dnd5eAppearanceSample();
 
   @override
-  String bodyFontSample(BuildContext context) => context.l10n.appearanceBodyFontSample;
+  String bodyFontSample(BuildContext context) => context.l5e.appearanceBodyFontSample;
 
   @override
   String contentTypeLabel(String type, int count) => dnd5eContentTypeLabel(_l, type, count);

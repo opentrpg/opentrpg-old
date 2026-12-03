@@ -6064,5 +6064,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "appearanceBodyFontSample": "Roll 1d20 + 5 to attack: 17 against AC 15.",
+  "levelUpCelebrationTitle": "Level up!"
 }

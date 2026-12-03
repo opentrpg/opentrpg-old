@@ -2011,9 +2011,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get appearanceTitleFontSample => 'La cripta del rey olvidado';
 
   @override
-  String get appearanceBodyFontSample => 'Tira 1d20 + 5 para atacar: 17 contra CA 15.';
-
-  @override
   String get appearanceBodyFontSampleGeneric => 'Tira 2d6 + 3: el resultado es 11.';
 
   @override

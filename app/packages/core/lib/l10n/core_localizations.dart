@@ -3639,12 +3639,6 @@ abstract class CoreLocalizations {
   /// **'The crypt of the forgotten king'**
   String get appearanceTitleFontSample;
 
-  /// No description provided for @appearanceBodyFontSample.
-  ///
-  /// In en, this message translates to:
-  /// **'Roll 1d20 + 5 to attack: 17 against AC 15.'**
-  String get appearanceBodyFontSample;
-
   /// No description provided for @appearanceBodyFontSampleGeneric.
   ///
   /// In en, this message translates to:

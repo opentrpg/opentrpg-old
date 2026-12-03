@@ -1281,6 +1281,12 @@
   <data name="ItemRarityListInvalid" xml:space="preserve">
     <value>The rarity must be one of: {0}.</value>
   </data>
+  <data name="ItemSellAttuned" xml:space="preserve">
+    <value>An attuned item cannot be sold.</value>
+  </data>
+  <data name="ItemStashEndAttunement" xml:space="preserve">
+    <value>End the attunement before returning the item.</value>
+  </data>
   <data name="ItemStrengthMinimumOutOfRange" xml:space="preserve">
     <value>The minimum Strength must be between 0 and {0}.</value>
   </data>

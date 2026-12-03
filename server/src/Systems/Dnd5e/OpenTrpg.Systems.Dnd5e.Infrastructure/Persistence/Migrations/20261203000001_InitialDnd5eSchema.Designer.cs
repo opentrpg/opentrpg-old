@@ -622,9 +622,6 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
-                    b.Property<bool>("Attuned")
-                        .HasColumnType("boolean");
-
                     b.Property<Guid>("CampaignId")
                         .HasColumnType("uuid");
 
@@ -652,6 +649,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<int>("SortOrder")
                         .HasColumnType("integer");
+
+                    b.Property<string>("SystemStateJson")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<Guid?>("TemplateId")
                         .HasColumnType("uuid");

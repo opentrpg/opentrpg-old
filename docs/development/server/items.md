@@ -20,8 +20,13 @@
   filter (`rarity=`, magic only) into a tag. `ItemOverrides` keeps name, description, category and
   weight plus `SystemJson`, a partial `system` object. `EffectiveItem.System` merges the two: objects
   merge key by key, any other value (arrays included) replaces, absent or `null` keys keep the
-  template's. Rules the core cannot read from that JSON (equippable, attunement) come from
-  `IItemSystem` and reach the domain as `ItemTraits`.
+  template's. Rules the core cannot read from that JSON (equippable) come from `IItemSystem` and
+  reach the domain as `ItemTraits`.
+- Per-entry state: `CharacterItem.SystemStateJson` is an opaque JSON object the core stores and never
+  reads (5e: `{"attuned":true}`). The system describes it (`DescribeEntry`, `DescribeInventory`),
+  changes it (`ChangeAttunementAsync`, behind the inventory PATCH's `attuned` and
+  `replaceAttunedItemId`) and answers whether an entry is locked for a sale or a return to the stash
+  (`EntryLockProblem`, with its own message).
 - Request validators check the `system` part with the default game system; handlers normalize it with
   the campaign's system before storing it.
 - Overrides: only defined fields are written to JSON; an empty list or blank text counts as not

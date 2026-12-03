@@ -4,6 +4,7 @@ using OpenTrpg.Core.Application.Items;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Core.Domain.Common;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
@@ -37,7 +38,17 @@ public sealed class Dnd5eItemSystem(
 
     public bool IsEquippable(EffectiveItem item) => item.IsEquippable;
 
-    public bool RequiresAttunement(EffectiveItem item) => item.Dnd5e.RequiresAttunement;
+    public JsonObject DescribeEntry(CharacterItem entry) => new() { ["attuned"] = entry.Attuned };
+
+    public JsonObject DescribeInventory(CharacterRef character, int carryingCapacity) => new()
+    {
+        ["carryCapacity"] = carryingCapacity,
+        ["attunedCount"] = Dnd5eAttunement.AttunedCount(character.Character),
+    };
+
+    public string? EntryLockProblem(CharacterItem entry, string use) => !entry.Attuned
+        ? null
+        : use == ItemEntryUses.Stash ? Strings.ItemStashEndAttunement : Strings.ItemSellAttuned;
 
     public string? CatalogFilterProblem(string filter, string value) => Dnd5eItemRules.CatalogFilterProblem(filter, value);
 
@@ -52,7 +63,24 @@ public sealed class Dnd5eItemSystem(
         return Dnd5eInventory.CarryingCapacity(sheet.Abilities[Abilities.Str].Score, sheet.Size);
     }
 
-    public async Task<string?> AttunementProblemAsync(CharacterRef character, ItemTemplate template, CancellationToken cancellationToken = default)
+    public async Task ChangeAttunementAsync(
+        CharacterRef character,
+        AttunementChange change,
+        IReadOnlyDictionary<Guid, ItemTemplate> templates,
+        DateTimeOffset now,
+        CancellationToken cancellationToken = default)
+    {
+        var entry = character.Character.FindItem(change.ItemId);
+        if (change.Attuned == true && !entry.Attuned && InventoryView.TemplateOf(templates, entry.TemplateId) is { } template
+            && await AttunementProblemAsync(character, template, cancellationToken) is { } problem)
+        {
+            throw DomainException.RuleViolation(problem);
+        }
+
+        Dnd5eAttunement.Change(character.Character, change.ItemId, change.Attuned, change.ReplaceItemId, i => InventoryView.Resolve(templates, i), now);
+    }
+
+    private async Task<string?> AttunementProblemAsync(CharacterRef character, ItemTemplate template, CancellationToken cancellationToken)
     {
         var allowed = WeaponRules.Parse(template.SystemJson).AttunementClasses;
         if (allowed.Count == 0)

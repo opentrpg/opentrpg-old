@@ -16,6 +16,7 @@ internal sealed class CharacterItemConfiguration : IEntityTypeConfiguration<Char
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedNever();
         builder.Property(x => x.Notes).HasMaxLength(ItemLimits.NotesMaxLength);
+        builder.Property(x => x.SystemStateJson).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt).IsRequired();
         builder.Ignore(x => x.HasCharges);

@@ -1281,6 +1281,12 @@
   <data name="ItemRarityListInvalid" xml:space="preserve">
     <value>La rareza debe ser una de: {0}.</value>
   </data>
+  <data name="ItemSellAttuned" xml:space="preserve">
+    <value>No se puede vender un objeto sintonizado.</value>
+  </data>
+  <data name="ItemStashEndAttunement" xml:space="preserve">
+    <value>Termina la sintonización antes de devolver el objeto.</value>
+  </data>
   <data name="ItemStrengthMinimumOutOfRange" xml:space="preserve">
     <value>La Fuerza mínima debe estar entre 0 y {0}.</value>
   </data>

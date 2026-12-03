@@ -24,7 +24,11 @@ public interface IItemSystem
 
     bool IsEquippable(EffectiveItem item);
 
-    bool RequiresAttunement(EffectiveItem item);
+    JsonObject DescribeEntry(CharacterItem entry);
+
+    JsonObject DescribeInventory(CharacterRef character, int carryingCapacity);
+
+    string? EntryLockProblem(CharacterItem entry, string use) => null;
 
     string? CatalogFilterProblem(string filter, string value);
 
@@ -34,8 +38,12 @@ public interface IItemSystem
 
     Task<int> CarryingCapacityAsync(CharacterRef character, CancellationToken cancellationToken = default);
 
-    Task<string?> AttunementProblemAsync(CharacterRef character, ItemTemplate template, CancellationToken cancellationToken = default) =>
-        Task.FromResult<string?>(null);
+    Task ChangeAttunementAsync(
+        CharacterRef character,
+        AttunementChange change,
+        IReadOnlyDictionary<Guid, ItemTemplate> templates,
+        DateTimeOffset now,
+        CancellationToken cancellationToken = default);
 
     Task<string?> EquipProblemAsync(CharacterRef character, CharacterItem item, IReadOnlyDictionary<Guid, ItemTemplate> templates, CancellationToken cancellationToken = default) =>
         Task.FromResult<string?>(null);
@@ -50,6 +58,15 @@ public static class ItemCatalogFilters
     public const string Rarity = "rarity";
 
     public const string Magic = "magic";
+}
+
+public sealed record AttunementChange(Guid ItemId, bool? Attuned, Guid? ReplaceItemId);
+
+public static class ItemEntryUses
+{
+    public const string Sell = "sell";
+
+    public const string Stash = "stash";
 }
 
 public sealed record InventoryChange(string Kind, Guid? ItemId = null);

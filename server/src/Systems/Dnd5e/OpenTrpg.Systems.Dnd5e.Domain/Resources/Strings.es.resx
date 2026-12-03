@@ -180,6 +180,18 @@
   <data name="CatalogWeightModifierInvalid" xml:space="preserve">
     <value>El modificador de peso '{0}' no es una expresión de dados válida (NdM o un entero).</value>
   </data>
+  <data name="CharacterAttuneDropNotAttuned" xml:space="preserve">
+    <value>El objeto que quieres dejar no está sintonizado.</value>
+  </data>
+  <data name="CharacterAttuneDropOnlyWhenAttuning" xml:space="preserve">
+    <value>Solo se puede dejar otro objeto sintonizado al sintonizar este.</value>
+  </data>
+  <data name="CharacterAttunementLimit" xml:space="preserve">
+    <value>Ya tienes {0} objetos sintonizados: elige cuál dejar para sintonizar este.</value>
+  </data>
+  <data name="CharacterItemNoAttunement" xml:space="preserve">
+    <value>Este objeto no requiere sintonización.</value>
+  </data>
   <data name="EncounterAddCombatantsFirst" xml:space="preserve">
     <value>Añade combatientes antes de empezar.</value>
   </data>

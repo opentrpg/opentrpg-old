@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
@@ -14,12 +15,12 @@ public sealed class InventoryHooks(CampaignSystems systems)
         await system.Items.OnInventoryChangedAsync(new CharacterRef(character), new InventoryChange(kind, itemId), cancellationToken);
     }
 
-    public async Task EnsureCanAttuneAsync(Character character, ItemTemplate template, CancellationToken cancellationToken)
+    public async Task EnsureUnlockedAsync(Character character, CharacterItem entry, string use, string field, CancellationToken cancellationToken)
     {
         var system = await systems.ForCharacterAsync(character, cancellationToken);
-        if (await system.Items.AttunementProblemAsync(new CharacterRef(character), template, cancellationToken) is { } problem)
+        if (system.Items.EntryLockProblem(entry, use) is { } problem)
         {
-            throw DomainException.RuleViolation(problem);
+            throw AppException.Validation(field, problem);
         }
     }
 

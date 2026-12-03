@@ -16,8 +16,4 @@ public static class ItemLimits
     public const int MaxCharges = 999;
     public const int MaxStock = 100_000;
     public const int NotesMaxLength = 2000;
-
-    public const int MaxAttunedItems = 3;
-
-    public const string AttunementLimitCode = "attunement-limit";
 }

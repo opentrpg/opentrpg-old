@@ -180,6 +180,18 @@
   <data name="CatalogWeightModifierInvalid" xml:space="preserve">
     <value>The weight modifier '{0}' is not a valid dice expression (NdM or an integer).</value>
   </data>
+  <data name="CharacterAttuneDropNotAttuned" xml:space="preserve">
+    <value>The item you want to drop is not attuned.</value>
+  </data>
+  <data name="CharacterAttuneDropOnlyWhenAttuning" xml:space="preserve">
+    <value>Another item can only be un-attuned when attuning this one.</value>
+  </data>
+  <data name="CharacterAttunementLimit" xml:space="preserve">
+    <value>You already have {0} attuned items: choose which one to drop to attune this one.</value>
+  </data>
+  <data name="CharacterItemNoAttunement" xml:space="preserve">
+    <value>This item does not require attunement.</value>
+  </data>
   <data name="EncounterAddCombatantsFirst" xml:space="preserve">
     <value>Add combatants before starting.</value>
   </data>

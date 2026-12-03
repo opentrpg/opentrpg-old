@@ -30,7 +30,6 @@ internal sealed class CharacterConfiguration : IEntityTypeConfiguration<Characte
 
         builder.Property(x => x.Version).IsConcurrencyToken();
 
-        builder.Ignore(x => x.AttunedCount);
         builder.Ignore(x => x.IsAwaitingAssignment);
 
         builder.HasOne<Campaign>().WithMany().HasForeignKey(x => x.CampaignId).OnDelete(DeleteBehavior.Cascade);

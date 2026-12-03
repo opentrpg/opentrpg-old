@@ -31,10 +31,7 @@ public sealed class ReturnStashItemHandler(
 
         var character = await support.LoadCharacterAsync(campaignId, request.CharacterId, currentUserId, isDm, cancellationToken);
         var entry = character.FindItem(request.CharacterItemId);
-        if (entry.Attuned)
-        {
-            throw AppException.Validation("characterItemId", Strings.ItemStashEndAttunement);
-        }
+        await hooks.EnsureUnlockedAsync(character, entry, ItemEntryUses.Stash, "characterItemId", cancellationToken);
 
         if (request.Quantity > entry.Quantity)
         {

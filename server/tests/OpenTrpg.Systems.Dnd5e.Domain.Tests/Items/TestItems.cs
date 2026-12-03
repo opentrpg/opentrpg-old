@@ -97,5 +97,5 @@ internal static class TestItems
     public static ItemOverrides Overrides(Dnd5eItemOverrides system, string? name = null, ItemCategory? category = null, decimal? weight = null) =>
         new() { Name = name, Category = category, WeightLb = weight, SystemJson = system.Normalize().ToJsonString() };
 
-    public static ItemTraits Traits(EffectiveItem item) => new(item.IsEquippable, item.Dnd5e.RequiresAttunement);
+    public static ItemTraits Traits(EffectiveItem item) => new(item.IsEquippable);
 }

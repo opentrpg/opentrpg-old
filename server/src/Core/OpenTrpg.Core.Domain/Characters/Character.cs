@@ -64,8 +64,6 @@ public sealed partial class Character : EntityBase
 
     public IReadOnlyCollection<CharacterItem> Items => _items;
 
-    public int AttunedCount => _items.Count(i => i.Attuned);
-
     public static Character Create(Guid campaignId, Guid? ownerUserId, string name, DateTimeOffset now) => new()
     {
         CampaignId = campaignId,

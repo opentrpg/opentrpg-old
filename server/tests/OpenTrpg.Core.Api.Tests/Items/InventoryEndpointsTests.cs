@@ -24,7 +24,7 @@ public partial class InventoryEndpointsTests(CatalogApiFactory factory)
         var item = (await response.Content.ReadFromJsonAsync<CharacterItemDto>())!;
         Assert.Equal((swordId, "Longsword", 1, false), (item.TemplateId, item.TemplateName, item.Quantity, item.IsCustom));
         Assert.Equal("longsword", item.TemplateIndex);
-        Assert.Equal(("Longsword", "Weapon", "1d8", "1d10"), (item.Effective.Name, item.Effective.Category, item.Effective.Damage!.Dice, item.Effective.Damage.Versatile));
+        Assert.Equal(("Longsword", "Weapon", "1d8", "1d10"), (item.Effective.Name, item.Effective.Category, item.Effective.Damage!.Dice, item.Effective.Damage!.Versatile));
         var inventory = await s.Player.GetInventoryAsync(character.Id);
         Assert.Equal(item.Id, Assert.Single(inventory.Items).Id);
         Assert.Equal(3m, inventory.TotalWeightLb);

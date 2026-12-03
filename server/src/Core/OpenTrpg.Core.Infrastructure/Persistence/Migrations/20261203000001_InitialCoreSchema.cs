@@ -732,7 +732,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     TemplateId = table.Column<Guid>(type: "uuid", nullable: true),
                     Quantity = table.Column<int>(type: "integer", nullable: false),
                     Equipped = table.Column<bool>(type: "boolean", nullable: false),
-                    Attuned = table.Column<bool>(type: "boolean", nullable: false),
+                    SystemStateJson = table.Column<string>(type: "text", nullable: false),
                     Charges = table.Column<int>(type: "integer", nullable: true),
                     ChargesMax = table.Column<int>(type: "integer", nullable: true),
                     SortOrder = table.Column<int>(type: "integer", nullable: false),

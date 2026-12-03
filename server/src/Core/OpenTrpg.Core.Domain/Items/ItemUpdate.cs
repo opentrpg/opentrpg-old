@@ -4,10 +4,6 @@ public sealed record ItemUpdate
 {
     public bool? Equipped { get; init; }
 
-    public bool? Attuned { get; init; }
-
-    public Guid? ReplaceAttunedItemId { get; init; }
-
     public bool SetNotes { get; init; }
 
     public string? Notes { get; init; }
@@ -19,4 +15,4 @@ public sealed record ItemUpdate
     public int? Charges { get; init; }
 }
 
-public sealed record ItemTraits(bool Equippable, bool RequiresAttunement);
+public sealed record ItemTraits(bool Equippable);

@@ -546,9 +546,6 @@
   <data name="ItemSearchTooLong" xml:space="preserve">
     <value>The search is too long.</value>
   </data>
-  <data name="ItemSellAttuned" xml:space="preserve">
-    <value>An attuned item cannot be sold.</value>
-  </data>
   <data name="ItemSellItemRequired" xml:space="preserve">
     <value>Provide the item you want to sell.</value>
   </data>
@@ -590,9 +587,6 @@
   </data>
   <data name="ItemStashCharacterNotInCampaign" xml:space="preserve">
     <value>The character does not exist in the campaign.</value>
-  </data>
-  <data name="ItemStashEndAttunement" xml:space="preserve">
-    <value>End the attunement before returning the item.</value>
   </data>
   <data name="ItemStashGoldAdded" xml:space="preserve">
     <value>Gold added to the stash</value>

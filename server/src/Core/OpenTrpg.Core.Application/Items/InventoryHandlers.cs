@@ -73,10 +73,11 @@ public sealed class UpdateInventoryItemHandler(
         character.EnsureCanTrack(currentUserId, loaded.IsDm);
 
         var templates = await reader.TemplatesAsync(character, cancellationToken);
-        if (request.Attuned == true && character.FindItem(itemId) is { Attuned: false } target
-            && InventoryView.TemplateOf(templates, target.TemplateId) is { } template)
+        if (request.Attuned is not null || request.ReplaceAttunedItemId is not null)
         {
-            await hooks.EnsureCanAttuneAsync(character, template, cancellationToken);
+            var items = await reader.ItemsAsync(character.CampaignId, cancellationToken);
+            var change = new AttunementChange(itemId, request.Attuned, request.ReplaceAttunedItemId);
+            await items.ChangeAttunementAsync(new CharacterRef(character), change, templates, clock.UtcNow, cancellationToken);
         }
 
         if (request.Equipped == true && character.FindItem(itemId) is { Equipped: false } toEquip)
@@ -89,8 +90,6 @@ public sealed class UpdateInventoryItemHandler(
             new ItemUpdate
             {
                 Equipped = request.Equipped,
-                Attuned = request.Attuned,
-                ReplaceAttunedItemId = request.ReplaceAttunedItemId,
                 SetNotes = request.Notes.IsSet,
                 Notes = request.Notes.Value,
                 SortOrder = request.SortOrder,

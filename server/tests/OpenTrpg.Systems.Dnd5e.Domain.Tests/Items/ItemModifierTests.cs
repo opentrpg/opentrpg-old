@@ -130,7 +130,7 @@ public partial class ItemModifierTests
         Assert.True(TestItems.Effective(cloak).IsActiveFor(cloakEntry));
         Assert.False(TestItems.Effective(ring).IsActiveFor(ringEntry));
 
-        character.Character.UpdateItem(ringEntry.Id, new ItemUpdate { Attuned = true }, Resolve, TestItems.Traits(Resolve(ringEntry)), Now);
+        Dnd5eAttunement.Change(character.Character, ringEntry.Id, true, null, Resolve, Now);
         Assert.True(TestItems.Effective(ring).IsActiveFor(ringEntry));
     }
 

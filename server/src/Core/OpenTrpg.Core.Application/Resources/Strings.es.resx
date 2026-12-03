@@ -546,9 +546,6 @@
   <data name="ItemSearchTooLong" xml:space="preserve">
     <value>La búsqueda es demasiado larga.</value>
   </data>
-  <data name="ItemSellAttuned" xml:space="preserve">
-    <value>No se puede vender un objeto sintonizado.</value>
-  </data>
   <data name="ItemSellItemRequired" xml:space="preserve">
     <value>Indica el objeto que quieres vender.</value>
   </data>
@@ -590,9 +587,6 @@
   </data>
   <data name="ItemStashCharacterNotInCampaign" xml:space="preserve">
     <value>El personaje no existe en la campaña.</value>
-  </data>
-  <data name="ItemStashEndAttunement" xml:space="preserve">
-    <value>Termina la sintonización antes de devolver el objeto.</value>
   </data>
   <data name="ItemStashGoldAdded" xml:space="preserve">
     <value>Oro añadido al alijo</value>

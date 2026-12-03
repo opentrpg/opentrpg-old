@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Catalog;
@@ -21,7 +22,7 @@ public sealed record CharacterItemDto(
     bool IsCustom,
     string? TemplateIndex = null)
 {
-    public CharacterItemSystemDto System { get; init; } = new(false);
+    public JsonObject System { get; init; } = [];
 
     public static CharacterItemDto From(CharacterItem item, ItemTemplate? template, IItemSystem items)
     {
@@ -41,17 +42,13 @@ public sealed record CharacterItemDto(
             effective.IsCustom,
             template?.Index)
         {
-            System = new CharacterItemSystemDto(item.Attuned),
+            System = items.DescribeEntry(item),
         };
     }
 }
-
-public sealed record CharacterItemSystemDto(bool Attuned);
-
-public sealed record InventorySystemDto(int CarryCapacity, int AttunedCount);
 
 public sealed record InventoryDto(
     IReadOnlyList<CharacterItemDto> Items,
     int Money,
     decimal TotalWeight,
-    InventorySystemDto System);
+    JsonObject System);

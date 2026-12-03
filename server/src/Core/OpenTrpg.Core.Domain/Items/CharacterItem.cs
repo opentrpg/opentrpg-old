@@ -22,7 +22,7 @@ public sealed class CharacterItem
 
     public bool Equipped { get; private set; }
 
-    public bool Attuned { get; private set; }
+    public string SystemStateJson { get; private set; } = "{}";
 
     public int? Charges { get; private set; }
 
@@ -127,9 +127,10 @@ public sealed class CharacterItem
         UpdatedAt = now;
     }
 
-    internal void SetAttuned(bool attuned, DateTimeOffset now)
+    internal void SetSystemState(string systemStateJson, DateTimeOffset now)
     {
-        Attuned = attuned;
+        ArgumentException.ThrowIfNullOrWhiteSpace(systemStateJson);
+        SystemStateJson = systemStateJson;
         UpdatedAt = now;
     }
 

@@ -56,15 +56,15 @@ public static class ItemReadModels
 
     extension(CharacterItemDto c)
     {
-        public bool Attuned => c.System.Attuned;
+        public bool Attuned => c.System["attuned"]?.GetValue<bool>() ?? false;
     }
 
     extension(InventoryDto v)
     {
         public int CopperPieces => v.Money;
         public decimal TotalWeightLb => v.TotalWeight;
-        public int CarryCapacityLb => v.System.CarryCapacity;
-        public int AttunedCount => v.System.AttunedCount;
+        public int CarryCapacityLb => v.System["carryCapacity"]!.GetValue<int>();
+        public int AttunedCount => v.System["attunedCount"]!.GetValue<int>();
     }
 
     extension(PartyStashDto p)

@@ -6,6 +6,7 @@ using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Items.TestItems;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 
@@ -24,17 +25,17 @@ public partial class InventoryRulesTests
         var items = rings.Select(r => Add(character, r)).ToList();
         foreach (var item in items.Take(3))
         {
-            Update(character, item, new ItemUpdate { Attuned = true });
+            Attune(character, item, true);
         }
 
-        var error = Assert.Throws<DomainException>(() => Update(character, items[3], new ItemUpdate { Attuned = true }));
+        var error = Assert.Throws<DomainException>(() => Attune(character, items[3], true));
 
         Assert.Equal(DomainErrorKind.Conflict, error.Kind);
-        Assert.Equal(ItemLimits.AttunementLimitCode, error.Code);
-        Assert.Equal(3, character.Character.AttunedCount);
-        Update(character, items[0], new ItemUpdate { Attuned = false });
-        Update(character, items[3], new ItemUpdate { Attuned = true });
-        Assert.Equal(3, character.Character.AttunedCount);
+        Assert.Equal(Dnd5eAttunement.LimitCode, error.Code);
+        Assert.Equal(3, Dnd5eAttunement.AttunedCount(character.Character));
+        Attune(character, items[0], false);
+        Attune(character, items[3], true);
+        Assert.Equal(3, Dnd5eAttunement.AttunedCount(character.Character));
     }
 
     [Fact]
@@ -50,15 +51,15 @@ public partial class InventoryRulesTests
         var items = rings.Select(r => Add(character, r)).ToList();
         foreach (var item in items.Take(3))
         {
-            Update(character, item, new ItemUpdate { Attuned = true });
+            Attune(character, item, true);
         }
 
-        Update(character, items[3], new ItemUpdate { Attuned = true, ReplaceAttunedItemId = items[1].Id });
+        Attune(character, items[3], true, items[1].Id);
 
-        Assert.Equal(3, character.Character.AttunedCount);
+        Assert.Equal(3, Dnd5eAttunement.AttunedCount(character.Character));
         Assert.False(items[1].Attuned);
         Assert.True(items[3].Attuned);
-        Assert.Throws<DomainException>(() => Update(character, items[1], new ItemUpdate { Attuned = true, ReplaceAttunedItemId = items[1].Id }));
+        Assert.Throws<DomainException>(() => Attune(character, items[1], true, items[1].Id));
     }
 
     [Fact]
@@ -67,6 +68,9 @@ public partial class InventoryRulesTests
         var character = NewCharacter();
         var sword = Add(character, Longsword);
 
-        Assert.Throws<DomainException>(() => Update(character, sword, new ItemUpdate { Attuned = true }));
+        Assert.Throws<DomainException>(() => Attune(character, sword, true));
     }
+
+    private void Attune(Dnd5eCharacter character, CharacterItem item, bool attuned, Guid? replaceItemId = null) =>
+        Dnd5eAttunement.Change(character.Character, item.Id, attuned, replaceItemId, Resolve, Now);
 }

@@ -107,10 +107,7 @@ public sealed class SellHandler(
         var (shop, character) = await loader.LoadAsync(shopId, request.CharacterId, currentUserId, cancellationToken);
         shop.EnsureOpen();
         var item = character.FindItem(request.ItemId);
-        if (item.Attuned)
-        {
-            throw AppException.Validation("itemId", Strings.ItemSellAttuned);
-        }
+        await hooks.EnsureUnlockedAsync(character, item, ItemEntryUses.Sell, "itemId", cancellationToken);
 
         if (request.Quantity > item.Quantity)
         {

@@ -314,7 +314,6 @@ CharacterCompanions.HitPointsMaxOverride integer YES
 CharacterCompanions.Id uuid NO
 CharacterCompanions.Name character varying(100) NO
 CharacterCompanions.UpdatedAt timestamp with time zone NO
-CharacterItems.Attuned boolean NO
 CharacterItems.CampaignId uuid NO
 CharacterItems.CharacterId uuid NO
 CharacterItems.Charges integer YES
@@ -330,6 +329,7 @@ CharacterItems.OverrideSystemJson text YES
 CharacterItems.OverrideWeightLb numeric YES
 CharacterItems.Quantity integer NO
 CharacterItems.SortOrder integer NO
+CharacterItems.SystemStateJson text NO
 CharacterItems.TemplateId uuid YES
 CharacterItems.UpdatedAt timestamp with time zone NO
 CharacterOverrides.CharacterId uuid NO

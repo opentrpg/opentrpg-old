@@ -85,8 +85,9 @@ public partial class CampaignItemEndpointsTests(CatalogApiFactory factory)
         var homebrew = await s.Player.Client.GetFromJsonAsync<ItemDetailDto>($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}/{item.Id}");
         var srd = await s.Player.Client.GetFromJsonAsync<ItemDetailDto>($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}/{srdId}");
 
+        Assert.NotNull(srd);
         Assert.Equal("Espada de la Luna", homebrew!.Name);
-        Assert.Equal((16, "srd"), (srd!.ArmorClassBase, srd.Source));
+        Assert.Equal((16, "srd"), (srd.ArmorClassBase, srd.Source));
     }
 
     [Fact]

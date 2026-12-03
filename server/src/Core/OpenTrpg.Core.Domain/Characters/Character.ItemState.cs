@@ -20,36 +20,6 @@ public sealed partial class Character : EntityBase
             throw DomainException.RuleViolation(Strings.CharacterItemNotEquippable);
         }
 
-        CharacterItem? released = null;
-        if (update.ReplaceAttunedItemId is { } replaceId)
-        {
-            if (update.Attuned != true)
-            {
-                throw DomainException.RuleViolation(Strings.CharacterAttuneDropOnlyWhenAttuning);
-            }
-
-            released = FindItem(replaceId);
-            if (!released.Attuned || released.Id == item.Id)
-            {
-                throw DomainException.RuleViolation(Strings.CharacterAttuneDropNotAttuned);
-            }
-        }
-
-        if (update.Attuned == true && !item.Attuned)
-        {
-            if (!traits.RequiresAttunement)
-            {
-                throw DomainException.RuleViolation(Strings.CharacterItemNoAttunement);
-            }
-
-            if (AttunedCount - (released is null ? 0 : 1) >= ItemLimits.MaxAttunedItems)
-            {
-                throw DomainException.Conflict(
-                    string.Format(Strings.CharacterAttunementLimit, ItemLimits.MaxAttunedItems),
-                    ItemLimits.AttunementLimitCode);
-            }
-        }
-
         if (update.SetNotes && update.Notes?.Trim() is { Length: > ItemLimits.NotesMaxLength })
         {
             throw DomainException.RuleViolation(string.Format(Strings.ReleaseNotesTooLong, ItemLimits.NotesMaxLength));
@@ -73,16 +43,6 @@ public sealed partial class Character : EntityBase
             item.SetEquipped(equipped, now);
         }
 
-        if (released is not null && !item.Attuned)
-        {
-            released.SetAttuned(false, now);
-        }
-
-        if (update.Attuned is { } attuned && attuned != item.Attuned)
-        {
-            item.SetAttuned(attuned, now);
-        }
-
         if (update.SetNotes)
         {
             item.SetNotes(update.Notes, now);
@@ -98,6 +58,14 @@ public sealed partial class Character : EntityBase
             item.SetCharges(update.Charges, now);
         }
 
+        Touch(now);
+        return item;
+    }
+
+    public CharacterItem SetItemSystemState(Guid itemId, string systemStateJson, DateTimeOffset now)
+    {
+        var item = FindItem(itemId);
+        item.SetSystemState(systemStateJson, now);
         Touch(now);
         return item;
     }

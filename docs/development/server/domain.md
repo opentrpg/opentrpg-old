@@ -39,7 +39,10 @@ Notes that used to live as code comments in `OpenTrpg.Core.Domain`. The project 
   features and are rejected for items (`IsItemKind`). Targets are trimmed and lowercased.
 - Shop items and party stash items carry a `Version` bumped on every change as an optimistic concurrency token, so two
   concurrent takes of the last unit cannot both succeed. `Transaction` is the immutable single ledger of the campaign.
-- Attuning a fourth item fails with the conflict code `attunement-limit` so the app can ask which one to drop.
+- `CharacterItem.SystemStateJson` is the game system's opaque per-entry state; the core only stores it
+  (`Character.SetItemSystemState`). In 5e it holds attunement: `entry.Attuned` and `WithAttuned` read and write it, and
+  `Dnd5eAttunement.Change` applies the rules. Attuning a fourth item fails with the conflict code `attunement-limit` so
+  the app can ask which one to drop.
 
 ## Sessions
 

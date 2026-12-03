@@ -35,7 +35,7 @@ public static class InventoryView
             .ToList();
         var totalWeight = items.Sum(i => (i.Effective.Weight ?? 0m) * i.Quantity);
 
-        return new InventoryDto(items, character.Money, totalWeight, new InventorySystemDto(carryingCapacity, character.AttunedCount));
+        return new InventoryDto(items, character.Money, totalWeight, system.DescribeInventory(new CharacterRef(character), carryingCapacity));
     }
 }
 
@@ -65,6 +65,6 @@ public sealed class InventoryReader(IItemTemplateRepository templates, CampaignS
     {
         var items = await ItemsAsync(character.CampaignId, cancellationToken);
         var effective = InventoryView.Resolve(templates, character.FindItem(itemId));
-        return new ItemTraits(items.IsEquippable(effective), items.RequiresAttunement(effective));
+        return new ItemTraits(items.IsEquippable(effective));
     }
 }

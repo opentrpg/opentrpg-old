@@ -123,20 +123,8 @@
   <data name="CharacterAlreadyActive" xml:space="preserve">
     <value>The character is already active.</value>
   </data>
-  <data name="CharacterAttuneDropNotAttuned" xml:space="preserve">
-    <value>The item you want to drop is not attuned.</value>
-  </data>
-  <data name="CharacterAttuneDropOnlyWhenAttuning" xml:space="preserve">
-    <value>Another item can only be un-attuned when attuning this one.</value>
-  </data>
-  <data name="CharacterAttunementLimit" xml:space="preserve">
-    <value>You already have {0} attuned items: choose which one to drop to attune this one.</value>
-  </data>
   <data name="CharacterHeightRange" xml:space="preserve">
     <value>The height must be between {0} and {1} inches.</value>
-  </data>
-  <data name="CharacterItemNoAttunement" xml:space="preserve">
-    <value>This item does not require attunement.</value>
   </data>
   <data name="CharacterItemNotConsumable" xml:space="preserve">
     <value>This item is neither consumable nor has charges.</value>

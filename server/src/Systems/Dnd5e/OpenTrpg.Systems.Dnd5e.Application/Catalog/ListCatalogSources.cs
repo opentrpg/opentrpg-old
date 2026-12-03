@@ -4,10 +4,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-/// <summary>
-/// Sources of the catalog for every user: the base pack (SRD) first, then the imported packs of the system by name (to
-/// label pack content). With a campaign scope (<c>?campaignId=</c>) every source says whether the campaign enables it.
-/// </summary>
 public sealed class ListCatalogSourcesHandler(IContentPackImporter importer, CatalogScopeContext scope)
 {
     public const string SrdName = Dnd5eCatalogSources.SrdName;

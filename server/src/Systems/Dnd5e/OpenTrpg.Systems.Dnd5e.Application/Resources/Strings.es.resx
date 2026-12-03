@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CatalogBeastNotFound" xml:space="preserve">
+    <value>Bestia no encontrada.</value>
+  </data>
+  <data name="CatalogClassInvalid" xml:space="preserve">
+    <value>La clase no es válida.</value>
+  </data>
+  <data name="CatalogClassNotFound" xml:space="preserve">
+    <value>Clase no encontrada.</value>
+  </data>
+  <data name="CatalogEquipmentCategoryNotFound" xml:space="preserve">
+    <value>Categoría de equipo no encontrada.</value>
+  </data>
+  <data name="CatalogFeatureNotFound" xml:space="preserve">
+    <value>Rasgo no encontrado.</value>
+  </data>
+  <data name="CatalogIndexCount" xml:space="preserve">
+    <value>Indica como máximo {0} índices.</value>
+  </data>
+  <data name="CatalogItemCategoryInvalid" xml:space="preserve">
+    <value>La categoría debe ser una de: {0}.</value>
+  </data>
+  <data name="CatalogItemGroupInvalid" xml:space="preserve">
+    <value>El grupo debe ser uno de: {0}.</value>
+  </data>
+  <data name="CatalogItemNotFound" xml:space="preserve">
+    <value>Objeto no encontrado.</value>
+  </data>
+  <data name="CatalogItemRarityInvalid" xml:space="preserve">
+    <value>La rareza debe ser una de: {0}.</value>
+  </data>
+  <data name="CatalogLevelRange" xml:space="preserve">
+    <value>El nivel debe estar entre 0 (truco) y 9.</value>
+  </data>
+  <data name="CatalogMaxCrRange" xml:space="preserve">
+    <value>El VD máximo debe estar entre 0 y 30.</value>
+  </data>
+  <data name="CatalogPageMinimum" xml:space="preserve">
+    <value>La página debe ser 1 o mayor.</value>
+  </data>
+  <data name="CatalogPageSizeRange" xml:space="preserve">
+    <value>El tamaño de página debe estar entre 1 y {0}.</value>
+  </data>
+  <data name="CatalogRaceNotFound" xml:space="preserve">
+    <value>Raza no encontrada.</value>
+  </data>
+  <data name="CatalogReferenceKindNotFound" xml:space="preserve">
+    <value>Vocabulario desconocido.</value>
+  </data>
+  <data name="CatalogRuleNotFound" xml:space="preserve">
+    <value>Regla no encontrada.</value>
+  </data>
+  <data name="CatalogSchoolInvalid" xml:space="preserve">
+    <value>La escuela no es válida.</value>
+  </data>
+  <data name="CatalogSearchTooLong" xml:space="preserve">
+    <value>La búsqueda es demasiado larga.</value>
+  </data>
+  <data name="CatalogSpellNotFound" xml:space="preserve">
+    <value>Conjuro no encontrado.</value>
+  </data>
+  <data name="CatalogTagInvalid" xml:space="preserve">
+    <value>La etiqueta no es válida.</value>
+  </data>
+  <data name="Dnd5eAdjustmentsInvalid" xml:space="preserve">
+    <value>Los ajustes no son válidos.</value>
+  </data>
+  <data name="Dnd5eChangeRequestUnsupported" xml:space="preserve">
+    <value>Este tipo de solicitud todavía no está soportado.</value>
+  </data>
+  <data name="Dnd5eCreationChoicesInvalid" xml:space="preserve">
+    <value>Las respuestas no son válidas.</value>
+  </data>
+  <data name="Dnd5eCurrencyCopper" xml:space="preserve">
+    <value>Piezas de cobre</value>
+  </data>
+  <data name="Dnd5eCurrencyElectrum" xml:space="preserve">
+    <value>Piezas de electro</value>
+  </data>
+  <data name="Dnd5eCurrencyGold" xml:space="preserve">
+    <value>Piezas de oro</value>
+  </data>
+  <data name="Dnd5eCurrencyPlatinum" xml:space="preserve">
+    <value>Piezas de platino</value>
+  </data>
+  <data name="Dnd5eCurrencySilver" xml:space="preserve">
+    <value>Piezas de plata</value>
+  </data>
+  <data name="Dnd5eItemAttunementClasses" xml:space="preserve">
+    <value>Solo pueden sintonizar este objeto personajes de estas clases: {0}.</value>
+  </data>
+  <data name="Dnd5eItemDataInvalid" xml:space="preserve">
+    <value>Los datos del objeto no son válidos.</value>
+  </data>
+  <data name="Dnd5eItemGraftSlotTaken" xml:space="preserve">
+    <value>Ya llevas un injerto en el espacio "{0}": {1}. Quítatelo antes.</value>
+  </data>
+  <data name="Dnd5eLevelUpInvalid" xml:space="preserve">
+    <value>La subida de nivel no es válida.</value>
+  </data>
+  <data name="Dnd5eReplacementsInvalid" xml:space="preserve">
+    <value>Las sustituciones no son válidas.</value>
+  </data>
+  <data name="Dnd5eRestClassCount" xml:space="preserve">
+    <value>No se admiten más de {0} clases.</value>
+  </data>
+  <data name="Dnd5eRestClassMissing" xml:space="preserve">
+    <value>El personaje no tiene la clase '{0}'.</value>
+  </data>
+  <data name="Dnd5eRestHitDiceFormat" xml:space="preserve">
+    <value>Los dados de golpe deben indicar un número por clase.</value>
+  </data>
+  <data name="Dnd5eRestHitDiceRange" xml:space="preserve">
+    <value>Cada clase debe indicar entre 0 y {0} dados de golpe.</value>
+  </data>
+  <data name="Dnd5eRestHitDiceShort" xml:space="preserve">
+    <value>No quedan suficientes dados de golpe de '{0}'.</value>
+  </data>
+  <data name="Dnd5eRestLongNoHitDice" xml:space="preserve">
+    <value>El descanso largo no gasta dados de golpe.</value>
+  </data>
+  <data name="Dnd5eSheetPayloadInvalid" xml:space="preserve">
+    <value>El contenido de la solicitud no es una edición de hoja válida.</value>
+  </data>
+  <data name="Dnd5eSrdDescription" xml:space="preserve">
+    <value>Reglas básicas de D&amp;D 5e, © Wizards of the Coast LLC, publicadas bajo licencia CC-BY 4.0.</value>
+  </data>
+  <data name="EncounterAddTarget" xml:space="preserve">
+    <value>Indica un personaje, una criatura o el grupo, uno solo.</value>
+  </data>
+  <data name="EncounterAttitudeInvalid" xml:space="preserve">
+    <value>La actitud debe ser {0}.</value>
+  </data>
+  <data name="EncounterChangeCount" xml:space="preserve">
+    <value>Indica entre 1 y {0} cambios.</value>
+  </data>
+  <data name="EncounterChangeDuplicate" xml:space="preserve">
+    <value>Un combatiente no puede aparecer en más de un cambio.</value>
+  </data>
+  <data name="EncounterChangeNull" xml:space="preserve">
+    <value>El cambio no puede ser nulo.</value>
+  </data>
+  <data name="EncounterCharacterInvalid" xml:space="preserve">
+    <value>Indica un personaje válido.</value>
+  </data>
+  <data name="EncounterCharacterOnce" xml:space="preserve">
+    <value>Un personaje se añade una sola vez.</value>
+  </data>
+  <data name="EncounterCombatantInactive" xml:space="preserve">
+    <value>{0} ya no está activo en la campaña.</value>
+  </data>
+  <data name="EncounterCombatantRequired" xml:space="preserve">
+    <value>Indica el combatiente.</value>
+  </data>
+  <data name="EncounterCountRange" xml:space="preserve">
+    <value>Se pueden añadir entre 1 y {0} criaturas a la vez.</value>
+  </data>
+  <data name="EncounterCreatureInvalid" xml:space="preserve">
+    <value>Indica una criatura válida.</value>
+  </data>
+  <data name="EncounterCreatureNotFound" xml:space="preserve">
+    <value>Esa criatura no está en el compendio de la campaña.</value>
+  </data>
+  <data name="EncounterDeltaRange" xml:space="preserve">
+    <value>El cambio de puntos de golpe debe estar entre -{0} y {0}.</value>
+  </data>
+  <data name="EncounterDirectionInvalid" xml:space="preserve">
+    <value>La dirección debe ser next o previous.</value>
+  </data>
+  <data name="EncounterHitPointsRange" xml:space="preserve">
+    <value>Los puntos de golpe deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="EncounterImageInvalid" xml:space="preserve">
+    <value>Indica una imagen válida.</value>
+  </data>
+  <data name="EncounterInitiativeRange" xml:space="preserve">
+    <value>La iniciativa debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="EncounterNameLength" xml:space="preserve">
+    <value>El nombre debe tener entre 1 y {0} caracteres.</value>
+  </data>
+  <data name="EncounterNone" xml:space="preserve">
+    <value>No hay un combate en curso.</value>
+  </data>
+  <data name="EncounterPartyDefaults" xml:space="preserve">
+    <value>El grupo entra con sus nombres, sin iniciativa y como aliado.</value>
+  </data>
+  <data name="EncounterPortraitInvalid" xml:space="preserve">
+    <value>La imagen debe ser un retrato subido a esta campaña.</value>
+  </data>
+  <data name="EncounterTemporaryHitPointsRange" xml:space="preserve">
+    <value>Los puntos de golpe temporales deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="ItemEnhancementLevelRequired" xml:space="preserve">
+    <value>{0} requiere nivel {1} de {2}.</value>
+  </data>
+  <data name="ItemEnhancementMaxOptions" xml:space="preserve">
+    <value>Como máximo {0} opciones por objeto.</value>
+  </data>
+  <data name="ItemEnhancementMaxPerItem" xml:space="preserve">
+    <value>A tu nivel, {0} permite {1} mejoras por objeto.</value>
+  </data>
+  <data name="ItemEnhancementNotApplicable" xml:space="preserve">
+    <value>{0} no se aplica a {1}.</value>
+  </data>
+  <data name="ItemEnhancementNotInSet" xml:space="preserve">
+    <value>{0} no es una mejora de {1}.</value>
+  </data>
+  <data name="ItemEnhancementOptionsRequired" xml:space="preserve">
+    <value>Indica las opciones (una lista, vacía para quitarlas).</value>
+  </data>
+  <data name="ItemEnhancementPayloadInvalid" xml:space="preserve">
+    <value>El contenido de la solicitud no es una mejora de objeto válida.</value>
+  </data>
+  <data name="ItemEnhancementPrerequisite" xml:space="preserve">
+    <value>{0} requiere que el objeto tenga antes la mejora '{1}'.</value>
+  </data>
+  <data name="ItemEnhancementUnknown" xml:space="preserve">
+    <value>La mejora '{0}' no existe en el catálogo de la campaña.</value>
+  </data>
+  <data name="ItemNoLongerInInventory" xml:space="preserve">
+    <value>El objeto ya no está en el inventario del personaje.</value>
+  </data>
+  <data name="ItemNotEnhanceable" xml:space="preserve">
+    <value>{0} no se puede mejorar: solo armas, armaduras y escudos.</value>
+  </data>
+  <data name="ItemNotInInventory" xml:space="preserve">
+    <value>El objeto no está en el inventario del personaje.</value>
+  </data>
+  <data name="PartyAdjustmentCount" xml:space="preserve">
+    <value>Indica entre 1 y {0} ajustes.</value>
+  </data>
+  <data name="PartyAdjustmentDuplicate" xml:space="preserve">
+    <value>Un personaje no puede aparecer en más de un ajuste.</value>
+  </data>
+  <data name="PartyAdjustmentNull" xml:space="preserve">
+    <value>El ajuste no puede ser nulo.</value>
+  </data>
+  <data name="PartyCharacterCount" xml:space="preserve">
+    <value>No se admiten más de {0} personajes.</value>
+  </data>
+  <data name="PartyCharacterRequired" xml:space="preserve">
+    <value>Indica el personaje.</value>
+  </data>
+  <data name="PartyCharactersInvalid" xml:space="preserve">
+    <value>Indica personajes válidos.</value>
+  </data>
+  <data name="PartyConditionCount" xml:space="preserve">
+    <value>Un personaje no puede tener más de {0} condiciones.</value>
+  </data>
+  <data name="PartyConditionLength" xml:space="preserve">
+    <value>La condición no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="PartyConditionNull" xml:space="preserve">
+    <value>La condición no puede ser nula.</value>
+  </data>
+  <data name="PartyConditionRequired" xml:space="preserve">
+    <value>Indica la condición.</value>
+  </data>
+  <data name="PartyMaxHitPointsRange" xml:space="preserve">
+    <value>Los puntos de golpe máximos deben estar entre 0 y {0} (0 quita el valor sobrescrito).</value>
+  </data>
+  <data name="PartyNoteLength" xml:space="preserve">
+    <value>La nota no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="PartyRemoveConditionCount" xml:space="preserve">
+    <value>No se pueden quitar más de {0} condiciones a la vez.</value>
+  </data>
+  <data name="PartyRemoveConditionRequired" xml:space="preserve">
+    <value>Indica la condición que quieres quitar.</value>
+  </data>
+  <data name="PartyRestKindInvalid" xml:space="preserve">
+    <value>El descanso debe ser short o long.</value>
+  </data>
+</root>

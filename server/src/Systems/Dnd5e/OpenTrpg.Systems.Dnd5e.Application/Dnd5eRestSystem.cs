@@ -10,13 +10,10 @@ using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Rules;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application;
 
-/// <summary>
-/// Short and long rests asked to the DM (<see cref="IRestSystem"/>). A short rest names the hit dice to spend
-/// (<c>hitDice</c>), which must not exceed the remaining ones now; approval spends what remains then (PHB rules).
-/// </summary>
 public sealed class Dnd5eRestSystem(
     Dnd5eCharacterParts parts,
     ICharacterSheetService sheets,
@@ -35,17 +32,17 @@ public sealed class Dnd5eRestSystem(
         {
             if (requested.Count > MaxClasses)
             {
-                throw AppException.Validation("hitDice", $"No se admiten más de {MaxClasses} clases.");
+                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestClassCount, MaxClasses));
             }
 
             if (!requested.All(e => !string.IsNullOrWhiteSpace(e.Key) && e.Value is >= 0 and <= Dnd5eRestPayload.MaxHitDicePerClass))
             {
-                throw AppException.Validation("hitDice", $"Cada clase debe indicar entre 0 y {Dnd5eRestPayload.MaxHitDicePerClass} dados de golpe.");
+                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestHitDiceRange, Dnd5eRestPayload.MaxHitDicePerClass));
             }
 
             if (restKind == RestKind.Long && requested.Values.Any(v => v != 0))
             {
-                throw AppException.Validation("hitDice", "El descanso largo no gasta dados de golpe.");
+                throw AppException.Validation("hitDice", Strings.Dnd5eRestLongNoHitDice);
             }
         }
 
@@ -56,12 +53,12 @@ public sealed class Dnd5eRestSystem(
             var index = classIndex.Trim();
             if (count > 0 && !loaded.Classes.Any(c => c.ClassIndex == index))
             {
-                throw AppException.Validation("hitDice", $"El personaje no tiene la clase '{index}'.");
+                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestClassMissing, index));
             }
 
             if (count > loaded.HitDiceRemaining(index))
             {
-                throw AppException.Validation("hitDice", $"No quedan suficientes dados de golpe de '{index}'.");
+                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestHitDiceShort, index));
             }
         }
 
@@ -86,9 +83,8 @@ public sealed class Dnd5eRestSystem(
     private static RestKind Parse(string kind) =>
         Enum.TryParse<RestKind>(kind, ignoreCase: true, out var parsed) && Enum.IsDefined(parsed)
             ? parsed
-            : throw AppException.Validation("kind", "El descanso debe ser short o long.");
+            : throw AppException.Validation("kind", Strings.PartyRestKindInvalid);
 
-    /// <summary>The <c>hitDice</c> of a payload, or null when absent.</summary>
     private static Dictionary<string, int>? ReadHitDice(JsonElement payload)
     {
         if (payload.ValueKind != JsonValueKind.Object || !payload.TryGetProperty("hitDice", out var hitDice) || hitDice.ValueKind == JsonValueKind.Null)
@@ -102,7 +98,7 @@ public sealed class Dnd5eRestSystem(
         }
         catch (JsonException)
         {
-            throw AppException.Validation("hitDice", "Los dados de golpe deben indicar un número por clase.");
+            throw AppException.Validation("hitDice", Strings.Dnd5eRestHitDiceFormat);
         }
     }
 }

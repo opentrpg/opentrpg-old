@@ -12,10 +12,10 @@ using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application;
 
-/// <summary>Creation and activation of D&amp;D 5e characters (<see cref="ICreationSystem"/>).</summary>
 public sealed class Dnd5eCreationSystem(
     Dnd5eCharacterParts parts,
     IDnd5eCharacterRepository characters,
@@ -25,7 +25,6 @@ public sealed class Dnd5eCreationSystem(
     SpellPreparationPlanner preparation,
     IDateTimeProvider clock) : ICreationSystem
 {
-    /// <summary>A new draft: every score at 10, average hit points, full hit points.</summary>
     public async Task InitializeAsync(CharacterRef character, JsonElement? creation, CancellationToken cancellationToken = default)
     {
         var created = Dnd5eCharacter.Create(character.Character);
@@ -44,14 +43,10 @@ public sealed class Dnd5eCreationSystem(
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
         var request = Dnd5eCharacterParts.FromJson<SaveOriginChoicesRequest>(answers)
-            ?? throw AppException.Validation("choices", "Las respuestas no son válidas.");
+            ?? throw AppException.Validation("choices", Strings.Dnd5eCreationChoicesInvalid);
         await originChoicesHandler.ApplyAsync(loaded, request, clock.UtcNow, cancellationToken);
     }
 
-    /// <summary>
-    /// Every origin choice of the race and the background must be answered, except for an NPC without a class (a
-    /// "PNJ rápido" of the table): it enters play at once and its choices are made later, from its sheet.
-    /// </summary>
     public async Task EnsureReadyForActivationAsync(CharacterRef character, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
@@ -61,10 +56,6 @@ public sealed class Dnd5eCreationSystem(
         }
     }
 
-    /// <summary>
-    /// Full hit points (for an NPC without a class, <see cref="Dnd5eCharacter.UnclassedNpcHitPoints"/>) and, for a
-    /// character that prepares spells and has none prepared, the first preparation.
-    /// </summary>
     public async Task PrepareActivationAsync(CharacterRef character, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);

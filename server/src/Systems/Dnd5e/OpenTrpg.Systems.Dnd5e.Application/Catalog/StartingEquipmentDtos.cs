@@ -7,45 +7,28 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-/// <summary>
-/// Structured starting equipment of a class or a background with every item resolved against the catalog.
-/// </summary>
-/// <param name="Fixed">Items every character gets.</param>
-/// <param name="Choices">(a)/(b) choices, in the order of the book.</param>
-/// <param name="Gold">Alternative starting wealth of the class (roll <c>dice</c> × <c>multiplier</c> gp); null for backgrounds.</param>
-/// <param name="FixedGoldCp">Money included with the equipment, in copper pieces (backgrounds); null when none.</param>
 public sealed record StartingEquipmentDto(
     IReadOnlyList<StartingItemDto> Fixed,
     IReadOnlyList<StartingEquipmentChoiceDto> Choices,
     StartingGoldDto? Gold,
     int? FixedGoldCp);
 
-/// <param name="Item">Catalog item index ("chain-mail").</param>
-/// <param name="TemplateId">Id of the catalog item template, or null when the index does not resolve (the name comes from the dataset).</param>
-/// <param name="Contents">What an equipment pack contains, when known; null otherwise.</param>
 public sealed record StartingItemDto(string Item, Guid? TemplateId, string Name, int Quantity, IReadOnlyList<StartingItemDto>? Contents);
 
-/// <summary>Pick <see cref="Choose"/> of <see cref="Options"/>.</summary>
 public sealed record StartingEquipmentChoiceDto(string Description, int Choose, IReadOnlyList<StartingEquipmentOptionDto> Options);
 
-/// <summary>Fixed items of the option plus <see cref="Categories"/> picks (each one asks for <c>choose</c> items of the category).</summary>
 public sealed record StartingEquipmentOptionDto(string Label, IReadOnlyList<StartingItemDto> Items, IReadOnlyList<StartingCategoryPickDto> Categories);
 
-/// <param name="Category">Equipment category index ("martial-weapons"), for <c>GET /catalog/equipment-categories/{index}</c>.</param>
-/// <param name="ProficientOnly">Only the items of the category the character is proficient with are offered.</param>
 public sealed record StartingCategoryPickDto(string Category, string Name, int Choose, bool ProficientOnly = false);
 
 public sealed record StartingGoldDto(string Dice, int Multiplier);
 
-/// <summary>Equipment category with the catalog items it contains (only those that resolve), ordered by name.</summary>
 public sealed record EquipmentCategoryDto(string Index, string Name, IReadOnlyList<EquipmentCategoryItemDto> Items);
 
 public sealed record EquipmentCategoryItemDto(Guid TemplateId, string Index, string Name);
 
-/// <summary>Resolves the item indexes and categories of stored starting equipment with one query per table.</summary>
 internal static class StartingEquipmentResolver
 {
-    /// <summary>Loads the items and categories referenced by <paramref name="equipment"/> and returns the mapper to DTOs.</summary>
     public static async Task<Func<StartingEquipment?, StartingEquipmentDto?>> PrepareAsync(
         ICatalogRepository catalog,
         IEnumerable<StartingEquipment?> equipment,
@@ -93,7 +76,6 @@ internal static class StartingEquipmentResolver
     }
 }
 
-/// <summary>Items of an equipment category for the "any martial weapon" picker (any signed-in user).</summary>
 public sealed class GetEquipmentCategoryHandler(ICatalogRepository catalog)
 {
     public async Task<EquipmentCategoryDto> HandleAsync(string index, CancellationToken cancellationToken = default)

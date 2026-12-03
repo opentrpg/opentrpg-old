@@ -10,14 +10,10 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Items;
 
-/// <summary>What the D&amp;D 5e sheet takes from an inventory: the equipped gear and the carrying capacity.</summary>
 public static class Dnd5eInventory
 {
-    /// <summary>Carrying capacity in pounds per point of Strength (SRD).</summary>
     public const int CarryCapacityPerStrength = 15;
 
-    /// <summary>Carrying capacity of a final Strength score.</summary>
-    /// <param name="size">Size of the character ("tiny".."gargantuan"); Medium when null or unknown.</param>
     public static int CarryingCapacity(int strengthScore, string? size = null) => size switch
     {
         "tiny" => strengthScore * CarryCapacityPerStrength / 2,
@@ -27,11 +23,6 @@ public static class Dnd5eInventory
         _ => strengthScore * CarryCapacityPerStrength,
     };
 
-    /// <summary>
-    /// Gear of the equipped entries among <paramref name="items"/> (in inventory order): armor, shield
-    /// and the modifiers of the active items (attunement included), with the <paramref name="enhancements"/> of each entry
-    /// applied (their bonuses labeled with the option).
-    /// </summary>
     public static EquippedGear Gear(
         IEnumerable<CharacterItem> items,
         IReadOnlyDictionary<Guid, ItemTemplate> templates,
@@ -52,7 +43,6 @@ public static class Dnd5eInventory
         return bonuses.Count == 0 ? gear : gear with { Modifiers = [.. gear.Modifiers, .. bonuses] };
     }
 
-    /// <summary>The entry resolved with its overrides and then its enhancements.</summary>
     public static EnhancedItem Enhance(CharacterItem item, IReadOnlyDictionary<Guid, ItemTemplate> templates, Func<CharacterItem, IReadOnlyList<AppliedEnhancement>>? enhancements) =>
         ItemEnhancer.Apply(InventoryView.Resolve(templates, item), enhancements?.Invoke(item) ?? []);
 }

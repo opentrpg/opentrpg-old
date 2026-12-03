@@ -4,6 +4,7 @@ using FluentValidation;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
@@ -22,19 +23,18 @@ public sealed class SearchSpellsQueryValidator : AbstractValidator<SearchSpellsQ
 {
     public SearchSpellsQueryValidator()
     {
-        RuleFor(x => x.Search).MaximumLength(CatalogQueryDefaults.SearchMaxLength).WithMessage("La búsqueda es demasiado larga.");
-        RuleFor(x => x.Level).InclusiveBetween(0, 9).WithMessage("El nivel debe estar entre 0 (truco) y 9.");
-        RuleFor(x => x.Class).MaximumLength(100).WithMessage("La clase no es válida.");
-        RuleFor(x => x.School).MaximumLength(100).WithMessage("La escuela no es válida.");
-        RuleFor(x => x.Tag).MaximumLength(100).WithMessage("La etiqueta no es válida.");
-        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage("La página debe ser 1 o mayor.");
+        RuleFor(x => x.Search).MaximumLength(CatalogQueryDefaults.SearchMaxLength).WithMessage(_ => Strings.CatalogSearchTooLong);
+        RuleFor(x => x.Level).InclusiveBetween(0, 9).WithMessage(_ => Strings.CatalogLevelRange);
+        RuleFor(x => x.Class).MaximumLength(100).WithMessage(_ => Strings.CatalogClassInvalid);
+        RuleFor(x => x.School).MaximumLength(100).WithMessage(_ => Strings.CatalogSchoolInvalid);
+        RuleFor(x => x.Tag).MaximumLength(100).WithMessage(_ => Strings.CatalogTagInvalid);
+        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage(_ => Strings.CatalogPageMinimum);
         RuleFor(x => x.PageSize)
             .InclusiveBetween(1, CatalogQueryDefaults.MaxPageSize)
-            .WithMessage($"El tamaño de página debe estar entre 1 y {CatalogQueryDefaults.MaxPageSize}.");
+            .WithMessage(_ => string.Format(Strings.CatalogPageSizeRange, CatalogQueryDefaults.MaxPageSize));
     }
 }
 
-/// <summary>Paged spell search, ordered by level and name.</summary>
 public sealed class SearchSpellsHandler(ICatalogRepository catalog)
 {
     public async Task<PagedResult<SpellSummaryDto>> HandleAsync(SearchSpellsQuery query, CancellationToken cancellationToken = default)

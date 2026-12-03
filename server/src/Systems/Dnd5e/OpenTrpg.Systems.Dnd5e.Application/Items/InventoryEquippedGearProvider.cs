@@ -12,10 +12,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Items;
 
-/// <summary>
-/// <see cref="IEquippedGearProvider"/> backed by the inventory: the equipped armor, shield and active item
-/// modifiers of each character, with their overrides applied, as stored in the database.
-/// </summary>
 public sealed class InventoryEquippedGearProvider(ICharacterRepository characters, IItemTemplateRepository templates) : IEquippedGearProvider
 {
     public async Task<IReadOnlyDictionary<Guid, EquippedGear>> GetAsync(

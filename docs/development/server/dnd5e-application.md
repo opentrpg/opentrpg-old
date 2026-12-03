@@ -1,0 +1,38 @@
+# D&D 5e application layer and routes (Systems.Dnd5e.Application and .Api)
+
+- Every route of the module lives under `/api/v1/systems/dnd5e`. Character and campaign routes answer 404
+  when the campaign belongs to another game system. Catalog routes accept `?campaignId=` (the caller must
+  be a member, 404 otherwise): the request then sees the SRD, the packs the campaign enabled and its
+  homebrew; without it, the SRD and every imported pack.
+- The SRD base pack embedded in the module (`seed/srd-5.1.pack.json`) is imported once per version as the
+  base content pack of the system, in one transaction. The currency denominations and the SRD document
+  description are read when the system info is requested, so they follow the request culture.
+- Catalog: trinkets and roll tables only come from content packs, so they are empty on a pure SRD
+  instance. A trinket whose item is no longer in the catalog is left out. Item detail shows SRD items to
+  any user and homebrew items only to members of their campaign (404 otherwise). Item search takes
+  `alsoIndexes` (comma-separated catalog indexes that match too, used for the glossary matches of a
+  Spanish search, ADR 0013) and `group` (`simple`, `martial`, `exotic`, `firearm`, `bomb`).
+- Class fixed tool proficiencies are resolved from the proficiency texts: an entry that is an item index,
+  or whose index form ("Thieves' Tools" to `thieves-tools`) is one, is a tool; armor and weapon groups are
+  left out. A background offers exactly as many tools as it grants without choosing.
+- Race height and weight: height = base + height roll (inches); weight = base + height roll times weight
+  roll (pounds). Modifiers are dice expressions ("2d10") or a whole number.
+- Origin choices of races, subraces and backgrounds are saved with `PUT /characters/{id}/origin-choices`.
+  The level 1 class choices (fighting style, expertise...) are asked with them (`class.*` keys). An NPC
+  without a class (a quick NPC) enters play without answering them and makes them later from its sheet.
+- Spell damage dice and types describe the lowest level; several types are joined with " + ". Subclass
+  spell expansions label the spell as an expanded list of that subclass.
+- Encounter (DM only): characters keep their vitals on their sheet, creatures keep theirs in the
+  encounter. Without an attitude, creatures are enemies, NPCs neutral and player characters allies. Hit
+  point changes apply in this order: exact values (an undo), temporary hit points keeping the higher,
+  then damage (temporary hit points first, never below 0) or healing (up to the maximum).
+- Rests: a short rest names the hit dice to spend per class, which cannot exceed the remaining ones;
+  approval spends what remains then. A long rest spends none.
+- Item enhancements: a player whose character has the enhancement feature applies the options of its sets
+  directly, within the options per item of its level and their prerequisites. Without the feature the
+  change goes to the DM as an `ItemEnhancement` change request. DMs and owners of drafts apply directly.
+  Options must exist in the campaign catalog, be enhancements and apply to that kind of item.
+- Sheet edits approved from a change request come from the owner of an active character, who cannot
+  prepare spells that way, so the spell preparation is kept.
+- The roster loads characters without tracking, takes their equipped gear from `IEquippedGearProvider`
+  (backed by the inventory) and loads the catalog once for all of them.

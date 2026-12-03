@@ -8,22 +8,12 @@ using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-/// <param name="Category">An <see cref="ItemCategory"/> name, case-insensitive ("weapon", "AdventuringGear").</param>
-/// <param name="Rarity">An <see cref="ItemRarity"/> name, case-insensitive ("rare", "very-rare").</param>
-/// <param name="Group">
-/// One of <see cref="ItemGroups.All"/>: "simple", "martial" or "exotic" (weapons of that category; "exotic" also exotic
-/// armor), "firearm" (firearms) or "bomb" (bombs).
-/// </param>
-/// <param name="AlsoIndexes">
-/// Comma-separated catalog indexes that match <paramref name="Search"/> too (the glossary matches of a search in
-/// Spanish, ADR 0013).
-/// </param>
 public sealed record SearchItemsQuery(string? Search, string? Category, string? Rarity, int? Page, int? PageSize, string? Group = null, string? AlsoIndexes = null);
 
-/// <summary>Weapon and armor groups the item catalog filters by (<see cref="SearchItemsQuery.Group"/>).</summary>
 public static class ItemGroups
 {
     public const string Simple = "simple";
@@ -34,7 +24,6 @@ public static class ItemGroups
 
     public static IReadOnlyList<string> All { get; } = [Simple, Martial, Exotic, Firearm, Bomb];
 
-    /// <summary>Adds the group to <paramref name="filter"/> (unchanged for null or an unknown group).</summary>
     public static ItemFilter Apply(ItemFilter filter, string? group) => group?.Trim().ToLowerInvariant() switch
     {
         Simple or Martial => filter with { Categories = [ItemCategory.Weapon], SubcategoryPrefix = group.Trim().ToLowerInvariant() },
@@ -55,30 +44,29 @@ public sealed class SearchItemsQueryValidator : AbstractValidator<SearchItemsQue
 {
     public SearchItemsQueryValidator()
     {
-        RuleFor(x => x.Search).MaximumLength(CatalogQueryDefaults.SearchMaxLength).WithMessage("La búsqueda es demasiado larga.");
+        RuleFor(x => x.Search).MaximumLength(CatalogQueryDefaults.SearchMaxLength).WithMessage(_ => Strings.CatalogSearchTooLong);
         RuleFor(x => x.Category)
             .Must(c => CatalogQueryDefaults.TryParseEnum<ItemCategory>(c, out _))
             .When(x => !string.IsNullOrWhiteSpace(x.Category))
-            .WithMessage($"La categoría debe ser una de: {string.Join(", ", Enum.GetNames<ItemCategory>())}.");
+            .WithMessage(_ => string.Format(Strings.CatalogItemCategoryInvalid, string.Join(", ", Enum.GetNames<ItemCategory>())));
         RuleFor(x => x.Rarity)
             .Must(r => CatalogQueryDefaults.TryParseEnum<ItemRarity>(r, out _))
             .When(x => !string.IsNullOrWhiteSpace(x.Rarity))
-            .WithMessage($"La rareza debe ser una de: {string.Join(", ", Enum.GetNames<ItemRarity>())}.");
+            .WithMessage(_ => string.Format(Strings.CatalogItemRarityInvalid, string.Join(", ", Enum.GetNames<ItemRarity>())));
         RuleFor(x => x.Group)
             .Must(g => ItemGroups.All.Contains(g!.Trim().ToLowerInvariant(), StringComparer.Ordinal))
             .When(x => !string.IsNullOrWhiteSpace(x.Group))
-            .WithMessage($"El grupo debe ser uno de: {string.Join(", ", ItemGroups.All)}.");
+            .WithMessage(_ => string.Format(Strings.CatalogItemGroupInvalid, string.Join(", ", ItemGroups.All)));
         RuleFor(x => x.AlsoIndexes)
             .Must(i => SearchCampaignItemsQuery.SplitList(i).Count <= SearchCampaignItemsQuery.MaxIndexes)
-            .WithMessage($"Indica como máximo {SearchCampaignItemsQuery.MaxIndexes} índices.");
-        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage("La página debe ser 1 o mayor.");
+            .WithMessage(_ => string.Format(Strings.CatalogIndexCount, SearchCampaignItemsQuery.MaxIndexes));
+        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage(_ => Strings.CatalogPageMinimum);
         RuleFor(x => x.PageSize)
             .InclusiveBetween(1, CatalogQueryDefaults.MaxPageSize)
-            .WithMessage($"El tamaño de página debe estar entre 1 y {CatalogQueryDefaults.MaxPageSize}.");
+            .WithMessage(_ => string.Format(Strings.CatalogPageSizeRange, CatalogQueryDefaults.MaxPageSize));
     }
 }
 
-/// <summary>Paged search of SRD items (homebrew items are not listed here), ordered by name.</summary>
 public sealed class SearchItemsHandler(ICatalogRepository catalog)
 {
     public async Task<PagedResult<ItemSummaryDto>> HandleAsync(SearchItemsQuery query, CancellationToken cancellationToken = default)

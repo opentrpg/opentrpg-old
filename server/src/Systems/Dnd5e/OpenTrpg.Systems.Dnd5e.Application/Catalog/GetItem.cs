@@ -9,10 +9,6 @@ using OpenTrpg.Systems.Dnd5e.Application.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-/// <summary>
-/// Detail of an item template: SRD items for any authenticated user; homebrew items only for members
-/// of their campaign (404 otherwise, so their existence is not revealed).
-/// </summary>
 public sealed class GetItemHandler(IItemTemplateRepository templates, ICampaignAccess access)
 {
     public async Task<ItemDetailDto> HandleAsync(Guid currentUserId, Guid id, CancellationToken cancellationToken = default)

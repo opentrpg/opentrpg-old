@@ -12,20 +12,16 @@ using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Application.Party;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application;
 
-// The parts of the D&amp;D 5e contract the core does not call today (the module's own endpoints use the handlers
-// directly); they delegate in the same planners and handlers. Each mutating method leaves saving to the caller.
-
-/// <summary>Levels granted by the DM and completed by the player (<see cref="IProgressionSystem"/>).</summary>
 public sealed class Dnd5eProgressionSystem(
     Dnd5eCharacterParts parts,
     LevelUpPlanner planner,
     ApplyLevelUpHandler levelUp,
     IDateTimeProvider clock) : IProgressionSystem
 {
-    /// <summary><paramref name="query"/>: <c>{ "classIndex": "..." }</c> (the main class when absent).</summary>
     public async Task<JsonObject> PlanAsync(CharacterRef character, JsonElement? query, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
@@ -36,12 +32,11 @@ public sealed class Dnd5eProgressionSystem(
         return Dnd5eCharacterParts.ToJsonObject(plan.ToDto());
     }
 
-    /// <summary><paramref name="request"/>: a <see cref="LevelUpRequest"/>. Who may level up is checked by the caller.</summary>
     public async Task ApplyAsync(CharacterRef character, JsonElement request, bool actorIsDm, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
         var body = Dnd5eCharacterParts.FromJson<LevelUpRequest>(request)
-            ?? throw AppException.Validation("classIndex", "La subida de nivel no es válida.");
+            ?? throw AppException.Validation("classIndex", Strings.Dnd5eLevelUpInvalid);
         await levelUp.ApplyAsync(loaded, body, clock.UtcNow, cancellationToken);
     }
 
@@ -62,7 +57,6 @@ public sealed class Dnd5eProgressionSystem(
     }
 }
 
-/// <summary>Combat tracking (<see cref="ICombatSystem"/>).</summary>
 public sealed class Dnd5eCombatSystem(Dnd5eCharacterParts parts, ICharacterSheetService sheets) : ICombatSystem
 {
     public async Task<JsonObject> BuildSummaryAsync(CharacterRef character, SystemSheet sheet, CancellationToken cancellationToken = default)
@@ -84,7 +78,6 @@ public sealed class Dnd5eCombatSystem(Dnd5eCharacterParts parts, ICharacterSheet
         loaded.Heal(amount, sheet.HitPointsMax, now);
     }
 
-    /// <summary>Current conditions minus the removed indexes, plus the added ones whose index is not present yet.</summary>
     public async Task SetConditionsAsync(
         CharacterRef character,
         IReadOnlyList<string> add,
@@ -108,7 +101,6 @@ public sealed class Dnd5eCombatSystem(Dnd5eCharacterParts parts, ICharacterSheet
     }
 }
 
-/// <summary>Options and feats whose prerequisites no longer hold (<see cref="IChoiceSystem"/>).</summary>
 public sealed class Dnd5eChoiceSystem(
     Dnd5eCharacterParts parts,
     ICharacterSheetService sheets,
@@ -124,17 +116,15 @@ public sealed class Dnd5eChoiceSystem(
             .ToList();
     }
 
-    /// <summary><paramref name="replacements"/>: a <see cref="ReplaceInvalidChoicesRequest"/>.</summary>
     public async Task ReplaceInvalidAsync(CharacterRef character, JsonElement replacements, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
         var request = Dnd5eCharacterParts.FromJson<ReplaceInvalidChoicesRequest>(replacements)
-            ?? throw AppException.Validation("choices", "Las sustituciones no son válidas.");
+            ?? throw AppException.Validation("choices", Strings.Dnd5eReplacementsInvalid);
         await handler.ApplyAsync(loaded, request, now, cancellationToken);
     }
 }
 
-/// <summary>Group actions of the DM (<see cref="IPartySystem"/>).</summary>
 public sealed class Dnd5ePartySystem(
     Dnd5eCharacterParts parts,
     ICharacterSheetService sheets,
@@ -144,7 +134,6 @@ public sealed class Dnd5ePartySystem(
     public async Task<JsonObject> BuildPartyAsync(IReadOnlyList<CharacterRef> characters, CancellationToken cancellationToken = default) =>
         Dnd5eCharacterParts.ToJsonObject(new PartyDto(await sheets.BuildPartyAsync(await parts.LoadManyAsync(characters, cancellationToken), cancellationToken)));
 
-    /// <summary><paramref name="kind"/>: <c>short</c> or <c>long</c>.</summary>
     public async Task<JsonObject> RestAsync(IReadOnlyList<CharacterRef> characters, string kind, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadManyAsync(characters, cancellationToken);
@@ -152,12 +141,11 @@ public sealed class Dnd5ePartySystem(
         return Dnd5eCharacterParts.ToJsonObject(new PartyDto(await sheets.BuildPartyAsync(loaded, cancellationToken)));
     }
 
-    /// <summary><paramref name="adjustments"/>: a list of <see cref="PartyAdjustment"/>.</summary>
     public async Task<JsonObject> AdjustAsync(IReadOnlyList<CharacterRef> characters, JsonElement adjustments, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadManyAsync(characters, cancellationToken);
         var list = Dnd5eCharacterParts.FromJson<List<PartyAdjustment>>(adjustments)
-            ?? throw AppException.Validation("adjustments", "Los ajustes no son válidos.");
+            ?? throw AppException.Validation("adjustments", Strings.Dnd5eAdjustmentsInvalid);
         var damage = await adjust.ApplyAsync(loaded, list, now, cancellationToken);
         return Dnd5eCharacterParts.ToJsonObject(new PartyDto(await sheets.BuildPartyAsync(loaded, cancellationToken)) { Damage = damage });
     }

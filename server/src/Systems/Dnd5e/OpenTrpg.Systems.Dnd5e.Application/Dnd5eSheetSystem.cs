@@ -15,10 +15,10 @@ using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application;
 
-/// <summary>The D&amp;D 5e sheet (<see cref="ISheetSystem"/>), delegating in <see cref="ICharacterSheetService"/>.</summary>
 public sealed class Dnd5eSheetSystem(
     Dnd5eCharacterParts parts,
     ICharacterSheetService sheets,
@@ -45,10 +45,6 @@ public sealed class Dnd5eSheetSystem(
         return new Dnd5eSystemSheet(loaded, await sheets.CalculateAsync(loaded, cancellationToken));
     }
 
-    /// <summary>
-    /// Sheets of the roster: characters not loaded yet are read without tracking (classes, overrides and choices) and
-    /// their equipped gear comes from <see cref="IEquippedGearProvider"/>, with one catalog load for all.
-    /// </summary>
     public async Task<IReadOnlyDictionary<Guid, SystemSheet>> CalculateManyAsync(IReadOnlyList<CharacterRef> references, CancellationToken cancellationToken = default)
     {
         var missing = references.Where(r => r.System is not Dnd5eCharacter).Select(r => r.Id).ToList();
@@ -89,10 +85,6 @@ public sealed class Dnd5eSheetSystem(
     public async Task ApplyEditAsync(CharacterRef character, JsonElement patch, DateTimeOffset now, CancellationToken cancellationToken = default) =>
         await ApplyAsync(character, await ParseAsync(patch, cancellationToken), keepSpellPreparation: false, now, cancellationToken);
 
-    /// <summary>
-    /// Applies a checked patch and recalculates the sheet. <paramref name="keepSpellPreparation"/>: edits approved from
-    /// a change request come from the owner of an active character, who cannot prepare spells this way.
-    /// </summary>
     public async Task ApplyAsync(CharacterRef character, SheetPatch patch, bool keepSpellPreparation, DateTimeOffset now, CancellationToken cancellationToken)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
@@ -135,15 +127,10 @@ public sealed class Dnd5eSheetSystem(
         return new RosterLine(Dnd5eCharacterParts.ToJsonObject(line));
     }
 
-    /// <summary>The patch, or a validation error ("payload" when it is not a sheet patch at all).</summary>
     public static SheetPatch Parse(JsonElement patch) =>
         SheetPatchJson.TryDeserialize(patch.GetRawText())
-            ?? throw AppException.Validation("payload", "El contenido de la solicitud no es una edición de hoja válida.");
+            ?? throw AppException.Validation("payload", Strings.Dnd5eSheetPayloadInvalid);
 
-    /// <summary>
-    /// The patch checked with <see cref="SheetPatchValidator"/>; the first error is reported under its field, or under
-    /// <paramref name="errorField"/> when given.
-    /// </summary>
     public async Task<SheetPatch> ParseAsync(JsonElement patch, CancellationToken cancellationToken, string? errorField = null)
     {
         var parsed = Parse(patch);

@@ -6,21 +6,18 @@ using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-/// <summary>Every condition, ordered by name.</summary>
 public sealed class ListConditionsHandler(ICatalogRepository catalog)
 {
     public async Task<IReadOnlyList<ConditionDto>> HandleAsync(CancellationToken cancellationToken = default) =>
         (await catalog.ListConditionsAsync(cancellationToken)).Select(ConditionDto.From).ToList();
 }
 
-/// <summary>Every skill, ordered by name.</summary>
 public sealed class ListSkillsHandler(ICatalogRepository catalog)
 {
     public async Task<IReadOnlyList<SkillDto>> HandleAsync(CancellationToken cancellationToken = default) =>
         (await catalog.ListSkillsAsync(cancellationToken)).Select(SkillDto.From).ToList();
 }
 
-/// <summary>Every background, ordered by name, with its starting equipment resolved against the catalog.</summary>
 public sealed class ListBackgroundsHandler(ICatalogRepository catalog)
 {
     public async Task<IReadOnlyList<BackgroundDto>> HandleAsync(CancellationToken cancellationToken = default)
@@ -33,7 +30,6 @@ public sealed class ListBackgroundsHandler(ICatalogRepository catalog)
     }
 }
 
-/// <summary>Rules documents of the content packs in scope, ordered by title, with an optional search and category.</summary>
 public sealed class ListRulesHandler(ICatalogRepository catalog)
 {
     public async Task<IReadOnlyList<RuleSummaryDto>> HandleAsync(string? q, string? category, CancellationToken cancellationToken = default)
@@ -51,7 +47,6 @@ public sealed class ListRulesHandler(ICatalogRepository catalog)
     }
 }
 
-/// <summary>A rules document by index (404 when unknown).</summary>
 public sealed class GetRuleHandler(ICatalogRepository catalog)
 {
     public async Task<RuleDto> HandleAsync(string index, CancellationToken cancellationToken = default) =>
@@ -60,7 +55,6 @@ public sealed class GetRuleHandler(ICatalogRepository catalog)
             : throw CatalogErrors.RuleNotFound();
 }
 
-/// <summary>The entries of a vocabulary in scope (SRD and packs), ordered by name; 404 for an unknown kind.</summary>
 public sealed class ListReferenceEntriesHandler(ICatalogRepository catalog)
 {
     public async Task<IReadOnlyList<ReferenceEntryDto>> HandleAsync(string kind, CancellationToken cancellationToken = default)

@@ -7,7 +7,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-/// <summary>Race detail with its traits and its subraces (each with its own traits).</summary>
 public sealed class GetRaceHandler(ICatalogRepository catalog)
 {
     public async Task<RaceDetailDto> HandleAsync(string index, CancellationToken cancellationToken = default)

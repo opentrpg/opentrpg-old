@@ -9,7 +9,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-/// <summary>Class detail with its 20 levels (slots and features) and its subclasses with their features per level.</summary>
 public sealed class GetClassHandler(ICatalogRepository catalog)
 {
     public async Task<ClassDetailDto> HandleAsync(string index, CancellationToken cancellationToken = default)

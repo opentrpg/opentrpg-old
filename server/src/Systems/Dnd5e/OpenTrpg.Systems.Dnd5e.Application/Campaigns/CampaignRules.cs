@@ -8,18 +8,10 @@ using OpenTrpg.Systems.Dnd5e.Domain.Rules;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Campaigns;
 
-/// <summary>
-/// Optional rules of a 5e campaign (<c>GET/PUT /systems/dnd5e/campaigns/{id}/rules</c>), set next to its content packs.
-/// </summary>
-/// <param name="StarterFeatsEnabled">Characters of level 1 may take one starter feat on top of everything else.</param>
-/// <param name="StarterFeatsAvailable">Some pack the campaign enables has feats marked <c>starter</c> (the app only shows the
-/// switch then).</param>
 public sealed record CampaignRulesDto(bool StarterFeatsEnabled, bool StarterFeatsAvailable);
 
-/// <summary>Body of <c>PUT /systems/dnd5e/campaigns/{id}/rules</c>; null fields keep their value.</summary>
 public sealed record UpdateCampaignRulesRequest(bool? StarterFeatsEnabled);
 
-/// <summary>Reads and changes the optional rules of a campaign: members read them, the Owner and DMs change them.</summary>
 public sealed class CampaignRulesHandler(
     ICampaignAccess access,
     ICampaignRulesRepository rules,
@@ -57,7 +49,6 @@ public sealed class CampaignRulesHandler(
         return await ToDtoAsync(campaignId, current, cancellationToken);
     }
 
-    /// <summary>Whether the campaign enables starter feats (false without a row).</summary>
     public static async Task<bool> StarterFeatsEnabledAsync(ICampaignRulesRepository rules, Guid campaignId, CancellationToken cancellationToken) =>
         (await rules.GetAsync(campaignId, cancellationToken))?.StarterFeatsEnabled ?? false;
 

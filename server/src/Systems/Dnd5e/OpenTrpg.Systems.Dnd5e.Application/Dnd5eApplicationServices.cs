@@ -15,7 +15,6 @@ using OpenTrpg.Systems.Dnd5e.Application.Party;
 
 namespace OpenTrpg.Systems.Dnd5e.Application;
 
-/// <summary>The application services of the D&amp;D 5e module: its handlers, planners and contract parts.</summary>
 public static class Dnd5eApplicationServices
 {
     public static IServiceCollection AddDnd5eApplication(this IServiceCollection services)

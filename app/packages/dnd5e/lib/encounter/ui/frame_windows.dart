@@ -122,7 +122,7 @@ mixin FrameWindows on FrameKeys {
             left: frameInset,
             bottom: frameInset,
             child: ToolRail(
-              tools: TableTool.values,
+              tools: railTools,
               open: open,
               onPick: toggleTool,
               folded: railFolded,

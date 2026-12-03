@@ -28,12 +28,17 @@ class _NpcGeneratorWindowState extends ConsumerState<NpcGeneratorWindow>
   @override
   String get campaignId => widget.campaignId;
 
+  NpcNameGenerator? _names;
+
   @override
-  late final NpcNameGenerator names = widget.generator ?? NpcNameGenerator();
+  NpcNameGenerator get names => _names ??=
+      widget.generator ??
+      NpcNameGenerator(ref.read(npcNameTablesProvider(campaignId)).requireValue);
 
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(racesProvider(campaignId));
+    if (!ref.watch(npcNamesAvailableProvider(campaignId))) return const SizedBox.shrink();
     return async.when(
       skipLoadingOnReload: true,
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -43,7 +48,11 @@ class _NpcGeneratorWindowState extends ConsumerState<NpcGeneratorWindow>
           child: Text(context.l5e.npcGeneratorRacesError),
         ),
       ),
-      data: (races) {
+      data: (all) {
+        final races = [
+          for (final r in all)
+            if (names.covers(r.index)) r,
+        ];
         if (races.isEmpty) {
           return Center(child: Text(context.l5e.npcGeneratorNoRaces));
         }

@@ -8,6 +8,7 @@ import 'package:opentrpg_core/features/maps/ui/workbench/table_islands.dart';
 import 'package:opentrpg_core/features/maps/ui/workbench/table_shortcuts.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
+import '../../catalog/data/catalog_providers.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../encounter_controller.dart';
 import 'combat_bar.dart';
@@ -92,6 +93,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame>
       if (filter != null && !encounter.combatants.any((c) => c.attitude == filter)) filter = null;
     }
     initiativeOpen = panelOpen;
+    npcAvailable = ref.watch(npcNamesAvailableProvider(campaignId));
     return Focus(
       autofocus: widget.autofocus,
       skipTraversal: true,
@@ -104,7 +106,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame>
             isWide = wide;
             final panel = buildPanel(async, wide: wide);
             return TableShortcutHints(
-              hints: encounterShortcutHints(context.l5e, wide: wide),
+              hints: encounterShortcutHints(context.l5e, wide: wide, npc: npcAvailable),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

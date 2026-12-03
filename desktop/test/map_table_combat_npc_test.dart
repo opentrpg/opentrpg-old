@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart' show RaceSummary;
 
@@ -110,10 +111,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('npc-generator-save-join')), findsNothing);
 
-    characters.error = Exception('sin conexión');
+    characters.error = Exception('offline');
     await tester.tap(find.byKey(const Key('npc-generator-save')));
     await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsOneWidget);
     expect(characters.activated, isEmpty);
+  });
+
+  testWidgets('without NPC name tables the generator is not offered', (tester) async {
+    final fakes = AppFakes(
+      characters: FakeCharactersRepository(isDm: true),
+      catalog: FakeCatalogRepository(
+        raceList: const [RaceSummary(index: 'elf', name: 'Elf')],
+        npcNameTables: const [],
+      ),
+    );
+    await pumpCombatTable(tester, encounter: FakeEncounterRepository(), fakes: fakes);
+    expect(find.byKey(const Key('tool-rail-npc')), findsNothing);
+    expect(find.byKey(const Key('tool-rail-characters')), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyG);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('floating-npc')), findsNothing);
   });
 }

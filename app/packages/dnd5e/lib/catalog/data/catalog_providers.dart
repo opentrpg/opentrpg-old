@@ -5,6 +5,7 @@ import 'beast_models.dart';
 import 'catalog_filters.dart';
 import 'catalog_repository.dart';
 import 'models.dart';
+import 'npc_name_models.dart';
 
 final classesProvider = FutureProvider.autoDispose.family<List<ClassSummary>, String?>((
   ref,
@@ -21,6 +22,22 @@ final racesProvider = FutureProvider.autoDispose.family<List<RaceSummary>, Strin
   watchCatalogScope(ref, campaignId);
   return ref.watch(catalogRepositoryProvider).races(campaignId: campaignId);
 }, retry: catalogNoRetry);
+
+final npcNameTablesProvider = FutureProvider.autoDispose.family<List<NpcNameTable>, String?>((
+  ref,
+  campaignId,
+) async {
+  watchCatalogScope(ref, campaignId);
+  final tables = await ref.watch(catalogRepositoryProvider).npcNames(campaignId: campaignId);
+  return [
+    for (final t in tables)
+      if (t.isUsable) t,
+  ];
+}, retry: catalogNoRetry);
+
+final npcNamesAvailableProvider = Provider.autoDispose.family<bool, String?>(
+  (ref, campaignId) => ref.watch(npcNameTablesProvider(campaignId)).value?.isNotEmpty ?? false,
+);
 
 final backgroundsProvider = FutureProvider.autoDispose.family<List<Background>, String?>((
   ref,

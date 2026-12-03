@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/network/api_client.dart';
 
 import 'beast_models.dart';
 import 'models.dart';
+import 'npc_name_models.dart';
 
 class CatalogRepository {
   CatalogRepository(this._client);
@@ -62,6 +63,9 @@ class CatalogRepository {
 
   Future<List<RaceSummary>> races({String? campaignId}) =>
       _list('races', RaceSummary.fromJson, campaignId: campaignId);
+
+  Future<List<NpcNameTable>> npcNames({String? campaignId}) =>
+      _list('npc-names', NpcNameTable.fromJson, campaignId: campaignId);
 
   Future<RaceDetail> raceDetail(String index) =>
       _one('races/${Uri.encodeComponent(index)}', RaceDetail.fromJson);

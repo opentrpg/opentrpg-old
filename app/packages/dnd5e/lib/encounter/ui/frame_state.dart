@@ -21,6 +21,7 @@ mixin FrameState on ConsumerState<EncounterFrame> {
   bool charactersOpen = false;
   bool documentsOpen = false;
   bool npcOpen = false;
+  bool npcAvailable = false;
   bool imagesOpen = false;
   bool rollsOpen = false;
   bool initiativeOpen = false;
@@ -97,11 +98,16 @@ mixin FrameState on ConsumerState<EncounterFrame> {
       ..add(tool);
   }
 
+  List<TableTool> get railTools => [
+    for (final t in TableTool.values)
+      if (t != TableTool.npc || npcAvailable) t,
+  ];
+
   Set<TableTool> openTools({required bool panelOpen}) => {
     if (panelOpen) TableTool.initiative,
     if (charactersOpen) TableTool.characters,
     if (documentsOpen) TableTool.documents,
-    if (npcOpen) TableTool.npc,
+    if (npcOpen && npcAvailable) TableTool.npc,
     if (imagesOpen) TableTool.images,
     if (rollsOpen) TableTool.rolls,
   };

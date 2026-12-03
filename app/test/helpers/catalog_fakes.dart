@@ -1,17 +1,20 @@
 import 'package:opentrpg_dnd5e/catalog/data/beast_models.dart';
 import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
+import 'package:opentrpg_dnd5e/catalog/data/npc_name_models.dart';
 
 import 'catalog_builders.dart';
 import 'catalog_creature_fake.dart';
 import 'catalog_fake_base.dart';
+import 'catalog_npc_fake.dart';
 import 'catalog_reference_fake.dart';
 import 'fakes.dart';
 
 export 'catalog_builders.dart';
+export 'catalog_npc_fake.dart';
 
 class FakeCatalogRepository extends Object
-    with CatalogFakeBase, CatalogReferenceFake, CatalogCreatureFake
+    with CatalogFakeBase, CatalogReferenceFake, CatalogCreatureFake, CatalogNpcFake
     implements CatalogRepository {
   FakeCatalogRepository({
     this.spellList = const [],
@@ -33,6 +36,7 @@ class FakeCatalogRepository extends Object
     this.ruleList = const [],
     this.referenceEntries = const [],
     this.skillList = const [],
+    this.npcNameTables = const [defaultNpcNameTable],
     Map<String, Set<String>>? enabledPacks,
   }) : enabledPacks = enabledPacks ?? {};
 
@@ -74,6 +78,8 @@ class FakeCatalogRepository extends Object
   final List<ReferenceEntry> referenceEntries;
   @override
   final List<Skill> skillList;
+  @override
+  final List<NpcNameTable> npcNameTables;
 
   @override
   final Map<String, Set<String>> enabledPacks;

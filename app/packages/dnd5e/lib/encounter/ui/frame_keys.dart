@@ -31,7 +31,7 @@ mixin FrameKeys on FrameActions {
       return KeyEventResult.ignored;
     }
     final tool = TableTool.ofKey(key);
-    if (isWide && tool != null && !keys.isShiftPressed) {
+    if (isWide && tool != null && railTools.contains(tool) && !keys.isShiftPressed) {
       toggleTool(tool);
       return KeyEventResult.handled;
     }

@@ -1,43 +1,64 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_dnd5e/catalog/data/npc_name_models.dart';
 import 'package:opentrpg_dnd5e/encounter/domain/npc_names.dart';
 
+const _dwarf = NpcNameTable(
+  index: 'pack-dwarves',
+  races: ['dwarf'],
+  starts: ['bar', 'dur'],
+  middles: ['', 'in'],
+  ends: ['ak', 'or'],
+  families: ['Stonelight'],
+);
+
+const _generic = NpcNameTable(index: 'pack-generic', starts: ['al'], ends: ['an']);
+
 void main() {
-  test('con la misma semilla salen los mismos nombres', () {
-    final a = NpcNameGenerator(Random(7));
-    final b = NpcNameGenerator(Random(7));
-    for (final race in ['human', 'dwarf', 'elf', 'tiefling', 'homebrew-x']) {
+  test('the same seed gives the same names', () {
+    final a = NpcNameGenerator(const [_dwarf, _generic], Random(7));
+    final b = NpcNameGenerator(const [_dwarf, _generic], Random(7));
+    for (final race in ['dwarf', 'elf', 'homebrew-x']) {
       expect(a.name(race), b.name(race));
     }
   });
 
-  test('cada raza del SRD tiene su tabla y las demás usan la genérica', () {
-    final names = NpcNameGenerator(Random(1));
-    for (final race in [
-      'human',
-      'dwarf',
-      'elf',
-      'halfling',
-      'gnome',
-      'half-elf',
-      'half-orc',
-      'dragonborn',
-      'tiefling',
-      'una-raza-de-paquete',
-    ]) {
-      for (var i = 0; i < 20; i++) {
-        final name = names.name(race);
-        expect(name.trim(), isNotEmpty);
-        expect(name[0], name[0].toUpperCase(), reason: name);
-      }
+  test('names are built from the server table of the race, the generic one otherwise', () {
+    final names = NpcNameGenerator(const [_dwarf, _generic], Random(1));
+    final pattern = RegExp(r'^(Bar|Dur)(in)?(ak|or) Stonelight$');
+    for (var i = 0; i < 30; i++) {
+      expect(names.name('dwarf'), matches(pattern));
     }
-    expect(names.name('dwarf'), contains(' '));
-    expect(names.name('una-raza-de-paquete'), isNot(contains(' ')));
+    expect(names.name('elf'), 'Alan');
   });
 
-  test('elige entre las opciones, y sin opciones no elige', () {
-    final names = NpcNameGenerator(Random(3));
+  test('without its own or a generic table a race is not covered', () {
+    final names = NpcNameGenerator(const [_dwarf], Random(2));
+    expect(names.covers('dwarf'), isTrue);
+    expect(names.covers('elf'), isFalse);
+    expect(() => names.name('elf'), throwsStateError);
+  });
+
+  test('a table parses from the server shape, with optional lists missing', () {
+    final table = NpcNameTable.fromJson({
+      'index': 'pack-x',
+      'races': null,
+      'starts': ['a'],
+      'middles': null,
+      'ends': ['b'],
+      'families': null,
+      'source': 'pack',
+    });
+    expect(table.index, 'pack-x');
+    expect(table.isGeneric, isTrue);
+    expect(table.middles, ['']);
+    expect(table.families, isEmpty);
+    expect(NpcNameGenerator([table]).name('human'), 'Ab');
+  });
+
+  test('it picks among the options, and with none it picks nothing', () {
+    final names = NpcNameGenerator(const [_generic], Random(3));
     expect(names.pickOf(const <String>[]), isNull);
     expect(['a', 'b'], contains(names.pickOf(['a', 'b'])));
   });

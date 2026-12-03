@@ -309,7 +309,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('realtime-notice-rest')), findsOneWidget);
-      expect(find.text('El DM ha declarado un descanso'), findsOneWidget);
+      expect(find.text('The DM has declared a rest'), findsOneWidget);
       expect(characters.reads.length, greaterThan(reads));
     });
 

@@ -15,7 +15,7 @@ void main() {
       await tester.scrollUntilVisible(chip, 200, scrollable: find.byType(Scrollable).last);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      final label = find.descendant(of: chip, matching: find.text('Acción adicional'));
+      final label = find.descendant(of: chip, matching: find.text('Bonus action'));
       expect(label, findsOneWidget);
       expect(resinFullyShown(tester, label), isTrue);
     });

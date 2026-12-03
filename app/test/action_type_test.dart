@@ -13,9 +13,9 @@ void main() {
         ActionKind.fromCastingTime('1 bonus action'),
         const ActionTiming(ActionKind.bonusAction),
       );
-      expect(ActionKind.fromCastingTime('1 action').label, 'Acción');
-      expect(ActionKind.fromCastingTime('1 bonus action').label, 'Acción adicional');
-      expect(ActionKind.fromCastingTime('1 reaction').label, 'Reacción');
+      expect(ActionKind.fromCastingTime('1 action').label, 'Action');
+      expect(ActionKind.fromCastingTime('1 bonus action').label, 'Bonus action');
+      expect(ActionKind.fromCastingTime('1 reaction').label, 'Reaction');
       expect(ActionKind.fromCastingTime('1 reaction').note, isNull);
     });
 
@@ -25,7 +25,7 @@ void main() {
         'magic missile spell',
       );
       expect(timing.kind, ActionKind.reaction);
-      expect(timing.label, 'Reacción');
+      expect(timing.label, 'Reaction');
       expect(
         timing.note,
         'which you take when you are hit by an attack or targeted by the magic missile spell',
@@ -34,11 +34,11 @@ void main() {
 
     test('los tiempos largos del SRD se traducen', () {
       for (final (time, label) in [
-        ('1 minute', '1 minuto'),
-        ('10 minutes', '10 minutos'),
-        ('1 hour', '1 hora'),
-        ('8 hours', '8 horas'),
-        ('24 hours', '24 horas'),
+        ('1 minute', '1 minute'),
+        ('10 minutes', '10 minutes'),
+        ('1 hour', '1 hour'),
+        ('8 hours', '8 hours'),
+        ('24 hours', '24 hours'),
       ]) {
         final timing = ActionKind.fromCastingTime(time);
         expect(timing.kind, ActionKind.other, reason: time);
@@ -112,8 +112,8 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('action-kind-bonusAction')), findsOneWidget);
-    expect(find.text('Acción adicional'), findsOneWidget);
+    expect(find.text('Bonus action'), findsOneWidget);
     expect(find.byKey(const Key('action-kind-other')), findsOneWidget);
-    expect(find.text('10 minutos'), findsOneWidget);
+    expect(find.text('10 minutes'), findsOneWidget);
   });
 }

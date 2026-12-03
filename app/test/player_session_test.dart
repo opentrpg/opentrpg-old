@@ -83,7 +83,7 @@ void main() {
       final tabs = tester.widget<TabBar>(find.byKey(const Key('character-detail-tabs')));
       expect(
         [for (final t in tabs.tabs) (t as Tab).text],
-        ['Session', 'Resumen', 'Habilidades', 'Rasgos', 'Hechizos', 'Inventory', 'Notes'],
+        ['Session', 'Summary', 'Skills', 'Traits', 'Spells', 'Inventory', 'Notes'],
       );
       expect(tabs.controller!.index, 0);
       expect(find.byKey(const Key('player-session')), findsOneWidget);

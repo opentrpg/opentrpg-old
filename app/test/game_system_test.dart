@@ -72,7 +72,7 @@ void main() {
           {'classIndex': 'fighter', 'className': 'Fighter', 'level': 3},
         ],
       });
-      expect(const Dnd5eUi().rosterSubtitle(summary), 'Dwarf · Fighter 3 · Nivel 3');
+      expect(const Dnd5eUi().rosterSubtitle(summary), 'Dwarf · Fighter 3 · Level 3');
     });
   });
 
@@ -150,7 +150,7 @@ void main() {
       final character = core.CharacterDetail.fromJson(makeCharacterJson());
       final tabs = ui.detailTabs(character, canEdit: true);
       expect([for (final t in tabs) t.id], ['summary', 'skills', 'traits', 'spells']);
-      expect([for (final t in tabs) t.label], ['Resumen', 'Habilidades', 'Rasgos', 'Hechizos']);
+      expect([for (final t in tabs) t.label], ['Summary', 'Skills', 'Traits', 'Spells']);
       expect(tabs.first.tabKey, const Key('tab-summary'));
     });
 

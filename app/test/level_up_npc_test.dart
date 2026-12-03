@@ -32,7 +32,7 @@ void main() {
       await sheet(tester, role: CampaignRole.dm);
       final button = find.byKey(const Key('character-level-up'));
       expect(button, findsOneWidget);
-      expect(find.text('Subir a nivel 3'), findsOneWidget);
+      expect(find.text('Level up to 3'), findsOneWidget);
 
       await levelUpTap(tester, button);
       expect(find.byKey(const Key('levelup-page')), findsOneWidget);

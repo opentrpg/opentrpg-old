@@ -22,7 +22,7 @@ void main() {
       expect(find.text('Human · Fighter 3 · Level 3'), findsNWidgets(2));
       expect(find.text('Active'), findsOneWidget);
       expect(find.text('Draft'), findsOneWidget);
-      expect(find.text('PG 20 / 28'), findsOneWidget);
+      expect(find.text('HP 20 / 28'), findsOneWidget);
       expect(find.text('New character'), findsOneWidget);
     });
 
@@ -60,7 +60,7 @@ void main() {
         role: CampaignRole.dm,
       );
 
-      expect(find.text('PG 20 / 28'), findsNWidgets(2));
+      expect(find.text('HP 20 / 28'), findsNWidgets(2));
       await tester.tap(find.byKey(const Key('character-ch2')));
       await tester.pumpAndSettle();
       expect(find.text('Elara'), findsOneWidget);

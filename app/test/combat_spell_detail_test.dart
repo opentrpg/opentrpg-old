@@ -19,7 +19,7 @@ void main() {
           find.descendant(of: card, matching: find.byKey(const Key('action-kind-action'))),
           findsOneWidget,
         );
-        expect(find.descendant(of: card, matching: find.text('Acción')), findsOneWidget);
+        expect(find.descendant(of: card, matching: find.text('Action')), findsOneWidget);
         expect(
           find.descendant(
             of: card,

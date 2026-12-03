@@ -38,7 +38,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('realtime-notice-level-up')),
-          matching: find.text('¡Puedes subir a nivel 4!'),
+          matching: find.text('You can go up to level 4!'),
         ),
         findsOneWidget,
       );

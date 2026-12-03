@@ -53,7 +53,7 @@ void main() {
       expect(SpellCategory.values, hasLength(7));
       expect(SpellCategory.fromApi('Summoning'), SpellCategory.summoning);
       expect(SpellCategory.fromApi('Nope'), isNull);
-      expect(SpellCategory.healing.label, 'Curación');
+      expect(SpellCategory.healing.label, 'Healing');
     });
   });
 }

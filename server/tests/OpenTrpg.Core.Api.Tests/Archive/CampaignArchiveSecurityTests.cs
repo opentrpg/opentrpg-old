@@ -242,7 +242,7 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["maps"]![0]!["name"] = null), "name");
         await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["maps"]![0]!["name"] = "con\u0000nulo"), "name");
         await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["files"]![0]!["kind"] = "AppRelease"), "invalid kind");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["campaign"]!["name"] = ""), "nombre");
+        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["campaign"]!["name"] = ""), "name must be");
     }
 
     [Fact]

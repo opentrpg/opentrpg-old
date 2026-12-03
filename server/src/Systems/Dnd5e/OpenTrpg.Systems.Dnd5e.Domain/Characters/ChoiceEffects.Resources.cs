@@ -9,14 +9,18 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 public sealed partial record ChoiceEffects
 {
-    public static IReadOnlyList<ChoiceResourceEffect> ClassResources(Dnd5eCharacter character, Func<string, ClassDefinition?> findClass)
+    public static IReadOnlyList<ChoiceResourceEffect> ClassResources(
+        Dnd5eCharacter character,
+        Func<string, ClassDefinition?> findClass,
+        Func<ClassDefinition, string>? className = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(findClass);
+        className ??= d => d.Name;
         return character.Classes
             .Select(c => findClass(c.ClassIndex))
             .OfType<ClassDefinition>()
-            .SelectMany(d => d.Resources.Select(r => new ChoiceResourceEffect(d.Index, r) { Label = d.Name }))
+            .SelectMany(d => d.Resources.Select(r => new ChoiceResourceEffect(d.Index, r) { Label = className(d) }))
             .ToList();
     }
 

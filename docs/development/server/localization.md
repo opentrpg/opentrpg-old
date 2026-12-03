@@ -49,6 +49,8 @@
 - Race and subrace trait labels ("<trait> (race)" of trait resources, and the source of trait
   triggers, counters, counter sources and counter actions) use the trait name in the request language
   (`SheetCatalog.TraitName`).
+- Class resources (`classes[].resources`) carry the class name in the request language as their
+  source (`SheetCatalog.NameOf`: the SRD classes from the catalog, pack classes from `localized`).
 - Counter row labels ("<counter>: <row>", "<counter> (5+)") resolve the counter name and the row
   label through the request texts: `SheetCatalog.InputFor` puts them on `ChoiceEffects.Texts`,
   which `ChoiceEffects.CounterRowLabel` reads when the calculator applies the active rows.

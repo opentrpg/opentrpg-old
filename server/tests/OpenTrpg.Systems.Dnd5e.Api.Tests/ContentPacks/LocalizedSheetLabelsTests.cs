@@ -16,6 +16,8 @@ public class LocalizedSheetLabelsTests(CatalogApiFactory factory) : IClassFixtur
     private const string Pack = """
         {"formatVersion":1,"system":"dnd5e","id":"example-lantern","name":"Example Lantern","version":"1.0.0",
          "classes":[{"index":"example-lantern-keeper","name":"Lantern Keeper","hitDie":8,"multiclassing":{},"description":["Keepers carry lanterns."],
+           "localized":{"es":{"name":"Guardián del farol"}},
+           "resources":[{"key":"example-lantern-oil","name":"Oil","max":2,"recharge":"LongRest"}],
            "features":[{"index":"example-lantern-glow","name":"Steady Glow","level":1,"description":["You react fast."],
              "modifiers":[{"kind":"InitiativeBonus","value":1}],
              "counters":[{"key":"example-lantern-heat","name":"Heat","max":"10","sources":[{"on":"DamageTaken"}],
@@ -35,6 +37,18 @@ public class LocalizedSheetLabelsTests(CatalogApiFactory factory) : IClassFixtur
 
         var english = await SheetAsync(s.Player, id, null);
         Assert.Contains(Parts(english, "initiative"), p => Text(p, "label") == "Steady Glow (level 1)");
+    }
+
+    [Fact]
+    public async Task Class_resource_labels_use_the_class_name_in_the_request_language()
+    {
+        var (s, id) = await HeroAsync();
+
+        var spanish = await SheetAsync(s.Player, id, "es");
+        Assert.Contains(spanish.GetProperty("resources").EnumerateArray(), r => (Text(r, "key"), Text(r, "source")) == ("example-lantern-oil", "Guardián del farol"));
+
+        var english = await SheetAsync(s.Player, id, null);
+        Assert.Contains(english.GetProperty("resources").EnumerateArray(), r => (Text(r, "key"), Text(r, "source")) == ("example-lantern-oil", "Lantern Keeper"));
     }
 
     [Fact]

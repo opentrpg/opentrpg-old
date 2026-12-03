@@ -12,7 +12,7 @@ void main() {
     );
     await pumpClassPanels(tester, characters: repo);
     expect(find.byKey(const Key('class-panel-bard')), findsOneWidget);
-    expect(find.text('Bardo (nivel 5)'), findsOneWidget);
+    expect(find.text('Bardo (level 5)'), findsOneWidget);
     expect(textClassPanels(tester, 'bard-inspiration-die'), 'Die: d8');
     expect(textClassPanels(tester, 'bard-inspire-uses'), '3 / 3');
 

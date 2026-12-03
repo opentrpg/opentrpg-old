@@ -2375,11 +2375,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String wizardStepNotApplicable(String step) {
-    return '$step: no aplica';
-  }
-
-  @override
   String get wizardTitle => 'Nuevo personaje';
 
   @override

@@ -13,18 +13,4 @@ extension WizardStateSteps on WizardState {
   ];
 
   WizardStep get currentStep => steps[step.clamp(0, steps.length - 1)];
-
-  List<WizardStep> get railSteps => [
-    for (final s in WizardStep.values)
-      if (s != WizardStep.starterFeat || offersStarterFeat) s,
-  ];
-
-  bool notApplicable(WizardStep s) => switch (s) {
-    WizardStep.spells => classDetail != null && !hasSpellStep,
-    WizardStep.origin =>
-      race != null && classDetail != null && background != null && !needsOriginStep,
-    _ => false,
-  };
-
-  int get railIndex => railSteps.indexOf(currentStep);
 }

@@ -1904,14 +1904,6 @@
       }
     }
   },
-  "wizardStepNotApplicable": "{step}: not applicable",
-  "@wizardStepNotApplicable": {
-    "placeholders": {
-      "step": {
-        "type": "String"
-      }
-    }
-  },
   "wizardTitle": "New character",
   "wizardDiscardTitle": "Discard the character?",
   "wizardDiscardBody": "The data you entered will be lost.",

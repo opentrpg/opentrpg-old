@@ -638,7 +638,6 @@
   "wizardStepSpells": "Hechizos",
   "wizardStepReview": "Revisión",
   "wizardStepError": "{step}: {error}",
-  "wizardStepNotApplicable": "{step}: no aplica",
   "wizardTitle": "Nuevo personaje",
   "wizardDiscardTitle": "¿Descartar el personaje?",
   "wizardDiscardBody": "Se perderán los datos que has introducido.",

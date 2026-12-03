@@ -12,8 +12,9 @@ equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
   unless it starts with a name ("Fighting style: ...") or an acronym.
 - `wizardStepError`: the review shows the first invalid step; any other step shows its own
   error once the user tried to leave it (not while the origin choices load).
-- A step that does not apply to the character keeps its place in the rail (the total never
-  changes), hollow and faded, and says "not applicable".
+- A step with nothing to choose (spells for a class that picks none at level 1, the origin
+  choices while nothing asks) is neither shown nor counted, like in level-up: the rail and
+  "Step N of M" cover only the steps that remain, and M follows the race, class and background.
 - The personality step is optional: leaving it incomplete only warns on "Next".
 - A failed save of the origin choices is kept as the page error; validation errors are
   recomputed live. A failed creation shows the server's own explanation first and the generic

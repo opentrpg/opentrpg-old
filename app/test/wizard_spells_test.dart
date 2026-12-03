@@ -12,7 +12,7 @@ void main() {
       await pumpWizard(tester);
       await wizardToBackground(tester);
       expect(find.byKey(const Key('wizard-dot-spells')), findsOneWidget);
-      expect(find.text('Step 5 of 10 · Background and proficiencies'), findsOneWidget);
+      expect(find.text('Step 5 of 9 · Background and proficiencies'), findsOneWidget);
       await wizardTap(tester, find.byKey(const Key('skill-arcana')));
       await wizardTap(tester, find.byKey(const Key('skill-history')));
       await wizardNext(tester);

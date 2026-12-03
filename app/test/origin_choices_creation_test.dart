@@ -15,7 +15,7 @@ void main() {
         await originNext(tester);
 
         expect(find.byKey(const Key('step-origin')), findsOneWidget);
-        expect(find.text('Step 7 of 10 · Race and background choices'), findsOneWidget);
+        expect(find.text('Step 7 of 9 · Race and background choices'), findsOneWidget);
         expect(characters.created.single.name, 'Merlina');
         final early = characters.patches.single;
         expect(early.raceIndex, 'half-elf');

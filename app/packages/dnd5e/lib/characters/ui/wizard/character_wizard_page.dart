@@ -126,10 +126,9 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
         body: Column(
           children: [
             WizardProgressRail(
-              steps: state.railSteps,
-              current: state.railIndex,
+              steps: steps,
+              current: step,
               label: (s) => s.titleIn(l, state),
-              notApplicable: state.notApplicable,
               onTap: (s) {
                 final i = steps.indexOf(s);
                 if (i >= 0 && i < step) _controller.goTo(i);
@@ -140,11 +139,7 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  l.wizardStepCounter(
-                    state.railIndex + 1,
-                    state.railSteps.length,
-                    current.titleIn(l, state),
-                  ),
+                  l.wizardStepCounter(step + 1, steps.length, current.titleIn(l, state)),
                   key: const Key('wizard-step-title'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),

@@ -3927,12 +3927,6 @@ abstract class Dnd5eLocalizations {
   /// **'{step}: {error}'**
   String wizardStepError(String step, String error);
 
-  /// No description provided for @wizardStepNotApplicable.
-  ///
-  /// In en, this message translates to:
-  /// **'{step}: not applicable'**
-  String wizardStepNotApplicable(String step);
-
   /// No description provided for @wizardTitle.
   ///
   /// In en, this message translates to:

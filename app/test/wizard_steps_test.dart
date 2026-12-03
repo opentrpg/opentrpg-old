@@ -8,27 +8,24 @@ import 'wizard_fixtures.dart';
 
 void main() {
   group('spells and step rail', () {
-    testWidgets('for a fighter the step does not apply and the total does not change', (
-      tester,
-    ) async {
+    testWidgets('for a fighter the spells step is neither shown nor counted', (tester) async {
       await pumpWizard(tester);
       await wizardToBackground(tester, classIndex: 'fighter');
 
-      expect(find.byKey(const Key('wizard-dot-spells-na')), findsOneWidget);
-      expect(find.byTooltip('Spells: not applicable'), findsOneWidget);
-      expect(find.text('Step 5 of 10 · Background and proficiencies'), findsOneWidget);
+      expect(find.byKey(const Key('wizard-dot-spells')), findsNothing);
+      expect(find.text('Step 5 of 8 · Background and proficiencies'), findsOneWidget);
     });
 
-    testWidgets('the total of steps does not change when changing class', (tester) async {
+    testWidgets('changing to a class without spells drops the step from the total', (tester) async {
       await pumpWizard(tester);
       await wizardToBackground(tester);
-      expect(find.text('Step 5 of 10 · Background and proficiencies'), findsOneWidget);
-      expect(find.byKey(const Key('wizard-dot-spells-na')), findsNothing);
+      expect(find.text('Step 5 of 9 · Background and proficiencies'), findsOneWidget);
+      expect(find.byKey(const Key('wizard-dot-spells')), findsOneWidget);
 
       await wizardTap(tester, find.byKey(const Key('wizard-dot-classChoice')));
       await wizardTap(tester, find.byKey(const Key('class-fighter')));
-      expect(find.text('Step 3 of 10 · Class'), findsOneWidget);
-      expect(find.byKey(const Key('wizard-dot-spells-na')), findsOneWidget);
+      expect(find.text('Step 3 of 8 · Class'), findsOneWidget);
+      expect(find.byKey(const Key('wizard-dot-spells')), findsNothing);
     });
 
     for (final width in [400.0, 800.0]) {
@@ -37,11 +34,9 @@ void main() {
         await wizardToBackground(tester);
         final cells = find.byWidgetPredicate((w) {
           final key = w.key;
-          return key is ValueKey<String> &&
-              key.value.startsWith('wizard-dot-') &&
-              !key.value.endsWith('-na');
+          return key is ValueKey<String> && key.value.startsWith('wizard-dot-');
         });
-        expect(cells, findsNWidgets(10));
+        expect(cells, findsNWidgets(9));
         for (final element in cells.evaluate()) {
           final size = tester.getSize(find.byWidget(element.widget));
           expect(size.width, greaterThanOrEqualTo(48), reason: '${element.widget.key}');
@@ -52,7 +47,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tapAt(tester.getTopLeft(race) + const Offset(3, 3));
         await tester.pumpAndSettle();
-        expect(find.textContaining('Step 2 of 10'), findsOneWidget);
+        expect(find.textContaining('Step 2 of 9'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

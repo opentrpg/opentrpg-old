@@ -44,7 +44,7 @@ void main() {
       );
       await originNext(tester);
       expect(find.byKey(const Key('step-origin')), findsOneWidget);
-      expect(find.text('Step 7 of 11 · Race and background choices'), findsOneWidget);
+      expect(find.text('Step 7 of 10 · Race and background choices'), findsOneWidget);
       expect(find.text('Chispa de ejemplo'), findsNothing);
       await originTap(tester, find.byKey(const Key('origin-option-race.abilityBonuses-str')));
       await originTap(tester, find.byKey(const Key('origin-option-race.abilityBonuses-wis')));
@@ -52,7 +52,7 @@ void main() {
       await originNext(tester);
 
       expect(find.byKey(const Key('step-starter-feat')), findsOneWidget);
-      expect(find.text('Step 8 of 11 · Starter feat'), findsOneWidget);
+      expect(find.text('Step 8 of 10 · Starter feat'), findsOneWidget);
       expect(find.text('Campaign · optional'), findsOneWidget);
       await originTap(
         tester,

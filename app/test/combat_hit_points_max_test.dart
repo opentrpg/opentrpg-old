@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Page;
+
+import 'helpers/combat_tabs.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 
@@ -98,7 +101,7 @@ void main() {
         expect(find.text('Note your death saving throw'), findsOneWidget);
         expect(
           tester.getTopLeft(find.byKey(const Key('death-save-banner'))).dy,
-          greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(const Key('hp-minus'))).dy),
+          greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(const Key('hp-adjust'))).dy - 1),
         );
         expect(
           find.descendant(
@@ -129,6 +132,7 @@ void main() {
       await tapCombat(tester, 'death-success-1');
       expect(down.combatPatches.last.deathSaveSuccesses, 2);
 
+      await openHpSheet(tester);
       await tapCombat(tester, 'hp-plus');
       expect(down.combatPatches.last.hitPointsCurrent, 1);
       expect(down.combatPatches.last.deathSaveSuccesses, 0);

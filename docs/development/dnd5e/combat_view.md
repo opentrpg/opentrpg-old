@@ -40,9 +40,12 @@
 ## Hit points and states
 - `HpStrip`: large tabular figures (" / max" edits the maximum as the `hitPointsMax` override,
   merged with the other overrides; a player's edit of an active character goes to the DM), the
-  temporary hit points on the same line, the resin `HpBar`, then damage and healing. The band
-  shakes with blood when hit points go down and pulses in moss when they go up. With `solid` (wide
-  layout) damage, amount and healing are a compact block of solid buttons.
+  temporary hit points on the same line, then the resin `HpBar`. The band shakes with blood when hit
+  points go down and pulses in moss when they go up. With `solid` (wide layout) damage, amount and
+  healing are a compact block of solid buttons under the bar. In the narrow layout (phones) one
+  "± HP" button sits beside the bar and opens `HpAdjustSheet`: a signed amount (`−7` damages, `+5`
+  heals, Apply or Enter) and Damage, Heal and Temporary buttons that use the amount's size (1 when
+  empty); the sheet keeps the dice button's clearance at the bottom.
 - Damage goes through the server, which says what it meant for the concentration. Healing from 0
   clears the death saves. At 0 hit points `DeathSavesStrip` replaces the bar (success pips over as
   many failure pips as the sheet's `deathSaveFailuresToDie`) and `DeathSaveBanner` asks for the

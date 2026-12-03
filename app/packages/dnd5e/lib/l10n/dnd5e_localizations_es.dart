@@ -8269,4 +8269,16 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String panelResultStoredRoll(int value) {
     return 'Tirada guardada usada: $value';
   }
+
+  @override
+  String get vitalsAdjust => '± PG';
+
+  @override
+  String get vitalsAdjustTitle => 'Cambiar puntos de golpe';
+
+  @override
+  String get vitalsAdjustHint => '−7 o +5';
+
+  @override
+  String get vitalsAdjustApply => 'Aplicar';
 }

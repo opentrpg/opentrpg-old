@@ -42,6 +42,7 @@ void main() {
 
     testWidgets('healing says how much it rises and can be undone', (tester) async {
       final repo = await pumpUndo(tester);
+      await openHpSheet(tester);
       await tester.enterText(find.byKey(const Key('hp-amount')), '5');
       await tester.tap(find.byKey(const Key('hp-plus')));
       await tester.pumpAndSettle();
@@ -74,6 +75,7 @@ void main() {
     testWidgets('each message undoes only its own change', (tester) async {
       final repo = await pumpUndo(tester);
       await damageBy(tester, 7);
+      await openHpSheet(tester);
       await tester.enterText(find.byKey(const Key('hp-amount')), '2');
       await tester.tap(find.byKey(const Key('hp-plus')));
       await tester.pumpAndSettle();

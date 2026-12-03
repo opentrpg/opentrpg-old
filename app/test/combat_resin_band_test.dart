@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import 'helpers/combat_tabs.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
@@ -13,8 +16,10 @@ import 'combat_resin_fixtures.dart';
 
 void main() {
   group('hit point band', () {
-    testWidgets('Damage and Heal carry a label and change the hit points', (tester) async {
+    testWidgets('one ± HP button opens Damage, Heal and a signed amount', (tester) async {
       final repo = await resinPump(tester);
+      expect(find.byKey(const Key('hp-minus')), findsNothing);
+      await openHpSheet(tester);
       expect(
         find.descendant(of: find.byKey(const Key('hp-minus')), matching: find.text('Damage')),
         findsOneWidget,
@@ -23,8 +28,7 @@ void main() {
         find.descendant(of: find.byKey(const Key('hp-plus')), matching: find.text('Heal')),
         findsOneWidget,
       );
-      expect(find.bySemanticsLabel('Amount'), findsOneWidget);
-
+      expect(find.text('Amount'), findsOneWidget);
       await tester.enterText(find.byKey(const Key('hp-amount')), '5');
       await tester.tap(find.byKey(const Key('hp-minus')));
       await tester.pumpAndSettle();
@@ -32,40 +36,55 @@ void main() {
       expect(find.text('18 / 28'), findsOneWidget);
       expect(find.text('+ temp'), findsOneWidget);
 
+      await openHpSheet(tester);
       await tester.enterText(find.byKey(const Key('hp-amount')), '4');
       await tester.tap(find.byKey(const Key('hp-plus')));
       await tester.pumpAndSettle();
       expect(repo.combatPatches.last.hitPointsCurrent, 22);
       expect(find.text('22 / 28'), findsOneWidget);
+
+      await openHpSheet(tester);
+      await tester.enterText(find.byKey(const Key('hp-amount')), '−7');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('hp-apply')));
+      await tester.pumpAndSettle();
+      expect(repo.damageCalls.last, 7);
+
+      await openHpSheet(tester);
+      await tester.enterText(find.byKey(const Key('hp-amount')), '6');
+      await tester.tap(find.byKey(const Key('hp-temp')));
+      await tester.pumpAndSettle();
+      expect(repo.combatPatches.last.temporaryHitPoints, 6);
     });
 
-    testWidgets('the temporary ones go on the hit points line and the bar takes the full width', (
-      tester,
-    ) async {
-      await resinPump(tester);
-      Rect rect(String key) => tester.getRect(find.byKey(Key(key)));
-      expect(find.text('+3 temp'), findsOneWidget);
-      expect(find.text('Temporary HP: 3'), findsNothing);
-      final hp = rect('combat-hp');
-      final temp = rect('temp-hp');
-      expect(temp.left >= hp.right, isTrue);
-      expect((hp.center.dy - temp.center.dy).abs(), lessThan(8));
-      final band = rect('combat-status');
-      final bar = rect('hp-bar');
-      expect(bar.top >= hp.bottom, isTrue);
-      expect(bar.width, greaterThan(band.width - 40));
-      expect(rect('hp-bar-fill').width / bar.width, closeTo(20 / 28, 0.01));
-      expect(
-        find.descendant(of: find.byKey(const Key('hp-bar')), matching: find.byType(ResinSurface)),
-        findsOneWidget,
-      );
-      expect(rect('hp-minus').top >= bar.bottom, isTrue);
-      expect(find.text('No states'), findsOneWidget);
-      expect(
-        find.descendant(of: find.byKey(const Key('states-add')), matching: find.text('State')),
-        findsOneWidget,
-      );
-    });
+    testWidgets(
+      'the temporary ones go on the hit points line and the bar shares its line with ± HP',
+      (tester) async {
+        await resinPump(tester);
+        Rect rect(String key) => tester.getRect(find.byKey(Key(key)));
+        expect(find.text('+3 temp'), findsOneWidget);
+        expect(find.text('Temporary HP: 3'), findsNothing);
+        final hp = rect('combat-hp');
+        final temp = rect('temp-hp');
+        expect(temp.left >= hp.right, isTrue);
+        expect((hp.center.dy - temp.center.dy).abs(), lessThan(8));
+        final band = rect('combat-status');
+        final bar = rect('hp-bar');
+        expect(bar.top >= hp.bottom, isTrue);
+        expect(bar.width, greaterThan(band.width / 2));
+        expect(rect('hp-bar-fill').width / bar.width, closeTo(20 / 28, 0.01));
+        expect(
+          find.descendant(of: find.byKey(const Key('hp-bar')), matching: find.byType(ResinSurface)),
+          findsOneWidget,
+        );
+        expect(rect('hp-adjust').left >= bar.right, isTrue);
+        expect(find.text('No states'), findsOneWidget);
+        expect(
+          find.descendant(of: find.byKey(const Key('states-add')), matching: find.text('State')),
+          findsOneWidget,
+        );
+      },
+    );
 
     testWidgets('without temporary ones a discreet "+ temp" is shown to add them', (tester) async {
       SharedPreferences.setMockInitialValues({'character.ch1.mainView': 'combat'});
@@ -110,7 +129,7 @@ void main() {
       await tester.runAsync(resinLoadFonts);
       await resinPump(tester, scale: 1.3, theme: AppTheme.dark());
       expect(tester.takeException(), isNull);
-      for (final label in ['Damage', 'Heal', 'State', 'No states', '+3 temp', '20 / 28']) {
+      for (final label in ['± HP', 'State', 'No states', '+3 temp', '20 / 28']) {
         final text = find.descendant(
           of: find.byKey(const Key('combat-status')),
           matching: find.text(label),
@@ -124,7 +143,7 @@ void main() {
         );
         expect(resinFullyShown(tester, tab), isTrue, reason: section);
       }
-      for (final key in ['hp-minus', 'hp-plus', 'states-add', 'temp-hp']) {
+      for (final key in ['hp-adjust', 'states-add', 'temp-hp']) {
         expect(tester.getSize(find.byKey(Key(key))).height, greaterThanOrEqualTo(48), reason: key);
       }
     });

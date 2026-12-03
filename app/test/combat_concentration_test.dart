@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Page;
+
+import 'helpers/combat_tabs.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/character_fakes.dart';
@@ -29,6 +32,7 @@ void main() {
       (tester) async {
         final repo = concentrating(dc: 12);
         await pumpCombat(tester, characters: repo);
+        await openHpSheet(tester);
         await tester.enterText(find.byKey(const Key('hp-amount')), '24');
         await tapCombat(tester, 'hp-minus');
 
@@ -43,6 +47,7 @@ void main() {
     testWidgets('"No" ends the concentration', (tester) async {
       final repo = concentrating(dc: 10);
       await pumpCombat(tester, characters: repo);
+      await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
       await tapCombat(tester, 'concentration-save-no');
 
@@ -54,6 +59,7 @@ void main() {
     testWidgets('if the concentration ends by itself (0 HP) it only warns', (tester) async {
       final repo = concentrating(ended: true);
       await pumpCombat(tester, characters: repo);
+      await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
 
       expect(find.byKey(const Key('concentration-save-dialog')), findsNothing);
@@ -65,6 +71,7 @@ void main() {
       final repo = repoCombat(temp: 0);
       repo.nextConcentrationDc = 10;
       await pumpCombat(tester, characters: repo);
+      await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
       expect(find.byKey(const Key('concentration-save-dialog')), findsNothing);
       expect(repo.damageCalls, [1]);

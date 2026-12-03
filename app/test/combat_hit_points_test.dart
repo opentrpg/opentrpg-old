@@ -16,6 +16,7 @@ void main() {
       await pumpCombat(tester, characters: repo);
       expect(find.text('20 / 28'), findsOneWidget);
 
+      await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
       expect(repo.damageCalls, [1]);
       expect(repo.combatPatches, isEmpty);
@@ -28,12 +29,14 @@ void main() {
     ) async {
       final repo = repoCombat(temp: 3);
       await pumpCombat(tester, characters: repo);
+      await openHpSheet(tester);
       await tester.enterText(find.byKey(const Key('hp-amount')), '5');
       await tapCombat(tester, 'hp-minus');
       expect(repo.damageCalls, [5]);
       expect(find.text('18 / 28'), findsOneWidget);
       expect(find.text('+ temp'), findsOneWidget);
 
+      await openHpSheet(tester);
       await tester.enterText(find.byKey(const Key('hp-amount')), '50');
       await tapCombat(tester, 'hp-plus');
       expect(repo.combatPatches.last.hitPointsCurrent, 28);
@@ -44,6 +47,7 @@ void main() {
       final repo = repoCombat(temp: 0);
       await pumpCombat(tester, characters: repo);
       repo.error = dioError(null);
+      await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
       expect(find.textContaining('No connection'), findsOneWidget);
       expect(find.text('20 / 28'), findsOneWidget);

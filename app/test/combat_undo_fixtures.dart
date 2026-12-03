@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import 'helpers/combat_tabs.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
@@ -54,6 +57,7 @@ Future<FakeCharactersRepository> pumpUndo(WidgetTester tester, {Map<String, dyna
 String currentHp(WidgetTester tester) => '${serverSheet(tester).hitPointsCurrent}';
 
 Future<void> damageBy(WidgetTester tester, int amount) async {
+  await openHpSheet(tester);
   await tester.enterText(find.byKey(const Key('hp-amount')), '$amount');
   await tester.tap(find.byKey(const Key('hp-minus')));
   await tester.pumpAndSettle();

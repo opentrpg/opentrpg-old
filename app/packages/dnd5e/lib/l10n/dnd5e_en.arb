@@ -7291,5 +7291,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "vitalsAdjust": "± HP",
+  "vitalsAdjustTitle": "Change hit points",
+  "vitalsAdjustHint": "−7 or +5",
+  "vitalsAdjustApply": "Apply"
 }

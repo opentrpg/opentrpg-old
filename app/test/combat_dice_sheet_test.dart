@@ -81,7 +81,10 @@ void main() {
     testWidgets('whoever is neither owner nor DM cannot write but can roll dice', (tester) async {
       final repo = repoCombat(ownerUserId: 'p2');
       await pumpCombat(tester, characters: repo, role: CampaignRole.player);
-      expect(tester.widget<ButtonStyleButton>(find.byKey(const Key('hp-minus'))).onPressed, isNull);
+      expect(
+        tester.widget<ButtonStyleButton>(find.byKey(const Key('hp-adjust'))).onPressed,
+        isNull,
+      );
       await openCombatSection(tester, 'more');
       expect(
         tester.widget<ButtonStyleButton>(find.byKey(const Key('rest-request-long'))).onPressed,
@@ -98,6 +101,7 @@ void main() {
     testWidgets('the DM can write on another character', (tester) async {
       final repo = repoCombat(ownerUserId: 'p2', temp: 0);
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
+      await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
       expect(repo.damageCalls, hasLength(1));
     });

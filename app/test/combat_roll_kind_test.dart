@@ -80,6 +80,7 @@ void main() {
     ) async {
       final repo = concentrating(12);
       await pumpCombat(tester, characters: repo, face: 8);
+      await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
       await tapCombat(tester, 'concentration-save-roll');
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '12');
@@ -95,6 +96,7 @@ void main() {
     testWidgets('"Roll save" of concentration fails it below the DC', (tester) async {
       final repo = concentrating(12);
       await pumpCombat(tester, characters: repo, face: 7);
+      await openHpSheet(tester);
       await tapCombat(tester, 'hp-minus');
       await tapCombat(tester, 'concentration-save-roll');
       await tester.tapAt(const Offset(10, 10));

@@ -9,6 +9,7 @@ import 'combat_controller.dart';
 import 'combat_support.dart';
 import 'combat_undo.dart';
 import 'concentration_flow.dart';
+import 'hp_adjust_sheet.dart';
 import 'hp_max_dialog.dart';
 import 'hp_strip.dart';
 
@@ -66,9 +67,27 @@ mixin HpStripActions on ConsumerState<HpStrip> {
     return value;
   }
 
+  Future<void> adjust() async {
+    final adjust = await showHpAdjustSheet(context);
+    if (adjust == null || !mounted) return;
+    await switch (adjust.kind) {
+      HpAdjustKind.damage => damage(adjust.amount),
+      HpAdjustKind.heal => heal(adjust.amount),
+      HpAdjustKind.temporary => setTemporary(adjust.amount),
+    };
+  }
+
   Future<void> damageFromField() async {
     final amount = readAmount();
-    if (amount == null) return;
+    if (amount != null) await damage(amount);
+  }
+
+  Future<void> healFromField() async {
+    final amount = readAmount();
+    if (amount != null) await heal(amount);
+  }
+
+  Future<void> damage(int amount) async {
     final c = widget.character;
     final l = context.l5e;
     final concentration = <String>[];
@@ -91,9 +110,7 @@ mixin HpStripActions on ConsumerState<HpStrip> {
     );
   }
 
-  Future<void> healFromField() async {
-    final amount = readAmount();
-    if (amount == null) return;
+  Future<void> heal(int amount) async {
     final c = widget.character;
     final next = applyHealing(hp: c.hitPointsCurrent, max: c.sheet.hitPointsMax, amount: amount);
     final revived = c.hitPointsCurrent == 0 && next > 0;
@@ -123,6 +140,12 @@ mixin HpStripActions on ConsumerState<HpStrip> {
       initial: c.temporaryHitPoints,
     );
     if (value == null || !mounted) return;
+    await setTemporary(value);
+  }
+
+  Future<void> setTemporary(int value) async {
+    final c = widget.character;
+    final l = context.l5e;
     await runUndoableCombat(
       context,
       ref,

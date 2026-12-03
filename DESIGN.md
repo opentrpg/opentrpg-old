@@ -327,6 +327,12 @@ what is spent in the turn (pools, counters, casting paying hit points), what is 
 - **Hit points as payment.** Casting paying hit points shows its cost in `blood` and confirms in the
   same sheet ("HP 31 → 21 · uses 4 → 3", Cast) before spending anything.
 
+## Hit points header
+
+On phones the header is one line of hit points and one bar: the bar shares its line with a single
+"± HP" button, which opens a sheet where a signed amount (`−7`, `+5`) applies at once and Damage,
+Heal and Temporary remain one tap away. The wide layout keeps Damage, amount and Heal under the bar.
+
 ## Sound
 
 The table is shared: a sound tells, it never takes over. Every cue is short, soft at the start and

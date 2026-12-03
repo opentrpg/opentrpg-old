@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -23,6 +24,7 @@ class HpStripBody extends StatelessWidget {
     required this.onEditTemp,
     required this.onDamage,
     required this.onHeal,
+    required this.onAdjust,
   });
 
   final CharacterDetail character;
@@ -33,6 +35,7 @@ class HpStripBody extends StatelessWidget {
   final VoidCallback onEditTemp;
   final VoidCallback onDamage;
   final VoidCallback onHeal;
+  final VoidCallback onAdjust;
 
   @override
   Widget build(BuildContext context) {
@@ -125,18 +128,34 @@ class HpStripBody extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        if (down)
-          DeathSavesStrip(character: c, canEdit: canEdit)
-        else
-          HpBar(fraction: fraction, current: c.hitPointsCurrent, max: max),
-        const SizedBox(height: 8),
-        HpChangeBlock(
-          canEdit: canEdit,
-          solid: solid,
-          amount: amount,
-          onDamage: onDamage,
-          onHeal: onHeal,
+        Row(
+          children: [
+            Expanded(
+              child: down
+                  ? DeathSavesStrip(character: c, canEdit: canEdit)
+                  : HpBar(fraction: fraction, current: c.hitPointsCurrent, max: max),
+            ),
+            if (!solid) ...[
+              const SizedBox(width: 12),
+              FilledButton.tonal(
+                key: const Key('hp-adjust'),
+                style: tonalButtonStyle(context),
+                onPressed: canEdit ? onAdjust : null,
+                child: Text(l.vitalsAdjust),
+              ),
+            ],
+          ],
         ),
+        if (solid) ...[
+          const SizedBox(height: 8),
+          HpChangeBlock(
+            canEdit: canEdit,
+            solid: solid,
+            amount: amount,
+            onDamage: onDamage,
+            onHeal: onHeal,
+          ),
+        ],
         if (canEdit && c.combat.listeningTo(CounterEvent.damagePrevented).isNotEmpty)
           CounterPreventedField(character: c),
       ],

@@ -64,6 +64,7 @@ class _HpStripState extends ConsumerState<HpStrip> with HpStripActions {
           onEditTemp: editTemp,
           onDamage: damageFromField,
           onHeal: healFromField,
+          onAdjust: adjust,
         ),
       ),
     );

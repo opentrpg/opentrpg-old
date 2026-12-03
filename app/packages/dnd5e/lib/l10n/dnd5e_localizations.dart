@@ -13059,6 +13059,30 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Stored roll used: {value}'**
   String panelResultStoredRoll(int value);
+
+  /// No description provided for @vitalsAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'± HP'**
+  String get vitalsAdjust;
+
+  /// No description provided for @vitalsAdjustTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change hit points'**
+  String get vitalsAdjustTitle;
+
+  /// No description provided for @vitalsAdjustHint.
+  ///
+  /// In en, this message translates to:
+  /// **'−7 or +5'**
+  String get vitalsAdjustHint;
+
+  /// No description provided for @vitalsAdjustApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get vitalsAdjustApply;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

@@ -15,7 +15,7 @@ void main() {
       for (final section in ['actions', 'spells', 'resources', 'status', 'more']) {
         await openCombatSection(tester, section);
         expect(header, findsOneWidget, reason: section);
-        expect(find.byKey(const Key('hp-minus')), findsOneWidget, reason: section);
+        expect(find.byKey(const Key('hp-adjust')), findsOneWidget, reason: section);
         expect(find.byKey(const Key('states-summary')), findsOneWidget, reason: section);
         expect(
           find.byKey(const Key('condition-add')),
@@ -53,15 +53,14 @@ void main() {
         final band = rect('combat-status');
         final bar = rect('hp-bar');
         expect(bar.top >= hp.bottom, isTrue, reason: '$width');
-        expect(bar.width, greaterThan(band.width - 40), reason: '$width');
-        final minus = rect('hp-minus');
-        final plus = rect('hp-plus');
-        expect(minus.top >= bar.bottom, isTrue, reason: '$width');
-        expect((minus.center.dy - plus.center.dy).abs(), lessThan(1), reason: '$width');
-        expect(minus.right <= rect('hp-amount').left, isTrue, reason: '$width');
-        expect(rect('hp-amount').right <= plus.left, isTrue, reason: '$width');
+        expect(bar.width, greaterThan(band.width / 2), reason: '$width');
+        final adjust = rect('hp-adjust');
+        expect(bar.right <= adjust.left, isTrue, reason: '$width');
+        expect(adjust.right <= band.right, isTrue, reason: '$width');
+        expect(adjust.top >= hp.bottom, isTrue, reason: '$width');
+        expect(find.byKey(const Key('hp-minus')), findsNothing, reason: '$width');
         final states = rect('states-summary');
-        expect(states.top >= minus.bottom, isTrue, reason: '$width');
+        expect(states.top >= adjust.bottom, isTrue, reason: '$width');
         expect(rect('states-add').right <= band.right, isTrue, reason: '$width');
         expect(find.byKey(const Key('conditions-card')), findsNothing);
         expect(band.height, lessThanOrEqualTo(190), reason: '$width');
@@ -86,7 +85,7 @@ void main() {
       final hp = rect('combat-hp');
       final saves = rect('death-saves');
       expect(saves.top >= hp.bottom, isTrue);
-      expect(saves.bottom <= rect('hp-minus').top, isTrue);
+      expect(saves.right <= rect('hp-adjust').left, isTrue);
       expect(tester.takeException(), isNull);
     });
 

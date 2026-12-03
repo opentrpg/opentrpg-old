@@ -2158,5 +2158,9 @@
   "panelCastSpell": "¿Qué conjuro? (opcional)",
   "panelCastConfirm": "Lanzar",
   "panelResultHitPointCast": "Lanzas pagando {value} PG",
-  "panelResultStoredRoll": "Tirada guardada usada: {value}"
+  "panelResultStoredRoll": "Tirada guardada usada: {value}",
+  "vitalsAdjust": "± PG",
+  "vitalsAdjustTitle": "Cambiar puntos de golpe",
+  "vitalsAdjustHint": "−7 o +5",
+  "vitalsAdjustApply": "Aplicar"
 }

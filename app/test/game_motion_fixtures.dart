@@ -7,6 +7,7 @@ import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
+import 'helpers/combat_tabs.dart';
 import 'helpers/fake_realtime_hub.dart';
 import 'helpers/fakes.dart';
 import 'helpers/party_fakes.dart';
@@ -50,8 +51,10 @@ motionPumpPlayer(
 }
 
 Future<void> motionDamage(WidgetTester tester, int amount, {String button = 'hp-minus'}) async {
+  await openHpSheet(tester);
   await tester.enterText(find.byKey(const Key('hp-amount')), '$amount');
-  await motionTapKey(tester, button);
+  await tester.tap(find.byKey(Key(button)));
+  await tester.pumpAndSettle();
 }
 
 Widget motionHarness(Widget child, {bool reduced = false}) => ProviderScope(

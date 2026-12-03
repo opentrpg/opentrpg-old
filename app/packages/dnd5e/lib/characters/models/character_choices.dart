@@ -67,6 +67,7 @@ class CharacterFeat {
     this.trigger,
     this.requirements = const [],
     this.uses,
+    this.language,
   });
   factory CharacterFeat.fromJson(Map<String, dynamic> json) {
     final index = jsonStr(json['index']);
@@ -81,6 +82,7 @@ class CharacterFeat {
       ability: jsonStrOrNull(json['ability']),
       level: jsonInt(json['level']) ?? 0,
       classIndex: jsonStrOrNull(json['classIndex']),
+      language: jsonStrOrNull(json['language']),
     );
   }
   final String index;
@@ -93,6 +95,7 @@ class CharacterFeat {
   final String? trigger;
   final List<Requirement> requirements;
   final ElementUses? uses;
+  final String? language;
 }
 
 class CharacterFeature {
@@ -108,6 +111,7 @@ class CharacterFeature {
     this.trigger,
     this.requirements = const [],
     this.uses,
+    this.language,
   });
   factory CharacterFeature.fromJson(Map<String, dynamic> json) {
     final index = jsonStr(json['index']);
@@ -124,6 +128,7 @@ class CharacterFeature {
       trigger: triggerFromJson(json['trigger']),
       requirements: requirementsFromJson(json['requirements']),
       uses: ElementUses.maybeFromJson(json['uses']),
+      language: jsonStrOrNull(json['language']),
     );
   }
   final String index;
@@ -137,4 +142,5 @@ class CharacterFeature {
   final String? trigger;
   final List<Requirement> requirements;
   final ElementUses? uses;
+  final String? language;
 }

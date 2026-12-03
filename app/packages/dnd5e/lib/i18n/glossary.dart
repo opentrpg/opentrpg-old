@@ -94,8 +94,8 @@ String localizedTerm(
   return capitalize ? capitalizeFirst(term) : term;
 }
 
-bool usesGlossary(String? contentLanguage, ContentOriginal? original, {String? language}) =>
-    original == null && contentLanguage != (language ?? glossaryLanguage());
+bool usesGlossary(String? contentLanguage, {bool translated = false, String? language}) =>
+    !translated && contentLanguage != (language ?? glossaryLanguage());
 
 String elementTerm(
   GlossaryGroup group,
@@ -105,7 +105,7 @@ String elementTerm(
   ContentOriginal? original,
   bool capitalize = false,
   String? language,
-}) => usesGlossary(contentLanguage, original, language: language)
+}) => usesGlossary(contentLanguage, translated: original != null, language: language)
     ? localizedTerm(group, name, index: index, capitalize: capitalize, language: language)
     : name;
 

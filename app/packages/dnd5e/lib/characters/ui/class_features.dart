@@ -77,14 +77,22 @@ class ClassFeatures extends ConsumerWidget {
         return [
           for (final f in features)
             ExpandableEntry(
-              title: featureTerm(f.name) ?? f.name,
+              title: featureName(
+                f.name,
+                contentLanguage: f.language,
+                translated: f.original != null,
+              ),
               originalTitle: f.name,
               subtitle: l.sheetFeaturesLevel(f.level),
               description: f.description,
             ),
           for (final f in subclassFeatures)
             ExpandableEntry(
-              title: featureTerm(f.name) ?? f.name,
+              title: featureName(
+                f.name,
+                contentLanguage: f.language,
+                translated: f.original != null,
+              ),
               originalTitle: f.name,
               subtitle: l.sheetFeaturesSubclassLevel(subclass!.name, f.level),
               description: f.description,

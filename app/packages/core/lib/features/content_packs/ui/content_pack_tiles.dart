@@ -4,6 +4,7 @@ import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../domain/campaign_content_pack.dart';
 import 'base_pack_chip.dart';
+import 'translation_pack_chip.dart';
 
 class PackTile extends StatelessWidget {
   const PackTile({
@@ -36,7 +37,15 @@ class PackTile extends StatelessWidget {
       spacing: 8,
       runSpacing: 2,
       crossAxisAlignment: WrapCrossAlignment.center,
-      children: [Text(pack.name), if (pack.isBase) const BasePackChip()],
+      children: [
+        Text(pack.name),
+        if (pack.isBase) const BasePackChip(),
+        if (pack.isTranslation)
+          TranslationPackChip(
+            key: Key('campaign-pack-translation-${pack.id}'),
+            language: pack.language,
+          ),
+      ],
     );
     if (!editable || pack.isBase) {
       return ListTile(

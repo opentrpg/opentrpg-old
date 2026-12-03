@@ -28,4 +28,7 @@
 - Owners/DMs edit (section "Content and rules", with the system's rules section below); players
   see it read-only. The selection is a draft until saved and is shown with the packs it still
   requires so the user can enable them together.
+- Translation packs come right after the packs they translate (after the last one listed when
+  they translate several; `campaignPacksInOrder`), with the chip "Translation · es" and
+  "Translates: …" instead of "Requires: …" (their targets are their requirements on the server).
 - The setup page is the step right after creating a campaign.

@@ -100,7 +100,7 @@ class ClassFeatureList extends ConsumerWidget {
           ConditionedEntry(
             key: Key('sheet-feature-${f.index}'),
             keyPrefix: 'feature-${f.index}',
-            title: featureTerm(f.name) ?? f.name,
+            title: featureName(f.name, contentLanguage: f.language),
             originalTitle: f.name,
             subtitle: f.subclassName,
             trigger: f.trigger,

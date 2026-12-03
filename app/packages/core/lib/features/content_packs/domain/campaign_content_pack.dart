@@ -1,4 +1,5 @@
 import '../../admin/domain/content_pack.dart' show parseContentPackIds;
+import 'pack_translation.dart';
 
 class CampaignContentPack {
   const CampaignContentPack({
@@ -8,6 +9,9 @@ class CampaignContentPack {
     this.isBase = false,
     this.enabled = false,
     this.requires = const [],
+    this.kind = ContentPackKind.content,
+    this.language,
+    this.translates = const [],
   });
 
   factory CampaignContentPack.fromJson(Map<String, dynamic> json) => CampaignContentPack(
@@ -17,6 +21,9 @@ class CampaignContentPack {
     isBase: json['isBase'] as bool? ?? false,
     enabled: (json['enabled'] as bool? ?? false) || (json['isBase'] as bool? ?? false),
     requires: parseContentPackIds(json['requires']),
+    kind: ContentPackKind.fromApi(json['kind']),
+    language: packLanguageOf(json['language']),
+    translates: parseContentPackIds(json['translates']),
   );
 
   final String id;
@@ -27,7 +34,16 @@ class CampaignContentPack {
   final bool enabled;
 
   final List<String> requires;
+
+  final ContentPackKind kind;
+  final String? language;
+  final List<String> translates;
+
+  bool get isTranslation => kind == ContentPackKind.translation;
 }
+
+List<CampaignContentPack> campaignPacksInOrder(List<CampaignContentPack> packs) =>
+    withTranslationsAfterTargets(packs, id: (p) => p.id, translates: (p) => p.translates);
 
 Map<String, List<String>> missingPackRequirements(
   List<CampaignContentPack> packs,

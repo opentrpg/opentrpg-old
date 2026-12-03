@@ -10,7 +10,16 @@ void main() {
     test('CampaignContentPack.fromJson and missing requirements', () {
       final packs = [
         for (final json in [
-          {'id': 'srd', 'name': 'SRD 5.1', 'version': '5.1', 'isBase': true, 'enabled': false},
+          {
+            'id': 'srd',
+            'name': 'SRD 5.1',
+            'version': '5.1',
+            'isBase': true,
+            'enabled': false,
+            'kind': 'Content',
+            'language': 'en',
+            'translates': <String>[],
+          },
           {
             'id': examplePackId,
             'name': 'Reinos',
@@ -18,8 +27,19 @@ void main() {
             'isBase': false,
             'enabled': true,
             'requires': [bestiaryPackId, 'srd'],
+            'kind': 'Content',
+            'language': 'es',
+            'translates': <String>[],
           },
-          {'id': bestiaryPackId, 'name': 'Bestiario', 'version': '1', 'enabled': false},
+          {
+            'id': bestiaryPackId,
+            'name': 'Bestiario',
+            'version': '1',
+            'enabled': false,
+            'kind': 'Content',
+            'language': 'es',
+            'translates': <String>[],
+          },
         ])
           CampaignContentPack.fromJson(json),
       ];

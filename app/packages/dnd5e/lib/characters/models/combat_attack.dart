@@ -97,7 +97,9 @@ class CombatAttack {
   final bool fromEntity;
   final String? originalName;
   bool get hasModes => modes.length > 1;
-  String get localizedName => localizedTerm(GlossaryGroup.items, name, capitalize: true);
+  String get localizedName => usesGlossary(null, translated: originalName != null)
+      ? localizedTerm(GlossaryGroup.items, name, capitalize: true)
+      : name;
   bool hasProperty(String property) =>
       properties.any((p) => p.toLowerCase() == property.toLowerCase());
   bool get isRanged =>

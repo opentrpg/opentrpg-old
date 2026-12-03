@@ -795,6 +795,16 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get contentPacksBase => 'Base';
 
   @override
+  String contentPacksTranslation(String language) {
+    return 'Traducción · $language';
+  }
+
+  @override
+  String contentPacksTranslates(String names) {
+    return 'Traduce: $names';
+  }
+
+  @override
   String get contentSetupTitle => 'Contenido';
 
   @override
@@ -1615,6 +1625,33 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get adminContentReportConfirm => 'Sustituir';
+
+  @override
+  String adminContentReportImportTitle(String packId, String version) {
+    return 'Importar $packId $version';
+  }
+
+  @override
+  String get adminContentReportImport => 'Importar';
+
+  @override
+  String get adminContentReportTranslated => 'Elementos traducidos:';
+
+  @override
+  String adminContentReportWithoutTarget(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count traducciones se quedarán sin su elemento:',
+      one: '1 traducción se quedará sin su elemento:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminContentReportElement(String name, String type) {
+    return '$name ($type)';
+  }
 
   @override
   String adminContentImported(String name) {

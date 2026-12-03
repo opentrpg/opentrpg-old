@@ -52,13 +52,21 @@ const _reportJson = {
       },
     ],
   },
+  'kind': 'Content',
+  'language': 'en',
+  'translates': <String>[],
+  'translated': null,
+  'translationsWithoutTarget': <Object>[],
 };
 
 void main() {
   test('parses the reimport report', () {
     final report = ContentPackReport.fromJson(_reportJson);
 
-    expect((report.packId, report.version, report.previousVersion), ('mercaderes-ejemplo', '2.0.0', '1.0.0'));
+    expect(
+      (report.packId, report.version, report.previousVersion),
+      ('mercaderes-ejemplo', '2.0.0', '1.0.0'),
+    );
     expect(report.replacesInstalled, isTrue);
     expect(report.added.single.name, 'Chispa');
     expect(report.removed.map((e) => e.type), ['items', 'spells']);
@@ -66,14 +74,25 @@ void main() {
     expect(report.campaigns.map((c) => c.name), ['La Torre', 'El Puerto']);
     expect(report.affectedCharacters, 2);
     expect(report.campaigns.last.characters.single.uses.single.change, 'removed');
+    expect((report.isTranslation, report.translated), (false, null));
+    expect(report.translationsWithoutTarget, isEmpty);
 
-    final first = ContentPackReport.fromJson(const {'packId': 'a', 'version': '1', 'previousVersion': null});
+    final first = ContentPackReport.fromJson(const {
+      'packId': 'a',
+      'version': '1',
+      'previousVersion': null,
+    });
     expect(first.replacesInstalled, isFalse);
     expect(first.campaigns, isEmpty);
   });
 
-  testWidgets('replacing an installed pack shows the report and imports with confirm', (tester) async {
-    final repository = await pumpContentPage(tester, packs: [makeContentPack(id: 'mercaderes-ejemplo')]);
+  testWidgets('replacing an installed pack shows the report and imports with confirm', (
+    tester,
+  ) async {
+    final repository = await pumpContentPage(
+      tester,
+      packs: [makeContentPack(id: 'mercaderes-ejemplo')],
+    );
     repository.report = ContentPackReport.fromJson(_reportJson);
 
     await tester.tap(find.byKey(const Key('content-import')));
@@ -95,7 +114,10 @@ void main() {
   });
 
   testWidgets('cancelling the report imports nothing', (tester) async {
-    final repository = await pumpContentPage(tester, packs: [makeContentPack(id: 'mercaderes-ejemplo')]);
+    final repository = await pumpContentPage(
+      tester,
+      packs: [makeContentPack(id: 'mercaderes-ejemplo')],
+    );
 
     await tester.tap(find.byKey(const Key('content-import')));
     await tester.pumpAndSettle();

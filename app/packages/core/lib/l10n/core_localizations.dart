@@ -1491,6 +1491,18 @@ abstract class CoreLocalizations {
   /// **'Base'**
   String get contentPacksBase;
 
+  /// No description provided for @contentPacksTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation · {language}'**
+  String contentPacksTranslation(String language);
+
+  /// No description provided for @contentPacksTranslates.
+  ///
+  /// In en, this message translates to:
+  /// **'Translates: {names}'**
+  String contentPacksTranslates(String names);
+
   /// No description provided for @contentSetupTitle.
   ///
   /// In en, this message translates to:
@@ -2918,6 +2930,36 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Replace'**
   String get adminContentReportConfirm;
+
+  /// No description provided for @adminContentReportImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {packId} {version}'**
+  String adminContentReportImportTitle(String packId, String version);
+
+  /// No description provided for @adminContentReportImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get adminContentReportImport;
+
+  /// No description provided for @adminContentReportTranslated.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated elements:'**
+  String get adminContentReportTranslated;
+
+  /// No description provided for @adminContentReportWithoutTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 translation will be left without its element:} other{{count} translations will be left without their element:}}'**
+  String adminContentReportWithoutTarget(int count);
+
+  /// No description provided for @adminContentReportElement.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({type})'**
+  String adminContentReportElement(String name, String type);
 
   /// No description provided for @adminContentImported.
   ///

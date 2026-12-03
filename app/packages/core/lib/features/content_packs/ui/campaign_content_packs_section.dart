@@ -11,6 +11,7 @@ import '../../../l10n/core_l10n.dart';
 import '../data/campaign_content_packs_controller.dart';
 import '../domain/campaign_content_pack.dart';
 import 'content_pack_tiles.dart';
+import 'translation_pack_chip.dart';
 
 class CampaignContentPacksSection extends ConsumerStatefulWidget {
   const CampaignContentPacksSection({super.key, required this.campaignId, required this.editable});
@@ -144,14 +145,16 @@ class _CampaignContentPacksSectionState extends ConsumerState<CampaignContentPac
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final pack in packs)
+        for (final pack in campaignPacksInOrder(packs))
           PackTile(
             pack: pack,
             editable: widget.editable && !_saving,
             enabled: pack.isBase || enabled.contains(pack.id),
-            requiresText: pack.requires.isEmpty
+            requiresText: pack.isTranslation
+                ? l.contentPacksTranslates(packNamesOf(pack.translates, names))
+                : pack.requires.isEmpty
                 ? null
-                : l.contentPacksRequires(pack.requires.map((r) => names[r] ?? r).join(', ')),
+                : l.contentPacksRequires(packNamesOf(pack.requires, names)),
             onChanged: (on) => _toggle(packs, pack.id, on),
           ),
         if (imported.isEmpty)

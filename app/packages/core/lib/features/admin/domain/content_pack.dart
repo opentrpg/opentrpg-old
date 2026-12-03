@@ -1,6 +1,9 @@
 import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../../l10n/device_locale.dart';
+import '../../content_packs/domain/pack_translation.dart';
+
+export '../../content_packs/domain/pack_translation.dart';
 
 class ContentPack {
   const ContentPack({
@@ -15,6 +18,9 @@ class ContentPack {
     this.counts = const {},
     this.edition,
     this.releasedOn,
+    this.kind = ContentPackKind.content,
+    this.language,
+    this.translates = const [],
   });
 
   factory ContentPack.fromJson(Map<String, dynamic> json) => ContentPack(
@@ -31,6 +37,9 @@ class ContentPack {
         ? json['edition'] as String
         : null,
     releasedOn: DateTime.tryParse(json['releasedOn'] as String? ?? ''),
+    kind: ContentPackKind.fromApi(json['kind']),
+    language: packLanguageOf(json['language']),
+    translates: parseContentPackIds(json['translates']),
   );
 
   final String id;
@@ -51,6 +60,12 @@ class ContentPack {
   final DateTime? importedAt;
 
   final Map<String, int> counts;
+
+  final ContentPackKind kind;
+  final String? language;
+  final List<String> translates;
+
+  bool get isTranslation => kind == ContentPackKind.translation;
 }
 
 List<String> parseContentPackIds(Object? json) => json is List
@@ -97,6 +112,9 @@ class ContentPackImportResult {
     required this.name,
     required this.version,
     this.counts = const {},
+    this.kind = ContentPackKind.content,
+    this.language,
+    this.translates = const [],
   });
 
   factory ContentPackImportResult.fromJson(Map<String, dynamic> json) => ContentPackImportResult(
@@ -104,10 +122,16 @@ class ContentPackImportResult {
     name: json['name'] as String? ?? json['id'] as String? ?? '',
     version: json['version'] as String? ?? '',
     counts: parseContentPackCounts(json['counts']),
+    kind: ContentPackKind.fromApi(json['kind']),
+    language: packLanguageOf(json['language']),
+    translates: parseContentPackIds(json['translates']),
   );
 
   final String id;
   final String name;
   final String version;
   final Map<String, int> counts;
+  final ContentPackKind kind;
+  final String? language;
+  final List<String> translates;
 }

@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_core/core/catalog/content_original.dart';
 import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 
 void main() {
@@ -56,12 +55,12 @@ void main() {
   });
 
   test('usesGlossary compares the content language with the device language', () {
-    const original = ContentOriginal(language: 'en', fields: {'name': 'Gloomblade'});
-    expect(usesGlossary('en', null), isFalse);
-    expect(usesGlossary('en', null, language: 'es'), isTrue);
-    expect(usesGlossary('es', null, language: 'es'), isFalse);
-    expect(usesGlossary('es', original, language: 'es'), isFalse);
-    expect(usesGlossary(null, null, language: 'es'), isTrue);
+    expect(usesGlossary('en'), isFalse);
+    expect(usesGlossary('en', language: 'es'), isTrue);
+    expect(usesGlossary('es', language: 'es'), isFalse);
+    expect(usesGlossary('es', translated: true, language: 'es'), isFalse);
+    expect(usesGlossary('en', translated: true, language: 'es'), isFalse);
+    expect(usesGlossary(null, language: 'es'), isTrue);
   });
 
   test('glossaryIndexesMatching only searches the Spanish terms in es', () {

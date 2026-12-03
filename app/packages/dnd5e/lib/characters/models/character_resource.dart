@@ -35,6 +35,7 @@ class CharacterResource {
     this.spend,
     this.playerRestore = false,
     this.originalName,
+    this.language,
   });
   factory CharacterResource.fromJson(Map<String, dynamic> json) {
     final roll = jsonMap(json['rollOnRest']);
@@ -66,6 +67,7 @@ class CharacterResource {
       spend: ResourceSpend.maybeFromJson(json['spend']),
       playerRestore: jsonBool(json['playerRestore']),
       originalName: jsonStrOrNull(json['originalName']),
+      language: jsonStrOrNull(json['language']),
     );
   }
   final String? sourceKind;
@@ -94,6 +96,7 @@ class CharacterResource {
   final bool playerRestore;
   final bool isAuto;
   final String? originalName;
+  final String? language;
 
   String rechargeLabel(CoreLocalizations l) => rechargeLabelOf(l, recharge.apiValue, rechargeText);
 

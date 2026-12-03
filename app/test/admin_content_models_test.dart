@@ -55,8 +55,13 @@ void main() {
       'version': '1',
       'importedAt': '2026-03-14T12:00:00Z',
       'counts': {'subclasses': 1, 'features': 4, 'items': 0, 'traits': 2, 'backgrounds': 1},
+      'language': 'en',
+      'kind': 'Content',
+      'translates': <String>[],
     });
     expect(pack.importedAt, DateTime.utc(2026, 3, 14, 12));
+    expect((pack.isTranslation, pack.language), (false, 'en'));
+    expect(pack.translates, isEmpty);
     expect(
       contentPackCountsSummary(pack.counts, const Dnd5eUi()),
       '1 subclass · 4 class features · 2 racial traits · 1 background',

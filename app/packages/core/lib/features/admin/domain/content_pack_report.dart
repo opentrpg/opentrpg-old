@@ -1,3 +1,6 @@
+import 'content_pack.dart'
+    show ContentPackKind, packLanguageOf, parseContentPackCounts, parseContentPackIds;
+
 class ContentPackElement {
   const ContentPackElement({required this.type, required this.index, required this.name});
 
@@ -15,8 +18,11 @@ class ContentPackElement {
 class ContentPackRename {
   const ContentPackRename({required this.type, required this.from, required this.to});
 
-  factory ContentPackRename.fromJson(Map<String, dynamic> json) =>
-      ContentPackRename(type: _text(json['type']), from: _text(json['from']), to: _text(json['to']));
+  factory ContentPackRename.fromJson(Map<String, dynamic> json) => ContentPackRename(
+    type: _text(json['type']),
+    from: _text(json['from']),
+    to: _text(json['to']),
+  );
 
   final String type;
   final String from;
@@ -26,8 +32,11 @@ class ContentPackRename {
 class ContentPackUse {
   const ContentPackUse({required this.type, required this.index, required this.change});
 
-  factory ContentPackUse.fromJson(Map<String, dynamic> json) =>
-      ContentPackUse(type: _text(json['type']), index: _text(json['index']), change: _text(json['change']));
+  factory ContentPackUse.fromJson(Map<String, dynamic> json) => ContentPackUse(
+    type: _text(json['type']),
+    index: _text(json['index']),
+    change: _text(json['change']),
+  );
 
   final String type;
   final String index;
@@ -72,6 +81,11 @@ class ContentPackReport {
     this.removed = const [],
     this.renamed = const [],
     this.campaigns = const [],
+    this.kind = ContentPackKind.content,
+    this.language,
+    this.translates = const [],
+    this.translated,
+    this.translationsWithoutTarget = const [],
   });
 
   factory ContentPackReport.fromJson(Map<String, dynamic> json) {
@@ -86,6 +100,14 @@ class ContentPackReport {
       removed: _list(json['removed'], ContentPackElement.fromJson),
       renamed: _list(json['renamed'], ContentPackRename.fromJson),
       campaigns: _list(affected is Map ? affected['campaigns'] : null, AffectedCampaign.fromJson),
+      kind: ContentPackKind.fromApi(json['kind']),
+      language: packLanguageOf(json['language']),
+      translates: parseContentPackIds(json['translates']),
+      translated: json['translated'] is Map ? parseContentPackCounts(json['translated']) : null,
+      translationsWithoutTarget: _list(
+        json['translationsWithoutTarget'],
+        ContentPackElement.fromJson,
+      ),
     );
   }
 
@@ -97,6 +119,15 @@ class ContentPackReport {
   final List<ContentPackElement> removed;
   final List<ContentPackRename> renamed;
   final List<AffectedCampaign> campaigns;
+  final ContentPackKind kind;
+  final String? language;
+  final List<String> translates;
+  final Map<String, int>? translated;
+  final List<ContentPackElement> translationsWithoutTarget;
+
+  bool get isTranslation => kind == ContentPackKind.translation;
+
+  bool get needsReview => replacesInstalled || isTranslation;
 
   bool get replacesInstalled => previousVersion != null;
 

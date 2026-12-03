@@ -6,6 +6,15 @@ String featureLabel(String key, {String? language}) {
   return isSpanishGlossary(language) ? term.es : term.original;
 }
 
+String featureName(
+  String name, {
+  String? contentLanguage,
+  bool translated = false,
+  String? language,
+}) => usesGlossary(contentLanguage, translated: translated, language: language)
+    ? featureTerm(name, language: language) ?? name
+    : name;
+
 String? featureOriginal(String key) => glossaryFeatures[key]?.original;
 
 String? featureTerm(String name, {String? language}) {

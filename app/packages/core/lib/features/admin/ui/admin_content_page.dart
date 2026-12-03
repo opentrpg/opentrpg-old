@@ -36,12 +36,16 @@ class _AdminContentPageState extends ConsumerState<AdminContentPage> {
 
     final preview = await runContentUpload(
       context,
-      (onProgress) => _controller.preview(filePath: picked.path, fileName: picked.name, onProgress: onProgress),
+      (onProgress) =>
+          _controller.preview(filePath: picked.path, fileName: picked.name, onProgress: onProgress),
     );
     if (!mounted) return;
     final report = preview.value;
     if (report == null) return _showFailure(preview.failure!);
-    if (report.replacesInstalled && !await confirmContentPackReport(context, report)) return;
+    final names = _namesOf(ref.read(contentPacksControllerProvider).value ?? const []);
+    if (report.needsReview && !await confirmContentPackReport(context, report, names: names)) {
+      return;
+    }
     if (!mounted) return;
 
     final imported = await runContentUpload(
@@ -107,6 +111,10 @@ class _AdminContentPageState extends ConsumerState<AdminContentPage> {
     }
   }
 
+  static Map<String, String> _namesOf(List<ContentPack> packs) => {
+    for (final p in packs) p.id: p.name,
+  };
+
   static String _deleteError(BuildContext context, Object error) {
     if (error is DioException && error.response?.statusCode == 409) {
       return switch (problemCode(error)) {
@@ -163,9 +171,12 @@ class _AdminContentPageState extends ConsumerState<AdminContentPage> {
               ),
             );
           }
+          final names = _namesOf(list);
           return ListView(
             padding: const EdgeInsets.only(bottom: 88),
-            children: [for (final pack in list) ContentPackTile(pack: pack, onDelete: _delete)],
+            children: [
+              for (final pack in list) ContentPackTile(pack: pack, onDelete: _delete, names: names),
+            ],
           );
         },
       ),

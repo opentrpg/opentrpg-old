@@ -14,6 +14,12 @@
   `ContentPackReportDialog` shows the counts of added, changed, removed and renamed elements and the
   affected campaigns and characters; confirming imports with `confirm=true`. A first import goes on
   without the dialog. `runContentUpload` shows the progress dialog of each upload.
+- Translation packs (`kind: "Translation"`, `ContentPackKind`): the tile shows the chip
+  "Translation · es" and "Translates: …" with the names of the target packs found in the same list
+  (ids otherwise) instead of the requirements. Their dry run always opens the dialog (also on a first
+  import, titled "Import … version"): it shows the chip, the targets and `translated` per type with
+  the system's type labels. A content pack's report lists `translationsWithoutTarget` (translations
+  whose element the new version removes) as a warning below the usual content.
 - A 400 on import carries ProblemDetails `errors`, shown as a list of "path: message" lines
   (`contentPackErrors`); a 409 on delete says whether the pack is the base pack (`base-pack`) or
   other packs require it (`required-by`, names in the detail).

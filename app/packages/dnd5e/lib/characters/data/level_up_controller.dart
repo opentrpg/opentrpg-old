@@ -4,6 +4,7 @@ import 'package:opentrpg_core/features/characters/data/characters_controller.dar
 import 'package:opentrpg_core/features/characters/data/characters_repository.dart';
 
 import '../../catalog/domain/catalog_format.dart' show abilityLabel;
+import '../../catalog/domain/legacy_l10n.dart';
 import '../dnd5e_characters_repository.dart';
 import '../models.dart';
 
@@ -359,7 +360,7 @@ class LevelUpState {
       final ability = selection.featAbility ?? (increase.needsPick ? null : increase.options.first);
       if (ability == null) return 'Elige la característica que sube ${feat.name}';
       if (naturalScore(ability) + increase.amount > maxScore(ability)) {
-        return '${feat.name} no puede subir ${abilityLabel(ability)} por encima de '
+        return '${feat.name} no puede subir ${abilityLabel(legacySpanishL10n, ability)} por encima de '
             '${maxScore(ability)}';
       }
     }

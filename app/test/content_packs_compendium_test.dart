@@ -73,10 +73,10 @@ void main() {
 
       expect(find.byKey(Key('rule-${firearmsRule.index}')), findsOneWidget);
       expect(find.byKey(Key('rule-${variantRule.index}')), findsOneWidget);
-      expect(find.text('Equipo · pólvora'), findsOneWidget);
+      expect(find.text('Equipment · pólvora'), findsOneWidget);
 
       await tapByKey(tester, 'filter-rule-category');
-      await tester.tap(find.text('Variante').last);
+      await tester.tap(find.text('Variant').last);
       await tester.pumpAndSettle();
       expect(find.byKey(Key('rule-${firearmsRule.index}')), findsNothing);
       expect(find.byKey(Key('rule-${variantRule.index}')), findsOneWidget);

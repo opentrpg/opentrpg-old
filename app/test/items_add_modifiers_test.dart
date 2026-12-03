@@ -28,14 +28,14 @@ void main() {
       expect(find.byKey(const Key('modifier-kind-1')), findsOneWidget);
 
       await tapItems(tester, find.byKey(const Key('modifier-target-0')));
-      await tester.tap(find.text('Destreza').last);
+      await tester.tap(find.text('Dexterity').last);
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('modifier-value-0')), '3');
       await tester.pumpAndSettle();
-      expect(find.text('+3 Destreza'), findsOneWidget);
+      expect(find.text('+3 Dexterity'), findsOneWidget);
 
       await tapItems(tester, find.byKey(const Key('modifier-kind-1')));
-      await tester.tap(find.text('Bonus a CA').last);
+      await tester.tap(find.text('AC bonus').last);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('modifier-target-1')), findsNothing);
       await tester.enterText(find.byKey(const Key('modifier-value-1')), '1');
@@ -77,8 +77,8 @@ void main() {
         await tapItems(tester, find.byKey(const Key('item-t-ring')));
 
         expect(find.byKey(const Key('modifier-kind-1')), findsOneWidget);
-        expect(find.text('+2 Destreza'), findsOneWidget);
-        expect(find.text('+10 pies de velocidad'), findsOneWidget);
+        expect(find.text('+2 Dexterity'), findsOneWidget);
+        expect(find.text('+10 ft. of speed'), findsOneWidget);
         if (remove) {
           await tapItems(tester, find.byKey(const Key('modifier-remove-1')));
           await tapItems(tester, find.byKey(const Key('modifier-remove-0')));
@@ -113,7 +113,7 @@ void main() {
 
       await tapItems(tester, find.byKey(const Key('modifier-add')));
       await tapItems(tester, find.byKey(const Key('modifier-kind-0')));
-      await tester.tap(find.text('Fijar característica').last);
+      await tester.tap(find.text('Set ability').last);
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('modifier-value-0')), '21');
       await tapVisibleItems(tester, find.byKey(const Key('homebrew-save')));

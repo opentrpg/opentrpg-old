@@ -1,69 +1,70 @@
 import '../../characters/domain/character_format.dart' show formatModifier, skillLabel, skillLabels;
+import '../../l10n/dnd5e_l10n.dart';
 import '../data/models.dart' show ItemModifier, titleFromIndex;
 import 'catalog_format.dart' show abilityLabel;
 
-/// Spanish names of the modifier kinds (item form and detail lines).
-const itemModifierKindLabels = <String, String>{
-  'AbilityBonus': 'Bonus a característica',
-  'AbilitySet': 'Fijar característica',
-  'SaveBonus': 'Bonus a salvación',
-  'SkillBonus': 'Bonus a habilidad',
-  'ArmorClassBonus': 'Bonus a CA',
-  'AttackBonus': 'Bonus de ataque',
-  'DamageBonus': 'Bonus de daño',
-  'SpeedBonus': 'Velocidad',
-  'HitPointsMaxBonus': 'PG máximos',
-  'InitiativeBonus': 'Iniciativa',
+String itemModifierKindLabel(Dnd5eLocalizations l, String kind) => switch (kind) {
+  'AbilityBonus' => l.itemModifierKindAbilityBonus,
+  'AbilitySet' => l.itemModifierKindAbilitySet,
+  'SaveBonus' => l.itemModifierKindSaveBonus,
+  'SkillBonus' => l.itemModifierKindSkillBonus,
+  'ArmorClassBonus' => l.itemModifierKindArmorClassBonus,
+  'AttackBonus' => l.itemModifierKindAttackBonus,
+  'DamageBonus' => l.itemModifierKindDamageBonus,
+  'SpeedBonus' => l.itemModifierKindSpeedBonus,
+  'HitPointsMaxBonus' => l.itemModifierKindHitPointsMaxBonus,
+  'InitiativeBonus' => l.itemModifierKindInitiativeBonus,
+  _ => kind,
 };
 
-String itemModifierKindLabel(String kind) => itemModifierKindLabels[kind] ?? kind;
-
-/// The kind needs an ability target.
 bool modifierTargetsAbility(String kind) => kind == 'AbilityBonus' || kind == 'AbilitySet';
 
-/// The kind accepts an ability target (null = every save).
 bool modifierTargetsSave(String kind) => kind == 'SaveBonus';
 
-/// The kind accepts a skill target (null = every skill).
 bool modifierTargetsSkill(String kind) => kind == 'SkillBonus';
 
-/// The kind has a target of any sort (required or optional).
 bool modifierHasTarget(String kind) =>
     modifierTargetsAbility(kind) || modifierTargetsSave(kind) || modifierTargetsSkill(kind);
 
-/// Skill indexes in display order (the 18 SRD skills).
 List<String> get modifierSkillIndexes => skillLabels.keys.toList();
 
-/// A readable Spanish line: "+3 Destreza", "Fuerza 19", "+1 CA",
-/// "+1 a todas las salvaciones", "+2 Sigilo".
-String describeItemModifier(ItemModifier m) {
+String describeItemModifier(Dnd5eLocalizations l, ItemModifier m) {
   final value = formatModifier(m.value);
   final target = m.target;
   switch (m.kind) {
     case 'AbilityBonus':
-      return '$value ${target == null ? 'a una característica' : abilityLabel(target)}';
+      return target == null
+          ? l.itemModifierAbilityBonusAny(value)
+          : l.itemModifierAbilityBonus(value, abilityLabel(l, target));
     case 'AbilitySet':
-      return '${target == null ? 'Característica' : abilityLabel(target)} ${m.value}';
+      return target == null
+          ? l.itemModifierAbilitySetAny(m.value)
+          : l.itemModifierAbilitySet(abilityLabel(l, target), m.value);
     case 'SaveBonus':
       return target == null
-          ? '$value a todas las salvaciones'
-          : '$value a la salvación de ${abilityLabel(target)}';
+          ? l.itemModifierSaveBonusAll(value)
+          : l.itemModifierSaveBonus(value, abilityLabel(l, target));
     case 'SkillBonus':
-      return target == null ? '$value a todas las habilidades' : '$value ${skillLabel(target)}';
+      return target == null
+          ? l.itemModifierSkillBonusAll(value)
+          : l.itemModifierSkillBonus(value, skillLabel(target));
     case 'ArmorClassBonus':
-      return '$value CA';
+      return l.itemModifierArmorClassBonus(value);
     case 'AttackBonus':
-      return '$value a las tiradas de ataque';
+      return l.itemModifierAttackBonus(value);
     case 'DamageBonus':
-      return '$value al daño';
+      return l.itemModifierDamageBonus(value);
     case 'SpeedBonus':
-      return '$value pies de velocidad';
+      return l.itemModifierSpeedBonus(value);
     case 'HitPointsMaxBonus':
-      return '$value PG máximos';
+      return l.itemModifierHitPointsMaxBonus(value);
     case 'InitiativeBonus':
-      return '$value a la iniciativa';
+      return l.itemModifierInitiativeBonus(value);
     case 'ResourceMaxBonus':
-      return '$value a los usos máximos de ${target == null ? 'un recurso' : titleFromIndex(target)}';
+      return l.itemModifierResourceMaxBonus(
+        value,
+        target == null ? l.itemModifierAnyResource : titleFromIndex(target),
+      );
     default:
       return '${m.kind} $value';
   }

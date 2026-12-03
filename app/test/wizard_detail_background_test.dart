@@ -20,7 +20,7 @@ void main() {
       expect(skillSheet, findsOneWidget);
       expect(find.descendant(of: skillSheet, matching: find.text('Arcanos')), findsOneWidget);
       expect(
-        find.descendant(of: skillSheet, matching: find.text('Ability: Inteligencia')),
+        find.descendant(of: skillSheet, matching: find.text('Ability: Intelligence')),
         findsOneWidget,
       );
       expect(

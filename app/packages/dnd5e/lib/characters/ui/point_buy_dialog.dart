@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../catalog/domain/catalog_format.dart';
+import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
 
@@ -42,7 +43,7 @@ class _PointBuyDialogState extends State<PointBuyDialog> {
             for (final key in abilityKeys)
               Row(
                 children: [
-                  Expanded(child: Text(abilityLabel(key))),
+                  Expanded(child: Text(abilityLabel(context.l5e, key))),
                   IconButton(
                     key: Key('point-buy-minus-$key'),
                     tooltip: 'Restar',

@@ -83,7 +83,7 @@ class ModifierLines extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
             child: Text(
-              '• ${describeItemModifier(modifiers[i])}',
+              '• ${describeItemModifier(context.l5e, modifiers[i])}',
               key: Key('item-modifier-$i'),
               style: style,
             ),

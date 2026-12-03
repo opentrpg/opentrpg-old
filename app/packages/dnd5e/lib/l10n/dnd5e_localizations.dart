@@ -5786,6 +5786,540 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Recover'**
   String get arcaneRecoveryDialogConfirm;
+
+  /// No description provided for @catalogFormatAbilityStr.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get catalogFormatAbilityStr;
+
+  /// No description provided for @catalogFormatAbilityDex.
+  ///
+  /// In en, this message translates to:
+  /// **'Dexterity'**
+  String get catalogFormatAbilityDex;
+
+  /// No description provided for @catalogFormatAbilityCon.
+  ///
+  /// In en, this message translates to:
+  /// **'Constitution'**
+  String get catalogFormatAbilityCon;
+
+  /// No description provided for @catalogFormatAbilityInt.
+  ///
+  /// In en, this message translates to:
+  /// **'Intelligence'**
+  String get catalogFormatAbilityInt;
+
+  /// No description provided for @catalogFormatAbilityWis.
+  ///
+  /// In en, this message translates to:
+  /// **'Wisdom'**
+  String get catalogFormatAbilityWis;
+
+  /// No description provided for @catalogFormatAbilityCha.
+  ///
+  /// In en, this message translates to:
+  /// **'Charisma'**
+  String get catalogFormatAbilityCha;
+
+  /// No description provided for @catalogFormatRarityCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Common'**
+  String get catalogFormatRarityCommon;
+
+  /// No description provided for @catalogFormatRarityUncommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncommon'**
+  String get catalogFormatRarityUncommon;
+
+  /// No description provided for @catalogFormatRarityRare.
+  ///
+  /// In en, this message translates to:
+  /// **'Rare'**
+  String get catalogFormatRarityRare;
+
+  /// No description provided for @catalogFormatRarityVeryRare.
+  ///
+  /// In en, this message translates to:
+  /// **'Very rare'**
+  String get catalogFormatRarityVeryRare;
+
+  /// No description provided for @catalogFormatRarityLegendary.
+  ///
+  /// In en, this message translates to:
+  /// **'Legendary'**
+  String get catalogFormatRarityLegendary;
+
+  /// No description provided for @catalogFormatRarityArtifact.
+  ///
+  /// In en, this message translates to:
+  /// **'Artifact'**
+  String get catalogFormatRarityArtifact;
+
+  /// No description provided for @catalogFormatRarityVaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Varies'**
+  String get catalogFormatRarityVaries;
+
+  /// No description provided for @catalogFormatCantrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrip'**
+  String get catalogFormatCantrip;
+
+  /// No description provided for @catalogFormatSpellLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String catalogFormatSpellLevel(int level);
+
+  /// No description provided for @catalogFormatRuleCategoryVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant'**
+  String get catalogFormatRuleCategoryVariant;
+
+  /// No description provided for @catalogFormatRuleCategoryMulticlassing.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiclassing'**
+  String get catalogFormatRuleCategoryMulticlassing;
+
+  /// No description provided for @catalogFormatRuleCategoryEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get catalogFormatRuleCategoryEquipment;
+
+  /// No description provided for @catalogFormatRuleCategoryGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get catalogFormatRuleCategoryGeneral;
+
+  /// No description provided for @catalogFormatRuleCategoryCombat.
+  ///
+  /// In en, this message translates to:
+  /// **'Combat'**
+  String get catalogFormatRuleCategoryCombat;
+
+  /// No description provided for @catalogFormatRuleCategorySpellcasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellcasting'**
+  String get catalogFormatRuleCategorySpellcasting;
+
+  /// No description provided for @catalogFormatRuleCategoryAdventuring.
+  ///
+  /// In en, this message translates to:
+  /// **'Adventuring'**
+  String get catalogFormatRuleCategoryAdventuring;
+
+  /// No description provided for @catalogFormatProgressionFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get catalogFormatProgressionFull;
+
+  /// No description provided for @catalogFormatProgressionHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Half'**
+  String get catalogFormatProgressionHalf;
+
+  /// No description provided for @catalogFormatProgressionThird.
+  ///
+  /// In en, this message translates to:
+  /// **'One third'**
+  String get catalogFormatProgressionThird;
+
+  /// No description provided for @catalogFormatProgressionPact.
+  ///
+  /// In en, this message translates to:
+  /// **'Pact magic'**
+  String get catalogFormatProgressionPact;
+
+  /// No description provided for @catalogFormatProgressionTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Own table'**
+  String get catalogFormatProgressionTable;
+
+  /// No description provided for @catalogFormatProgressionHitPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'No slots: costs hit points'**
+  String get catalogFormatProgressionHitPoints;
+
+  /// No description provided for @catalogFormatProgressionRitualsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'No slots: rituals only'**
+  String get catalogFormatProgressionRitualsOnly;
+
+  /// No description provided for @catalogFormatPreparationPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared'**
+  String get catalogFormatPreparationPrepared;
+
+  /// No description provided for @catalogFormatPreparationKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Known'**
+  String get catalogFormatPreparationKnown;
+
+  /// No description provided for @catalogFormatRechargeLongRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest'**
+  String get catalogFormatRechargeLongRest;
+
+  /// No description provided for @catalogFormatRechargeShortRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rest'**
+  String get catalogFormatRechargeShortRest;
+
+  /// No description provided for @catalogFormatRechargeDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'At dawn'**
+  String get catalogFormatRechargeDawn;
+
+  /// No description provided for @catalogFormatRechargeInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'On rolling initiative'**
+  String get catalogFormatRechargeInitiative;
+
+  /// No description provided for @catalogFormatRechargeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not recover'**
+  String get catalogFormatRechargeNone;
+
+  /// No description provided for @catalogFormatMaxProficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency bonus'**
+  String get catalogFormatMaxProficiency;
+
+  /// No description provided for @catalogFormatMaxAbilityMod.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} mod.'**
+  String catalogFormatMaxAbilityMod(String ability);
+
+  /// No description provided for @catalogFormatMaxClassLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class level'**
+  String get catalogFormatMaxClassLevel;
+
+  /// No description provided for @catalogFormatSpeedWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'{feet} ft.'**
+  String catalogFormatSpeedWalk(int feet);
+
+  /// No description provided for @catalogFormatSpeedBurrow.
+  ///
+  /// In en, this message translates to:
+  /// **'dig {feet} ft.'**
+  String catalogFormatSpeedBurrow(int feet);
+
+  /// No description provided for @catalogFormatSpeedClimb.
+  ///
+  /// In en, this message translates to:
+  /// **'climb {feet} ft.'**
+  String catalogFormatSpeedClimb(int feet);
+
+  /// No description provided for @catalogFormatSpeedFly.
+  ///
+  /// In en, this message translates to:
+  /// **'fly {feet} ft.'**
+  String catalogFormatSpeedFly(int feet);
+
+  /// No description provided for @catalogFormatSpeedSwim.
+  ///
+  /// In en, this message translates to:
+  /// **'swim {feet} ft.'**
+  String catalogFormatSpeedSwim(int feet);
+
+  /// No description provided for @itemModifierKindAbilityBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability bonus'**
+  String get itemModifierKindAbilityBonus;
+
+  /// No description provided for @itemModifierKindAbilitySet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set ability'**
+  String get itemModifierKindAbilitySet;
+
+  /// No description provided for @itemModifierKindSaveBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Save bonus'**
+  String get itemModifierKindSaveBonus;
+
+  /// No description provided for @itemModifierKindSkillBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill bonus'**
+  String get itemModifierKindSkillBonus;
+
+  /// No description provided for @itemModifierKindArmorClassBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'AC bonus'**
+  String get itemModifierKindArmorClassBonus;
+
+  /// No description provided for @itemModifierKindAttackBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack bonus'**
+  String get itemModifierKindAttackBonus;
+
+  /// No description provided for @itemModifierKindDamageBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage bonus'**
+  String get itemModifierKindDamageBonus;
+
+  /// No description provided for @itemModifierKindSpeedBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get itemModifierKindSpeedBonus;
+
+  /// No description provided for @itemModifierKindHitPointsMaxBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Max HP'**
+  String get itemModifierKindHitPointsMaxBonus;
+
+  /// No description provided for @itemModifierKindInitiativeBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiative'**
+  String get itemModifierKindInitiativeBonus;
+
+  /// No description provided for @itemModifierAbilityBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} {ability}'**
+  String itemModifierAbilityBonus(String value, String ability);
+
+  /// No description provided for @itemModifierAbilityBonusAny.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} to an ability'**
+  String itemModifierAbilityBonusAny(String value);
+
+  /// No description provided for @itemModifierAbilitySet.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} {value}'**
+  String itemModifierAbilitySet(String ability, int value);
+
+  /// No description provided for @itemModifierAbilitySetAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability {value}'**
+  String itemModifierAbilitySetAny(int value);
+
+  /// No description provided for @itemModifierSaveBonusAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} to all saves'**
+  String itemModifierSaveBonusAll(String value);
+
+  /// No description provided for @itemModifierSaveBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} to the {ability} save'**
+  String itemModifierSaveBonus(String value, String ability);
+
+  /// No description provided for @itemModifierSkillBonusAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} to all skills'**
+  String itemModifierSkillBonusAll(String value);
+
+  /// No description provided for @itemModifierSkillBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} {skill}'**
+  String itemModifierSkillBonus(String value, String skill);
+
+  /// No description provided for @itemModifierArmorClassBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} AC'**
+  String itemModifierArmorClassBonus(String value);
+
+  /// No description provided for @itemModifierAttackBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} to attack rolls'**
+  String itemModifierAttackBonus(String value);
+
+  /// No description provided for @itemModifierDamageBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} to damage'**
+  String itemModifierDamageBonus(String value);
+
+  /// No description provided for @itemModifierSpeedBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} ft. of speed'**
+  String itemModifierSpeedBonus(String value);
+
+  /// No description provided for @itemModifierHitPointsMaxBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} max HP'**
+  String itemModifierHitPointsMaxBonus(String value);
+
+  /// No description provided for @itemModifierInitiativeBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} to initiative'**
+  String itemModifierInitiativeBonus(String value);
+
+  /// No description provided for @itemModifierResourceMaxBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} to the maximum uses of {resource}'**
+  String itemModifierResourceMaxBonus(String value, String resource);
+
+  /// No description provided for @itemModifierAnyResource.
+  ///
+  /// In en, this message translates to:
+  /// **'a resource'**
+  String get itemModifierAnyResource;
+
+  /// No description provided for @itemFactsRarity.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarity'**
+  String get itemFactsRarity;
+
+  /// No description provided for @itemFactsAttunement.
+  ///
+  /// In en, this message translates to:
+  /// **'Attunement'**
+  String get itemFactsAttunement;
+
+  /// No description provided for @itemFactsAttunementRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get itemFactsAttunementRequired;
+
+  /// No description provided for @itemFactsWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get itemFactsWeight;
+
+  /// No description provided for @itemFactsDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get itemFactsDamage;
+
+  /// No description provided for @itemFactsVersatile.
+  ///
+  /// In en, this message translates to:
+  /// **'Versatile'**
+  String get itemFactsVersatile;
+
+  /// No description provided for @itemFactsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get itemFactsRange;
+
+  /// No description provided for @itemFactsProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'Properties'**
+  String get itemFactsProperties;
+
+  /// No description provided for @itemFactsArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor class'**
+  String get itemFactsArmorClass;
+
+  /// No description provided for @itemFactsMinStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum strength'**
+  String get itemFactsMinStrength;
+
+  /// No description provided for @itemFactsStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth'**
+  String get itemFactsStealth;
+
+  /// No description provided for @itemFactsStealthDisadvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'Disadvantage'**
+  String get itemFactsStealthDisadvantage;
+
+  /// No description provided for @itemFactsArmorDex.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} + Dex mod.'**
+  String itemFactsArmorDex(int base);
+
+  /// No description provided for @itemFactsArmorDexMax.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} + Dex mod. (max. {max})'**
+  String itemFactsArmorDexMax(int base, int max);
+
+  /// No description provided for @itemExtrasAttunement.
+  ///
+  /// In en, this message translates to:
+  /// **'Attunement'**
+  String get itemExtrasAttunement;
+
+  /// No description provided for @itemExtrasArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'AC {value}'**
+  String itemExtrasArmorClass(int value);
+
+  /// No description provided for @itemFactsRangeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'{normal} ft.'**
+  String itemFactsRangeNormal(int normal);
+
+  /// No description provided for @itemFactsRangeNormalLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{normal}/{long} ft.'**
+  String itemFactsRangeNormalLong(int normal, int long);
+
+  /// No description provided for @catalogFormatExpandedList.
+  ///
+  /// In en, this message translates to:
+  /// **'Expanded list: {subclass}'**
+  String catalogFormatExpandedList(String subclass);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

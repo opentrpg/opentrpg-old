@@ -50,7 +50,7 @@ class ClassStep extends ConsumerWidget {
                 if (c.isSpellcaster)
                   c.spellcastingAbility == null
                       ? l.wizardClassCasts
-                      : l.wizardClassCastsWith(abilityLabel(c.spellcastingAbility!))
+                      : l.wizardClassCastsWith(abilityLabel(l, c.spellcastingAbility!))
                 else
                   l.wizardClassNoCast,
               ],
@@ -91,7 +91,7 @@ class WizardClassSummary extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (detail.savingThrows.isNotEmpty)
-          Text(l.wizardClassSaves(detail.savingThrows.map(abilityLabel).join(', '))),
+          Text(l.wizardClassSaves(detail.savingThrows.map((a) => abilityLabel(l, a)).join(', '))),
         if (detail.skillChoices.choose > 0) Text(l.wizardClassSkills(detail.skillChoices.choose)),
         if (state.needsSubclass) ...[
           const SizedBox(height: 12),

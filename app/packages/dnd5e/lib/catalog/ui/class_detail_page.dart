@@ -39,12 +39,12 @@ class ClassDetailPage extends ConsumerWidget {
             ],
             FactGrid([
               (l.catalogClassHitDie, c.hitDie == null ? null : 'd${c.hitDie}'),
-              (l.catalogSavingThrows, c.savingThrows.map(abilityLabel).join(', ')),
+              (l.catalogSavingThrows, c.savingThrows.map((a) => abilityLabel(l, a)).join(', ')),
               (
                 l.catalogClassSpellcastingAbility,
                 c.spellcastingAbility == null
                     ? (c.isSpellcaster ? null : l.catalogClassNoSpells)
-                    : abilityLabel(c.spellcastingAbility!),
+                    : abilityLabel(l, c.spellcastingAbility!),
               ),
               if (c.subclassLevel > 0)
                 (

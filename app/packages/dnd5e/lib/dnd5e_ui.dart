@@ -18,6 +18,7 @@ import 'catalog/data/catalog_controllers.dart' show attributionTextProvider, ite
 import 'catalog/data/catalog_repository.dart';
 import 'catalog/data/models.dart' show Dnd5eItemSummary;
 import 'catalog/domain/catalog_format.dart' show formatCostCp, formatShortfallCp, rarityLabel;
+import 'catalog/domain/legacy_l10n.dart';
 import 'catalog/ui/compendium_tabs.dart';
 import 'characters/character_header.dart';
 import 'characters/domain/change_details.dart' show describeDnd5eChange;
@@ -236,7 +237,7 @@ class Dnd5eUi extends GameSystemUi {
   /// The rarity, when the item has one.
   @override
   List<String> itemSummaryFacts(ItemSummary item) => [
-    if (item.rarity != null) rarityLabel(item.rarity),
+    if (item.rarity != null) rarityLabel(legacySpanishL10n, item.rarity),
   ];
 
   @override
@@ -309,7 +310,7 @@ class Dnd5eUi extends GameSystemUi {
   @override
   List<({String value, String label})> get itemRarities => [
     for (final r in ['Common', 'Uncommon', 'Rare', 'VeryRare', 'Legendary', 'Artifact'])
-      (value: r, label: rarityLabel(r)),
+      (value: r, label: rarityLabel(legacySpanishL10n, r)),
   ];
 
   /// Most indexes the server takes along with a search.
@@ -330,7 +331,7 @@ class Dnd5eUi extends GameSystemUi {
   Widget itemExtras(EffectiveItem item) => Dnd5eItemExtras(item: item);
 
   @override
-  List<ItemFact> itemFacts(EffectiveItem item) => dnd5eItemFacts(item);
+  List<ItemFact> itemFacts(EffectiveItem item) => dnd5eItemFacts(legacySpanishL10n, item);
 
   @override
   ItemModifiersView? itemModifiers(EffectiveItem item) => dnd5eItemModifiers(item);

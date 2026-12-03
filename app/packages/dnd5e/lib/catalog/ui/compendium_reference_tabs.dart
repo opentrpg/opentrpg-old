@@ -55,7 +55,7 @@ class _CompendiumRulesTabState extends ConsumerState<CompendiumRulesTab> {
     final categories = {
       for (final r in rules.value ?? const <RuleSummary>[])
         if (r.category.isNotEmpty) r.category,
-    }.toList()..sort((a, b) => ruleCategoryLabel(a).compareTo(ruleCategoryLabel(b)));
+    }.toList()..sort((a, b) => ruleCategoryLabel(l, a).compareTo(ruleCategoryLabel(l, b)));
     final category = categories.contains(_category) ? _category : null;
     return Column(
       children: [
@@ -73,7 +73,7 @@ class _CompendiumRulesTabState extends ConsumerState<CompendiumRulesTab> {
                 items: [
                   DropdownMenuItem<String?>(value: null, child: Text(l.catalogAllFeminine)),
                   for (final c in categories)
-                    DropdownMenuItem<String?>(value: c, child: Text(ruleCategoryLabel(c))),
+                    DropdownMenuItem<String?>(value: c, child: Text(ruleCategoryLabel(l, c))),
                 ],
                 onChanged: (value) => setState(() => _category = value),
               ),
@@ -95,7 +95,10 @@ class _CompendiumRulesTabState extends ConsumerState<CompendiumRulesTab> {
               key: Key('rule-${r.index}'),
               title: NameWithSource(r.title, r.source),
               subtitle: Text(
-                [if (r.category.isNotEmpty) ruleCategoryLabel(r.category), ...r.tags].join(' · '),
+                [
+                  if (r.category.isNotEmpty) ruleCategoryLabel(l, r.category),
+                  ...r.tags,
+                ].join(' · '),
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(Dnd5eRoutes.rule(r.index)),

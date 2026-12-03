@@ -161,7 +161,7 @@ void main() {
         );
         expect(find.text('Objeto maravilloso'), findsOneWidget);
         expect(find.textContaining('Wondrous'), findsNothing);
-        expect(factValue(tester, 'Rarity'), 'Poco común');
+        expect(factValue(tester, 'Rarity'), 'Uncommon');
         expect(factValue(tester, 'Weight'), '1 lb');
         expect(find.byKey(const Key('fact-Cost')), findsNothing);
         expect(tester.takeException(), isNull);

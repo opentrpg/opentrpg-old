@@ -61,7 +61,7 @@ class LevelUpOptionCard extends StatelessWidget {
                 Expanded(child: Text(option.name, style: optionTitleStyle(context))),
                 if (showSpellLevel && option.spellLevel != null)
                   Text(
-                    spellLevelLabel(option.spellLevel!),
+                    spellLevelLabel(l, option.spellLevel!),
                     style: theme.textTheme.labelSmall?.copyWith(color: tokens.arcane),
                   ),
                 if (option.spellLevel != null)

@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/features/compendium/ui/compendium_page.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/spell_detail_page.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/catalog_fakes.dart';
 import 'catalog_fixtures.dart';
@@ -43,7 +44,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('spell-expanded-pactos-ejemplo-hada')), findsOneWidget);
-      expect(find.text('Lista ampliada: Dama del Bosque de Ejemplo (Warlock)'), findsOneWidget);
+      expect(find.text('Expanded list: Dama del Bosque de Ejemplo (Warlock)'), findsOneWidget);
 
       final parsed = SpellSummary.fromJson({
         'index': 'faerie-fire',
@@ -57,12 +58,15 @@ void main() {
           },
         ],
       });
-      expect(parsed.expandedBy.single.label, 'Lista ampliada: Dama del Bosque de Ejemplo');
+      expect(
+        parsed.expandedBy.single.label(lookupDnd5eLocalizations(const Locale('en'))),
+        'Expanded list: Dama del Bosque de Ejemplo',
+      );
       expect(SpellSummary.fromJson({'index': 'a', 'level': 1}).expandedBy, isEmpty);
 
       await pumpCompendiumCatalog(tester, repositoryCatalog(spells: [parsed]));
       expect(
-        find.text('Nivel 1 · Evocación · Lista ampliada: Dama del Bosque de Ejemplo'),
+        find.text('Level 1 · Evocación · Expanded list: Dama del Bosque de Ejemplo'),
         findsOneWidget,
       );
     });
@@ -116,7 +120,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('filter-spell-level')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Nivel 3').last);
+      await tester.tap(find.text('Level 3').last);
       await tester.pumpAndSettle();
 
       expect(repository.spellCalls.last.level, 3);

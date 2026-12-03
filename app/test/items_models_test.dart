@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
 import 'package:opentrpg_core/features/items/domain/items_format.dart';
@@ -5,6 +7,7 @@ import 'package:opentrpg_dnd5e/catalog/data/models.dart' hide Page;
 import 'package:opentrpg_dnd5e/catalog/domain/item_modifier_format.dart';
 import 'package:opentrpg_dnd5e/items/dnd5e_item.dart';
 import 'package:opentrpg_dnd5e/items/money_format.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 void main() {
   group('format and models', () {
@@ -121,19 +124,20 @@ void main() {
         ],
       });
     });
-    test('describeItemModifier gives readable lines in Spanish', () {
+    test('describeItemModifier gives readable lines', () async {
+      final l = await Dnd5eLocalizations.delegate.load(const Locale('en'));
       String d(String kind, int value, [String? target]) =>
-          describeItemModifier(ItemModifier(kind: kind, target: target, value: value));
-      expect(d('AbilityBonus', 3, 'dex'), '+3 Destreza');
-      expect(d('AbilitySet', 19, 'str'), 'Fuerza 19');
-      expect(d('ArmorClassBonus', 1), '+1 CA');
-      expect(d('SaveBonus', 1), '+1 a todas las salvaciones');
-      expect(d('SaveBonus', 2, 'wis'), '+2 a la salvación de Sabiduría');
+          describeItemModifier(l, ItemModifier(kind: kind, target: target, value: value));
+      expect(d('AbilityBonus', 3, 'dex'), '+3 Dexterity');
+      expect(d('AbilitySet', 19, 'str'), 'Strength 19');
+      expect(d('ArmorClassBonus', 1), '+1 AC');
+      expect(d('SaveBonus', 1), '+1 to all saves');
+      expect(d('SaveBonus', 2, 'wis'), '+2 to the Wisdom save');
       expect(d('SkillBonus', 2, 'stealth'), '+2 Sigilo');
-      expect(d('SkillBonus', 1), '+1 a todas las habilidades');
-      expect(d('SpeedBonus', 10), '+10 pies de velocidad');
-      expect(d('HitPointsMaxBonus', -2), '-2 PG máximos');
-      expect(d('ResourceMaxBonus', 1, 'ki'), '+1 a los usos máximos de Ki');
+      expect(d('SkillBonus', 1), '+1 to all skills');
+      expect(d('SpeedBonus', 10), '+10 ft. of speed');
+      expect(d('HitPointsMaxBonus', -2), '-2 max HP');
+      expect(d('ResourceMaxBonus', 1, 'ki'), '+1 to the maximum uses of Ki');
     });
   });
 }

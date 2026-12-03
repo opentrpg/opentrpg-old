@@ -58,7 +58,7 @@ void main() {
       expect(find.text('veneno · Resistencia enana'), findsOneWidget);
       expect(find.text('Aliento'), findsOneWidget);
       expect(
-        find.text('2d6 de daño fuego · cono de 15 pies · salvación de Destreza'),
+        find.text('2d6 de daño fuego · cono de 15 pies · salvación de Dexterity'),
         findsOneWidget,
       );
       expect(find.text('CD 13'), findsOneWidget);

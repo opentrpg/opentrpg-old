@@ -3,10 +3,9 @@ import 'package:opentrpg_core/features/items/data/models.dart';
 
 import '../catalog/domain/catalog_format.dart' show rarityLabel;
 import '../i18n/glossary.dart';
+import '../l10n/dnd5e_l10n.dart';
 import 'dnd5e_item.dart';
 
-/// Small chips with the D&D 5e facts of an item: rarity, attunement, damage
-/// and armor class. Nothing when the item has none.
 class Dnd5eItemExtras extends StatelessWidget {
   const Dnd5eItemExtras({super.key, required this.item});
 
@@ -14,13 +13,14 @@ class Dnd5eItemExtras extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     final damage = item.damage;
     final armorClass = item.armor?.baseAc;
     final labels = [
-      if (item.rarity != null) rarityLabel(item.rarity),
-      if (item.requiresAttunement) 'Sintonización',
+      if (item.rarity != null) rarityLabel(l, item.rarity),
+      if (item.requiresAttunement) l.itemExtrasAttunement,
       if (damage != null) damageWithTypeLabel(damage.dice, damage.type),
-      if (armorClass != null) 'CA $armorClass',
+      if (armorClass != null) l.itemExtrasArmorClass(armorClass),
     ];
     if (labels.isEmpty) return const SizedBox.shrink();
     return Wrap(

@@ -75,7 +75,10 @@ class BeastActionCard extends StatelessWidget {
                     Chip(
                       key: Key('beast-save-$position'),
                       label: Text(
-                        context.l5e.catalogBeastSaveDc(save.dc, abilityLabel(save.ability)),
+                        context.l5e.catalogBeastSaveDc(
+                          save.dc,
+                          abilityLabel(context.l5e, save.ability),
+                        ),
                       ),
                     ),
                 ],

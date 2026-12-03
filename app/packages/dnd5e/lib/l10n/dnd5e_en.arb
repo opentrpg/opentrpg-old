@@ -3019,5 +3019,311 @@
   "arcaneRecoveryDialogLess": "Less",
   "arcaneRecoveryDialogMore": "More",
   "arcaneRecoveryDialogCancel": "Cancel",
-  "arcaneRecoveryDialogConfirm": "Recover"
+  "arcaneRecoveryDialogConfirm": "Recover",
+  "catalogFormatAbilityStr": "Strength",
+  "catalogFormatAbilityDex": "Dexterity",
+  "catalogFormatAbilityCon": "Constitution",
+  "catalogFormatAbilityInt": "Intelligence",
+  "catalogFormatAbilityWis": "Wisdom",
+  "catalogFormatAbilityCha": "Charisma",
+  "catalogFormatRarityCommon": "Common",
+  "catalogFormatRarityUncommon": "Uncommon",
+  "catalogFormatRarityRare": "Rare",
+  "catalogFormatRarityVeryRare": "Very rare",
+  "catalogFormatRarityLegendary": "Legendary",
+  "catalogFormatRarityArtifact": "Artifact",
+  "catalogFormatRarityVaries": "Varies",
+  "catalogFormatCantrip": "Cantrip",
+  "catalogFormatSpellLevel": "Level {level}",
+  "@catalogFormatSpellLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogFormatRuleCategoryVariant": "Variant",
+  "catalogFormatRuleCategoryMulticlassing": "Multiclassing",
+  "catalogFormatRuleCategoryEquipment": "Equipment",
+  "catalogFormatRuleCategoryGeneral": "General",
+  "catalogFormatRuleCategoryCombat": "Combat",
+  "catalogFormatRuleCategorySpellcasting": "Spellcasting",
+  "catalogFormatRuleCategoryAdventuring": "Adventuring",
+  "catalogFormatProgressionFull": "Full",
+  "catalogFormatProgressionHalf": "Half",
+  "catalogFormatProgressionThird": "One third",
+  "catalogFormatProgressionPact": "Pact magic",
+  "catalogFormatProgressionTable": "Own table",
+  "catalogFormatProgressionHitPoints": "No slots: costs hit points",
+  "catalogFormatProgressionRitualsOnly": "No slots: rituals only",
+  "catalogFormatPreparationPrepared": "Prepared",
+  "catalogFormatPreparationKnown": "Known",
+  "catalogFormatRechargeLongRest": "Long rest",
+  "catalogFormatRechargeShortRest": "Short rest",
+  "catalogFormatRechargeDawn": "At dawn",
+  "catalogFormatRechargeInitiative": "On rolling initiative",
+  "catalogFormatRechargeNone": "Does not recover",
+  "catalogFormatMaxProficiency": "Proficiency bonus",
+  "catalogFormatMaxAbilityMod": "{ability} mod.",
+  "@catalogFormatMaxAbilityMod": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFormatMaxClassLevel": "Class level",
+  "catalogFormatSpeedWalk": "{feet} ft.",
+  "@catalogFormatSpeedWalk": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogFormatSpeedBurrow": "dig {feet} ft.",
+  "@catalogFormatSpeedBurrow": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogFormatSpeedClimb": "climb {feet} ft.",
+  "@catalogFormatSpeedClimb": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogFormatSpeedFly": "fly {feet} ft.",
+  "@catalogFormatSpeedFly": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogFormatSpeedSwim": "swim {feet} ft.",
+  "@catalogFormatSpeedSwim": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "itemModifierKindAbilityBonus": "Ability bonus",
+  "itemModifierKindAbilitySet": "Set ability",
+  "itemModifierKindSaveBonus": "Save bonus",
+  "itemModifierKindSkillBonus": "Skill bonus",
+  "itemModifierKindArmorClassBonus": "AC bonus",
+  "itemModifierKindAttackBonus": "Attack bonus",
+  "itemModifierKindDamageBonus": "Damage bonus",
+  "itemModifierKindSpeedBonus": "Speed",
+  "itemModifierKindHitPointsMaxBonus": "Max HP",
+  "itemModifierKindInitiativeBonus": "Initiative",
+  "itemModifierAbilityBonus": "{value} {ability}",
+  "@itemModifierAbilityBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierAbilityBonusAny": "{value} to an ability",
+  "@itemModifierAbilityBonusAny": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierAbilitySet": "{ability} {value}",
+  "@itemModifierAbilitySet": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "itemModifierAbilitySetAny": "Ability {value}",
+  "@itemModifierAbilitySetAny": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "itemModifierSaveBonusAll": "{value} to all saves",
+  "@itemModifierSaveBonusAll": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierSaveBonus": "{value} to the {ability} save",
+  "@itemModifierSaveBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierSkillBonusAll": "{value} to all skills",
+  "@itemModifierSkillBonusAll": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierSkillBonus": "{value} {skill}",
+  "@itemModifierSkillBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierArmorClassBonus": "{value} AC",
+  "@itemModifierArmorClassBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierAttackBonus": "{value} to attack rolls",
+  "@itemModifierAttackBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierDamageBonus": "{value} to damage",
+  "@itemModifierDamageBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierSpeedBonus": "{value} ft. of speed",
+  "@itemModifierSpeedBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierHitPointsMaxBonus": "{value} max HP",
+  "@itemModifierHitPointsMaxBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierInitiativeBonus": "{value} to initiative",
+  "@itemModifierInitiativeBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierResourceMaxBonus": "{value} to the maximum uses of {resource}",
+  "@itemModifierResourceMaxBonus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "resource": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModifierAnyResource": "a resource",
+  "itemFactsRarity": "Rarity",
+  "itemFactsAttunement": "Attunement",
+  "itemFactsAttunementRequired": "Required",
+  "itemFactsWeight": "Weight",
+  "itemFactsDamage": "Damage",
+  "itemFactsVersatile": "Versatile",
+  "itemFactsRange": "Range",
+  "itemFactsProperties": "Properties",
+  "itemFactsArmorClass": "Armor class",
+  "itemFactsMinStrength": "Minimum strength",
+  "itemFactsStealth": "Stealth",
+  "itemFactsStealthDisadvantage": "Disadvantage",
+  "itemFactsArmorDex": "{base} + Dex mod.",
+  "@itemFactsArmorDex": {
+    "placeholders": {
+      "base": {
+        "type": "int"
+      }
+    }
+  },
+  "itemFactsArmorDexMax": "{base} + Dex mod. (max. {max})",
+  "@itemFactsArmorDexMax": {
+    "placeholders": {
+      "base": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "itemExtrasAttunement": "Attunement",
+  "itemExtrasArmorClass": "AC {value}",
+  "@itemExtrasArmorClass": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "itemFactsRangeNormal": "{normal} ft.",
+  "@itemFactsRangeNormal": {
+    "placeholders": {
+      "normal": {
+        "type": "int"
+      }
+    }
+  },
+  "itemFactsRangeNormalLong": "{normal}/{long} ft.",
+  "@itemFactsRangeNormalLong": {
+    "placeholders": {
+      "normal": {
+        "type": "int"
+      },
+      "long": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogFormatExpandedList": "Expanded list: {subclass}",
+  "@catalogFormatExpandedList": {
+    "placeholders": {
+      "subclass": {
+        "type": "String"
+      }
+    }
+  }
 }

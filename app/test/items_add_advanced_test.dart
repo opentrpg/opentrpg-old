@@ -57,11 +57,11 @@ void main() {
       await menuItems(tester, 'gloves', 'Ver detalle');
 
       expect(find.text('Efectos'), findsOneWidget);
-      expect(find.text('• +3 Destreza'), findsOneWidget);
-      expect(find.text('• Fuerza 19'), findsOneWidget);
-      expect(find.text('• +1 a todas las salvaciones'), findsOneWidget);
+      expect(find.text('• +3 Dexterity'), findsOneWidget);
+      expect(find.text('• Strength 19'), findsOneWidget);
+      expect(find.text('• +1 to all saves'), findsOneWidget);
       expect(find.text('• +2 Sigilo'), findsOneWidget);
-      expect(find.text('• +1 CA'), findsOneWidget);
+      expect(find.text('• +1 AC'), findsOneWidget);
       expect(find.byKey(const Key('override-mark-modifiers')), findsOneWidget);
     });
     testWidgets('advanced from scratch sends the name and the category', (tester) async {

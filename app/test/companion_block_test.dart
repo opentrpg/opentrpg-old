@@ -46,7 +46,7 @@ void main() {
     final characters = repoCompanion(companion: makeCompanionJson());
     await pumpCompanion(tester, characters: characters);
 
-    expect(find.text('Wolf · Mediana · VD 1/4 · 40 pies'), findsOneWidget);
+    expect(find.text('Wolf · Mediana · VD 1/4 · 40 ft.'), findsOneWidget);
     expect(find.byKey(const Key('companion-hp')), findsOneWidget);
 
     await tapCompanion(tester, 'stat-companion.armorClass');

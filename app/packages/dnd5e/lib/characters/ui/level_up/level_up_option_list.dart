@@ -92,7 +92,7 @@ class _LevelUpOptionListState extends State<LevelUpOptionList> {
               for (final level in levels)
                 ChoiceChip(
                   key: Key('levelup-level-$level'),
-                  label: Text(spellLevelLabel(level)),
+                  label: Text(spellLevelLabel(l, level)),
                   selected: _level == level,
                   onSelected: (on) => setState(() => _level = on ? level : null),
                 ),

@@ -12,6 +12,7 @@ import '../../catalog/data/models.dart' show SpellSummary;
 import '../../catalog/domain/catalog_format.dart';
 import '../../catalog/ui/catalog_detail_links.dart';
 import '../../i18n/glossary.dart' show schoolLabel;
+import '../../l10n/dnd5e_l10n.dart';
 import '../domain/class_theme.dart' show classLabelOf;
 import '../../ui/action_type.dart';
 import '../../ui/spell_category.dart';
@@ -251,7 +252,7 @@ class _SpellPickerPageState extends ConsumerState<SpellPickerPage> {
                   items: [
                     const DropdownMenuItem<int?>(value: null, child: Text('Todos los niveles')),
                     for (var l = widget.minLevel; l <= _maxLevel; l++)
-                      DropdownMenuItem<int?>(value: l, child: Text(spellLevelLabel(l))),
+                      DropdownMenuItem<int?>(value: l, child: Text(spellLevelLabel(context.l5e, l))),
                   ],
                   onChanged: (value) {
                     _levelFilter = value;
@@ -310,7 +311,7 @@ class _SpellPickerPageState extends ConsumerState<SpellPickerPage> {
           subtitle: CastingTimeSubtitle(
             castingTime: spell.castingTime,
             text: [
-              spellLevelLabel(spell.level),
+              spellLevelLabel(context.l5e, spell.level),
               if (spell.school != null) schoolLabel(spell.school!),
               if (spell.concentration) 'Concentración',
             ].join(' · '),

@@ -12,8 +12,8 @@ import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
 import 'detail_widgets.dart';
 
-String _bonuses(List<AbilityBonus> bonuses) => bonuses
-    .map((b) => '${abilityLabel(b.ability)} ${b.bonus >= 0 ? '+' : ''}${b.bonus}')
+String _bonuses(Dnd5eLocalizations l, List<AbilityBonus> bonuses) => bonuses
+    .map((b) => '${abilityLabel(l, b.ability)} ${b.bonus >= 0 ? '+' : ''}${b.bonus}')
     .join(', ');
 
 class RaceDetailPage extends ConsumerWidget {
@@ -36,7 +36,7 @@ class RaceDetailPage extends ConsumerWidget {
             Align(alignment: Alignment.centerLeft, child: SourceChip(r.source)),
             FactRow(l.catalogSpeed, r.speed == null ? null : l.catalogFeet('${r.speed}')),
             FactRow(l.catalogRaceSize, r.size == null ? null : sizeLabel(r.size!)),
-            FactRow(l.catalogAbilityBonuses, _bonuses(r.abilityBonuses)),
+            FactRow(l.catalogAbilityBonuses, _bonuses(l, r.abilityBonuses)),
             FactRow(l.catalogLanguages, r.languages.map(languageLabel).join(', ')),
             FactRow(l.catalogRaceAge, r.age),
             FactRow(l.catalogRaceAlignment, r.alignment),
@@ -88,7 +88,7 @@ class SubraceCard extends StatelessWidget {
 }
 
 List<Widget> subraceDetails(Dnd5eLocalizations l, Subrace subrace) => [
-  FactRow(l.catalogAbilityBonuses, _bonuses(subrace.abilityBonuses)),
+  FactRow(l.catalogAbilityBonuses, _bonuses(l, subrace.abilityBonuses)),
   if (subrace.languages.isNotEmpty)
     FactRow(l.catalogLanguages, subrace.languages.map(languageLabel).join(', ')),
   if (subrace.heightWeight != null)

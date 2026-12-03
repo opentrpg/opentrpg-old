@@ -95,7 +95,7 @@ class AbilitiesStep extends ConsumerWidget {
                   Expanded(
                     flex: 3,
                     child: Text(
-                      abilityLabel(key),
+                      abilityLabel(l, key),
                       key: Key('wizard-ability-label-$key'),
                       style: showErrors && unassigned(key)
                           ? TextStyle(color: theme.colorScheme.error)
@@ -157,7 +157,7 @@ class AbilitiesStep extends ConsumerWidget {
             child: Text(
               l.wizardAbilitiesRacialApplied(
                 state.racialBonuses.entries
-                    .map((e) => '${abilityLabel(e.key)} +${e.value}')
+                    .map((e) => '${abilityLabel(l, e.key)} +${e.value}')
                     .join(', '),
               ),
               style: theme.textTheme.bodySmall,

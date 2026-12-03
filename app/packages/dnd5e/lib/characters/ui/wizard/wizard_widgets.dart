@@ -10,8 +10,8 @@ import '../../../l10n/dnd5e_l10n.dart';
 
 const stepPadding = EdgeInsets.fromLTRB(16, 8, 16, 16);
 
-String bonusesText(List<AbilityBonus> bonuses) => bonuses
-    .map((b) => '${abilityLabel(b.ability)} ${b.bonus >= 0 ? '+' : ''}${b.bonus}')
+String bonusesText(Dnd5eLocalizations l, List<AbilityBonus> bonuses) => bonuses
+    .map((b) => '${abilityLabel(l, b.ability)} ${b.bonus >= 0 ? '+' : ''}${b.bonus}')
     .join(', ');
 
 class WizardLoadError extends StatelessWidget {

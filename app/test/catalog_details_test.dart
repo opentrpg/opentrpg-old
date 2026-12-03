@@ -24,7 +24,7 @@ void main() {
       expect(find.text('A bright streak flashes from your pointing finger.'), findsOneWidget);
       expect(find.text('The fire spreads around corners.'), findsOneWidget);
       expect(find.text('At higher levels'), findsOneWidget);
-      expect(find.text('Nivel 3 · Evocación'), findsOneWidget);
+      expect(find.text('Level 3 · Evocación'), findsOneWidget);
       expect(
         find.textContaining('V, S, M (a tiny ball of bat guano and sulfur)', findRichText: true),
         findsOneWidget,
@@ -66,7 +66,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('fact-Saving throws')),
-          matching: find.text('Inteligencia, Sabiduría'),
+          matching: find.text('Intelligence, Wisdom'),
         ),
         findsOneWidget,
       );

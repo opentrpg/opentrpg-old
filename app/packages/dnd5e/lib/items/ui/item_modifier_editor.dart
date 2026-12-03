@@ -45,7 +45,7 @@ class ItemModifierCard extends StatelessWidget {
           DropdownMenuItem<String?>(value: skill, child: Text(skillLabel(skill)))
       else
         for (final ability in abilityKeys)
-          DropdownMenuItem<String?>(value: ability, child: Text(abilityLabel(ability))),
+          DropdownMenuItem<String?>(value: ability, child: Text(abilityLabel(l, ability))),
     ];
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
@@ -70,7 +70,10 @@ class ItemModifierCard extends StatelessWidget {
                       ),
                       items: [
                         for (final kind in itemModifierKinds)
-                          DropdownMenuItem(value: kind, child: Text(itemModifierKindLabel(kind))),
+                          DropdownMenuItem(
+                            value: kind,
+                            child: Text(itemModifierKindLabel(l, kind)),
+                          ),
                       ],
                       onChanged: (value) {
                         if (value == null) {
@@ -151,7 +154,7 @@ class ItemModifierCard extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
-                  describeItemModifier(row.read()),
+                  describeItemModifier(l, row.read()),
                   key: Key('modifier-summary-$index'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),

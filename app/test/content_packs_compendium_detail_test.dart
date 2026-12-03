@@ -20,22 +20,22 @@ void main() {
 
       final spellcasting = find.byKey(const Key('class-spellcasting'));
       await tester.ensureVisible(spellcasting);
-      expect(find.textContaining('Tabla propia', findRichText: true), findsOneWidget);
-      expect(find.textContaining('Preparados', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Own table', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Prepared', findRichText: true), findsOneWidget);
 
       final resources = find.byKey(const Key('class-resource-tonic'));
       await tester.ensureVisible(resources);
       expect(
-        find.text('Maximum: Mod. de Inteligencia · Recovers: Descanso corto'),
+        find.text('Maximum: Intelligence mod. · Recovers: Short rest'),
         findsOneWidget,
       );
       expect(
-        find.text('Maximum according to the level table · Recovers: Descanso largo'),
+        find.text('Maximum according to the level table · Recovers: Long rest'),
         findsOneWidget,
       );
 
       await tester.ensureVisible(find.byKey(const Key('class-multiclassing')));
-      expect(find.textContaining('Inteligencia 13', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Intelligence 13', findRichText: true), findsOneWidget);
       expect(find.textContaining('1 skill', findRichText: true), findsOneWidget);
     });
 

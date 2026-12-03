@@ -4,74 +4,74 @@ import 'package:opentrpg_core/features/items/data/models.dart';
 import '../catalog/domain/catalog_format.dart';
 import '../catalog/ui/detail_widgets.dart' show ModifierLines;
 import '../i18n/glossary.dart';
+import '../l10n/dnd5e_l10n.dart';
 import 'dnd5e_item.dart';
 
 String? _damage(ItemDamage? damage) =>
     damage == null ? null : damageWithTypeLabel(damage.dice, damage.type);
 
-String? _range(EffectiveItem i) {
+String? _range(Dnd5eLocalizations l, EffectiveItem i) {
   final normal = i.rangeNormal;
   if (normal == null) return null;
   final long = i.rangeLong;
-  return long == null ? '$normal pies' : '$normal/$long pies';
+  return long == null ? l.itemFactsRangeNormal(normal) : l.itemFactsRangeNormalLong(normal, long);
 }
 
-String? _armorClass(ItemArmor? armor) {
+String? _armorClass(Dnd5eLocalizations l, ItemArmor? armor) {
   final base = armor?.baseAc;
   if (armor == null || base == null) return null;
   if (armor.addDexModifier != true) return '$base';
   final max = armor.maxDexBonus;
-  return max == null ? '$base + mod. Des' : '$base + mod. Des (máx. $max)';
+  return max == null ? l.itemFactsArmorDex(base) : l.itemFactsArmorDexMax(base, max);
 }
 
-/// The rows of the detail of an item in D&D 5e: rarity, attunement, weight,
-/// damage, range, properties and armor.
-List<ItemFact> dnd5eItemFacts(EffectiveItem i) => [
-  (label: 'Rareza', value: i.rarity == null ? null : rarityLabel(i.rarity), fields: ['rarity']),
+List<ItemFact> dnd5eItemFacts(Dnd5eLocalizations l, EffectiveItem i) => [
   (
-    label: 'Sintonización',
-    value: i.requiresAttunement ? 'Requerida' : null,
+    label: l.itemFactsRarity,
+    value: i.rarity == null ? null : rarityLabel(l, i.rarity),
+    fields: ['rarity'],
+  ),
+  (
+    label: l.itemFactsAttunement,
+    value: i.requiresAttunement ? l.itemFactsAttunementRequired : null,
     fields: ['requiresAttunement'],
   ),
   (
-    label: 'Peso',
+    label: l.itemFactsWeight,
     value: i.weightLb == null ? null : formatWeightLb(i.weightLb),
     fields: ['weightLb'],
   ),
-  (label: 'Daño', value: _damage(i.damage), fields: ['damageDice', 'damageType']),
+  (label: l.itemFactsDamage, value: _damage(i.damage), fields: ['damageDice', 'damageType']),
   (
-    label: 'Versátil',
+    label: l.itemFactsVersatile,
     value: i.damage?.versatileDice == null ? null : spacedDice(i.damage!.versatileDice!),
     fields: ['versatileDice'],
   ),
-  (label: 'Alcance', value: _range(i), fields: ['rangeNormal', 'rangeLong']),
+  (label: l.itemFactsRange, value: _range(l, i), fields: ['rangeNormal', 'rangeLong']),
   (
-    label: 'Propiedades',
+    label: l.itemFactsProperties,
     value: i.properties
         .map((p) => localizedTerm(GlossaryGroup.weaponProperties, p, capitalize: true))
         .join(', '),
     fields: ['properties'],
   ),
   (
-    label: 'Clase de armadura',
-    value: _armorClass(i.armor),
+    label: l.itemFactsArmorClass,
+    value: _armorClass(l, i.armor),
     fields: ['armorClassBase', 'addDexModifier', 'maxDexBonus'],
   ),
   (
-    label: 'Fuerza mínima',
+    label: l.itemFactsMinStrength,
     value: i.armor?.strengthMinimum?.toString(),
     fields: ['strengthMinimum'],
   ),
   (
-    label: 'Sigilo',
-    value: (i.armor?.stealthDisadvantage ?? false) ? 'Desventaja' : null,
+    label: l.itemFactsStealth,
+    value: (i.armor?.stealthDisadvantage ?? false) ? l.itemFactsStealthDisadvantage : null,
     fields: ['stealthDisadvantage'],
   ),
 ];
 
-/// The modifiers of an item as readable lines. Servers that predate the
-/// structured modifiers only send the attack and damage bonuses, which are
-/// shown as modifiers too.
 ItemModifiersView dnd5eItemModifiers(EffectiveItem i) {
   final modifiers = [
     ...i.modifiers,

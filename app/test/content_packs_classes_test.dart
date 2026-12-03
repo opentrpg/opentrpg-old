@@ -54,10 +54,7 @@ void main() {
 
       router.go('/compendium/classes/${veil.index}');
       await tester.pumpAndSettle();
-      expect(
-        find.text('Type: Auxiliary level (taken only once, after level 1)'),
-        findsOneWidget,
-      );
+      expect(find.text('Type: Auxiliary level (taken only once, after level 1)'), findsOneWidget);
       expect(find.text('Requirements: Nivel de personaje 3.'), findsOneWidget);
       expect(
         find.text('Casting: Counts as one more level of your spellcasting class'),
@@ -107,7 +104,7 @@ void main() {
         fakes: AppFakes(catalog: catalog),
       );
 
-      expect(find.text('Progression: Sin espacios: cuesta puntos de golpe'), findsOneWidget);
+      expect(find.text('Progression: No slots: costs hit points'), findsOneWidget);
       expect(
         find.text('Maximum spell level: level 1 from level 1, level 2 from level 5'),
         findsOneWidget,

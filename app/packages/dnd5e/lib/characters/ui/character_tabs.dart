@@ -18,6 +18,7 @@ import '../../catalog/ui/catalog_detail_links.dart';
 import '../../catalog/ui/detail_widgets.dart';
 import '../../dnd5e_routes.dart';
 import '../../i18n/glossary.dart';
+import '../../l10n/dnd5e_l10n.dart';
 import '../../ui/action_type.dart';
 import '../../ui/spell_category.dart';
 import '../dnd5e_characters_controller.dart';
@@ -212,7 +213,7 @@ class SummaryTab extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
               child: Text(
-                '${sheet.itemEffects[i].itemName}: ${describeItemModifier(ItemModifier(kind: sheet.itemEffects[i].kind, target: sheet.itemEffects[i].target, value: sheet.itemEffects[i].value))}',
+                '${sheet.itemEffects[i].itemName}: ${describeItemModifier(context.l5e, ItemModifier(kind: sheet.itemEffects[i].kind, target: sheet.itemEffects[i].target, value: sheet.itemEffects[i].value))}',
                 key: Key('item-effect-$i'),
               ),
             ),
@@ -277,7 +278,7 @@ class _DefensesSection extends StatelessWidget {
         if (sheet.lostSavingThrows.isNotEmpty)
           group('Sin competencia en salvación', 'lost-saves', [
             for (final l in sheet.lostSavingThrows)
-              chip('lost-save-${l.type}', abilityLabel(l.type), l.label),
+              chip('lost-save-${l.type}', abilityLabel(context.l5e, l.type), l.label),
           ]),
         if (sheet.lostSkills.isNotEmpty)
           group('Sin competencia en habilidad', 'lost-skills', [
@@ -303,7 +304,7 @@ class _ClassSaveDcRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
-          Expanded(child: Text('${dc.name} (${abilityLabel(dc.ability)})', style: style)),
+          Expanded(child: Text('${dc.name} (${abilityLabel(context.l5e, dc.ability)})', style: style)),
           StatValue(
             statKey: dc.breakdownKey,
             textKey: Key('class-save-dc-${dc.breakdownKey}'),
@@ -404,7 +405,7 @@ class _BreathWeaponCard extends StatelessWidget {
                         '${weapon.dice} de daño ${damageTypeLabel(weapon.damageType)}',
                       if (weapon.area.isNotEmpty) weapon.area,
                       if (weapon.saveAbility.isNotEmpty)
-                        'salvación de ${abilityLabel(weapon.saveAbility)}',
+                        'salvación de ${abilityLabel(context.l5e, weapon.saveAbility)}',
                     ].join(' · '),
                     key: const Key('breath-weapon-text'),
                     style: theme.textTheme.bodySmall,
@@ -445,7 +446,7 @@ class _AbilityCard extends StatelessWidget {
       onTap: () => rollAndShow(
         context,
         d20Expression(ability.modifier),
-        label: 'Prueba de ${abilityLabel(abilityKey)}',
+        label: 'Prueba de ${abilityLabel(context.l5e, abilityKey)}',
       ),
       // The grid gives the tile a fixed shape: with large text the content
       // shrinks to fit instead of overflowing it.
@@ -454,14 +455,14 @@ class _AbilityCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(abilityLabel(abilityKey), style: theme.textTheme.labelMedium),
+            Text(abilityLabel(context.l5e, abilityKey), style: theme.textTheme.labelMedium),
             Text(formatModifier(ability.modifier), style: _numeric(theme.textTheme.headlineSmall)),
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 StatValue(
                   statKey: 'ability.$abilityKey',
-                  title: abilityLabel(abilityKey),
+                  title: abilityLabel(context.l5e, abilityKey),
                   text: '${ability.score}',
                   breakdown: character.sheet.breakdown('ability.$abilityKey'),
                   style: _numeric(theme.textTheme.bodyMedium),
@@ -493,7 +494,7 @@ class _SavingThrowRow extends StatelessWidget {
       onTap: () => rollAndShow(
         context,
         d20Expression(save?.value ?? 0),
-        label: 'Salvación de ${abilityLabel(abilityKey)}',
+        label: 'Salvación de ${abilityLabel(context.l5e, abilityKey)}',
       ),
       leading: Icon(
         proficient ? Icons.circle : Icons.radio_button_unchecked,
@@ -501,7 +502,7 @@ class _SavingThrowRow extends StatelessWidget {
         size: 18,
         semanticLabel: proficient ? 'Competente' : 'Sin competencia',
       ),
-      title: Text(abilityLabel(abilityKey)),
+      title: Text(abilityLabel(context.l5e, abilityKey)),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -509,7 +510,7 @@ class _SavingThrowRow extends StatelessWidget {
           const SizedBox(width: 8),
           StatValue(
             statKey: 'save.$abilityKey',
-            title: 'Salvación de ${abilityLabel(abilityKey)}',
+            title: 'Salvación de ${abilityLabel(context.l5e, abilityKey)}',
             text: formatModifier(save?.value ?? 0),
             breakdown: character.sheet.breakdown('save.$abilityKey'),
             style: _numeric(Theme.of(context).textTheme.bodyLarge),
@@ -559,7 +560,7 @@ class SkillsTab extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 12, bottom: 2),
               child: Text(
-                '${abilityLabel(group.ability)} '
+                '${abilityLabel(context.l5e, group.ability)} '
                 '${formatModifier(character.sheet.ability(group.ability).modifier)}',
                 key: Key('skills-group-${group.ability}'),
                 style: theme.textTheme.labelLarge,
@@ -1076,7 +1077,7 @@ class SpellsTab extends ConsumerWidget {
                   title: Text(nameOf(s)),
                   subtitle: CastingTimeSubtitle(
                     castingTime: info?[s.spellIndex]?.castingTime,
-                    text: _grantedSpellDetail(c, raceSpellClassIndex, s, levelOf(s)),
+                    text: _grantedSpellDetail(c, raceSpellClassIndex, s, levelOf(s), context.l5e),
                   ),
                   onTap: () => openSpellDetail(context, s.spellIndex),
                   trailing: const Chip(
@@ -1102,7 +1103,7 @@ class SpellsTab extends ConsumerWidget {
                   title: Text(nameOf(s)),
                   subtitle: CastingTimeSubtitle(
                     castingTime: info?[s.spellIndex]?.castingTime,
-                    text: _grantedSpellDetail(c, g.classIndex, s, levelOf(s)),
+                    text: _grantedSpellDetail(c, g.classIndex, s, levelOf(s), context.l5e),
                   ),
                   onTap: () => openSpellDetail(context, s.spellIndex),
                   trailing: s.alwaysPrepared
@@ -1115,7 +1116,7 @@ class SpellsTab extends ConsumerWidget {
             ],
           ),
         for (final level in levels) ...[
-          SectionTitle(level < 0 ? 'Otros' : spellLevelLabel(level)),
+          SectionTitle(level < 0 ? 'Otros' : spellLevelLabel(context.l5e, level)),
           for (final s in byLevel[level]!)
             ListTile(
               key: Key('spell-${s.spellIndex}'),
@@ -1155,8 +1156,9 @@ String _grantedSpellDetail(
   String entry,
   CharacterSpell spell,
   int level,
+  Dnd5eLocalizations l,
 ) {
-  final label = level < 0 ? 'Conjuro' : spellLevelLabel(level);
+  final label = level < 0 ? 'Conjuro' : spellLevelLabel(l, level);
   final uses = character.resources.where((r) => r.key == '$entry.${spell.spellIndex}').firstOrNull;
   if (uses == null) return label;
   final left = (uses.max - uses.used).clamp(0, uses.max);

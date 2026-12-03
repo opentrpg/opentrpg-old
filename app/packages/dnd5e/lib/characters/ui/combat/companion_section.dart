@@ -11,6 +11,7 @@ import '../../../catalog/data/catalog_controllers.dart';
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel;
 import '../../../catalog/ui/beast_page.dart' show BeastRollChips;
 import '../../../catalog/ui/catalog_detail_links.dart';
+import '../../../l10n/dnd5e_l10n.dart';
 import '../../dnd5e_characters_controller.dart';
 import '../../domain/character_format.dart' show formatModifier, skillLabel;
 import '../../models.dart';
@@ -257,7 +258,7 @@ class CompanionPickerPage extends ConsumerWidget {
                         'VD ${b.challengeRatingText}',
                         'CA ${b.armorClass}',
                         '${b.hitPoints} PG',
-                        formatBeastSpeeds(b.speeds),
+                        formatBeastSpeeds(context.l5e, b.speeds),
                       ].where((e) => e.isNotEmpty).join(' · '),
                     ),
                     trailing: Row(
@@ -533,7 +534,7 @@ class _CompanionCardState extends ConsumerState<CompanionCard> {
               p.beastName,
               if (p.size.isNotEmpty) companionSizeLabels[p.size] ?? p.size,
               'VD ${p.challengeRatingText}',
-              if (p.speeds.isNotEmpty) formatBeastSpeeds(p.speeds),
+              if (p.speeds.isNotEmpty) formatBeastSpeeds(context.l5e, p.speeds),
             ].join(' · '),
             key: const Key('companion-beast'),
             style: theme.textTheme.bodySmall,
@@ -626,11 +627,11 @@ class _CompanionCardState extends ConsumerState<CompanionCard> {
               children: [
                 for (final e in p.savingThrows.entries)
                   _Fact(
-                    label: abilityLabel(e.key),
+                    label: abilityLabel(context.l5e, e.key),
                     value: StatValue(
                       statKey: 'companion.save.${e.key}',
                       text: formatModifier(e.value),
-                      title: 'Salvación de ${abilityLabel(e.key)}',
+                      title: 'Salvación de ${abilityLabel(context.l5e, e.key)}',
                       breakdown: p.breakdowns['save.${e.key}'],
                     ),
                   ),

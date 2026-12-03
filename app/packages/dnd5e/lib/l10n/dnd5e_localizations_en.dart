@@ -3529,4 +3529,327 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get arcaneRecoveryDialogConfirm => 'Recover';
+
+  @override
+  String get catalogFormatAbilityStr => 'Strength';
+
+  @override
+  String get catalogFormatAbilityDex => 'Dexterity';
+
+  @override
+  String get catalogFormatAbilityCon => 'Constitution';
+
+  @override
+  String get catalogFormatAbilityInt => 'Intelligence';
+
+  @override
+  String get catalogFormatAbilityWis => 'Wisdom';
+
+  @override
+  String get catalogFormatAbilityCha => 'Charisma';
+
+  @override
+  String get catalogFormatRarityCommon => 'Common';
+
+  @override
+  String get catalogFormatRarityUncommon => 'Uncommon';
+
+  @override
+  String get catalogFormatRarityRare => 'Rare';
+
+  @override
+  String get catalogFormatRarityVeryRare => 'Very rare';
+
+  @override
+  String get catalogFormatRarityLegendary => 'Legendary';
+
+  @override
+  String get catalogFormatRarityArtifact => 'Artifact';
+
+  @override
+  String get catalogFormatRarityVaries => 'Varies';
+
+  @override
+  String get catalogFormatCantrip => 'Cantrip';
+
+  @override
+  String catalogFormatSpellLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get catalogFormatRuleCategoryVariant => 'Variant';
+
+  @override
+  String get catalogFormatRuleCategoryMulticlassing => 'Multiclassing';
+
+  @override
+  String get catalogFormatRuleCategoryEquipment => 'Equipment';
+
+  @override
+  String get catalogFormatRuleCategoryGeneral => 'General';
+
+  @override
+  String get catalogFormatRuleCategoryCombat => 'Combat';
+
+  @override
+  String get catalogFormatRuleCategorySpellcasting => 'Spellcasting';
+
+  @override
+  String get catalogFormatRuleCategoryAdventuring => 'Adventuring';
+
+  @override
+  String get catalogFormatProgressionFull => 'Full';
+
+  @override
+  String get catalogFormatProgressionHalf => 'Half';
+
+  @override
+  String get catalogFormatProgressionThird => 'One third';
+
+  @override
+  String get catalogFormatProgressionPact => 'Pact magic';
+
+  @override
+  String get catalogFormatProgressionTable => 'Own table';
+
+  @override
+  String get catalogFormatProgressionHitPoints => 'No slots: costs hit points';
+
+  @override
+  String get catalogFormatProgressionRitualsOnly => 'No slots: rituals only';
+
+  @override
+  String get catalogFormatPreparationPrepared => 'Prepared';
+
+  @override
+  String get catalogFormatPreparationKnown => 'Known';
+
+  @override
+  String get catalogFormatRechargeLongRest => 'Long rest';
+
+  @override
+  String get catalogFormatRechargeShortRest => 'Short rest';
+
+  @override
+  String get catalogFormatRechargeDawn => 'At dawn';
+
+  @override
+  String get catalogFormatRechargeInitiative => 'On rolling initiative';
+
+  @override
+  String get catalogFormatRechargeNone => 'Does not recover';
+
+  @override
+  String get catalogFormatMaxProficiency => 'Proficiency bonus';
+
+  @override
+  String catalogFormatMaxAbilityMod(String ability) {
+    return '$ability mod.';
+  }
+
+  @override
+  String get catalogFormatMaxClassLevel => 'Class level';
+
+  @override
+  String catalogFormatSpeedWalk(int feet) {
+    return '$feet ft.';
+  }
+
+  @override
+  String catalogFormatSpeedBurrow(int feet) {
+    return 'dig $feet ft.';
+  }
+
+  @override
+  String catalogFormatSpeedClimb(int feet) {
+    return 'climb $feet ft.';
+  }
+
+  @override
+  String catalogFormatSpeedFly(int feet) {
+    return 'fly $feet ft.';
+  }
+
+  @override
+  String catalogFormatSpeedSwim(int feet) {
+    return 'swim $feet ft.';
+  }
+
+  @override
+  String get itemModifierKindAbilityBonus => 'Ability bonus';
+
+  @override
+  String get itemModifierKindAbilitySet => 'Set ability';
+
+  @override
+  String get itemModifierKindSaveBonus => 'Save bonus';
+
+  @override
+  String get itemModifierKindSkillBonus => 'Skill bonus';
+
+  @override
+  String get itemModifierKindArmorClassBonus => 'AC bonus';
+
+  @override
+  String get itemModifierKindAttackBonus => 'Attack bonus';
+
+  @override
+  String get itemModifierKindDamageBonus => 'Damage bonus';
+
+  @override
+  String get itemModifierKindSpeedBonus => 'Speed';
+
+  @override
+  String get itemModifierKindHitPointsMaxBonus => 'Max HP';
+
+  @override
+  String get itemModifierKindInitiativeBonus => 'Initiative';
+
+  @override
+  String itemModifierAbilityBonus(String value, String ability) {
+    return '$value $ability';
+  }
+
+  @override
+  String itemModifierAbilityBonusAny(String value) {
+    return '$value to an ability';
+  }
+
+  @override
+  String itemModifierAbilitySet(String ability, int value) {
+    return '$ability $value';
+  }
+
+  @override
+  String itemModifierAbilitySetAny(int value) {
+    return 'Ability $value';
+  }
+
+  @override
+  String itemModifierSaveBonusAll(String value) {
+    return '$value to all saves';
+  }
+
+  @override
+  String itemModifierSaveBonus(String value, String ability) {
+    return '$value to the $ability save';
+  }
+
+  @override
+  String itemModifierSkillBonusAll(String value) {
+    return '$value to all skills';
+  }
+
+  @override
+  String itemModifierSkillBonus(String value, String skill) {
+    return '$value $skill';
+  }
+
+  @override
+  String itemModifierArmorClassBonus(String value) {
+    return '$value AC';
+  }
+
+  @override
+  String itemModifierAttackBonus(String value) {
+    return '$value to attack rolls';
+  }
+
+  @override
+  String itemModifierDamageBonus(String value) {
+    return '$value to damage';
+  }
+
+  @override
+  String itemModifierSpeedBonus(String value) {
+    return '$value ft. of speed';
+  }
+
+  @override
+  String itemModifierHitPointsMaxBonus(String value) {
+    return '$value max HP';
+  }
+
+  @override
+  String itemModifierInitiativeBonus(String value) {
+    return '$value to initiative';
+  }
+
+  @override
+  String itemModifierResourceMaxBonus(String value, String resource) {
+    return '$value to the maximum uses of $resource';
+  }
+
+  @override
+  String get itemModifierAnyResource => 'a resource';
+
+  @override
+  String get itemFactsRarity => 'Rarity';
+
+  @override
+  String get itemFactsAttunement => 'Attunement';
+
+  @override
+  String get itemFactsAttunementRequired => 'Required';
+
+  @override
+  String get itemFactsWeight => 'Weight';
+
+  @override
+  String get itemFactsDamage => 'Damage';
+
+  @override
+  String get itemFactsVersatile => 'Versatile';
+
+  @override
+  String get itemFactsRange => 'Range';
+
+  @override
+  String get itemFactsProperties => 'Properties';
+
+  @override
+  String get itemFactsArmorClass => 'Armor class';
+
+  @override
+  String get itemFactsMinStrength => 'Minimum strength';
+
+  @override
+  String get itemFactsStealth => 'Stealth';
+
+  @override
+  String get itemFactsStealthDisadvantage => 'Disadvantage';
+
+  @override
+  String itemFactsArmorDex(int base) {
+    return '$base + Dex mod.';
+  }
+
+  @override
+  String itemFactsArmorDexMax(int base, int max) {
+    return '$base + Dex mod. (max. $max)';
+  }
+
+  @override
+  String get itemExtrasAttunement => 'Attunement';
+
+  @override
+  String itemExtrasArmorClass(int value) {
+    return 'AC $value';
+  }
+
+  @override
+  String itemFactsRangeNormal(int normal) {
+    return '$normal ft.';
+  }
+
+  @override
+  String itemFactsRangeNormalLong(int normal, int long) {
+    return '$normal/$long ft.';
+  }
+
+  @override
+  String catalogFormatExpandedList(String subclass) {
+    return 'Expanded list: $subclass';
+  }
 }

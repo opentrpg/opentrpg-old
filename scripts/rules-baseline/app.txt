@@ -126,7 +126,6 @@ comments app/test/campaign_archive_test.dart
 comments app/test/campaign_table_test.dart
 comments app/test/campaign_title_fit_test.dart
 comments app/test/campaigns_test.dart
-comments app/test/characters_test.dart
 comments app/test/class_theme_test.dart
 comments app/test/combat_fixed_height_test.dart
 comments app/test/combat_landscape_test.dart
@@ -242,7 +241,6 @@ length app/packages/core/lib/features/sessions/ui/sessions_tab.dart
 length app/test/appearance_test.dart
 length app/test/campaign_archive_test.dart
 length app/test/campaigns_test.dart
-length app/test/characters_test.dart
 length app/test/combat_layout_test.dart
 length app/test/combat_resin_test.dart
 length app/test/combat_undo_test.dart

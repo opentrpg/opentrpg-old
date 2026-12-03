@@ -1,6 +1,3 @@
-packages/dnd5e/lib/catalog/data/models.dart
-packages/dnd5e/lib/catalog/domain/catalog_format.dart
-packages/dnd5e/lib/catalog/domain/item_modifier_format.dart
 packages/dnd5e/lib/characters/character_header.dart
 packages/dnd5e/lib/characters/data/character_wizard_controller.dart
 packages/dnd5e/lib/characters/data/companion_models.dart
@@ -45,8 +42,5 @@ packages/dnd5e/lib/encounter/domain/npc_name_tables_more.dart
 packages/dnd5e/lib/i18n/glossary.dart
 packages/dnd5e/lib/i18n/magic_items_glossary.dart
 packages/dnd5e/lib/i18n/spanish_phrases.dart
-packages/dnd5e/lib/items/dnd5e_item.dart
-packages/dnd5e/lib/items/item_extras.dart
-packages/dnd5e/lib/items/item_facts.dart
 packages/dnd5e/lib/ui/action_type.dart
 packages/dnd5e/lib/ui/spell_category.dart

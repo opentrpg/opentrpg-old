@@ -16,6 +16,7 @@ import '../../catalog/data/models.dart' show ClassSummary, titleFromIndex;
 import '../../catalog/domain/catalog_format.dart';
 import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
 import '../../dnd5e_routes.dart';
+import '../../l10n/dnd5e_l10n.dart';
 import '../../ui/spell_category.dart';
 import '../dnd5e_characters_controller.dart';
 import '../domain/character_format.dart';
@@ -709,7 +710,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
                   controller: _baseControllers[k],
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: InputDecoration(labelText: abilityLabel(k)),
+                  decoration: InputDecoration(labelText: abilityLabel(context.l5e, k)),
                   validator: (v) {
                     final n = int.tryParse((v ?? '').trim());
                     return (n == null || n < 1 || n > 30) ? '1 a 30' : null;
@@ -846,7 +847,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
             for (final k in abilityKeys)
               FilterChip(
                 key: Key('save-prof-$k'),
-                label: Text(abilityLabel(k)),
+                label: Text(abilityLabel(context.l5e, k)),
                 selected: _saveProf.contains(k),
                 onSelected: (on) => setState(() => on ? _saveProf.add(k) : _saveProf.remove(k)),
               ),
@@ -917,7 +918,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
                 title: Text(s.name ?? spell?.name ?? titleFromSpellIndex(s.spellIndex)),
                 subtitle: Text(
                   [
-                    if (level != null) spellLevelLabel(level),
+                    if (level != null) spellLevelLabel(context.l5e, level),
                     titleFromIndex(s.classIndex),
                   ].join(' · '),
                 ),

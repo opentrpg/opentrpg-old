@@ -135,7 +135,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Wolf'), findsOneWidget);
-      expect(find.text('CR 1/4 · AC 13 · 11 HP · 40 pies'), findsOneWidget);
+      expect(find.text('CR 1/4 · AC 13 · 11 HP · 40 ft.'), findsOneWidget);
       expect(find.text('Giant Eagle'), findsOneWidget);
 
       await tester.tap(find.text('Wolf'));
@@ -144,7 +144,7 @@ void main() {
       expect(find.text('Hit points: 11 (2d8+2)', findRichText: true), findsOneWidget);
       expect(find.text('Skills: Percepción +3, Sigilo +4', findRichText: true), findsOneWidget);
       expect(find.text('Pack Tactics'), findsOneWidget);
-      expect(find.text('DC 11 Fuerza'), findsOneWidget);
+      expect(find.text('DC 11 Strength'), findsOneWidget);
     });
 
     testWidgets('the actions roll the attack and the damage', (tester) async {

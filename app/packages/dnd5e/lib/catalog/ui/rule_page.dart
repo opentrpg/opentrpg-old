@@ -27,7 +27,10 @@ class RulePage extends ConsumerWidget {
             Align(alignment: Alignment.centerLeft, child: SourceChip(r.source)),
             if (r.category.isNotEmpty || r.tags.isNotEmpty)
               Text(
-                [if (r.category.isNotEmpty) ruleCategoryLabel(r.category), ...r.tags].join(' · '),
+                [
+                  if (r.category.isNotEmpty) ruleCategoryLabel(context.l5e, r.category),
+                  ...r.tags,
+                ].join(' · '),
                 key: const Key('rule-meta'),
                 style: Theme.of(context).textTheme.titleSmall,
               ),

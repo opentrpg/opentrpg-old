@@ -42,7 +42,7 @@ class CompendiumSpellsTab extends ConsumerWidget {
               items: [
                 DropdownMenuItem<int?>(value: null, child: Text(l.catalogAllMasculine)),
                 for (var level = 0; level <= 9; level++)
-                  DropdownMenuItem<int?>(value: level, child: Text(spellLevelLabel(level))),
+                  DropdownMenuItem<int?>(value: level, child: Text(spellLevelLabel(l, level))),
               ],
               onChanged: filtersController.setLevel,
             ),
@@ -90,11 +90,11 @@ class CompendiumSpellsTab extends ConsumerWidget {
               title: NameWithSource(spell.name, spell.source),
               subtitle: Text(
                 [
-                  spellLevelLabel(spell.level),
+                  spellLevelLabel(l, spell.level),
                   if (spell.school case final school?) schoolLabel(school),
                   if (spell.concentration) l.catalogSpellConcentration,
                   if (spell.ritual) l.catalogSpellRitual,
-                  for (final e in spell.expandedBy) e.label,
+                  for (final e in spell.expandedBy) e.label(l),
                 ].join(' · '),
               ),
               trailing: const Icon(Icons.chevron_right),

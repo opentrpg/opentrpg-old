@@ -38,7 +38,7 @@ class RaceStep extends ConsumerWidget {
               title: race.displayName,
               lines: [
                 if (race.speed != null) l.wizardRaceSpeed(race.speed!),
-                if (race.abilityBonuses.isNotEmpty) bonusesText(race.abilityBonuses),
+                if (race.abilityBonuses.isNotEmpty) bonusesText(l, race.abilityBonuses),
               ],
               onTap: () => controller.selectRace(race.index),
               infoKey: Key('detail-race-${race.index}'),
@@ -70,7 +70,7 @@ class RaceStep extends ConsumerWidget {
                     key: Key('subrace-${sub.index}'),
                     selected: sub.index == state.subraceIndex,
                     title: sub.displayName,
-                    lines: [if (sub.abilityBonuses.isNotEmpty) bonusesText(sub.abilityBonuses)],
+                    lines: [if (sub.abilityBonuses.isNotEmpty) bonusesText(l, sub.abilityBonuses)],
                     onTap: () => controller.selectSubrace(sub.index),
                     infoKey: Key('detail-subrace-${sub.index}'),
                     onInfo: () =>

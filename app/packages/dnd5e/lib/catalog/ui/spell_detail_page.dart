@@ -44,7 +44,7 @@ class SpellDetailPage extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     [
-                      spellLevelLabel(s.level),
+                      spellLevelLabel(l, s.level),
                       if (s.school case final school?) schoolLabel(school),
                     ].join(' · '),
                     key: const Key('spell-subtitle'),
@@ -71,7 +71,7 @@ class SpellDetailPage extends ConsumerWidget {
               ),
               (l.catalogRange, s.range == null ? null : spellMeasureLabel(s.range!)),
               (l.catalogSpellDuration, s.duration == null ? null : spellMeasureLabel(s.duration!)),
-              (l.catalogSpellSave, s.dcAbility == null ? null : abilityLabel(s.dcAbility!)),
+              (l.catalogSpellSave, s.dcAbility == null ? null : abilityLabel(l, s.dcAbility!)),
               (
                 l.catalogSpellAttackType,
                 s.attackType == null
@@ -111,7 +111,7 @@ class SpellDetailPage extends ConsumerWidget {
                 key: Key('spell-expanded-${e.subclassIndex}'),
                 padding: const EdgeInsets.symmetric(vertical: 3),
                 child: Text(
-                  '${e.label} (${titleFromIndex(e.classIndex)})',
+                  '${e.label(l)} (${titleFromIndex(e.classIndex)})',
                   style: Theme.of(context).textTheme.bodyMedium
                       ?.copyWith(fontWeight: FontWeight.w600),
                 ),

@@ -17,8 +17,8 @@ class ClassSpellcastingFacts extends StatelessWidget {
       key: const Key('class-spellcasting'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        FactRow(l.catalogClassProgression, spellProgressionLabel(spellcasting.progression)),
-        FactRow(l.catalogSpells, spellPreparationLabel(spellcasting.preparation)),
+        FactRow(l.catalogClassProgression, spellProgressionLabel(l, spellcasting.progression)),
+        FactRow(l.catalogSpells, spellPreparationLabel(l, spellcasting.preparation)),
         FactRow(l.catalogClassRituals, spellcasting.ritual ? l.catalogYes : l.catalogNo),
         if (spellcasting.maxSpellLevel.isNotEmpty)
           FactRow(
@@ -62,7 +62,7 @@ class ClassMulticlassingFacts extends StatelessWidget {
           l.catalogClassRequirements,
           m.prerequisites.isEmpty
               ? l.catalogClassNone
-              : [for (final e in m.prerequisites.entries) '${abilityLabel(e.key)} ${e.value}']
+              : [for (final e in m.prerequisites.entries) '${abilityLabel(l, e.key)} ${e.value}']
                     .join(', '),
         ),
         FactRow(
@@ -92,8 +92,8 @@ class ClassResourceEntry extends StatelessWidget {
       title: Text(resource.name),
       subtitle: Text(
         [
-          byTable ? l.catalogClassMaxByTable : l.catalogClassMax(resourceMaxLabel(resource.max)),
-          l.catalogClassRecharge(rechargeLabel(resource.recharge)),
+          byTable ? l.catalogClassMaxByTable : l.catalogClassMax(resourceMaxLabel(l, resource.max)),
+          l.catalogClassRecharge(rechargeLabel(l, resource.recharge)),
         ].join(' · '),
       ),
     );

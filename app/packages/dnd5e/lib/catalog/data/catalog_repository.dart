@@ -6,7 +6,6 @@ import 'package:opentrpg_core/core/network/api_client.dart';
 import 'beast_models.dart';
 import 'models.dart';
 
-/// Catalog endpoints under `/api/v1/systems/dnd5e/catalog`.
 class CatalogRepository {
   CatalogRepository(this._client);
 
@@ -14,11 +13,8 @@ class CatalogRepository {
 
   static const _base = '/api/v1/systems/dnd5e/catalog';
 
-  /// Root of every cached catalog answer (see `staleSinceProvider`).
   static const rootPath = _base;
 
-  /// [campaignId] asks for the catalog of that campaign (the base pack, the
-  /// packs it enables and its homebrew); without it, the global catalog.
   Future<List<T>> _list<T>(
     String path,
     T Function(Map<String, dynamic>) parse, {
@@ -44,7 +40,6 @@ class CatalogRepository {
   ) async {
     final result = await _client.getCached(
       '$_base/$path',
-      // Unset and blank filters are not sent.
       query: {
         for (final e in query.entries)
           if (e.value != null && e.value != '') e.key: e.value,
@@ -54,8 +49,6 @@ class CatalogRepository {
     return result.data;
   }
 
-  /// "srd" first, then every imported content pack; with [campaignId] each
-  /// one says whether the campaign enables it.
   Future<List<CatalogSource>> sources({String? campaignId}) =>
       _list('sources', CatalogSource.fromJson, campaignId: campaignId);
 
@@ -73,7 +66,6 @@ class CatalogRepository {
   Future<RaceDetail> raceDetail(String index) =>
       _one('races/${Uri.encodeComponent(index)}', RaceDetail.fromJson);
 
-  /// [classIndex] is sent as the `class` query parameter.
   Future<Page<SpellSummary>> spells({
     String? search,
     int? level,
@@ -101,8 +93,6 @@ class CatalogRepository {
   Future<SpellDetail> spellDetail(String index) =>
       _one('spells/${Uri.encodeComponent(index)}', SpellDetail.fromJson);
 
-  /// [alsoIndexes]: catalog indexes found along with the [search] text (the
-  /// glossary matches of a search in Spanish).
   Future<Page<ItemSummary>> items({
     String? search,
     List<String> alsoIndexes = const [],
@@ -126,9 +116,6 @@ class CatalogRepository {
   Future<ItemDetail> itemDetail(String id) =>
       _one('items/${Uri.encodeComponent(id)}', ItemDetail.fromJson);
 
-  /// Creatures ordered by challenge rating: [fly]/[swim] false leave out the
-  /// ones with that speed (wild shape limits), true keep only those; [type]
-  /// keeps one creature type ("beast" for wild shapes and companions).
   Future<List<BeastSummary>> beasts({
     double? maxCr,
     bool? fly,
@@ -158,8 +145,6 @@ class CatalogRepository {
   Future<List<Condition>> conditions({String? campaignId}) =>
       _list('conditions', Condition.fromJson, campaignId: campaignId);
 
-  /// Rules documents of the content packs ordered by title (empty with the
-  /// SRD only); [search] matches the title and [category] keeps one category.
   Future<List<RuleSummary>> rules({String? search, String? category, String? campaignId}) => _list(
     'rules',
     RuleSummary.fromJson,
@@ -169,8 +154,6 @@ class CatalogRepository {
 
   Future<Rule> rule(String index) => _one('rules/${Uri.encodeComponent(index)}', Rule.fromJson);
 
-  /// A vocabulary of the catalog ([ReferenceKinds]): the SRD entries and those
-  /// of the content packs.
   Future<List<ReferenceEntry>> reference(String kind, {String? campaignId}) => _list(
     'reference/${Uri.encodeComponent(kind)}',
     ReferenceEntry.fromJson,
@@ -189,12 +172,9 @@ class CatalogRepository {
         parse: parseObject(EquipmentCategory.fromJson),
       )).data;
 
-  /// Trinket table of the content packs, ordered by roll (empty with the SRD only).
   Future<List<Trinket>> trinkets({String? campaignId}) =>
       _list('trinkets', Trinket.fromJson, campaignId: campaignId);
 
-  /// Roll tables of the content packs (empty with the SRD only); [subclass]
-  /// keeps only the tables of that subclass.
   Future<List<RollTable>> rollTables({String? subclass, String? campaignId}) => _list(
     'roll-tables',
     RollTable.fromJson,

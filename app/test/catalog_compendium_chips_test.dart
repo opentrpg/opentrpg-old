@@ -15,8 +15,8 @@ void main() {
 
       expect(find.text('Fireball'), findsOneWidget);
       expect(find.text('Magic Missile'), findsOneWidget);
-      expect(find.text('Nivel 3 · Evocación'), findsOneWidget);
-      expect(find.text('Truco · Evocación'), findsOneWidget);
+      expect(find.text('Level 3 · Evocación'), findsOneWidget);
+      expect(find.text('Cantrip · Evocación'), findsOneWidget);
     });
     testWidgets('a pack spell shows the chip with the pack name', (tester) async {
       final repository = repositoryCatalog(

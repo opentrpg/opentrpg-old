@@ -51,7 +51,7 @@ class BeastStatblock extends StatelessWidget {
         ),
       ],
       if (!inSheet || b.speeds.keys.any((mode) => mode != 'walk'))
-        FactRow(l.catalogSpeed, formatBeastSpeeds(b.speeds)),
+        FactRow(l.catalogSpeed, formatBeastSpeeds(l, b.speeds)),
       const SizedBox(height: 8),
       BeastAbilityRow(abilities: b.abilities),
       const SizedBox(height: 8),
@@ -60,7 +60,7 @@ class BeastStatblock extends StatelessWidget {
           l.catalogSavingThrows,
           [
             for (final e in b.savingThrows.entries)
-              '${abilityLabel(e.key)} ${signedNumber(e.value)}',
+              '${abilityLabel(l, e.key)} ${signedNumber(e.value)}',
           ].join(', '),
         ),
       if (b.skills.isNotEmpty)
@@ -92,7 +92,7 @@ class BeastStatblock extends StatelessWidget {
             title: t.name,
             subtitle: t.save == null
                 ? null
-                : l.catalogBeastSaveDc(t.save!.dc, abilityLabel(t.save!.ability)),
+                : l.catalogBeastSaveDc(t.save!.dc, abilityLabel(l, t.save!.ability)),
             description: [t.description],
           ),
       ],

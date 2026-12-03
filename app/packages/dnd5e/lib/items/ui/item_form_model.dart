@@ -55,7 +55,7 @@ class ItemFormModel {
       description = TextEditingController(text: d.description.join('\n')),
       effects = TextEditingController(text: d.effects.join('\n')),
       category = itemCategories.containsKey(d.category) ? d.category : 'Other',
-      rarity = itemRarities.containsKey(d.rarity) ? d.rarity : null,
+      rarity = itemRarities.contains(d.rarity) ? d.rarity : null,
       attunement = d.requiresAttunement,
       addDex = d.addDexModifier,
       stealth = d.stealthDisadvantage,

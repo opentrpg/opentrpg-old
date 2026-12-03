@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 import 'package:opentrpg_core/features/items/domain/items_format.dart';
 
+import '../../catalog/domain/catalog_format.dart' show rarityLabel;
 import '../../i18n/glossary.dart' show goldCoinLabel;
 import '../../l10n/dnd5e_l10n.dart';
 import '../dnd5e_item.dart';
@@ -61,8 +62,8 @@ List<Widget> itemFormBasicsFields(
         ),
         items: [
           DropdownMenuItem<String?>(value: null, child: Text(l.itemFormNoRarity)),
-          for (final e in itemRarities.entries)
-            DropdownMenuItem<String?>(value: e.key, child: Text(e.value)),
+          for (final r in itemRarities)
+            DropdownMenuItem<String?>(value: r, child: Text(rarityLabel(l, r))),
         ],
         onChanged: (value) => update(() => model.rarity = value),
       ),

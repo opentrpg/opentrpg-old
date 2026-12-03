@@ -102,7 +102,7 @@ class LevelUpAsiPanel extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(
                   children: [
-                    Expanded(child: Text(abilityLabel(ability))),
+                    Expanded(child: Text(abilityLabel(l, ability))),
                     ArrowText(
                       points > 0 ? '$score → ${score + points}' : '$score',
                       key: Key('levelup-asi-score-$ability'),

@@ -9,6 +9,7 @@ import 'package:opentrpg_core/features/characters/data/characters_controller.dar
 import '../../catalog/domain/catalog_format.dart';
 import '../../catalog/ui/catalog_detail_links.dart';
 import '../../i18n/glossary.dart' show schoolLabel;
+import '../../l10n/dnd5e_l10n.dart';
 import '../domain/class_theme.dart' show classLabelOf;
 import '../../ui/action_type.dart';
 import '../../ui/spell_category.dart';
@@ -324,7 +325,7 @@ class _ClassSectionState extends State<_ClassSection> {
             for (final l in levels)
               FilterChip(
                 key: Key('prepare-level-$key-$l'),
-                label: Text(spellLevelLabel(l)),
+                label: Text(spellLevelLabel(context.l5e, l)),
                 selected: _level == l,
                 onSelected: (on) => setState(() => _level = on ? l : null),
                 visualDensity: VisualDensity.compact,
@@ -396,7 +397,7 @@ class _PrepareSpellRow extends StatelessWidget {
       subtitle: CastingTimeSubtitle(
         castingTime: s.castingTime,
         text: [
-          spellLevelLabel(s.level),
+          spellLevelLabel(context.l5e, s.level),
           if (s.school case final school?) schoolLabel(school),
           if (s.concentration) 'Concentración',
           if (s.ritual) 'Ritual',

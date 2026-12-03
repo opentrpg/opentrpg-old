@@ -3,6 +3,7 @@ import 'package:opentrpg_core/features/items/data/models.dart' show ItemOverride
 import 'package:opentrpg_core/features/items/domain/items_format.dart';
 
 import '../../catalog/domain/item_modifier_format.dart';
+import '../../catalog/domain/legacy_l10n.dart';
 import '../../items/dnd5e_item.dart';
 import '../../items/money_format.dart';
 import '../models.dart';
@@ -159,7 +160,7 @@ ItemChangeDetail _itemDetail(Map<String, dynamic> payload, Map<String, dynamic>?
     quantity: _int(payload['quantity']) ?? 1,
     custom: payload['templateId'] == null || !overrides.isEmpty,
     lines: lines,
-    modifiers: [for (final m in modifiers) describeItemModifier(m)],
+    modifiers: [for (final m in modifiers) describeItemModifier(legacySpanishL10n, m)],
   );
 }
 

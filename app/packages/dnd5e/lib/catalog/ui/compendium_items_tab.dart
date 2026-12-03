@@ -82,7 +82,7 @@ class CompendiumItemsTab extends ConsumerWidget {
                 facts: [
                   itemCategoryLabel(item.category),
                   if (item.costCp != null) formatCostCp(item.costCp),
-                  if (item.rarity != null) rarityLabel(item.rarity),
+                  if (item.rarity != null) rarityLabel(l, item.rarity),
                 ],
               ),
               trailing: const Icon(Icons.chevron_right),

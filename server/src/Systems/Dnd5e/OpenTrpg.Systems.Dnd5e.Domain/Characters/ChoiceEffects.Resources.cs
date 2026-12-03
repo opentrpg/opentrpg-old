@@ -79,6 +79,15 @@ public sealed partial record ChoiceEffects
             .ToList();
     }
 
+    public static IReadOnlyList<TriggerEffect> FeatureTriggers(Dnd5eCharacter character, IEnumerable<FeatureDefinition> features)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(features);
+        return ReachedFeatures(character, features)
+            .SelectMany(f => f.Triggers.Select(t => new TriggerEffect(Label(f.Name, f.Level), f.ClassIndex, t)))
+            .ToList();
+    }
+
     public static IReadOnlyList<GrantEffect> SubclassLevelGrants(Dnd5eCharacter character, IEnumerable<SubclassLevel> levels, Func<string, string?> subclassName)
     {
         ArgumentNullException.ThrowIfNull(character);

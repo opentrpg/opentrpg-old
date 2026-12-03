@@ -136,6 +136,8 @@ internal sealed class PackTraitJson
 
     public PackResourceJson? Resource { get; set; }
 
+    public List<PackTriggerJson?>? Triggers { get; set; }
+
     [JsonIgnore]
     public bool IsReference { get; set; }
 

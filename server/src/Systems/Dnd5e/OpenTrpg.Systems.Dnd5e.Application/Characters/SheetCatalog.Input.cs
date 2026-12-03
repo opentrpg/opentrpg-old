@@ -35,6 +35,13 @@ public sealed partial class SheetCatalog
         }
     }
 
+    private IEnumerable<TriggerEffect> TraitTriggers(Dnd5eCharacter character) =>
+        _traitResources
+            .Where(t => (character.RaceIndex is { } race && t.RaceIndexes.Contains(race, StringComparer.Ordinal))
+                || (character.SubraceIndex is { } subrace && t.SubraceIndexes.Contains(subrace, StringComparer.Ordinal)))
+            .OrderBy(t => t.Index, StringComparer.Ordinal)
+            .SelectMany(t => t.Triggers.Select(rule => new TriggerEffect(t.Name, null, rule)));
+
     public SheetInput InputFor(Dnd5eCharacter character, EquippedGear gear)
     {
         var classes = character.Classes
@@ -51,6 +58,7 @@ public sealed partial class SheetCatalog
             .Concat(ChoiceEffects.EnhancementResources(character, Option))
             .ToList();
         var featureModifiers = ChoiceEffects.FeatureModifiers(character, _featureResources);
+        var triggers = ChoiceEffects.FeatureTriggers(character, _featureResources).Concat(TraitTriggers(character)).ToList();
         var subclassGrants = ChoiceEffects.SubclassLevelGrants(character, _subclassLevels, i => Subclass(i)?.Name);
 
         var subclassCasting = new List<GrantedSpellcasting>();
@@ -75,7 +83,7 @@ public sealed partial class SheetCatalog
                 _grantedSpellNames.GetValueOrDefault));
         }
 
-        if (featureResources.Count > 0 || featureModifiers.Count > 0 || subclassGrants.Count > 0 || subclassCasting.Count > 0)
+        if (featureResources.Count > 0 || featureModifiers.Count > 0 || subclassGrants.Count > 0 || subclassCasting.Count > 0 || triggers.Count > 0)
         {
             var current = choices ?? ChoiceEffects.None;
             choices = current with
@@ -84,6 +92,7 @@ public sealed partial class SheetCatalog
                 Modifiers = [.. current.Modifiers, .. featureModifiers],
                 Grants = [.. current.Grants, .. subclassGrants],
                 GrantedSpellcasting = [.. current.GrantedSpellcasting, .. subclassCasting],
+                Triggers = [.. current.Triggers, .. triggers],
             };
         }
 

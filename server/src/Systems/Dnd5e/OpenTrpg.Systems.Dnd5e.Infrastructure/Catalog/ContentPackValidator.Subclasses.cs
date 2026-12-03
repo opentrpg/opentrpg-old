@@ -184,6 +184,7 @@ internal sealed partial class ContentPackValidator
                 CompanionJson = featureCompanion,
                 EntityJson = featureEntity,
                 ModifiersJson = featureModifiers is null or "[]" ? null : featureModifiers,
+                TriggersJson = Triggers($"{featurePath}.triggers", feature.Triggers),
                 ItemEnhancementJson = featureEnhancement,
                 ProvenanceJson = Provenance(featurePath, feature.Provenance),
                 Source = _id,

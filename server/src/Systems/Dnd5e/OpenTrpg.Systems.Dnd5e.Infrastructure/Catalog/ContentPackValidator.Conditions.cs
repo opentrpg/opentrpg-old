@@ -11,6 +11,7 @@ internal enum ConditionUse
     Sheet,
     Attack,
     Spell,
+    Trigger,
 }
 
 internal sealed partial class ContentPackValidator
@@ -66,6 +67,7 @@ internal sealed partial class ContentPackValidator
         ConditionScope.Sheet => true,
         ConditionScope.Attack => use == ConditionUse.Attack,
         ConditionScope.Spell => use == ConditionUse.Spell,
+        ConditionScope.TargetRoll => use == ConditionUse.Trigger,
         _ => false,
     };
 

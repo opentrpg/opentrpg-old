@@ -148,6 +148,12 @@ public sealed record CharacterSheet
 
     public int AttacksPerAction { get; init; } = 1;
 
+    public string? AttacksPerActionSource { get; init; }
+
+    public IReadOnlyList<SenseValue> Senses { get; init; } = [];
+
+    public IReadOnlyList<SheetTrigger> Triggers { get; init; } = [];
+
     public string? HitDiceRecoverySource { get; init; }
 
     public IReadOnlyDictionary<string, int> AbilityModifiers => Abilities.ToDictionary(a => a.Key, a => a.Value.Modifier);

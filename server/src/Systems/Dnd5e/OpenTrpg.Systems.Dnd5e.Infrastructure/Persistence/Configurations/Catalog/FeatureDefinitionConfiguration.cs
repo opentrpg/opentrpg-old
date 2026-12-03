@@ -29,6 +29,7 @@ internal sealed class FeatureDefinitionConfiguration : IEntityTypeConfiguration<
         builder.Ignore(x => x.Resource);
         builder.Ignore(x => x.Companion);
         builder.Ignore(x => x.Entity);
+        builder.Ignore(x => x.Triggers);
         builder.Ignore(x => x.ItemEnhancement);
         builder.Ignore(x => x.Modifiers);
     }

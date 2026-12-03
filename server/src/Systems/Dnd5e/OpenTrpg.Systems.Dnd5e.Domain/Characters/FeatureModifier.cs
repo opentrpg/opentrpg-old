@@ -55,6 +55,8 @@ public sealed record GrantEffect(string Label, string Source, OptionGrants Grant
     public IReadOnlyList<string> RemovedSavingThrows { get; init; } = [];
 }
 
+public sealed record TriggerEffect(string Label, string? ClassIndex, TriggerRule Rule);
+
 public sealed record GrantedSpellcasting(string Key, string Name, string Ability);
 
 public sealed record ChosenResistance(string Label, string DamageType);

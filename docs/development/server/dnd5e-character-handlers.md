@@ -71,7 +71,7 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   inside modifiers) and applies `EntityMerge.Apply`; only the detail sheet, the combat summary and the party
   member use the merged sheet, every other caller keeps the plain one. `EntityCombat` adds the stat block
   attacks (pilot proficiency plus the stored or best ability of `attackAbility.choose`) and the control labels.
-- Attacks per action: `control.attacks`, else `CharacterSheet.AttacksPerAction` (1 until a modifier sets it).
+- Attacks per action: `control.attacks`, else `CharacterSheet.AttacksPerAction` (the highest `AttacksPerAction` modifier, default 1).
 - Condition atoms `entity`, `entityKind` and `seatRole` read `SheetInput.Occupancy`, filled from the occupant
   row in every sheet calculation.
 - A vehicle (`CharacterEntity`, kind `Vehicle`) is built once by its owner; any campaign character may take a

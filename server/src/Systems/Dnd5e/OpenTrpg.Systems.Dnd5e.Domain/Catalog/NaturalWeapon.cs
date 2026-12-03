@@ -20,6 +20,8 @@ public sealed record NaturalWeapon(string Name, string? Damage, string DamageTyp
 
     public GrantUses? Uses { get; init; }
 
+    public Condition? Condition { get; init; }
+
     public string? DamageAt(Formulas.IFormulaVariables variables) =>
         DamageByLevel?.At(variables, ScaleVariables.CharacterLevel)?.Value ?? Damage;
 }

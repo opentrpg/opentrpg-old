@@ -155,6 +155,7 @@ internal sealed partial class ContentPackValidator
                 PrerequisitesText = feat.PrerequisitesText,
                 Prerequisites = feat.Prerequisites,
                 Modifiers = feat.Modifiers,
+                Triggers = feat.Triggers,
                 AbilityIncrease = feat.AbilityIncrease,
                 Grants = feat.Grants,
                 Resource = feat.Resource,

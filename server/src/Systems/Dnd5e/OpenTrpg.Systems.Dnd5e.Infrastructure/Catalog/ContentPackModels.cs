@@ -120,6 +120,8 @@ internal sealed class PackSharedTraitJson
 
     public PackResourceJson? Resource { get; set; }
 
+    public List<PackTriggerJson?>? Triggers { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

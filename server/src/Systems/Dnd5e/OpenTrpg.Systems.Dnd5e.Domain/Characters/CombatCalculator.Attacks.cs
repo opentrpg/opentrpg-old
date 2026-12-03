@@ -61,7 +61,7 @@ public static partial class CombatCalculator
                 attacks.Add(WeaponAttack(weapon));
             }
 
-            foreach (var natural in _sheet.NaturalWeapons)
+            foreach (var natural in _sheet.NaturalWeapons.Where(n => ConditionEvaluator.Holds(n.Weapon.Condition, _sheet.Conditions)))
             {
                 attacks.Add(NaturalAttack(natural));
             }

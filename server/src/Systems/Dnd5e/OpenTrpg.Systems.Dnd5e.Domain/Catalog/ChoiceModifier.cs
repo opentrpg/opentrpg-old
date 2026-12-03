@@ -56,6 +56,12 @@ public static class ModifierTargets
 
     public static IReadOnlyList<string> PowerAttack { get; } = [Heavy, Ranged];
 
+    public static IReadOnlyList<string> Senses { get; } = ["blindsight", "darkvision", "tremorsense", "truesight"];
+
+    public const int MaxSenseFeet = 1000;
+
+    public const int MaxAttacksPerAction = 10;
+
     public static string SpeedLabel(string target) => target switch
     {
         Swim => "nado",

@@ -19,6 +19,8 @@ internal sealed class PackNaturalWeaponJson
     public int? Reach { get; set; }
 
     public PackUsesJson? Uses { get; set; }
+
+    public JsonElement? Condition { get; set; }
 }
 
 internal sealed class PackGrantedSpellJson

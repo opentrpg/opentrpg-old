@@ -9,7 +9,7 @@ internal sealed partial class ContentPackValidator
     private (SortedDictionary<string, int> Entries, string? Scale)? ModifierTable(string path, JsonElement value, ItemModifierKind kind)
     {
         if (kind is ItemModifierKind.AbilityBonus or ItemModifierKind.AbilitySet or ItemModifierKind.AbilityMax
-            or ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts)
+            or ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts or ItemModifierKind.DamageResistance)
         {
             AddError(path, Strings.PackModifierTableNotAllowed);
             return null;

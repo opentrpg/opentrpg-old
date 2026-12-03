@@ -31,8 +31,15 @@ public static partial class StandalonePackSchema
                     return SingleOrList(converter.GetType().GetGenericArguments()[0]);
                 }
 
+                if (context.PropertyInfo is { Name: "when" } when && when.DeclaringType == typeof(PackTriggerJson))
+                {
+                    definitions.TryAdd(ConditionKey, Domain.Catalog.ConditionText.Schema());
+                    return new JsonObject { ["$ref"] = $"{DefsPrefix}{ConditionKey}" };
+                }
+
                 if (context.PropertyInfo is { Name: "condition" } property
-                    && (property.DeclaringType == typeof(PackChoiceModifierJson) || property.DeclaringType == typeof(PackPanelStateModifierJson)))
+                    && (property.DeclaringType == typeof(PackChoiceModifierJson) || property.DeclaringType == typeof(PackPanelStateModifierJson)
+                        || property.DeclaringType == typeof(PackNaturalWeaponJson)))
                 {
                     definitions.TryAdd(ConditionKey, Domain.Catalog.ConditionText.Schema());
                     return new JsonObject { ["anyOf"] = new JsonArray(new JsonObject { ["$ref"] = $"{DefsPrefix}{ConditionKey}" }, new JsonObject { ["type"] = "null" }) };
@@ -135,6 +142,7 @@ public static partial class StandalonePackSchema
                 ["name"] = Text(),
                 ["description"] = new JsonObject { ["type"] = "array", ["items"] = Text() },
                 ["resource"] = Ref(typeof(PackResourceJson)),
+                ["triggers"] = new JsonObject { ["type"] = "array", ["items"] = Ref(typeof(PackTriggerJson)) },
                 ["provenance"] = Ref(typeof(PackProvenanceJson)),
             }));
             return Ref(type.Type);

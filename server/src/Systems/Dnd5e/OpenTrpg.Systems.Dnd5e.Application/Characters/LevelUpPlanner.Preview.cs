@@ -56,6 +56,9 @@ public sealed partial class LevelUpPlanner
                 : Strings.CharPreviewPowerAttackHeavy, null),
             ItemModifierKind.MartialArts => ("attacks", Strings.CharPreviewMartialArts, null),
             ItemModifierKind.SpellSaveAutoFail => (null, Strings.CharPreviewSpellSaveAutoFail, null),
+            ItemModifierKind.DamageResistance => (null, string.Format(Strings.CharPreviewDamageResistance, target), null),
+            ItemModifierKind.Sense when target is not null => (SheetCalculator.SenseKey(target), string.Format(Strings.CharPreviewSense, target), null),
+            ItemModifierKind.AttacksPerAction => ("attacksPerAction", Strings.CharPreviewAttacksPerAction, sheet.AttacksPerAction),
             _ => (null, modifier.Kind.ToString(), null),
         };
 
@@ -66,7 +69,8 @@ public sealed partial class LevelUpPlanner
             : modifier.Value;
         var additive = modifier.Kind is not (ItemModifierKind.ArmorClassFormula or ItemModifierKind.CriticalRange or ItemModifierKind.AbilityMax
             or ItemModifierKind.Speed or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery
-            or ItemModifierKind.PowerAttack or ItemModifierKind.MartialArts or ItemModifierKind.SpellSaveAutoFail);
+            or ItemModifierKind.PowerAttack or ItemModifierKind.MartialArts or ItemModifierKind.SpellSaveAutoFail
+            or ItemModifierKind.DamageResistance or ItemModifierKind.Sense or ItemModifierKind.AttacksPerAction);
         var holds = ConditionEvaluator.Holds(modifier.Condition, sheet.Conditions);
         return new EffectPreviewDto(
             BreakdownSources.Feature,

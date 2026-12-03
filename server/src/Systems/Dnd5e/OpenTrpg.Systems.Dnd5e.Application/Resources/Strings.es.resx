@@ -1674,4 +1674,13 @@
   <data name="CharChoiceOutsideLinked" xml:space="preserve">
     <value>«{0}» no se ofrece bajo la respuesta de la elección de la que depende «{1}».</value>
   </data>
+  <data name="CharPreviewDamageResistance" xml:space="preserve">
+    <value>Resistencia a {0}</value>
+  </data>
+  <data name="CharPreviewSense" xml:space="preserve">
+    <value>Sentido: {0}</value>
+  </data>
+  <data name="CharPreviewAttacksPerAction" xml:space="preserve">
+    <value>Ataques por acción de Atacar</value>
+  </data>
 </root>

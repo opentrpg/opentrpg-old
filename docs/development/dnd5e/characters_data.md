@@ -9,6 +9,9 @@
   (`CharacterSheetDto`, `CombatSummaryDto`, `ResistanceDto`, `DefenseDto`...). The client never
   recomputes the sheet; `breakdowns` explain how each value was obtained (`ability.dex`,
   `save.wis`, `skill.stealth`, `armorClass`, `spellSaveDc.<class>`...).
+- `CharacterSheet` also reads `senses` (`SheetSense`: value and breakdown), `attacksPerAction` (+ source),
+  `triggers` (`SheetTrigger`) and resistances with their `source`/`label`; the sheet tab does not show
+  senses or attacks per action yet.
 - `Dnd5eCharacter.fromDetail` reads `CharacterDetail.raw` once per detail (an `Expando` cache).
   `dnd5eCharacterFromJson` holds the field-by-field parsing so the class stays small.
 - Enums keep the API value (`apiValue`) and nothing else; their labels are `labelOf(l)`

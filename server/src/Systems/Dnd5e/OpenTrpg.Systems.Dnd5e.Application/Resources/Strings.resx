@@ -1674,4 +1674,13 @@
   <data name="CharChoiceOutsideLinked" xml:space="preserve">
     <value>«{0}» is not offered under the answer of the choice that «{1}» depends on.</value>
   </data>
+  <data name="CharPreviewDamageResistance" xml:space="preserve">
+    <value>Resistance to {0}</value>
+  </data>
+  <data name="CharPreviewSense" xml:space="preserve">
+    <value>Sense: {0}</value>
+  </data>
+  <data name="CharPreviewAttacksPerAction" xml:space="preserve">
+    <value>Attacks per Attack action</value>
+  </data>
 </root>

@@ -98,13 +98,13 @@ internal sealed partial class CatalogRepository
         indexes.Count == 0 ? [] : await db.Set<FeatureDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<TraitDefinition>> ListTraitResourcesAsync(CancellationToken cancellationToken = default) =>
-        await db.Set<TraitDefinition>().AsNoTracking().Where(x => x.ResourceJson != null).ToListAsync(cancellationToken);
+        await db.Set<TraitDefinition>().AsNoTracking().Where(x => x.ResourceJson != null || x.TriggersJson != null).ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<FeatureDefinition>> ListFeatureEffectsAsync(IReadOnlyCollection<string> classIndexes, IReadOnlyCollection<string> subclassIndexes, CancellationToken cancellationToken = default) =>
         classIndexes.Count == 0 && subclassIndexes.Count == 0
             ? []
             : await db.Set<FeatureDefinition>().AsNoTracking()
                 .Where(x => (x.SubclassIndex != null ? subclassIndexes.Contains(x.SubclassIndex) : classIndexes.Contains(x.ClassIndex))
-                    && (x.ResourceJson != null || x.CompanionJson != null || x.ModifiersJson != null || x.ItemEnhancementJson != null || x.EntityJson != null))
+                    && (x.ResourceJson != null || x.CompanionJson != null || x.ModifiersJson != null || x.ItemEnhancementJson != null || x.EntityJson != null || x.TriggersJson != null))
                 .ToListAsync(cancellationToken);
 }

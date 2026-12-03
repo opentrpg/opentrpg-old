@@ -137,6 +137,12 @@ public sealed partial class CharacterSheetService
         DeathSaveFailuresSource = sheet.DeathSaveFailuresSource,
         RecoversAllHitDice = sheet.RecoversAllHitDice,
         HitDiceRecoverySource = sheet.HitDiceRecoverySource,
+        Senses = sheet.Senses.ToDictionary(s => s.Sense, s => new SenseDto(s.Feet, ValueBreakdownDto.From(sheet.Breakdowns[s.BreakdownKey])), StringComparer.Ordinal),
+        AttacksPerAction = sheet.AttacksPerAction,
+        AttacksPerActionSource = sheet.AttacksPerActionSource,
+        Triggers = [.. sheet.Triggers.Select(t => new SheetTriggerDto(
+            t.Source, t.WhenText, t.NaturalMax, t.Roll.ToString(), t.Against.ToString(),
+            [.. t.Effects.Select(e => new SheetTriggerEffectDto(e.Kind.ToString(), e.Text, e.Dice))]))],
     };
 
     private static DefenseDto Defense(SourcedValue value) => new(value.Value, value.Source, value.Label);

@@ -1335,4 +1335,46 @@
   <data name="SheetLinkedChoiceChangedReason" xml:space="preserve">
     <value>La elección de la que depende cambió y esta opción no está bajo la nueva respuesta.</value>
   </data>
+  <data name="ConditionAtomTargetRoll" xml:space="preserve">
+    <value>Tirada del objetivo</value>
+  </data>
+  <data name="ConditionValueTargetRoll" xml:space="preserve">
+    <value>Debe ser {{ "roll": Save o Attack, "against": Spell, Weapon o Any, "natural": {{ "max": 1 a {0} o {{ "byLevel": {{ "&lt;clave&gt;": 1 a {0} }}, "scale"? }} }} }}.</value>
+  </data>
+  <data name="ConditionTextTargetRoll" xml:space="preserve">
+    <value>el objetivo saca un resultado natural de {0} en {1} {2}</value>
+  </data>
+  <data name="ConditionTextTargetRollRange" xml:space="preserve">
+    <value>1-{0}</value>
+  </data>
+  <data name="ConditionTextTargetRollTable" xml:space="preserve">
+    <value>1 hasta un valor según nivel</value>
+  </data>
+  <data name="ConditionTextRollSave" xml:space="preserve">
+    <value>una tirada de salvación</value>
+  </data>
+  <data name="ConditionTextRollAttack" xml:space="preserve">
+    <value>una tirada de ataque</value>
+  </data>
+  <data name="ConditionTextAgainstSpell" xml:space="preserve">
+    <value>contra tu conjuro</value>
+  </data>
+  <data name="ConditionTextAgainstWeapon" xml:space="preserve">
+    <value>contra tu arma</value>
+  </data>
+  <data name="ConditionTextAgainstAny" xml:space="preserve">
+    <value>contra ti</value>
+  </data>
+  <data name="SheetTriggerAutoFail" xml:space="preserve">
+    <value>La tirada falla automáticamente</value>
+  </data>
+  <data name="SheetTriggerAutoSucceed" xml:space="preserve">
+    <value>La tirada tiene éxito automáticamente</value>
+  </data>
+  <data name="SheetTriggerRepeatDamageDice" xml:space="preserve">
+    <value>Tira otra vez los dados de daño</value>
+  </data>
+  <data name="SheetTriggerExtraDamage" xml:space="preserve">
+    <value>Daño extra: {0}</value>
+  </data>
 </root>

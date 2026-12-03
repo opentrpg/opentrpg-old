@@ -31,6 +31,11 @@
   device locale. `promptNumber` asks for a whole number.
 - Rage, Wild Shape and Reckless Attack are server states of the class panel; the attack rows only
   draw what the server sends (a state's modifiers arrive in the attack bonus, damage and breakdown).
+- Target-roll triggers (`sheet.triggers`, `TriggerChips`): a chip with the server's `whenText` (the
+  source in the tooltip) on every attack row for triggers against `Weapon`/`Any`, and on spell rows
+  with a save for `Save` triggers against `Spell`/`Any`. "Roll dice again" rolls only the dice of the
+  row's damage (`damageDiceOnly`), "Roll extra" rolls the evaluated `dice`; `AutoFail` and
+  `AutoSucceed` are plain text. Nothing is applied: the target's roll is never recorded.
 
 ## Hit points and states
 - `HpStrip`: large tabular figures (" / max" edits the maximum as the `hitPointsMax` override,

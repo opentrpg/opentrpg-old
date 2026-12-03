@@ -384,6 +384,11 @@
                 "label": "Pasajero"
               }
             ]
+          },
+          {
+            "key": "targetRoll",
+            "label": "Tirada del objetivo",
+            "context": "TargetRoll"
           }
         ]
       }
@@ -4359,7 +4364,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -5475,7 +5484,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -8277,7 +8290,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -10024,7 +10041,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -11816,7 +11837,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -13431,7 +13456,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -15046,7 +15075,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -16662,7 +16695,11 @@
           "deathSaveFailuresToDie": 3,
           "deathSaveFailuresSource": null,
           "recoversAllHitDice": false,
-          "hitDiceRecoverySource": null
+          "hitDiceRecoverySource": null,
+          "senses": {},
+          "attacksPerAction": 1,
+          "attacksPerActionSource": null,
+          "triggers": []
         },
         "inventory": {
           "items": [],
@@ -18286,7 +18323,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -19901,7 +19942,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -21516,7 +21561,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -23131,7 +23180,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -24747,7 +24800,11 @@
           "deathSaveFailuresToDie": 3,
           "deathSaveFailuresSource": null,
           "recoversAllHitDice": false,
-          "hitDiceRecoverySource": null
+          "hitDiceRecoverySource": null,
+          "senses": {},
+          "attacksPerAction": 1,
+          "attacksPerActionSource": null,
+          "triggers": []
         },
         "inventory": {
           "items": [],
@@ -26457,7 +26514,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -28124,7 +28185,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -29795,7 +29860,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -31410,7 +31479,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -33149,7 +33222,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -34764,7 +34841,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -36379,7 +36460,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -40248,7 +40333,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -42065,7 +42154,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -44731,7 +44824,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [
@@ -46918,7 +47015,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [
@@ -50634,7 +50735,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [
@@ -53426,7 +53531,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [
@@ -55506,7 +55615,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [
@@ -57586,7 +57699,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [
@@ -59694,7 +59811,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [
@@ -61369,7 +61490,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -62189,7 +62314,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],
@@ -63009,7 +63138,11 @@
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
         "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
+        "hitDiceRecoverySource": null,
+        "senses": {},
+        "attacksPerAction": 1,
+        "attacksPerActionSource": null,
+        "triggers": []
       },
       "inventory": {
         "items": [],

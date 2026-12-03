@@ -24,9 +24,11 @@ public sealed partial record ChoiceEffects
         var choices = character.Choices.Where(c => c.Key != CharacterChoice.HitPointsKey).ToList();
 
         var grants = new List<GrantEffect>();
+        var triggers = new List<TriggerEffect>();
         void AddOption(OptionDefinition option, string? classIndex, string label, string? chosenAbility, string source, string kind, IReadOnlyList<string>? removedSaves = null)
         {
             modifiers.AddRange(option.Modifiers.Select(m => FeatureModifier.From(label, m, classIndex, option.Index)));
+            triggers.AddRange(option.Triggers.Select(t => new TriggerEffect(label, classIndex, t)));
             if (option.Grants is { HasSheetEffects: true } sheetGrants)
             {
                 grants.Add(new GrantEffect(label, source, sheetGrants) { RemovedSavingThrows = removedSaves ?? [] });
@@ -125,6 +127,7 @@ public sealed partial record ChoiceEffects
             Grants = grants,
             ChosenResistances = resistances,
             GrantedSpellcasting = spellcasting,
+            Triggers = triggers,
         };
     }
 }

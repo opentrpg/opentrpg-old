@@ -85,6 +85,8 @@ public static partial class SheetCalculator
             CalculateResources();
             CalculateClassSaveDcs();
             CalculateTraits();
+            CalculateSenses();
+            CalculateTriggers();
             return CreateSheet();
         }
 

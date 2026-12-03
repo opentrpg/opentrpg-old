@@ -1038,4 +1038,19 @@
   <data name="PackOptionParentSelf" xml:space="preserve">
     <value>An option cannot be its own parent.</value>
   </data>
+  <data name="PackTriggersTooMany" xml:space="preserve">
+    <value>At most {0} triggers.</value>
+  </data>
+  <data name="PackTriggerNeedsTargetRoll" xml:space="preserve">
+    <value>A trigger needs exactly one targetRoll, alone or as an entry of a top-level "all" whose other entries are sheet conditions.</value>
+  </data>
+  <data name="PackTriggerEffectsCount" xml:space="preserve">
+    <value>Between {0} and {1} effects.</value>
+  </data>
+  <data name="PackTriggerEffectKindUnknown" xml:space="preserve">
+    <value>Unknown effect: use {0}.</value>
+  </data>
+  <data name="PackTriggerDiceOnlyExtraDamage" xml:space="preserve">
+    <value>Only ExtraDamage takes dice.</value>
+  </data>
 </root>

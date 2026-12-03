@@ -91,6 +91,10 @@ public static partial class SheetCalculator
                 DeathSaveFailuresSource = _deathSaves?.Label,
                 RecoversAllHitDice = _hitDiceRecovery is not null,
                 HitDiceRecoverySource = _hitDiceRecovery?.Label,
+                AttacksPerAction = _attacksPerAction?.Value ?? 1,
+                AttacksPerActionSource = _attacksPerAction?.Label,
+                Senses = _senses,
+                Triggers = _triggers,
             };
         }
     }

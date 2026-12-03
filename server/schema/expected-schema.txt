@@ -122,6 +122,7 @@ CatalogFeatures.ResourceJson text YES
 CatalogFeatures.Source character varying(60) NO
 CatalogFeatures.SubclassIndex character varying(100) YES
 CatalogFeatures.Trigger character varying(160) YES
+CatalogFeatures.TriggersJson text YES
 CatalogHitPointModes.Index character varying(100) NO
 CatalogHitPointModes.Kind character varying(100) NO
 CatalogHitPointModes.LocalizedNamesJson text YES
@@ -197,6 +198,7 @@ CatalogOptions.SetId character varying(100) NO
 CatalogOptions.Source character varying(60) NO
 CatalogOptions.Starter boolean NO
 CatalogOptions.Trigger character varying(160) YES
+CatalogOptions.TriggersJson text YES
 CatalogRaceExtensions.GrantsJson text YES
 CatalogRaceExtensions.HeightWeightJson text YES
 CatalogRaceExtensions.Id character varying(161) NO
@@ -300,6 +302,7 @@ CatalogTraits.RaceIndexes text NO
 CatalogTraits.ResourceJson text YES
 CatalogTraits.Source character varying(60) NO
 CatalogTraits.SubraceIndexes text NO
+CatalogTraits.TriggersJson text YES
 CatalogTrinkets.ItemIndex character varying(100) NO
 CatalogTrinkets.Roll integer NO
 CatalogTrinkets.Source character varying(60) NO

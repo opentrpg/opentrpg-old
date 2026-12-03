@@ -144,7 +144,7 @@ internal sealed partial class ContentPackValidator
 
             var reach = OptionalInt($"{weaponPath}.reach", weapon.Reach, 5, 30);
             var uses = Uses($"{weaponPath}.uses", weapon.Uses);
-            if (name is null)
+            if (!ConditionOf($"{weaponPath}.condition", weapon.Condition, ConditionUse.Sheet, out var condition) || name is null)
             {
                 return;
             }
@@ -177,6 +177,11 @@ internal sealed partial class ContentPackValidator
             if (uses is not null)
             {
                 entry["uses"] = uses;
+            }
+
+            if (condition is not null)
+            {
+                entry["condition"] = condition;
             }
 
             weapons.Add(entry);

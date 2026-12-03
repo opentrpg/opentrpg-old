@@ -122,7 +122,7 @@ internal sealed partial class ContentPackValidator
         switch (element)
         {
             case null or { ValueKind: JsonValueKind.Null or JsonValueKind.Undefined }:
-                if (kind is ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts)
+                if (kind is ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts or ItemModifierKind.DamageResistance)
                 {
                     return true;
                 }
@@ -136,7 +136,8 @@ internal sealed partial class ContentPackValidator
                 var trimmed = text.GetString()?.Trim();
                 if (kind is ItemModifierKind.AbilityBonus or ItemModifierKind.AbilitySet or ItemModifierKind.AbilityMax
                     or ItemModifierKind.ArmorClassFormula or ItemModifierKind.CriticalRange or ItemModifierKind.DeathSaveFailures
-                    or ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts or ItemModifierKind.SpellSaveAutoFail)
+                    or ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts or ItemModifierKind.SpellSaveAutoFail
+                    or ItemModifierKind.DamageResistance or ItemModifierKind.AttacksPerAction)
                 {
                     AddError(path, Strings.PackModifierNoFormulas);
                     return false;

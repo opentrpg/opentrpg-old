@@ -18,6 +18,10 @@ public sealed class TraitDefinition
 
     public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson);
 
+    public string? TriggersJson { get; init; }
+
+    public IReadOnlyList<TriggerRule> Triggers => TriggerRule.ParseList(TriggersJson);
+
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 
     public string? ProvenanceJson { get; init; }

@@ -1038,4 +1038,19 @@
   <data name="PackOptionParentSelf" xml:space="preserve">
     <value>Una opción no puede ser su propio padre.</value>
   </data>
+  <data name="PackTriggersTooMany" xml:space="preserve">
+    <value>Como máximo {0} disparadores.</value>
+  </data>
+  <data name="PackTriggerNeedsTargetRoll" xml:space="preserve">
+    <value>Un disparador necesita exactamente un targetRoll, solo o como entrada de un "all" de primer nivel cuyas otras entradas sean condiciones de hoja.</value>
+  </data>
+  <data name="PackTriggerEffectsCount" xml:space="preserve">
+    <value>Entre {0} y {1} efectos.</value>
+  </data>
+  <data name="PackTriggerEffectKindUnknown" xml:space="preserve">
+    <value>Efecto desconocido: usa {0}.</value>
+  </data>
+  <data name="PackTriggerDiceOnlyExtraDamage" xml:space="preserve">
+    <value>Solo ExtraDamage lleva dados.</value>
+  </data>
 </root>

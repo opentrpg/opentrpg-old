@@ -30,6 +30,10 @@ public sealed class FeatureDefinition
 
     public IReadOnlyList<ChoiceModifier> Modifiers => LevelChoiceJson.ParseModifiers(ModifiersJson);
 
+    public string? TriggersJson { get; init; }
+
+    public IReadOnlyList<TriggerRule> Triggers => TriggerRule.ParseList(TriggersJson);
+
     public string? ItemEnhancementJson { get; init; }
 
     public ItemEnhancementRule? ItemEnhancement => ItemEnhancementRule.Parse(ItemEnhancementJson);

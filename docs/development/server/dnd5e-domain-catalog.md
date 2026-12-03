@@ -44,6 +44,19 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   line (the versatile damage uses the two-handed grip) and stores it in `AttackValue.Conditions` for the panel
   state modifiers. A cantrip DC or attack is computed only when some modifier holds differently for cantrips.
 - Stored modifiers whose condition no longer parses are dropped, never applied unconditionally.
+- `targetRoll` (`ConditionAtoms.TargetRoll.cs`, scope `TargetRoll`) is only valid in a trigger's `when`; its value
+  is read with `TargetRollValue.Of` (roll, against, `natural.max` as a number or a `ScaledTable<int>`).
+- Triggers: `TriggerRule` (when + 1–4 effects) is stored as `TriggersJson` on options, features and traits.
+  `Split` requires exactly one `targetRoll`, alone or as a top-level `all` entry; the other entries are sheet
+  atoms. `ChoiceEffects.Triggers` collects them (options and feats in `Build`, features in `FeatureTriggers`,
+  traits in `SheetCatalog`); `SheetCalculator.CalculateTriggers` keeps those whose sheet entries hold, resolves
+  `natural.max` with the owner's variables (a table below its first key hides the trigger), describes the
+  condition with the resolved number and evaluates `ExtraDamage` dice with the resource vocabulary. Nothing is
+  ever evaluated against a roll.
+- `DamageResistance`, `Sense` and `AttacksPerAction` are resolved after the traits (`SheetCalculator.Run.Senses`):
+  resistances merge into `Resistances` (the first source of a damage type wins), senses and attacks per action
+  take the highest value. Natural weapons may carry a sheet `Condition`; `CombatCalculator` only builds the lines
+  whose condition holds.
 
 ## Level choices and options
 

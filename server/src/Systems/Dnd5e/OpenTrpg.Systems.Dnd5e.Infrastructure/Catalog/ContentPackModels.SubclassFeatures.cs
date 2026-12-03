@@ -88,6 +88,8 @@ internal sealed class PackFeatureJson
 
     public List<PackChoiceModifierJson?>? Modifiers { get; set; }
 
+    public List<PackTriggerJson?>? Triggers { get; set; }
+
     public PackItemEnhancementJson? ItemEnhancement { get; set; }
 
     public PackProvenanceJson? Provenance { get; set; }

@@ -1837,6 +1837,70 @@
             "Pilot",
             "Passenger"
           ]
+        },
+        "targetRoll": {
+          "type": "object",
+          "properties": {
+            "roll": {
+              "enum": [
+                "Save",
+                "Attack"
+              ]
+            },
+            "against": {
+              "enum": [
+                "Spell",
+                "Weapon",
+                "Any"
+              ]
+            },
+            "natural": {
+              "type": "object",
+              "properties": {
+                "max": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 19
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "byLevel": {
+                          "type": "object",
+                          "minProperties": 1,
+                          "maxProperties": 20,
+                          "additionalProperties": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 19
+                          }
+                        },
+                        "scale": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "byLevel"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "max"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "roll",
+            "against",
+            "natural"
+          ],
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -3462,6 +3526,15 @@
             "$ref": "#/$defs/ChoiceModifier"
           }
         },
+        "triggers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          }
+        },
         "grants": {
           "$ref": "#/$defs/Grants"
         },
@@ -3590,6 +3663,15 @@
           ],
           "items": {
             "$ref": "#/$defs/ChoiceModifier"
+          }
+        },
+        "triggers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Trigger"
           }
         },
         "itemEnhancement": {
@@ -4821,6 +4903,16 @@
         },
         "uses": {
           "$ref": "#/$defs/Uses"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false
@@ -4955,6 +5047,15 @@
           ],
           "items": {
             "$ref": "#/$defs/ChoiceModifier"
+          }
+        },
+        "triggers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Trigger"
           }
         },
         "abilityIncrease": {
@@ -6686,6 +6787,15 @@
         "resource": {
           "$ref": "#/$defs/Resource"
         },
+        "triggers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          }
+        },
         "provenance": {
           "$ref": "#/$defs/Provenance"
         }
@@ -7517,6 +7627,12 @@
             "resource": {
               "$ref": "#/$defs/Resource"
             },
+            "triggers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Trigger"
+              }
+            },
             "provenance": {
               "$ref": "#/$defs/Provenance"
             }
@@ -7601,6 +7717,48 @@
           "items": {
             "$ref": "#/$defs/TraitOption"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Trigger": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "when": {
+          "$ref": "#/$defs/Condition"
+        },
+        "effects": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/TriggerEffect"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "TriggerEffect": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dice": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false

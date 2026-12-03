@@ -34,7 +34,7 @@ public static partial class LevelChoiceJson
                 var table = Property(entry, "valueByLevel") is { ValueKind: JsonValueKind.Object } valueTable
                     ? ScaledTable(valueTable, Int, Text(Property(entry, "valueScale")))
                     : null;
-                if (value is null && formula is null && table is null && kind is not (ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts))
+                if (value is null && formula is null && table is null && kind is not (ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts or ItemModifierKind.DamageResistance))
                 {
                     continue;
                 }

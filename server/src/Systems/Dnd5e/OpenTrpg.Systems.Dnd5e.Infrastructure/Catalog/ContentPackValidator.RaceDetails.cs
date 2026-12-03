@@ -113,6 +113,7 @@ internal sealed partial class ContentPackValidator
             var name = RequiredText($"{traitPath}.name", trait.Name, NameMaxLength);
             var description = Paragraphs($"{traitPath}.description", trait.Description);
             var resource = Resource($"{traitPath}.resource", trait.Resource);
+            var traitTriggers = Triggers($"{traitPath}.triggers", trait.Triggers);
             if (index is null)
             {
                 return;
@@ -127,6 +128,7 @@ internal sealed partial class ContentPackValidator
                 RaceIndexes = raceIndex is null ? [] : [raceIndex],
                 SubraceIndexes = subraceIndex is null ? [] : [subraceIndex],
                 ResourceJson = resource,
+                TriggersJson = traitTriggers,
                 ProvenanceJson = Provenance(traitPath, trait.Provenance),
                 Source = _id,
             });

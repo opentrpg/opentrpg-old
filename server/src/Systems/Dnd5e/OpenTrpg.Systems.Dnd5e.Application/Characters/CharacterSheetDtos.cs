@@ -67,7 +67,21 @@ public sealed record CharacterSheetDto(
     public bool RecoversAllHitDice { get; init; }
 
     public string? HitDiceRecoverySource { get; init; }
+
+    public IReadOnlyDictionary<string, SenseDto> Senses { get; init; } = new Dictionary<string, SenseDto>();
+
+    public int AttacksPerAction { get; init; } = 1;
+
+    public string? AttacksPerActionSource { get; init; }
+
+    public IReadOnlyList<SheetTriggerDto> Triggers { get; init; } = [];
 }
+
+public sealed record SenseDto(int Value, ValueBreakdownDto Breakdown);
+
+public sealed record SheetTriggerEffectDto(string Kind, string Text, string? Dice);
+
+public sealed record SheetTriggerDto(string Source, string WhenText, int? NaturalMax, string Roll, string Against, IReadOnlyList<SheetTriggerEffectDto> Effects);
 
 public sealed record DefenseDto(string Type, string Source, string Label);
 

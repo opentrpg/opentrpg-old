@@ -733,7 +733,7 @@ the SRD ones. They are options of the `feats` set and accept the same fields as 
 | `description` | `string[]?` | Paragraphs. |
 | `trigger` | `string?` | One line, ≤ 160: when it activates ("When a creature you can see hits you"). See [requirements and triggers](#requirements-triggers-and-normalization). |
 | `prerequisitesText`, `prerequisites` | | As in [`Option`](#option). |
-| `abilityIncrease`, `modifiers`, `grants`, `resource` | | As in [`Option`](#option). |
+| `abilityIncrease`, `modifiers`, `triggers`, `grants`, `resource` | | As in [`Option`](#option). |
 | `creationOnly` | `bool?` | `true`: only offered in the origin choices when creating the character (`choices.feats` of a race, subrace or background), never at an ability score improvement or with `alsoFrom`. |
 | `repeatable` | `bool?` | `true`: the feat is offered again at each ability score improvement even if the character already has it, and each time it counts separately (its modifiers add up). See [repeatable feats](#repeatable-feats). |
 | `starter` | `bool?` | `true`: starter feat. Only offered in the optional level 1 "Starter feat" choice when the campaign enables starter feats (see below). It implies `creationOnly` (setting `creationOnly: false` with `starter: true` is an error) and does not appear in `choices.feats`. |
@@ -1943,6 +1943,7 @@ if it is chosen, also the "Juramento"; at level 4, the feat appears next to Grap
 | `prerequisitesText` | `string?` | ≤ 2000. Literal text of the prerequisite. |
 | `prerequisites` | `Prerequisites?` | Version that the app checks (see below). |
 | `modifiers` | `Modifier[]?` | ≤ 10 numeric effects: those of items plus `condition`. |
+| `triggers` | `Trigger[]?` | ≤ 5 effects fired by a target's roll (see [triggers](#triggers)). |
 | `abilityIncrease` | `AbilityIncrease?` | Feats: `{ "amount": 1-2, "from": ["str", "dex"] }`. Empty `from` = any ability; with only one, it is applied without asking; with several, the player chooses one when taking the feat. The cap of 20 is respected and the ability breakdown names the feat ("Atleta (level 4)"). |
 | `grants` | `Grants?` | Proficiencies and spells it grants. |
 | `resource` | `Resource?` | Limited-use resource that appears as an automatic resource of the character. |
@@ -2096,10 +2097,11 @@ In options, feats and class or subclass features (not in items), `value` can be 
 [resource formulas](#resource-formulas) (`classLevel` is the level in the choice's or feature's class);
 `Speed` values also take `speed:walk`. The breakdown shows each top-level term with its origin:
 "Robusto (level 4): character level". Formulas are not allowed in `AbilityBonus`,
-`AbilitySet`, `AbilityMax`, `ArmorClassFormula`, `CriticalRange`, `DeathSaveFailures`, `HitDiceRecovery` or `SpellSaveAutoFail`.
+`AbilitySet`, `AbilityMax`, `ArmorClassFormula`, `CriticalRange`, `DeathSaveFailures`, `HitDiceRecovery`, `SpellSaveAutoFail`,
+`DamageResistance` or `AttacksPerAction`.
 
 `value` can also be a **scaling table**, `{ "byLevel": { "3": 17, "5": 18 }, "scale"?: "classLevel:fighter" }`,
-on every `kind` except `AbilityBonus`, `AbilitySet`, `AbilityMax`, `HitDiceRecovery` and `MartialArts`. Every entry
+on every `kind` except `AbilityBonus`, `AbilitySet`, `AbilityMax`, `HitDiceRecovery`, `MartialArts` and `DamageResistance`. Every entry
 follows the `kind`'s range; the entry for the [scale variable](#scaling-tables) (default: level in the class
 of the feature or option) applies, and 0 below the first key. Fictitious examples:
 
@@ -2123,6 +2125,9 @@ In addition to the item types, these `kind` values are accepted:
 | `HitDiceRecovery` | `all` | — (no `value`) | A long rest recovers **all** hit dice instead of half. |
 | `MartialArts` | — | — (no `value`) | Martial arts: `dieByLevel` (**required**, die per class level, `{ "1": "d4", "5": "d6" }`; highest entry not above the level; `scale` picks another [variable](#scaling-tables), such as `classLevel:ranger`), `weapons` (item indices that count, ≤ 20) and `simpleMelee` (`true`: also simple melee weapons that are neither heavy nor two-handed). Unarmed strikes deal the die; with those weapons the attack may use Dexterity and the weapon die is at least the martial arts die. With several, the largest die wins; a `condition` (sheet atoms, e.g. `{"armor": ["None", "Light"]}`) limits when it counts. These three fields are an error on any other `kind`. |
 | `SpellSaveAutoFail` | — | 1–5 or a table | A creature's saving throw against the character's spells fails automatically on a natural roll from 1 to `value`. The highest wins; every spellcasting entry carries `saveAutoFail` and `saveAutoFailSource`, and the sheet shows "Saves fail on 1-2". No `condition`. |
+| `DamageResistance` | Damage type (SRD, the pack or its required packs) | — (no `value`) | Resistance to that damage type, added to the sheet's `resistances` with the feature as `source`/`label` (an earlier resistance to the same type wins). Accepts sheet atoms in its `condition`. |
+| `Sense` | `blindsight`, `darkvision`, `tremorsense` or `truesight` | 1–1,000 feet, formula or a table | The sheet's `senses` (`{ "<sense>": { "value", "breakdown" } }`, breakdown key `sense.<sense>`); the highest wins. |
+| `AttacksPerAction` | — | 1–10 or a table | Attacks per Attack action: the sheet's `attacksPerAction` (default 1, the highest wins) and `attacksPerActionSource`. |
 | `PowerAttack` | `heavy` (heavy melee weapons) or `ranged` (ranged weapons) | 1–10 or formula | Power attack: with a **proficient** weapon of that kind, the player can subtract `value` from the attack roll to add double to the damage (5 → −5/+10, like Great Weapon Master or Sharpshooter; `"prof"` → −PB/+2·PB). Attacks carry `powerAttack` (`attackPenalty`, `damageBonus`, `source`) and the app shows a switch on the attack. Accepts attack atoms in its `condition`. |
 
 ```json
@@ -2137,6 +2142,9 @@ In addition to the item types, these `kind` values are accepted:
   {"kind": "DeathSaveFailures", "value": 4},
   {"kind": "HitDiceRecovery", "target": "all"},
   {"kind": "PowerAttack", "target": "heavy", "value": 5},
+  {"kind": "DamageResistance", "target": "necrotic", "condition": {"state": "mipaquete-furia"}},
+  {"kind": "Sense", "target": "darkvision", "value": {"byLevel": {"1": 30, "6": 60}}},
+  {"kind": "AttacksPerAction", "value": {"byLevel": {"5": 2, "11": 3}}},
   {"kind": "MartialArts", "dieByLevel": {"1": "d4", "5": "d6", "11": "d8", "17": "d10"}, "weapons": ["shortsword"], "simpleMelee": true}
 ]
 ```
@@ -2158,7 +2166,7 @@ or value out of range), `...modifiers[0].condition` and `...modifiers[0].conditi
 | `size` | `tiny`, `small`, `medium`, `large`, `huge` or `gargantuan`: replaces the race's size (the last one wins). It changes carrying capacity (×½ tiny, ×2 large, ×4 huge, ×8 gargantuan) and warns when using heavy weapons while small or tiny. |
 | `removeSavingThrows` | `{ "choose": 1-6, "from": ["str", "dex"] }`: saving throw proficiencies that are lost. If `from` has exactly `choose`, they are lost without asking; otherwise the player chooses (in origin feats, see [Starter feats](#starter-feats), and in level-up ones). The sheet lists them in `lostSavingThrows`. |
 | `skillChoicesDelta` | −10 to 10: change in the class skills chosen when creating the character (−1: one fewer). Applied by the creation wizard. |
-| `naturalWeapons` | Natural weapons: `{ "name", "damage"?, "damageByLevel"?: {"5": "1d8"}, "scale"?, "damageType", "finesse"?, "reach"?: 5-30, "uses"? }` (`damage` or the per-level table, dice `NdM` or fixed; the table reads the character level unless `scale` names another [variable](#scaling-tables)). They appear as proficient attacks (`natural: true`), using Strength or, if finesse, the better of Strength and Dexterity, and their `attackBreakdown`. With a [`uses` block](#uses-block) the weapon also creates an automatic resource named after it (key `naturalWeapon.<name in lower case, spaces as ->`, source `naturalWeapon`). |
+| `naturalWeapons` | Natural weapons: `{ "name", "damage"?, "damageByLevel"?: {"5": "1d8"}, "scale"?, "damageType", "finesse"?, "reach"?: 5-30, "uses"?, "condition"? }` (`damage` or the per-level table, dice `NdM` or fixed; the table reads the character level unless `scale` names another [variable](#scaling-tables)). They appear as proficient attacks (`natural: true`), using Strength or, if finesse, the better of Strength and Dexterity, and their `attackBreakdown`. With a [`uses` block](#uses-block) the weapon also creates an automatic resource named after it (key `naturalWeapon.<name in lower case, spaces as ->`, source `naturalWeapon`). With a `condition` ([sheet atoms](#conditions), e.g. `{"state": "<panel state>"}`) the attack line exists only while it holds; the resource stays. |
 
 A `Resistance` to choose is declared as a choice of the option or feat (`choices`, see above).
 
@@ -2540,7 +2548,8 @@ from level 1. The resource's origin is the feature with its level ("Ventaja tác
 
 ### `levels[].features[].modifiers`
 
-Each feature of a class or subclass level can carry `modifiers`: up to 10
+Each feature of a class or subclass level can carry `modifiers` (and [`triggers`](#triggers), from the same
+level on): up to 10
 `Modifier` with the same shape and validation as those of options (`kind`, `target`, `value` and
 optional `condition`, see [`Option`](#option)). They apply to the sheet while the character has that
 subclass and their level in the class reaches the feature's, and are lost on changing subclass or dropping a
@@ -2742,7 +2751,8 @@ turns, with what `allows` gives on each row. The character's resource (and the c
 
 Race traits (in `races[].traits` or in the [shared traits](#shared-traits)) accept
 `resource`, with the same shape as that of an option; `classLevel` is the character's total level. The
-resource's origin is "Trait (race)".
+resource's origin is "Trait (race)". They also accept [`triggers`](#triggers), listed with the trait's name as
+`source`.
 
 ```json
 { "index": "brio-ejemplo-tenacidad", "name": "Tenacidad", "description": ["Rasgo ficticio."],
@@ -3011,7 +3021,8 @@ app shows them in the "Grafts" section.
 ## Conditions
 
 A `Condition` is a JSON object with **exactly one key**: a combinator or an atom. It is accepted as the
-`condition` of option, feat and class or subclass feature modifiers and of panel `state` modifiers. The
+`condition` of option, feat and class or subclass feature modifiers, of panel `state` modifiers and of
+`grants.naturalWeapons[]`, and as the `when` of [triggers](#triggers). The
 string conditions of earlier versions (`noArmor`, `rangedWeapon`...) are rejected. The schema has it as
 `$defs/Condition`, and `GET /api/v1/systems` lists the atoms of each system in `conditions[]`
 (`key`, `label`, `context` and, for closed values, `values[{ key, label }]`), in the request language.
@@ -3050,6 +3061,12 @@ sheet then gives `cantripSaveDc` / `cantripAttackBonus` with the breakdowns `spe
 | `entityKind` | `Vehicle` \| `Form` | the character is inside an entity of that kind. |
 | `seatRole` | `Pilot` \| `Passenger` | the character holds a seat with that role (a form's own seat is `Pilot`). |
 
+**Target-roll atom** (`context: "TargetRoll"`, only in a [trigger](#triggers)'s `when`):
+
+| Atom | Value | Meaning |
+| --- | --- | --- |
+| `targetRoll` | `{ "roll": "Save" \| "Attack", "against": "Spell" \| "Weapon" \| "Any", "natural": { "max": 1–19 or { "byLevel": { "<key>": 1–19 }, "scale"? } } }` | a creature's natural roll of 1 up to `max` on that roll against your spell, your weapon or anything of yours. `max` can be a [scaling table](#scaling-tables) (default `classLevel`). The server never evaluates it: nobody records the target's roll. |
+
 Other systems and later features register their own atoms in the open atom registry
 (`ConditionAtoms.Register`); they appear in the vocabulary and the schema without changes here.
 
@@ -3086,6 +3103,33 @@ request language ("while wearing no armor or light armor"); the app shows it und
 Errors carry the path inside the condition: `...condition` (not an object with one key, an atom not
 accepted on that type, a missing reference), `...condition.all` (2–8 entries), `...condition.any[1].raining`
 (unknown atom) and `...condition.all[0].grip` (invalid value).
+
+### Triggers
+
+Options, feats, class and subclass features and race traits accept `triggers` (at most 5): effects that fire
+on a target's roll. The server lists them in the sheet with the text of the condition and the resolved
+values; the app shows them as chips with roll buttons on the matching attack and spell rows. Nothing is
+applied automatically.
+
+```json
+"triggers": [
+  {"when": {"targetRoll": {"roll": "Save", "against": "Spell", "natural": {"max": {"byLevel": {"1": 1, "14": 2}, "scale": "classLevel:mipaquete-nigromante"}}}},
+   "effects": [{"kind": "AutoFail"}, {"kind": "RepeatDamageDice"}]},
+  {"when": {"all": [{"targetRoll": {"roll": "Attack", "against": "Weapon", "natural": {"max": 1}}}, {"state": "mipaquete-furia"}]},
+   "effects": [{"kind": "ExtraDamage", "dice": "1d6+mod:str"}]}
+]
+```
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `when` | `Condition` | **Required**. Exactly one `targetRoll`, alone or as an entry of a top-level `all` whose other entries are [sheet atoms](#conditions) (the trigger is listed only while they hold). |
+| `effects` | `object[]` | **Required**, 1–4: `{ "kind": "AutoFail" \| "AutoSucceed" \| "RepeatDamageDice" \| "ExtraDamage", "dice"? }`. `ExtraDamage` requires `dice`, a [resource formula](#resource-formulas) (`"2d6"`, `"1d6+mod:cha"`); the other kinds take none. `RepeatDamageDice` rolls the damage dice of the line again. |
+
+The sheet carries `triggers[] { source, whenText, naturalMax, roll, against, effects[{ kind, text, dice? }] }`:
+`naturalMax` is the resolved `max` (a table below its first key hides the trigger) and `dice` the evaluated
+formula (`"1d6+3"`). Errors: `...triggers` (more than 5), `...triggers[0].when` (no target roll, or one under
+`any`/`not`), `...triggers[0].when.targetRoll` (invalid value), `...triggers[0].effects` (count),
+`...triggers[0].effects[0].kind` and `...triggers[0].effects[0].dice`.
 
 ## Requirements, triggers and normalization
 

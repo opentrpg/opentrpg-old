@@ -45,6 +45,14 @@ internal sealed partial class ContentPackValidator
                 : value is not null ? Strings.PackModifierNoValue : null,
             ItemModifierKind.SpellSaveAutoFail => target is not null ? Strings.PackModifierNoTarget
                 : value is < 1 or > SheetCalculator.MaxSaveAutoFail ? string.Format(Strings.PackSaveAutoFailRange, SheetCalculator.MaxSaveAutoFail) : null,
+            ItemModifierKind.DamageResistance => target is null || !KnownDamageType(target)
+                ? string.Format(Strings.PackDamageTypeUnknown, string.Join(", ", DamageTypeIndexes))
+                : value is not null ? Strings.PackModifierNoValue : null,
+            ItemModifierKind.Sense => target is null || !ModifierTargets.Senses.Contains(target, StringComparer.Ordinal)
+                ? string.Format(Strings.PackTargetMustBe, string.Join(", ", ModifierTargets.Senses))
+                : value is < 1 or > ModifierTargets.MaxSenseFeet ? string.Format(Strings.PackValueRange, 1, ModifierTargets.MaxSenseFeet) : null,
+            ItemModifierKind.AttacksPerAction => target is not null ? Strings.PackModifierNoTarget
+                : value is < 1 or > ModifierTargets.MaxAttacksPerAction ? string.Format(Strings.PackValueRange, 1, ModifierTargets.MaxAttacksPerAction) : null,
             _ => Strings.PackModifierKindInvalid,
         };
 

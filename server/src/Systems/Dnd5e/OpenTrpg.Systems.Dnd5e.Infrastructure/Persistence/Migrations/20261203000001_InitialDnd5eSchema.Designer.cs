@@ -1915,6 +1915,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(160)
                         .HasColumnType("character varying(160)");
 
+                    b.Property<string>("TriggersJson")
+                        .HasColumnType("text");
+
                     b.HasKey("Index");
 
                     b.HasIndex("Name");
@@ -2129,6 +2132,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<string>("Trigger")
                         .HasMaxLength(160)
                         .HasColumnType("character varying(160)");
+
+                    b.Property<string>("TriggersJson")
+                        .HasColumnType("text");
 
                     b.HasKey("Index");
 
@@ -2747,6 +2753,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("SubraceIndexes")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TriggersJson")
                         .HasColumnType("text");
 
                     b.HasKey("Index");

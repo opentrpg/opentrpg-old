@@ -111,6 +111,8 @@ internal sealed class PackFeatJson
 
     public List<PackChoiceModifierJson?>? Modifiers { get; set; }
 
+    public List<PackTriggerJson?>? Triggers { get; set; }
+
     public PackGrantsJson? Grants { get; set; }
 
     public PackResourceJson? Resource { get; set; }

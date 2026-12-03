@@ -244,7 +244,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     EntityUpgradeJson = table.Column<string>(type: "text", nullable: true),
                     ChoicesJson = table.Column<string>(type: "text", nullable: true),
                     LevelChoicesJson = table.Column<string>(type: "text", nullable: true),
-                    Parent = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true)
+                    Parent = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    TriggersJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -382,7 +383,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     SubraceIndexes = table.Column<string>(type: "text", nullable: false),
                     ResourceJson = table.Column<string>(type: "text", nullable: true),
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
-                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true),
+                    TriggersJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -948,7 +950,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ItemEnhancementJson = table.Column<string>(type: "text", nullable: true),
                     EntityJson = table.Column<string>(type: "text", nullable: true),
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
-                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true),
+                    TriggersJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {

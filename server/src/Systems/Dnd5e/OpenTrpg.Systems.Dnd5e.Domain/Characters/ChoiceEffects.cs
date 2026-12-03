@@ -22,6 +22,8 @@ public sealed partial record ChoiceEffects(
 
     public IReadOnlyList<GrantedSpellcasting> GrantedSpellcasting { get; init; } = [];
 
+    public IReadOnlyList<TriggerEffect> Triggers { get; init; } = [];
+
     public static string SpellClassIndex(OptionGrants grants, string sourceIndex, string classIndex)
     {
         ArgumentNullException.ThrowIfNull(grants);

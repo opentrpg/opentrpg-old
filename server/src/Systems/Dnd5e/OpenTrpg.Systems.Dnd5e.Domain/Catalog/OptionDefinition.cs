@@ -73,6 +73,10 @@ public sealed class OptionDefinition
 
     public IReadOnlyList<ChoiceModifier> Modifiers => LevelChoiceJson.ParseModifiers(ModifiersJson);
 
+    public string? TriggersJson { get; init; }
+
+    public IReadOnlyList<TriggerRule> Triggers => TriggerRule.ParseList(TriggersJson);
+
     public AbilityIncrease? AbilityIncrease => LevelChoiceJson.ParseAbilityIncrease(AbilityIncreaseJson);
 
     public OptionGrants Grants => LevelChoiceJson.ParseGrants(GrantsJson);

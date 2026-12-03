@@ -1335,4 +1335,46 @@
   <data name="SheetLinkedChoiceChangedReason" xml:space="preserve">
     <value>The choice this one depends on changed, and this option is not under the new answer.</value>
   </data>
+  <data name="ConditionAtomTargetRoll" xml:space="preserve">
+    <value>Target's roll</value>
+  </data>
+  <data name="ConditionValueTargetRoll" xml:space="preserve">
+    <value>Must be {{ "roll": Save or Attack, "against": Spell, Weapon or Any, "natural": {{ "max": 1 to {0} or {{ "byLevel": {{ "&lt;key&gt;": 1 to {0} }}, "scale"? }} }} }}.</value>
+  </data>
+  <data name="ConditionTextTargetRoll" xml:space="preserve">
+    <value>the target rolls a natural {0} on {1} {2}</value>
+  </data>
+  <data name="ConditionTextTargetRollRange" xml:space="preserve">
+    <value>1-{0}</value>
+  </data>
+  <data name="ConditionTextTargetRollTable" xml:space="preserve">
+    <value>1 up to a value by level</value>
+  </data>
+  <data name="ConditionTextRollSave" xml:space="preserve">
+    <value>a saving throw</value>
+  </data>
+  <data name="ConditionTextRollAttack" xml:space="preserve">
+    <value>an attack roll</value>
+  </data>
+  <data name="ConditionTextAgainstSpell" xml:space="preserve">
+    <value>against your spell</value>
+  </data>
+  <data name="ConditionTextAgainstWeapon" xml:space="preserve">
+    <value>against your weapon</value>
+  </data>
+  <data name="ConditionTextAgainstAny" xml:space="preserve">
+    <value>against you</value>
+  </data>
+  <data name="SheetTriggerAutoFail" xml:space="preserve">
+    <value>The roll fails automatically</value>
+  </data>
+  <data name="SheetTriggerAutoSucceed" xml:space="preserve">
+    <value>The roll succeeds automatically</value>
+  </data>
+  <data name="SheetTriggerRepeatDamageDice" xml:space="preserve">
+    <value>Roll the damage dice again</value>
+  </data>
+  <data name="SheetTriggerExtraDamage" xml:space="preserve">
+    <value>Extra damage: {0}</value>
+  </data>
 </root>

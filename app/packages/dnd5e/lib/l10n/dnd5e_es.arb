@@ -1503,7 +1503,7 @@
   "dnd5eAttributionText": "Contenido del System Reference Document 5.1, bajo licencia Creative Commons Attribution 4.0 International (CC-BY 4.0).",
   "dnd5eAttributionLicenseTitle": "Licencia CC-BY 4.0",
   "dnd5eLevelUpAction": "Subir a nivel {level}",
-  "dnd5eTableIdleTitle": "Mesa",
+  "dnd5eTableIdleTitle": "Combate y mapa",
   "dnd5eNoticeRest": "El DM ha declarado un descanso",
   "dnd5eItemFilterSimple": "Sencillas",
   "dnd5eItemFilterMartial": "Marciales",

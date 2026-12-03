@@ -9114,7 +9114,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @dnd5eTableIdleTitle.
   ///
   /// In en, this message translates to:
-  /// **'Table'**
+  /// **'Combat and map'**
   String get dnd5eTableIdleTitle;
 
   /// No description provided for @dnd5eNoticeRest.

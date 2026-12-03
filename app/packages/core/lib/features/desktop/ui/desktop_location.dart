@@ -71,7 +71,7 @@ DesktopLocation describeLocation(
       return DesktopLocation(AppIcons.seal, l.desktopLocationAttributions, DesktopPlace.profile);
     case 'admin':
       return at(1) == 'content'
-          ? DesktopLocation(AppIcons.anvil, l.desktopLocationContent, DesktopPlace.profile)
+          ? DesktopLocation(AppIcons.anvil, l.desktopLocationPacks, DesktopPlace.profile)
           : DesktopLocation(AppIcons.users, l.desktopLocationUsers, DesktopPlace.profile);
     case 'characters':
       return DesktopLocation(
@@ -98,13 +98,9 @@ DesktopLocation describeLocation(
           if (section == null) {
             return of(AppIcons.castle, l.desktopLocationCampaign, DesktopPlace.none);
           }
-          return of(
-            section.icon,
-            section == CampaignSection.library ? l.desktopLocationDocuments : section.labelIn(l),
-            placeOfSection(section),
-          );
+          return of(section.icon, section.labelIn(l), placeOfSection(section));
         case 'table':
-          return of(AppIcons.screen, l.desktopLocationTable, DesktopPlace.table);
+          return of(AppIcons.screen, l.desktopLocationCombatAndMap, DesktopPlace.table);
         case 'dm':
           return of(AppIcons.crown, l.desktopLocationDmTable(gm(id)), DesktopPlace.role);
         case 'player':
@@ -147,11 +143,11 @@ DesktopLocation describeLocation(
         case 'transactions':
           return of(AppIcons.coins, l.desktopLocationTransactions, DesktopPlace.shops);
         case 'library':
-          return of(AppIcons.scroll, l.desktopLocationDocuments, DesktopPlace.documents);
+          return of(AppIcons.scroll, l.desktopLocationLibrary, DesktopPlace.library);
         case 'compendium':
           return of(AppIcons.book, l.desktopLocationCompendium, DesktopPlace.compendium);
         case 'content-setup':
-          return of(AppIcons.anvil, l.desktopLocationContent, DesktopPlace.content);
+          return of(AppIcons.anvil, l.desktopLocationPacks, DesktopPlace.settings);
         case 'assign-characters':
           return of(AppIcons.users, l.desktopLocationAssignCharacters, DesktopPlace.characters);
       }

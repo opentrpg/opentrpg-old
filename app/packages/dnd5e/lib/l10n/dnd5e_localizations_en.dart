@@ -5613,7 +5613,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String get dnd5eTableIdleTitle => 'Table';
+  String get dnd5eTableIdleTitle => 'Combat and map';
 
   @override
   String get dnd5eNoticeRest => 'The DM has declared a rest';

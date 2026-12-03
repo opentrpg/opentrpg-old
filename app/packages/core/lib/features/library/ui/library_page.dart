@@ -53,7 +53,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> with LibraryPageActio
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(campaignId == null ? strings.libraryTitle : strings.libraryCampaignTitle),
+        title: Text(strings.libraryTitle),
       ),
       floatingActionButton: isAdmin
           ? OfflineAwareFab(

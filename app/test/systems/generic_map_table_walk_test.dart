@@ -50,8 +50,6 @@ void main() {
     expect(find.byKey(const Key('journal-edit-s1')), findsOneWidget);
     await _place(tester, 'library');
     expect(find.text('Crew handbook'), findsWidgets);
-    await _tap(tester, find.text('Library'));
-    expectGenericScreen(tester, 'DM library');
     await _place(tester, 'dice');
     await _place(tester, 'compendium');
   });

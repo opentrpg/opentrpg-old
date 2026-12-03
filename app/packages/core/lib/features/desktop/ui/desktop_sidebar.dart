@@ -111,44 +111,19 @@ class DesktopSidebar extends ConsumerWidget {
                     onPick: workspace.pickCampaign,
                     onAll: () => host.open(AppRoutes.home),
                   ),
-                  if (campaignId != null && role != null) ...[
-                    const SizedBox(height: 4),
-                    ...desktopCampaignEntries(
-                      l10n,
-                      campaignId,
-                      role,
-                      item,
-                      gm: ref.watchGm(context, campaignId),
-                      usesMoney: ref.watch(campaignSystemUiProvider(campaignId)).usesMoney,
-                    ),
+                  for (final section in desktopSidebarSections(
+                    l10n,
+                    item,
+                    campaignId: campaignId,
+                    role: role,
+                    gm: campaignId == null ? '' : ref.watchGm(context, campaignId),
+                    usesMoney:
+                        campaignId != null &&
+                        ref.watch(campaignSystemUiProvider(campaignId)).usesMoney,
+                  )) ...[
+                    DesktopSidebarGroupHeader(group: section.group, folded: folded),
+                    ...section.entries,
                   ],
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-                    child: Divider(height: 1, color: tokens.rune),
-                  ),
-                  item(
-                    'compendium',
-                    AppIcons.book,
-                    l10n.desktopSidebarCompendium,
-                    campaignId == null
-                        ? AppRoutes.compendium
-                        : AppRoutes.campaignCompendium(campaignId),
-                    DesktopPlace.compendium,
-                  ),
-                  item(
-                    'dice',
-                    AppIcons.dice,
-                    l10n.desktopSidebarDice,
-                    AppRoutes.dice,
-                    DesktopPlace.dice,
-                  ),
-                  item(
-                    'library',
-                    AppIcons.scroll,
-                    l10n.desktopSidebarLibrary,
-                    AppRoutes.library,
-                    DesktopPlace.library,
-                  ),
                 ],
               ),
             ),

@@ -879,7 +879,7 @@ of `from`). Each feat option in the plan carries `removeSavingThrows` (`{ choose
 (starter, from a race or from a background); on a level-up feat only the fixed form applies.
 
 In the app, the "Starter feats" switch is in Campaign settings → "Content and rules" (the same section
-opens as the "Content" step right after creating a campaign), and the creation wizard adds the optional
+opens as the "Packs" step right after creating a campaign), and the creation wizard adds the optional
 "Starter feat" step after the race and background choices when the campaign offers it.
 
 ```json
@@ -1877,7 +1877,7 @@ or the rules that need the catalog: those are the validator's job.
 
 Instance administrator only.
 
-- **From the app**: Administration → Content → "Import pack" and choose the `.json` file.
+- **From the app**: Administration → Packs → "Import pack" and choose the `.json` file.
 - **With the API** (fictitious `URL` and credentials; use those of your instance):
 
   ```bash

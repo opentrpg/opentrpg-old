@@ -43,7 +43,7 @@ void main() {
 
     expect(find.byKey(const Key('encounter-panel')), findsNothing);
     expect(find.byKey(const Key('encounter-toggle-panel')), findsNothing);
-    expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Table');
+    expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Combat and map');
     expect(find.byKey(const Key('island-table')), findsOneWidget);
 
     expect(find.byKey(const Key('encounter-start')), findsNothing);

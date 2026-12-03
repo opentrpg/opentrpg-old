@@ -6,6 +6,9 @@ import '../../../l10n/core_l10n.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../../campaigns/ui/general/campaign_section_page.dart';
 import 'desktop_place.dart';
+import 'desktop_sidebar_group.dart';
+
+export 'desktop_sidebar_group.dart';
 
 typedef DesktopSidebarEntry = Widget Function(
   String key,
@@ -16,45 +19,102 @@ typedef DesktopSidebarEntry = Widget Function(
   Widget? iconWidget,
 });
 
-List<Widget> desktopCampaignEntries(
+typedef DesktopSidebarSection = ({DesktopSidebarGroup group, List<Widget> entries});
+
+List<DesktopSidebarSection> desktopSidebarSections(
   CoreLocalizations l10n,
-  String campaignId,
-  CampaignRole role,
   DesktopSidebarEntry item, {
+  required String? campaignId,
+  required CampaignRole? role,
   required String gm,
   required bool usesMoney,
-}) => [
-  if (role.isAtLeastDm)
+}) {
+  final id = campaignId;
+  final inCampaign = id != null && role != null;
+  Widget section(String campaignId, CampaignSection section) => item(
+    section.path,
+    section.icon,
+    section.labelIn(l10n),
+    AppRoutes.campaignSection(campaignId, section),
+    placeOfSection(section),
+  );
+  final reference = [
     item(
-      'role',
-      AppIcons.crown,
-      l10n.desktopSidebarDmTable(gm),
-      AppRoutes.campaignDmView(campaignId),
-      DesktopPlace.role,
-    )
-  else
-    item(
-      'role',
-      AppIcons.hood,
-      l10n.desktopSidebarMySession,
-      AppRoutes.campaignPlayerView(campaignId),
-      DesktopPlace.role,
+      'compendium',
+      AppIcons.book,
+      l10n.desktopSidebarCompendium,
+      id == null ? AppRoutes.compendium : AppRoutes.campaignCompendium(id),
+      DesktopPlace.compendium,
     ),
-  if (role.isAtLeastDm)
     item(
-      'table',
-      AppIcons.screen,
-      l10n.desktopSidebarTable,
-      AppRoutes.campaignTable(campaignId),
-      DesktopPlace.table,
+      'library',
+      AppIcons.scroll,
+      l10n.desktopSidebarLibrary,
+      id == null ? AppRoutes.library : AppRoutes.campaignDocuments(id),
+      DesktopPlace.library,
     ),
-  for (final section in CampaignSection.values)
-    if (section != CampaignSection.shops || usesMoney)
-      item(
-        section.path,
-        section.icon,
-        section == CampaignSection.library ? l10n.desktopSidebarDocuments : section.labelIn(l10n),
-        AppRoutes.campaignSection(campaignId, section),
-        placeOfSection(section),
-      ),
-];
+    item('dice', AppIcons.dice, l10n.desktopSidebarDice, AppRoutes.dice, DesktopPlace.dice),
+  ];
+  if (!inCampaign) return [(group: DesktopSidebarGroup.reference, entries: reference)];
+  final dm = role.isAtLeastDm;
+  final sections = <DesktopSidebarSection>[
+    (
+      group: DesktopSidebarGroup.game,
+      entries: [
+        if (dm)
+          item(
+            'role',
+            AppIcons.crown,
+            l10n.desktopSidebarDmTable(gm),
+            AppRoutes.campaignDmView(id),
+            DesktopPlace.role,
+          )
+        else
+          item(
+            'role',
+            AppIcons.hood,
+            l10n.desktopSidebarMySession,
+            AppRoutes.campaignPlayerView(id),
+            DesktopPlace.role,
+          ),
+        if (dm)
+          item(
+            'table',
+            AppIcons.screen,
+            l10n.desktopSidebarCombatAndMap,
+            AppRoutes.campaignTable(id),
+            DesktopPlace.table,
+          ),
+        section(id, CampaignSection.characters),
+      ],
+    ),
+    (
+      group: DesktopSidebarGroup.world,
+      entries: [
+        for (final s in [
+          CampaignSection.maps,
+          CampaignSection.lore,
+          CampaignSection.sessions,
+          CampaignSection.journal,
+        ])
+          section(id, s),
+      ],
+    ),
+    (
+      group: DesktopSidebarGroup.trade,
+      entries: [
+        if (usesMoney) section(id, CampaignSection.shops),
+        section(id, CampaignSection.content),
+      ],
+    ),
+    (group: DesktopSidebarGroup.reference, entries: reference),
+    (
+      group: DesktopSidebarGroup.campaign,
+      entries: [section(id, CampaignSection.members), section(id, CampaignSection.settings)],
+    ),
+  ];
+  return [
+    for (final s in sections)
+      if (s.entries.isNotEmpty) s,
+  ];
+}

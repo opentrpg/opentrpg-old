@@ -14,7 +14,7 @@ extension CampaignSectionLabel on CampaignSection {
     CampaignSection.members => l10n.campaignSectionMembers,
     CampaignSection.shops => l10n.campaignSectionShops,
     CampaignSection.library => l10n.campaignSectionLibrary,
-    CampaignSection.content => l10n.campaignSectionContent,
+    CampaignSection.content => l10n.campaignSectionItems,
     CampaignSection.settings => l10n.campaignSectionSettings,
   };
 }

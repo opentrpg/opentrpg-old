@@ -15,8 +15,7 @@ enum DesktopPlace {
   journal,
   members,
   shops,
-  documents,
-  content,
+  items,
   settings,
   none,
 }
@@ -29,7 +28,7 @@ DesktopPlace placeOfSection(CampaignSection section) => switch (section) {
   CampaignSection.journal => DesktopPlace.journal,
   CampaignSection.members => DesktopPlace.members,
   CampaignSection.shops => DesktopPlace.shops,
-  CampaignSection.library => DesktopPlace.documents,
-  CampaignSection.content => DesktopPlace.content,
+  CampaignSection.library => DesktopPlace.library,
+  CampaignSection.content => DesktopPlace.items,
   CampaignSection.settings => DesktopPlace.settings,
 };

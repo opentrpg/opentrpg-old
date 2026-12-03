@@ -6,7 +6,7 @@ Knowledge kept from the comments of the app tests in `app/test/`.
 
 - Adaptive layout: bottom bar on phones (400 dp), rail from 840 dp (900), and from 1200 dp (1400) list and detail side by side in the campaign views. The sheet opens beside the list without leaving the view; the identity stays in the header, not beside the portrait.
 - The host `opentrpg` registers the systems and keeps the assets and fonts the packages load under the same keys. The picture is drawn (not the placeholder), and the fallback Material icon is not.
-- "Table": the map table opens straight on the map it showed last.
+- "Combat and map": the map table opens straight on the map it showed last.
 - The dice button sits in its dock under the sub-tabs of "Detail" (it only floats over them on a short screen): every list ends with the sheet padding, above the button.
 - Campaign title fit: tests load the bundled faces instead of the square test font so Cinzel widths are real; the role and the "Live" seal share the line under the name, and the title never runs under the actions. Use a 35-character name as the long case.
 

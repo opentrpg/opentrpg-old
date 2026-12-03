@@ -346,7 +346,7 @@ The repository and the image only ship the SRD 5.1. To use subclasses, items, sp
 backgrounds from material you own in your instance, create a JSON **content pack** with the format of
 [`docs/content-packs.md`](../docs/content-packs.md) and import it as an administrator:
 
-- **From the app**: Administration → Content → "Import pack". The list shows the version, the date
+- **From the app**: Administration → Packs → "Import pack". The list shows the version, the date
   and the counts; if the pack has errors, they are listed with their path
   (`items[3].modifiers[0].kind: ...`) and nothing is imported.
 - **With `curl`** (with `$URL` and `$TOKEN` as in [Publishing an APK release](#publishing-an-apk-release)):

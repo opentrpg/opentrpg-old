@@ -717,7 +717,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get profileAdminUsers => 'Usuarios';
 
   @override
-  String get profileAdminContent => 'Contenido';
+  String get profileAdminContent => 'Paquetes';
 
   @override
   String get profileAdminContentSubtitle => 'Paquetes de contenido y versiones de la app';
@@ -825,7 +825,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
-  String get contentSetupTitle => 'Contenido';
+  String get contentSetupTitle => 'Paquetes';
 
   @override
   String get contentSetupIntro =>
@@ -1109,7 +1109,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get mapsTableRetry => 'Reintentar';
 
   @override
-  String get mapsTableTitle => 'Mesa';
+  String get mapsTableTitle => 'Combate y mapa';
 
   @override
   String get mapsTableNoMaps => 'Aún no hay mapas';
@@ -1612,7 +1612,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
-  String get adminContentTitle => 'Contenido';
+  String get adminContentTitle => 'Paquetes';
 
   @override
   String get adminContentImportButton => 'Importar paquete';
@@ -1860,7 +1860,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get adminUsersImportTooltip => 'Importar usuarios';
 
   @override
-  String get adminUsersContentTooltip => 'Contenido';
+  String get adminUsersContentTooltip => 'Paquetes';
 
   @override
   String get adminUsersNewUser => 'Nuevo usuario';
@@ -2217,9 +2217,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get libraryTitle => 'Biblioteca';
-
-  @override
-  String get libraryCampaignTitle => 'Documentos de la campaña';
 
   @override
   String get libraryUpload => 'Subir PDF';
@@ -3828,7 +3825,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get campaignSectionLibrary => 'Biblioteca';
 
   @override
-  String get campaignSectionContent => 'Contenido';
+  String get campaignSectionItems => 'Objetos';
 
   @override
   String get campaignSectionSettings => 'Ajustes';
@@ -4267,7 +4264,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get desktopLocationAttributions => 'Atribuciones';
 
   @override
-  String get desktopLocationContent => 'Contenido';
+  String get desktopLocationPacks => 'Paquetes';
 
   @override
   String get desktopLocationUsers => 'Usuarios';
@@ -4279,10 +4276,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get desktopLocationCampaign => 'Campaña';
 
   @override
-  String get desktopLocationDocuments => 'Documentos';
-
-  @override
-  String get desktopLocationTable => 'Mesa';
+  String get desktopLocationCombatAndMap => 'Combate y mapa';
 
   @override
   String desktopLocationDmTable(String gm) {
@@ -4358,10 +4352,22 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get desktopSidebarMySession => 'Mi sesión';
 
   @override
-  String get desktopSidebarTable => 'Mesa';
+  String get desktopSidebarGroupGame => 'Partida';
 
   @override
-  String get desktopSidebarDocuments => 'Documentos';
+  String get desktopSidebarGroupWorld => 'Mundo';
+
+  @override
+  String get desktopSidebarGroupTrade => 'Comercio';
+
+  @override
+  String get desktopSidebarGroupReference => 'Consulta';
+
+  @override
+  String get desktopSidebarGroupCampaign => 'Campaña';
+
+  @override
+  String get desktopSidebarCombatAndMap => 'Combate y mapa';
 
   @override
   String get desktopSidebarCompendium => 'Compendio';

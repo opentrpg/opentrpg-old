@@ -86,7 +86,10 @@ void main() {
       await openGeneralSection(tester, 'settings');
       await tester.tap(find.byKey(const Key('campaign-documents')));
       await tester.pumpAndSettle();
-      expect(find.text('Campaign documents'), findsOneWidget);
+      expect(
+        find.descendant(of: find.byType(AppBar), matching: find.text('Library')),
+        findsOneWidget,
+      );
       expect(find.text('Reglas básicas'), findsOneWidget);
     });
 
@@ -97,7 +100,10 @@ void main() {
         library: FakeLibraryRepository(documents: libraryDocs),
       );
       await openGeneralSection(tester, 'library');
-      expect(find.text('Campaign documents'), findsOneWidget);
+      expect(
+        find.descendant(of: find.byType(AppBar), matching: find.text('Library')),
+        findsOneWidget,
+      );
       expect(find.text('Reglas básicas'), findsOneWidget);
     });
 

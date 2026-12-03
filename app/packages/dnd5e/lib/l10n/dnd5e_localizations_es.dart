@@ -5626,7 +5626,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get dnd5eTableIdleTitle => 'Mesa';
+  String get dnd5eTableIdleTitle => 'Combate y mapa';
 
   @override
   String get dnd5eNoticeRest => 'El DM ha declarado un descanso';

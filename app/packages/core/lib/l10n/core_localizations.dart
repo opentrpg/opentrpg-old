@@ -1362,7 +1362,7 @@ abstract class CoreLocalizations {
   /// No description provided for @profileAdminContent.
   ///
   /// In en, this message translates to:
-  /// **'Content'**
+  /// **'Packs'**
   String get profileAdminContent;
 
   /// No description provided for @profileAdminContentSubtitle.
@@ -1542,7 +1542,7 @@ abstract class CoreLocalizations {
   /// No description provided for @contentSetupTitle.
   ///
   /// In en, this message translates to:
-  /// **'Content'**
+  /// **'Packs'**
   String get contentSetupTitle;
 
   /// No description provided for @contentSetupIntro.
@@ -2016,7 +2016,7 @@ abstract class CoreLocalizations {
   /// No description provided for @mapsTableTitle.
   ///
   /// In en, this message translates to:
-  /// **'Table'**
+  /// **'Combat and map'**
   String get mapsTableTitle;
 
   /// No description provided for @mapsTableNoMaps.
@@ -2940,7 +2940,7 @@ abstract class CoreLocalizations {
   /// No description provided for @adminContentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Content'**
+  /// **'Packs'**
   String get adminContentTitle;
 
   /// No description provided for @adminContentImportButton.
@@ -3288,7 +3288,7 @@ abstract class CoreLocalizations {
   /// No description provided for @adminUsersContentTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Content'**
+  /// **'Packs'**
   String get adminUsersContentTooltip;
 
   /// No description provided for @adminUsersNewUser.
@@ -3932,12 +3932,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Library'**
   String get libraryTitle;
-
-  /// No description provided for @libraryCampaignTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Campaign documents'**
-  String get libraryCampaignTitle;
 
   /// No description provided for @libraryUpload.
   ///
@@ -6645,11 +6639,11 @@ abstract class CoreLocalizations {
   /// **'Library'**
   String get campaignSectionLibrary;
 
-  /// No description provided for @campaignSectionContent.
+  /// No description provided for @campaignSectionItems.
   ///
   /// In en, this message translates to:
-  /// **'Content'**
-  String get campaignSectionContent;
+  /// **'Items'**
+  String get campaignSectionItems;
 
   /// No description provided for @campaignSectionSettings.
   ///
@@ -7419,11 +7413,11 @@ abstract class CoreLocalizations {
   /// **'Attributions'**
   String get desktopLocationAttributions;
 
-  /// No description provided for @desktopLocationContent.
+  /// No description provided for @desktopLocationPacks.
   ///
   /// In en, this message translates to:
-  /// **'Content'**
-  String get desktopLocationContent;
+  /// **'Packs'**
+  String get desktopLocationPacks;
 
   /// No description provided for @desktopLocationUsers.
   ///
@@ -7443,17 +7437,11 @@ abstract class CoreLocalizations {
   /// **'Campaign'**
   String get desktopLocationCampaign;
 
-  /// No description provided for @desktopLocationDocuments.
+  /// No description provided for @desktopLocationCombatAndMap.
   ///
   /// In en, this message translates to:
-  /// **'Documents'**
-  String get desktopLocationDocuments;
-
-  /// No description provided for @desktopLocationTable.
-  ///
-  /// In en, this message translates to:
-  /// **'Table'**
-  String get desktopLocationTable;
+  /// **'Combat and map'**
+  String get desktopLocationCombatAndMap;
 
   /// No description provided for @desktopLocationDmTable.
   ///
@@ -7593,17 +7581,41 @@ abstract class CoreLocalizations {
   /// **'My session'**
   String get desktopSidebarMySession;
 
-  /// No description provided for @desktopSidebarTable.
+  /// No description provided for @desktopSidebarGroupGame.
   ///
   /// In en, this message translates to:
-  /// **'Table'**
-  String get desktopSidebarTable;
+  /// **'Game'**
+  String get desktopSidebarGroupGame;
 
-  /// No description provided for @desktopSidebarDocuments.
+  /// No description provided for @desktopSidebarGroupWorld.
   ///
   /// In en, this message translates to:
-  /// **'Documents'**
-  String get desktopSidebarDocuments;
+  /// **'World'**
+  String get desktopSidebarGroupWorld;
+
+  /// No description provided for @desktopSidebarGroupTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade'**
+  String get desktopSidebarGroupTrade;
+
+  /// No description provided for @desktopSidebarGroupReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get desktopSidebarGroupReference;
+
+  /// No description provided for @desktopSidebarGroupCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get desktopSidebarGroupCampaign;
+
+  /// No description provided for @desktopSidebarCombatAndMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Combat and map'**
+  String get desktopSidebarCombatAndMap;
 
   /// No description provided for @desktopSidebarCompendium.
   ///

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/styled_card.dart';
+import '../../../core/theme/tokens.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../domain/campaign_content_pack.dart';
@@ -79,21 +81,15 @@ class MissingRequirement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
+    return StyledCard(
       margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: scheme.errorContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
+      stripe: context.tokens.blood,
       child: Row(
         children: [
-          Icon(Icons.warning_amber_rounded, color: scheme.onErrorContainer),
+          Icon(Icons.warning_amber_rounded, color: context.tokens.blood),
           const SizedBox(width: 8),
-          Expanded(
-            child: Text(text, style: TextStyle(color: scheme.onErrorContainer)),
-          ),
+          Expanded(child: Text(text)),
           if (onFix != null)
             TextButton(
               key: Key('campaign-pack-enable-required-$packId'),

@@ -28,7 +28,7 @@ void main() {
       await levelUpNext(tester);
 
       expect(find.byKey(const Key('levelup-choice-multiclass-skill')), findsOneWidget);
-      expect(find.text('Habilidad de multiclase'), findsWidgets);
+      expect(find.text('HABILIDAD DE MULTICLASE'), findsWidgets);
       expect(
         find.text('Al entrar en Pícaro como multiclase ganas una habilidad de su lista.'),
         findsOneWidget,

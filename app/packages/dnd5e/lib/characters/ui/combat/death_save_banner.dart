@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -18,15 +19,11 @@ class DeathSaveBanner extends StatelessWidget {
     }
     final theme = Theme.of(context);
     final l = context.l5e;
-    return Container(
+    return StyledCard(
       key: const Key('death-save-banner'),
       margin: const EdgeInsets.only(top: 4),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(
-        color: context.tokens.blood.withValues(alpha: 0.18),
-        border: Border.all(color: context.tokens.blood),
-        borderRadius: BorderRadius.circular(8),
-      ),
+      stripe: context.tokens.blood,
       child: Row(
         children: [
           const Icon(Icons.edit_note, size: 18),

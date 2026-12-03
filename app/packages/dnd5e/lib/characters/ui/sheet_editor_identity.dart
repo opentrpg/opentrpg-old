@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../catalog/data/catalog_controllers.dart';
-import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
 import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
@@ -45,7 +45,7 @@ mixin SheetEditorIdentity on ConsumerState<SheetEditorForm>, SheetEditorFields {
   List<Widget> buildPersonalitySection() {
     final l = context.l5e;
     return [
-      SectionTitle(l.sheetEditorPersonality),
+      SectionHeader.flush(l.sheetEditorPersonality),
       personalityField(
         const Key('editor-personality-traits'),
         traitsController,

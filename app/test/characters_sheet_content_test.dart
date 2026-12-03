@@ -65,8 +65,9 @@ void main() {
 
       await openDetailTab(tester, 'tab-spells');
 
-      expect(find.text('Cantrip'), findsOneWidget);
-      expect(find.text('Level 1'), findsNWidgets(2));
+      expect(find.text('CANTRIP'), findsOneWidget);
+      expect(find.text('LEVEL 1'), findsOneWidget);
+      expect(find.text('Level 1'), findsOneWidget);
       expect(find.text('Used 1 / 2'), findsOneWidget);
       expect(find.text('Magic Missile'), findsOneWidget);
       expect(find.text('Prepared'), findsOneWidget);

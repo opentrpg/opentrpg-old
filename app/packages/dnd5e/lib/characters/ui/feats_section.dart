@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:opentrpg_core/core/ui/conditioned_entry.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../catalog/ui/detail_widgets.dart';
 import '../../l10n/dnd5e_l10n.dart';
@@ -43,7 +44,7 @@ class FeatsSection extends StatelessWidget {
       key: const Key('sheet-feats'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.sheetFeatsTitle),
+        SectionHeader.flush(l.sheetFeatsTitle),
         if (feats.isEmpty) Text(l.sheetFeatsNone),
         for (final feat in feats)
           if (feat.requirements.isEmpty && feat.trigger == null && feat.uses == null)

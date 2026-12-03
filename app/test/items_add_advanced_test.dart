@@ -56,7 +56,7 @@ void main() {
       await openInventoryItems(tester);
       await menuItems(tester, 'gloves', 'View details');
 
-      expect(find.text('Effects'), findsOneWidget);
+      expect(find.text('EFFECTS'), findsOneWidget);
       expect(find.text('• +3 Dexterity'), findsOneWidget);
       expect(find.text('• Strength 19'), findsOneWidget);
       expect(find.text('• +1 to all saves'), findsOneWidget);

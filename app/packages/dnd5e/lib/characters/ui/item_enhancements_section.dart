@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/core/ui/detail_widgets.dart';
 import 'package:opentrpg_core/features/items/data/inventory_repository.dart';
 import 'package:opentrpg_core/features/items/data/items_controllers.dart';
 import 'package:opentrpg_core/features/items/data/models.dart' show CharacterItem;
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../dnd5e_characters_controller.dart';
@@ -41,7 +41,7 @@ class ItemEnhancementsSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (feature != null || c.itemEnhancements.isNotEmpty) ...[
-          SectionTitle(l.itemEnhancementsTitle),
+          SectionHeader.flush(l.itemEnhancementsTitle),
           if (feature != null)
             Text(
               l.itemEnhancementsLimit(feature.featureName, feature.maxPerItem),
@@ -69,7 +69,7 @@ class ItemEnhancementsSection extends ConsumerWidget {
             ),
         ],
         if (c.grafts.isNotEmpty) ...[
-          SectionTitle(l.itemEnhancementsGrafts),
+          SectionHeader.flush(l.itemEnhancementsGrafts),
           Wrap(
             key: const Key('grafts'),
             spacing: 8,

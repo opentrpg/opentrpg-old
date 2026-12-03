@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/components.dart' show SectionHeader;
 import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/detail_widgets.dart';
 import '../../../l10n/core_l10n.dart';
@@ -123,28 +124,26 @@ class EffectiveItemPage extends ConsumerWidget {
           for (final (label, value) in extraFacts) FactRow(label, value),
           for (final fact in system.itemFacts(i)) _row(fact.label, fact.value, fact.fields),
           if (modifiersView != null) ...[
-            Row(
-              children: [
-                Expanded(child: SectionTitle(l.effectiveItemEffects)),
-                if (_marked(modifiers!.fields))
-                  KeyedSubtree(
-                    key: Key('override-mark-${modifiers.fields.first}'),
-                    child: const OverrideBadge(),
-                  ),
-              ],
+            SectionHeader.flush(
+              l.effectiveItemEffects,
+              trailing: _marked(modifiers!.fields)
+                  ? KeyedSubtree(
+                      key: Key('override-mark-${modifiers.fields.first}'),
+                      child: const OverrideBadge(),
+                    )
+                  : null,
             ),
             modifiersView,
           ],
           if (i.description.isNotEmpty) ...[
-            Row(
-              children: [
-                Expanded(child: SectionTitle(l.effectiveItemDescription)),
-                if (_marked(const ['description']))
-                  KeyedSubtree(
-                    key: const Key('override-mark-description'),
-                    child: const OverrideBadge(),
-                  ),
-              ],
+            SectionHeader.flush(
+              l.effectiveItemDescription,
+              trailing: _marked(const ['description'])
+                  ? KeyedSubtree(
+                      key: const Key('override-mark-description'),
+                      child: const OverrideBadge(),
+                    )
+                  : null,
             ),
             Paragraphs(i.description),
           ],

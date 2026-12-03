@@ -15,7 +15,7 @@ void main() {
 
       expect(find.byKey(const Key('step-origin')), findsOneWidget);
       expect(find.text('Step 7 of 9 · Class choices'), findsOneWidget);
-      expect(find.text('Your class'), findsOneWidget);
+      expect(find.text('YOUR CLASS'), findsOneWidget);
       expect(find.text('Fighting Style'), findsOneWidget);
       expect(find.text('Class · level 1'), findsWidgets);
       expect(find.byKey(const Key('origin-choice-class.estilo-arma-weapon')), findsNothing);
@@ -66,7 +66,7 @@ void main() {
       );
       await firstClassNext(tester);
       expect(find.text('Step 7 of 9 · Origin and class choices'), findsOneWidget);
-      expect(find.text('Your origin and your class'), findsOneWidget);
+      expect(find.text('YOUR ORIGIN AND YOUR CLASS'), findsOneWidget);
       expect(find.text('Habilidades (raza)'), findsOneWidget);
       expect(find.text('Fighting Style'), findsOneWidget);
     });

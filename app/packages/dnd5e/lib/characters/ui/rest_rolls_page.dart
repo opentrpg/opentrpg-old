@@ -2,11 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../models.dart';
 import 'combat/resources_section.dart' show resourcesOf;
-import 'level_up/level_up_widgets.dart' show LevelUpHeading;
+import 'level_up/level_up_widgets.dart' show LevelUpNote;
 import 'rest_roll_card.dart';
 import 'rest_rolls_actions.dart';
 import 'wizard_close_button.dart';
@@ -55,7 +56,11 @@ class _RestRollsPageState extends ConsumerState<RestRollsPage> with RestRollsAct
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                     children: [
-                      LevelUpHeading(l.restRollsHeading, subtitle: l.restRollsSubtitle),
+                      SectionHeader(
+                        l.restRollsHeading,
+                        padding: LevelUpNote.headingPadding,
+                        subtitle: LevelUpNote.of(l.restRollsSubtitle),
+                      ),
                       if (pending.isEmpty) Text(l.restRollsNone, style: theme.textTheme.bodyMedium),
                       for (final r in pending)
                         RestRollCard(

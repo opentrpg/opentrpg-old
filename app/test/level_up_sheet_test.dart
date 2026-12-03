@@ -49,7 +49,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.descendant(of: section, matching: find.text('Feats')), findsOneWidget);
+      expect(find.descendant(of: section, matching: find.text('FEATS')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('Grappler')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('Level 4')), findsOneWidget);
       expect(

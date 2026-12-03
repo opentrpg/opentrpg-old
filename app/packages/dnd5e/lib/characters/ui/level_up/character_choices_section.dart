@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
-import '../../../catalog/ui/detail_widgets.dart' show SectionTitle;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/character_format.dart' show abilityAbbreviation;
 import '../../domain/class_theme.dart';
@@ -70,7 +70,7 @@ class CharacterChoicesSection extends StatelessWidget {
       key: const Key('sheet-choices'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.levelUpChoicesTitle),
+        SectionHeader.flush(l.levelUpChoicesTitle),
         if (choices.isEmpty) Text(l.levelUpChoicesEmpty, style: theme.textTheme.bodyMedium),
         for (final entry in groups.entries) ...[
           Padding(

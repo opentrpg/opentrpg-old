@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:opentrpg_core/core/ui/source_chip.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../characters/domain/height_weight.dart' show describeHeightWeightTable;
 import '../../characters/domain/character_format.dart' show sizeLabel;
@@ -55,12 +56,12 @@ class RaceDetailPage extends ConsumerWidget {
                 key: const Key('race-height-weight'),
               ),
             if (r.traits.isNotEmpty) ...[
-              SectionTitle(l.catalogTraits),
+              SectionHeader.flush(l.catalogTraits),
               for (final t in r.traits)
                 ExpandableEntry(title: t.name, description: t.description, original: t.original),
             ],
             if (r.subraces.isNotEmpty) ...[
-              SectionTitle(l.catalogRaceSubraces),
+              SectionHeader.flush(l.catalogRaceSubraces),
               for (final sub in r.subraces) SubraceCard(subrace: sub),
             ],
           ],

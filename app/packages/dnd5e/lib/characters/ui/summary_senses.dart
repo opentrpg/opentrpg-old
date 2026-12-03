@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../catalog/ui/beast_labels.dart';
-import '../../catalog/ui/detail_widgets.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../models.dart';
 import '../../ui/measure_format.dart';
@@ -31,7 +31,7 @@ class SummarySenses extends StatelessWidget {
       key: const Key('summary-senses'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.sheetSummarySenses),
+        SectionHeader.flush(l.sheetSummarySenses),
         for (final e in sheet.senses.entries)
           row(
             senseLabel(l, e.key),

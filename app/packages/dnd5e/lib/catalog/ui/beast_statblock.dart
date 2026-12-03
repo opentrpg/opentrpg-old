@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../characters/domain/character_format.dart' show sizeLabel, skillLabel;
 import '../../i18n/glossary.dart' show damageDefenseLabel;
@@ -90,7 +91,7 @@ class BeastStatblock extends StatelessWidget {
         ].join(', '),
       ),
       if (b.traits.isNotEmpty) ...[
-        SectionTitle(l.catalogTraits),
+        SectionHeader.flush(l.catalogTraits),
         for (final t in b.traits)
           ExpandableEntry(
             key: Key('beast-trait-${t.name}'),
@@ -103,21 +104,21 @@ class BeastStatblock extends StatelessWidget {
           ),
       ],
       if (b.actions.isNotEmpty) ...[
-        SectionTitle(l.catalogBeastActions),
+        SectionHeader.flush(l.catalogBeastActions),
         for (final (i, a) in b.actions.indexed) BeastActionCard(action: a, position: i),
       ],
       if (b.reactions.isNotEmpty) ...[
-        SectionTitle(l.catalogBeastReactions),
+        SectionHeader.flush(l.catalogBeastReactions),
         for (final (i, a) in b.reactions.indexed)
           BeastActionCard(action: a, position: b.actions.length + i),
       ],
       if (b.legendaryActions.isNotEmpty) ...[
-        SectionTitle(l.catalogBeastLegendaryActions),
+        SectionHeader.flush(l.catalogBeastLegendaryActions),
         for (final (i, a) in b.legendaryActions.indexed)
           BeastActionCard(action: a, position: b.actions.length + b.reactions.length + i),
       ],
       if (b.description != null) ...[
-        SectionTitle(l.catalogDescription),
+        SectionHeader.flush(l.catalogDescription),
         Paragraphs.text(b.description!),
         OriginalText(shown: [b.description!], original: b.original, field: 'description'),
       ],

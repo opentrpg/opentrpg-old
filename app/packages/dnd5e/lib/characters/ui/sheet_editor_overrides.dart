@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
+import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle, SectionHeader;
 
-import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
 import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
@@ -20,7 +19,7 @@ mixin SheetEditorOverrides
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.sheetEditorOverrides),
+        SectionHeader.flush(l.sheetEditorOverrides),
         Text(l.sheetEditorOverridesHint),
         const SizedBox(height: 8),
         for (var i = 0; i < overrides.length; i++)

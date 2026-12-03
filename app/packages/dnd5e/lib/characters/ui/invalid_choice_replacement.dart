@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart' show abilityAbbreviation;
@@ -35,10 +36,10 @@ class InvalidChoiceReplacement extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          LevelUpHeading(
+          SectionHeader(
             choice.name,
-            subtitle: reason ?? choice.note,
-            richSubtitle: reason == null,
+            padding: LevelUpNote.headingPadding,
+            subtitle: LevelUpNote.of(reason ?? choice.note, rich: reason == null),
           ),
           if (choice.options.every((o) => !o.eligible) || choice.required == 0)
             Text(

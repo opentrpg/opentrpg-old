@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
@@ -43,7 +44,11 @@ class LevelUpReviewStep extends ConsumerWidget {
 
     return LevelUpStepList(
       children: [
-        LevelUpHeading(l.levelUpStepReview, subtitle: l.levelUpReviewSubtitle(plan.targetLevel)),
+        SectionHeader(
+          l.levelUpStepReview,
+          padding: LevelUpNote.headingPadding,
+          subtitle: LevelUpNote.of(l.levelUpReviewSubtitle(plan.targetLevel)),
+        ),
         row(
           LevelUpStep.classChoice,
           l.levelUpStepClass,

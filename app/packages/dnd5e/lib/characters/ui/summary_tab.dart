@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/stat_tiles.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../catalog/data/models.dart' show ItemModifier;
 import '../../catalog/domain/item_modifier_format.dart';
@@ -36,12 +37,12 @@ class SummaryTab extends StatelessWidget {
     return SheetTabList(
       children: [
         if (c.invalidChoices.isNotEmpty) InvalidChoicesNotice(character: c),
-        SectionTitle(l.sheetSummaryAbilities),
+        SectionHeader.flush(l.sheetSummaryAbilities),
         StatTileGrid(
           key: const Key('abilities-grid'),
           children: [for (final key in abilityKeys) AbilityCard(character: c, abilityKey: key)],
         ),
-        SectionTitle(l.sheetSummaryCombat),
+        SectionHeader.flush(l.sheetSummaryCombat),
         SummaryCombatGrid(character: c),
         FactRow(
           l.sheetSummaryHeightWeight,
@@ -55,11 +56,11 @@ class SummaryTab extends StatelessWidget {
             key: const Key('summary-size'),
           ),
         if (sheet.classSaveDcs.isNotEmpty) ...[
-          SectionTitle(l.sheetSummaryClassDc),
+          SectionHeader.flush(l.sheetSummaryClassDc),
           for (final dc in sheet.classSaveDcs) ClassSaveDcRow(character: c, dc: dc),
         ],
         if (c.companion != null || c.companionFeature != null) ...[
-          SectionTitle(l.sheetSummaryCompanion),
+          SectionHeader.flush(l.sheetSummaryCompanion),
           CompanionSection(character: c, canEdit: canEdit, isDm: isDm),
         ],
         if (EntitySection.shows(c) || canEdit)
@@ -69,7 +70,7 @@ class SummaryTab extends StatelessWidget {
             isDm: isDm,
             title: l.entitySectionTitle,
           ),
-        SectionTitle(l.sheetSummarySaves),
+        SectionHeader.flush(l.sheetSummarySaves),
         for (final key in abilityKeys) SavingThrowRow(character: c, abilityKey: key),
         if (hasDefenses(sheet)) DefensesSection(sheet: sheet),
         if (hasSenses(sheet)) SummarySenses(sheet: sheet),
@@ -77,7 +78,7 @@ class SummaryTab extends StatelessWidget {
           ItemEnhancementsSection(character: c, canEdit: canEdit),
         if (sheet.breathWeapon != null) BreathWeaponCard(character: c),
         if (sheet.itemEffects.isNotEmpty) ...[
-          SectionTitle(l.sheetSummaryItemEffects),
+          SectionHeader.flush(l.sheetSummaryItemEffects),
           for (var i = 0; i < sheet.itemEffects.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 4),

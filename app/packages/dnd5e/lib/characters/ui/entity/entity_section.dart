@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/ui/detail_widgets.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -103,7 +103,7 @@ class EntitySectionBlock extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (title case final text?) SectionTitle(text),
+        if (title case final text?) SectionHeader.flush(text),
         EntitySection(character: character, canEdit: canEdit, isDm: isDm),
       ],
     );

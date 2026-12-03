@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_dnd5e/characters/data/character_wizard_controller.dart';
 
 import 'helpers/app_pump.dart';
@@ -51,11 +52,11 @@ void main() {
       expect(wizardText(tester, 'wizard-error'), 'Background and proficiencies: choose 2 skills');
       expect(find.byKey(const Key('review-error-background')), findsOneWidget);
       expect(find.byKey(const Key('review-error-race')), findsNothing);
-      final card = tester.widget<Card>(find.byKey(const Key('review-background')));
+      final card = tester.widget<StyledCard>(find.byKey(const Key('review-background')));
       final error = Theme.of(tester.element(find.byKey(const Key('step-review'))))
           .colorScheme
           .error;
-      expect((card.shape! as RoundedRectangleBorder).side.color, error);
+      expect(card.outline, error);
 
       await wizardTap(tester, find.byKey(const Key('wizard-submit')));
       expect(setup.characters.created, isEmpty);

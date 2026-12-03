@@ -36,7 +36,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Effects'), findsOneWidget);
+      expect(find.text('EFFECTS'), findsOneWidget);
       expect(find.text('• Strength 19'), findsOneWidget);
       expect(find.text('• +1 AC'), findsOneWidget);
       expect(find.text('• +1 to all saves'), findsOneWidget);

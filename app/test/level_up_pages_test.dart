@@ -43,7 +43,7 @@ void main() {
       final (:characters, router: _) = await pumpLevelUp(tester, plan: archetypeLevelUpPlan());
 
       expect(find.byKey(const Key('levelup-class')), findsOneWidget);
-      expect(find.text('You level up to level 3'), findsOneWidget);
+      expect(find.text('YOU LEVEL UP TO LEVEL 3'), findsOneWidget);
       expect(characters.levelUpPlanRequests, [null]);
       expect(find.byKey(const Key('levelup-class-fighter')), findsOneWidget);
       expect(

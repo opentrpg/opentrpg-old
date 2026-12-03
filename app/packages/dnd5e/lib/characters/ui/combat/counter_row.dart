@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/amount_meter.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
@@ -129,25 +130,11 @@ class _ThresholdMarks extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          LayoutBuilder(
-            builder: (context, constraints) => Stack(
-              children: [
-                LinearProgressIndicator(
-                  key: Key('counter-${c.key}-bar'),
-                  value: c.cap == 0 ? 0 : (c.value / c.cap).clamp(0.0, 1.0),
-                  minHeight: 8,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                for (final t in c.thresholds)
-                  if (t.at < c.cap)
-                    Positioned(
-                      left: constraints.maxWidth * t.at / c.cap,
-                      top: 0,
-                      bottom: 0,
-                      child: Container(width: 2, color: scheme.onSurface),
-                    ),
-              ],
-            ),
+          AmountMeter(
+            key: Key('counter-${c.key}-bar'),
+            current: c.value,
+            max: c.cap,
+            marks: [for (final t in c.thresholds) t.at],
           ),
           const SizedBox(height: 4),
           Wrap(

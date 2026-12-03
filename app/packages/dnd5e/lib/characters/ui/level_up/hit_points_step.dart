@@ -7,6 +7,7 @@ import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/features/dice/ui/roll_input_button.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
@@ -66,9 +67,12 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
     final modesUnknown = state.hitPointModes.isEmpty;
     return LevelUpStepList(
       children: [
-        LevelUpHeading(
+        SectionHeader(
           l.levelUpHpTitle,
-          subtitle: fixed ? l.levelUpHpFixedSubtitle(die) : l.levelUpHpSubtitle(die),
+          padding: LevelUpNote.headingPadding,
+          subtitle: LevelUpNote.of(
+            fixed ? l.levelUpHpFixedSubtitle(die) : l.levelUpHpSubtitle(die),
+          ),
         ),
         Center(
           child: SizedBox.square(

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
@@ -22,14 +23,9 @@ class ReviewSectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Card(
+    return StyledCard(
       key: Key('review-${step.name}'),
-      shape: error == null
-          ? null
-          : RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: scheme.error, width: 2),
-            ),
+      outline: error == null ? null : scheme.error,
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(

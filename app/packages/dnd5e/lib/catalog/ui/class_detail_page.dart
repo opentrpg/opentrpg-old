@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:opentrpg_core/core/ui/source_chip.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../i18n/glossary.dart' show proficienciesLabel;
 import '../../l10n/dnd5e_l10n.dart';
@@ -61,19 +62,19 @@ class ClassDetailPage extends ConsumerWidget {
               OriginalText(shown: c.description, original: c.original, field: 'description'),
             ],
             if (c.spellcasting case final spellcasting?) ...[
-              SectionTitle(l.catalogClassSpellcasting),
+              SectionHeader.flush(l.catalogClassSpellcasting),
               ClassSpellcastingFacts(spellcasting: spellcasting),
             ],
             if (c.resources.isNotEmpty) ...[
-              SectionTitle(l.catalogClassResources),
+              SectionHeader.flush(l.catalogClassResources),
               for (final resource in c.resources) ClassResourceEntry(resource: resource),
             ],
             if (c.multiclassing case final multiclassing?) ...[
-              SectionTitle(l.catalogClassMulticlassing),
+              SectionHeader.flush(l.catalogClassMulticlassing),
               ClassMulticlassingFacts(multiclassing: multiclassing),
             ],
             if (c.subclasses.isNotEmpty) ...[
-              SectionTitle(
+              SectionHeader.flush(
                 c.subclassFlavor == null
                     ? l.catalogClassSubclasses
                     : l.catalogClassSubclassesFlavored(c.subclassFlavor!),
@@ -81,11 +82,11 @@ class ClassDetailPage extends ConsumerWidget {
               for (final sub in c.subclasses) ClassSubclassEntry(subclass: sub),
             ],
             if (c.levels.isNotEmpty) ...[
-              SectionTitle(l.catalogClassLevelTable),
+              SectionHeader.flush(l.catalogClassLevelTable),
               ClassLevelTable(detail: c),
             ],
             if (c.levels.any((lv) => lv.features.isNotEmpty)) ...[
-              SectionTitle(l.catalogTraits),
+              SectionHeader.flush(l.catalogTraits),
               for (final level in c.levels)
                 for (final feature in level.features)
                   ExpandableEntry(

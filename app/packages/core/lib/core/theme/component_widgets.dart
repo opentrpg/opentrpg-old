@@ -51,7 +51,13 @@ class SectionHeader extends StatelessWidget {
     this.padding = const EdgeInsets.fromLTRB(16, 20, 16, 8),
     this.trailing,
     this.leading,
+    this.subtitle,
   });
+
+  const SectionHeader.flush(this.title, {super.key, this.trailing, this.leading, this.subtitle})
+    : padding = flushPadding;
+
+  static const flushPadding = EdgeInsets.only(top: 20, bottom: 8);
 
   final String title;
   final EdgeInsetsGeometry padding;
@@ -59,6 +65,8 @@ class SectionHeader extends StatelessWidget {
   final Widget? trailing;
 
   final Widget? leading;
+
+  final Widget? subtitle;
 
   static TextStyle styleOf(BuildContext context) {
     final tokens = context.tokens;
@@ -79,17 +87,25 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final smallCaps = context.styleTokens.titleCase == SectionTitleCase.smallCaps;
+    final text = Text(
+      smallCaps ? title.toUpperCase() : title,
+      style: styleOf(context),
+      semanticsLabel: title,
+    );
+    final below = subtitle;
     return Padding(
       padding: padding,
       child: Row(
+        crossAxisAlignment: below == null ? CrossAxisAlignment.center : CrossAxisAlignment.start,
         children: [
           if (leading != null) ...[leading!, const SizedBox(width: 8)],
           Expanded(
-            child: Text(
-              smallCaps ? title.toUpperCase() : title,
-              style: styleOf(context),
-              semanticsLabel: title,
-            ),
+            child: below == null
+                ? text
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [text, const SizedBox(height: 4), below],
+                  ),
           ),
           if (trailing != null) ...[const SizedBox(width: 8), trailing!],
         ],

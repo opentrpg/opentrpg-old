@@ -34,9 +34,9 @@ void main() {
       expect(find.text('15.5 gp'), findsOneWidget);
       expect(find.text('Weight 12.5 / 240 lb'), findsOneWidget);
       expect(find.text('Attuned 1/3'), findsOneWidget);
-      expect(find.text('Equipped (1)'), findsOneWidget);
-      expect(find.text('Backpack (1)'), findsOneWidget);
-      expect(find.text('Consumables (1)'), findsOneWidget);
+      expect(find.text('EQUIPPED (1)'), findsOneWidget);
+      expect(find.text('BACKPACK (1)'), findsOneWidget);
+      expect(find.text('CONSUMABLES (1)'), findsOneWidget);
       expect(find.text('×3'), findsOneWidget);
       expect(find.text('Attuned'), findsOneWidget);
 
@@ -113,7 +113,7 @@ void main() {
       await menuItems(tester, 'ring', 'Equip');
       expect(inventory.patches.single.patch.equipped, isTrue);
       expect(find.text('Item equipped.'), findsOneWidget);
-      expect(find.text('Equipped (1)'), findsOneWidget);
+      expect(find.text('EQUIPPED (1)'), findsOneWidget);
 
       await menuItems(tester, 'ring', 'Attune');
       expect(inventory.patches.last.patch.system?['attuned'], isTrue);

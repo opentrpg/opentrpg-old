@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import '../../models.dart';
-import '../level_up/level_up_widgets.dart' show LevelUpHeading;
+import '../level_up/level_up_widgets.dart' show LevelUpNote;
 import '../linked_choice_line.dart';
 import '../origin_choices_widgets.dart';
 import 'step_basics.dart' show stepPadding;
@@ -48,7 +49,11 @@ class OriginStep extends ConsumerWidget {
       key: const Key('step-origin'),
       padding: stepPadding,
       children: [
-        LevelUpHeading(state.originStepTitleOf(l), subtitle: state.originStepSubtitleOf(l)),
+        SectionHeader(
+          state.originStepTitleOf(l),
+          padding: LevelUpNote.headingPadding,
+          subtitle: LevelUpNote.of(state.originStepSubtitleOf(l)),
+        ),
         if (choices.isEmpty) Text(l.wizardOriginNothing),
         for (final choice in choices) ...[
           if (choice.linkedTo case final link?)

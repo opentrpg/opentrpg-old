@@ -13,56 +13,41 @@ class LevelUpStepList extends StatelessWidget {
   }
 }
 
-class LevelUpHeading extends StatelessWidget {
-  const LevelUpHeading(
-    this.title, {
-    super.key,
-    this.subtitle,
-    this.trailing,
-    this.warning,
-    this.richSubtitle = false,
-  });
+class LevelUpNote extends StatelessWidget {
+  const LevelUpNote(this.text, {super.key, this.rich = false, this.warning});
 
-  final String title;
-  final String? subtitle;
-  final Widget? trailing;
+  static const headingPadding = EdgeInsets.only(top: 8, bottom: 12);
+
+  final String? text;
+  final bool rich;
   final String? warning;
-  final bool richSubtitle;
+
+  static LevelUpNote? of(String? text, {bool rich = false, String? warning}) =>
+      (text?.isNotEmpty ?? false) || (warning?.isNotEmpty ?? false)
+      ? LevelUpNote(text, rich: rich, warning: warning)
+      : null;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodyMedium?.copyWith(color: context.tokens.boneMuted);
-    return Padding(
-      padding: const EdgeInsets.only(top: 8, bottom: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: theme.textTheme.headlineSmall),
-                if (subtitle != null && subtitle!.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  richSubtitle
-                      ? Paragraphs.text(subtitle!, style: muted)
-                      : Text(subtitle!, style: muted),
-                ],
-                if (warning != null && warning!.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    warning!,
-                    key: const Key('levelup-choice-warning'),
-                    style: theme.textTheme.bodySmall?.copyWith(color: context.tokens.blood),
-                  ),
-                ],
-              ],
+    final note = text;
+    final alert = warning;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (note != null && note.isNotEmpty)
+          rich ? Paragraphs.text(note, style: muted) : Text(note, style: muted),
+        if (alert != null && alert.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.only(top: note == null || note.isEmpty ? 0 : 4),
+            child: Text(
+              alert,
+              key: const Key('levelup-choice-warning'),
+              style: theme.textTheme.bodySmall?.copyWith(color: context.tokens.blood),
             ),
           ),
-          ?trailing,
-        ],
-      ),
+      ],
     );
   }
 }

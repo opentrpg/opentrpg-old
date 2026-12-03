@@ -62,7 +62,7 @@ void main() {
 
       final section = find.byKey(const Key('spells-race'));
       expect(section, findsOneWidget);
-      expect(find.descendant(of: section, matching: find.text('Race')), findsOneWidget);
+      expect(find.descendant(of: section, matching: find.text('RACE')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('Race: ')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('11')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('+3')), findsOneWidget);

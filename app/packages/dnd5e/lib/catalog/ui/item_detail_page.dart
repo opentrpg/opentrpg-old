@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:opentrpg_core/core/ui/source_chip.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../i18n/glossary.dart';
 import '../../items/item_facts.dart' show dnd5eModeFacts;
@@ -72,12 +73,12 @@ class ItemDetailPage extends ConsumerWidget {
             for (final fact in dnd5eModeFacts(l, i.system)) FactRow(fact.label, fact.value),
             if (i.properties.isNotEmpty) _PropertyTexts(properties: i.properties),
             if (i.modifiers.isNotEmpty || i.effects.isNotEmpty) ...[
-              SectionTitle(l.catalogItemEffects),
+              SectionHeader.flush(l.catalogItemEffects),
               ModifierLines(i.modifiers),
               for (final effect in i.effects) Text(effect),
             ],
             if (i.description.isNotEmpty) ...[
-              SectionTitle(l.catalogDescription),
+              SectionHeader.flush(l.catalogDescription),
               Paragraphs(i.description),
               OriginalText(shown: i.description, original: i.original, field: 'description'),
             ],

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/core/ui/detail_widgets.dart' show SectionTitle;
 import 'package:opentrpg_core/features/items/data/items_controllers.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../catalog/data/catalog_controllers.dart';
 import '../../catalog/data/models.dart' show ReferenceKinds;
@@ -80,7 +80,7 @@ class ProficienciesSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final group in groups) ...[
-          SectionTitle(_title(l, group.type)),
+          SectionHeader.flush(_title(l, group.type)),
           for (final (:row, :name) in [
             for (final r in group.rows) (row: r, name: nameOf(group.type, r.key)),
           ]..sort((a, b) => foldText(a.name).compareTo(foldText(b.name))))

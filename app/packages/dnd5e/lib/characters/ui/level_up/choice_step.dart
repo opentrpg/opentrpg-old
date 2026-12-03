@@ -40,15 +40,18 @@ class LevelUpChoiceStep extends ConsumerWidget {
 
     return LevelUpStepList(
       children: [
-        LevelUpHeading(
+        SectionHeader(
           choice.displayName,
-          subtitle: choice.note.isNotEmpty
-              ? choice.note
-              : choice.replacementOnly
-              ? l.levelUpChoiceReplaceOptional
-              : null,
-          richSubtitle: choice.note.isNotEmpty,
-          warning: choice.warning,
+          padding: LevelUpNote.headingPadding,
+          subtitle: LevelUpNote.of(
+            choice.note.isNotEmpty
+                ? choice.note
+                : choice.replacementOnly
+                ? l.levelUpChoiceReplaceOptional
+                : null,
+            rich: choice.note.isNotEmpty,
+            warning: choice.warning,
+          ),
           trailing: isImprovement || same
               ? null
               : Padding(

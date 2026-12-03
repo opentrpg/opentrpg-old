@@ -87,7 +87,6 @@ class _InventoryViewState extends ConsumerState<_InventoryView> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final theme = Theme.of(context);
     final system = ref.watch(campaignSystemUiProvider(character.campaignId));
     String textOf(CharacterItem item) => inventorySearchText(item, system);
     final filters = inventoryFilters(l, system, inventory.items);
@@ -147,13 +146,10 @@ class _InventoryViewState extends ConsumerState<_InventoryView> {
           ),
         for (final group in InventoryGroup.values)
           if (grouped[group]?.isNotEmpty ?? false) ...[
-            Padding(
+            SectionHeader(
+              '${inventoryGroupLabel(l, group)} (${grouped[group]!.length})',
+              key: Key('inventory-group-${group.name}'),
               padding: const EdgeInsets.only(top: 16, bottom: 4),
-              child: Text(
-                '${inventoryGroupLabel(l, group)} (${grouped[group]!.length})',
-                key: Key('inventory-group-${group.name}'),
-                style: theme.textTheme.titleMedium,
-              ),
             ),
             for (final item in grouped[group]!) InventoryItemTile(character: character, item: item),
           ],

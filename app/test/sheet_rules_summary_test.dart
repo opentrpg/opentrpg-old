@@ -40,7 +40,7 @@ void main() {
       await pumpSheetTab(tester, SummaryTab(character: c));
 
       expect(find.byKey(const Key('defenses')), findsOneWidget);
-      expect(find.text('Defenses'), findsOneWidget);
+      expect(find.text('DEFENSES'), findsOneWidget);
       expect(find.byKey(const Key('resistance-cold')), findsOneWidget);
       expect(find.byKey(const Key('immunity-poison')), findsOneWidget);
       expect(find.text('veneno · Escamado'), findsOneWidget);
@@ -119,7 +119,7 @@ void main() {
       );
       await pumpSheetTab(tester, SummaryTab(character: c));
 
-      expect(find.text('Class DC'), findsOneWidget);
+      expect(find.text('CLASS DC'), findsOneWidget);
       expect(
         tester.widget<Text>(find.byKey(const Key('class-save-dc-classSaveDc.vigia.0'))).data,
         'DC 12',

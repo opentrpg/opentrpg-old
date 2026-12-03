@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/styled_card.dart';
 import '../theme/tokens.dart';
 import 'short_screen.dart';
 
@@ -26,20 +27,6 @@ class DetailList extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + MediaQuery.paddingOf(context).bottom),
       children: children,
-    );
-  }
-}
-
-class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 20, bottom: 8),
-      child: Text(text, style: Theme.of(context).textTheme.titleMedium),
     );
   }
 }
@@ -94,15 +81,10 @@ class FactGrid extends StatelessWidget {
     final valueStyle = theme.textTheme.bodyLarge?.copyWith(color: tokens.bone);
     final scaler = MediaQuery.textScalerOf(context);
     final direction = Directionality.of(context);
-    return Container(
+    return StyledCard(
       key: const Key('fact-grid'),
       margin: const EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.all(_padding),
-      decoration: BoxDecoration(
-        color: tokens.stone,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: tokens.rune.withValues(alpha: 0.8)),
-      ),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;

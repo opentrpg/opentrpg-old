@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../i18n/glossary.dart';
 import '../../l10n/dnd5e_l10n.dart';
@@ -122,11 +123,11 @@ class SpellDetailPage extends ConsumerWidget {
                       ?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
-            SectionTitle(l.catalogDescription),
+            SectionHeader.flush(l.catalogDescription),
             s.description.isEmpty ? Text(l.catalogNoDescription) : Paragraphs(s.description),
             OriginalText(shown: s.description, original: s.original, field: 'description'),
             if (s.higherLevel.isNotEmpty) ...[
-              SectionTitle(l.catalogSpellHigherLevel),
+              SectionHeader.flush(l.catalogSpellHigherLevel),
               Paragraphs(s.higherLevel),
               OriginalText(shown: s.higherLevel, original: s.original, field: 'higherLevel'),
             ],

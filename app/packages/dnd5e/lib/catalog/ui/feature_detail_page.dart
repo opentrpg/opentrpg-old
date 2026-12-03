@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../characters/domain/class_theme.dart';
 import '../../l10n/dnd5e_l10n.dart';
@@ -48,7 +49,7 @@ class FeatureDetailPage extends ConsumerWidget {
               l.catalogSubclass,
               f.subclassIndex == null ? null : titleFromIndex(f.subclassIndex!),
             ),
-            SectionTitle(l.catalogDescription),
+            SectionHeader.flush(l.catalogDescription),
             f.description.isEmpty ? Text(l.catalogNoDescription) : Paragraphs(f.description),
             OriginalText(shown: f.description, original: f.original, field: 'description'),
             if (f.trigger case final trigger?) ...[

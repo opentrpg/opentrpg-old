@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
-import '../../catalog/ui/detail_widgets.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../../catalog/domain/catalog_format.dart';
 import '../domain/character_format.dart';
@@ -46,7 +46,7 @@ class DefensesSection extends StatelessWidget {
       key: const Key('defenses'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.sheetDefensesTitle),
+        SectionHeader.flush(l.sheetDefensesTitle),
         if (sheet.resistances.isNotEmpty)
           group(l.sheetDefensesResistances, 'resistances', [
             for (final r in sheet.resistances)

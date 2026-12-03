@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
-import '../level_up/level_up_widgets.dart' show LevelUpHeading;
+import '../level_up/level_up_widgets.dart' show LevelUpNote;
 import '../origin_choices_widgets.dart';
 import 'step_basics.dart' show stepPadding;
 
@@ -50,7 +51,11 @@ class StarterFeatStep extends ConsumerWidget {
       key: const Key('step-starter-feat'),
       padding: stepPadding,
       children: [
-        LevelUpHeading(l.wizardStarterFeatTitle, subtitle: l.wizardStarterFeatSubtitle),
+        SectionHeader(
+          l.wizardStarterFeatTitle,
+          padding: LevelUpNote.headingPadding,
+          subtitle: LevelUpNote.of(l.wizardStarterFeatSubtitle),
+        ),
         if (choice == null)
           Text(l.wizardStarterFeatNone, key: const Key('starter-feat-none'))
         else

@@ -40,7 +40,7 @@ Future<FakeEntityRepository> pumpOpenSeats(
   final entities = FakeEntityRepository()..seats = openVehicles;
   await pumpEntityWidget(
     tester,
-    EntitySectionBlock(character: character ?? mara(), canEdit: true, title: 'Vehicles and forms'),
+    EntitySectionBlock(character: character ?? mara(), canEdit: true, title: 'VEHICLES AND FORMS'),
     entities: entities,
     theme: theme,
   );
@@ -52,7 +52,7 @@ void main() {
     tester,
   ) async {
     final entities = await pumpOpenSeats(tester);
-    expect(find.text('Vehicles and forms'), findsOneWidget);
+    expect(find.text('VEHICLES AND FORMS'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('entity-open-seats')));
     await tester.pumpAndSettle();
@@ -83,7 +83,7 @@ void main() {
   testWidgets('another user\'s character or one already inside gets no picker', (tester) async {
     await pumpOpenSeats(tester, character: mara(owner: 'u2'));
     expect(find.byKey(const Key('entity-open-seats')), findsNothing);
-    expect(find.text('Vehicles and forms'), findsNothing);
+    expect(find.text('VEHICLES AND FORMS'), findsNothing);
 
     await pumpOpenSeats(tester, character: entityCharacter(inside: true));
     expect(find.byKey(const Key('entity-open-seats')), findsNothing);

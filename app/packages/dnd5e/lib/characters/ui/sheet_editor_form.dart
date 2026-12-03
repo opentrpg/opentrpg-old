@@ -3,10 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_controller.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../catalog/data/catalog_controllers.dart';
 import '../../catalog/data/models.dart' show ClassSummary;
-import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
 import '../../i18n/glossary.dart' show goldCoinLabel;
 import '../../l10n/dnd5e_l10n.dart';
 import '../../session/campaign_rules.dart';
@@ -95,7 +95,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm>
                     child: Text(l.sheetEditorApprovalNotice),
                   ),
                 ),
-              SectionTitle(l.sheetEditorIdentity),
+              SectionHeader.flush(l.sheetEditorIdentity),
               TextFormField(
                 key: const Key('editor-name'),
                 controller: nameController,
@@ -110,7 +110,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm>
               buildBackgroundAndAlignment(),
               const SizedBox(height: 12),
               buildHeightWeight(),
-              SectionTitle(l.sheetEditorHitPoints),
+              SectionHeader.flush(l.sheetEditorHitPoints),
               SegmentedButton<HpMode>(
                 key: const Key('editor-hp-mode'),
                 showSelectedIcon: false,
@@ -131,7 +131,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm>
               buildProficienciesSection(),
               buildSpellsSection(catalogClasses),
               buildOverridesSection(),
-              SectionTitle(l.sheetEditorMoney),
+              SectionHeader.flush(l.sheetEditorMoney),
               TextFormField(
                 key: const Key('editor-gold'),
                 controller: goldController,
@@ -144,7 +144,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm>
                 validator: (v) =>
                     goldTextToCopper(v ?? '') == null ? l.sheetEditorMoneyInvalid : null,
               ),
-              SectionTitle(l.sheetEditorNotesSection),
+              SectionHeader.flush(l.sheetEditorNotesSection),
               TextFormField(
                 key: const Key('editor-notes'),
                 controller: notesController,

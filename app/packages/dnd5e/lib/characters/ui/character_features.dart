@@ -5,8 +5,8 @@ import '../../catalog/data/catalog_controllers.dart';
 
 import 'package:opentrpg_core/core/ui/conditioned_entry.dart';
 import 'package:opentrpg_core/core/ui/requirement_lines.dart' show AvailableNowFilter;
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
-import '../../catalog/ui/detail_widgets.dart';
 import '../../i18n/glossary.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../models.dart';
@@ -94,7 +94,7 @@ class ClassFeatureList extends ConsumerWidget {
       key: Key('sheet-features-${cls.classIndex}'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionTitle(l.sheetFeaturesClassTitle(cls.localizedName, cls.level)),
+        SectionHeader.flush(l.sheetFeaturesClassTitle(cls.localizedName, cls.level)),
         if (features.isEmpty) Text(l.sheetFeaturesNone),
         for (final f in features)
           ConditionedEntry(

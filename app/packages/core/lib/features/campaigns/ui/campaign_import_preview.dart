@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/styled_card.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../l10n/core_l10n.dart';
 import '../domain/campaign_archive.dart';
@@ -16,7 +17,8 @@ class CampaignImportPreviewDialog extends StatelessWidget {
     final l10n = context.l10n;
     final counts = [
       for (final key in archiveCountKeys)
-        if ((preview.counts[key] ?? 0) > 0) (key, archiveCountLabel(l10n, key)!, preview.counts[key]!),
+        if ((preview.counts[key] ?? 0) > 0)
+          (key, archiveCountLabel(l10n, key)!, preview.counts[key]!),
     ];
     final muted = theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted);
     return AlertDialog(
@@ -60,15 +62,11 @@ class CampaignImportPreviewDialog extends StatelessWidget {
               for (final pack in preview.contentPacks) _PackLine(pack: pack),
             ],
             if (preview.missingPacks)
-              Container(
+              StyledCard(
                 key: const Key('archive-missing-packs'),
                 margin: const EdgeInsets.only(top: 12),
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: tokens.arcane.withValues(alpha: 0.14),
-                  border: Border.all(color: tokens.arcane),
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                stripe: tokens.arcane,
                 child: Text(l10n.archivePreviewMissingPacks),
               ),
             for (final warning in preview.warnings)

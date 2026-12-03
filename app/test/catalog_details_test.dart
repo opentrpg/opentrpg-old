@@ -23,7 +23,7 @@ void main() {
 
       expect(find.text('A bright streak flashes from your pointing finger.'), findsOneWidget);
       expect(find.text('The fire spreads around corners.'), findsOneWidget);
-      expect(find.text('At higher levels'), findsOneWidget);
+      expect(find.text('AT HIGHER LEVELS'), findsOneWidget);
       expect(find.text('Level 3 · Evocation'), findsOneWidget);
       expect(
         find.textContaining('V, S, M (a tiny ball of bat guano and sulfur)', findRichText: true),

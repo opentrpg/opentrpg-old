@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
@@ -47,7 +48,7 @@ class OptionDetailPage extends ConsumerWidget {
             if (o.trigger case final trigger?)
               OriginalText(shown: [trigger], original: o.original, field: 'trigger', rich: false),
             if (o.repeatable) Text(l.catalogOptionRepeatable, key: const Key('option-repeatable')),
-            SectionTitle(l.catalogDescription),
+            SectionHeader.flush(l.catalogDescription),
             o.description.isEmpty ? Text(l.catalogNoDescription) : Paragraphs(o.description),
             OriginalText(shown: o.description, original: o.original, field: 'description'),
           ],

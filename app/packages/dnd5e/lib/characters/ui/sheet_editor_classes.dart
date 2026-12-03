@@ -2,11 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../catalog/data/catalog_providers.dart';
 import '../../catalog/data/models.dart' show AbilityScoreMethodKind, ClassSummary;
 import '../../catalog/domain/catalog_format.dart';
-import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
 import '../../dnd5e_routes.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
@@ -22,7 +22,7 @@ mixin SheetEditorClasses on ConsumerState<SheetEditorForm>, SheetEditorFields, S
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.sheetEditorBaseScores),
+        SectionHeader.flush(l.sheetEditorBaseScores),
         Wrap(
           spacing: 12,
           runSpacing: 8,
@@ -65,7 +65,7 @@ mixin SheetEditorClasses on ConsumerState<SheetEditorForm>, SheetEditorFields, S
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.sheetEditorClasses),
+        SectionHeader.flush(l.sheetEditorClasses),
         for (var i = 0; i < classes.length; i++)
           ClassRowTile(
             key: ObjectKey(classes[i]),
@@ -148,7 +148,7 @@ mixin SheetEditorClasses on ConsumerState<SheetEditorForm>, SheetEditorFields, S
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.sheetEditorImprovements),
+        SectionHeader.flush(l.sheetEditorImprovements),
         for (final c in choices)
           Padding(
             key: Key('editor-improvement-${c.id}'),

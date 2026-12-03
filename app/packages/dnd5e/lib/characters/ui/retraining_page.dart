@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_error.dart' show describeCharacterError;
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/retraining_models.dart';
@@ -93,9 +94,10 @@ class _RetrainingPageState extends ConsumerState<RetrainingPage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          LevelUpHeading(
+          SectionHeader(
             l.retrainingLevelHeading(choice.level, _className(choice.classIndex, character)),
-            subtitle: _current(choice),
+            padding: LevelUpNote.headingPadding,
+            subtitle: LevelUpNote.of(_current(choice)),
             trailing: TextButton(
               key: Key('retrain-edit-${choice.choiceId}'),
               onPressed: busy ? null : () => edit(choice),

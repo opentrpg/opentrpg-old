@@ -59,8 +59,8 @@ void main() {
         tester.widget<Text>(find.byKey(const Key('beast-type'))).data,
         'Large · construct (ejemplo)',
       );
-      expect(find.text('Reactions'), findsOneWidget);
-      expect(find.text('Legendary actions'), findsOneWidget);
+      expect(find.text('REACTIONS'), findsOneWidget);
+      expect(find.text('LEGENDARY ACTIONS'), findsOneWidget);
       expect(find.byKey(const Key('beast-action-1')), findsOneWidget);
       expect(find.byKey(const Key('beast-action-2')), findsOneWidget);
       expect(find.textContaining('SRD 5.1 content'), findsNothing);

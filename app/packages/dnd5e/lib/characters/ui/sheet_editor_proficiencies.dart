@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_controller.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../catalog/data/models.dart' show ClassSummary, titleFromIndex;
 import '../../catalog/domain/catalog_format.dart';
-import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
 import '../../l10n/dnd5e_l10n.dart';
 import '../../ui/spell_category.dart';
 import '../dnd5e_characters_controller.dart';
@@ -23,7 +23,7 @@ mixin SheetEditorProficiencies
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.sheetEditorProficiencies),
+        SectionHeader.flush(l.sheetEditorProficiencies),
         Text(l.sheetEditorSaves, style: titleStyle),
         const SizedBox(height: 4),
         Wrap(
@@ -88,7 +88,7 @@ mixin SheetEditorProficiencies
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l.sheetEditorSpells),
+        SectionHeader.flush(l.sheetEditorSpells),
         if (spells.isEmpty) Text(l.sheetEditorNoSpells),
         for (var i = 0; i < spells.length; i++)
           Builder(

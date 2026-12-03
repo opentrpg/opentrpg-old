@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/ui/detail_widgets.dart' show SectionTitle;
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../l10n/dnd5e_l10n.dart';
 import 'models.dart';
@@ -16,7 +16,7 @@ class Dnd5ePersonalitySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionTitle(l10n.notesTabPersonality),
+        SectionHeader.flush(l10n.notesTabPersonality),
         if (!c.hasPersonality)
           Text(l10n.notesTabNoPersonality, key: const Key('sheet-personality-empty'))
         else

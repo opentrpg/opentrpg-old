@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/core_l10n.dart';
+import '../theme/styled_card.dart';
 import '../theme/tokens.dart';
 
 enum SelectionState { available, selected, locked, blocked }
@@ -104,8 +105,6 @@ class SelectionTile extends StatelessWidget {
     final theme = Theme.of(context);
     final picked = state == SelectionState.selected || state == SelectionState.locked;
     final accent = state == SelectionState.locked ? tokens.arcane : tokens.ember;
-    final border = picked ? accent : tokens.rune;
-    final background = picked ? accent.withValues(alpha: 0.14) : tokens.stone;
     final icon = switch (state) {
       SelectionState.selected => Icons.check_circle,
       SelectionState.locked => Icons.lock_outline,
@@ -114,58 +113,53 @@ class SelectionTile extends StatelessWidget {
 
     return Opacity(
       opacity: state == SelectionState.blocked ? 0.45 : 1,
-      child: Material(
-        color: background,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-          side: BorderSide(color: border, width: picked ? 1.6 : 1),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: wrap ? 10 : 0),
-            child: Row(
-              children: [
-                Icon(icon, size: 20, color: picked ? accent : tokens.boneMuted),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
-                        maxLines: wrap ? null : (caption == null ? 2 : 1),
-                        overflow: wrap ? null : TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontWeight: picked ? FontWeight.w600 : null,
-                        ),
+      child: StyledCard(
+        margin: EdgeInsets.zero,
+        selected: state == SelectionState.selected,
+        outline: state == SelectionState.locked ? accent : null,
+        onTap: onTap,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: wrap ? 10 : 0),
+          child: Row(
+            children: [
+              Icon(icon, size: 20, color: picked ? accent : tokens.boneMuted),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      maxLines: wrap ? null : (caption == null ? 2 : 1),
+                      overflow: wrap ? null : TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: picked ? FontWeight.w600 : null,
                       ),
-                      if (caption != null)
-                        Text(
-                          caption!,
-                          maxLines: wrap ? null : 1,
-                          overflow: wrap ? null : TextOverflow.ellipsis,
-                          style: theme.textTheme.labelSmall?.copyWith(color: tokens.boneMuted),
-                        ),
-                    ],
-                  ),
+                    ),
+                    if (caption != null)
+                      Text(
+                        caption!,
+                        maxLines: wrap ? null : 1,
+                        overflow: wrap ? null : TextOverflow.ellipsis,
+                        style: theme.textTheme.labelSmall?.copyWith(color: tokens.boneMuted),
+                      ),
+                  ],
                 ),
-                if (onInfo != null)
-                  IconButton(
-                    key: infoKey,
-                    icon: const Icon(Icons.info_outline),
-                    tooltip: context.l10n.selectionGridDetail,
-                    onPressed: onInfo,
-                    visualDensity: VisualDensity.compact,
-                    constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                    padding: EdgeInsets.zero,
-                    iconSize: 18,
-                    color: tokens.boneMuted,
-                  ),
-              ],
-            ),
+              ),
+              if (onInfo != null)
+                IconButton(
+                  key: infoKey,
+                  icon: const Icon(Icons.info_outline),
+                  tooltip: context.l10n.selectionGridDetail,
+                  onPressed: onInfo,
+                  visualDensity: VisualDensity.compact,
+                  constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                  padding: EdgeInsets.zero,
+                  iconSize: 18,
+                  color: tokens.boneMuted,
+                ),
+            ],
           ),
         ),
       ),

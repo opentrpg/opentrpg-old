@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../dnd5e_characters_controller.dart' show spellInfoKey, spellInfoProvider;
 import '../../catalog/domain/catalog_format.dart';
@@ -89,7 +90,7 @@ class SpellsTab extends ConsumerWidget {
             info?[concentrating]?.name ?? titleFromSpellIndex(concentrating),
           ),
         if (slots.isNotEmpty) ...[
-          SectionTitle(l.sheetSpellsSlots),
+          SectionHeader.flush(l.sheetSpellsSlots),
           for (final slot in slots)
             ListTile(
               key: Key('slot-${slot.level}'),
@@ -100,7 +101,7 @@ class SpellsTab extends ConsumerWidget {
             ),
         ],
         if (c.spells.isEmpty) ...[
-          SectionTitle(l.sheetSpellsTitle),
+          SectionHeader.flush(l.sheetSpellsTitle),
           Text(l.sheetSpellsNone, style: theme.textTheme.bodyMedium),
         ],
         if (raceCasting != null || raceSpells.isNotEmpty)
@@ -108,7 +109,7 @@ class SpellsTab extends ConsumerWidget {
             key: const Key('spells-race'),
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SectionTitle(l.sheetSpellsRace),
+              SectionHeader.flush(l.sheetSpellsRace),
               if (raceCasting != null) SpellcastingRow(character: c, spellcasting: raceCasting),
               for (final s in raceSpells)
                 tile(
@@ -124,7 +125,7 @@ class SpellsTab extends ConsumerWidget {
             key: Key('spells-granted-${g.classIndex}'),
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SectionTitle(g.name!),
+              SectionHeader.flush(g.name!),
               SpellcastingRow(character: c, spellcasting: g),
               for (final s in spellsOf(g.classIndex))
                 tile(
@@ -136,7 +137,7 @@ class SpellsTab extends ConsumerWidget {
             ],
           ),
         for (final level in levels) ...[
-          SectionTitle(level < 0 ? l.sheetSpellsOther : spellLevelLabel(l, level)),
+          SectionHeader.flush(level < 0 ? l.sheetSpellsOther : spellLevelLabel(l, level)),
           for (final s in byLevel[level]!)
             tile(
               Key('spell-${s.spellIndex}'),

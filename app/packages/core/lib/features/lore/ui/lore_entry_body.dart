@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/components.dart' show SectionHeader;
 import '../../../core/files/authenticated_image.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/ui/content_widgets.dart';
@@ -8,7 +9,6 @@ import '../../../core/ui/markdown_view.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
 import 'lore_image_dialog.dart';
-import 'lore_section_title.dart';
 
 class LoreEntryBody extends StatelessWidget {
   const LoreEntryBody({
@@ -78,7 +78,7 @@ class LoreEntryBody extends StatelessWidget {
           ),
         ),
         if (children.isNotEmpty) ...[
-          LoreSectionTitle(l10n.loreEntryChildren),
+          SectionHeader(l10n.loreEntryChildren),
           for (final child in children)
             ListTile(
               key: Key('lore-child-${child.id}'),
@@ -91,7 +91,7 @@ class LoreEntryBody extends StatelessWidget {
             ),
         ],
         if (images.isNotEmpty) ...[
-          LoreSectionTitle(l10n.loreEntryGallery),
+          SectionHeader(l10n.loreEntryGallery),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: GridView.count(
@@ -116,7 +116,7 @@ class LoreEntryBody extends StatelessWidget {
           ),
         ],
         if (others.isNotEmpty) ...[
-          LoreSectionTitle(l10n.loreEntryFiles),
+          SectionHeader(l10n.loreEntryFiles),
           for (final file in others)
             ListTile(
               leading: const Icon(Icons.attach_file),

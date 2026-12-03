@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show optionTitleStyle;
+import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
 import '../../../catalog/data/models.dart' show AbilityBonus;
@@ -85,42 +86,33 @@ class WizardChoiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = theme.colorScheme.primary;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(
-          color: selected ? color : theme.colorScheme.outlineVariant,
-          width: selected ? 2 : 1,
-        ),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              if (leading != null) ...[leading!, const SizedBox(width: 12)],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: NameWithSource(title, source, style: optionTitleStyle(context)),
-                        ),
-                        if (onInfo != null) DetailInfoButton(key: infoKey, onPressed: onInfo!),
-                        if (selected) Icon(Icons.check_circle, color: color),
-                      ],
-                    ),
-                    for (final line in lines.where((l) => l.isNotEmpty))
-                      Text(line, style: theme.textTheme.bodySmall),
-                  ],
-                ),
+    return StyledCard(
+      selected: selected,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            if (leading != null) ...[leading!, const SizedBox(width: 12)],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: NameWithSource(title, source, style: optionTitleStyle(context)),
+                      ),
+                      if (onInfo != null) DetailInfoButton(key: infoKey, onPressed: onInfo!),
+                      if (selected) Icon(Icons.check_circle, color: color),
+                    ],
+                  ),
+                  for (final line in lines.where((l) => l.isNotEmpty))
+                    Text(line, style: theme.textTheme.bodySmall),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

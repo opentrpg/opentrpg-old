@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:opentrpg_core/core/ui/source_chip.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../characters/domain/character_format.dart' show skillLabel;
 import '../../l10n/dnd5e_l10n.dart';
@@ -59,7 +60,7 @@ class BackgroundDetailPage extends StatelessWidget {
           RichFactRow(l.catalogBackgroundEquipment, b.startingEquipmentText),
           if (choices.isNotEmpty) FactRow(l.catalogBackgroundChoices, choices.join(', ')),
           if ((b.featureName ?? '').isNotEmpty || b.featureDescription.isNotEmpty) ...[
-            SectionTitle(l.catalogBackgroundFeature),
+            SectionHeader.flush(l.catalogBackgroundFeature),
             ExpandableEntry(
               title: (b.featureName ?? '').isEmpty
                   ? l.catalogBackgroundFeatureFallback
@@ -75,26 +76,26 @@ class BackgroundDetailPage extends StatelessWidget {
           ],
           for (final table in b.optionalTables)
             if (table.entries.isNotEmpty) ...[
-              SectionTitle(table.name),
+              SectionHeader.flush(table.name),
               if (table.originalName case final original?)
                 OriginalName(shown: table.name, original: original),
               _Numbered(table.entries, keyPrefix: 'background-table-${table.key}'),
             ],
           if (personality != null) ...[
             if (personality.traits.isNotEmpty) ...[
-              SectionTitle(l.catalogBackgroundPersonalityTraits),
+              SectionHeader.flush(l.catalogBackgroundPersonalityTraits),
               _Numbered(personality.traits, keyPrefix: 'background-traits'),
             ],
             if (personality.ideals.isNotEmpty) ...[
-              SectionTitle(l.catalogBackgroundIdeals),
+              SectionHeader.flush(l.catalogBackgroundIdeals),
               _Numbered(personality.ideals, keyPrefix: 'background-ideals'),
             ],
             if (personality.bonds.isNotEmpty) ...[
-              SectionTitle(l.catalogBackgroundBonds),
+              SectionHeader.flush(l.catalogBackgroundBonds),
               _Numbered(personality.bonds, keyPrefix: 'background-bonds'),
             ],
             if (personality.flaws.isNotEmpty) ...[
-              SectionTitle(l.catalogBackgroundFlaws),
+              SectionHeader.flush(l.catalogBackgroundFlaws),
               _Numbered(personality.flaws, keyPrefix: 'background-flaws'),
             ],
           ],

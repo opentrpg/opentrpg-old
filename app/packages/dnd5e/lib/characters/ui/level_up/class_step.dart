@@ -56,11 +56,14 @@ class LevelUpClassStep extends ConsumerWidget {
         .firstOrNull;
     return LevelUpStepList(
       children: [
-        LevelUpHeading(
+        SectionHeader(
           l.levelUpClassTitle(plan.targetLevel),
-          subtitle: plan.classes.length > 1
-              ? l.levelUpClassPick
-              : l.levelUpClassGain(selectedName ?? plan.classIndex),
+          padding: LevelUpNote.headingPadding,
+          subtitle: LevelUpNote.of(
+            plan.classes.length > 1
+                ? l.levelUpClassPick
+                : l.levelUpClassGain(selectedName ?? plan.classIndex),
+          ),
         ),
         for (final option in plan.classes)
           if (!option.auxiliary)

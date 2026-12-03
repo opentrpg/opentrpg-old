@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/systems/game_system_ui.dart';
+import '../../../core/theme/styled_card.dart';
+import '../../../core/theme/tokens.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../content_packs/ui/translation_pack_chip.dart';
 import '../domain/content_pack.dart';
@@ -60,26 +62,23 @@ class WithoutTargetSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Container(
+    final tokens = context.tokens;
+    return StyledCard(
       key: const Key('content-report-without-target'),
       margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: scheme.errorContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
+      stripe: tokens.blood,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.warning_amber_rounded, color: scheme.onErrorContainer),
+              Icon(Icons.warning_amber_rounded, color: tokens.blood),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   l10n.adminContentReportWithoutTarget(elements.length),
-                  style: theme.textTheme.titleSmall?.copyWith(color: scheme.onErrorContainer),
+                  style: theme.textTheme.titleSmall,
                 ),
               ),
             ],
@@ -87,10 +86,7 @@ class WithoutTargetSection extends StatelessWidget {
           for (final element in elements)
             Padding(
               padding: const EdgeInsets.only(left: 32, top: 4),
-              child: Text(
-                l10n.adminContentReportElement(element.name, element.type),
-                style: TextStyle(color: scheme.onErrorContainer),
-              ),
+              child: Text(l10n.adminContentReportElement(element.name, element.type)),
             ),
         ],
       ),

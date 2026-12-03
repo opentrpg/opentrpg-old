@@ -11,8 +11,12 @@
   cannot replay a consumed body) or a failed replay, one more attempt is made.
 - Import goes in two uploads: `?dryRun=true` first (`ContentPacksRepository.preview`, parsed into
   `ContentPackReport`). When the report has a `previousVersion` (an installed pack is replaced),
-  `ContentPackReportDialog` shows the counts of added, changed, removed and renamed elements and the
-  affected campaigns and characters; confirming imports with `confirm=true`. A first import goes on
+  `ContentPackReportDialog` (titled with the pack name) shows the counts of added, changed, removed
+  and renamed elements, the names of the new, changed and removed ones (ten at most, then "and N
+  more"), and the affected campaigns and characters: each character with its player ("no player"
+  otherwise) and, per use, what the player has to do (choose another race, spell, feat... for a
+  removed element, review a changed one, nothing for a renamed one). Ids never show; confirming
+  imports with `confirm=true`. A first import goes on
   without the dialog. `runContentUpload` shows the progress dialog of each upload.
 - Translation packs (`kind: "Translation"`, `ContentPackKind`): the tile shows the chip
   "Translation · es" and "Translates: …" with the names of the target packs found in the same list

@@ -75,7 +75,13 @@ class FakeContentPacksRepository implements ContentPacksRepository {
     previewed.add(fileName);
     final id = fileName.replaceAll('.json', '');
     final installed = packs.where((p) => p.id == id).firstOrNull;
-    return report ?? ContentPackReport(packId: id, version: '1.0.0', previousVersion: installed?.version);
+    return report ??
+        ContentPackReport(
+          packId: id,
+          name: installed?.name ?? id,
+          version: '1.0.0',
+          previousVersion: installed?.version,
+        );
   }
 
   @override

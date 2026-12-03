@@ -30,30 +30,44 @@ class ContentPackRename {
 }
 
 class ContentPackUse {
-  const ContentPackUse({required this.type, required this.index, required this.change});
+  const ContentPackUse({
+    required this.type,
+    required this.index,
+    required this.change,
+    required this.name,
+  });
 
   factory ContentPackUse.fromJson(Map<String, dynamic> json) => ContentPackUse(
     type: _text(json['type']),
     index: _text(json['index']),
     change: _text(json['change']),
+    name: _text(json['name']),
   );
 
   final String type;
   final String index;
   final String change;
+  final String name;
 }
 
 class AffectedCharacter {
-  const AffectedCharacter({required this.id, required this.name, this.uses = const []});
+  const AffectedCharacter({
+    required this.id,
+    required this.name,
+    this.owner,
+    this.uses = const [],
+  });
 
   factory AffectedCharacter.fromJson(Map<String, dynamic> json) => AffectedCharacter(
     id: _text(json['id']),
     name: _text(json['name']),
+    owner: json['owner'] is String ? json['owner'] as String : null,
     uses: _list(json['uses'], ContentPackUse.fromJson),
   );
 
   final String id;
   final String name;
+  final String? owner;
   final List<ContentPackUse> uses;
 }
 
@@ -74,6 +88,7 @@ class AffectedCampaign {
 class ContentPackReport {
   const ContentPackReport({
     required this.packId,
+    required this.name,
     required this.version,
     this.previousVersion,
     this.added = const [],
@@ -93,6 +108,7 @@ class ContentPackReport {
     final previous = json['previousVersion'];
     return ContentPackReport(
       packId: _text(json['packId']),
+      name: _text(json['name']),
       version: _text(json['version']),
       previousVersion: previous is String ? previous : null,
       added: _list(json['added'], ContentPackElement.fromJson),
@@ -112,6 +128,7 @@ class ContentPackReport {
   }
 
   final String packId;
+  final String name;
   final String version;
   final String? previousVersion;
   final List<ContentPackElement> added;

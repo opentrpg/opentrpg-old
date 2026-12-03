@@ -1619,8 +1619,8 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get adminContentImporting => 'Importing pack';
 
   @override
-  String adminContentReportTitle(String packId, String previous, String version) {
-    return 'Replace $packId $previous with $version';
+  String adminContentReportTitle(String pack, String previous, String version) {
+    return 'Replace $pack $previous with $version';
   }
 
   @override
@@ -1636,21 +1636,66 @@ class CoreLocalizationsEn extends CoreLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count characters use changed content and will have to review it:',
-      one: '1 character uses changed content and will have to review it:',
+      other: '$count characters use what changed:',
+      one: '1 character uses what changed:',
     );
     return '$_temp0';
   }
 
   @override
-  String adminContentReportUse(String index, String change) {
-    String _temp0 = intl.Intl.selectLogic(change, {
-      'removed': 'removed',
-      'changed': 'changed',
-      'renamed': 'renamed',
-      'other': '$change',
+  String adminContentReportAdded(String names) {
+    return 'New: $names';
+  }
+
+  @override
+  String adminContentReportChanged(String names) {
+    return 'Changed: $names';
+  }
+
+  @override
+  String adminContentReportRemoved(String names) {
+    return 'Removed: $names';
+  }
+
+  @override
+  String adminContentReportMore(String names, int count) {
+    return '$names and $count more';
+  }
+
+  @override
+  String adminContentReportCharacter(String character, String player) {
+    return '$character · $player';
+  }
+
+  @override
+  String get adminContentReportNoPlayer => 'no player';
+
+  @override
+  String adminContentReportRemovedUse(String type, String name) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'races': 'Has to choose another race instead of $name.',
+      'subraces': 'Has to choose another subrace instead of $name.',
+      'backgrounds': 'Has to choose another background instead of $name.',
+      'classes': 'Has to choose another class instead of $name.',
+      'subclasses': 'Has to choose another subclass instead of $name.',
+      'spells': 'Has to choose another spell instead of $name.',
+      'feats': 'Has to choose another feat instead of $name.',
+      'options': 'Has to choose another option instead of $name.',
+      'creatures': 'Has to choose another companion instead of $name.',
+      'items': 'Has to replace or drop the item $name.',
+      'other': 'Has to replace $name.',
     });
-    return '$index: $_temp0';
+    return '$_temp0';
+  }
+
+  @override
+  String adminContentReportChangedUse(String name) {
+    return 'Has to review what changed in $name.';
+  }
+
+  @override
+  String adminContentReportRenamedUse(String name) {
+    return 'Nothing to do: $name moves over by itself.';
   }
 
   @override
@@ -1660,8 +1705,8 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get adminContentReportConfirm => 'Replace';
 
   @override
-  String adminContentReportImportTitle(String packId, String version) {
-    return 'Import $packId $version';
+  String adminContentReportImportTitle(String pack, String version) {
+    return 'Import $pack $version';
   }
 
   @override

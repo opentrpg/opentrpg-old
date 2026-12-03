@@ -57,7 +57,7 @@ void main() {
 
     await _tapImport(tester);
 
-    expect(find.text('Import nidus-es 1.0.0'), findsOneWidget);
+    expect(find.text('Import Nidus in Spanish 1.0.0'), findsOneWidget);
     expect(find.byKey(const Key('content-report-translation')), findsOneWidget);
     expect(find.text('Translation · es'), findsWidgets);
     expect(find.text('Translates: Nidus Sample'), findsOneWidget);
@@ -87,7 +87,7 @@ void main() {
 
     await _tapImport(tester);
 
-    expect(find.text('Replace nidus 1.0.0 with 1.0.1'), findsOneWidget);
+    expect(find.text('Replace Nidus Sample 1.0.0 with 1.0.1'), findsOneWidget);
     expect(find.text('0 added · 0 changed · 1 removed · 0 renamed'), findsOneWidget);
     expect(find.byKey(const Key('content-report-without-target')), findsOneWidget);
     expect(find.text('1 translation will be left without its element:'), findsOneWidget);

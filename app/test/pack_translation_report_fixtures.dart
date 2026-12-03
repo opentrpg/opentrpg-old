@@ -1,5 +1,6 @@
 const translationPreviewJson = {
   'packId': 'nidus-es',
+  'name': 'Nidus in Spanish',
   'version': '1.0.0',
   'previousVersion': null,
   'added': <Object>[],
@@ -16,6 +17,7 @@ const translationPreviewJson = {
 
 const contentPreviewJson = {
   'packId': 'nidus',
+  'name': 'Nidus Sample',
   'version': '1.0.1',
   'previousVersion': '1.0.0',
   'added': <Object>[],

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../l10n/core_l10n.dart';
 import '../domain/content_pack_report.dart';
+import 'content_pack_report_changes.dart';
 import 'content_pack_report_translations.dart';
 
 Future<bool> confirmContentPackReport(
@@ -31,8 +32,8 @@ class ContentPackReportDialog extends ConsumerWidget {
       key: const Key('content-import-report'),
       title: Text(
         report.replacesInstalled
-            ? l10n.adminContentReportTitle(report.packId, report.previousVersion!, report.version)
-            : l10n.adminContentReportImportTitle(report.packId, report.version),
+            ? l10n.adminContentReportTitle(report.name, report.previousVersion!, report.version)
+            : l10n.adminContentReportImportTitle(report.name, report.version),
       ),
       content: SizedBox(
         width: double.maxFinite,
@@ -55,6 +56,7 @@ class ContentPackReportDialog extends ConsumerWidget {
                 ),
                 key: const Key('content-report-summary'),
               ),
+              ContentPackChangesSection(report: report),
               const SizedBox(height: 12),
               Text(
                 report.campaigns.isEmpty
@@ -67,21 +69,7 @@ class ContentPackReportDialog extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Text(campaign.name, style: theme.textTheme.labelLarge),
                 for (final character in campaign.characters)
-                  Padding(
-                    key: Key('content-report-character-${character.id}'),
-                    padding: const EdgeInsets.only(left: 12, top: 4),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(character.name, style: theme.textTheme.bodyMedium),
-                        for (final use in character.uses)
-                          Text(
-                            l10n.adminContentReportUse(use.index, use.change),
-                            style: theme.textTheme.bodySmall,
-                          ),
-                      ],
-                    ),
-                  ),
+                  AffectedCharacterEntry(character: character),
               ],
             ],
             if (report.translationsWithoutTarget.isNotEmpty)

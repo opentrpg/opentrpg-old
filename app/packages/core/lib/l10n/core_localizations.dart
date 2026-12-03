@@ -2958,8 +2958,8 @@ abstract class CoreLocalizations {
   /// No description provided for @adminContentReportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Replace {packId} {previous} with {version}'**
-  String adminContentReportTitle(String packId, String previous, String version);
+  /// **'Replace {pack} {previous} with {version}'**
+  String adminContentReportTitle(String pack, String previous, String version);
 
   /// No description provided for @adminContentReportSummary.
   ///
@@ -2976,14 +2976,62 @@ abstract class CoreLocalizations {
   /// No description provided for @adminContentReportAffected.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 character uses changed content and will have to review it:} other{{count} characters use changed content and will have to review it:}}'**
+  /// **'{count, plural, =1{1 character uses what changed:} other{{count} characters use what changed:}}'**
   String adminContentReportAffected(int count);
 
-  /// No description provided for @adminContentReportUse.
+  /// No description provided for @adminContentReportAdded.
   ///
   /// In en, this message translates to:
-  /// **'{index}: {change, select, removed{removed} changed{changed} renamed{renamed} other{{change}}}'**
-  String adminContentReportUse(String index, String change);
+  /// **'New: {names}'**
+  String adminContentReportAdded(String names);
+
+  /// No description provided for @adminContentReportChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed: {names}'**
+  String adminContentReportChanged(String names);
+
+  /// No description provided for @adminContentReportRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed: {names}'**
+  String adminContentReportRemoved(String names);
+
+  /// No description provided for @adminContentReportMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {count} more'**
+  String adminContentReportMore(String names, int count);
+
+  /// No description provided for @adminContentReportCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'{character} · {player}'**
+  String adminContentReportCharacter(String character, String player);
+
+  /// No description provided for @adminContentReportNoPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'no player'**
+  String get adminContentReportNoPlayer;
+
+  /// No description provided for @adminContentReportRemovedUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, races{Has to choose another race instead of {name}.} subraces{Has to choose another subrace instead of {name}.} backgrounds{Has to choose another background instead of {name}.} classes{Has to choose another class instead of {name}.} subclasses{Has to choose another subclass instead of {name}.} spells{Has to choose another spell instead of {name}.} feats{Has to choose another feat instead of {name}.} options{Has to choose another option instead of {name}.} creatures{Has to choose another companion instead of {name}.} items{Has to replace or drop the item {name}.} other{Has to replace {name}.}}'**
+  String adminContentReportRemovedUse(String type, String name);
+
+  /// No description provided for @adminContentReportChangedUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Has to review what changed in {name}.'**
+  String adminContentReportChangedUse(String name);
+
+  /// No description provided for @adminContentReportRenamedUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do: {name} moves over by itself.'**
+  String adminContentReportRenamedUse(String name);
 
   /// No description provided for @adminContentReportCancel.
   ///
@@ -3000,8 +3048,8 @@ abstract class CoreLocalizations {
   /// No description provided for @adminContentReportImportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Import {packId} {version}'**
-  String adminContentReportImportTitle(String packId, String version);
+  /// **'Import {pack} {version}'**
+  String adminContentReportImportTitle(String pack, String version);
 
   /// No description provided for @adminContentReportImport.
   ///

@@ -940,10 +940,10 @@
   "adminContentTitle": "Packs",
   "adminContentImportButton": "Import pack",
   "adminContentImporting": "Importing pack",
-  "adminContentReportTitle": "Replace {packId} {previous} with {version}",
+  "adminContentReportTitle": "Replace {pack} {previous} with {version}",
   "@adminContentReportTitle": {
     "placeholders": {
-      "packId": {
+      "pack": {
         "type": "String"
       },
       "previous": {
@@ -972,7 +972,7 @@
     }
   },
   "adminContentReportNoCharacters": "No character uses the changed content.",
-  "adminContentReportAffected": "{count, plural, =1{1 character uses changed content and will have to review it:} other{{count} characters use changed content and will have to review it:}}",
+  "adminContentReportAffected": "{count, plural, =1{1 character uses what changed:} other{{count} characters use what changed:}}",
   "@adminContentReportAffected": {
     "placeholders": {
       "count": {
@@ -980,23 +980,86 @@
       }
     }
   },
-  "adminContentReportUse": "{index}: {change, select, removed{removed} changed{changed} renamed{renamed} other{{change}}}",
-  "@adminContentReportUse": {
+  "adminContentReportAdded": "New: {names}",
+  "@adminContentReportAdded": {
     "placeholders": {
-      "index": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportChanged": "Changed: {names}",
+  "@adminContentReportChanged": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportRemoved": "Removed: {names}",
+  "@adminContentReportRemoved": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportMore": "{names} and {count} more",
+  "@adminContentReportMore": {
+    "placeholders": {
+      "names": {
         "type": "String"
       },
-      "change": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminContentReportCharacter": "{character} · {player}",
+  "@adminContentReportCharacter": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportNoPlayer": "no player",
+  "adminContentReportRemovedUse": "{type, select, races{Has to choose another race instead of {name}.} subraces{Has to choose another subrace instead of {name}.} backgrounds{Has to choose another background instead of {name}.} classes{Has to choose another class instead of {name}.} subclasses{Has to choose another subclass instead of {name}.} spells{Has to choose another spell instead of {name}.} feats{Has to choose another feat instead of {name}.} options{Has to choose another option instead of {name}.} creatures{Has to choose another companion instead of {name}.} items{Has to replace or drop the item {name}.} other{Has to replace {name}.}}",
+  "@adminContentReportRemovedUse": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportChangedUse": "Has to review what changed in {name}.",
+  "@adminContentReportChangedUse": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportRenamedUse": "Nothing to do: {name} moves over by itself.",
+  "@adminContentReportRenamedUse": {
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }
   },
   "adminContentReportCancel": "Cancel",
   "adminContentReportConfirm": "Replace",
-  "adminContentReportImportTitle": "Import {packId} {version}",
+  "adminContentReportImportTitle": "Import {pack} {version}",
   "@adminContentReportImportTitle": {
     "placeholders": {
-      "packId": {
+      "pack": {
         "type": "String"
       },
       "version": {

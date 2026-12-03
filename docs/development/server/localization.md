@@ -96,3 +96,8 @@
 - Validation messages of level-up, origin, invalid-choice and rest answers name the choice and the
   option in the request language: the planners put the request texts on each `PlannedChoice` and
   `PlannedOriginChoice` (`Texts`), and the messages read `ShownName` and `Shown(option)`.
+- Tracking errors name the content in the request language: "no uses to restore" and "no recharge
+  roll" read `LabelOf(resource)` (restoring an automatic resource always labels the resources first,
+  also for the DM), the counter range error and the counter action "no uses" error resolve the counter
+  or action name through `CharacterTracker.TextsAsync`, and spell casting and preparation errors name the
+  spell through the request texts.

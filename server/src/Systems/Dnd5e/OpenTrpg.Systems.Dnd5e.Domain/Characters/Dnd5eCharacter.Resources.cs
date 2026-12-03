@@ -78,7 +78,7 @@ public sealed partial class Dnd5eCharacter
         var resource = FindResource(resourceId);
         if (amount > resource.Used)
         {
-            throw DomainException.RuleViolation(string.Format(Strings.SheetNoResourceUsesToRestore, resource.Name));
+            throw DomainException.RuleViolation(string.Format(Strings.SheetNoResourceUsesToRestore, LabelOf(resource)));
         }
 
         resource.SetUsed(resource.Used - amount);

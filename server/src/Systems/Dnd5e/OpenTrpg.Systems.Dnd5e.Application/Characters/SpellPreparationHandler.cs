@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using FluentValidation;
@@ -22,7 +23,8 @@ public sealed class SpellPreparationHandler(
     ICharacterSheetService sheets,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
-    IDateTimeProvider clock)
+    IDateTimeProvider clock,
+    IContentTextSource texts)
 {
     public static string NotNowMessage => Strings.CharPrepNotNow;
 
@@ -45,6 +47,8 @@ public sealed class SpellPreparationHandler(
     {
         ArgumentNullException.ThrowIfNull(request);
         var character = await LoadForChangeAsync(currentUserId, characterId, cancellationToken);
+        var resolved = await texts.GetAsync(cancellationToken);
+        string Shown(SpellDefinition spell) => resolved.Name(spell.Source, spell.LocalizedJson, spell.Name);
         var plan = await planner.BuildAsync(character, cancellationToken);
 
         var selections = new List<(PreparationClass Class, List<string> Spells)>();
@@ -64,24 +68,24 @@ public sealed class SpellPreparationHandler(
                 var index = raw.Trim();
                 if (chosen.Contains(index, StringComparer.Ordinal))
                 {
-                    throw AppException.Validation("classes", string.Format(Strings.CharPrepSpellRepeated, index));
+                    throw AppException.Validation("classes", string.Format(Strings.CharPrepSpellRepeated, plan.Spells.GetValueOrDefault(index) is { } repeated ? Shown(repeated) : index));
                 }
 
                 var spell = plan.Spells.GetValueOrDefault(index)
                     ?? throw AppException.Validation("classes", string.Format(Strings.CharSpellNotInCatalog, index));
                 if (spell.Level == 0)
                 {
-                    throw AppException.Validation("classes", string.Format(Strings.CharPrepCantripsNotPrepared, spell.Name));
+                    throw AppException.Validation("classes", string.Format(Strings.CharPrepCantripsNotPrepared, Shown(spell)));
                 }
 
                 if (prepClass.AlwaysPrepared.Any(a => a.Index == index))
                 {
-                    throw AppException.Validation("classes", string.Format(Strings.CharPrepAlwaysPrepared, spell.Name));
+                    throw AppException.Validation("classes", string.Format(Strings.CharPrepAlwaysPrepared, Shown(spell)));
                 }
 
                 if (!prepClass.IsCandidate(index))
                 {
-                    throw AppException.Validation("classes", UsesSpellbookMessage(prepClass, spell));
+                    throw AppException.Validation("classes", UsesSpellbookMessage(prepClass, spell, Shown(spell)));
                 }
 
                 chosen.Add(index);
@@ -124,12 +128,12 @@ public sealed class SpellPreparationHandler(
         return await SaveAsync(character, now, cancellationToken);
     }
 
-    private static string UsesSpellbookMessage(PreparationClass prepClass, SpellDefinition spell) =>
+    private static string UsesSpellbookMessage(PreparationClass prepClass, SpellDefinition spell, string name) =>
         prepClass.UsesSpellbook
-            ? string.Format(Strings.CharPrepNotInSpellbook, spell.Name)
+            ? string.Format(Strings.CharPrepNotInSpellbook, name)
             : spell.Level > prepClass.Casting.MaxSpellLevel
-                ? string.Format(Strings.CharPrepNoSlotsYet, spell.Name, spell.Level, prepClass.ClassName)
-                : string.Format(Strings.CharPrepNotOnClassList, spell.Name, prepClass.ClassName);
+                ? string.Format(Strings.CharPrepNoSlotsYet, name, spell.Level, prepClass.ClassName)
+                : string.Format(Strings.CharPrepNotOnClassList, name, prepClass.ClassName);
 
     private static void EnsureCanView(LoadedDnd5eCharacter loaded, Guid currentUserId)
     {

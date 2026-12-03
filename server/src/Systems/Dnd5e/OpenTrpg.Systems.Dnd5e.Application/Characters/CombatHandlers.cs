@@ -42,6 +42,8 @@ public sealed class CharacterTracker(
         return sheet;
     }
 
+    public Task<OpenTrpg.Core.Domain.Catalog.ContentTexts> TextsAsync(CancellationToken cancellationToken) => texts.GetAsync(cancellationToken);
+
     public async Task LabelResourcesAsync(Dnd5eCharacter character, CharacterSheet sheet, CancellationToken cancellationToken)
     {
         var resolved = await texts.GetAsync(cancellationToken);

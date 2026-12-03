@@ -40,12 +40,12 @@ public sealed partial class Dnd5eCharacter
         return WriteCounter(counter, Math.Clamp(CounterValue(counter.Key) + Math.Max(0, amount), 0, counter.Cap), round, now);
     }
 
-    public int SetCounter(SheetCounter counter, int value, int? round, DateTimeOffset now)
+    public int SetCounter(SheetCounter counter, int value, int? round, DateTimeOffset now, string? label = null)
     {
         ArgumentNullException.ThrowIfNull(counter);
         if (value < 0 || value > counter.Cap)
         {
-            throw DomainException.RuleViolation(string.Format(Strings.SheetCounterValueRange, counter.Name, counter.Cap));
+            throw DomainException.RuleViolation(string.Format(Strings.SheetCounterValueRange, label ?? counter.Name, counter.Cap));
         }
 
         return WriteCounter(counter, value, round, now);

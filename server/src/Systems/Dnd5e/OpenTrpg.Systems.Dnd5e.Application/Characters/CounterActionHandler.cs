@@ -24,7 +24,7 @@ public sealed class CounterActionHandler(CharacterTracker tracker, ICharacterShe
         if (action.ResourceKey is { } resourceKey)
         {
             var resource = character.Resources.FirstOrDefault(r => r.IsAuto && r.Key == resourceKey)
-                ?? throw AppException.Validation("key", string.Format(Strings.CharCounterActionNoUses, action.Name));
+                ?? throw AppException.Validation("key", string.Format(Strings.CharCounterActionNoUses, (await tracker.TextsAsync(cancellationToken)).Name(action.Rule?.TextSource, action.Rule?.Localized, action.Name).Name));
             character.SpendResource(resource.Id, 1, clock.UtcNow);
         }
 

@@ -15,7 +15,8 @@ public sealed class CounterHandler(CharacterTracker tracker, CounterEvents event
         var sheet = await tracker.SheetAsync(character, cancellationToken);
         var counter = sheet.Counters.FirstOrDefault(c => c.Key == key)
             ?? throw AppException.NotFound(string.Format(Strings.CharCounterNotFound, key));
-        character.SetCounter(counter, request.Value, await events.RoundAsync(character, cancellationToken), clock.UtcNow);
+        var label = (await tracker.TextsAsync(cancellationToken)).Name(counter.Rule?.TextSource, counter.Rule?.Localized, counter.Name).Name;
+        character.SetCounter(counter, request.Value, await events.RoundAsync(character, cancellationToken), clock.UtcNow, label);
         return await tracker.SaveAsync(character, cancellationToken);
     }
 

@@ -40,10 +40,10 @@ public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOf
         var loaded = await tracker.LoadWithRoleAsync(currentUserId, characterId, cancellationToken);
         var character = loaded.Character;
         var resource = character.Resources.FirstOrDefault(r => r.Id == resourceId);
-        if (resource is { IsAuto: true } && !loaded.IsDm)
+        if (resource is { IsAuto: true })
         {
             var sheet = await tracker.SheetAsync(character, cancellationToken);
-            if (CharacterSheetService.AutoResourceTemplates(character, sheet).FirstOrDefault(t => t.Key == resource.Key) is not { PlayerRestore: true })
+            if (!loaded.IsDm && CharacterSheetService.AutoResourceTemplates(character, sheet).FirstOrDefault(t => t.Key == resource.Key) is not { PlayerRestore: true })
             {
                 throw AppException.Forbidden(AutoResourceRestoreForbidden);
             }
@@ -77,7 +77,7 @@ public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOf
         var sheet = await tracker.SheetAsync(character, cancellationToken);
         var roll = CharacterSheetService.AutoResourceTemplates(character, sheet)
             .FirstOrDefault(t => resource.IsAuto && t.Key == resource.Key && t.RechargeRoll is not null)?.RechargeRoll
-            ?? throw AppException.Validation("resourceId", string.Format(Strings.CharTrackNoRechargeRoll, resource.Name));
+            ?? throw AppException.Validation("resourceId", string.Format(Strings.CharTrackNoRechargeRoll, character.LabelOf(resource)));
         var recharged = character.RollResourceRecharge(resourceId, roll, request.Value, clock.UtcNow);
         return new RechargeRollResultDto(await tracker.SaveAsync(character, cancellationToken), recharged);
     }

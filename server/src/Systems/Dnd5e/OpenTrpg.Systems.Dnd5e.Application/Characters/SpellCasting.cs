@@ -66,6 +66,7 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
                 ?? entries.FirstOrDefault(s => s.IsPrepared || s.AlwaysPrepared)
                 ?? entries[0];
         var classDefinition = await catalog.GetClassAsync(entry.ClassIndex, cancellationToken);
+        var spellName = (await tracker.TextsAsync(cancellationToken)).Name(definition.Source, definition.LocalizedJson, definition.Name);
         var prepared = entry.IsPrepared || entry.AlwaysPrepared || classDefinition?.PreparesSpells != true;
         var casting = sheet.Spellcasting.FirstOrDefault(s => s.ClassIndex == entry.ClassIndex);
         var now = clock.UtcNow;
@@ -75,12 +76,12 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
             var ritual = classDefinition?.Spellcasting?.CastsAsRitual(spellIndex, definition.Ritual) ?? definition.Ritual;
             if (!ritual)
             {
-                throw AppException.Validation("ritual", string.Format(Strings.CharCastNotRitual, definition.Name));
+                throw AppException.Validation("ritual", string.Format(Strings.CharCastNotRitual, spellName));
             }
 
             if (!prepared && definition.Level > 0 && classDefinition?.UsesSpellbook != true)
             {
-                throw AppException.Validation("spellIndex", string.Format(Strings.CharCastRitualNotPrepared, definition.Name));
+                throw AppException.Validation("spellIndex", string.Format(Strings.CharCastRitualNotPrepared, spellName));
             }
 
             return await ResultAsync(SpellCastCosts.Ritual, definition.Level == 0 ? null : definition.Level);
@@ -100,7 +101,7 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
         {
             if (uses.Used >= uses.Max)
             {
-                throw AppException.Validation("spellIndex", string.Format(Strings.CharCastNoUses, definition.Name));
+                throw AppException.Validation("spellIndex", string.Format(Strings.CharCastNoUses, spellName));
             }
 
             character.SpendResource(uses.Id, 1, now);
@@ -109,7 +110,7 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
 
         if (!prepared)
         {
-            throw AppException.Validation("spellIndex", string.Format(Strings.CharCastNotPrepared, definition.Name));
+            throw AppException.Validation("spellIndex", string.Format(Strings.CharCastNotPrepared, spellName));
         }
 
         var level = request.Level
@@ -118,7 +119,7 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
                 : definition.Level);
         if (level < definition.Level)
         {
-            throw AppException.Validation("level", string.Format(Strings.CharCastLevelTooLow, definition.Name, definition.Level, level));
+            throw AppException.Validation("level", string.Format(Strings.CharCastLevelTooLow, spellName, definition.Level, level));
         }
 
         if (casting?.Progression == ClassSpellcastingInfo.RitualsOnly)

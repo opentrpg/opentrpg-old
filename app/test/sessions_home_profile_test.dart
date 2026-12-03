@@ -18,7 +18,7 @@ void main() {
       expect(find.byKey(const Key('next-session-card')), findsOneWidget);
       expect(find.text('Next session'), findsOneWidget);
       expect(find.textContaining('La Mina Perdida · Session 3 · The Mage Tower'), findsOneWidget);
-      expect(find.text('sáb 10 oct 2026 · 20:00'), findsOneWidget);
+      expect(find.text('Sat, Oct 10, 2026 20:00'), findsOneWidget);
       expect(find.text('Your answer: Yes'), findsOneWidget);
     });
 

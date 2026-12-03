@@ -19,8 +19,12 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 public sealed partial class LevelUpPlanner
 {
-    private static List<LevelUpClassDto> ClassOptions(Dnd5eCharacter character, CharacterSheet sheet, IReadOnlyList<ClassDefinition> allClasses)
+    private static List<LevelUpClassDto> ClassOptions(Dnd5eCharacter character, CharacterSheet sheet, IReadOnlyList<ClassDefinition> allClasses, ContentTexts texts)
     {
+        var names = allClasses.ToDictionary(c => c.Index, c => texts.Name(c.Source, c.LocalizedJson, c.Name), StringComparer.Ordinal);
+        var labels = allClasses.ToDictionary(c => c.Index, c => SheetCatalog.NameOf(c, texts), StringComparer.Ordinal);
+        string NameOf(string index) => names.GetValueOrDefault(index, index);
+        string LabelOf(string index) => labels.GetValueOrDefault(index, index);
         int Score(string ability) => sheet.Abilities[ability].Score;
         var current = character.OrderedClasses;
         var result = new List<LevelUpClassDto>();
@@ -30,7 +34,7 @@ public sealed partial class LevelUpPlanner
             var maxLevel = definition?.IsAuxiliary == true ? 1 : 20;
             result.Add(new LevelUpClassDto(
                 entry.ClassIndex,
-                definition?.Name ?? entry.ClassIndex,
+                definition is null ? entry.ClassIndex : NameOf(entry.ClassIndex),
                 definition is not null && entry.Level < maxLevel,
                 definition is null ? Strings.CharPlanClassNotInCatalog
                     : entry.Level < maxLevel ? null
@@ -45,7 +49,6 @@ public sealed partial class LevelUpPlanner
             });
         }
 
-        var names = allClasses.ToDictionary(c => c.Index, c => c.Name, StringComparer.Ordinal);
         var picks = character.ActivePicks().Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal);
         foreach (var definition in allClasses.Where(c => current.All(e => e.ClassIndex != c.Index)))
         {
@@ -60,11 +63,11 @@ public sealed partial class LevelUpPlanner
                         ClassLevel = character.TotalLevel + 1,
                         Picks = picks,
                         IsPactClass = index => allClasses.FirstOrDefault(c => c.Index == index)?.IsPactCaster ?? false,
-                        Name = index => names.GetValueOrDefault(index, index),
+                        Name = LabelOf,
                         Detailed = true,
                     })
-                : current.Count == 0 ? null : MulticlassRules.WhyNot(definition.Index, current.Select(c => c.ClassIndex), Score, index => allClasses.FirstOrDefault(c => c.Index == index)?.Multiclassing);
-            result.Add(new LevelUpClassDto(definition.Index, definition.Name, reason is null, reason, definition.HitDie, true, 0, null)
+                : current.Count == 0 ? null : MulticlassRules.WhyNot(definition.Index, current.Select(c => c.ClassIndex), Score, index => allClasses.FirstOrDefault(c => c.Index == index)?.Multiclassing, LabelOf);
+            result.Add(new LevelUpClassDto(definition.Index, NameOf(definition.Index), reason is null, reason, definition.HitDie, true, 0, null)
             {
                 Auxiliary = definition.IsAuxiliary,
                 PrerequisitesText = definition.PrerequisitesText,

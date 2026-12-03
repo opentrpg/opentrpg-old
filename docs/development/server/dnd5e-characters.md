@@ -81,3 +81,11 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
 Labels of breakdown parts, class and ability names, prerequisite reasons and domain errors are catalog entries
 (`Sheet...` keys in the project `Resources/Strings*.resx`). Breakdown *source keys* (`BreakdownSources`) are data
 and stay as they are.
+
+Element names in character DTOs (sheet classes and subclasses, race, subrace, background, roster lines, party
+members, level-up class options) are resolved for the request through `SheetCatalog` (`ClassName`, `RaceName`, ...),
+so a pack's `localized` name reaches the sheet and the level-up wizard; SRD names stay as the SRD gives them and the
+app's glossary translates them. Sentences the server builds (multiclass requirements, level-up notes, the class
+features title) name a class with `SheetCatalog.NameOf`: the `Sheet...` label for an SRD class, otherwise the resolved
+pack name. A class index is never shown while the class is in the catalog; domain breakdowns fall back to the
+class's own name (`ClassInfo.Name`).

@@ -90,7 +90,7 @@ public static class BreakdownLabels
         _ => ability,
     };
 
-    public static string Class(string classIndex) => classIndex switch
+    public static string Class(string classIndex, string? name = null) => classIndex switch
     {
         "barbarian" => Strings.SheetClassBarbarian,
         "bard" => Strings.SheetClassBard,
@@ -104,7 +104,7 @@ public static class BreakdownLabels
         "sorcerer" => Strings.SheetClassSorcerer,
         "warlock" => Strings.SheetClassWarlock,
         "wizard" => Strings.SheetClassWizard,
-        _ => classIndex,
+        _ => string.IsNullOrWhiteSpace(name) ? classIndex : name,
     };
 
     public static string Override(string? note) =>

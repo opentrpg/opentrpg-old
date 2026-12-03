@@ -75,7 +75,7 @@ public sealed partial class LevelUpPlanner
 
     public const string MulticlassSkillKey = "multiclass-skill";
 
-    private static LevelChoiceRule? MulticlassSkillRule(ClassDefinition definition)
+    private static LevelChoiceRule? MulticlassSkillRule(ClassDefinition definition, string className)
     {
         if (MulticlassRules.SkillsFor(definition.Multiclassing) is not { } skills)
         {
@@ -103,8 +103,8 @@ public sealed partial class LevelUpPlanner
             Choose = skills.Choose,
             FromJson = from,
             Note = skills.FromClassList
-                ? string.Format(Strings.CharPlanMulticlassSkillFromList, BreakdownLabels.Class(definition.Index))
-                : string.Format(Strings.CharPlanMulticlassSkillAny, BreakdownLabels.Class(definition.Index)),
+                ? string.Format(Strings.CharPlanMulticlassSkillFromList, className)
+                : string.Format(Strings.CharPlanMulticlassSkillAny, className),
         };
     }
 
@@ -112,7 +112,7 @@ public sealed partial class LevelUpPlanner
     public const string SpellsKnownKey = "spells-known";
     public const string SpellbookKey = "spellbook";
 
-    private static List<LevelChoiceRule> NewClassSpellRules(ClassDefinition definition, ClassLevel? level1)
+    private static List<LevelChoiceRule> NewClassSpellRules(ClassDefinition definition, ClassLevel? level1, string className)
     {
         var result = new List<LevelChoiceRule>();
         if (definition.SpellcastingAbility is null || level1 is null)
@@ -137,10 +137,10 @@ public sealed partial class LevelUpPlanner
         {
             result.Add(Rule(
                 CantripsKey,
-                "Cantrips",
+                Strings.CharPlanCantripsName,
                 LevelChoiceKind.CantripsKnown,
                 cantrips,
-                string.Format(Strings.CharPlanMulticlassCantrips, BreakdownLabels.Class(definition.Index)),
+                string.Format(Strings.CharPlanMulticlassCantrips, className),
                 $$"""{"spellList":"{{definition.Index}}","cantripsOnly":true}"""));
         }
 
@@ -148,20 +148,20 @@ public sealed partial class LevelUpPlanner
         {
             result.Add(Rule(
                 SpellbookKey,
-                "Spellbook",
+                Strings.CharPlanSpellbookName,
                 LevelChoiceKind.SpellbookSpells,
                 startingSpells,
-                string.Format(Strings.CharPlanStartingSpellbook, startingSpells, definition.Name),
+                string.Format(Strings.CharPlanStartingSpellbook, startingSpells, className),
                 $$"""{"spellList":"{{definition.Index}}","maxSpellLevelBySlots":true}"""));
         }
         else if (level1.SpellsKnown is > 0 and var spells && MaxSpellLevel(level1) > 0)
         {
             result.Add(Rule(
                 SpellsKnownKey,
-                "Spells Known",
+                Strings.CharPlanSpellsKnownName,
                 LevelChoiceKind.SpellsKnown,
                 spells,
-                string.Format(Strings.CharPlanMulticlassSpellsKnown, BreakdownLabels.Class(definition.Index)),
+                string.Format(Strings.CharPlanMulticlassSpellsKnown, className),
                 $$"""{"spellList":"{{definition.Index}}","maxSpellLevelBySlots":true}"""));
         }
 

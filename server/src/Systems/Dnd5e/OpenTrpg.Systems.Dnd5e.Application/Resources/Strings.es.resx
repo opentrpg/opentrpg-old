@@ -927,6 +927,15 @@
   <data name="CharPlanMulticlassSkillName" xml:space="preserve">
     <value>Habilidad de multiclase</value>
   </data>
+  <data name="CharPlanCantripsName" xml:space="preserve">
+    <value>Trucos</value>
+  </data>
+  <data name="CharPlanSpellbookName" xml:space="preserve">
+    <value>Libro de conjuros</value>
+  </data>
+  <data name="CharPlanSpellsKnownName" xml:space="preserve">
+    <value>Conjuros conocidos</value>
+  </data>
   <data name="CharPlanMulticlassSpellsKnown" xml:space="preserve">
     <value>Al entrar en {0} como multiclase conoces sus conjuros de nivel 1.</value>
   </data>

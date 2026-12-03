@@ -85,6 +85,10 @@ public partial class LevelChoiceTests
         Assert.Equal("To leave Wizard you need Intelligence 13.", WhyNot("fighter", ["wizard"], Scores(str: 13, @int: 12)));
         Assert.Equal("Fighter requires Strength 13 or Dexterity 13.", WhyNot("fighter", [], Scores()));
         Assert.Equal("Paladin requires Strength 13 and Charisma 13.", WhyNot("paladin", [], Scores()));
+        rules["sample-tinkerer"] = new(new Dictionary<string, int> { ["int"] = 13 }, [], [], [], 0);
+        Assert.Equal(
+            "Tinkerer requires Intelligence 13.",
+            MulticlassRules.WhyNot("sample-tinkerer", ["fighter"], Scores(str: 13), rules.GetValueOrDefault, i => i == "sample-tinkerer" ? "Tinkerer" : i));
     }
 
     [Fact]

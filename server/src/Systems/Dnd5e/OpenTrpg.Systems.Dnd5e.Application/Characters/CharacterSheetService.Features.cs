@@ -69,9 +69,7 @@ public sealed partial class CharacterSheetService
                 continue;
             }
 
-            var className = BreakdownLabels.Class(entry.ClassIndex) is { } label && label != entry.ClassIndex
-                ? label
-                : resolved.Name(definition.Source, definition.LocalizedJson, definition.Name);
+            var className = SheetCatalog.NameOf(definition, resolved);
             var subclass = sheetCatalog.Subclass(entry.SubclassIndex);
             var subclassName = subclass is null ? null : resolved.Name(subclass.Source, subclass.LocalizedJson, subclass.Name);
             var levels = await catalog.ListClassLevelsAsync(entry.ClassIndex, cancellationToken);

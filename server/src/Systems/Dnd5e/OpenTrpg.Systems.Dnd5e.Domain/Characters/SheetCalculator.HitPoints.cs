@@ -43,7 +43,7 @@ public static partial class SheetCalculator
             var rollsText = rolled.Count == 0 ? string.Empty : string.Format(Strings.SheetHitDieRollsText, string.Join(", ", rolled));
             builder.Add(
                 BreakdownSources.Class,
-                string.Format(Strings.SheetHitPointsClassPart, BreakdownLabels.Class(classIndex), classLevel, die, rollsText),
+                string.Format(Strings.SheetHitPointsClassPart, BreakdownLabels.Class(classIndex, classes[i].Info.Name), classLevel, die, rollsText),
                 total - classLevel * conModifier);
         }
 

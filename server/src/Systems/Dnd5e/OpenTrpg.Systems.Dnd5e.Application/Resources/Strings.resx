@@ -927,6 +927,15 @@
   <data name="CharPlanMulticlassSkillName" xml:space="preserve">
     <value>Multiclass skill</value>
   </data>
+  <data name="CharPlanCantripsName" xml:space="preserve">
+    <value>Cantrips</value>
+  </data>
+  <data name="CharPlanSpellbookName" xml:space="preserve">
+    <value>Spellbook</value>
+  </data>
+  <data name="CharPlanSpellsKnownName" xml:space="preserve">
+    <value>Spells Known</value>
+  </data>
   <data name="CharPlanMulticlassSpellsKnown" xml:space="preserve">
     <value>When you enter {0} as a multiclass you know its level 1 spells.</value>
   </data>

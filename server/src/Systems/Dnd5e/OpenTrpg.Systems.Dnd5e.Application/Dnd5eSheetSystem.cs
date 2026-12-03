@@ -6,6 +6,7 @@ using FluentValidation;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Application;
@@ -27,7 +28,8 @@ public sealed class Dnd5eSheetSystem(
     IEquippedGearProvider gearProvider,
     IValidator<SheetPatch> patchValidator,
     Campaigns.CreationRulesChecker creationRules,
-    Characters.Entities.EntityOccupancies occupancies) : ISheetSystem
+    Characters.Entities.EntityOccupancies occupancies,
+    IContentTextSource texts) : ISheetSystem
 {
     private static readonly SheetSchema SchemaValue = new(
         typeof(SheetPatch).GetProperties(BindingFlags.Public | BindingFlags.Instance)
@@ -61,6 +63,7 @@ public sealed class Dnd5eSheetSystem(
 
         var list = references.Select(r => (Dnd5eCharacter)r.System!).ToList();
         var sheetCatalog = await SheetCatalog.LoadAsync(catalog, list, includeSpells: false, cancellationToken);
+        sheetCatalog.Texts = await texts.GetAsync(cancellationToken);
         var gear = await gearProvider.GetAsync(list.Select(c => c.Id).ToList(), cancellationToken, list.ToDictionary(c => c.Id, sheetCatalog.Enhancements));
         var seats = await occupancies.FactsAsync(list.Select(c => c.Id), cancellationToken);
         return list.ToDictionary(
@@ -135,12 +138,12 @@ public sealed class Dnd5eSheetSystem(
         var c = calculated.Character;
         var sheetCatalog = calculated.Catalog ?? throw new InvalidOperationException("The roster sheet carries its catalog.");
         var line = new Dnd5eRosterLineDto(
-            sheetCatalog.Race(c.RaceIndex)?.Name,
+            sheetCatalog.RaceName(c.RaceIndex),
             c.OrderedClasses
                 .Select(k => new CharacterClassSummaryDto(
                     k.ClassIndex,
-                    sheetCatalog.Class(k.ClassIndex)?.Name ?? k.ClassIndex,
-                    sheetCatalog.Subclass(k.SubclassIndex)?.Name,
+                    sheetCatalog.ClassName(k.ClassIndex),
+                    sheetCatalog.SubclassName(k.SubclassIndex),
                     k.Level))
                 .ToList(),
             c.TotalLevel,

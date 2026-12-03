@@ -26,6 +26,8 @@ public sealed record ClassInfo
 
     public required string Index { get; init; }
 
+    public string? Name { get; init; }
+
     public int HitDie { get; init; }
 
     public string? SpellcastingAbility { get; init; }
@@ -80,6 +82,7 @@ public sealed record ClassInfo
         return new ClassInfo
         {
             Index = definition.Index,
+            Name = definition.Name,
             HitDie = definition.HitDie,
             SpellcastingAbility = definition.SpellcastingAbility,
             SpellcastingLevel = definition.SpellcastingLevel,

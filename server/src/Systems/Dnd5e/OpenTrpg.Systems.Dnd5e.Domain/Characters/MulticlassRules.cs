@@ -26,21 +26,27 @@ public static class MulticlassRules
 
     private static string Requirement(KeyValuePair<string, int> prerequisite) => $"{BreakdownLabels.Ability(prerequisite.Key)} {prerequisite.Value}";
 
-    public static string? WhyNot(string newClassIndex, IEnumerable<string> currentClassIndexes, Func<string, int> score, Func<string, ClassMulticlassing?> multiclassing)
+    public static string? WhyNot(
+        string newClassIndex,
+        IEnumerable<string> currentClassIndexes,
+        Func<string, int> score,
+        Func<string, ClassMulticlassing?> multiclassing,
+        Func<string, string>? name = null)
     {
+        name ??= index => BreakdownLabels.Class(index);
         ArgumentNullException.ThrowIfNull(currentClassIndexes);
         ArgumentNullException.ThrowIfNull(multiclassing);
         var reasons = new List<string>();
         if (Missing(multiclassing(newClassIndex), score) is { } missingNew)
         {
-            reasons.Add(string.Format(Strings.SheetMulticlassRequires, BreakdownLabels.Class(newClassIndex), missingNew));
+            reasons.Add(string.Format(Strings.SheetMulticlassRequires, name(newClassIndex), missingNew));
         }
 
         foreach (var current in currentClassIndexes.Where(c => c != newClassIndex).Distinct(StringComparer.Ordinal))
         {
             if (Missing(multiclassing(current), score) is { } missingCurrent)
             {
-                reasons.Add(string.Format(Strings.SheetMulticlassLeaveRequires, BreakdownLabels.Class(current), missingCurrent));
+                reasons.Add(string.Format(Strings.SheetMulticlassLeaveRequires, name(current), missingCurrent));
             }
         }
 

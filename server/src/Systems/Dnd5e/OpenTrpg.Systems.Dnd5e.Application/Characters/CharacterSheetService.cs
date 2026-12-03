@@ -77,6 +77,7 @@ public sealed partial class CharacterSheetService(
     public async Task<IReadOnlyList<PartyMemberDto>> BuildPartyAsync(IReadOnlyList<Dnd5eCharacter> characters, CancellationToken cancellationToken = default)
     {
         var sheetCatalog = await SheetCatalog.LoadAsync(catalog, characters, includeSpells: false, cancellationToken);
+        sheetCatalog.Texts = await texts.GetAsync(cancellationToken);
         var sheetsById = await MergedAsync(characters, sheetCatalog, await CalculateManyAsync(characters, sheetCatalog, cancellationToken), cancellationToken);
         var owners = await users.GetDisplayNamesAsync(characters.Select(c => c.OwnerUserId).OfType<Guid>().Distinct().ToList(), cancellationToken);
         var pendingRests = (await restRequests.ListPendingAsync(characters.Select(c => c.Id).ToList(), cancellationToken))
@@ -98,8 +99,8 @@ public sealed partial class CharacterSheetService(
                     c.OrderedClasses
                         .Select(k => new CharacterClassSummaryDto(
                             k.ClassIndex,
-                            sheetCatalog.Class(k.ClassIndex)?.Name ?? k.ClassIndex,
-                            sheetCatalog.Subclass(k.SubclassIndex)?.Name,
+                            sheetCatalog.ClassName(k.ClassIndex),
+                            sheetCatalog.SubclassName(k.SubclassIndex),
                             k.Level))
                         .ToList(),
                     c.TotalLevel,

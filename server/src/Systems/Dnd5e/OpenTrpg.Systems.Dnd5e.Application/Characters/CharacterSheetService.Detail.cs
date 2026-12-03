@@ -57,9 +57,9 @@ public sealed partial class CharacterSheetService
         var classes = character.OrderedClasses
             .Select(c => new CharacterClassDto(
                 c.ClassIndex,
-                sheetCatalog.Class(c.ClassIndex)?.Name ?? c.ClassIndex,
+                sheetCatalog.ClassName(c.ClassIndex),
                 c.SubclassIndex,
-                sheetCatalog.Subclass(c.SubclassIndex)?.Name,
+                sheetCatalog.SubclassName(c.SubclassIndex),
                 c.Level,
                 c.Order,
                 ClassMissing(notices, sheetCatalog, c)))
@@ -119,11 +119,11 @@ public sealed partial class CharacterSheetService
         return new Dnd5eCharacterDetailDto
         {
             RaceIndex = character.RaceIndex,
-            RaceName = sheetCatalog.Race(character.RaceIndex)?.Name,
+            RaceName = sheetCatalog.RaceName(character.RaceIndex),
             SubraceIndex = character.SubraceIndex,
-            SubraceName = sheetCatalog.Subrace(character.SubraceIndex)?.Name,
+            SubraceName = sheetCatalog.SubraceName(character.SubraceIndex),
             BackgroundIndex = character.BackgroundIndex,
-            BackgroundName = sheetCatalog.Background(character.BackgroundIndex)?.Name,
+            BackgroundName = sheetCatalog.BackgroundName(character.BackgroundIndex),
             RaceCatalogMissing = raceMissing,
             BackgroundCatalogMissing = backgroundMissing,
             CatalogMissing = raceMissing || backgroundMissing || classes.Any(c => c.CatalogMissing) || spells.Any(s => s.CatalogMissing),

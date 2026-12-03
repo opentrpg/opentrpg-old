@@ -7,6 +7,7 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
@@ -17,7 +18,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed partial class LevelUpPlanner(ICatalogRepository catalog, ICharacterSheetService sheets, InvalidChoicesPlanner invalidChoices)
+public sealed partial class LevelUpPlanner(ICatalogRepository catalog, ICharacterSheetService sheets, InvalidChoicesPlanner invalidChoices, IContentTextSource texts)
 {
     private static readonly string[] FightingStyleAliasPrefixes = ["fighter-fighting-style-", "ranger-fighting-style-", "paladin-fighting-style-"];
 
@@ -67,7 +68,8 @@ public sealed partial class LevelUpPlanner(ICatalogRepository catalog, ICharacte
             throw AppException.Validation("classIndex", Strings.CharClassAtMaxLevel);
         }
 
-        var classes = ClassOptions(character, sheet, allClasses);
+        var resolved = await texts.GetAsync(cancellationToken);
+        var classes = ClassOptions(character, sheet, allClasses, resolved);
         var classLevels = await catalog.ListClassLevelsAsync(definition.Index, cancellationToken);
         var classLevel = classLevels.FirstOrDefault(l => l.Level == newLevel);
         var subclasses = await catalog.ListSubclassesAsync(definition.Index, cancellationToken);
@@ -86,8 +88,8 @@ public sealed partial class LevelUpPlanner(ICatalogRepository catalog, ICharacte
         }
         if (entry is null && character.Classes.Count > 0)
         {
-            rules.InsertRange(0, NewClassSpellRules(definition, classLevel));
-            if (MulticlassSkillRule(definition) is { } multiclassSkill)
+            rules.InsertRange(0, NewClassSpellRules(definition, classLevel, SheetCatalog.NameOf(definition, resolved)));
+            if (MulticlassSkillRule(definition, SheetCatalog.NameOf(definition, resolved)) is { } multiclassSkill)
             {
                 rules.Insert(0, multiclassSkill);
             }

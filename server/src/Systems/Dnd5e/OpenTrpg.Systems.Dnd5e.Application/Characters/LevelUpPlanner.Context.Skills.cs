@@ -114,7 +114,17 @@ public sealed partial class LevelUpPlanner
             new(index, name, description, null, true, null, null, null, []);
 
         private static PlannedOption SpellOption(SpellDefinition spell) =>
-            new(spell.Index, spell.Name, spell.Description.Take(1).ToList(), null, true, null, spell.Level, null, [], spell.Category.ToString());
+            new(spell.Index, spell.Name, spell.Description.Take(1).ToList(), null, true, null, spell.Level, null, [], spell.Category.ToString())
+            {
+                TextSource = spell.Source,
+                LocalizedJson = spell.LocalizedJson,
+            };
+
+        private static PlannedOption SkillOption(SkillDefinition skill, string? name = null, IReadOnlyList<string>? description = null) =>
+            Simple(skill.Index, name ?? skill.Name, description ?? skill.Description) with { TextSource = Dnd5eCatalogSources.Srd, LocalizedJson = skill.LocalizedJson };
+
+        private static PlannedOption ItemOption(string index, ItemTemplate item, IReadOnlyList<string> description) =>
+            Simple(index, item.Name, description) with { ItemId = item.Id.ToString(), TextSource = item.Source, LocalizedJson = item.LocalizedJson };
 
         private List<EffectPreviewDto> Preview(OptionDefinition option) =>
             option.Modifiers.Select(m => PreviewOf(m, sheet)).ToList();

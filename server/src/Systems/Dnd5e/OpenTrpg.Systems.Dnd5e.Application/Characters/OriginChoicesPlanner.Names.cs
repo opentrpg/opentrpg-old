@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
@@ -12,6 +13,24 @@ public sealed partial class OriginChoicesPlanner
         _ => option.Name,
     };
 
+    private static Dictionary<string, (string? Source, string? LocalizedJson)> FixedTexts(GroupContext context, string kind, IEnumerable<OriginOption> options)
+    {
+        var result = new Dictionary<string, (string?, string?)>(StringComparer.Ordinal);
+        foreach (var option in options)
+        {
+            if (kind == OriginChoiceKeys.SkillKind && context.Skills.FirstOrDefault(s => s.Index == option.Index) is { } skill)
+            {
+                result[option.Index] = (Dnd5eCatalogSources.Srd, skill.LocalizedJson);
+            }
+            else if (kind == OriginChoiceKeys.ToolKind && context.Tools.FirstOrDefault(t => t.Index == option.Index) is { } tool)
+            {
+                result[option.Index] = (tool.Source, tool.LocalizedJson);
+            }
+        }
+
+        return result;
+    }
+
     private static string ShownName(GroupContext context, string kind, OriginOption option) => kind switch
     {
         OriginChoiceKeys.SkillKind when context.Skills.FirstOrDefault(s => s.Index == option.Index) is { } skill =>
@@ -20,4 +39,8 @@ public sealed partial class OriginChoicesPlanner
             context.Texts.Name(tool.Source, tool.LocalizedJson, tool.Name),
         _ => NameOf(context, kind, option),
     };
+
+    private static GroupOption SkillOption(SkillDefinition skill) => new(skill.Index, skill.Name, OriginOptionDescriptions.Skill(skill, skill.Name), LocalizedJson: skill.LocalizedJson);
+
+    private static GroupOption ToolOption(ItemTemplate item) => new(item.Index ?? string.Empty, item.Name, OriginOptionDescriptions.Tool(item), item);
 }

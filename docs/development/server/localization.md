@@ -75,3 +75,8 @@
 - Item enhancement resources (an enhancement option with `itemEffects.uses`) take the option's
   `localized` as their texts and its name in the request language as their source, so the resource
   name and its "no uses left" message follow the request language; the stored name stays the original.
+- Level-up and origin plan options that are not options of a set (subclasses, spells, skills, tools,
+  weapons, languages, race trait options) carry their source and `localized` (`PlannedOption.TextSource`,
+  `PlannedOption.LocalizedJson`), so the plan names them in the request language; a spell keeps one
+  paragraph of description. The fixed items of an origin group and the name of a race trait choice
+  resolve the same way (`PlannedOriginChoice.FixedTexts`, `NameLocalized`).

@@ -35,12 +35,12 @@ public sealed partial record PlannedChoice
 
     private static LevelUpOptionDto OptionDto(PlannedOption o, ContentTexts texts)
     {
-        var t = o.Definition is { } definition ? texts.For(definition.Source, definition.LocalizedJson) : ContentTexts.Originals.For(null, (string?)null);
+        var t = o.TextsIn(texts);
         var name = t.Named("name", o.Name);
         return new LevelUpOptionDto(
             o.Index,
             name.Name,
-            t.Paragraphs("description", o.Description),
+            o.DescriptionIn(t),
             o.PrerequisitesText is { } prerequisites ? t.Text("prerequisitesText", prerequisites) : null,
             o.Eligible,
             o.Reason,

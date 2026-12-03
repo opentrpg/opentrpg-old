@@ -60,7 +60,11 @@ public sealed partial class OriginChoicesPlanner
                 .Where(s => s.Level == 0)
                 .Where(s => allowed.Count > 0 ? allowed.Contains(s.Index) : cantrip.SpellList == ChoiceFilter.AnyList || s.ClassIndexes.Contains(cantrip.SpellList, StringComparer.Ordinal))
                 .OrderBy(s => s.Name, StringComparer.Ordinal)
-                .Select(s => new PlannedOption(s.Index, s.Name, s.Description.Count > 0 ? s.Description.Take(1).ToList() : ["Truco."], null, true, null, 0, null, [], s.Category.ToString()))
+                .Select(s => new PlannedOption(s.Index, s.Name, s.Description.Count > 0 ? s.Description.Take(1).ToList() : ["Truco."], null, true, null, 0, null, [], s.Category.ToString())
+                {
+                    TextSource = s.Source,
+                    LocalizedJson = s.LocalizedJson,
+                })
                 .ToList();
             yield return new PlannedOriginChoice(
                 prefix + OriginChoiceKeys.Cantrip,
@@ -95,7 +99,12 @@ public sealed partial class OriginChoicesPlanner
         foreach (var trait in choices.TraitOptions)
         {
             var options = trait.Options
-                .Select(o => new PlannedOption(o.Index, o.Name, o.Description, null, true, null, null, null, []) { DamageType = o.DamageType })
+                .Select(o => new PlannedOption(o.Index, o.Name, o.Description, null, true, null, null, null, [])
+                {
+                    DamageType = o.DamageType,
+                    TextSource = choices.TextSource,
+                    LocalizedJson = o.Localized?.ToJsonString(),
+                })
                 .ToList();
             yield return new PlannedOriginChoice(
                 prefix + OriginChoiceKeys.TraitPrefix + trait.Key,
@@ -107,7 +116,11 @@ public sealed partial class OriginChoicesPlanner
                 null,
                 false,
                 string.Empty,
-                options);
+                options)
+            {
+                NameLocalized = trait.Localized,
+                TextSource = choices.TextSource,
+            };
         }
     }
 }

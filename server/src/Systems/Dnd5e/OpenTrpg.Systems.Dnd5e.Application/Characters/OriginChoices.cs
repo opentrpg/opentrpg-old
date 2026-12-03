@@ -97,5 +97,12 @@ public sealed record PlannedOriginChoice(
 
     public System.Text.Json.Nodes.JsonObject? LabelLocalized { get; init; }
 
+    public System.Text.Json.Nodes.JsonObject? NameLocalized { get; init; }
+
+    public IReadOnlyDictionary<string, (string? Source, string? LocalizedJson)> FixedTexts { get; init; } = new Dictionary<string, (string?, string?)>();
+
+    public string FixedName(ChoiceItem item, ContentTexts texts) =>
+        FixedTexts.TryGetValue(item.Index, out var t) ? texts.Name(t.Source, t.LocalizedJson, item.Name) : item.Name;
+
     public string? TextSource { get; init; }
 }

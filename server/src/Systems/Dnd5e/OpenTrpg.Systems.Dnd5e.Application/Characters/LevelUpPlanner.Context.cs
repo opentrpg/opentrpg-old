@@ -133,7 +133,7 @@ public sealed partial class LevelUpPlanner
                     list = skills
                         .Where(s => character.FindProficiency(ProficiencyType.Skill, s.Index) is null || IsOwn(rule, s.Index))
                         .Where(s => rule.From is null || rule.From.Contains(s.Index, StringComparer.Ordinal))
-                        .Select(s => Simple(s.Index, s.Name, s.Description))
+                        .Select(s => SkillOption(s))
                         .ToList();
                     break;
                 case LevelChoiceKind.CantripsKnown or LevelChoiceKind.SpellsKnown or LevelChoiceKind.SpellbookSpells:

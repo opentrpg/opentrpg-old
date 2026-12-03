@@ -66,6 +66,8 @@ public sealed partial class LevelUpPlanner
                     return new PlannedOption(w.Index!, w.Name, OriginOptionDescriptions.Weapon(w), null, !has, has ? Strings.CharPlanWeaponProficiencyAlreadyHave : null, null, null, [])
                     {
                         ItemId = w.Id.ToString(),
+                        TextSource = w.Source,
+                        LocalizedJson = w.LocalizedJson,
                     };
                 })
                 .ToList();
@@ -76,7 +78,7 @@ public sealed partial class LevelUpPlanner
             var item = Tools.FirstOrDefault(t => string.Equals(t.Index, value, StringComparison.Ordinal));
             return item is null
                 ? Simple(value, value, [])
-                : Simple(value, item.Name, OriginOptionDescriptions.Tool(item)) with { ItemId = item.Id.ToString() };
+                : ItemOption(value, item, OriginOptionDescriptions.Tool(item));
         }
 
         private List<PlannedOption> LanguageOptions(LevelChoiceRule rule)
@@ -92,7 +94,11 @@ public sealed partial class LevelUpPlanner
                     var description = OriginOptionDescriptions.Languages.Any(k => string.Equals(k.Name, l.Name, StringComparison.OrdinalIgnoreCase))
                         ? OriginOptionDescriptions.Language(l.Name)
                         : CatalogJson.StringList(l.DescriptionJson) is { Count: > 0 } own ? own : OriginOptionDescriptions.Language(l.Name);
-                    return new PlannedOption(l.Name, l.Name, description, null, !has, has ? Strings.CharPlanLanguageAlreadyKnown : null, null, null, []);
+                    return new PlannedOption(l.Name, l.Name, description, null, !has, has ? Strings.CharPlanLanguageAlreadyKnown : null, null, null, [])
+                    {
+                        TextSource = l.Source,
+                        LocalizedJson = l.LocalizedJson,
+                    };
                 })
                 .ToList();
         }
@@ -138,6 +144,8 @@ public sealed partial class LevelUpPlanner
                 [])
             {
                 Requirements = Dnd5eRequirements.FromPrerequisites(subclass.Prerequisites, subclass.PrerequisitesText, Facts),
+                TextSource = subclass.Source,
+                LocalizedJson = subclass.LocalizedJson,
             };
         }
 
@@ -145,13 +153,14 @@ public sealed partial class LevelUpPlanner
 
         private List<PlannedOption> ExpertiseOptions(LevelChoiceRule rule)
         {
-            var names = skills.ToDictionary(s => s.Index, s => s.Name, StringComparer.Ordinal);
+            var known = skills.ToDictionary(s => s.Index, StringComparer.Ordinal);
+            PlannedOption Skill(string key) => known.GetValueOrDefault(key) is { } s ? SkillOption(s, description: []) : Simple(key, key, []);
             var result = character.Proficiencies
                 .Where(p => p.Type == ProficiencyType.Skill && (!p.Expertise || IsOwn(rule, SkillKey(p.Key))))
                 .Select(p => SkillKey(p.Key))
                 .Distinct(StringComparer.Ordinal)
                 .OrderBy(k => k, StringComparer.Ordinal)
-                .Select(k => Simple(k, names.GetValueOrDefault(k, k), []))
+                .Select(Skill)
                 .ToList();
             foreach (var (skill, requires) in SameLevelSkills())
             {
@@ -163,7 +172,7 @@ public sealed partial class LevelUpPlanner
                 var existing = result.FindIndex(o => o.Index == skill);
                 if (existing < 0)
                 {
-                    result.Add(Simple(skill, names.GetValueOrDefault(skill, skill), []) with { Requires = requires });
+                    result.Add(Skill(skill) with { Requires = requires });
                 }
                 else if (requires is null && result[existing].Requires is not null)
                 {
@@ -175,7 +184,7 @@ public sealed partial class LevelUpPlanner
             {
                 if (character.FindProficiency(ProficiencyType.Tool, tool) is { } proficiency && (!proficiency.Expertise || IsOwn(rule, tool)))
                 {
-                    result.Add(Simple(tool, Tools.FirstOrDefault(t => t.Index == tool)?.Name ?? tool, []));
+                    result.Add(Tools.FirstOrDefault(t => t.Index == tool) is { } item ? ItemOption(tool, item, []) with { ItemId = null } : Simple(tool, tool, []));
                 }
             }
 

@@ -22,7 +22,10 @@ public sealed partial class OriginChoicesPlanner
 
     private const int MaxCategoryTools = 500;
 
-    private sealed record GroupOption(string Index, string Name, IReadOnlyList<string> Description, ItemTemplate? Item = null);
+    private sealed record GroupOption(string Index, string Name, IReadOnlyList<string> Description, ItemTemplate? Item = null, string? LocalizedJson = null)
+    {
+        public string? TextSource => Item?.Source ?? (LocalizedJson is null ? null : Dnd5eCatalogSources.Srd);
+    }
 
     private static readonly (string Segment, string Kind, ProficiencyType Type)[] GroupKinds =
     [
@@ -67,6 +70,7 @@ public sealed partial class OriginChoicesPlanner
                     options)
                 {
                     Fixed = group.Fixed.Select(f => new ChoiceItem(f.Index, NameOf(context, kind, f))).ToList(),
+                    FixedTexts = FixedTexts(context, kind, group.Fixed),
                     Label = group.Label,
                     LabelLocalized = group.Localized,
                     TextSource = choices.TextSource,
@@ -132,6 +136,8 @@ public sealed partial class OriginChoicesPlanner
         return new PlannedOption(option.Index, option.Name, option.Description, null, reason is null, reason, null, null, [])
         {
             ItemId = option.Item?.Id.ToString(),
+            TextSource = option.TextSource,
+            LocalizedJson = option.Item?.LocalizedJson ?? option.LocalizedJson,
         };
     }
 
@@ -174,7 +180,7 @@ public sealed partial class OriginChoicesPlanner
             : group.From.Select(o => kind switch
             {
                 OriginChoiceKeys.SkillKind => context.Skills.FirstOrDefault(s => s.Index == o.Index) is { } skill
-                    ? new GroupOption(o.Index, skill.Name, OriginOptionDescriptions.Skill(skill, skill.Name))
+                    ? SkillOption(skill)
                     : new GroupOption(o.Index, o.Name, OriginOptionDescriptions.Skill(null, o.Name)),
                 OriginChoiceKeys.ToolKind => context.Tools.FirstOrDefault(t => t.Index == o.Index) is { } item
                     ? ToolOption(item)
@@ -185,10 +191,8 @@ public sealed partial class OriginChoicesPlanner
 
     private static IEnumerable<GroupOption> AnyOptions(GroupContext context, string kind) => kind switch
     {
-        OriginChoiceKeys.SkillKind => context.Skills.Select(s => new GroupOption(s.Index, s.Name, OriginOptionDescriptions.Skill(s, s.Name))),
+        OriginChoiceKeys.SkillKind => context.Skills.Select(SkillOption),
         OriginChoiceKeys.ToolKind => context.Tools.Where(t => t.Category == ItemCategory.Tool.Key()).OrderBy(t => t.Name, StringComparer.Ordinal).Select(ToolOption),
         _ => SrdLanguages.All.Select(n => new GroupOption(n, n, OriginOptionDescriptions.Language(n))),
     };
-
-    private static GroupOption ToolOption(ItemTemplate item) => new(item.Index ?? string.Empty, item.Name, OriginOptionDescriptions.Tool(item), item);
 }

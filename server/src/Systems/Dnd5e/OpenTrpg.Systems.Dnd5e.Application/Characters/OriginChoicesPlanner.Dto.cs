@@ -58,7 +58,7 @@ public sealed partial class OriginChoicesPlanner
 
                 return new OriginChoiceDto(
                     c.Key,
-                    c.Name,
+                    c.NameLocalized is null ? c.Name : texts.For(c.TextSource, c.NameLocalized).Text("name", c.Name),
                     c.Kind,
                     c.Source,
                     c.Choose,
@@ -66,12 +66,12 @@ public sealed partial class OriginChoicesPlanner
                     c.Amount,
                     c.FreeText,
                     c.Note,
-                    c.Options.Select(o => (o, t: o.Definition is { } d ? texts.For(d.Source, d.LocalizedJson) : ContentTexts.Originals.For(null, (string?)null)))
+                    c.Options.Select(o => (o, t: o.TextsIn(texts)))
                         .Select(x => (x.o, x.t, Name: x.t.Named("name", x.o.Name)))
                         .Select(x => new LevelUpOptionDto(
                             x.o.Index,
                             x.Name.Name,
-                            x.t.Paragraphs("description", x.o.Description),
+                            x.o.DescriptionIn(x.t),
                             x.o.PrerequisitesText,
                             x.o.Eligible,
                             x.o.Reason,
@@ -94,7 +94,7 @@ public sealed partial class OriginChoicesPlanner
                     answer?.Ability)
                 {
                     RemovedSavingThrows = answer?.RemovedSavingThrows ?? [],
-                    Fixed = c.Fixed.Select(ChoiceItemDto.From).ToList(),
+                    Fixed = c.Fixed.Select(f => new ChoiceItemDto(f.Index, c.FixedName(f, texts))).ToList(),
                     Label = c.Label is { } label ? texts.For(c.TextSource, c.LabelLocalized).Text("label", label) : null,
                 };
             })

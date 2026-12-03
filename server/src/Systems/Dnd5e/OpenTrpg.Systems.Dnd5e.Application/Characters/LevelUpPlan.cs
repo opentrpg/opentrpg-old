@@ -40,6 +40,16 @@ public sealed record PlannedOption(
     public IReadOnlyList<RequirementDto> Requirements { get; init; } = [];
 
     public string? Trigger { get; init; }
+
+    public string? TextSource { get; init; }
+
+    public string? LocalizedJson { get; init; }
+
+    public TextResolution TextsIn(ContentTexts texts) =>
+        Definition is { } definition ? texts.For(definition.Source, definition.LocalizedJson) : texts.For(TextSource, LocalizedJson);
+
+    public IReadOnlyList<string> DescriptionIn(TextResolution texts) =>
+        SpellLevel is null ? texts.Paragraphs("description", Description) : [.. texts.Paragraphs("description", Description).Take(1)];
 }
 
 public sealed partial record PlannedChoice(LevelChoiceRule Rule, int Required, bool FreeText, IReadOnlyList<PlannedOption> Options, IReadOnlyList<ChoiceItem> Known)

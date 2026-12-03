@@ -118,7 +118,15 @@ enum AppIcons {
   actionBonus('actionBonus', Icons.change_history),
   actionReaction('actionReaction', Icons.reply),
   actionFree('actionFree', Icons.crop_din),
-  actionTime('actionTime', Icons.hourglass_empty);
+  actionTime('actionTime', Icons.hourglass_empty),
+  blockDicePool('blockDicePool', Icons.casino),
+  blockUses('blockUses', Icons.check_box_outline_blank),
+  blockCounter('blockCounter', Icons.exposure),
+  blockAmountPool('blockAmountPool', Icons.water),
+  blockState('blockState', Icons.toggle_on),
+  blockTarget('blockTarget', Icons.gps_fixed),
+  blockStoredRolls('blockStoredRolls', Icons.move_to_inbox),
+  blockHpCast('blockHpCast', Icons.healing);
 
   const AppIcons(this.file, this.fallback);
 

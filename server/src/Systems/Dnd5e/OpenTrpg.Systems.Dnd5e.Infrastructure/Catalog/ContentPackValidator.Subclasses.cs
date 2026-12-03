@@ -83,10 +83,10 @@ internal sealed partial class ContentPackValidator
 
             packSubclasses[index] = classIndex;
             FeaturesWithLevel($"{subclassPath}.features", subclass.Features, classIndex, index, rows);
-            var spellcasting = subclass.Spellcasting is not null && RequireLevelChoicesFormat($"{subclassPath}.spellcasting", subclass.Spellcasting)
+            var spellcasting = subclass.Spellcasting is not null
                 ? SubclassSpellcasting($"{subclassPath}.spellcasting", subclass.Spellcasting, classIndex)
                 : null;
-            var expandedSpellList = subclass.ExpandedSpellList is not null && RequireLevelChoicesFormat($"{subclassPath}.expandedSpellList", subclass.ExpandedSpellList)
+            var expandedSpellList = subclass.ExpandedSpellList is not null
                 ? ExpandedSpellList($"{subclassPath}.expandedSpellList", subclass.ExpandedSpellList)
                 : null;
             ForEach($"{subclassPath}.levelChoices", subclass.LevelChoices, (rulePath, rule) => LevelChoice(rulePath, rule, classIndex, index, rows, spellcasting));

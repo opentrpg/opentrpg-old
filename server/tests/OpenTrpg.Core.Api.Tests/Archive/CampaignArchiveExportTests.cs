@@ -62,7 +62,7 @@ public class CampaignArchiveExportTests(ApiFactory factory) : IClassFixture<ApiF
         Assert.Equal(map.FileId, Guid.Parse(campaign["files"]![0]!["id"]!.GetValue<string>()));
 
         var manifest = ArchiveTestHelpers.ReadJsonEntry(archive, "manifest.json");
-        Assert.Equal(("opentrpg-campaign", 1, "dnd5e"), (manifest["format"]!.GetValue<string>(), manifest["version"]!.GetValue<int>(), manifest["systemId"]!.GetValue<string>()));
+        Assert.Equal(("opentrpg-campaign", 2, "dnd5e"), (manifest["format"]!.GetValue<string>(), manifest["version"]!.GetValue<int>(), manifest["systemId"]!.GetValue<string>()));
         Assert.Empty(manifest["contentPacks"]!.AsArray());
     }
 }

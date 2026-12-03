@@ -49,7 +49,7 @@ public partial class UserArchiveEndpointsTests(ApiFactory factory) : IClassFixtu
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
         Assert.Equal("opentrpg-users", root.GetProperty("format").GetString());
-        Assert.Equal(1, root.GetProperty("version").GetInt32());
+        Assert.Equal(2, root.GetProperty("version").GetInt32());
         var exported = root.GetProperty("users").EnumerateArray().Single(u => u.GetProperty("email").GetString() == user.Email);
         Assert.Equal(
             ["displayName", "email", "isActive", "notificationsEnabled", "role"],
@@ -109,7 +109,7 @@ public partial class UserArchiveEndpointsTests(ApiFactory factory) : IClassFixtu
         Assert.Equal(emailsBefore, factory.Emails.Messages.Count);
     }
 
-    private static object UsersFile(params object[] users) => new { format = "opentrpg-users", version = 1, exportedAt = DateTimeOffset.UtcNow, users };
+    private static object UsersFile(params object[] users) => new { format = "opentrpg-users", version = OpenTrpg.Core.Application.Users.UserArchiveFormat.Version, exportedAt = DateTimeOffset.UtcNow, users };
 
     private static StringContent JsonBody(object value) => new(JsonSerializer.Serialize(value), Encoding.UTF8, "application/json");
 

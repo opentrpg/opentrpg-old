@@ -104,6 +104,9 @@ public partial class UserArchiveEndpointsTests
         var noVersion = await admin.PostAsync(ImportUrl + "?dryRun=true", JsonBody(new { format = "opentrpg-users", users = Array.Empty<object>() }));
         Assert.Equal(HttpStatusCode.BadRequest, noVersion.StatusCode);
 
+        var beforeOneZero = await admin.PostAsync(ImportUrl + "?dryRun=true", JsonBody(new { format = "opentrpg-users", version = 1, users = Array.Empty<object>() }));
+        Assert.Equal(HttpStatusCode.BadRequest, beforeOneZero.StatusCode);
+
         var notJson = await admin.PostAsync(ImportUrl + "?dryRun=true", new StringContent("{ no es json", Encoding.UTF8, "application/json"));
         Assert.Equal(HttpStatusCode.BadRequest, notJson.StatusCode);
 

@@ -12,7 +12,7 @@ public sealed class SchemaInitializer(IEnumerable<ISchemaMigrator> migrators)
             {
                 throw new InvalidOperationException(
                     $"The database has migrations this version does not know ({migrator.HistoryTable}: {string.Join(", ", unknown.Take(3))}). "
-                    + "Databases created before 1.0.0 are not supported: start with a new database and move campaigns with export and import.");
+                    + "Databases created before 1.0.0 are not supported: start with a new database.");
             }
         }
 

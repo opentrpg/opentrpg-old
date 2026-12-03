@@ -22,7 +22,7 @@ public sealed record UserImportReportDto(
 public static class UserArchiveFormat
 {
     public const string Format = "opentrpg-users";
-    public const int Version = 1;
+    public const int Version = 2;
 
     public const long MaxBytes = 5L * 1024 * 1024;
 

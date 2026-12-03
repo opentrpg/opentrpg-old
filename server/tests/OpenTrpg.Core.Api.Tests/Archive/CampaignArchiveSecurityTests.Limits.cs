@@ -98,5 +98,6 @@ public partial class CampaignArchiveSecurityTests
         await AssertRejectedAsync(
             user, ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["format"] = "otra-cosa"), "not an OpenTRPG campaign archive");
         await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["version"] = 99), "version");
+        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["version"] = 1), "version");
     }
 }

@@ -111,7 +111,7 @@ public static class ArchiveTestHelpers
         var manifestJson = new JsonObject
         {
             ["format"] = "opentrpg-campaign",
-            ["version"] = 1,
+            ["version"] = OpenTrpg.Core.Application.Archive.CampaignArchiveFormat.Version,
             ["systemId"] = "dnd5e",
             ["serverVersion"] = "1.0.0",
             ["exportedAt"] = DateTimeOffset.UtcNow,

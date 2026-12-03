@@ -207,9 +207,10 @@ docker compose up -d
 The API applies the **migrations automatically** on start; `docker compose logs api` shows the
 result and `docker compose ps` must report `healthy` again.
 
-**Updating to 1.0.0 from an earlier install.** 1.0.0 does not upgrade databases created by
-earlier versions: it refuses to start on one, with a message, and changes nothing. Export each
-campaign before updating, start 1.0.0 with a new database, then import the campaigns. If the GHCR package is private, run
+**Updating to 1.0.0 from an earlier install.** 1.0.0 does not upgrade anything made by earlier
+versions: it refuses to start on their database, with a message, and changes nothing, and it does
+not import their campaign exports (an archive made by 1.0.0 imports into 1.0.0). Start 1.0.0 with
+a new database. If the GHCR package is private, run
 `docker login ghcr.io` first with a personal access token with the `read:packages` scope.
 
 ## Previous name

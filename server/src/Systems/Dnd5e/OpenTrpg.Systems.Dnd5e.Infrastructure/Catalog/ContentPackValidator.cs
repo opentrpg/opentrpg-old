@@ -8,8 +8,6 @@ internal sealed partial class ContentPackValidator
 {
     public const int CurrentFormatVersion = 3;
 
-    public const int LevelChoicesFormatVersion = 2;
-
     public const int MaxListEntries = 1000;
 
     public const int MaxParagraphs = 200;
@@ -40,8 +38,6 @@ internal sealed partial class ContentPackValidator
     private readonly Dictionary<string, HashSet<string>> _seen = new(StringComparer.Ordinal);
 
     private string _id = string.Empty;
-
-    private int _formatVersion = CurrentFormatVersion;
 
     private readonly Dictionary<string, string> _classes;
 

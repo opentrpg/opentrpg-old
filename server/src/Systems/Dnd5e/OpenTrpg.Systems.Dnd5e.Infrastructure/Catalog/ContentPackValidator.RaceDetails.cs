@@ -48,7 +48,7 @@ internal sealed partial class ContentPackValidator
 
     private string? HeightWeight(string path, PackHeightWeightJson? table)
     {
-        if (table is null || !RequireLevelChoicesFormat(path, table))
+        if (table is null)
         {
             return null;
         }
@@ -85,7 +85,7 @@ internal sealed partial class ContentPackValidator
     }
 
     private string? OriginGrants(string path, PackGrantsJson? grants) =>
-        grants is not null && RequireLevelChoicesFormat(path, grants) ? Grants(path, grants, origin: true) : null;
+        grants is not null ? Grants(path, grants, origin: true) : null;
 
     private List<string> Traits(string path, List<PackTraitJson?>? traits, ContentPackRows rows, string? raceIndex, string? subraceIndex)
     {

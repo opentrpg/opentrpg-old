@@ -21,22 +21,6 @@ internal sealed partial class ContentPackValidator
 
     private readonly HashSet<string> _declaredSets = new(StringComparer.Ordinal);
 
-    private bool RequireLevelChoicesFormat(string path, object? value)
-    {
-        if (value is null)
-        {
-            return false;
-        }
-
-        if (_formatVersion < LevelChoicesFormatVersion)
-        {
-            AddError(path, string.Format(Strings.PackRequiresFormatVersion, LevelChoicesFormatVersion));
-            return false;
-        }
-
-        return true;
-    }
-
     private bool IsOtherSource(string source) => source != _id;
 
     private void OptionSet(string path, PackOptionSetJson set, ContentPackRows rows)

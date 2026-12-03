@@ -7,7 +7,7 @@ namespace OpenTrpg.Core.Application.Archive;
 public static partial class CampaignArchiveFormat
 {
     public const string Format = "opentrpg-campaign";
-    public const int Version = 1;
+    public const int Version = 2;
     public const string FileExtension = ".otrpg";
 
     public const string ManifestEntry = "manifest.json";

@@ -591,9 +591,6 @@
   <data name="PackRequiredWithTable" xml:space="preserve">
     <value>Obligatorio con "progression": "table".</value>
   </data>
-  <data name="PackRequiresFormatVersion" xml:space="preserve">
-    <value>Requiere "formatVersion": {0}.</value>
-  </data>
   <data name="PackRequiresSelf" xml:space="preserve">
     <value>Un paquete no puede requerirse a sí mismo.</value>
   </data>

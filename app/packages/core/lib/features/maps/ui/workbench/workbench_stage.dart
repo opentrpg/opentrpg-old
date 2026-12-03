@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/fog.dart';
 import '../../data/models.dart';
+import '../fog_rect_draft.dart';
 import '../map_canvas.dart';
 import '../map_pin_actions.dart';
 import '../map_viewer_geometry.dart';
@@ -100,7 +101,7 @@ class _WorkbenchStageState extends ConsumerState<WorkbenchStage> {
             child: Stack(
               children: [
                 _viewer(painting, isDm),
-                if (painting && hover != null)
+                if (painting && hover != null && widget.brush.shape == FogShape.brush)
                   BrushCursor(hover: hover, brush: widget.brush, tool: tool),
               ],
             ),
@@ -148,6 +149,7 @@ class _WorkbenchStageState extends ConsumerState<WorkbenchStage> {
                   ? null
                   : FogMaskLayer(mask: mask, revision: brush.edits, opacity: opacity),
               fogOpacity: opacity,
+              fogDraft: brush.draft == null ? null : FogRectDraft(rect: brush.draft!),
               draggingId: _draggingId,
               dragPosition: _dragPosition,
               pinsInteractive: !painting,

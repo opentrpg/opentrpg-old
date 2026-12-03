@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' show Offset, Size;
+import 'dart:ui' show Offset, Rect, Size;
 
 import 'package:flutter/foundation.dart';
 
@@ -9,6 +9,8 @@ import '../../data/maps_repository.dart';
 import 'map_tool.dart';
 
 export 'map_tool.dart';
+
+part 'fog_brush_shapes.dart';
 
 class FogBrush extends ChangeNotifier {
   FogBrush({
@@ -19,6 +21,7 @@ class FogBrush extends ChangeNotifier {
     this.onError,
     this.onSaved,
     this.saveDelay = const Duration(milliseconds: 600),
+    this._shape = FogShape.rectangle,
   });
 
   final String mapId;
@@ -41,6 +44,8 @@ class FogBrush extends ChangeNotifier {
   Timer? _timer;
   int _sizeIndex = 3;
   int _edits = 0;
+  FogShape _shape;
+  Rect? _draft;
 
   FogMask? get mask => _mask;
 
@@ -48,6 +53,8 @@ class FogBrush extends ChangeNotifier {
   int get edits => _edits;
   double get size => sizes[_sizeIndex];
   bool get canUndo => _undo.isNotEmpty;
+  FogShape get shape => _shape;
+  Rect? get draft => _draft;
 
   FogSaveStatus get status => _saving
       ? FogSaveStatus.saving
@@ -79,17 +86,6 @@ class FogBrush extends ChangeNotifier {
     notifyListeners();
   }
 
-  void grow() => _resize(1);
-
-  void shrink() => _resize(-1);
-
-  void _resize(int step) {
-    final next = (_sizeIndex + step).clamp(0, sizes.length - 1);
-    if (next == _sizeIndex) return;
-    _sizeIndex = next;
-    notifyListeners();
-  }
-
   void beginStroke(MapTool tool) {
     assert(tool.paintsFog);
     final mask = _mask ??= FogMask.filled(
@@ -111,6 +107,10 @@ class FogBrush extends ChangeNotifier {
       radius * mask.width,
       tool == MapTool.reveal ? FogMask.revealed : FogMask.covered,
     );
+    _changed();
+  }
+
+  void _changed() {
     _dirty = true;
     _saved = false;
     _edits++;
@@ -140,10 +140,7 @@ class FogBrush extends ChangeNotifier {
     final mask = _mask;
     if (mask == null || _undo.isEmpty) return;
     mask.restore(_undo.removeLast());
-    _dirty = true;
-    _saved = false;
-    _edits++;
-    notifyListeners();
+    _changed();
     _schedule();
   }
 

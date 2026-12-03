@@ -1079,6 +1079,15 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get mapsFormStartCoveredHint => 'Players see nothing until you reveal parts of it.';
 
   @override
+  String get mapsFogShapeRectangle => 'Rectangle';
+
+  @override
+  String get mapsFogShapeBrush => 'Brush';
+
+  @override
+  String get mapsFogCoverAll => 'Cover all';
+
+  @override
   String get mapsTableLoadError => 'The maps could not be loaded';
 
   @override
@@ -1116,13 +1125,13 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get mapsShortcutNewPin => 'New point: click where it goes';
 
   @override
-  String get mapsShortcutReveal => 'Reveal: paint to remove the fog';
+  String get mapsShortcutReveal => 'Reveal: drag a rectangle or paint to remove the fog';
 
   @override
-  String get mapsShortcutCover => 'Cover: paint to add fog';
+  String get mapsShortcutCover => 'Cover: drag a rectangle or paint to add fog';
 
   @override
-  String get mapsShortcutUndo => 'Undo the last fog stroke';
+  String get mapsShortcutUndo => 'Undo the last fog change';
 
   @override
   String get mapsShortcutBrushSmaller => 'Smaller brush';

@@ -65,6 +65,18 @@ class FogMask {
     }
   }
 
+  void fillRect(double left, double top, double right, double bottom, int value) {
+    final x0 = left.floor().clamp(0, width);
+    final x1 = right.ceil().clamp(0, width);
+    final y0 = top.floor().clamp(0, height);
+    final y1 = bottom.ceil().clamp(0, height);
+    for (var y = y0; y < y1; y++) {
+      _pixels.fillRange(y * width + x0, y * width + x1, value);
+    }
+  }
+
+  void fill(int value) => _pixels.fillRange(0, _pixels.length, value);
+
   Uint8List encodePng() => encodeFogPng(width, height, _pixels);
 
   int coverageAt(double x, double y) =>

@@ -20,12 +20,19 @@
   `FogMask` decodes and encodes it (`fog_png.dart`); a mask the app cannot read leaves the map
   uncovered. It is decoded lazily, only "view as players" and the brush need it.
 - The DM sees the fog at half opacity, players at full. While a new revision loads the previous
-  mask stays on screen, so the map is never shown uncovered in between.
+  mask stays on screen, so the map is never shown uncovered in between; a map with fog whose first
+  mask has not arrived is drawn fully covered for players (`map-fog-pending`), and "Bring to the
+  table" sends a fully covered mask in that case.
 - New maps start covered: the upload dialog (`MapFormDialog` with `offerStartCovered`) shows
   "Start covered", on by default, and sends `startCovered` with the create request. Turned off, the
   map is created without fog.
-- `FogBrush` paints the mask in memory: Cover or Reveal, nine brush sizes (`[` and `]` step
-  through), 30 undo steps. A dab has a soft edge of 2.5 px that crosses the threshold exactly at
+- `FogBrush` edits the mask in memory: Cover or Reveal with a shape (`FogShape`), 30 undo steps.
+  The default shape is the rectangle: the DM drags it (a dashed `FogRectDraft` shows it) and on
+  release the area is set to fully revealed or fully covered. The brush shape paints dabs with
+  nine sizes (`[` and `]` step through, sizes only shown with the brush). "Cover all" fills the
+  whole mask as covered; it is one undo step like a stroke. The shape survives switching maps.
+  Shapes, sizes and "Cover all" live in `fog_brush_shapes.dart` and `fog_shape_controls.dart`,
+  shared by the phone fog bar and the desktop tools island. A dab has a soft edge of 2.5 px that crosses the threshold exactly at
   the radius; revealing only lowers coverage and covering only raises it, so repeating a stroke
   gives the same mask. A map without fog starts covered when revealing and clear when covering
   (1024 px on the longest side).

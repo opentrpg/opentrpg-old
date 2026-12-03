@@ -4,6 +4,7 @@ import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../l10n/core_l10n.dart';
+import 'fog_shape_controls.dart';
 import 'workbench/fog_brush.dart';
 
 class FogBar extends StatelessWidget {
@@ -63,30 +64,33 @@ class FogBar extends StatelessWidget {
               selected: {tool},
               onSelectionChanged: (selection) => onTool(selection.first),
             ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  key: const Key('map-fog-smaller'),
-                  tooltip: l10n.mapsFogBarSmaller,
-                  onPressed: brush.shrink,
-                  icon: const Icon(Icons.remove),
-                ),
-                Text(
-                  '${brush.size.round()} px',
-                  key: const Key('map-fog-size'),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
+            FogShapeSelector(brush: brush),
+            if (brush.shape == FogShape.brush)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    key: const Key('map-fog-smaller'),
+                    tooltip: l10n.mapsFogBarSmaller,
+                    onPressed: brush.shrink,
+                    icon: const Icon(Icons.remove),
                   ),
-                ),
-                IconButton(
-                  key: const Key('map-fog-bigger'),
-                  tooltip: l10n.mapsFogBarBigger,
-                  onPressed: brush.grow,
-                  icon: const Icon(Icons.add),
-                ),
-              ],
-            ),
+                  Text(
+                    '${brush.size.round()} px',
+                    key: const Key('map-fog-size'),
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  IconButton(
+                    key: const Key('map-fog-bigger'),
+                    tooltip: l10n.mapsFogBarBigger,
+                    onPressed: brush.grow,
+                    icon: const Icon(Icons.add),
+                  ),
+                ],
+              ),
+            CoverAllButton(brush: brush),
             TextButton.icon(
               key: const Key('map-fog-undo'),
               onPressed: brush.canUndo ? brush.undo : null,

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/files/authenticated_image.dart';
+import '../../../core/theme/tokens.dart';
 import '../data/fog.dart';
 import '../data/models.dart';
 import 'fog_layers.dart';
@@ -19,6 +20,7 @@ class MapCanvas extends StatelessWidget {
     this.fog,
     this.fogOverlay,
     this.fogOpacity = 1,
+    this.fogDraft,
     this.draggingId,
     this.dragPosition = Offset.zero,
     this.pinsInteractive = true,
@@ -39,6 +41,7 @@ class MapCanvas extends StatelessWidget {
 
   final Widget? fogOverlay;
   final double fogOpacity;
+  final Widget? fogDraft;
   final String? draggingId;
   final Offset dragPosition;
 
@@ -92,7 +95,15 @@ class MapCanvas extends StatelessWidget {
                 child: IgnorePointer(
                   child: FogLayer(key: const Key('map-fog'), fog: fog, opacity: fogOpacity),
                 ),
+              )
+            else if (!isDm && map.hasFog)
+              Positioned.fill(
+                child: ColoredBox(
+                  key: const Key('map-fog-pending'),
+                  color: context.tokens.obsidian,
+                ),
               ),
+            if (fogDraft case final draft?) Positioned.fill(child: draft),
             IgnorePointer(
               ignoring: !pinsInteractive,
               child: ListenableBuilder(

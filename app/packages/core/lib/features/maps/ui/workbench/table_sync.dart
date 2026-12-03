@@ -85,6 +85,11 @@ class TableSync {
     });
   }
 
+  FogMask? _tableMask(MapDetail map, FogBrush brush) =>
+      brush.mask ??
+      lastFog()?.mask ??
+      (map.hasFog ? FogMask.filled(FogBrush.newMaskSide, map.aspectRatio, FogMask.covered) : null);
+
   List<TableScenePin> _pins(MapDetail map, FogMask? mask) => [
     for (final pin in mapAsPlayersSee(map, mask).pins)
       TableScenePin(
@@ -124,13 +129,13 @@ class TableSync {
           detail.id != live.mapId) {
         return;
       }
-      final nowMask = current.mask ?? lastFog()?.mask;
+      final nowMask = _tableMask(detail, current);
       final signature = _signature(detail, current, nowMask);
       _sentContent = signature;
       await run(
         (table) => table.refresh(
           live.withContent(
-            fog: current.mask?.encodePng() ?? lastFog()?.png,
+            fog: current.mask?.encodePng() ?? lastFog()?.png ?? nowMask?.encodePng(),
             pins: _pins(detail, nowMask),
             signature: signature,
           ),
@@ -140,11 +145,11 @@ class TableSync {
   }
 
   Future<void> bring(MapDetail map, FogBrush brush) async {
-    final mask = brush.mask ?? lastFog()?.mask;
+    final mask = _tableMask(map, brush);
     final signature = _signature(map, brush, mask);
     final view = viewRect();
     final pins = _pins(map, mask);
-    final fog = brush.mask?.encodePng() ?? lastFog()?.png;
+    final fog = brush.mask?.encodePng() ?? lastFog()?.png ?? mask?.encodePng();
     try {
       final image = await ref.read(fileBytesLoaderProvider)(map.url);
       await ref

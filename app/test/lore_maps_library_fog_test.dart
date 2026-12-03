@@ -77,6 +77,7 @@ void main() {
       expect(find.byKey(const Key('map-fog-bar')), findsOneWidget);
       expect(find.byKey(const Key('map-add-pin')), findsNothing);
       await tester.tap(find.byKey(const Key('map-fog-reveal')));
+      await tester.tap(find.byKey(const Key('fog-shape-brush')));
       await tester.pumpAndSettle();
 
       final canvas = tester.getRect(find.byKey(const Key('map-canvas')));

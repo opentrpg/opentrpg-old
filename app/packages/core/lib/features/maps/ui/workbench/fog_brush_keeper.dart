@@ -33,6 +33,7 @@ class FogBrushKeeper {
     if (current != null) _retire(current);
     final created = FogBrush(
       mapId: map.id,
+      shape: current?.shape ?? FogShape.rectangle,
       aspectRatio: map.aspectRatio,
       repository: ref.read(mapsRepositoryProvider),
       onConflict: () {

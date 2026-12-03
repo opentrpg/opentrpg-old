@@ -1079,6 +1079,15 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get mapsFormStartCoveredHint => 'Los jugadores no ven nada hasta que reveles partes.';
 
   @override
+  String get mapsFogShapeRectangle => 'Rectángulo';
+
+  @override
+  String get mapsFogShapeBrush => 'Pincel';
+
+  @override
+  String get mapsFogCoverAll => 'Tapar todo';
+
+  @override
   String get mapsTableLoadError => 'No se pudieron cargar los mapas';
 
   @override
@@ -1107,7 +1116,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get mapsToolReveal => 'Revelar';
 
   @override
-  String get mapsToolCover => 'Cubrir';
+  String get mapsToolCover => 'Tapar';
 
   @override
   String get mapsShortcutMove => 'Mover: arrastra el mapa o un punto';
@@ -1116,13 +1125,13 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get mapsShortcutNewPin => 'Nuevo punto: haz clic donde va';
 
   @override
-  String get mapsShortcutReveal => 'Revelar: pinta para quitar la niebla';
+  String get mapsShortcutReveal => 'Revelar: arrastra un rectángulo o pinta para quitar la niebla';
 
   @override
-  String get mapsShortcutCover => 'Cubrir: pinta para poner niebla';
+  String get mapsShortcutCover => 'Tapar: arrastra un rectángulo o pinta para poner niebla';
 
   @override
-  String get mapsShortcutUndo => 'Deshacer el último trazo de niebla';
+  String get mapsShortcutUndo => 'Deshacer el último cambio de niebla';
 
   @override
   String get mapsShortcutBrushSmaller => 'Pincel más pequeño';
@@ -1188,7 +1197,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get mapsViewerFogEnd => 'Terminar con la niebla';
 
   @override
-  String get mapsViewerFogStart => 'Cubrir o revelar partes del mapa';
+  String get mapsViewerFogStart => 'Tapar o revelar partes del mapa';
 
   @override
   String get mapsViewerFog => 'Niebla';
@@ -1214,7 +1223,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get mapsFogBarSaved => 'Niebla guardada';
 
   @override
-  String get mapsFogBarCover => 'Cubrir';
+  String get mapsFogBarCover => 'Tapar';
 
   @override
   String get mapsFogBarReveal => 'Revelar';

@@ -39,7 +39,8 @@ void main() {
       expect(currentTool(tester), MapTool.move);
       await pressKey(tester, LogicalKeyboardKey.keyR);
       expect(currentTool(tester), MapTool.reveal);
-      expect(find.byKey(const Key('brush-size')), findsOneWidget);
+      expect(find.byKey(const Key('fog-shape-rectangle')), findsOneWidget);
+      expect(find.byKey(const Key('brush-size')), findsNothing);
       await pressKey(tester, LogicalKeyboardKey.keyC);
       expect(currentTool(tester), MapTool.cover);
       await pressKey(tester, LogicalKeyboardKey.keyV);
@@ -82,6 +83,7 @@ void main() {
       expect(container.read(tableProjectorProvider).paused, isTrue);
 
       await pressKey(tester, LogicalKeyboardKey.keyR);
+      await useBrush(tester);
       String brush() => tester.widget<Text>(find.byKey(const Key('brush-size'))).data!;
       final sizes = {brush()};
       await tester.sendKeyDownEvent(LogicalKeyboardKey.bracketRight);

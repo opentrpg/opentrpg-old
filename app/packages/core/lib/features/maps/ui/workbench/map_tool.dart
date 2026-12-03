@@ -17,3 +17,5 @@ enum MapTool {
 }
 
 enum FogSaveStatus { idle, pending, saving, saved }
+
+enum FogShape { rectangle, brush }

@@ -6,6 +6,7 @@ import '../../../l10n/core_l10n.dart';
 import '../data/fog.dart';
 import '../data/models.dart';
 import 'fog_bar.dart';
+import 'fog_rect_draft.dart';
 import 'map_canvas.dart';
 import 'map_pin_actions.dart';
 import 'map_viewer_geometry.dart';
@@ -173,6 +174,7 @@ class _MapViewerBodyState extends ConsumerState<MapViewerBody> {
           ? null
           : FogMaskLayer(mask: mask, revision: brush.edits, opacity: dmFogOpacity),
       fogOpacity: isDm ? dmFogOpacity : 1,
+      fogDraft: brush?.draft == null ? null : FogRectDraft(rect: brush!.draft!),
       transform: widget.transform,
       draggingId: _draggingId,
       dragPosition: _dragPosition,

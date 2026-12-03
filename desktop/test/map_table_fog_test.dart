@@ -12,6 +12,7 @@ void main() {
       final maps = tableMaps();
       await pumpTable(tester, maps: maps);
       await pressKey(tester, LogicalKeyboardKey.keyR);
+      await useBrush(tester);
       final size = tester.widget<Text>(find.byKey(const Key('brush-size'))).data;
       await pressKey(tester, LogicalKeyboardKey.bracketRight);
       expect(tester.widget<Text>(find.byKey(const Key('brush-size'))).data, isNot(size));

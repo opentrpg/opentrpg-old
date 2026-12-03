@@ -91,7 +91,13 @@ Future<void> pressKey(WidgetTester tester, LogicalKeyboardKey key, {bool control
   await tester.pumpAndSettle();
 }
 
+Future<void> useBrush(WidgetTester tester) async {
+  await tester.tap(find.byKey(const Key('fog-shape-brush')));
+  await tester.pumpAndSettle();
+}
+
 Future<void> strokeAcross(WidgetTester tester) async {
+  await useBrush(tester);
   final canvas = tester.getRect(find.byKey(const Key('map-canvas')));
   await tester.dragFrom(canvas.center, const Offset(120, 0));
   await tester.pumpAndSettle();

@@ -5,6 +5,7 @@ import '../../../../core/theme/icons.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../l10n/core_l10n.dart';
+import '../fog_shape_controls.dart';
 import 'fog_brush.dart';
 import 'table_islands.dart';
 import 'table_shortcuts.dart';
@@ -84,6 +85,10 @@ class ToolsIsland extends StatelessWidget {
             ),
             if (brush != null && tool.paintsFog) ...[
               const SizedBox(width: 8),
+              FogShapeSelector(brush: brush, compact: compact),
+            ],
+            if (brush != null && tool.paintsFog && brush.shape == FogShape.brush) ...[
+              const SizedBox(width: 8),
               IconButton(
                 key: const Key('brush-smaller'),
                 tooltip: l10n.mapsToolsSmallerTooltip,
@@ -101,6 +106,10 @@ class ToolsIsland extends StatelessWidget {
                 onPressed: brush.grow,
                 icon: const Icon(Icons.add),
               ),
+            ],
+            if (brush != null && editable) ...[
+              const SizedBox(width: 8),
+              CoverAllButton(brush: brush, compact: compact),
             ],
             const SizedBox(width: 8),
             Tooltip(

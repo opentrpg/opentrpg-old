@@ -1953,6 +1953,24 @@ abstract class CoreLocalizations {
   /// **'Players see nothing until you reveal parts of it.'**
   String get mapsFormStartCoveredHint;
 
+  /// No description provided for @mapsFogShapeRectangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectangle'**
+  String get mapsFogShapeRectangle;
+
+  /// No description provided for @mapsFogShapeBrush.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get mapsFogShapeBrush;
+
+  /// No description provided for @mapsFogCoverAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover all'**
+  String get mapsFogCoverAll;
+
   /// No description provided for @mapsTableLoadError.
   ///
   /// In en, this message translates to:
@@ -2028,19 +2046,19 @@ abstract class CoreLocalizations {
   /// No description provided for @mapsShortcutReveal.
   ///
   /// In en, this message translates to:
-  /// **'Reveal: paint to remove the fog'**
+  /// **'Reveal: drag a rectangle or paint to remove the fog'**
   String get mapsShortcutReveal;
 
   /// No description provided for @mapsShortcutCover.
   ///
   /// In en, this message translates to:
-  /// **'Cover: paint to add fog'**
+  /// **'Cover: drag a rectangle or paint to add fog'**
   String get mapsShortcutCover;
 
   /// No description provided for @mapsShortcutUndo.
   ///
   /// In en, this message translates to:
-  /// **'Undo the last fog stroke'**
+  /// **'Undo the last fog change'**
   String get mapsShortcutUndo;
 
   /// No description provided for @mapsShortcutBrushSmaller.

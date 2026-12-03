@@ -57,7 +57,7 @@ ShopItem shopItemRemainingScreens(
 }) => ShopItem(
   id: id,
   templateId: 't-$id',
-  priceCp: price,
+  price: price,
   stock: stock,
   effective: dnd5eEffectiveItem(name: name, category: category),
 );

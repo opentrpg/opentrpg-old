@@ -81,7 +81,7 @@ class CompendiumItemsTab extends ConsumerWidget {
                 original: item.name,
                 facts: [
                   itemCategoryLabel(item.category),
-                  if (item.costCp != null) formatCostCp(item.costCp),
+                  if (item.cost != null) formatCostCp(item.cost),
                   if (item.rarity != null) rarityLabel(l, item.rarity),
                 ],
               ),

@@ -27,13 +27,13 @@ import 'helpers/item_fakes.dart';
 import 'helpers/motion.dart';
 import 'helpers/party_fakes.dart';
 
-const swordItems = ItemSummary(id: 't-sword', name: 'Longsword', category: 'Weapon', costCp: 1500);
-const ropeItems = ItemSummary(id: 't-rope', name: 'Rope', category: 'AdventuringGear', costCp: 100);
+const swordItems = ItemSummary(id: 't-sword', name: 'Longsword', category: 'Weapon', cost: 1500);
+const ropeItems = ItemSummary(id: 't-rope', name: 'Rope', category: 'AdventuringGear', cost: 100);
 const ringItems = ItemSummary(
   id: 't-ring',
   name: 'Anillo veloz',
   category: 'MagicItem',
-  costCp: 5000,
+  cost: 5000,
 );
 
 FakeCatalogRepository catalogItems() => FakeCatalogRepository(
@@ -42,8 +42,8 @@ FakeCatalogRepository catalogItems() => FakeCatalogRepository(
       id: 't-sword',
       name: 'Longsword',
       category: 'Weapon',
-      costCp: 1500,
-      weightLb: 3,
+      cost: 1500,
+      weight: 3,
       damage: ItemDamage(dice: '1d8', type: 'Slashing'),
       properties: ['Versatile'],
     ),
@@ -51,7 +51,7 @@ FakeCatalogRepository catalogItems() => FakeCatalogRepository(
       id: 't-ring',
       name: 'Anillo veloz',
       category: 'MagicItem',
-      costCp: 5000,
+      cost: 5000,
       modifiers: [
         ItemModifier(kind: 'AbilityBonus', target: 'dex', value: 2),
         ItemModifier(kind: 'SpeedBonus', value: 10),
@@ -76,7 +76,7 @@ ShopItem shopItemItems({
 }) => ShopItem(
   id: id,
   templateId: 't-rope',
-  priceCp: priceCp,
+  price: priceCp,
   stock: stock,
   effective: makeEffective(name: name, category: 'AdventuringGear', damageDice: null),
 );

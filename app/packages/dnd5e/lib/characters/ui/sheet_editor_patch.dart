@@ -142,7 +142,7 @@ mixin SheetEditorPatchBuilder on ConsumerState<SheetEditorForm>, SheetEditorFiel
       bonds: _changed(bondsController, c.bonds),
       flaws: _changed(flawsController, c.flaws),
       backgroundDetail: _changed(backgroundDetailController, c.backgroundDetail),
-      copperPieces: copper == c.copperPieces ? null : copper,
+      money: copper == c.money ? null : copper,
       heightInches: heightInches,
       weightPounds: weightPounds,
       clear: clear,

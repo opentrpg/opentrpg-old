@@ -29,9 +29,9 @@ ItemOverrides dnd5eItemOverrides({
   name: name,
   description: description,
   category: category,
-  weightLb: weightLb,
-  effects: effects,
+  weight: weightLb,
   system: {
+    'effects': ?effects,
     'damageDice': ?damageDice,
     'damageType': ?damageType,
     'versatileDice': ?versatileDice,
@@ -67,6 +67,7 @@ extension Dnd5eItemOverrides on ItemOverrides {
   bool? get requiresAttunement => jsonBoolOrNull(system['requiresAttunement']);
   int? get attackBonus => jsonInt(system['attackBonus']);
   int? get damageBonus => jsonInt(system['damageBonus']);
+  List<String>? get effects => jsonStrListOrNull(system['effects']);
 
   List<ItemModifier>? get modifiers =>
       system['modifiers'] is List ? ItemModifier.listFromJson(system['modifiers']) : null;

@@ -141,8 +141,8 @@ FakeCatalogRepository wizardCatalog({bool structured = false}) => FakeCatalogRep
     ),
   },
   itemDetails: const {
-    'dagger': ItemDetail(id: 'dagger', name: 'Dagger', category: 'Weapon', costCp: 200),
-    'longsword': ItemDetail(id: 'longsword', name: 'Longsword', category: 'Weapon', costCp: 1500),
+    'dagger': ItemDetail(id: 'dagger', name: 'Dagger', category: 'Weapon', cost: 200),
+    'longsword': ItemDetail(id: 'longsword', name: 'Longsword', category: 'Weapon', cost: 1500),
   },
   spellList: [
     makeSpell(index: 'fire-bolt', name: 'Fire Bolt', level: 0),

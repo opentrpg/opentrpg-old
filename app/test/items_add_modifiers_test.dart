@@ -53,7 +53,7 @@ void main() {
         const ItemModifier(kind: 'AbilityBonus', target: 'dex', value: 3),
         const ItemModifier(kind: 'ArmorClassBonus', value: 1),
       ]);
-      expect(inventory.added.single.overrides.toJson()['modifiers'], [
+      expect(inventory.added.single.overrides.toJson()['system']['modifiers'], [
         {'kind': 'AbilityBonus', 'target': 'dex', 'value': 3},
         {'kind': 'ArmorClassBonus', 'value': 1},
       ]);
@@ -94,7 +94,9 @@ void main() {
 
       final removed = await run(remove: true);
       expect(removed.added.single.overrides.modifiers, isEmpty);
-      expect(removed.added.single.overrides.toJson(), {'modifiers': <Object>[]});
+      expect(removed.added.single.overrides.toJson(), {
+        'system': {'modifiers': <Object>[]},
+      });
     });
     testWidgets('the DM creates an item with modifiers in the template form', (tester) async {
       final items = FakeCampaignItemsRepository();

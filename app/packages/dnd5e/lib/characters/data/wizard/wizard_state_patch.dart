@@ -75,7 +75,7 @@ extension WizardStatePatch on WizardState {
       bonds: personalityText(PersonalityKind.bond),
       flaws: personalityText(PersonalityKind.flaw),
       backgroundDetail: backgroundDetail.trim().isEmpty ? null : backgroundDetail.trim(),
-      copperPieces: startingCopper > 0 ? startingCopper : null,
+      money: startingCopper > 0 ? startingCopper : null,
       heightInches: heightInches,
       weightPounds: weightPounds,
       clear: {

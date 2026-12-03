@@ -38,8 +38,8 @@ List<ItemFact> dnd5eItemFacts(Dnd5eLocalizations l, EffectiveItem i) => [
   ),
   (
     label: l.itemFactsWeight,
-    value: i.weightLb == null ? null : formatWeightLb(i.weightLb),
-    fields: ['weightLb'],
+    value: i.weight == null ? null : formatWeightLb(i.weight),
+    fields: ['weight'],
   ),
   (label: l.itemFactsDamage, value: _damage(i.damage), fields: ['damageDice', 'damageType']),
   (

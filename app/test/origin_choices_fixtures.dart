@@ -44,7 +44,7 @@ FakeCatalogRepository originCatalog() => FakeCatalogRepository(
     ),
   ],
   itemDetails: const {
-    'longsword': ItemDetail(id: 'longsword', name: 'Longsword', category: 'Weapon', costCp: 1500),
+    'longsword': ItemDetail(id: 'longsword', name: 'Longsword', category: 'Weapon', cost: 1500),
   },
 );
 

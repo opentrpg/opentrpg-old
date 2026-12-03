@@ -29,7 +29,7 @@ String payloadFieldLabel(Dnd5eLocalizations l, String key) => switch (key) {
   'backgroundDetail' => l.payloadFormatBackgroundDetail,
   'heightInches' => l.payloadFormatHeight,
   'weightPounds' => l.payloadFormatWeight,
-  'copperPieces' => l.payloadFormatMoney,
+  'money' => l.payloadFormatMoney,
   _ => key,
 };
 
@@ -43,7 +43,7 @@ PayloadLine describePayloadLine(Dnd5eLocalizations l, String key, Object? value)
 String _format(Dnd5eLocalizations l, String key, Object? value) {
   if (value == null) return '—';
   switch (key) {
-    case 'copperPieces':
+    case 'money':
       if (value is num) return '${copperToGoldText(value.toInt())} $goldCoinLabel';
     case 'baseAbilities':
       if (value is Map) {

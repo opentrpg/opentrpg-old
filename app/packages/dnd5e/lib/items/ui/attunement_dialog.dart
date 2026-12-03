@@ -71,7 +71,7 @@ Future<bool> attuneWithReplacement(
     context,
     attuned: [
       for (final a in attunedItems)
-        if (a.id != item.id && a.attuned) a,
+        if (a.id != item.id && a.system['attuned'] == true) a,
     ],
     newItemName: item.effective.name,
   );

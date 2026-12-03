@@ -53,7 +53,7 @@ void main() {
       final item = ItemDetail.fromJson({'id': 'i', 'name': 'Rope'});
       expect(item.damage, isNull);
       expect(item.armor, isNull);
-      expect(item.costCp, isNull);
+      expect(item.cost, isNull);
     });
     test('the class resolves features by index and fills slots', () {
       final detail = ClassDetail.fromJson({

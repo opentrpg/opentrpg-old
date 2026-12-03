@@ -50,7 +50,7 @@ ItemChangeDetail describeItemChange(
   if (overrides.requiresAttunement ?? (template?['requiresAttunement'] == true)) {
     add(l.changeDetailsAttunement, l.changeDetailsRequiresAttunement);
   }
-  final weight = overrides.weightLb ?? template?['weightLb'];
+  final weight = overrides.weight ?? template?['weightLb'];
   if (weight is num) add(l.changeDetailsWeight, '${formatPlainNumber(weight.toDouble())} lb');
   final cost = scoreAsInt(template?['costCp']);
   if (cost != null) add(l.changeDetailsCatalogPrice, formatMoney(cost));

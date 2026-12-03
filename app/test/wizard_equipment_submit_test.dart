@@ -49,7 +49,7 @@ void main() {
         ('longsword', 1),
         ('battleaxe', 1),
       ]);
-      expect(setup.characters.patches.single.copperPieces, 1500);
+      expect(setup.characters.patches.single.money, 1500);
     });
 
     testWidgets('submit in gold mode without keeping the background', (tester) async {
@@ -61,7 +61,7 @@ void main() {
       await wizardTap(tester, find.byKey(const Key('wizard-submit')));
 
       expect(setup.inventory.added, isEmpty);
-      expect(setup.characters.patches.single.copperPieces, 12000);
+      expect(setup.characters.patches.single.money, 12000);
     });
 
     testWidgets('submit in gold mode keeping the background equipment', (tester) async {
@@ -76,7 +76,7 @@ void main() {
       expect(setup.inventory.added.map((a) => (a.templateId, a.quantity)).toList(), [
         ('holy-symbol', 1),
       ]);
-      expect(setup.characters.patches.single.copperPieces, 13500);
+      expect(setup.characters.patches.single.money, 13500);
     });
 
     testWidgets('changing class resets the equipment choices', (tester) async {

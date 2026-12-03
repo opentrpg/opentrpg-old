@@ -132,10 +132,9 @@ EffectiveItem dnd5eEffectiveItem({
     name: name,
     category: category,
     subcategory: subcategory,
-    weightLb: weightLb,
-    costCp: costCp,
-    effects: effects,
+    weight: weightLb,
     description: description,
+    system: {'effects': effects},
     raw: {
       'name': name,
       'category': category,
@@ -164,4 +163,5 @@ extension Dnd5eEffectiveItem on EffectiveItem {
   int get attackBonus => dnd5e.attackBonus;
   int get damageBonus => dnd5e.damageBonus;
   List<ItemModifier> get modifiers => dnd5e.modifiers;
+  List<String> get effects => jsonStrList(system['effects']);
 }

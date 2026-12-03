@@ -24,7 +24,7 @@ class SheetPatch {
     this.bonds,
     this.flaws,
     this.backgroundDetail,
-    this.copperPieces,
+    this.money,
     this.heightInches,
     this.weightPounds,
     this.clear = const {},
@@ -49,7 +49,7 @@ class SheetPatch {
   final String? bonds;
   final String? flaws;
   final String? backgroundDetail;
-  final int? copperPieces;
+  final int? money;
   final int? heightInches;
   final int? weightPounds;
   final Set<String> clear;
@@ -75,7 +75,7 @@ class SheetPatch {
     'bonds': ?bonds,
     'flaws': ?flaws,
     'backgroundDetail': ?backgroundDetail,
-    'copperPieces': ?copperPieces,
+    'money': ?money,
     'heightInches': ?heightInches,
     'weightPounds': ?weightPounds,
     for (final key in clear) key: null,

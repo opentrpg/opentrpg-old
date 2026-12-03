@@ -34,7 +34,7 @@ void main() {
             name: 'Dagger',
             category: 'Weapon',
             subcategory: 'Simple Melee',
-            costCp: 200,
+            cost: 200,
           ),
           ItemSummary(
             id: 't-sword',
@@ -42,9 +42,9 @@ void main() {
             name: 'Longsword',
             category: 'Weapon',
             subcategory: 'Martial Melee',
-            costCp: 1500,
+            cost: 1500,
           ),
-          ItemSummary(id: 't-rope', name: 'Rope', category: 'AdventuringGear', costCp: 100),
+          ItemSummary(id: 't-rope', name: 'Rope', category: 'AdventuringGear', cost: 100),
         ],
       );
       await pumpAppItems(
@@ -78,7 +78,7 @@ void main() {
       await tapItems(tester, find.byKey(const Key('shop-catalog-submit')));
 
       final added = dmShops.bulkAdds.single;
-      expect(added.map((i) => (i.templateId, i.priceCp)), [('t-dagger', null), ('t-sword', null)]);
+      expect(added.map((i) => (i.templateId, i.price)), [('t-dagger', null), ('t-sword', null)]);
       expect(find.text('2 items added to the shop.'), findsOneWidget);
       expect(dmShops.shops.single.items, hasLength(2));
     });
@@ -87,14 +87,14 @@ void main() {
       final dmShops = shopsOf(inventory, isDm: true, shops: [shopItems()]);
       final catalog = FakeCampaignItemsRepository(
         srd: const [
-          ItemSummary(id: 't-acid', index: 'acid-vial', name: 'Acid (vial)', costCp: 2500),
+          ItemSummary(id: 't-acid', index: 'acid-vial', name: 'Acid (vial)', cost: 2500),
           ItemSummary(
             id: 't-potion',
             index: 'potion-of-healing-common',
             name: 'Potion of Healing (Common)',
             category: 'MagicItem',
           ),
-          ItemSummary(id: 't-sword', index: 'longsword', name: 'Longsword', costCp: 1500),
+          ItemSummary(id: 't-sword', index: 'longsword', name: 'Longsword', cost: 1500),
         ],
       );
       await pumpAppItems(
@@ -114,7 +114,7 @@ void main() {
       expect(find.text('Alchemist: 2 items selected.'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('shop-catalog-submit')));
 
-      expect(dmShops.bulkAdds.single.map((i) => (i.templateId, i.priceCp)), [
+      expect(dmShops.bulkAdds.single.map((i) => (i.templateId, i.price)), [
         ('t-acid', null),
         ('t-potion', 5000),
       ]);

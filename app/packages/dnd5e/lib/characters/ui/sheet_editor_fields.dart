@@ -19,7 +19,7 @@ mixin SheetEditorFields on ConsumerState<SheetEditorForm> {
   late final bondsController = TextEditingController(text: initial.bonds);
   late final flawsController = TextEditingController(text: initial.flaws);
   late final backgroundDetailController = TextEditingController(text: initial.backgroundDetail);
-  late final goldController = TextEditingController(text: copperToGoldText(initial.copperPieces));
+  late final goldController = TextEditingController(text: copperToGoldText(initial.money));
   late final Map<String, TextEditingController> baseControllers = {
     for (final k in abilityKeys)
       k: TextEditingController(text: '${initial.baseAbilities[k] ?? 10}'),

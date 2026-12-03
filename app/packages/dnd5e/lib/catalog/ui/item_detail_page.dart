@@ -37,8 +37,8 @@ class ItemDetailPage extends ConsumerWidget {
             FactGrid([
               (l.catalogItemRarity, i.rarity == null ? null : rarityLabel(l, i.rarity)),
               if (i.requiresAttunement) (l.catalogItemAttunement, l.catalogItemAttunementRequired),
-              (l.catalogItemCost, i.costCp == null ? null : formatCostCp(i.costCp)),
-              (l.catalogItemWeight, formatWeightLb(i.weightLb)),
+              (l.catalogItemCost, i.cost == null ? null : formatCostCp(i.cost)),
+              (l.catalogItemWeight, formatWeightLb(i.weight)),
               (l.catalogDamage, _damage(i.damage)),
               (
                 l.catalogItemVersatile,

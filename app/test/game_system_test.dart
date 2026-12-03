@@ -38,7 +38,7 @@ void main() {
       final json = makeCharacterJson(name: 'Brenna', pendingLevelUpTo: 4);
       final detail = core.CharacterDetail.fromJson(json);
       expect(detail.name, 'Brenna');
-      expect(detail.copperPieces, 1550);
+      expect(detail.money, 1550);
       expect(detail.raw, json);
       expect(detail.raw['sheet'], json['sheet']);
     });

@@ -47,12 +47,20 @@ void main() {
     test('ItemOverrides.toJson only sends the defined fields', () {
       expect(const ItemOverrides().toJson(), isEmpty);
       final overrides = dnd5eItemOverrides(damageDice: '1d10', stealthDisadvantage: false);
-      expect(overrides.toJson(), {'damageDice': '1d10', 'stealthDisadvantage': false});
-      expect(overrides.definedFields, {'damageDice', 'stealthDisadvantage'});
-      expect(ItemOverrides.fromJson({'name': 'X', 'effects': <String>[]}).toJson(), {
-        'name': 'X',
-        'effects': <String>[],
+      expect(overrides.toJson(), {
+        'system': {'damageDice': '1d10', 'stealthDisadvantage': false},
       });
+      expect(overrides.definedFields, {'damageDice', 'stealthDisadvantage'});
+      expect(
+        ItemOverrides.fromJson({
+          'name': 'X',
+          'system': {'effects': <String>[]},
+        }).toJson(),
+        {
+          'name': 'X',
+          'system': {'effects': <String>[]},
+        },
+      );
     });
     test('CharacterItem.fromJson reads overrides and the effective item', () {
       final item = CharacterItem.fromJson({
@@ -60,7 +68,9 @@ void main() {
         'templateId': 't1',
         'quantity': 2,
         'equipped': true,
-        'overrides': {'damageDice': '1d10'},
+        'overrides': {
+          'system': {'damageDice': '1d10'},
+        },
         'effective': {
           'name': 'Longsword',
           'category': 'Weapon',
@@ -102,26 +112,37 @@ void main() {
         expected,
       );
       expect(EffectiveItem.fromJson({'name': 'Guantes'}).modifiers, isEmpty);
-      expect(ItemOverrides.fromJson({'modifiers': modifiersJson}).modifiers, expected);
+      expect(
+        ItemOverrides.fromJson({
+          'system': {'modifiers': modifiersJson},
+        }).modifiers,
+        expected,
+      );
     });
     test('ItemOverrides tells absent modifiers (null) from empty ones ([])', () {
       final keep = ItemOverrides.fromJson({'name': 'X'});
       expect(keep.modifiers, isNull);
       expect(keep.toJson().containsKey('modifiers'), isFalse);
 
-      final remove = ItemOverrides.fromJson({'modifiers': <Object>[]});
+      final remove = ItemOverrides.fromJson({
+        'system': {'modifiers': <Object>[]},
+      });
       expect(remove.modifiers, isEmpty);
       expect(remove.isEmpty, isFalse);
-      expect(remove.toJson(), {'modifiers': <Object>[]});
+      expect(remove.toJson(), {
+        'system': {'modifiers': <Object>[]},
+      });
       expect(remove.definedFields, {'modifiers'});
 
       final some = dnd5eItemOverrides(
         modifiers: const [ItemModifier(kind: 'AbilitySet', target: 'str', value: 19)],
       );
       expect(some.toJson(), {
-        'modifiers': [
-          {'kind': 'AbilitySet', 'target': 'str', 'value': 19},
-        ],
+        'system': {
+          'modifiers': [
+            {'kind': 'AbilitySet', 'target': 'str', 'value': 19},
+          ],
+        },
       });
     });
     test('describeItemModifier gives readable lines', () async {

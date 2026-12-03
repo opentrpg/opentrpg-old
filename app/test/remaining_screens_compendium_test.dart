@@ -63,7 +63,7 @@ void main() {
       subcategory: 'Wondrous Item',
       rarity: 'Uncommon',
       requiresAttunement: true,
-      weightLb: 1,
+      weight: 1,
       description: ['You gain a +1 bonus to AC and saving throws while you wear this cloak.'],
     );
     AppFakes compendium() => AppFakes(

@@ -16,7 +16,9 @@ void main() {
 
       const stripped = ItemFormData(name: 'Anillo', category: 'MagicItem');
       expect(stripped.toOverrides(base: base).modifiers, isEmpty);
-      expect(stripped.toOverrides(base: base).toJson(), {'modifiers': <Object>[]});
+      expect(stripped.toOverrides(base: base).toJson(), {
+        'system': {'modifiers': <Object>[]},
+      });
 
       const extra = ItemFormData(
         name: 'Anillo',
@@ -46,10 +48,12 @@ void main() {
       );
       final overrides = edited.toOverrides(base: base);
       expect(overrides.toJson(), {
-        'damageDice': '1d10',
-        'modifiers': [
-          {'kind': 'AttackBonus', 'value': 1},
-        ],
+        'system': {
+          'damageDice': '1d10',
+          'modifiers': [
+            {'kind': 'AttackBonus', 'value': 1},
+          ],
+        },
       });
       expect(base.toOverrides(base: base).isEmpty, isTrue);
     });
@@ -58,7 +62,7 @@ void main() {
       expect(scratch.toOverrides().toJson(), {
         'name': 'Daga rara',
         'category': 'Weapon',
-        'damageDice': '1d4',
+        'system': {'damageDice': '1d4'},
       });
       expect(scratch.toInput().toJson()['requiresAttunement'], false);
     });

@@ -87,8 +87,8 @@ void main() {
     test('describeChange details each request type with its previous value', () {
       final sheet = describeChange(
         makeChangeRequest(
-          payload: {'name': 'B', 'copperPieces': 100},
-          before: {'name': 'A', 'copperPieces': 20},
+          payload: {'name': 'B', 'money': 100},
+          before: {'name': 'A', 'money': 20},
         ),
       );
       expect(sheet, isA<SheetChangeDetail>());
@@ -107,9 +107,11 @@ void main() {
             'quantity': 2,
             'overrides': {
               'name': 'Cinturón de oso',
-              'modifiers': [
-                {'kind': 'AbilitySet', 'target': 'str', 'value': 19},
-              ],
+              'system': {
+                'modifiers': [
+                  {'kind': 'AbilitySet', 'target': 'str', 'value': 19},
+                ],
+              },
             },
           },
         ),
@@ -154,11 +156,11 @@ void main() {
       final money = describeChange(
         makeChangeRequest(
           type: 'AdjustMoney',
-          payload: {'deltaCp': -250, 'reason': 'Posada'},
-          before: {'copperPieces': 1000},
+          payload: {'delta': -250, 'reason': 'Posada'},
+          before: {'money': 1000},
         ),
       );
-      expect((money as MoneyChangeDetail).afterCp, 750);
+      expect((money as MoneyChangeDetail).after, 750);
       expect(money.reason, 'Posada');
     });
 

@@ -2118,5 +2118,9 @@
   "entityOpenSeatsTitle": "Asientos libres",
   "entityOpenSeatsNone": "Ningún vehículo tiene asientos libres.",
   "entityOpenSeatsOwner": "De {name}",
-  "entityFormPickTitle": "{name}: elige una forma"
+  "entityFormPickTitle": "{name}: elige una forma",
+  "counterActionFree": "Gratuita",
+  "counterActionUses": "{current}/{max} usos",
+  "counterActionResult": "{name}: +{value} a {counter} ({total})",
+  "counterActionTooltip": "Suma {amount} a {counter}"
 }

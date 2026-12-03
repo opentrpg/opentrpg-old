@@ -7,6 +7,7 @@ import '../../models.dart';
 import 'combat_controller.dart';
 import 'combat_errors.dart';
 import 'combat_rows.dart';
+import 'counter_actions.dart';
 import 'number_prompt.dart';
 
 extension CounterEventLabel on CounterEvent {
@@ -82,6 +83,8 @@ class CounterRow extends ConsumerWidget {
             key: Key('counter-${c.key}-resets'),
             style: small,
           ),
+        if (character.combat.actionsOf(c.key).isNotEmpty)
+          CounterActionButtons(character: character, counter: c, canEdit: canEdit),
       ],
       actions: [
         IconButton.filledTonal(

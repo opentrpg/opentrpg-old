@@ -5,6 +5,7 @@ import '../data/entity/entity_occupancy.dart';
 import '../ui/combat/panel/panel_rows.dart' show PanelData;
 import 'character_counter.dart';
 import 'character_resource.dart';
+import 'counter_action.dart';
 import 'combat_panels.dart';
 import 'combat_attack.dart';
 import 'json_support.dart';
@@ -22,6 +23,7 @@ class CombatSummary {
     this.onceSinceLongRest = const [],
     this.entity,
     this.counters = const [],
+    this.counterActions = const [],
   });
   factory CombatSummary.fromJson(Object? raw) {
     final json = jsonMap(raw);
@@ -39,6 +41,7 @@ class CombatSummary {
       onceSinceLongRest: jsonObjects(json['onceSinceLongRest'], OnceSinceLongRest.fromJson),
       entity: EntityCombatInfo.maybeFromJson(json['entity']),
       counters: jsonObjects(json['counters'], CharacterCounter.fromJson),
+      counterActions: jsonObjects(json['counterActions'], CounterAction.fromJson),
     );
   }
   final List<CombatAttack> attacks;
@@ -51,6 +54,11 @@ class CombatSummary {
   final List<OnceSinceLongRest> onceSinceLongRest;
   final EntityCombatInfo? entity;
   final List<CharacterCounter> counters;
+  final List<CounterAction> counterActions;
+  List<CounterAction> actionsOf(String counterKey) => [
+    for (final a in counterActions)
+      if (a.counter == counterKey) a,
+  ];
   List<CharacterCounter> listeningTo(CounterEvent event) => [
     for (final c in counters)
       if (c.listensTo(event)) c,

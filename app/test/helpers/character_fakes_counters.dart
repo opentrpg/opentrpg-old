@@ -5,6 +5,7 @@ import 'character_fakes_base.dart';
 mixin FakeCounterOps on FakeCharactersBase {
   final List<({String key, int value})> counterSets = [];
   final List<({CounterEvent on, int amount})> counterEvents = [];
+  final List<({String key, int? value})> counterActionRuns = [];
 
   @override
   Future<CharacterDetail> setCounter(String id, String key, int value) async {
@@ -25,6 +26,38 @@ mixin FakeCounterOps on FakeCharactersBase {
           : null,
     );
     return get(id);
+  }
+
+  @override
+  Future<CounterActionResult> runCounterAction(String id, String key, {int? value}) async {
+    failIfConfigured();
+    counterActionRuns.add((key: key, value: value));
+    var counter = '';
+    var added = 0;
+    var total = 0;
+    changeCombat(id, (combat) {
+      final action = (combat['counterActions'] as List).cast<Map<String, dynamic>>().firstWhere(
+        (a) => a['key'] == key,
+      );
+      counter = action['counter'] as String;
+      added = value ?? action['min'] as int;
+      if (action['uses'] case final Map<String, dynamic> uses) {
+        uses['current'] = (uses['current'] as int) - 1;
+      }
+    });
+    _change(id, (c) {
+      if (c['key'] != counter) return null;
+      total = ((c['value'] as int) + added).clamp(0, c['max'] as int);
+      return total;
+    });
+    return CounterActionResult(
+      key: key,
+      counter: counter,
+      value: added,
+      total: total,
+      dice: '',
+      character: await get(id),
+    );
   }
 
   void _change(String id, int? Function(Map<String, dynamic> counter) next) =>

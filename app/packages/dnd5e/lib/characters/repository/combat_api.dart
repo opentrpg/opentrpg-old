@@ -65,6 +65,15 @@ mixin CharacterCombatApi on Dnd5eRepositoryBase {
         ),
       );
 
+  Future<CounterActionResult> runCounterAction(String id, String key, {int? value}) async =>
+      CounterActionResult.fromJson(
+        await jsonRequest(
+          'POST',
+          '$dnd5eRoot/characters/$id/counter-actions/${Uri.encodeComponent(key)}',
+          data: {'value': ?value},
+        ),
+      );
+
   Future<CharacterDetail> patchCombat(String id, CombatPatch patch) async =>
       CharacterDetail.fromJson(
         await jsonRequest('PATCH', '$dnd5eRoot/characters/$id/combat', data: patch.toJson()),

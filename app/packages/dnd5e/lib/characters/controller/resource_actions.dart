@@ -59,6 +59,12 @@ mixin ResourceActions on CharacterControllerBase, CharacterActivityLog {
   Future<void> addCounterEvent(CounterEvent on, int amount) async =>
       core.apply(await repository.addCounterEvent(id, on, amount));
 
+  Future<CounterActionResult> runCounterAction(String key, {int? value}) async {
+    final result = await repository.runCounterAction(id, key, value: value);
+    core.apply(result.character);
+    return result;
+  }
+
   Future<void> shortRest({
     Map<String, int> hitDice = const {},
     Map<String, Object>? entityHitDice,

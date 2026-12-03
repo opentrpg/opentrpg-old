@@ -8056,4 +8056,22 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String panelResultCounter(String name, int value, int total) {
     return '$name: +$value (now $total).';
   }
+
+  @override
+  String get counterActionFree => 'Free';
+
+  @override
+  String counterActionUses(int current, int max) {
+    return '$current/$max uses';
+  }
+
+  @override
+  String counterActionResult(String name, int value, String counter, int total) {
+    return '$name: +$value to $counter ($total)';
+  }
+
+  @override
+  String counterActionTooltip(String amount, String counter) {
+    return 'Adds $amount to $counter';
+  }
 }

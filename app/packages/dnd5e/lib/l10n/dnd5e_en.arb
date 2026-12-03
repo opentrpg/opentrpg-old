@@ -7031,5 +7031,45 @@
         "type": "int"
       }
     }
+  },
+  "counterActionFree": "Free",
+  "counterActionUses": "{current}/{max} uses",
+  "@counterActionUses": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "counterActionResult": "{name}: +{value} to {counter} ({total})",
+  "@counterActionResult": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      },
+      "counter": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "counterActionTooltip": "Adds {amount} to {counter}",
+  "@counterActionTooltip": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "counter": {
+        "type": "String"
+      }
+    }
   }
 }

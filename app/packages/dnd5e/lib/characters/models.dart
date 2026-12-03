@@ -8,6 +8,7 @@ export 'models/character_resource.dart';
 export 'models/character_sheet.dart';
 export 'models/combat_attack.dart';
 export 'models/combat_summary.dart';
+export 'models/counter_action.dart';
 export 'models/dnd5e_character.dart';
 export 'models/dnd5e_character_json.dart';
 export 'models/dnd5e_character_views.dart';

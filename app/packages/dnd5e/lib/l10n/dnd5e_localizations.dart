@@ -12813,6 +12813,30 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'{name}: +{value} (now {total}).'**
   String panelResultCounter(String name, int value, int total);
+
+  /// No description provided for @counterActionFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get counterActionFree;
+
+  /// No description provided for @counterActionUses.
+  ///
+  /// In en, this message translates to:
+  /// **'{current}/{max} uses'**
+  String counterActionUses(int current, int max);
+
+  /// No description provided for @counterActionResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: +{value} to {counter} ({total})'**
+  String counterActionResult(String name, int value, String counter, int total);
+
+  /// No description provided for @counterActionTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds {amount} to {counter}'**
+  String counterActionTooltip(String amount, String counter);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

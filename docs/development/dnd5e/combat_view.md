@@ -74,13 +74,16 @@
 - The row is built from mixins: `SpellRowData` (cost, level, casting), `SpellRowRolls`,
   `SpellRowCasting`, `SpellRowFacts` (attack, save DC, damage, healing, each with its breakdown).
   Cantrips use their own DC and attack bonus when a feature changes them.
-- Spending a slot with a Wild Magic Surge subclass shows `WildMagicSurgePrompt`; Tides of Chaos
-  gives its use back without DM approval. The table key may carry a content pack prefix.
+- A cast that spends a slot or pact slot keeps the spent level in the row (`spentSlotLevel`) and shows
+  `SlotTriggerPrompt` for the sheet triggers whose event is `slotSpent` and whose `minSlotLevel` it reaches:
+  the trigger source as title, a roll button per `RollTable` effect with `expr` (a total that meets the
+  compare opens the table), a button that opens the table (fetched with `rollTablesProvider(null)` and
+  matched by key) and a restore button per `RestoreResource` effect the character holds.
 
 ## Resources and rests
 - `ResourceRow`: pips up to `maxPipResource`, a pool bar above it. A tap spends, a long press
   restores when allowed (`canRestoreResource`: automatic class resources only come back with rests
-  or by the DM, except sorcery points and Tides of Chaos). The origin button opens the feature,
+  or by the DM, except those whose pack resource has `playerRestore`). The origin button opens the feature,
   the spell or the text of the trait (never the whole race).
 - Slot rows: a tap spends a slot, a long press or right click restores one; the pact slots go
   last (level 0 in the endpoints).
@@ -120,4 +123,4 @@
 ## Texts
 - Everything the user reads is in `dnd5e_en.arb` / `dnd5e_es.arb`, keys grouped per screen
   (`combatView*`, `vitals*`, `resources*`, `spells*`, `attacks*`, `rest*`, `companion*`,
-  `concentration*`, `conditionPicker*`, `wildMagicSurge*`, `recovery*`, `counter*`).
+  `concentration*`, `conditionPicker*`, `slotTrigger*`, `recovery*`, `counter*`).

@@ -453,7 +453,7 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `backgrounds` | `Background[]?` | Backgrounds. |
 | `optionSets` | `OptionSet[]?` | Option sets (fighting styles, invocations, maneuvers...); [see below](#level-choices-and-options). |
 | `trinkets` | `Trinket[]?` | Trinket table (d100) for the creation wizard ([see below](#trinket)). |
-| `rollTables` | `RollTable[]?` | Generic roll tables (wild magic surge...), [see below](#rolltable). |
+| `rollTables` | `RollTable[]?` | Generic roll tables, [see below](#rolltable). |
 | `creatures` | `Creature[]?` | Compendium creatures, companion-only creatures and creatures the base catalog may also have ([see below](#creature)). |
 | `conditions` | `Condition[]?` | New conditions ([see below](#condition)). |
 | `rules` | `Rule[]?` | Rules documents with no mechanical effect ([see below](#rule)). |
@@ -1458,8 +1458,8 @@ roll: `[{ roll, templateId, index, name, description }]` (empty with only the SR
 ### `RollTable`
 
 Generic roll table: the app shows it in the compendium ("Tables" section) and, if it has a subclass,
-in the combat panel of characters of that subclass (e.g. the sorcerer's wild magic surge,
-d100). It is not part of the SRD.
+in the combat panel of characters of that subclass, and a [trigger](#triggers) `RollTable` effect can
+offer it after an event. It is not part of the SRD.
 
 | Field | Type | Rules |
 | --- | --- | --- |
@@ -1490,18 +1490,6 @@ error indicates the missing range or the overlapping entry.
   }
 ]
 ```
-
-**Wild magic surge.** If a character's subclass has a table whose `key` is
-`wild-magic-surge` or ends in `-wild-magic-surge` (`sample-realms-wild-magic-surge`), when spending a
-slot of level 1 or higher with "Spend slot" in the "Spells" section of the Combat tab, the
-spell card shows "Wild magic surge: roll 1d20" with "Roll d20" (virtual die; on a
-1 the table opens to roll on it) and "Roll surge" (opens the table directly). If the
-character also has an automatic resource whose `key` ends in `tides-of-chaos` (a feature `resource`,
-e.g. `sample-realms-tides-of-chaos`), next to the notice "Recover Tides of Chaos" appears, which
-returns one use without DM approval: it is the rule after a surge. That is why
-`POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/restore` allows players, in addition to
-sorcery points, the automatic resources whose `key` ends in `tides-of-chaos` (the other
-automatic resources still give 403 to anyone who is not the DM).
 
 If several packs define the same `key`, the **last one imported** wins. `GET
 /api/v1/systems/dnd5e/catalog/roll-tables` (optional filters `subclass=` and `class=`) returns the effective tables
@@ -2369,6 +2357,12 @@ others. Classes have no per-level `grants`: what a class gives everyone is model
 | `rollOnRest` | `object?` | Dice rolled when resting (see below). |
 | `timing` | `string?` | When it is spent (see [timing and allows](#timing-and-allows)): `Any` (default), `OutOfTurn` or `Reaction`. |
 | `allows` | `string[]?` | What one use lets the character do: `OwnAction` and/or `AllyAction`, no repeats, at most 2. |
+| `playerRestore` | `bool?` | `true` lets the player give uses back by themselves (default `false`: see below). |
+
+**Restoring uses.** `POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/restore` restores uses
+of a manual resource for anyone who may edit the character; an automatic resource is restored by the DM, or by
+the player only when its `Resource` has `playerRestore: true` (403 otherwise). The SRD sorcery points carry it;
+a trigger [`RestoreResource`](#triggers) effect needs it. The character's resources carry `playerRestore`.
 
 **`max`** accepts five forms:
 
@@ -3330,11 +3324,12 @@ sheet then gives `cantripSaveDc` / `cantripAttackBonus` with the breakdowns `spe
 | `entityKind` | `Vehicle` \| `Form` | the character is inside an entity of that kind. |
 | `seatRole` | `Pilot` \| `Passenger` | the character holds a seat with that role (a form's own seat is `Pilot`). |
 
-**Target-roll atom** (`context: "TargetRoll"`, only in a [trigger](#triggers)'s `when`):
+**Event atoms** (only in a [trigger](#triggers)'s `when`; the server never evaluates them):
 
-| Atom | Value | Meaning |
-| --- | --- | --- |
-| `targetRoll` | `{ "roll": "Save" \| "Attack", "against": "Spell" \| "Weapon" \| "Any", "natural": { "max": 1–19 or { "byLevel": { "<key>": 1–19 }, "scale"? } } }` | a creature's natural roll of 1 up to `max` on that roll against your spell, your weapon or anything of yours. `max` can be a [scaling table](#scaling-tables) (default `classLevel`). The server never evaluates it: nobody records the target's roll. |
+| Atom | Context | Value | Meaning |
+| --- | --- | --- | --- |
+| `slotSpent` | `SlotSpent` | `{ "minLevel": 1–9 }` | the character spent a spell slot (or pact slot) of level `minLevel` or higher on a cast; the app fires it after the cast. |
+| `targetRoll` | `TargetRoll` | `{ "roll"`{ "roll": "Save" \| "Attack", "against": "Spell" \| "Weapon" \| "Any", "natural": { "max": 1–19 or { "byLevel": { "<key>": 1–19 }, "scale"? } } }` | a creature's natural roll of 1 up to `max` on that roll against your spell, your weapon or anything of yours. `max` can be a [scaling table](#scaling-tables) (default `classLevel`). The server never evaluates it: nobody records the target's roll. |
 
 Other systems and new features register their own atoms in the open atom registry
 (`ConditionAtoms.Register`); they appear in the vocabulary and the schema without changes here.
@@ -3363,29 +3358,46 @@ accepted on that type, a missing reference), `...condition.all` (2–8 entries),
 ### Triggers
 
 Options, feats, class and subclass features and race traits accept `triggers` (at most 5): effects that fire
-on a target's roll. The server lists them in the sheet with the text of the condition and the resolved
-values; the app shows them as chips with roll buttons on the matching attack and spell rows. Nothing is
-applied automatically.
+on an event, a target's roll (`targetRoll`) or a spent spell slot (`slotSpent`). The server lists them in the
+sheet with the text of the condition and the resolved values; the app shows `targetRoll` triggers as chips
+with roll buttons on the matching attack and spell rows, and `slotSpent` triggers as a prompt on the spell card
+after a cast that spent a slot of that level or higher (title: the trigger's source). Nothing is applied
+automatically.
 
 ```json
 "triggers": [
   {"when": {"targetRoll": {"roll": "Save", "against": "Spell", "natural": {"max": {"byLevel": {"1": 1, "14": 2}, "scale": "classLevel:mypack-necromancer"}}}},
    "effects": [{"kind": "AutoFail"}, {"kind": "RepeatDamageDice"}]},
   {"when": {"all": [{"targetRoll": {"roll": "Attack", "against": "Weapon", "natural": {"max": 1}}}, {"state": "mypack-fury"}]},
-   "effects": [{"kind": "ExtraDamage", "dice": "1d6+mod:str"}]}
+   "effects": [{"kind": "ExtraDamage", "dice": "1d6+mod:str"}]},
+  {"when": {"slotSpent": {"minLevel": 1}},
+   "effects": [{"kind": "RollTable", "table": "mypack-spark-surge", "expr": "1d20", "compare": {"op": "<=", "value": "1"}},
+               {"kind": "RestoreResource", "resource": "mypack-spark-tides", "amount": 1}]}
 ]
 ```
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `when` | `Condition` | **Required**. Exactly one `targetRoll`, alone or as an entry of a top-level `all` whose other entries are [sheet atoms](#conditions) (the trigger is listed only while they hold). |
-| `effects` | `object[]` | **Required**, 1–4: `{ "kind": "AutoFail" \| "AutoSucceed" \| "RepeatDamageDice" \| "ExtraDamage", "dice"? }`. `ExtraDamage` requires `dice`, a [resource formula](#resource-formulas) (`"2d6"`, `"1d6+mod:cha"`); the other kinds take none. `RepeatDamageDice` rolls the damage dice of the line again. |
+| `when` | `Condition` | **Required**. Exactly one [event atom](#conditions) (`targetRoll` or `slotSpent`), alone or as an entry of a top-level `all` whose other entries are [sheet atoms](#conditions) (the trigger is listed only while they hold). |
+| `effects` | `object[]` | **Required**, 1–4: `{ "kind": "AutoFail" \| "AutoSucceed" \| "RepeatDamageDice" \| "ExtraDamage" \| "RollTable" \| "RestoreResource", ... }`. Each field belongs to one kind (an error on any other). |
 
-The sheet carries `triggers[] { source, whenText, naturalMax, roll, against, effects[{ kind, text, dice? }] }`:
-`naturalMax` is the resolved `max` (a table below its first key hides the trigger) and `dice` the evaluated
-formula (`"1d6+3"`). Errors: `...triggers` (more than 5), `...triggers[0].when` (no target roll, or one under
-`any`/`not`), `...triggers[0].when.targetRoll` (invalid value), `...triggers[0].effects` (count),
-`...triggers[0].effects[0].kind` and `...triggers[0].effects[0].dice`.
+| Kind | Fields | What the app offers |
+| --- | --- | --- |
+| `AutoFail`, `AutoSucceed` | none | the text. |
+| `RepeatDamageDice` | none | rolls the damage dice of the line again. |
+| `ExtraDamage` | `dice` (**required**, a [resource formula](#resource-formulas): `"2d6"`, `"1d6+mod:cha"`) | rolls the dice. |
+| `RollTable` | `table` (**required**, the `key` of a [roll table](#rolltable) of the pack or of a pack it reaches), `expr` (resource formula), `compare` (`{ "op": "<=" \| "<" \| ">=" \| ">" \| "==", "value": formula }`, needs `expr`) | a button that rolls `expr` and, when the total meets `compare` (or always without it), opens the table; and a button that opens the table. |
+| `RestoreResource` | `resource` (**required**, a resource of the pack or of a pack it reaches with `playerRestore: true`), `amount` (1–20, default 1) | a button that gives the uses back through the restore endpoint (see `Resource`, "Restoring uses"), shown when the character holds the resource and enabled while it has used uses. |
+
+The sheet carries `triggers[] { source, event, whenText, naturalMax?, roll?, against?, minSlotLevel?, effects[{ kind, text, dice?,
+table?, expr?, min?, max?, compareOp?, compareValue?, resource?, amount? }] }`: `event` is the atom key, `naturalMax` the
+resolved `max` of a `targetRoll` (a table below its first key hides the trigger), `minSlotLevel` the `minLevel` of
+a `slotSpent`, `dice` and `expr` the evaluated formulas (`"1d6+3"`, with `min`/`max`) and `compareValue` the evaluated
+value. A `RestoreResource` effect is listed only while the character holds the resource. Errors: `...triggers` (more
+than 5), `...triggers[0].when` (no event atom, two of them, or one under `any`/`not`), `...triggers[0].when.targetRoll`
+and `...when.slotSpent` (invalid value), `...triggers[0].effects` (count), `...effects[0].kind`, `...effects[0].dice`,
+`...effects[0].table` (missing or unknown table), `...effects[0].compare` and `...effects[0].compare.op`,
+`...effects[0].resource` (unknown, or without `playerRestore`) and `...effects[0].amount`.
 
 ## Counters
 

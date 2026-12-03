@@ -1,9 +1,5 @@
 import '../session/party_models.dart';
 
-// Hand-written models of the fight in progress (phase 45,
-// `/api/v1/systems/dnd5e/campaigns/{id}/encounter`). Parsers are tolerant:
-// missing fields fall back to neutral values.
-
 int? _int(Object? value) {
   if (value is num) return value.toInt();
   if (value is String) return int.tryParse(value);
@@ -12,24 +8,19 @@ int? _int(Object? value) {
 
 String? _str(Object? value) => value is String && value.isNotEmpty ? value : null;
 
-/// How a combatant stands towards the party. Players' characters are always
-/// [ally]; creatures start as [enemy] and NPCs as [neutral].
 enum Attitude {
-  ally('Ally', 'Aliado', 'Aliados'),
-  neutral('Neutral', 'Neutral', 'Neutrales'),
-  enemy('Enemy', 'Enemigo', 'Enemigos');
+  ally('Ally'),
+  neutral('Neutral'),
+  enemy('Enemy');
 
-  const Attitude(this.apiValue, this.label, this.plural);
+  const Attitude(this.apiValue);
 
   final String apiValue;
-  final String label;
-  final String plural;
 
   static Attitude parse(Object? value) =>
       values.firstWhere((a) => a.apiValue == value, orElse: () => Attitude.neutral);
 }
 
-/// One participant of the fight, in turn order.
 class Combatant {
   const Combatant({
     required this.id,
@@ -80,7 +71,6 @@ class Combatant {
   final String? characterId;
   final String? creatureIndex;
 
-  /// The initiative roll, or null while it has not been rolled.
   final int? initiative;
   final int initiativeBonus;
   final Attitude attitude;
@@ -91,28 +81,16 @@ class Combatant {
   final int hitPointsCurrent;
   final int temporaryHitPoints;
 
-  /// At 0 hit points: a creature is dead, a character is dying.
   final bool isDown;
 
-  /// The character as the party shows it (null for creatures).
   final PartyMember? character;
 
   bool get isCharacter => !isCreature;
 
-  /// A character without owner (a non-player character of the DM).
   bool get isNpc => isCharacter && character?.ownerUserId == null;
 
-  /// "Monstruo", "PNJ" or "Personaje".
-  String get kindLabel => isCreature
-      ? 'Monstruo'
-      : isNpc
-      ? 'PNJ'
-      : 'Personaje';
-
-  /// The players' characters are always allies; the rest can change.
   bool get attitudeEditable => isCreature || isNpc;
 
-  /// "JG" for "Jefe goblin", "M" for "Mirela", "BO" for "Bandido 2".
   String get initials {
     final words = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
     if (words.isEmpty) return '?';
@@ -123,8 +101,6 @@ class Combatant {
   }
 }
 
-/// The fight of the campaign: round, whose turn it is and the combatants in
-/// turn order. With no fight, round 1 and no combatants.
 class Encounter {
   const Encounter({this.round = 1, this.activeCombatantId, this.combatants = const []});
 
@@ -158,8 +134,6 @@ class Encounter {
   bool get isEmpty => combatants.isEmpty;
 }
 
-/// One hit point change of `POST /encounter/hit-points`. See
-/// `CombatantHitPointsChange` on the server for the order they apply in.
 class HitPointsChange {
   const HitPointsChange({
     required this.combatantId,
@@ -171,13 +145,10 @@ class HitPointsChange {
 
   final String combatantId;
 
-  /// Negative: damage (temporary hit points first). Positive: healing.
   final int? delta;
 
-  /// Temporary hit points that do not stack: the higher stays.
   final int? grantTemporary;
 
-  /// Exact values, for an undo.
   final int? setCurrent;
   final int? setTemporary;
 

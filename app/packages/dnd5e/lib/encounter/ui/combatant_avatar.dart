@@ -4,9 +4,6 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../encounter_models.dart';
 
-/// The colour of an attitude, from the tokens: allies in [AppTokens.moss],
-/// enemies in [AppTokens.blood] and neutrals in [AppTokens.boneMuted]. It is
-/// never alone: the attitude is always written next to it.
 Color attitudeColor(BuildContext context, Attitude attitude) {
   final tokens = context.tokens;
   return switch (attitude) {
@@ -16,7 +13,6 @@ Color attitudeColor(BuildContext context, Attitude attitude) {
   };
 }
 
-/// The same colour, readable as text on the cards.
 Color attitudeTextColor(BuildContext context, Attitude attitude) {
   final tokens = context.tokens;
   return switch (attitude) {
@@ -26,8 +22,6 @@ Color attitudeTextColor(BuildContext context, Attitude attitude) {
   };
 }
 
-/// The picture of a combatant in a ring of its attitude colour, or its
-/// initials when there is no picture. A combatant at 0 hit points fades.
 class CombatantAvatar extends StatelessWidget {
   const CombatantAvatar({super.key, required this.combatant, this.size = 36});
 

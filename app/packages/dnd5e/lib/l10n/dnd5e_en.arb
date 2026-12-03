@@ -353,5 +353,597 @@
         "type": "int"
       }
     }
-  }
+  },
+  "encounterNoMapsTitle": "This campaign has no maps",
+  "encounterNoMapsMessage": "The combat runs on the map table, with the map in the middle and the initiative beside it. Upload a map in Maps to bring it to the table.",
+  "encounterTitle": "Combat",
+  "encounterRollMissing": "{count, plural, =0{Everyone has an initiative.} =1{The initiative of one player is missing: write the roll on their row.} other{The initiatives of {count} players are missing: write their rolls on their rows.}}",
+  "@encounterRollMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "encounterRolled": "{count, plural, =1{Initiative rolled.} other{Initiative rolled for {count}.}}",
+  "@encounterRolled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "encounterRemoveTitle": "Remove from the combat",
+  "encounterRemoveCreature": "{name} leaves the combat with its hit points and its initiative. To bring it back, add it again.",
+  "@encounterRemoveCreature": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "encounterRemoveCharacter": "{name} leaves the combat; the hit points stay on the sheet.",
+  "@encounterRemoveCharacter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "encounterRemoveConfirm": "Remove",
+  "encounterRemoved": "{name} left the combat.",
+  "@encounterRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "encounterEnd": "End combat",
+  "encounterEndMessage": "Monsters and NPCs that are not allies leave. The party stays, without initiative, ready for the next combat. Nobody loses hit points.",
+  "encounterEndConfirm": "End",
+  "encounterEnded": "Combat ended.",
+  "encounterCloseSheet": "Close the sheet",
+  "encounterCombatantsCount": "{count} combatants",
+  "@encounterCombatantsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "encounterHideInitiative": "Hide the initiative",
+  "encounterShowInitiative": "Show the initiative",
+  "encounterPreviousTurn": "Previous turn (Shift+T)",
+  "encounterFirstTurn": "First turn",
+  "encounterFirstTurnTooltip": "First turn (T)",
+  "encounterNextTurn": "Next turn",
+  "encounterNextTurnTooltip": "Next turn (T)",
+  "encounterStart": "Start combat",
+  "encounterRound": "Round {round}",
+  "@encounterRound": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "encounterTurnOf": "Turn of",
+  "encounterTurnPending": "{count, plural, =0{Ready for the first turn} =1{1 initiative missing} other{{count} initiatives missing}}",
+  "@encounterTurnPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "encounterInitiativeTitle": "Initiative",
+  "encounterRollTooltip": "Rolls it for monsters and NPCs ({shortcut}); the players write theirs on their row",
+  "@encounterRollTooltip": {
+    "placeholders": {
+      "shortcut": {
+        "type": "String"
+      }
+    }
+  },
+  "encounterRollButton": "Roll initiative",
+  "encounterNobodyTitle": "Nobody in combat",
+  "encounterNobodyMessage": "Start with the party, then add the monsters.",
+  "encounterAddParty": "Add the party",
+  "encounterAddCreature": "+ Monster",
+  "encounterAddNpc": "+ NPC",
+  "encounterAddCharacter": "+ Character",
+  "encounterShortcutShiftT": "Shift+T",
+  "encounterShortcutShiftI": "Shift+I",
+  "encounterHintGroupFight": "Combat",
+  "encounterHintGroupWindows": "Table windows",
+  "encounterHintNext": "Next turn (the first one, if it has not started)",
+  "encounterHintPrevious": "Previous turn",
+  "encounterHintRoll": "Roll the initiative of monsters and NPCs",
+  "encounterHintEscWide": "Close the open sheet or the window in front",
+  "encounterHintEscNarrow": "Close the open sheet",
+  "encounterHintToggleWindow": "Open or close {tool}",
+  "@encounterHintToggleWindow": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "encounterHintPinKey": "Pin",
+  "encounterHintPin": "Pin the window in the panel beside the map, below the others; again, to release it",
+  "encounterHintDividersKey": "Dividers",
+  "encounterHintDividers": "Change the width of the panel and the height of each pinned window",
+  "encounterHintMemoryKey": "Memory",
+  "encounterHintMemory": "Each window remembers where it was left, its size and whether it was open",
+  "toolRailInitiative": "Initiative",
+  "toolRailCharacters": "Characters",
+  "toolRailDocuments": "Documents",
+  "toolRailNpc": "Quick NPC",
+  "toolRailImages": "Images",
+  "toolRailRolls": "Rolls",
+  "toolRailButton": "{tool} · {shortcut}",
+  "@toolRailButton": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      },
+      "shortcut": {
+        "type": "String"
+      }
+    }
+  },
+  "toolRailShow": "Show the tools",
+  "toolRailFold": "Fold the tools",
+  "toolRailHelpTooltip": "Table tools · ?",
+  "toolRailHelpShortcuts": "Shortcuts",
+  "toolRailHelpClose": "Close",
+  "toolRailHelpToggleKey": "open or close this window",
+  "toolRailHelpPin": "Pin",
+  "toolRailHelpPinDoes": "pins it in the panel beside the map, below the ones already there (without a panel, it opens on the nearest side); the map shrinks only once to make room. Again, it releases it and it floats where it was.",
+  "toolRailHelpWindow": "The window",
+  "toolRailHelpWindowDoes": "moves by its title and resizes by the corner; pinned, by the dividers of the panel. It always remembers where it was left, its size and whether it was open.",
+  "toolRailHelpInitiativePurpose": "The order of the combat: who plays and when, with the hit points of each one.",
+  "toolRailHelpInitiativeNextDoes": "moves to the next one; to the first one, if it has not started.",
+  "toolRailHelpInitiativeRollDoes": "rolls it for monsters and NPCs; the players write theirs on their row.",
+  "toolRailHelpInitiativeEndDoes": "removes the monsters and leaves the party ready for the next one.",
+  "toolRailHelpFilter": "Filter",
+  "toolRailHelpFilterDoes": "shows only the allies, the neutrals or the enemies.",
+  "toolRailHelpRow": "A row",
+  "toolRailHelpRowDoes": "opens its sheet on the right; Ctrl+click adds another and Shift+click, a range.",
+  "toolRailHelpAdd": "+ Monster, + NPC, + Character",
+  "toolRailHelpAddDoes": "add combatants.",
+  "toolRailHelpTurnsKey": "T / Shift+T",
+  "toolRailHelpTurnsKeyDoes": "next turn / previous turn",
+  "toolRailHelpRollKeyDoes": "roll the initiative",
+  "toolRailHelpEscKeyDoes": "close the open sheet",
+  "toolRailHelpCharactersPurpose": "The characters of the campaign: the players first, then the NPCs.",
+  "toolRailHelpCharactersAddDoes": "adds the character to the combat.",
+  "toolRailHelpInCombat": "In combat",
+  "toolRailHelpInCombatDoes": "is already fighting: it is not added twice.",
+  "toolRailHelpDocumentsPurpose": "The PDFs of the library, with the ones recommended for the campaign first.",
+  "toolRailHelpSearch": "Search document",
+  "toolRailHelpSearchDoes": "filters the list by title.",
+  "toolRailHelpDocument": "A document",
+  "toolRailHelpDocumentDoes": "opens it here, with its pages, the zoom and \"Go to page\".",
+  "toolRailHelpMagnifier": "Magnifier",
+  "toolRailHelpMagnifierDoes": "searches for words inside the PDF.",
+  "toolRailHelpBack": "Back to the list",
+  "toolRailHelpBackDoes": "returns to the documents; closing and opening keeps the same one.",
+  "toolRailHelpFindKeyDoes": "search in the open PDF",
+  "toolRailHelpNpcPurpose": "An NPC made up in a moment: name and race, for when the players ask.",
+  "toolRailHelpAnother": "Another",
+  "toolRailHelpAnotherDoes": "makes up another name (and another race, if it is not locked).",
+  "toolRailHelpPadlock": "Padlock",
+  "toolRailHelpPadlockDoes": "locks the race: \"Another\" only changes the name.",
+  "toolRailHelpSave": "Save",
+  "toolRailHelpSaveDoes": "creates the NPC in the campaign; the class and the rest are completed on its sheet.",
+  "toolRailHelpImagesPurpose": "Images from this computer (portraits, objects, buildings) to show on the projector. The list is kept on this computer for the campaign; it is not uploaded to the server.",
+  "toolRailHelpImagesAdd": "Add image from the computer",
+  "toolRailHelpImagesAddDoes": "picks a file and adds it to the list.",
+  "toolRailHelpImage": "An image",
+  "toolRailHelpImageDoes": "shows it whole on the projector, which has to be on (it is turned on with \"Bring to the table\" on the map). The one on the table has a violet border.",
+  "toolRailHelpImageOnTable": "The image on the table",
+  "toolRailHelpImageOnTableDoes": "another tap takes it off: the previous map comes back, or the waiting screen.",
+  "toolRailHelpImageRemoveDoes": "removes it from the list (the file is not touched).",
+  "toolRailHelpBring": "Bring to the table",
+  "toolRailHelpBringDoes": "on the map, puts the map back on the projector.",
+  "toolRailHelpRollsPurpose": "The history of the players rolls, live: who rolled, for what and how much they got, with the time. The server remembers the last ones of the campaign until it restarts.",
+  "toolRailHelpRollsTotal": "Number on the right",
+  "toolRailHelpRollsTotalDoes": "the total; gold if it was a critical hit, red if it was a fumble.",
+  "toolRailHelpRollsDetail": "Below the name",
+  "toolRailHelpRollsDetailDoes": "the time, the expression and the dice that came up.",
+  "attitudeAlly": "Ally",
+  "attitudeNeutral": "Neutral",
+  "attitudeEnemy": "Enemy",
+  "attitudeAllies": "Allies",
+  "attitudeNeutrals": "Neutrals",
+  "attitudeEnemies": "Enemies",
+  "attitudeAll": "All",
+  "attitudeLocked": "The characters of the players are always allies",
+  "attitudeFilterCount": "{label}: {count}",
+  "@attitudeFilterCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "combatantKindCreature": "Monster",
+  "combatantKindNpc": "NPC",
+  "combatantKindCharacter": "Character",
+  "combatantDownCreature": "Dead",
+  "combatantDownCharacter": "Unconscious",
+  "combatantInitiativeChange": "Change initiative",
+  "combatantInitiativeLabel": "Initiative {value}",
+  "@combatantInitiativeLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "combatantInitiativeUnrolled": "not rolled",
+  "combatantHpLabel": "HP {current} of {max}",
+  "@combatantHpLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "combatantActive": "It is their turn",
+  "combatantTemporary": "+{amount} temp",
+  "@combatantTemporary": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "combatantHpBarLabel": "HP bar",
+  "combatantHpBarValue": "{temp, plural, =0{{current} of {max}} other{{current} of {max}, {temp} temporary}}",
+  "@combatantHpBarValue": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "temp": {
+        "type": "int"
+      }
+    }
+  },
+  "combatantHpOutOf": "/ {max} HP",
+  "@combatantHpOutOf": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "combatantTemporaryFigure": "Temporary: {amount}",
+  "@combatantTemporaryFigure": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "combatantSheetNoClass": "No class",
+  "combatantSheetSubtitle": "{kind} · {classes} · Level {level}",
+  "@combatantSheetSubtitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "classes": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "combatantSheetAc": "AC",
+  "combatantSheetSpeed": "Speed",
+  "combatantSheetFeet": "{speed} ft",
+  "@combatantSheetFeet": {
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      }
+    }
+  },
+  "combatantSheetInitiative": "Initiative",
+  "combatantSheetLoadError": "The creature sheet could not be loaded.",
+  "combatantSheetOpenFull": "View full sheet",
+  "hpBlockTitle": "{count, plural, =1{Hit point change} other{Hit point change for {count} combatants}}",
+  "@hpBlockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hpBlockHint": "-7, +5 or t8 and Enter",
+  "hpBlockDamage": "Damage",
+  "hpBlockHeal": "Heal",
+  "hpBlockTemporary": "Temporary",
+  "hpBlockRules": "Damage uses up the temporary hit points first. Temporary hit points do not stack: the higher stays.",
+  "hpBlockUndo": "Undo last change",
+  "hpBlockUndone": "Undone: {description}",
+  "@hpBlockUndone": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "hpBlockErrorEmpty": "Type an amount.",
+  "hpBlockErrorFormat": "Type -7 for damage, +5 to heal or t8 for temporary hit points (up to {max}).",
+  "@hpBlockErrorFormat": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "hpBlockDescribeDamage": "−{amount} damage to {who}",
+  "@hpBlockDescribeDamage": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "hpBlockDescribeHeal": "+{amount} healing to {who}",
+  "@hpBlockDescribeHeal": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "hpBlockDescribeTemporary": "{amount} temporary to {who}",
+  "@hpBlockDescribeTemporary": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "addCombatantCancel": "Cancel",
+  "addCreatureTitle": "Add monster",
+  "addCreatureSearch": "Search by name or type",
+  "addCreatureLoadError": "The compendium could not be loaded. Retry",
+  "addCreatureNone": "No creature matches.",
+  "addCreatureSubtitle": "{type} · CR {rating} · AC {armorClass} · {hitPoints} HP",
+  "@addCreatureSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "rating": {
+        "type": "String"
+      },
+      "armorClass": {
+        "type": "int"
+      },
+      "hitPoints": {
+        "type": "int"
+      }
+    }
+  },
+  "addCreatureCount": "Quantity",
+  "addCreatureLess": "One less",
+  "addCreatureMore": "One more",
+  "addCreatureAdd": "Add",
+  "addCreatureAddCount": "Add {count}",
+  "@addCreatureAddCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addCharacterTitle": "{kind, select, npc{Add NPC} other{Add character}}",
+  "@addCharacterTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "addCharacterLoadError": "The party could not be loaded.",
+  "addCharacterEmpty": "{kind, select, npc{No active NPCs are left outside the combat. NPCs are the characters of the campaign without a player.} other{All the active characters are already in the combat.}}",
+  "@addCharacterEmpty": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "addCharacterNpcLevel": "NPC · Level {level}",
+  "@addCharacterNpcLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "addCharacterPlayerLevel": "{player} · Level {level}",
+  "@addCharacterPlayerLevel": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "addCharacterPlayer": "Player",
+  "initiativeTitle": "Initiative of {name}",
+  "@initiativeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "initiativeBonus": "Bonus {bonus}",
+  "@initiativeBonus": {
+    "placeholders": {
+      "bonus": {
+        "type": "String"
+      }
+    }
+  },
+  "initiativeClear": "Clear",
+  "initiativeCancel": "Cancel",
+  "initiativeSave": "Save",
+  "charactersWindowLoadError": "Could not load. Retry",
+  "charactersWindowEmptyTitle": "No characters",
+  "charactersWindowEmptyMessage": "The campaign has no active characters.",
+  "charactersWindowPlayers": "Players",
+  "charactersWindowNpc": "NPC",
+  "charactersWindowHeading": "{title} · {count}",
+  "@charactersWindowHeading": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "charactersWindowNoClass": "No class",
+  "charactersWindowPlayer": "Player",
+  "charactersWindowSubtitle": "{who} · {classes} · Level {level}",
+  "@charactersWindowSubtitle": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "classes": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "charactersWindowFighting": "Already in the combat",
+  "charactersWindowAdd": "Add to the combat",
+  "npcGeneratorSavedJoined": "Saved and added to the combat: {name}",
+  "@npcGeneratorSavedJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "npcGeneratorSaved": "Saved: {name}",
+  "@npcGeneratorSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "npcGeneratorOpenSheet": "Open sheet",
+  "npcGeneratorRacesError": "The races could not be loaded. Retry",
+  "npcGeneratorNoRaces": "The campaign has no races available.",
+  "npcGeneratorName": "Name",
+  "npcGeneratorAgainLocked": "Another name",
+  "npcGeneratorAgain": "Another name and another race",
+  "npcGeneratorRace": "Race",
+  "npcGeneratorUnlock": "Race locked: \"Another\" only changes the name",
+  "npcGeneratorLock": "Lock the race",
+  "npcGeneratorLater": "The class, the place and the rest are completed later, on its sheet.",
+  "npcGeneratorSave": "Save",
+  "npcGeneratorSaveJoin": "Save and add to the combat",
+  "projectorImagesDesktopOnly": "The projector is only in the desktop app.",
+  "projectorImagesOff": "The projector is off. Turn it on with \"Bring to the table\" on the map and then pick the image.",
+  "projectorImagesShown": "On the table: {name}",
+  "@projectorImagesShown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorImagesOpenError": "{name} could not be opened. Was the file moved or deleted?",
+  "@projectorImagesOpenError": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorImagesRemoved": "You took {name} off the table.",
+  "@projectorImagesRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorImagesBack": "On the table again: {name}",
+  "@projectorImagesBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorImagesRemoveError": "{name} could not be taken off the table.",
+  "@projectorImagesRemoveError": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorImagesAdd": "Add image from the computer",
+  "projectorImagesEmpty": "Add portraits, objects or places to show them on the projector with a click.",
+  "projectorImagesTileHide": "Take {name} off the table",
+  "@projectorImagesTileHide": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorImagesTileShow": "Show {name} on the projector",
+  "@projectorImagesTileShow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorImagesHide": "Hide",
+  "projectorImagesShow": "Show",
+  "projectorImagesRemoveFromList": "Remove from the list",
+  "encounterRetry": "Retry"
 }

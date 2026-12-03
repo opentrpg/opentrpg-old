@@ -267,7 +267,6 @@ comments app/test/dice_dock_test.dart
 comments app/test/dice_test.dart
 comments app/test/dm_feed_test.dart
 comments app/test/dm_npc_test.dart
-comments app/test/encounter_test.dart
 comments app/test/equipment_phrases_test.dart
 comments app/test/feature_names_test.dart
 comments app/test/features/characters/condition_picker_test.dart
@@ -312,7 +311,6 @@ comments app/test/offline_test.dart
 comments app/test/origin_choices_test.dart
 comments app/test/palettes_test.dart
 comments app/test/personality_roll_tables_test.dart
-comments app/test/projector_images_test.dart
 comments app/test/realtime_test.dart
 comments app/test/remaining_screens_test.dart
 comments app/test/requirement_chips_test.dart
@@ -335,7 +333,6 @@ comments desktop/packaging/build-appimage.sh
 comments desktop/test/desktop_shell_test.dart
 comments desktop/test/full_sheet_test.dart
 comments desktop/test/host_test.dart
-comments desktop/test/map_table_combat_test.dart
 comments desktop/test/map_table_test.dart
 comments desktop/test/projector_test.dart
 length app/packages/core/lib/core/characters/models.dart
@@ -428,7 +425,6 @@ length app/test/combat_test.dart
 length app/test/combat_undo_test.dart
 length app/test/companion_test.dart
 length app/test/dice_test.dart
-length app/test/encounter_test.dart
 length app/test/first_class_choices_test.dart
 length app/test/forced_sequence_test.dart
 length app/test/game_motion_test.dart
@@ -464,5 +460,4 @@ length app/test/theme_test.dart
 length app/test/trinket_languages_test.dart
 length app/test/update/update_ui_test.dart
 length app/test/wizard_test.dart
-length desktop/test/map_table_combat_test.dart
 length desktop/test/map_table_test.dart

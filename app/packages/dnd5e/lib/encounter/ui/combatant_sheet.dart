@@ -14,30 +14,28 @@ import '../../catalog/ui/beast_page.dart' show BeastStatblock, creatureTypeLabel
 import '../../i18n/glossary.dart';
 import '../../characters/domain/character_format.dart' show formatModifier, sizeLabel;
 import '../../characters/models.dart' show classesLabel;
+import '../../l10n/dnd5e_l10n.dart';
 import '../encounter_models.dart';
 import 'combatant_avatar.dart';
+import 'combatant_labels.dart';
 import 'hp_block.dart';
 
-/// "Humanoide pequeño (goblinoide)" for a creature, "Guerrero 3 · Nivel 3"
-/// for a character, or the kind while the creature loads.
-String combatantSubtitle(Combatant c, Beast? beast) {
+String combatantSubtitle(Dnd5eLocalizations l, Combatant c, Beast? beast) {
   if (c.isCreature) {
-    if (beast == null) return c.kindLabel;
+    if (beast == null) return kindLabel(l, c);
     final type = creatureTypeLabel(beast.type);
-    final kind = '${type[0].toUpperCase()}${type.substring(1)} ${sizeLabel(beast.size).toLowerCase()}';
+    final kind =
+        '${type[0].toUpperCase()}${type.substring(1)} ${sizeLabel(beast.size).toLowerCase()}';
     return beast.subtype == null
         ? kind
         : '$kind (${localizedTerm(GlossaryGroup.creatureSubtypes, beast.subtype!)})';
   }
   final m = c.character;
-  if (m == null) return c.kindLabel;
-  final classes = m.classes.isEmpty ? 'Sin clase' : classesLabel(m.classes);
-  return '${c.kindLabel} · $classes · Nivel ${m.level}';
+  if (m == null) return kindLabel(l, c);
+  final classes = m.classes.isEmpty ? l.combatantSheetNoClass : classesLabel(m.classes);
+  return l.combatantSheetSubtitle(kindLabel(l, c), classes, m.level);
 }
 
-
-/// The header of a combatant's sheet: picture, name and what it is. [trailing]
-/// holds the window buttons when the sheet is a tab or a window.
 class CombatantSheetHeader extends ConsumerWidget {
   const CombatantSheetHeader({super.key, required this.combatant, this.trailing, this.dragHandle});
 
@@ -50,7 +48,9 @@ class CombatantSheetHeader extends ConsumerWidget {
     final theme = Theme.of(context);
     final tokens = context.tokens;
     final c = combatant;
-    final beast = c.creatureIndex == null ? null : ref.watch(beastDetailProvider(c.creatureIndex!)).value;
+    final beast = c.creatureIndex == null
+        ? null
+        : ref.watch(beastDetailProvider(c.creatureIndex!)).value;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
       child: Row(
@@ -70,7 +70,7 @@ class CombatantSheetHeader extends ConsumerWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  combatantSubtitle(c, beast),
+                  combatantSubtitle(context.l5e, c, beast),
                   style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -85,25 +85,25 @@ class CombatantSheetHeader extends ConsumerWidget {
   }
 }
 
-/// The body of a combatant's sheet: hit points with the "Cambio de vida"
-/// card, armor class, speed and initiative, then the statblock of a creature
-/// or the way to the full sheet of a character.
 class CombatantSheetBody extends ConsumerWidget {
-  const CombatantSheetBody({super.key, required this.campaignId, required this.combatant, this.attitude});
+  const CombatantSheetBody({
+    super.key,
+    required this.campaignId,
+    required this.combatant,
+    this.attitude,
+  });
 
   final String campaignId;
   final Combatant combatant;
 
-  /// The attitude selector, above the hit points.
   final Widget? attitude;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l5e;
     final c = combatant;
     final beast = c.creatureIndex == null ? null : ref.watch(beastDetailProvider(c.creatureIndex!));
-    final speed = c.isCreature
-        ? beast?.value?.speeds['walk']
-        : c.character?.speed;
+    final speed = c.isCreature ? beast?.value?.speeds['walk'] : c.character?.speed;
     return ListView(
       key: Key('combatant-sheet-${c.id}'),
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
@@ -119,22 +119,30 @@ class CombatantSheetBody extends ConsumerWidget {
               const SizedBox(height: 6),
               CombatantHpBar(combatant: c, height: 8),
               const SizedBox(height: 12),
-              HitPointsChangeCard(key: ValueKey('hp-card-${c.id}'), campaignId: campaignId, combatants: [c]),
+              HitPointsChangeCard(
+                key: ValueKey('hp-card-${c.id}'),
+                campaignId: campaignId,
+                combatants: [c],
+              ),
             ],
           ),
         ),
         const SizedBox(height: 12),
         StatTileGrid(
           children: [
-            StatTile(statKey: 'enc-ac-${c.id}', label: 'CA', value: '${c.armorClass}'),
+            StatTile(
+              statKey: 'enc-ac-${c.id}',
+              label: l.combatantSheetAc,
+              value: '${c.armorClass}',
+            ),
             StatTile(
               statKey: 'enc-speed-${c.id}',
-              label: 'Velocidad',
-              value: speed == null ? '—' : '$speed pies',
+              label: l.combatantSheetSpeed,
+              value: speed == null ? '—' : l.combatantSheetFeet(speed),
             ),
             StatTile(
               statKey: 'enc-init-${c.id}',
-              label: 'Iniciativa',
+              label: l.combatantSheetInitiative,
               value: c.initiative?.toString() ?? formatModifier(c.initiativeBonus),
             ),
           ],
@@ -143,9 +151,9 @@ class CombatantSheetBody extends ConsumerWidget {
         if (c.isCreature)
           switch (beast?.value) {
             final b? => BeastStatblock(beast: b, shrinkWrap: true, inSheet: true),
-            _ when beast?.hasError ?? false => const Padding(
-              padding: EdgeInsets.all(12),
-              child: Text('No se pudo cargar la ficha de la criatura.'),
+            _ when beast?.hasError ?? false => Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(l.combatantSheetLoadError),
             ),
             _ => const Padding(
               padding: EdgeInsets.all(24),
@@ -155,13 +163,12 @@ class CombatantSheetBody extends ConsumerWidget {
         else if (c.characterId != null)
           Align(
             alignment: Alignment.centerLeft,
-            // The full sheet itself, as the rows of "Personajes": in a new tab
-            // on the computer, on top of the table on the phone.
             child: OutlinedButton.icon(
               key: Key('sheet-open-character-${c.id}'),
-              onPressed: () => openLocation(context, AppRoutes.character(c.characterId!), newTab: true),
+              onPressed: () =>
+                  openLocation(context, AppRoutes.character(c.characterId!), newTab: true),
               icon: const AppIcon(AppIcons.scroll, size: 20),
-              label: const Text('Ver hoja completa'),
+              label: Text(l.combatantSheetOpenFull),
             ),
           ),
       ],

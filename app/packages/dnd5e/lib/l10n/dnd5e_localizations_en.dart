@@ -337,4 +337,837 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get encounterNoMapsTitle => 'This campaign has no maps';
+
+  @override
+  String get encounterNoMapsMessage =>
+      'The combat runs on the map table, with the map in the middle and the initiative beside it. Upload a map in Maps to bring it to the table.';
+
+  @override
+  String get encounterTitle => 'Combat';
+
+  @override
+  String encounterRollMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The initiatives of $count players are missing: write their rolls on their rows.',
+      one: 'The initiative of one player is missing: write the roll on their row.',
+      zero: 'Everyone has an initiative.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String encounterRolled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Initiative rolled for $count.',
+      one: 'Initiative rolled.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get encounterRemoveTitle => 'Remove from the combat';
+
+  @override
+  String encounterRemoveCreature(String name) {
+    return '$name leaves the combat with its hit points and its initiative. To bring it back, add it again.';
+  }
+
+  @override
+  String encounterRemoveCharacter(String name) {
+    return '$name leaves the combat; the hit points stay on the sheet.';
+  }
+
+  @override
+  String get encounterRemoveConfirm => 'Remove';
+
+  @override
+  String encounterRemoved(String name) {
+    return '$name left the combat.';
+  }
+
+  @override
+  String get encounterEnd => 'End combat';
+
+  @override
+  String get encounterEndMessage =>
+      'Monsters and NPCs that are not allies leave. The party stays, without initiative, ready for the next combat. Nobody loses hit points.';
+
+  @override
+  String get encounterEndConfirm => 'End';
+
+  @override
+  String get encounterEnded => 'Combat ended.';
+
+  @override
+  String get encounterCloseSheet => 'Close the sheet';
+
+  @override
+  String encounterCombatantsCount(int count) {
+    return '$count combatants';
+  }
+
+  @override
+  String get encounterHideInitiative => 'Hide the initiative';
+
+  @override
+  String get encounterShowInitiative => 'Show the initiative';
+
+  @override
+  String get encounterPreviousTurn => 'Previous turn (Shift+T)';
+
+  @override
+  String get encounterFirstTurn => 'First turn';
+
+  @override
+  String get encounterFirstTurnTooltip => 'First turn (T)';
+
+  @override
+  String get encounterNextTurn => 'Next turn';
+
+  @override
+  String get encounterNextTurnTooltip => 'Next turn (T)';
+
+  @override
+  String get encounterStart => 'Start combat';
+
+  @override
+  String encounterRound(int round) {
+    return 'Round $round';
+  }
+
+  @override
+  String get encounterTurnOf => 'Turn of';
+
+  @override
+  String encounterTurnPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count initiatives missing',
+      one: '1 initiative missing',
+      zero: 'Ready for the first turn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get encounterInitiativeTitle => 'Initiative';
+
+  @override
+  String encounterRollTooltip(String shortcut) {
+    return 'Rolls it for monsters and NPCs ($shortcut); the players write theirs on their row';
+  }
+
+  @override
+  String get encounterRollButton => 'Roll initiative';
+
+  @override
+  String get encounterNobodyTitle => 'Nobody in combat';
+
+  @override
+  String get encounterNobodyMessage => 'Start with the party, then add the monsters.';
+
+  @override
+  String get encounterAddParty => 'Add the party';
+
+  @override
+  String get encounterAddCreature => '+ Monster';
+
+  @override
+  String get encounterAddNpc => '+ NPC';
+
+  @override
+  String get encounterAddCharacter => '+ Character';
+
+  @override
+  String get encounterShortcutShiftT => 'Shift+T';
+
+  @override
+  String get encounterShortcutShiftI => 'Shift+I';
+
+  @override
+  String get encounterHintGroupFight => 'Combat';
+
+  @override
+  String get encounterHintGroupWindows => 'Table windows';
+
+  @override
+  String get encounterHintNext => 'Next turn (the first one, if it has not started)';
+
+  @override
+  String get encounterHintPrevious => 'Previous turn';
+
+  @override
+  String get encounterHintRoll => 'Roll the initiative of monsters and NPCs';
+
+  @override
+  String get encounterHintEscWide => 'Close the open sheet or the window in front';
+
+  @override
+  String get encounterHintEscNarrow => 'Close the open sheet';
+
+  @override
+  String encounterHintToggleWindow(String tool) {
+    return 'Open or close $tool';
+  }
+
+  @override
+  String get encounterHintPinKey => 'Pin';
+
+  @override
+  String get encounterHintPin =>
+      'Pin the window in the panel beside the map, below the others; again, to release it';
+
+  @override
+  String get encounterHintDividersKey => 'Dividers';
+
+  @override
+  String get encounterHintDividers =>
+      'Change the width of the panel and the height of each pinned window';
+
+  @override
+  String get encounterHintMemoryKey => 'Memory';
+
+  @override
+  String get encounterHintMemory =>
+      'Each window remembers where it was left, its size and whether it was open';
+
+  @override
+  String get toolRailInitiative => 'Initiative';
+
+  @override
+  String get toolRailCharacters => 'Characters';
+
+  @override
+  String get toolRailDocuments => 'Documents';
+
+  @override
+  String get toolRailNpc => 'Quick NPC';
+
+  @override
+  String get toolRailImages => 'Images';
+
+  @override
+  String get toolRailRolls => 'Rolls';
+
+  @override
+  String toolRailButton(String tool, String shortcut) {
+    return '$tool · $shortcut';
+  }
+
+  @override
+  String get toolRailShow => 'Show the tools';
+
+  @override
+  String get toolRailFold => 'Fold the tools';
+
+  @override
+  String get toolRailHelpTooltip => 'Table tools · ?';
+
+  @override
+  String get toolRailHelpShortcuts => 'Shortcuts';
+
+  @override
+  String get toolRailHelpClose => 'Close';
+
+  @override
+  String get toolRailHelpToggleKey => 'open or close this window';
+
+  @override
+  String get toolRailHelpPin => 'Pin';
+
+  @override
+  String get toolRailHelpPinDoes =>
+      'pins it in the panel beside the map, below the ones already there (without a panel, it opens on the nearest side); the map shrinks only once to make room. Again, it releases it and it floats where it was.';
+
+  @override
+  String get toolRailHelpWindow => 'The window';
+
+  @override
+  String get toolRailHelpWindowDoes =>
+      'moves by its title and resizes by the corner; pinned, by the dividers of the panel. It always remembers where it was left, its size and whether it was open.';
+
+  @override
+  String get toolRailHelpInitiativePurpose =>
+      'The order of the combat: who plays and when, with the hit points of each one.';
+
+  @override
+  String get toolRailHelpInitiativeNextDoes =>
+      'moves to the next one; to the first one, if it has not started.';
+
+  @override
+  String get toolRailHelpInitiativeRollDoes =>
+      'rolls it for monsters and NPCs; the players write theirs on their row.';
+
+  @override
+  String get toolRailHelpInitiativeEndDoes =>
+      'removes the monsters and leaves the party ready for the next one.';
+
+  @override
+  String get toolRailHelpFilter => 'Filter';
+
+  @override
+  String get toolRailHelpFilterDoes => 'shows only the allies, the neutrals or the enemies.';
+
+  @override
+  String get toolRailHelpRow => 'A row';
+
+  @override
+  String get toolRailHelpRowDoes =>
+      'opens its sheet on the right; Ctrl+click adds another and Shift+click, a range.';
+
+  @override
+  String get toolRailHelpAdd => '+ Monster, + NPC, + Character';
+
+  @override
+  String get toolRailHelpAddDoes => 'add combatants.';
+
+  @override
+  String get toolRailHelpTurnsKey => 'T / Shift+T';
+
+  @override
+  String get toolRailHelpTurnsKeyDoes => 'next turn / previous turn';
+
+  @override
+  String get toolRailHelpRollKeyDoes => 'roll the initiative';
+
+  @override
+  String get toolRailHelpEscKeyDoes => 'close the open sheet';
+
+  @override
+  String get toolRailHelpCharactersPurpose =>
+      'The characters of the campaign: the players first, then the NPCs.';
+
+  @override
+  String get toolRailHelpCharactersAddDoes => 'adds the character to the combat.';
+
+  @override
+  String get toolRailHelpInCombat => 'In combat';
+
+  @override
+  String get toolRailHelpInCombatDoes => 'is already fighting: it is not added twice.';
+
+  @override
+  String get toolRailHelpDocumentsPurpose =>
+      'The PDFs of the library, with the ones recommended for the campaign first.';
+
+  @override
+  String get toolRailHelpSearch => 'Search document';
+
+  @override
+  String get toolRailHelpSearchDoes => 'filters the list by title.';
+
+  @override
+  String get toolRailHelpDocument => 'A document';
+
+  @override
+  String get toolRailHelpDocumentDoes =>
+      'opens it here, with its pages, the zoom and \"Go to page\".';
+
+  @override
+  String get toolRailHelpMagnifier => 'Magnifier';
+
+  @override
+  String get toolRailHelpMagnifierDoes => 'searches for words inside the PDF.';
+
+  @override
+  String get toolRailHelpBack => 'Back to the list';
+
+  @override
+  String get toolRailHelpBackDoes =>
+      'returns to the documents; closing and opening keeps the same one.';
+
+  @override
+  String get toolRailHelpFindKeyDoes => 'search in the open PDF';
+
+  @override
+  String get toolRailHelpNpcPurpose =>
+      'An NPC made up in a moment: name and race, for when the players ask.';
+
+  @override
+  String get toolRailHelpAnother => 'Another';
+
+  @override
+  String get toolRailHelpAnotherDoes =>
+      'makes up another name (and another race, if it is not locked).';
+
+  @override
+  String get toolRailHelpPadlock => 'Padlock';
+
+  @override
+  String get toolRailHelpPadlockDoes => 'locks the race: \"Another\" only changes the name.';
+
+  @override
+  String get toolRailHelpSave => 'Save';
+
+  @override
+  String get toolRailHelpSaveDoes =>
+      'creates the NPC in the campaign; the class and the rest are completed on its sheet.';
+
+  @override
+  String get toolRailHelpImagesPurpose =>
+      'Images from this computer (portraits, objects, buildings) to show on the projector. The list is kept on this computer for the campaign; it is not uploaded to the server.';
+
+  @override
+  String get toolRailHelpImagesAdd => 'Add image from the computer';
+
+  @override
+  String get toolRailHelpImagesAddDoes => 'picks a file and adds it to the list.';
+
+  @override
+  String get toolRailHelpImage => 'An image';
+
+  @override
+  String get toolRailHelpImageDoes =>
+      'shows it whole on the projector, which has to be on (it is turned on with \"Bring to the table\" on the map). The one on the table has a violet border.';
+
+  @override
+  String get toolRailHelpImageOnTable => 'The image on the table';
+
+  @override
+  String get toolRailHelpImageOnTableDoes =>
+      'another tap takes it off: the previous map comes back, or the waiting screen.';
+
+  @override
+  String get toolRailHelpImageRemoveDoes => 'removes it from the list (the file is not touched).';
+
+  @override
+  String get toolRailHelpBring => 'Bring to the table';
+
+  @override
+  String get toolRailHelpBringDoes => 'on the map, puts the map back on the projector.';
+
+  @override
+  String get toolRailHelpRollsPurpose =>
+      'The history of the players rolls, live: who rolled, for what and how much they got, with the time. The server remembers the last ones of the campaign until it restarts.';
+
+  @override
+  String get toolRailHelpRollsTotal => 'Number on the right';
+
+  @override
+  String get toolRailHelpRollsTotalDoes =>
+      'the total; gold if it was a critical hit, red if it was a fumble.';
+
+  @override
+  String get toolRailHelpRollsDetail => 'Below the name';
+
+  @override
+  String get toolRailHelpRollsDetailDoes => 'the time, the expression and the dice that came up.';
+
+  @override
+  String get attitudeAlly => 'Ally';
+
+  @override
+  String get attitudeNeutral => 'Neutral';
+
+  @override
+  String get attitudeEnemy => 'Enemy';
+
+  @override
+  String get attitudeAllies => 'Allies';
+
+  @override
+  String get attitudeNeutrals => 'Neutrals';
+
+  @override
+  String get attitudeEnemies => 'Enemies';
+
+  @override
+  String get attitudeAll => 'All';
+
+  @override
+  String get attitudeLocked => 'The characters of the players are always allies';
+
+  @override
+  String attitudeFilterCount(String label, int count) {
+    return '$label: $count';
+  }
+
+  @override
+  String get combatantKindCreature => 'Monster';
+
+  @override
+  String get combatantKindNpc => 'NPC';
+
+  @override
+  String get combatantKindCharacter => 'Character';
+
+  @override
+  String get combatantDownCreature => 'Dead';
+
+  @override
+  String get combatantDownCharacter => 'Unconscious';
+
+  @override
+  String get combatantInitiativeChange => 'Change initiative';
+
+  @override
+  String combatantInitiativeLabel(String value) {
+    return 'Initiative $value';
+  }
+
+  @override
+  String get combatantInitiativeUnrolled => 'not rolled';
+
+  @override
+  String combatantHpLabel(int current, int max) {
+    return 'HP $current of $max';
+  }
+
+  @override
+  String get combatantActive => 'It is their turn';
+
+  @override
+  String combatantTemporary(int amount) {
+    return '+$amount temp';
+  }
+
+  @override
+  String get combatantHpBarLabel => 'HP bar';
+
+  @override
+  String combatantHpBarValue(int current, int max, int temp) {
+    String _temp0 = intl.Intl.pluralLogic(
+      temp,
+      locale: localeName,
+      other: '$current of $max, $temp temporary',
+      zero: '$current of $max',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String combatantHpOutOf(int max) {
+    return '/ $max HP';
+  }
+
+  @override
+  String combatantTemporaryFigure(int amount) {
+    return 'Temporary: $amount';
+  }
+
+  @override
+  String get combatantSheetNoClass => 'No class';
+
+  @override
+  String combatantSheetSubtitle(String kind, String classes, int level) {
+    return '$kind · $classes · Level $level';
+  }
+
+  @override
+  String get combatantSheetAc => 'AC';
+
+  @override
+  String get combatantSheetSpeed => 'Speed';
+
+  @override
+  String combatantSheetFeet(int speed) {
+    return '$speed ft';
+  }
+
+  @override
+  String get combatantSheetInitiative => 'Initiative';
+
+  @override
+  String get combatantSheetLoadError => 'The creature sheet could not be loaded.';
+
+  @override
+  String get combatantSheetOpenFull => 'View full sheet';
+
+  @override
+  String hpBlockTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hit point change for $count combatants',
+      one: 'Hit point change',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hpBlockHint => '-7, +5 or t8 and Enter';
+
+  @override
+  String get hpBlockDamage => 'Damage';
+
+  @override
+  String get hpBlockHeal => 'Heal';
+
+  @override
+  String get hpBlockTemporary => 'Temporary';
+
+  @override
+  String get hpBlockRules =>
+      'Damage uses up the temporary hit points first. Temporary hit points do not stack: the higher stays.';
+
+  @override
+  String get hpBlockUndo => 'Undo last change';
+
+  @override
+  String hpBlockUndone(String description) {
+    return 'Undone: $description';
+  }
+
+  @override
+  String get hpBlockErrorEmpty => 'Type an amount.';
+
+  @override
+  String hpBlockErrorFormat(int max) {
+    return 'Type -7 for damage, +5 to heal or t8 for temporary hit points (up to $max).';
+  }
+
+  @override
+  String hpBlockDescribeDamage(int amount, String who) {
+    return '−$amount damage to $who';
+  }
+
+  @override
+  String hpBlockDescribeHeal(int amount, String who) {
+    return '+$amount healing to $who';
+  }
+
+  @override
+  String hpBlockDescribeTemporary(int amount, String who) {
+    return '$amount temporary to $who';
+  }
+
+  @override
+  String get addCombatantCancel => 'Cancel';
+
+  @override
+  String get addCreatureTitle => 'Add monster';
+
+  @override
+  String get addCreatureSearch => 'Search by name or type';
+
+  @override
+  String get addCreatureLoadError => 'The compendium could not be loaded. Retry';
+
+  @override
+  String get addCreatureNone => 'No creature matches.';
+
+  @override
+  String addCreatureSubtitle(String type, String rating, int armorClass, int hitPoints) {
+    return '$type · CR $rating · AC $armorClass · $hitPoints HP';
+  }
+
+  @override
+  String get addCreatureCount => 'Quantity';
+
+  @override
+  String get addCreatureLess => 'One less';
+
+  @override
+  String get addCreatureMore => 'One more';
+
+  @override
+  String get addCreatureAdd => 'Add';
+
+  @override
+  String addCreatureAddCount(int count) {
+    return 'Add $count';
+  }
+
+  @override
+  String addCharacterTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'npc': 'Add NPC', 'other': 'Add character'});
+    return '$_temp0';
+  }
+
+  @override
+  String get addCharacterLoadError => 'The party could not be loaded.';
+
+  @override
+  String addCharacterEmpty(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'npc': 'No active NPCs are left outside the combat. NPCs are the characters of the campaign without a player.',
+      'other': 'All the active characters are already in the combat.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addCharacterNpcLevel(int level) {
+    return 'NPC · Level $level';
+  }
+
+  @override
+  String addCharacterPlayerLevel(String player, int level) {
+    return '$player · Level $level';
+  }
+
+  @override
+  String get addCharacterPlayer => 'Player';
+
+  @override
+  String initiativeTitle(String name) {
+    return 'Initiative of $name';
+  }
+
+  @override
+  String initiativeBonus(String bonus) {
+    return 'Bonus $bonus';
+  }
+
+  @override
+  String get initiativeClear => 'Clear';
+
+  @override
+  String get initiativeCancel => 'Cancel';
+
+  @override
+  String get initiativeSave => 'Save';
+
+  @override
+  String get charactersWindowLoadError => 'Could not load. Retry';
+
+  @override
+  String get charactersWindowEmptyTitle => 'No characters';
+
+  @override
+  String get charactersWindowEmptyMessage => 'The campaign has no active characters.';
+
+  @override
+  String get charactersWindowPlayers => 'Players';
+
+  @override
+  String get charactersWindowNpc => 'NPC';
+
+  @override
+  String charactersWindowHeading(String title, int count) {
+    return '$title · $count';
+  }
+
+  @override
+  String get charactersWindowNoClass => 'No class';
+
+  @override
+  String get charactersWindowPlayer => 'Player';
+
+  @override
+  String charactersWindowSubtitle(String who, String classes, int level) {
+    return '$who · $classes · Level $level';
+  }
+
+  @override
+  String get charactersWindowFighting => 'Already in the combat';
+
+  @override
+  String get charactersWindowAdd => 'Add to the combat';
+
+  @override
+  String npcGeneratorSavedJoined(String name) {
+    return 'Saved and added to the combat: $name';
+  }
+
+  @override
+  String npcGeneratorSaved(String name) {
+    return 'Saved: $name';
+  }
+
+  @override
+  String get npcGeneratorOpenSheet => 'Open sheet';
+
+  @override
+  String get npcGeneratorRacesError => 'The races could not be loaded. Retry';
+
+  @override
+  String get npcGeneratorNoRaces => 'The campaign has no races available.';
+
+  @override
+  String get npcGeneratorName => 'Name';
+
+  @override
+  String get npcGeneratorAgainLocked => 'Another name';
+
+  @override
+  String get npcGeneratorAgain => 'Another name and another race';
+
+  @override
+  String get npcGeneratorRace => 'Race';
+
+  @override
+  String get npcGeneratorUnlock => 'Race locked: \"Another\" only changes the name';
+
+  @override
+  String get npcGeneratorLock => 'Lock the race';
+
+  @override
+  String get npcGeneratorLater =>
+      'The class, the place and the rest are completed later, on its sheet.';
+
+  @override
+  String get npcGeneratorSave => 'Save';
+
+  @override
+  String get npcGeneratorSaveJoin => 'Save and add to the combat';
+
+  @override
+  String get projectorImagesDesktopOnly => 'The projector is only in the desktop app.';
+
+  @override
+  String get projectorImagesOff =>
+      'The projector is off. Turn it on with \"Bring to the table\" on the map and then pick the image.';
+
+  @override
+  String projectorImagesShown(String name) {
+    return 'On the table: $name';
+  }
+
+  @override
+  String projectorImagesOpenError(String name) {
+    return '$name could not be opened. Was the file moved or deleted?';
+  }
+
+  @override
+  String projectorImagesRemoved(String name) {
+    return 'You took $name off the table.';
+  }
+
+  @override
+  String projectorImagesBack(String name) {
+    return 'On the table again: $name';
+  }
+
+  @override
+  String projectorImagesRemoveError(String name) {
+    return '$name could not be taken off the table.';
+  }
+
+  @override
+  String get projectorImagesAdd => 'Add image from the computer';
+
+  @override
+  String get projectorImagesEmpty =>
+      'Add portraits, objects or places to show them on the projector with a click.';
+
+  @override
+  String projectorImagesTileHide(String name) {
+    return 'Take $name off the table';
+  }
+
+  @override
+  String projectorImagesTileShow(String name) {
+    return 'Show $name on the projector';
+  }
+
+  @override
+  String get projectorImagesHide => 'Hide';
+
+  @override
+  String get projectorImagesShow => 'Show';
+
+  @override
+  String get projectorImagesRemoveFromList => 'Remove from the list';
+
+  @override
+  String get encounterRetry => 'Retry';
 }

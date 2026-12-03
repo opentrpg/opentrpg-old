@@ -32,13 +32,14 @@ class _Projector implements ProjectorOutput {
   Future<void> close() async {}
 }
 
-/// A 2×1 PNG.
 final _png = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4nGP4z8DwnwEIGBgYAB3+A/1nBX+lAAAAAElFTkSuQmCC',
 );
 
 void main() {
-  testWidgets('el DM suma una imagen de la compu y la muestra entera en el proyector', (tester) async {
+  testWidgets('the DM adds an image from the computer and shows it whole on the projector', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final projector = _Projector();
@@ -47,7 +48,8 @@ void main() {
         localPreferencesProvider.overrideWithValue(prefs),
         projectorOutputProvider.overrideWithValue(projector),
         localFilePickerProvider.overrideWithValue(
-          ({List<String>? extensions}) async => (path: '/fotos/dragon_rojo.png', name: 'dragon_rojo.png'),
+          ({List<String>? extensions}) async =>
+              (path: '/fotos/dragon_rojo.png', name: 'dragon_rojo.png'),
         ),
         localFileReaderProvider.overrideWithValue((path) async => Uint8List.fromList(_png)),
       ],
@@ -73,12 +75,10 @@ void main() {
       await tester.pump();
     }
 
-    // With the projector off, nothing turns it on.
     await tapImage();
     expect(projector.shown, isEmpty);
     expect(find.byKey(const Key('projector-images-off')), findsOneWidget);
 
-    // On, with a map on the table: the image replaces it whole...
     final container = ProviderScope.containerOf(tester.element(find.byType(ProjectorImagesWindow)));
     final map = TableScene(
       mapId: 'm1',
@@ -97,14 +97,12 @@ void main() {
     expect(scene.aspectRatio, 2);
     expect(scene.fog, isNull);
     expect(scene.view, const Rect.fromLTWH(0, 0, 1, 1));
-    expect(find.text('Quitar'), findsOneWidget);
+    expect(find.text('Hide'), findsOneWidget);
 
-    // ...and a second tap takes it off: the map comes back.
     await tapImage();
     expect(projector.shown.last.mapId, 'm1');
-    expect(find.text('Mostrar'), findsOneWidget);
+    expect(find.text('Show'), findsOneWidget);
 
-    // Remembered on this device for the campaign.
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(app());
     expect(find.text('dragon rojo'), findsOneWidget);

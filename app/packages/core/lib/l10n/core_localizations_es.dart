@@ -1559,6 +1559,165 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get mapsToolsHelp => 'Atajos (?)';
 
   @override
+  String get loreCategoryWorld => 'Mundo';
+
+  @override
+  String get loreCategoryRegion => 'Regiones';
+
+  @override
+  String get loreCategoryPlace => 'Lugares';
+
+  @override
+  String get loreCategoryNpc => 'PNJ';
+
+  @override
+  String get loreCategoryFaction => 'Facciones';
+
+  @override
+  String get loreCategoryEvent => 'Eventos';
+
+  @override
+  String get loreCategoryQuest => 'Misiones';
+
+  @override
+  String get loreCategoryNote => 'Notas';
+
+  @override
+  String get loreCategoryOther => 'Otros';
+
+  @override
+  String get loreTabNew => 'Nueva entrada';
+
+  @override
+  String get loreTabSearch => 'Buscar en el lore';
+
+  @override
+  String get loreTabEmptyDm => 'Aún no hay entradas de lore en esta campaña';
+
+  @override
+  String get loreTabEmptyPlayer => 'El DM aún no ha publicado lore';
+
+  @override
+  String get loreTabNoMatch => 'Ninguna entrada coincide con la búsqueda';
+
+  @override
+  String loreTabIn(String parent) {
+    return 'En $parent';
+  }
+
+  @override
+  String get loreEntryTitle => 'Lore';
+
+  @override
+  String get loreEntryEdit => 'Editar';
+
+  @override
+  String get loreEntryDelete => 'Eliminar';
+
+  @override
+  String get loreEntryDeleteTitle => 'Eliminar entrada';
+
+  @override
+  String loreEntryDeleteMessage(String title) {
+    return '¿Seguro que quieres eliminar \"$title\"? Sus subentradas pasarán al nivel raíz.';
+  }
+
+  @override
+  String get loreEntryDeleteConfirm => 'Eliminar';
+
+  @override
+  String get loreEntryDeleted => 'Entrada eliminada.';
+
+  @override
+  String loreEntryMissing(String slug) {
+    return 'No existe la entrada \"$slug\".';
+  }
+
+  @override
+  String get loreEntryEmpty => 'Esta entrada no tiene contenido.';
+
+  @override
+  String get loreEntryChildren => 'Subentradas';
+
+  @override
+  String get loreEntryGallery => 'Galería';
+
+  @override
+  String get loreEntryFiles => 'Archivos adjuntos';
+
+  @override
+  String get loreEntryClose => 'Cerrar';
+
+  @override
+  String get loreEditorNewTitle => 'Nueva entrada';
+
+  @override
+  String get loreEditorEditTitle => 'Editar entrada';
+
+  @override
+  String get loreEditorDmOnly => 'Solo el DM puede editar el lore.';
+
+  @override
+  String get loreEditorCreated => 'Entrada creada.';
+
+  @override
+  String get loreEditorSaved => 'Entrada guardada.';
+
+  @override
+  String get loreEditorSave => 'Guardar';
+
+  @override
+  String get loreEditorTabEdit => 'Editar';
+
+  @override
+  String get loreEditorTabPreview => 'Vista previa';
+
+  @override
+  String get loreEditorTitleLabel => 'Título';
+
+  @override
+  String get loreEditorTitleRequired => 'Escribe un título.';
+
+  @override
+  String get loreEditorCategory => 'Categoría';
+
+  @override
+  String get loreEditorVisibility => 'Visibilidad';
+
+  @override
+  String get loreEditorParent => 'Entrada padre';
+
+  @override
+  String get loreEditorNoParent => 'Ninguna (raíz)';
+
+  @override
+  String get loreEditorContent => 'Contenido (markdown)';
+
+  @override
+  String get loreEditorContentHelp => 'Enlaza otras entradas con [[slug]].';
+
+  @override
+  String get loreEditorUntitled => 'Sin título';
+
+  @override
+  String get loreEditorImages => 'Imágenes adjuntas';
+
+  @override
+  String get loreEditorCoverHint => 'Toca la estrella de una imagen para usarla como portada.';
+
+  @override
+  String get loreEditorAttach => 'Adjuntar imagen';
+
+  @override
+  String get loreEditorCoverRemove => 'Quitar portada';
+
+  @override
+  String get loreEditorCoverSet => 'Usar como portada';
+
+  @override
+  String get loreEditorImageRemove => 'Quitar imagen';
+
+  @override
   String get adminImportEntry => 'Entrada';
 
   @override

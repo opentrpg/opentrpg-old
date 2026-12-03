@@ -4,10 +4,8 @@ import '../../../core/server/app_session_epoch.dart';
 import 'lore_repository.dart';
 import 'models.dart';
 
-/// Errors are shown with a retry button instead of being retried silently.
 Duration? _noRetry(int retryCount, Object error) => null;
 
-/// The lore tree of one campaign. Mutations rethrow errors for the UI.
 class LoreController extends AsyncNotifier<List<LoreSummary>> {
   LoreController(this.campaignId);
 
@@ -25,7 +23,6 @@ class LoreController extends AsyncNotifier<List<LoreSummary>> {
     state = await AsyncValue.guard(() => _repository.list(campaignId));
   }
 
-  /// Creates an entry and, if given, attaches the uploaded files [attachFileIds].
   Future<LoreEntry> create(LoreDraft draft, {List<String> attachFileIds = const []}) async {
     final created = await _repository.create(campaignId, draft);
     for (final fileId in attachFileIds) {
@@ -35,7 +32,6 @@ class LoreController extends AsyncNotifier<List<LoreSummary>> {
     return created;
   }
 
-  /// Saves an edit, then attaches [addFileIds] and removes [removeAttachmentIds].
   Future<void> save(
     String id,
     LoreDraft draft, {
@@ -62,7 +58,6 @@ class LoreController extends AsyncNotifier<List<LoreSummary>> {
 final loreControllerProvider = AsyncNotifierProvider.autoDispose
     .family<LoreController, List<LoreSummary>, String>(LoreController.new, retry: _noRetry);
 
-/// One entry with its content and attachments.
 class LoreEntryController extends AsyncNotifier<LoreEntry> {
   LoreEntryController(this.id);
 

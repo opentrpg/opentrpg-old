@@ -22,7 +22,4 @@ packages/core/lib/features/items/ui/shop_dialogs.dart
 packages/core/lib/features/items/ui/shop_page.dart
 packages/core/lib/features/items/ui/shops_tab.dart
 packages/core/lib/features/items/ui/transactions_page.dart
-packages/core/lib/features/lore/ui/lore_editor_page.dart
-packages/core/lib/features/lore/ui/lore_entry_page.dart
-packages/core/lib/features/lore/ui/lore_tab.dart
 ../desktop/lib/projector/projector_app.dart

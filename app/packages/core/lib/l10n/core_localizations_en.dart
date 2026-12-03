@@ -1556,6 +1556,165 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get mapsToolsHelp => 'Shortcuts (?)';
 
   @override
+  String get loreCategoryWorld => 'World';
+
+  @override
+  String get loreCategoryRegion => 'Regions';
+
+  @override
+  String get loreCategoryPlace => 'Places';
+
+  @override
+  String get loreCategoryNpc => 'NPCs';
+
+  @override
+  String get loreCategoryFaction => 'Factions';
+
+  @override
+  String get loreCategoryEvent => 'Events';
+
+  @override
+  String get loreCategoryQuest => 'Quests';
+
+  @override
+  String get loreCategoryNote => 'Notes';
+
+  @override
+  String get loreCategoryOther => 'Other';
+
+  @override
+  String get loreTabNew => 'New entry';
+
+  @override
+  String get loreTabSearch => 'Search the lore';
+
+  @override
+  String get loreTabEmptyDm => 'There are no lore entries in this campaign yet';
+
+  @override
+  String get loreTabEmptyPlayer => 'The DM has not published any lore yet';
+
+  @override
+  String get loreTabNoMatch => 'No entry matches the search';
+
+  @override
+  String loreTabIn(String parent) {
+    return 'In $parent';
+  }
+
+  @override
+  String get loreEntryTitle => 'Lore';
+
+  @override
+  String get loreEntryEdit => 'Edit';
+
+  @override
+  String get loreEntryDelete => 'Delete';
+
+  @override
+  String get loreEntryDeleteTitle => 'Delete entry';
+
+  @override
+  String loreEntryDeleteMessage(String title) {
+    return 'Are you sure you want to delete \"$title\"? Its sub-entries will move to the root level.';
+  }
+
+  @override
+  String get loreEntryDeleteConfirm => 'Delete';
+
+  @override
+  String get loreEntryDeleted => 'Entry deleted.';
+
+  @override
+  String loreEntryMissing(String slug) {
+    return 'There is no entry \"$slug\".';
+  }
+
+  @override
+  String get loreEntryEmpty => 'This entry has no content.';
+
+  @override
+  String get loreEntryChildren => 'Sub-entries';
+
+  @override
+  String get loreEntryGallery => 'Gallery';
+
+  @override
+  String get loreEntryFiles => 'Attached files';
+
+  @override
+  String get loreEntryClose => 'Close';
+
+  @override
+  String get loreEditorNewTitle => 'New entry';
+
+  @override
+  String get loreEditorEditTitle => 'Edit entry';
+
+  @override
+  String get loreEditorDmOnly => 'Only the DM can edit the lore.';
+
+  @override
+  String get loreEditorCreated => 'Entry created.';
+
+  @override
+  String get loreEditorSaved => 'Entry saved.';
+
+  @override
+  String get loreEditorSave => 'Save';
+
+  @override
+  String get loreEditorTabEdit => 'Edit';
+
+  @override
+  String get loreEditorTabPreview => 'Preview';
+
+  @override
+  String get loreEditorTitleLabel => 'Title';
+
+  @override
+  String get loreEditorTitleRequired => 'Enter a title.';
+
+  @override
+  String get loreEditorCategory => 'Category';
+
+  @override
+  String get loreEditorVisibility => 'Visibility';
+
+  @override
+  String get loreEditorParent => 'Parent entry';
+
+  @override
+  String get loreEditorNoParent => 'None (root)';
+
+  @override
+  String get loreEditorContent => 'Content (markdown)';
+
+  @override
+  String get loreEditorContentHelp => 'Link other entries with [[slug]].';
+
+  @override
+  String get loreEditorUntitled => 'Untitled';
+
+  @override
+  String get loreEditorImages => 'Attached images';
+
+  @override
+  String get loreEditorCoverHint => 'Tap the star on an image to use it as the cover.';
+
+  @override
+  String get loreEditorAttach => 'Attach image';
+
+  @override
+  String get loreEditorCoverRemove => 'Remove cover';
+
+  @override
+  String get loreEditorCoverSet => 'Use as cover';
+
+  @override
+  String get loreEditorImageRemove => 'Remove image';
+
+  @override
   String get adminImportEntry => 'Entry';
 
   @override

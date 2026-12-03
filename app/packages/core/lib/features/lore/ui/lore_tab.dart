@@ -7,13 +7,11 @@ import '../../../core/router/app_router.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/offline_widgets.dart';
+import '../../../l10n/core_l10n.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../data/lore_controllers.dart';
 import '../data/models.dart';
 
-/// "Lore" tab of a campaign: the entries grouped by category, with a local
-/// search. DMs also see the hidden entries (marked "Solo DM") and can create
-/// new ones.
 class LoreTab extends ConsumerStatefulWidget {
   const LoreTab({super.key, required this.campaign});
 
@@ -39,7 +37,7 @@ class _LoreTabState extends ConsumerState<LoreTab> {
               fabKey: const Key('lore-new'),
               onPressed: () => context.push(AppRoutes.loreNew(campaign.id)),
               icon: const Icon(Icons.post_add_outlined),
-              label: const Text('Nueva entrada'),
+              label: Text(context.l10n.loreTabNew),
             )
           : null,
       body: lore.when(
@@ -62,10 +60,10 @@ class _LoreTabState extends ConsumerState<LoreTab> {
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                   child: TextField(
                     key: const Key('lore-search'),
-                    decoration: const InputDecoration(
-                      prefixIcon: Icon(Icons.search),
-                      hintText: 'Buscar en el lore',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(Icons.search),
+                      hintText: context.l10n.loreTabSearch,
+                      border: const OutlineInputBorder(),
                       isDense: true,
                     ),
                     onChanged: (value) => setState(() => _query = value),
@@ -77,10 +75,8 @@ class _LoreTabState extends ConsumerState<LoreTab> {
                     child: Center(
                       child: Text(
                         entries.isEmpty
-                            ? (isDm
-                                  ? 'Aún no hay entradas de lore en esta campaña'
-                                  : 'El DM aún no ha publicado lore')
-                            : 'Ninguna entrada coincide con la búsqueda',
+                            ? (isDm ? context.l10n.loreTabEmptyDm : context.l10n.loreTabEmptyPlayer)
+                            : context.l10n.loreTabNoMatch,
                         key: const Key('lore-empty'),
                         textAlign: TextAlign.center,
                       ),
@@ -90,7 +86,7 @@ class _LoreTabState extends ConsumerState<LoreTab> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
                     child: Text(
-                      group.key.label,
+                      group.key.labelIn(context.l10n),
                       key: Key('lore-group-${group.key.apiValue}'),
                       style: Theme.of(context).textTheme.titleSmall
                           ?.copyWith(color: Theme.of(context).colorScheme.primary),
@@ -131,7 +127,6 @@ class _LoreTile extends StatelessWidget {
   final String? parentTitle;
   final bool showDmBadge;
 
-  /// Shown in the detail pane beside the list.
   final bool selected;
   final VoidCallback onTap;
 
@@ -147,7 +142,7 @@ class _LoreTile extends StatelessWidget {
               child: AuthenticatedImage(url: cover, width: 48, height: 48, compact: true),
             ),
       title: Text(entry.title),
-      subtitle: parentTitle == null ? null : Text('En $parentTitle'),
+      subtitle: parentTitle == null ? null : Text(context.l10n.loreTabIn(parentTitle!)),
       trailing: showDmBadge ? DmOnlyBadge(key: Key('lore-dm-badge-${entry.id}')) : null,
       selected: selected,
       onTap: onTap,

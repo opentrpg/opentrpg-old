@@ -28,12 +28,6 @@ comments app/packages/core/lib/features/items/ui/shop_dialogs.dart
 comments app/packages/core/lib/features/items/ui/shop_page.dart
 comments app/packages/core/lib/features/items/ui/shops_tab.dart
 comments app/packages/core/lib/features/items/ui/transactions_page.dart
-comments app/packages/core/lib/features/lore/data/lore_controllers.dart
-comments app/packages/core/lib/features/lore/data/lore_repository.dart
-comments app/packages/core/lib/features/lore/data/models.dart
-comments app/packages/core/lib/features/lore/ui/lore_editor_page.dart
-comments app/packages/core/lib/features/lore/ui/lore_entry_page.dart
-comments app/packages/core/lib/features/lore/ui/lore_tab.dart
 comments app/test/adaptive_layout_test.dart
 comments app/test/app_icon_test.dart
 comments app/test/app_message_test.dart
@@ -111,9 +105,6 @@ length app/packages/core/lib/features/items/ui/item_search_list.dart
 length app/packages/core/lib/features/items/ui/shop_catalog_page.dart
 length app/packages/core/lib/features/items/ui/shop_dialogs.dart
 length app/packages/core/lib/features/items/ui/shop_page.dart
-length app/packages/core/lib/features/lore/data/models.dart
-length app/packages/core/lib/features/lore/ui/lore_editor_page.dart
-length app/packages/core/lib/features/lore/ui/lore_entry_page.dart
 length app/test/appearance_test.dart
 length app/test/combat_layout_test.dart
 length app/test/combat_resin_test.dart

@@ -883,6 +883,78 @@
   "mapsToolsUndoTooltip": "Undo (Ctrl+Z)",
   "mapsToolsUndo": "Undo",
   "mapsToolsHelp": "Shortcuts (?)",
+  "loreCategoryWorld": "World",
+  "loreCategoryRegion": "Regions",
+  "loreCategoryPlace": "Places",
+  "loreCategoryNpc": "NPCs",
+  "loreCategoryFaction": "Factions",
+  "loreCategoryEvent": "Events",
+  "loreCategoryQuest": "Quests",
+  "loreCategoryNote": "Notes",
+  "loreCategoryOther": "Other",
+  "loreTabNew": "New entry",
+  "loreTabSearch": "Search the lore",
+  "loreTabEmptyDm": "There are no lore entries in this campaign yet",
+  "loreTabEmptyPlayer": "The DM has not published any lore yet",
+  "loreTabNoMatch": "No entry matches the search",
+  "loreTabIn": "In {parent}",
+  "@loreTabIn": {
+    "placeholders": {
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "loreEntryTitle": "Lore",
+  "loreEntryEdit": "Edit",
+  "loreEntryDelete": "Delete",
+  "loreEntryDeleteTitle": "Delete entry",
+  "loreEntryDeleteMessage": "Are you sure you want to delete \"{title}\"? Its sub-entries will move to the root level.",
+  "@loreEntryDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "loreEntryDeleteConfirm": "Delete",
+  "loreEntryDeleted": "Entry deleted.",
+  "loreEntryMissing": "There is no entry \"{slug}\".",
+  "@loreEntryMissing": {
+    "placeholders": {
+      "slug": {
+        "type": "String"
+      }
+    }
+  },
+  "loreEntryEmpty": "This entry has no content.",
+  "loreEntryChildren": "Sub-entries",
+  "loreEntryGallery": "Gallery",
+  "loreEntryFiles": "Attached files",
+  "loreEntryClose": "Close",
+  "loreEditorNewTitle": "New entry",
+  "loreEditorEditTitle": "Edit entry",
+  "loreEditorDmOnly": "Only the DM can edit the lore.",
+  "loreEditorCreated": "Entry created.",
+  "loreEditorSaved": "Entry saved.",
+  "loreEditorSave": "Save",
+  "loreEditorTabEdit": "Edit",
+  "loreEditorTabPreview": "Preview",
+  "loreEditorTitleLabel": "Title",
+  "loreEditorTitleRequired": "Enter a title.",
+  "loreEditorCategory": "Category",
+  "loreEditorVisibility": "Visibility",
+  "loreEditorParent": "Parent entry",
+  "loreEditorNoParent": "None (root)",
+  "loreEditorContent": "Content (markdown)",
+  "loreEditorContentHelp": "Link other entries with [[slug]].",
+  "loreEditorUntitled": "Untitled",
+  "loreEditorImages": "Attached images",
+  "loreEditorCoverHint": "Tap the star on an image to use it as the cover.",
+  "loreEditorAttach": "Attach image",
+  "loreEditorCoverRemove": "Remove cover",
+  "loreEditorCoverSet": "Use as cover",
+  "loreEditorImageRemove": "Remove image",
   "adminImportEntry": "Entry",
   "adminImportEntryNumber": "Entry {number}",
   "@adminImportEntryNumber": {

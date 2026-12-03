@@ -4,7 +4,6 @@ import '../../../core/cache/cached_result.dart';
 import '../../../core/network/api_client.dart';
 import 'models.dart';
 
-/// Lore endpoints: `/campaigns/{id}/lore` and `/lore/{id}`.
 class LoreRepository {
   LoreRepository(this._client);
 
@@ -12,13 +11,11 @@ class LoreRepository {
 
   static const _api = '/api/v1';
 
-  /// The flat tree of the campaign (players only receive the `Players` entries).
   Future<List<LoreSummary>> list(String campaignId) async => (await _client.getCached(
     '$_api/campaigns/$campaignId/lore',
     parse: parseList(LoreSummary.fromJson),
   )).data;
 
-  /// Root of everything cached for the lore entry [id].
   static String entryPath(String id) => '$_api/lore/$id';
 
   Future<LoreEntry> create(String campaignId, LoreDraft draft) async {

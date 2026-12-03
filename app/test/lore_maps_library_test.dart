@@ -181,8 +181,8 @@ void main() {
         expect(find.byKey(const Key('lore-new')), findsNothing);
         // Grouped by category, with Spanish labels.
         expect(find.byKey(const Key('lore-group-Region')), findsOneWidget);
-        expect(find.text('Regiones'), findsOneWidget);
-        expect(find.text('PNJ'), findsOneWidget);
+        expect(find.text('Regions'), findsOneWidget);
+        expect(find.text('NPCs'), findsOneWidget);
       },
     );
 
@@ -240,7 +240,7 @@ void main() {
     testWidgets('sin entradas el jugador ve un aviso', (tester) async {
       await _pumpApp(tester, location: '/campaigns/c1');
       await openGeneralSection(tester, 'lore');
-      expect(find.text('El DM aún no ha publicado lore'), findsOneWidget);
+      expect(find.text('The DM has not published any lore yet'), findsOneWidget);
     });
 
     test('groupLore agrupa por categoría en orden y respeta sortOrder', () {
@@ -325,7 +325,7 @@ void main() {
       );
       await tester.tapOnText(find.textRange.ofSubstring('nadie-conocido'));
       await tester.pumpAndSettle();
-      expect(find.text('No existe la entrada "nadie-conocido".'), findsOneWidget);
+      expect(find.text('There is no entry "nadie-conocido".'), findsOneWidget);
     });
   });
 
@@ -374,13 +374,13 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('lore-save')));
       await tester.pumpAndSettle();
-      expect(find.text('Escribe un título.'), findsOneWidget);
+      expect(find.text('Enter a title.'), findsOneWidget);
       expect(repository.created, isEmpty);
     });
 
     testWidgets('un jugador no puede abrir el editor', (tester) async {
       await _pumpApp(tester, location: '/campaigns/c1/lore/new');
-      expect(find.text('Solo el DM puede editar el lore.'), findsOneWidget);
+      expect(find.text('Only the DM can edit the lore.'), findsOneWidget);
       expect(find.byKey(const Key('lore-save')), findsNothing);
     });
   });

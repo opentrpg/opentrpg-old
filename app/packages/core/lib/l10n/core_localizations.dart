@@ -2679,6 +2679,312 @@ abstract class CoreLocalizations {
   /// **'Shortcuts (?)'**
   String get mapsToolsHelp;
 
+  /// No description provided for @loreCategoryWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get loreCategoryWorld;
+
+  /// No description provided for @loreCategoryRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions'**
+  String get loreCategoryRegion;
+
+  /// No description provided for @loreCategoryPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get loreCategoryPlace;
+
+  /// No description provided for @loreCategoryNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'NPCs'**
+  String get loreCategoryNpc;
+
+  /// No description provided for @loreCategoryFaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Factions'**
+  String get loreCategoryFaction;
+
+  /// No description provided for @loreCategoryEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get loreCategoryEvent;
+
+  /// No description provided for @loreCategoryQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests'**
+  String get loreCategoryQuest;
+
+  /// No description provided for @loreCategoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get loreCategoryNote;
+
+  /// No description provided for @loreCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get loreCategoryOther;
+
+  /// No description provided for @loreTabNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New entry'**
+  String get loreTabNew;
+
+  /// No description provided for @loreTabSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the lore'**
+  String get loreTabSearch;
+
+  /// No description provided for @loreTabEmptyDm.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no lore entries in this campaign yet'**
+  String get loreTabEmptyDm;
+
+  /// No description provided for @loreTabEmptyPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM has not published any lore yet'**
+  String get loreTabEmptyPlayer;
+
+  /// No description provided for @loreTabNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry matches the search'**
+  String get loreTabNoMatch;
+
+  /// No description provided for @loreTabIn.
+  ///
+  /// In en, this message translates to:
+  /// **'In {parent}'**
+  String loreTabIn(String parent);
+
+  /// No description provided for @loreEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lore'**
+  String get loreEntryTitle;
+
+  /// No description provided for @loreEntryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get loreEntryEdit;
+
+  /// No description provided for @loreEntryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get loreEntryDelete;
+
+  /// No description provided for @loreEntryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete entry'**
+  String get loreEntryDeleteTitle;
+
+  /// No description provided for @loreEntryDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{title}\"? Its sub-entries will move to the root level.'**
+  String loreEntryDeleteMessage(String title);
+
+  /// No description provided for @loreEntryDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get loreEntryDeleteConfirm;
+
+  /// No description provided for @loreEntryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted.'**
+  String get loreEntryDeleted;
+
+  /// No description provided for @loreEntryMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no entry \"{slug}\".'**
+  String loreEntryMissing(String slug);
+
+  /// No description provided for @loreEntryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry has no content.'**
+  String get loreEntryEmpty;
+
+  /// No description provided for @loreEntryChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-entries'**
+  String get loreEntryChildren;
+
+  /// No description provided for @loreEntryGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get loreEntryGallery;
+
+  /// No description provided for @loreEntryFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached files'**
+  String get loreEntryFiles;
+
+  /// No description provided for @loreEntryClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get loreEntryClose;
+
+  /// No description provided for @loreEditorNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New entry'**
+  String get loreEditorNewTitle;
+
+  /// No description provided for @loreEditorEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get loreEditorEditTitle;
+
+  /// No description provided for @loreEditorDmOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the DM can edit the lore.'**
+  String get loreEditorDmOnly;
+
+  /// No description provided for @loreEditorCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry created.'**
+  String get loreEditorCreated;
+
+  /// No description provided for @loreEditorSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry saved.'**
+  String get loreEditorSaved;
+
+  /// No description provided for @loreEditorSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get loreEditorSave;
+
+  /// No description provided for @loreEditorTabEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get loreEditorTabEdit;
+
+  /// No description provided for @loreEditorTabPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get loreEditorTabPreview;
+
+  /// No description provided for @loreEditorTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get loreEditorTitleLabel;
+
+  /// No description provided for @loreEditorTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title.'**
+  String get loreEditorTitleRequired;
+
+  /// No description provided for @loreEditorCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get loreEditorCategory;
+
+  /// No description provided for @loreEditorVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Visibility'**
+  String get loreEditorVisibility;
+
+  /// No description provided for @loreEditorParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent entry'**
+  String get loreEditorParent;
+
+  /// No description provided for @loreEditorNoParent.
+  ///
+  /// In en, this message translates to:
+  /// **'None (root)'**
+  String get loreEditorNoParent;
+
+  /// No description provided for @loreEditorContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content (markdown)'**
+  String get loreEditorContent;
+
+  /// No description provided for @loreEditorContentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Link other entries with [[slug]].'**
+  String get loreEditorContentHelp;
+
+  /// No description provided for @loreEditorUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled'**
+  String get loreEditorUntitled;
+
+  /// No description provided for @loreEditorImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached images'**
+  String get loreEditorImages;
+
+  /// No description provided for @loreEditorCoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the star on an image to use it as the cover.'**
+  String get loreEditorCoverHint;
+
+  /// No description provided for @loreEditorAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach image'**
+  String get loreEditorAttach;
+
+  /// No description provided for @loreEditorCoverRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove cover'**
+  String get loreEditorCoverRemove;
+
+  /// No description provided for @loreEditorCoverSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as cover'**
+  String get loreEditorCoverSet;
+
+  /// No description provided for @loreEditorImageRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove image'**
+  String get loreEditorImageRemove;
+
   /// No description provided for @adminImportEntry.
   ///
   /// In en, this message translates to:

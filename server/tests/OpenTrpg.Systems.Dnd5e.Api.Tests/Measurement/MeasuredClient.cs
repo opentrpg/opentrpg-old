@@ -20,6 +20,8 @@ public sealed partial class MeasuredClient(MeasurementApiFactory factory, string
 
     public required Guid CampaignId { get; init; }
 
+    public required Guid UserId { get; init; }
+
     public Guid? CharacterId { get; init; }
 
     public required IReadOnlySet<Resource> Screen { get; init; }
@@ -58,11 +60,11 @@ public sealed partial class MeasuredClient(MeasurementApiFactory factory, string
     public Task LoadAsync() =>
         Task.WhenAll(RefetchPolicy.FullRefresh.Append(new Invalidation(Resource.Activity)).Where(Applies).Select(i => Schedule(i, Initial)));
 
-    public bool IsIdle(double now, double quiet)
+    public bool HasSettled(long? expectedSeq)
     {
         lock (_work)
         {
-            return _work.All(t => t.IsCompleted) && now - _lastEventAt >= quiet;
+            return (expectedSeq is null || _hub is null || LastSeq >= expectedSeq) && _work.All(t => t.IsCompleted);
         }
     }
 
@@ -94,7 +96,6 @@ public sealed partial class MeasuredClient(MeasurementApiFactory factory, string
         }
 
         var gap = e.Type == HubEvent.SyncGap || (e.Prev is { } prev && LastSeq is { } previous && prev != previous);
-        LastSeq = e.Seq;
         var invalidations = gap
             ? [.. RefetchPolicy.Invalidated(mode, e), .. RefetchPolicy.FullRefresh]
             : mode == MeasurementMode.Delta && e is { Type: CampaignEventTypes.CharacterUpdated, CharacterId: { } id, Delta: { } delta }
@@ -111,6 +112,7 @@ public sealed partial class MeasuredClient(MeasurementApiFactory factory, string
         lock (_work)
         {
             _work.Add(done);
+            LastSeq = e.Seq;
         }
     }
 

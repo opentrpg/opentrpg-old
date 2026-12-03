@@ -76,6 +76,10 @@ Integration tests of `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests`. Large test
   (party, pending rest and change requests, stash, shops, own sessions) and fetches the activity list on
   `activity.logged`. Invalidations in the same 16 ms frame share one request, a newer response wins over an older one.
   Duplicates by `seq` are dropped; a `prev` hole or `sync.gap` runs the full refresh.
+- Each scripted action ends when every connected client holds the newest `seq` the server's `CampaignEventLog` logged
+  for its user and the fetches those events started have finished (`MeasurementTable.IdleAsync`). No quiet-time window:
+  a slow machine only makes the wait longer, never cuts an action short. A disconnected client only waits for its own
+  fetches; it gets the missed events by replay when it rejoins.
 - Modes: `Refetch` is the policy before list lines (every character event reloads the whole character list) and stays
   as the baseline; `LineRefetch` is the app's current policy (`CharacterListEntries`): an event about one character
   fetches that character's list line (`GET /campaigns/{id}/characters/{characterId}`) and patches the held list, and

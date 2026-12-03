@@ -11,10 +11,6 @@ mixin FakeCombatTrackingOps on FakeCharactersBase {
   final List<({String id, int amount})> resourceRestores = [];
   final List<Map<String, int>> shortRests = [];
   int longRests = 0;
-  final List<({String action, Map<String, dynamic> body})> classActions = [];
-  final List<int> smites = [];
-
-  String? smiteDice;
 
   @override
   Future<CharacterDetail> patchCombat(String id, CombatPatch patch) async {
@@ -127,26 +123,5 @@ mixin FakeCombatTrackingOps on FakeCharactersBase {
     failIfConfigured();
     longRests++;
     return get(id);
-  }
-
-  @override
-  Future<CharacterDetail> classAction(
-    String id,
-    String action, [
-    Map<String, dynamic> body = const {},
-  ]) async {
-    failIfConfigured();
-    classActions.add((action: action, body: body));
-    return get(id);
-  }
-
-  @override
-  Future<DivineSmiteResult> divineSmite(String id, int slotLevel) async {
-    failIfConfigured();
-    smites.add(slotLevel);
-    return DivineSmiteResult(
-      character: await get(id),
-      damageDice: smiteDice ?? '${slotLevel + 1}d8',
-    );
   }
 }

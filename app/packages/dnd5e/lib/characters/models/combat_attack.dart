@@ -102,18 +102,6 @@ class QuickConsumable {
   final int? charges;
 }
 
-class ClassPanel {
-  const ClassPanel({required this.classIndex, this.level = 1, this.data = const {}});
-  factory ClassPanel.fromJson(Map<String, dynamic> json) => ClassPanel(
-    classIndex: jsonStr(json['classIndex']),
-    level: jsonInt(json['level']) ?? 1,
-    data: jsonMap(json['data']) ?? const {},
-  );
-  final String classIndex;
-  final int level;
-  final Map<String, dynamic> data;
-}
-
 class OnceSinceLongRest {
   const OnceSinceLongRest({required this.key, required this.name, this.used = false});
   factory OnceSinceLongRest.fromJson(Map<String, dynamic> json) => OnceSinceLongRest(

@@ -4701,36 +4701,6 @@ abstract class Dnd5eLocalizations {
   /// **'Add another item'**
   String get wizardEquipmentAddAnother;
 
-  /// No description provided for @bardInspire.
-  ///
-  /// In en, this message translates to:
-  /// **'Inspire (1{die})'**
-  String bardInspire(String die);
-
-  /// No description provided for @bardInspired.
-  ///
-  /// In en, this message translates to:
-  /// **'Bardic Inspiration granted: 1{die}.'**
-  String bardInspired(String die);
-
-  /// No description provided for @bardInspirationDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A creature that can hear you gains a {die} die to add to an ability check, attack roll or saving throw in the next 10 minutes.'**
-  String bardInspirationDescription(String die);
-
-  /// No description provided for @bardInspirationDie.
-  ///
-  /// In en, this message translates to:
-  /// **'Die: {die}'**
-  String bardInspirationDie(String die);
-
-  /// No description provided for @bardSongOfRest.
-  ///
-  /// In en, this message translates to:
-  /// **'Extra healing: 1{die}. During a short rest, those who spend Hit Dice regain 1{die} more HP.'**
-  String bardSongOfRest(String die);
-
   /// No description provided for @criticalDamageRollCriticalLabel.
   ///
   /// In en, this message translates to:
@@ -4754,114 +4724,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Critical hit: the dice are doubled'**
   String get criticalDamageRollTooltip;
-
-  /// No description provided for @rangerExtraAttack.
-  ///
-  /// In en, this message translates to:
-  /// **'Two attacks per Attack action.'**
-  String get rangerExtraAttack;
-
-  /// No description provided for @rangerFeatureCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} ({count})'**
-  String rangerFeatureCount(String name, int count);
-
-  /// No description provided for @rangerFavoredEnemy.
-  ///
-  /// In en, this message translates to:
-  /// **'Advantage on Wisdom (Survival) checks to track them and on Intelligence checks to recall information about them.'**
-  String get rangerFavoredEnemy;
-
-  /// No description provided for @rangerNaturalExplorer.
-  ///
-  /// In en, this message translates to:
-  /// **'In your favored terrain, difficult terrain does not slow you down and you do not get lost except by magic.'**
-  String get rangerNaturalExplorer;
-
-  /// No description provided for @huntersMarkTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Hunter\'s Mark'**
-  String get huntersMarkTitle;
-
-  /// No description provided for @huntersMarkDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'+1d6 damage to the marked creature and advantage to track it. Requires concentration; the slot is spent in \"Spells\".'**
-  String get huntersMarkDescription;
-
-  /// No description provided for @huntersMarkConcentrating.
-  ///
-  /// In en, this message translates to:
-  /// **'Concentration: Hunter\'s Mark.'**
-  String get huntersMarkConcentrating;
-
-  /// No description provided for @huntersMarkButtonActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Hunter\'s Mark (active)'**
-  String get huntersMarkButtonActive;
-
-  /// No description provided for @huntersMarkButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark'**
-  String get huntersMarkButton;
-
-  /// No description provided for @huntersMarkLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Hunter\'s Mark: gained at level 2 (spellcasting).'**
-  String get huntersMarkLocked;
-
-  /// No description provided for @rogueSneakAttackDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Once per turn, with a finesse or ranged weapon, if you have advantage or an ally is within 5 feet of the target (and you have no disadvantage).'**
-  String get rogueSneakAttackDescription;
-
-  /// No description provided for @rogueSneakAttackLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Sneak Attack'**
-  String get rogueSneakAttackLabel;
-
-  /// No description provided for @rogueCunningAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Dash, Disengage or Hide as a bonus action.'**
-  String get rogueCunningAction;
-
-  /// No description provided for @rogueUncannyDodge.
-  ///
-  /// In en, this message translates to:
-  /// **'With your reaction, halve the damage of an attack you can see.'**
-  String get rogueUncannyDodge;
-
-  /// No description provided for @rogueEvasion.
-  ///
-  /// In en, this message translates to:
-  /// **'Dexterity saving throw succeeded: no damage; failed: half.'**
-  String get rogueEvasion;
-
-  /// No description provided for @warlockInvocationsKnown.
-  ///
-  /// In en, this message translates to:
-  /// **'Known: {known}'**
-  String warlockInvocationsKnown(int known);
-
-  /// No description provided for @warlockInvocationsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'See your invocations in the Features tab.'**
-  String get warlockInvocationsHint;
-
-  /// No description provided for @warlockMysticArcanum.
-  ///
-  /// In en, this message translates to:
-  /// **'A level {levels} spell once per long rest each.'**
-  String warlockMysticArcanum(String levels);
 
   /// No description provided for @layOnHandsTargetTitle.
   ///
@@ -4887,30 +4749,6 @@ abstract class Dnd5eLocalizations {
   /// **'Heal'**
   String get layOnHandsTargetConfirm;
 
-  /// No description provided for @sorcererPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Sorcery Points'**
-  String get sorcererPoints;
-
-  /// No description provided for @sorcererPointsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Points'**
-  String get sorcererPointsLabel;
-
-  /// No description provided for @sorcererPointsMetamagic.
-  ///
-  /// In en, this message translates to:
-  /// **'For Metamagic and Flexible Casting; spent and recovered in \"Resources\".'**
-  String get sorcererPointsMetamagic;
-
-  /// No description provided for @sorcererPointsFlexible.
-  ///
-  /// In en, this message translates to:
-  /// **'For Flexible Casting; spent and recovered in \"Resources\".'**
-  String get sorcererPointsFlexible;
-
   /// No description provided for @sorcererSubclassTables.
   ///
   /// In en, this message translates to:
@@ -4923,161 +4761,11 @@ abstract class Dnd5eLocalizations {
   /// **'Look up the result of a roll.'**
   String get sorcererSubclassTablesHint;
 
-  /// No description provided for @flexibleCastingSlotConverted.
-  ///
-  /// In en, this message translates to:
-  /// **'{level, plural, =1{Level 1 slot converted into 1 point.} other{Level {level} slot converted into {level} points.}}'**
-  String flexibleCastingSlotConverted(int level);
-
-  /// No description provided for @flexibleCastingPointsConverted.
-  ///
-  /// In en, this message translates to:
-  /// **'{cost} points converted into a level {level} slot.'**
-  String flexibleCastingPointsConverted(int cost, int level);
-
-  /// No description provided for @flexibleCastingDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Only recovers spent slots, up to level 5.'**
-  String get flexibleCastingDescription;
-
-  /// No description provided for @flexibleCastingSlotToPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Slot → points'**
-  String get flexibleCastingSlotToPoints;
-
-  /// No description provided for @flexibleCastingNoSlots.
-  ///
-  /// In en, this message translates to:
-  /// **'You have no slots available.'**
-  String get flexibleCastingNoSlots;
-
-  /// No description provided for @flexibleCastingSlotChip.
-  ///
-  /// In en, this message translates to:
-  /// **'Level {level} → +{level}'**
-  String flexibleCastingSlotChip(int level);
-
-  /// No description provided for @flexibleCastingPointsToSlot.
-  ///
-  /// In en, this message translates to:
-  /// **'Points → slot'**
-  String get flexibleCastingPointsToSlot;
-
-  /// No description provided for @flexibleCastingPointsChip.
-  ///
-  /// In en, this message translates to:
-  /// **'{cost} → level {level}'**
-  String flexibleCastingPointsChip(int cost, int level);
-
-  /// No description provided for @combatPanelUses.
-  ///
-  /// In en, this message translates to:
-  /// **'Uses'**
-  String get combatPanelUses;
-
-  /// No description provided for @combatPanelNotEnoughUses.
-  ///
-  /// In en, this message translates to:
-  /// **'Not enough uses of {name} left.'**
-  String combatPanelNotEnoughUses(String name);
-
-  /// No description provided for @combatPanelResourceLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'{label}: gained at level {level}.'**
-  String combatPanelResourceLocked(String label, int level);
-
-  /// No description provided for @combatPanelResourceUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'{label}: Resource unavailable'**
-  String combatPanelResourceUnavailable(String label);
-
-  /// No description provided for @spellbookTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Spellbook'**
-  String get spellbookTitle;
-
-  /// No description provided for @spellbookPrepared.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepared: {count}'**
-  String spellbookPrepared(int count);
-
-  /// No description provided for @spellbookPreparedOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepared: {count} / {max}'**
-  String spellbookPreparedOf(int count, int max);
-
-  /// No description provided for @spellbookEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'The book is empty.'**
-  String get spellbookEmpty;
-
-  /// No description provided for @spellbookPreparedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepared'**
-  String get spellbookPreparedLabel;
-
-  /// No description provided for @spellbookNotPreparedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Not prepared'**
-  String get spellbookNotPreparedLabel;
-
   /// No description provided for @spellbookCantrip.
   ///
   /// In en, this message translates to:
   /// **'Cantrip'**
   String get spellbookCantrip;
-
-  /// No description provided for @spellbookLevel.
-  ///
-  /// In en, this message translates to:
-  /// **'Level {level}'**
-  String spellbookLevel(int level);
-
-  /// No description provided for @arcaneRecoveryApplied.
-  ///
-  /// In en, this message translates to:
-  /// **'Arcane Recovery applied.'**
-  String get arcaneRecoveryApplied;
-
-  /// No description provided for @arcaneRecoveryUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Used'**
-  String get arcaneRecoveryUsed;
-
-  /// No description provided for @arcaneRecoveryPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'1/day'**
-  String get arcaneRecoveryPerDay;
-
-  /// No description provided for @arcaneRecoveryDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'After a short rest, recover spell slots whose combined level is at most {budget} (none of 6th level or higher).'**
-  String arcaneRecoveryDescription(int budget);
-
-  /// No description provided for @arcaneRecoveryButtonUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Arcane Recovery (used)'**
-  String get arcaneRecoveryButtonUsed;
-
-  /// No description provided for @arcaneRecoveryButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Recover'**
-  String get arcaneRecoveryButton;
 
   /// No description provided for @arcaneRecoveryTitle.
   ///
@@ -9585,59 +9273,11 @@ abstract class Dnd5eLocalizations {
   /// **'Summoning'**
   String get spellCategorySummoning;
 
-  /// No description provided for @characterActivityRage.
-  ///
-  /// In en, this message translates to:
-  /// **'Rage'**
-  String get characterActivityRage;
-
-  /// No description provided for @characterActivityLayOnHands.
-  ///
-  /// In en, this message translates to:
-  /// **'Lay on Hands'**
-  String get characterActivityLayOnHands;
-
-  /// No description provided for @characterActivityArcaneRecovery.
-  ///
-  /// In en, this message translates to:
-  /// **'Arcane Recovery'**
-  String get characterActivityArcaneRecovery;
-
-  /// No description provided for @characterActivityNaturalRecovery.
-  ///
-  /// In en, this message translates to:
-  /// **'Natural Recovery'**
-  String get characterActivityNaturalRecovery;
-
   /// No description provided for @characterActivityResourceLeft.
   ///
   /// In en, this message translates to:
   /// **'{left} of {max} left'**
   String characterActivityResourceLeft(int left, int max);
-
-  /// No description provided for @characterActivityLayOnHandsSelf.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} HP'**
-  String characterActivityLayOnHandsSelf(int amount);
-
-  /// No description provided for @characterActivityLayOnHandsOther.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} HP to another'**
-  String characterActivityLayOnHandsOther(int amount);
-
-  /// No description provided for @characterActivityDivineSmite.
-  ///
-  /// In en, this message translates to:
-  /// **'Divine Smite'**
-  String get characterActivityDivineSmite;
-
-  /// No description provided for @characterActivitySmiteDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Level {level} slot: +{dice} radiant'**
-  String characterActivitySmiteDetail(int level, String dice);
 
   /// No description provided for @characterActivityCastRitual.
   ///
@@ -11745,6 +11385,24 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Failure.'**
   String get panelResultFailure;
+
+  /// No description provided for @panelConvertNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No slot can be converted right now.'**
+  String get panelConvertNone;
+
+  /// No description provided for @panelConvertSlotChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} → +{points}'**
+  String panelConvertSlotChip(int level, int points);
+
+  /// No description provided for @panelConvertPointsChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} → level {level}'**
+  String panelConvertPointsChip(int points, int level);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

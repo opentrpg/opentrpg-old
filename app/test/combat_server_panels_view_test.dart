@@ -6,22 +6,21 @@ import 'combat_server_panels_fixtures.dart';
 
 void main() {
   group('server panels in the combat view', () {
-    testWidgets('a class with a server panel draws PanelView, the other keeps the Dart panel', (
+    testWidgets('a class with a server panel draws PanelView, the other draws nothing', (
       tester,
     ) async {
       await pumpCombat(tester, characters: barbarianRepo());
       expect(find.byKey(const Key('rage-use')), findsOneWidget);
       expect(find.byKey(const Key('rage-damage-row')), findsOneWidget);
       expect(find.byKey(const Key('class-panel-barbarian')), findsOneWidget);
-      expect(find.byKey(const Key('class-panel-rogue')), findsOneWidget);
-      expect(find.byKey(const Key('rogue-cunning-action')), findsOneWidget);
+      expect(find.byKey(const Key('class-panel-rogue')), findsNothing);
     });
 
-    testWidgets('without combat.panels the Dart panel is drawn', (tester) async {
+    testWidgets('without combat.panels no panel is drawn', (tester) async {
       final repo = repoCombat(classes: barbarianRogueClasses);
       await pumpCombat(tester, characters: repo);
       expect(find.byKey(const Key('rage-row')), findsNothing);
-      expect(find.byKey(const Key('rogue-cunning-action')), findsOneWidget);
+      expect(find.byKey(const Key('class-panel-rogue')), findsNothing);
     });
 
     testWidgets('a malformed panel shows an error state and no fallback', (tester) async {
@@ -34,7 +33,7 @@ void main() {
       await pumpCombat(tester, characters: repo);
       expect(find.byKey(const Key('class-panel-error-barbarian')), findsOneWidget);
       expect(find.textContaining('rows'), findsWidgets);
-      expect(find.byKey(const Key('rogue-cunning-action')), findsOneWidget);
+      expect(find.byKey(const Key('class-panel-rogue')), findsNothing);
     });
 
     testWidgets('running a row posts the row, then the sheet reloads', (tester) async {

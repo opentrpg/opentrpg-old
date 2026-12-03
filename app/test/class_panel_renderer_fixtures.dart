@@ -8,11 +8,13 @@ import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_context.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_json.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_rows.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_view.dart';
+import 'package:opentrpg_dnd5e/characters/ui/combat/panel_host/panel_uses.dart';
 
 import 'dice_test.dart' show SequenceRandom;
 
 export 'class_panel_renderer_rows.dart';
 export 'class_panel_renderer_slot_rows.dart';
+export 'class_panel_six_rows.dart';
 
 class RunCall {
   const RunCall(this.classIndex, this.row, this.params);
@@ -43,11 +45,15 @@ PanelContext makeContext(
   String classIndex, {
   bool canEdit = true,
   List<SpellSlot> slots = slotsFixture,
+  Map<String, PanelUses> uses = const {},
+  Future<bool> Function(BuildContext, String)? confirmConcentration,
 }) => PanelContext(
   classIndex: classIndex,
   canEdit: canEdit,
   runner: runner,
   slots: slots,
+  uses: uses,
+  confirmConcentration: confirmConcentration,
   featureTitle: (feature) => 'Feature $feature',
   listBuilder: (context, row) => Text('list ${row.id}', key: Key('${row.id}-list')),
 );
@@ -58,6 +64,7 @@ Future<void> pumpPanel(
   FakeRunner runner, {
   bool canEdit = true,
   List<SpellSlot> slots = slotsFixture,
+  Future<bool> Function(BuildContext, String)? confirmConcentration,
 }) async {
   final data = parsePanels([json]).single;
   await tester.pumpWidget(
@@ -68,7 +75,14 @@ Future<void> pumpPanel(
           body: SingleChildScrollView(
             child: PanelView(
               rows: data.rows,
-              panel: makeContext(runner, data.classIndex, canEdit: canEdit, slots: slots),
+              panel: makeContext(
+                runner,
+                data.classIndex,
+                canEdit: canEdit,
+                slots: slots,
+                uses: panelUsesByResource(data.rows),
+                confirmConcentration: confirmConcentration,
+              ),
             ),
           ),
         ),

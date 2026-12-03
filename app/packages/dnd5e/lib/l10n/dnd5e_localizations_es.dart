@@ -2854,31 +2854,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardEquipmentAddAnother => 'Añadir otro objeto';
 
   @override
-  String bardInspire(String die) {
-    return 'Inspirar (1$die)';
-  }
-
-  @override
-  String bardInspired(String die) {
-    return 'Inspiración bárdica concedida: 1$die.';
-  }
-
-  @override
-  String bardInspirationDescription(String die) {
-    return 'Una criatura que te oiga gana un dado $die para sumarlo a una prueba, ataque o salvación en los próximos 10 minutos.';
-  }
-
-  @override
-  String bardInspirationDie(String die) {
-    return 'Dado: $die';
-  }
-
-  @override
-  String bardSongOfRest(String die) {
-    return 'Curación extra: 1$die. Durante un descanso corto, quienes gasten dados de golpe recuperan 1$die PG más.';
-  }
-
-  @override
   String criticalDamageRollCriticalLabel(String label) {
     return '$label (crítico)';
   }
@@ -2895,72 +2870,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get criticalDamageRollTooltip => 'Golpe crítico: se duplican los dados';
 
   @override
-  String get rangerExtraAttack => 'Dos ataques por acción de Atacar.';
-
-  @override
-  String rangerFeatureCount(String name, int count) {
-    return '$name ($count)';
-  }
-
-  @override
-  String get rangerFavoredEnemy =>
-      'Ventaja en pruebas de Sabiduría (Supervivencia) para rastrearlos y de Inteligencia para recordar información sobre ellos.';
-
-  @override
-  String get rangerNaturalExplorer =>
-      'En tu terreno predilecto el terreno difícil no te ralentiza y no te pierdes salvo por magia.';
-
-  @override
-  String get huntersMarkTitle => 'Marca del cazador';
-
-  @override
-  String get huntersMarkDescription =>
-      '+1d6 de daño a la criatura marcada y ventaja para rastrearla. Requiere concentración; el espacio se gasta en \"Conjuros\".';
-
-  @override
-  String get huntersMarkConcentrating => 'Concentración: Marca del cazador.';
-
-  @override
-  String get huntersMarkButtonActive => 'Marca del cazador (activa)';
-
-  @override
-  String get huntersMarkButton => 'Marcar';
-
-  @override
-  String get huntersMarkLocked =>
-      'Marca del cazador: se obtiene a nivel 2 (lanzamiento de conjuros).';
-
-  @override
-  String get rogueSneakAttackDescription =>
-      'Una vez por turno, con un arma sutil o a distancia, si tienes ventaja o un aliado está a 5 pies del objetivo (y no tienes desventaja).';
-
-  @override
-  String get rogueSneakAttackLabel => 'Ataque furtivo';
-
-  @override
-  String get rogueCunningAction => 'Correr, Destrabarse u Ocultarse como acción adicional.';
-
-  @override
-  String get rogueUncannyDodge =>
-      'Con tu reacción, reduces a la mitad el daño de un ataque que veas.';
-
-  @override
-  String get rogueEvasion => 'Salvación de Destreza superada: sin daño; fallada: la mitad.';
-
-  @override
-  String warlockInvocationsKnown(int known) {
-    return 'Conocidas: $known';
-  }
-
-  @override
-  String get warlockInvocationsHint => 'Consulta tus invocaciones en la pestaña Rasgos.';
-
-  @override
-  String warlockMysticArcanum(String levels) {
-    return 'Un conjuro de nivel $levels una vez por descanso largo cada uno.';
-  }
-
-  @override
   String get layOnHandsTargetTitle => '¿A quién curas?';
 
   @override
@@ -2973,130 +2882,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get layOnHandsTargetConfirm => 'Curar';
 
   @override
-  String get sorcererPoints => 'Puntos de hechicería';
-
-  @override
-  String get sorcererPointsLabel => 'Puntos';
-
-  @override
-  String get sorcererPointsMetamagic =>
-      'Para la metamagia y la magia flexible; se gastan y recuperan en \"Recursos\".';
-
-  @override
-  String get sorcererPointsFlexible =>
-      'Para la magia flexible; se gastan y recuperan en \"Recursos\".';
-
-  @override
   String get sorcererSubclassTables => 'Tablas de la subclase';
 
   @override
   String get sorcererSubclassTablesHint => 'Busca el resultado de una tirada.';
 
   @override
-  String flexibleCastingSlotConverted(int level) {
-    String _temp0 = intl.Intl.pluralLogic(
-      level,
-      locale: localeName,
-      other: 'Espacio de nivel $level convertido en $level puntos.',
-      one: 'Espacio de nivel 1 convertido en 1 punto.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String flexibleCastingPointsConverted(int cost, int level) {
-    return '$cost puntos convertidos en un espacio de nivel $level.';
-  }
-
-  @override
-  String get flexibleCastingDescription => 'Solo recupera espacios gastados, hasta nivel 5.';
-
-  @override
-  String get flexibleCastingSlotToPoints => 'Espacio → puntos';
-
-  @override
-  String get flexibleCastingNoSlots => 'No tienes espacios disponibles.';
-
-  @override
-  String flexibleCastingSlotChip(int level) {
-    return 'Nivel $level → +$level';
-  }
-
-  @override
-  String get flexibleCastingPointsToSlot => 'Puntos → espacio';
-
-  @override
-  String flexibleCastingPointsChip(int cost, int level) {
-    return '$cost → nivel $level';
-  }
-
-  @override
-  String get combatPanelUses => 'Usos';
-
-  @override
-  String combatPanelNotEnoughUses(String name) {
-    return 'No quedan usos suficientes de $name.';
-  }
-
-  @override
-  String combatPanelResourceLocked(String label, int level) {
-    return '$label: se obtiene a nivel $level.';
-  }
-
-  @override
-  String combatPanelResourceUnavailable(String label) {
-    return '$label: Recurso no disponible';
-  }
-
-  @override
-  String get spellbookTitle => 'Libro de hechizos';
-
-  @override
-  String spellbookPrepared(int count) {
-    return 'Preparados: $count';
-  }
-
-  @override
-  String spellbookPreparedOf(int count, int max) {
-    return 'Preparados: $count / $max';
-  }
-
-  @override
-  String get spellbookEmpty => 'El libro está vacío.';
-
-  @override
-  String get spellbookPreparedLabel => 'Preparado';
-
-  @override
-  String get spellbookNotPreparedLabel => 'No preparado';
-
-  @override
   String get spellbookCantrip => 'Truco';
-
-  @override
-  String spellbookLevel(int level) {
-    return 'Nivel $level';
-  }
-
-  @override
-  String get arcaneRecoveryApplied => 'Recuperación arcana aplicada.';
-
-  @override
-  String get arcaneRecoveryUsed => 'Usada';
-
-  @override
-  String get arcaneRecoveryPerDay => '1/día';
-
-  @override
-  String arcaneRecoveryDescription(int budget) {
-    return 'Tras un descanso corto, recupera espacios de conjuro cuyo nivel sumado sea $budget como máximo (ninguno de nivel 6 o superior).';
-  }
-
-  @override
-  String get arcaneRecoveryButtonUsed => 'Recuperación arcana (usada)';
-
-  @override
-  String get arcaneRecoveryButton => 'Recuperar';
 
   @override
   String get arcaneRecoveryTitle => 'Recuperación arcana';
@@ -5891,38 +5683,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get spellCategorySummoning => 'Invocación';
 
   @override
-  String get characterActivityRage => 'Furia';
-
-  @override
-  String get characterActivityLayOnHands => 'Imposición de manos';
-
-  @override
-  String get characterActivityArcaneRecovery => 'Recuperación arcana';
-
-  @override
-  String get characterActivityNaturalRecovery => 'Recuperación natural';
-
-  @override
   String characterActivityResourceLeft(int left, int max) {
     return 'Quedan $left de $max';
-  }
-
-  @override
-  String characterActivityLayOnHandsSelf(int amount) {
-    return '$amount PG';
-  }
-
-  @override
-  String characterActivityLayOnHandsOther(int amount) {
-    return '$amount PG a otro';
-  }
-
-  @override
-  String get characterActivityDivineSmite => 'Castigo divino';
-
-  @override
-  String characterActivitySmiteDetail(int level, String dice) {
-    return 'Espacio de nivel $level: +$dice radiante';
   }
 
   @override
@@ -7271,4 +7033,17 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get panelResultFailure => 'Fallo.';
+
+  @override
+  String get panelConvertNone => 'Ningún espacio se puede convertir ahora.';
+
+  @override
+  String panelConvertSlotChip(int level, int points) {
+    return 'Nivel $level → +$points';
+  }
+
+  @override
+  String panelConvertPointsChip(int points, int level) {
+    return '$points → nivel $level';
+  }
 }

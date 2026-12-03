@@ -1,125 +1,31 @@
 import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 
-import 'helpers/catalog_fakes.dart';
-import 'helpers/character_fakes.dart';
-import 'helpers/combat_tabs.dart';
+import 'class_panel_renderer_fixtures.dart' show rangerJson, warlockJson;
 import 'class_panels_fixtures.dart';
+import 'class_panels_six_fixtures.dart';
+import 'combat_server_panels_fixtures.dart';
+import 'helpers/combat_tabs.dart';
 
 void main() {
-  testWidgets('sorcerer: the table of their subclass opens and looks up the result (phase 22)', (
+  testWidgets('warlock: pact slots are spent and the lists come from the server panel', (
     tester,
   ) async {
-    final repo = FakeCharactersRepository(
-      characters: [
-        makeCharacterJson(
-          status: 'Active',
-          classes: [
-            {
-              'classIndex': 'sorcerer',
-              'className': 'sorcerer',
-              'subclassIndex': 'pack-chispa',
-              'level': 1,
-            },
-          ],
-          combat: makeCombatJson(),
-        ),
-      ],
-    );
-    final catalog = FakeCatalogRepository(
-      rollTableList: const [
-        RollTable(
-          key: 'surge-example',
-          name: 'Oleada de magia salvaje',
-          dice: 'd100',
-          classIndex: 'sorcerer',
-          subclassIndex: 'pack-chispa',
-          entries: [
-            RollTableEntry(from: 1, to: 50, text: 'Efecto ficticio bajo.'),
-            RollTableEntry(from: 51, to: 100, text: 'Efecto ficticio alto.'),
-          ],
-        ),
-        RollTable(key: 'otra', name: 'Otra subclase', dice: 'd4', subclassIndex: 'otra'),
-      ],
-    );
-    await pumpClassPanels(tester, characters: repo, catalog: catalog);
-    await openCombatSection(tester, 'more');
-    expect(find.byKey(const Key('roll-table-open-otra')), findsNothing);
-
-    await tapClassPanels(tester, 'roll-table-open-surge-example');
-    await tester.enterText(find.byKey(const Key('roll-table-input')), '00');
-    await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: find.byKey(const Key('roll-table-result')),
-        matching: find.text('Efecto ficticio alto.'),
-      ),
-      findsOneWidget,
-    );
-
-    await tapClassPanels(tester, 'roll-table-dice');
-    expect(
-      tester.widget<TextField>(find.byKey(const Key('roll-table-input'))).controller!.text,
-      '5',
-    );
-    expect(
-      find.descendant(
-        of: find.byKey(const Key('roll-table-result')),
-        matching: find.text('Efecto ficticio bajo.'),
-      ),
-      findsOneWidget,
-    );
-  });
-  testWidgets('warlock: pact slots are spent and invocations are listed from the features', (
-    tester,
-  ) async {
-    final repo = repoClassPanels('warlock', 5, pactSlots: {'level': 3, 'max': 2, 'used': 0});
-    final catalog = FakeCatalogRepository(
-      classDetails: {
-        'warlock': const ClassDetail(
-          index: 'warlock',
-          name: 'Warlock',
-          levels: [
-            ClassLevel(
-              level: 2,
-              features: [
-                Feature(
-                  index: 'eldritch-invocations',
-                  name: 'Eldritch Invocations',
-                  description: ['You learn two eldritch invocations.'],
-                ),
-              ],
-            ),
-          ],
-        ),
-      },
-    );
-    await pumpClassPanels(tester, characters: repo, catalog: catalog);
-    await openCombatSection(tester, 'spells');
-    final pact = find.byKey(const Key('combat-pact-slots'));
-    expect(find.descendant(of: pact, matching: find.text('Pact (lvl. 3)')), findsOneWidget);
-    expect(find.descendant(of: pact, matching: find.text('2 / 2')), findsOneWidget);
-    await tapClassPanels(tester, 'combat-pact-slots-pips');
-    expect(repo.slotSpends, [(level: 0, amount: 1)]);
-
-    await openCombatSection(tester, 'more');
-    expect(textClassPanels(tester, 'warlock-invocations-known'), 'Known: 3');
-    expect(find.byKey(const Key('warlock-invocation-eldritch-invocations')), findsOneWidget);
-  });
-  testWidgets('ranger: the hunter mark sets concentration', (tester) async {
-    final repo = repoClassPanels('ranger', 6);
+    final repo = panelsRepo(warlockClasses, [warlockJson()], spellSlots: const []);
     await pumpClassPanels(tester, characters: repo);
-    await tapClassPanels(tester, 'ranger-hunters-mark');
-    expect(repo.concentrationCalls, ['hunters-mark']);
-    expect(textClassPanels(tester, 'states-summary'), startsWith('Concentración: '));
-    expect(find.text("Hunter's Mark (active)"), findsOneWidget);
-    await tapClassPanels(tester, 'ranger-hunters-mark-critical');
-    expect(find.text('Roll 2d6'), findsOneWidget);
-    expect(enabledClassPanels(tester, 'ranger-hunters-mark'), isFalse);
+    expect(find.byKey(const Key('class-panel-warlock')), findsOneWidget);
+    expect(find.text('Agonizing Blast'), findsOneWidget);
+    expect(find.text('known: 4'), findsOneWidget);
+    expect(find.byKey(const Key('mystic-arcanum-value-spell-level')), findsOneWidget);
+    await openCombatSection(tester, 'actions');
+    expect(find.byKey(const Key('combat-tab-spells')), findsNothing);
+  });
 
-    await openCombatSection(tester, 'more');
-    expect(find.text('Favored Enemy (2)'), findsOneWidget);
-    expect(find.text('Natural Explorer (2)'), findsOneWidget);
+  testWidgets('ranger: the options and the counts come from the server panel', (tester) async {
+    final repo = panelsRepo(rangerClasses, [rangerJson()]);
+    await pumpClassPanels(tester, characters: repo);
+    expect(find.text('count: 2'), findsOneWidget);
+    expect(find.text('Undead'), findsOneWidget);
+    expect(find.byKey(const Key('extra-attack-text')), findsOneWidget);
   });
 }

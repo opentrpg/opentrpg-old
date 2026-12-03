@@ -1,6 +1,5 @@
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
-import 'class_panels.dart';
 import 'resources_section.dart';
 
 enum CombatSection {
@@ -25,8 +24,7 @@ List<CombatSection> combatSectionsOf(CharacterDetail character) => [
   CombatSection.actions,
   if (character.spells.isNotEmpty ||
       regularSlots(character).isNotEmpty ||
-      pactSlotsOf(character) != null ||
-      hasClassSpellRows(character))
+      pactSlotsOf(character) != null)
     CombatSection.spells,
   if (hasResources(character)) CombatSection.resources,
   CombatSection.status,

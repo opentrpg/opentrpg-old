@@ -39,10 +39,11 @@ class PanelCost {
 }
 
 class RowHeader {
-  const RowHeader({required this.id, this.feature, this.actionKind, this.icon});
+  const RowHeader({required this.id, this.feature, this.actionKind, this.icon, this.resource});
 
   final String id;
   final String? feature;
+  final String? resource;
   final PanelActionKind? actionKind;
   final AppIcons? icon;
 }
@@ -54,6 +55,7 @@ sealed class PanelRow {
 
   String get id => header.id;
   String? get feature => header.feature;
+  String? get resource => header.resource;
   PanelActionKind? get actionKind => header.actionKind;
   AppIcons? get icon => header.icon;
 }
@@ -84,11 +86,12 @@ class DieRow extends PanelRow {
 
   String get expression {
     final value = int.tryParse(bonus ?? '0') ?? 0;
-    return '1$die${value == 0
-        ? ''
-        : value > 0
-        ? '+$value'
-        : '$value'}';
+    final dice = die.startsWith('d') ? '1$die' : die;
+    return switch (value) {
+      0 => dice,
+      > 0 => '$dice+$value',
+      _ => '$dice$value',
+    };
   }
 }
 
@@ -112,7 +115,6 @@ class ActionRow extends PanelRow {
 
   bool get endable => effects.any((e) => e.kind == PanelEffectKind.state);
   bool get needsChoice => effects.any((e) => e.needsChoice);
-  bool get canChoose => effects.where((e) => e.needsChoice).every((e) => e.choiceSupported);
   bool get needsRolledValue => effects.any((e) => e.needsRolledValue);
 }
 

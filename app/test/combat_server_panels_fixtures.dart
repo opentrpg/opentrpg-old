@@ -92,11 +92,12 @@ RunPanelsRepository panelsRepo(
   List<Object?> panels, {
   List<Map<String, dynamic>>? spellSlots,
   bool ally = false,
+  String ownerUserId = 'u1',
 }) => RunPanelsRepository(
   characters: [
     makeCharacterJson(
       status: 'Active',
-      ownerUserId: 'u1',
+      ownerUserId: ownerUserId,
       classes: classes,
       combat: {
         ...makeCombatJson(spellSlots: spellSlots),

@@ -72,6 +72,7 @@ RowHeader _header(JsonObj o) => RowHeader(
   feature: o.optStr('feature'),
   actionKind: o.optNamed('actionKind', _actionKinds),
   icon: o.optNamed('icon', _icons),
+  resource: o.optStr('resource'),
 );
 
 PanelUses _uses(JsonObj o) {

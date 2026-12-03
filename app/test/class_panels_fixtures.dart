@@ -112,3 +112,6 @@ String textClassPanels(WidgetTester tester, String key) =>
 
 bool enabledClassPanels(WidgetTester tester, String key) =>
     tester.widget<ButtonStyleButton>(find.byKey(Key(key))).onPressed != null;
+
+bool enabledChip(WidgetTester tester, String key) =>
+    tester.widget<ActionChip>(find.byKey(Key(key))).onPressed != null;

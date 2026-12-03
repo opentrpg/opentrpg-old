@@ -3,7 +3,8 @@ import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../../../l10n/dnd5e_l10n.dart';
 import '../number_prompt.dart';
-import '../panels/arcane_recovery_dialog.dart';
+import 'arcane_recovery_dialog.dart';
+import 'convert_dialog.dart';
 import 'panel_context.dart';
 import 'panel_effects.dart';
 import 'panel_rows.dart';
@@ -41,6 +42,8 @@ Future<PanelChoice?> _choose(
 ) => switch (effect.kind) {
   PanelEffectKind.spendSlotForDice => _chooseSlotDice(context, row, effect, panel),
   PanelEffectKind.recoverSlots => _chooseRecovery(context, row, effect, panel),
+  PanelEffectKind.convert => _chooseConvert(context, row, effect, panel),
+  PanelEffectKind.concentrate => _confirmConcentration(context, effect, panel),
   _ => _chooseAmount(context, row, effect),
 };
 
@@ -87,6 +90,35 @@ Future<PanelChoice?> _chooseRecovery(
   );
   if (levels == null || levels.isEmpty) return null;
   return (params: {'slotLevels': levels}, roll: null);
+}
+
+Future<PanelChoice?> _chooseConvert(
+  BuildContext context,
+  ActionRow row,
+  PanelEffect effect,
+  PanelContext panel,
+) async {
+  final level = await showDialog<int>(
+    context: context,
+    builder: (_) => ConvertDialog(
+      rowId: row.id,
+      title: panel.titleOf(row),
+      effect: effect,
+      options: convertOptions(effect, panel.slots, panel.uses),
+    ),
+  );
+  return level == null ? null : (params: {'slotLevel': level}, roll: null);
+}
+
+Future<PanelChoice?> _confirmConcentration(
+  BuildContext context,
+  PanelEffect effect,
+  PanelContext panel,
+) async {
+  final confirm = panel.confirmConcentration;
+  const choice = (params: <String, Object?>{}, roll: null);
+  if (confirm == null) return choice;
+  return await confirm(context, effect.spell ?? '') ? choice : null;
 }
 
 Future<PanelChoice?> _chooseAmount(BuildContext context, ActionRow row, PanelEffect effect) async {

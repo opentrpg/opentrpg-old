@@ -87,14 +87,6 @@ void main() {
       expect(adapter.requests.last.data, {
         'values': [14, 3],
       });
-
-      await repository.classAction('ch1', 'natural-recovery', {
-        'slotLevels': [2],
-      });
-      expect(
-        adapter.requests.last.path,
-        '/api/v1/systems/dnd5e/characters/ch1/class-actions/natural-recovery',
-      );
     });
 
     test('party/adjust returns the damage outcomes', () async {

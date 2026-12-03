@@ -10,14 +10,6 @@ import 'controller_base.dart';
 mixin CharacterActivityLog on CharacterControllerBase {
   Dnd5eLocalizations get logStrings => deviceDnd5eL10n();
 
-  String actionTitle(String action) => switch (action) {
-    'rage' => logStrings.characterActivityRage,
-    'lay-on-hands' => logStrings.characterActivityLayOnHands,
-    'arcane-recovery' => logStrings.characterActivityArcaneRecovery,
-    'natural-recovery' => logStrings.characterActivityNaturalRecovery,
-    _ => action.replaceAll('-', ' '),
-  };
-
   void report(String title, {String? detail}) {
     final campaignId = ref.read(characterControllerProvider(id)).value?.campaignId;
     if (campaignId == null) return;

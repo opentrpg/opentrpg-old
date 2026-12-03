@@ -2845,31 +2845,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get wizardEquipmentAddAnother => 'Add another item';
 
   @override
-  String bardInspire(String die) {
-    return 'Inspire (1$die)';
-  }
-
-  @override
-  String bardInspired(String die) {
-    return 'Bardic Inspiration granted: 1$die.';
-  }
-
-  @override
-  String bardInspirationDescription(String die) {
-    return 'A creature that can hear you gains a $die die to add to an ability check, attack roll or saving throw in the next 10 minutes.';
-  }
-
-  @override
-  String bardInspirationDie(String die) {
-    return 'Die: $die';
-  }
-
-  @override
-  String bardSongOfRest(String die) {
-    return 'Extra healing: 1$die. During a short rest, those who spend Hit Dice regain 1$die more HP.';
-  }
-
-  @override
   String criticalDamageRollCriticalLabel(String label) {
     return '$label (critical)';
   }
@@ -2886,70 +2861,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get criticalDamageRollTooltip => 'Critical hit: the dice are doubled';
 
   @override
-  String get rangerExtraAttack => 'Two attacks per Attack action.';
-
-  @override
-  String rangerFeatureCount(String name, int count) {
-    return '$name ($count)';
-  }
-
-  @override
-  String get rangerFavoredEnemy =>
-      'Advantage on Wisdom (Survival) checks to track them and on Intelligence checks to recall information about them.';
-
-  @override
-  String get rangerNaturalExplorer =>
-      'In your favored terrain, difficult terrain does not slow you down and you do not get lost except by magic.';
-
-  @override
-  String get huntersMarkTitle => 'Hunter\'s Mark';
-
-  @override
-  String get huntersMarkDescription =>
-      '+1d6 damage to the marked creature and advantage to track it. Requires concentration; the slot is spent in \"Spells\".';
-
-  @override
-  String get huntersMarkConcentrating => 'Concentration: Hunter\'s Mark.';
-
-  @override
-  String get huntersMarkButtonActive => 'Hunter\'s Mark (active)';
-
-  @override
-  String get huntersMarkButton => 'Mark';
-
-  @override
-  String get huntersMarkLocked => 'Hunter\'s Mark: gained at level 2 (spellcasting).';
-
-  @override
-  String get rogueSneakAttackDescription =>
-      'Once per turn, with a finesse or ranged weapon, if you have advantage or an ally is within 5 feet of the target (and you have no disadvantage).';
-
-  @override
-  String get rogueSneakAttackLabel => 'Sneak Attack';
-
-  @override
-  String get rogueCunningAction => 'Dash, Disengage or Hide as a bonus action.';
-
-  @override
-  String get rogueUncannyDodge => 'With your reaction, halve the damage of an attack you can see.';
-
-  @override
-  String get rogueEvasion => 'Dexterity saving throw succeeded: no damage; failed: half.';
-
-  @override
-  String warlockInvocationsKnown(int known) {
-    return 'Known: $known';
-  }
-
-  @override
-  String get warlockInvocationsHint => 'See your invocations in the Features tab.';
-
-  @override
-  String warlockMysticArcanum(String levels) {
-    return 'A level $levels spell once per long rest each.';
-  }
-
-  @override
   String get layOnHandsTargetTitle => 'Whom do you heal?';
 
   @override
@@ -2962,130 +2873,13 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get layOnHandsTargetConfirm => 'Heal';
 
   @override
-  String get sorcererPoints => 'Sorcery Points';
-
-  @override
-  String get sorcererPointsLabel => 'Points';
-
-  @override
-  String get sorcererPointsMetamagic =>
-      'For Metamagic and Flexible Casting; spent and recovered in \"Resources\".';
-
-  @override
-  String get sorcererPointsFlexible =>
-      'For Flexible Casting; spent and recovered in \"Resources\".';
-
-  @override
   String get sorcererSubclassTables => 'Subclass tables';
 
   @override
   String get sorcererSubclassTablesHint => 'Look up the result of a roll.';
 
   @override
-  String flexibleCastingSlotConverted(int level) {
-    String _temp0 = intl.Intl.pluralLogic(
-      level,
-      locale: localeName,
-      other: 'Level $level slot converted into $level points.',
-      one: 'Level 1 slot converted into 1 point.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String flexibleCastingPointsConverted(int cost, int level) {
-    return '$cost points converted into a level $level slot.';
-  }
-
-  @override
-  String get flexibleCastingDescription => 'Only recovers spent slots, up to level 5.';
-
-  @override
-  String get flexibleCastingSlotToPoints => 'Slot → points';
-
-  @override
-  String get flexibleCastingNoSlots => 'You have no slots available.';
-
-  @override
-  String flexibleCastingSlotChip(int level) {
-    return 'Level $level → +$level';
-  }
-
-  @override
-  String get flexibleCastingPointsToSlot => 'Points → slot';
-
-  @override
-  String flexibleCastingPointsChip(int cost, int level) {
-    return '$cost → level $level';
-  }
-
-  @override
-  String get combatPanelUses => 'Uses';
-
-  @override
-  String combatPanelNotEnoughUses(String name) {
-    return 'Not enough uses of $name left.';
-  }
-
-  @override
-  String combatPanelResourceLocked(String label, int level) {
-    return '$label: gained at level $level.';
-  }
-
-  @override
-  String combatPanelResourceUnavailable(String label) {
-    return '$label: Resource unavailable';
-  }
-
-  @override
-  String get spellbookTitle => 'Spellbook';
-
-  @override
-  String spellbookPrepared(int count) {
-    return 'Prepared: $count';
-  }
-
-  @override
-  String spellbookPreparedOf(int count, int max) {
-    return 'Prepared: $count / $max';
-  }
-
-  @override
-  String get spellbookEmpty => 'The book is empty.';
-
-  @override
-  String get spellbookPreparedLabel => 'Prepared';
-
-  @override
-  String get spellbookNotPreparedLabel => 'Not prepared';
-
-  @override
   String get spellbookCantrip => 'Cantrip';
-
-  @override
-  String spellbookLevel(int level) {
-    return 'Level $level';
-  }
-
-  @override
-  String get arcaneRecoveryApplied => 'Arcane Recovery applied.';
-
-  @override
-  String get arcaneRecoveryUsed => 'Used';
-
-  @override
-  String get arcaneRecoveryPerDay => '1/day';
-
-  @override
-  String arcaneRecoveryDescription(int budget) {
-    return 'After a short rest, recover spell slots whose combined level is at most $budget (none of 6th level or higher).';
-  }
-
-  @override
-  String get arcaneRecoveryButtonUsed => 'Arcane Recovery (used)';
-
-  @override
-  String get arcaneRecoveryButton => 'Recover';
 
   @override
   String get arcaneRecoveryTitle => 'Arcane Recovery';
@@ -5876,38 +5670,8 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get spellCategorySummoning => 'Summoning';
 
   @override
-  String get characterActivityRage => 'Rage';
-
-  @override
-  String get characterActivityLayOnHands => 'Lay on Hands';
-
-  @override
-  String get characterActivityArcaneRecovery => 'Arcane Recovery';
-
-  @override
-  String get characterActivityNaturalRecovery => 'Natural Recovery';
-
-  @override
   String characterActivityResourceLeft(int left, int max) {
     return '$left of $max left';
-  }
-
-  @override
-  String characterActivityLayOnHandsSelf(int amount) {
-    return '$amount HP';
-  }
-
-  @override
-  String characterActivityLayOnHandsOther(int amount) {
-    return '$amount HP to another';
-  }
-
-  @override
-  String get characterActivityDivineSmite => 'Divine Smite';
-
-  @override
-  String characterActivitySmiteDetail(int level, String dice) {
-    return 'Level $level slot: +$dice radiant';
   }
 
   @override
@@ -7257,4 +7021,17 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get panelResultFailure => 'Failure.';
+
+  @override
+  String get panelConvertNone => 'No slot can be converted right now.';
+
+  @override
+  String panelConvertSlotChip(int level, int points) {
+    return 'Level $level → +$points';
+  }
+
+  @override
+  String panelConvertPointsChip(int points, int level) {
+    return '$points → level $level';
+  }
 }

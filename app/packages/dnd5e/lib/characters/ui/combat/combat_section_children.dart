@@ -20,23 +20,9 @@ mixin CombatSectionChildren on ConsumerState<CombatView> {
       CombatSection.actions => [
         AttacksSection(character: c),
         SpellsSection(character: c, canEdit: canEdit),
-        ClassPanelGroups(character: c, part: ClassPanelPart.actions, canEdit: canEdit, isDm: isDm),
+        ClassPanelGroups(character: c, canEdit: canEdit),
       ],
-      CombatSection.spells => [
-        SpellListSection(
-          character: c,
-          canEdit: canEdit,
-          isDm: isDm,
-          spellRows: [
-            ClassPanelGroups(
-              character: c,
-              part: ClassPanelPart.spells,
-              canEdit: canEdit,
-              isDm: isDm,
-            ),
-          ],
-        ),
-      ],
+      CombatSection.spells => [SpellListSection(character: c, canEdit: canEdit, isDm: isDm)],
       CombatSection.resources => [ResourcesSection(character: c, canEdit: canEdit, isDm: isDm)],
       CombatSection.status => [
         CombatStatusSection(character: c, canEdit: canEdit, isDm: isDm, conditions: !wide),
@@ -47,7 +33,6 @@ mixin CombatSectionChildren on ConsumerState<CombatView> {
           CombatItemsSection(character: c, canEdit: canEdit)
         else
           ConsumablesSection(character: c, canEdit: canEdit),
-        ClassPanelGroups(character: c, part: ClassPanelPart.more, canEdit: canEdit, isDm: isDm),
         if (!widget.inSession) RestSection(character: c, canEdit: canEdit, isDm: isDm),
       ],
     };

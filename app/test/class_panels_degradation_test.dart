@@ -5,17 +5,6 @@ import 'class_panels_fixtures.dart';
 
 void main() {
   group('degradation', () {
-    testWidgets(
-      'without the resource it shows "Recurso no disponible" and does not allow spending',
-      (tester) async {
-        final repo = repoClassPanels('bard', 3);
-        await pumpClassPanels(tester, characters: repo);
-        expect(find.byKey(const Key('class-panel-bard')), findsOneWidget);
-        expect(find.byKey(const Key('bard-inspire-unavailable')), findsOneWidget);
-        expect(find.text('Uses: Resource unavailable'), findsOneWidget);
-        expect(enabledClassPanels(tester, 'bard-inspire'), isFalse);
-      },
-    );
     testWidgets('a warlock without pact slots does not fail nor show the Spells tab', (
       tester,
     ) async {
@@ -24,7 +13,11 @@ void main() {
       expect(find.byKey(const Key('combat-pact-slots')), findsNothing);
       expect(tester.takeException(), isNull);
     });
-    testWidgets('barbarian, wizard and paladin without server data show no panel', (tester) async {
+    testWidgets('a bard without server data shows no panel', (tester) async {
+      await pumpClassPanels(tester, characters: repoClassPanels('bard', 3));
+      expect(find.byKey(const Key('class-panel-bard')), findsNothing);
+    });
+    testWidgets('a barbarian without server data shows no panel', (tester) async {
       await pumpClassPanels(tester, characters: repoClassPanels('barbarian', 3));
       expect(find.byKey(const Key('class-panel-barbarian')), findsNothing);
     });

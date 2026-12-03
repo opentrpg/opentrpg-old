@@ -10,9 +10,11 @@ import '../combat_errors.dart';
 import '../panel/class_action_runner.dart';
 import '../panel/panel_rows.dart';
 import 'lay_on_hands_target_sheet.dart';
-import '../panels/panel_data.dart' show panelController;
+import 'panel_support.dart';
 
 const poolTargetParam = 'targetCharacterId';
+
+const _silentKinds = {'state', 'concentrate', 'heal'};
 
 class ControllerClassActionRunner implements ClassActionRunner {
   const ControllerClassActionRunner({
@@ -50,7 +52,7 @@ class ControllerClassActionRunner implements ClassActionRunner {
   void _announce(List<PanelEffectResult> results) {
     final l = context.l5e;
     final lines = [
-      for (final r in results)
+      for (final r in results.where((r) => !_silentKinds.contains(r.kind)))
         if (r.text != null && r.text!.isNotEmpty)
           r.text!
         else if (r.success != null)

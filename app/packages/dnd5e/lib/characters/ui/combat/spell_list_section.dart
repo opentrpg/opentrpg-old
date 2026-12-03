@@ -22,14 +22,11 @@ class SpellListSection extends ConsumerStatefulWidget {
     required this.character,
     required this.canEdit,
     this.isDm = false,
-    this.spellRows = const [],
   });
 
   final CharacterDetail character;
   final bool canEdit;
   final bool isDm;
-
-  final List<Widget> spellRows;
 
   @override
   ConsumerState<SpellListSection> createState() => _SpellListSectionState();
@@ -66,7 +63,6 @@ class _SpellListSectionState extends ConsumerState<SpellListSection> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SpellSlotsSection(character: c, canEdit: widget.canEdit),
-        ...widget.spellRows,
         if ((hasUnprepared || (prepares && widget.canEdit)) && CombatWide.of(context))
           Padding(
             padding: const EdgeInsets.only(top: 12),

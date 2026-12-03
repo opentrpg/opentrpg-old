@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_dnd5e/characters/ui/combat/class_panels.dart';
-import 'package:opentrpg_dnd5e/characters/ui/combat/panels/critical_damage_roll.dart';
+import 'package:opentrpg_dnd5e/characters/ui/combat/panel/critical_damage_roll.dart';
 
 import 'class_panel_renderer_fixtures.dart';
 import 'combat_fixtures.dart';
 import 'combat_server_panels_fixtures.dart';
-import 'helpers/character_fakes.dart';
-import 'helpers/combat_tabs.dart';
 
 void main() {
   group('class panels', () {
@@ -64,38 +61,5 @@ void main() {
       expect(criticalDamage('1d6+3', critical: true), '2d6+3');
       expect(criticalDamage('1d6+3', critical: false), '1d6+3');
     });
-
-    testWidgets(
-      'a class without its own panel uses the generic one and another can be registered',
-      (tester) async {
-        final rogue = classPanelSpecs['rogue'];
-        classPanelSpecs['rogue'] = ClassPanelSpec(
-          actions: (panel, ref) => [Text('Panel de pícaro ${panel.panel.level}')],
-        );
-        addTearDown(() => classPanelSpecs['rogue'] = rogue!);
-        await pumpCombat(
-          tester,
-          characters: repoCombat(
-            classes: const [
-              {'classIndex': 'artificer', 'className': 'Artificer', 'level': 3},
-            ],
-            combat: makeCombatJson(
-              classPanels: [
-                {'classIndex': 'rogue', 'level': 3, 'data': <String, dynamic>{}},
-                {
-                  'classIndex': 'artificer',
-                  'level': 3,
-                  'data': {'infusions': 2},
-                },
-              ],
-            ),
-          ),
-        );
-        expect(find.text('Panel de pícaro 3'), findsOneWidget);
-        await openCombatSection(tester, 'more');
-        expect(find.text('Artificer (level 3)'), findsOneWidget);
-        expect(find.text('infusions: 2'), findsOneWidget);
-      },
-    );
   });
 }

@@ -2412,46 +2412,6 @@
   "wizardEquipmentAdd": "Add",
   "wizardEquipmentRemove": "Remove",
   "wizardEquipmentAddAnother": "Add another item",
-  "bardInspire": "Inspire (1{die})",
-  "@bardInspire": {
-    "placeholders": {
-      "die": {
-        "type": "String"
-      }
-    }
-  },
-  "bardInspired": "Bardic Inspiration granted: 1{die}.",
-  "@bardInspired": {
-    "placeholders": {
-      "die": {
-        "type": "String"
-      }
-    }
-  },
-  "bardInspirationDescription": "A creature that can hear you gains a {die} die to add to an ability check, attack roll or saving throw in the next 10 minutes.",
-  "@bardInspirationDescription": {
-    "placeholders": {
-      "die": {
-        "type": "String"
-      }
-    }
-  },
-  "bardInspirationDie": "Die: {die}",
-  "@bardInspirationDie": {
-    "placeholders": {
-      "die": {
-        "type": "String"
-      }
-    }
-  },
-  "bardSongOfRest": "Extra healing: 1{die}. During a short rest, those who spend Hit Dice regain 1{die} more HP.",
-  "@bardSongOfRest": {
-    "placeholders": {
-      "die": {
-        "type": "String"
-      }
-    }
-  },
   "criticalDamageRollCriticalLabel": "{label} (critical)",
   "@criticalDamageRollCriticalLabel": {
     "placeholders": {
@@ -2470,173 +2430,13 @@
   },
   "criticalDamageRollCritical": "Critical",
   "criticalDamageRollTooltip": "Critical hit: the dice are doubled",
-  "rangerExtraAttack": "Two attacks per Attack action.",
-  "rangerFeatureCount": "{name} ({count})",
-  "@rangerFeatureCount": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "rangerFavoredEnemy": "Advantage on Wisdom (Survival) checks to track them and on Intelligence checks to recall information about them.",
-  "rangerNaturalExplorer": "In your favored terrain, difficult terrain does not slow you down and you do not get lost except by magic.",
-  "huntersMarkTitle": "Hunter's Mark",
-  "huntersMarkDescription": "+1d6 damage to the marked creature and advantage to track it. Requires concentration; the slot is spent in \"Spells\".",
-  "huntersMarkConcentrating": "Concentration: Hunter's Mark.",
-  "huntersMarkButtonActive": "Hunter's Mark (active)",
-  "huntersMarkButton": "Mark",
-  "huntersMarkLocked": "Hunter's Mark: gained at level 2 (spellcasting).",
-  "rogueSneakAttackDescription": "Once per turn, with a finesse or ranged weapon, if you have advantage or an ally is within 5 feet of the target (and you have no disadvantage).",
-  "rogueSneakAttackLabel": "Sneak Attack",
-  "rogueCunningAction": "Dash, Disengage or Hide as a bonus action.",
-  "rogueUncannyDodge": "With your reaction, halve the damage of an attack you can see.",
-  "rogueEvasion": "Dexterity saving throw succeeded: no damage; failed: half.",
-  "warlockInvocationsKnown": "Known: {known}",
-  "@warlockInvocationsKnown": {
-    "placeholders": {
-      "known": {
-        "type": "int"
-      }
-    }
-  },
-  "warlockInvocationsHint": "See your invocations in the Features tab.",
-  "warlockMysticArcanum": "A level {levels} spell once per long rest each.",
-  "@warlockMysticArcanum": {
-    "placeholders": {
-      "levels": {
-        "type": "String"
-      }
-    }
-  },
   "layOnHandsTargetTitle": "Whom do you heal?",
   "layOnHandsTargetError": "Could not load the party. Type the name below.",
   "layOnHandsTargetOther": "Another creature",
   "layOnHandsTargetConfirm": "Heal",
-  "sorcererPoints": "Sorcery Points",
-  "sorcererPointsLabel": "Points",
-  "sorcererPointsMetamagic": "For Metamagic and Flexible Casting; spent and recovered in \"Resources\".",
-  "sorcererPointsFlexible": "For Flexible Casting; spent and recovered in \"Resources\".",
   "sorcererSubclassTables": "Subclass tables",
   "sorcererSubclassTablesHint": "Look up the result of a roll.",
-  "flexibleCastingSlotConverted": "{level, plural, =1{Level 1 slot converted into 1 point.} other{Level {level} slot converted into {level} points.}}",
-  "@flexibleCastingSlotConverted": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "flexibleCastingPointsConverted": "{cost} points converted into a level {level} slot.",
-  "@flexibleCastingPointsConverted": {
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      },
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "flexibleCastingDescription": "Only recovers spent slots, up to level 5.",
-  "flexibleCastingSlotToPoints": "Slot → points",
-  "flexibleCastingNoSlots": "You have no slots available.",
-  "flexibleCastingSlotChip": "Level {level} → +{level}",
-  "@flexibleCastingSlotChip": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "flexibleCastingPointsToSlot": "Points → slot",
-  "flexibleCastingPointsChip": "{cost} → level {level}",
-  "@flexibleCastingPointsChip": {
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      },
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "combatPanelUses": "Uses",
-  "combatPanelNotEnoughUses": "Not enough uses of {name} left.",
-  "@combatPanelNotEnoughUses": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "combatPanelResourceLocked": "{label}: gained at level {level}.",
-  "@combatPanelResourceLocked": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "combatPanelResourceUnavailable": "{label}: Resource unavailable",
-  "@combatPanelResourceUnavailable": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "spellbookTitle": "Spellbook",
-  "spellbookPrepared": "Prepared: {count}",
-  "@spellbookPrepared": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "spellbookPreparedOf": "Prepared: {count} / {max}",
-  "@spellbookPreparedOf": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "spellbookEmpty": "The book is empty.",
-  "spellbookPreparedLabel": "Prepared",
-  "spellbookNotPreparedLabel": "Not prepared",
   "spellbookCantrip": "Cantrip",
-  "spellbookLevel": "Level {level}",
-  "@spellbookLevel": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "arcaneRecoveryApplied": "Arcane Recovery applied.",
-  "arcaneRecoveryUsed": "Used",
-  "arcaneRecoveryPerDay": "1/day",
-  "arcaneRecoveryDescription": "After a short rest, recover spell slots whose combined level is at most {budget} (none of 6th level or higher).",
-  "@arcaneRecoveryDescription": {
-    "placeholders": {
-      "budget": {
-        "type": "int"
-      }
-    }
-  },
-  "arcaneRecoveryButtonUsed": "Arcane Recovery (used)",
-  "arcaneRecoveryButton": "Recover",
   "arcaneRecoveryTitle": "Arcane Recovery",
   "arcaneRecoveryDialogSelected": "Levels selected: {sum} / {budget}",
   "@arcaneRecoveryDialogSelected": {
@@ -5193,10 +4993,6 @@
   "spellCategoryDefense": "Defense",
   "spellCategoryUtility": "Utility",
   "spellCategorySummoning": "Summoning",
-  "characterActivityRage": "Rage",
-  "characterActivityLayOnHands": "Lay on Hands",
-  "characterActivityArcaneRecovery": "Arcane Recovery",
-  "characterActivityNaturalRecovery": "Natural Recovery",
   "characterActivityResourceLeft": "{left} of {max} left",
   "@characterActivityResourceLeft": {
     "placeholders": {
@@ -5205,34 +5001,6 @@
       },
       "max": {
         "type": "int"
-      }
-    }
-  },
-  "characterActivityLayOnHandsSelf": "{amount} HP",
-  "@characterActivityLayOnHandsSelf": {
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
-  "characterActivityLayOnHandsOther": "{amount} HP to another",
-  "@characterActivityLayOnHandsOther": {
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
-  "characterActivityDivineSmite": "Divine Smite",
-  "characterActivitySmiteDetail": "Level {level} slot: +{dice} radiant",
-  "@characterActivitySmiteDetail": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      },
-      "dice": {
-        "type": "String"
       }
     }
   },
@@ -6153,5 +5921,28 @@
   "panelCancel": "Cancel",
   "panelAmountLabel": "Amount",
   "panelResultSuccess": "Success.",
-  "panelResultFailure": "Failure."
+  "panelResultFailure": "Failure.",
+  "panelConvertNone": "No slot can be converted right now.",
+  "panelConvertSlotChip": "Level {level} → +{points}",
+  "@panelConvertSlotChip": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "panelConvertPointsChip": "{points} → level {level}",
+  "@panelConvertPointsChip": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  }
 }

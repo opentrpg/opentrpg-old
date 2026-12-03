@@ -8,45 +8,33 @@ import '../../models.dart';
 import 'combat_support.dart';
 import 'panel/panel_effects.dart';
 import 'panel/panel_rows.dart';
-import 'panels/arcane_recovery_dialog.dart';
-import 'panels/panel_support.dart';
+import 'panel/arcane_recovery_dialog.dart';
+import 'panel_host/panel_support.dart';
 import 'resources_section.dart' show regularSlots;
 
 enum SlotRecovery {
-  arcane(classIndex: 'wizard', rowId: 'arcane-recovery', panelKey: 'arcaneRecovery'),
+  arcane(classIndex: 'wizard', rowId: 'arcane-recovery'),
   natural(classIndex: 'druid', rowId: 'natural-recovery');
 
-  const SlotRecovery({required this.classIndex, required this.rowId, this.panelKey});
+  const SlotRecovery({required this.classIndex, required this.rowId});
 
   final String classIndex;
   final String rowId;
-  final String? panelKey;
 
   String labelOf(Dnd5eLocalizations l) => this == arcane ? l.recoveryArcane : l.recoveryNatural;
 }
 
 class SlotRecoveryPlan {
-  const SlotRecoveryPlan({
-    required this.recovery,
-    required this.budget,
-    required this.maxLevel,
-    required this.fromServer,
-  });
+  const SlotRecoveryPlan({required this.recovery, required this.budget, required this.maxLevel});
 
   final SlotRecovery recovery;
   final int budget;
   final int maxLevel;
-  final bool fromServer;
 
-  Future<void> use(WidgetRef ref, CharacterDetail character, List<int> slotLevels) {
-    final controller = panelController(ref, character);
-    if (fromServer) {
-      return controller.runClassAction(recovery.classIndex, recovery.rowId, {
+  Future<void> use(WidgetRef ref, CharacterDetail character, List<int> slotLevels) =>
+      panelController(ref, character).runClassAction(recovery.classIndex, recovery.rowId, {
         'slotLevels': slotLevels,
       }, title: featureLabel(recovery.rowId));
-    }
-    return controller.arcaneRecovery(slotLevels);
-  }
 }
 
 ActionRow? _serverRow(CharacterDetail character, SlotRecovery recovery) {
@@ -61,39 +49,15 @@ ActionRow? _serverRow(CharacterDetail character, SlotRecovery recovery) {
   return null;
 }
 
-SlotRecoveryPlan? _serverPlan(ActionRow row, SlotRecovery recovery) {
-  if (!row.available) return null;
+SlotRecoveryPlan? slotRecoveryPlan(CharacterDetail character, SlotRecovery recovery) {
+  final row = _serverRow(character, recovery);
+  if (row == null || !row.available) return null;
   final effect = row.effects.firstWhere((e) => e.kind == PanelEffectKind.recoverSlots);
-  return SlotRecoveryPlan(
+  final plan = SlotRecoveryPlan(
     recovery: recovery,
     budget: effect.budget ?? 0,
     maxLevel: effect.maxSlotLevel ?? 9,
-    fromServer: true,
   );
-}
-
-SlotRecoveryPlan? _legacyPlan(CharacterDetail character, SlotRecovery recovery) {
-  final key = recovery.panelKey;
-  final panel = key == null ? null : character.combat.panelOf(recovery.classIndex);
-  if (key == null || panel == null) return null;
-  final resource = findResource(character, recovery.rowId);
-  final data = panelMap(panel.data[key]);
-  final available = resource != null
-      ? remainingOf(resource) > 0
-      : data.isNotEmpty && data['used'] != true;
-  if (!available) return null;
-  return SlotRecoveryPlan(
-    recovery: recovery,
-    budget: panelInt(data['slotLevelsRecoverable']) ?? (panel.level + 1) ~/ 2,
-    maxLevel: 5,
-    fromServer: false,
-  );
-}
-
-SlotRecoveryPlan? slotRecoveryPlan(CharacterDetail character, SlotRecovery recovery) {
-  final row = _serverRow(character, recovery);
-  final plan = row == null ? _legacyPlan(character, recovery) : _serverPlan(row, recovery);
-  if (plan == null) return null;
   final spent = regularSlots(character).any((s) => s.level <= plan.maxLevel && s.used > 0);
   return spent ? plan : null;
 }

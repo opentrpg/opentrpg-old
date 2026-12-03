@@ -53,7 +53,7 @@ class _ActionRowViewState extends State<ActionRowView> {
       details: [if (row.active) Text(context.l5e.panelActive, key: Key('${row.id}-active'))],
       action: FilledButton(
         key: Key('${row.id}-use'),
-        onPressed: panel.canEdit && row.available && row.canChoose ? _use : null,
+        onPressed: panel.canEdit && row.available ? _use : null,
         child: Text(row.label),
       ),
       actions: [

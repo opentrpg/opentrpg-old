@@ -50,19 +50,6 @@ mixin SpellActions on CharacterControllerBase, CharacterActivityLog, SheetAction
     );
   }
 
-  Future<void> classAction(String action, [Map<String, dynamic> body = const {}]) async {
-    core.apply(await repository.classAction(id, action, body));
-    final amount = body['amount'];
-    report(
-      actionTitle(action),
-      detail: action == 'lay-on-hands' && amount is int
-          ? body['targetSelf'] == false
-                ? logStrings.characterActivityLayOnHandsOther(amount)
-                : logStrings.characterActivityLayOnHandsSelf(amount)
-          : null,
-    );
-  }
-
   Future<List<PanelEffectResult>> runClassAction(
     String classIndex,
     String rowId,
@@ -73,27 +60,6 @@ mixin SpellActions on CharacterControllerBase, CharacterActivityLog, SheetAction
     core.apply(run.character);
     report(title);
     return run.results;
-  }
-
-  Future<void> rage() => classAction('rage');
-
-  Future<void> layOnHands(int amount, {bool targetSelf = true, String? note}) =>
-      classAction('lay-on-hands', {'amount': amount, 'targetSelf': targetSelf, 'note': ?note});
-
-  Future<void> arcaneRecovery(List<int> slotLevels) =>
-      classAction('arcane-recovery', {'slotLevels': slotLevels});
-
-  Future<void> naturalRecovery(List<int> slotLevels) =>
-      classAction('natural-recovery', {'slotLevels': slotLevels});
-
-  Future<String> divineSmite(int slotLevel) async {
-    final result = await repository.divineSmite(id, slotLevel);
-    core.apply(result.character);
-    report(
-      logStrings.characterActivityDivineSmite,
-      detail: logStrings.characterActivitySmiteDetail(slotLevel, result.damageDice),
-    );
-    return result.damageDice;
   }
 
   Future<SpellCastResult> castSpell(

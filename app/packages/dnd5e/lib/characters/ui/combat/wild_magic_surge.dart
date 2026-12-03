@@ -8,7 +8,7 @@ import '../../../catalog/data/models.dart' show RollTable;
 import '../../../catalog/ui/roll_table_widgets.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
-import 'panels/panel_support.dart' show restoreClassResource;
+import 'panel_host/panel_support.dart' show restoreClassResource;
 import 'resources_section.dart' show resourcesOf, tidesOfChaosSuffix;
 
 const wildMagicSurgeKey = 'wild-magic-surge';

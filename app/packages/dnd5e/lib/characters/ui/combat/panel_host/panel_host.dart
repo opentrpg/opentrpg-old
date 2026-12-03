@@ -9,7 +9,9 @@ import '../../../../i18n/glossary.dart';
 import '../../../../l10n/dnd5e_l10n.dart';
 import '../../../domain/class_theme.dart';
 import '../../../models.dart';
+import '../../../../catalog/ui/catalog_detail_links.dart' show openSpellDetail;
 import '../combat_rows.dart';
+import '../concentration_flow.dart' show confirmReplaceConcentration;
 import '../combat_support.dart';
 import '../resources_section.dart' show regularSlots;
 import '../panel/panel_context.dart';
@@ -17,6 +19,7 @@ import '../panel/panel_rows.dart';
 import '../panel/panel_view.dart';
 import 'class_action_runner_impl.dart';
 import 'panel_list_tables.dart';
+import 'panel_uses.dart';
 
 class ServerPanelGroup extends ConsumerWidget {
   const ServerPanelGroup({
@@ -77,22 +80,28 @@ class ServerPanelGroup extends ConsumerWidget {
     featureTitle: featureLabel,
     featureInfo: (feature) => FeatureInfoButton(index: feature),
     slots: regularSlots(character),
-    openItem: (context, row, item) {
-      if (row.source == PanelListSource.beasts) context.push(Dnd5eRoutes.beast(item.id));
+    openItem: (context, row, item) => switch (row.source) {
+      PanelListSource.beasts => context.push(Dnd5eRoutes.beast(item.id)),
+      PanelListSource.spellbook => openSpellDetail(context, item.id),
+      _ => null,
     },
+    uses: panelUsesByResource(data.rows),
+    confirmConcentration: (context, spell) =>
+        confirmReplaceConcentration(context, ref, character, spell),
     listBuilder: (context, row) =>
         PanelRollTables(row: row, subclassIndex: data.subclassIndex ?? _subclassIndex()),
   );
 }
 
-bool hasServerPanel(CharacterDetail character, String classIndex) =>
-    character.combat.serverPanelOf(classIndex) != null ||
-    character.combat.panelErrorOf(classIndex) != null;
-
-List<String> strayServerPanelClasses(CharacterDetail character) {
-  final known = {for (final c in character.classes) c.classIndex};
-  return {
-    for (final p in character.combat.panels) p.classIndex,
-    for (final e in character.combat.panelErrors) e.classIndex,
-  }.where((index) => !known.contains(index)).toList();
+List<String> serverPanelClassesOf(CharacterDetail character) {
+  final combat = character.combat;
+  final known = [for (final c in character.classes) c.classIndex];
+  return [
+    for (final index in known)
+      if (combat.serverPanelOf(index) != null || combat.panelErrorOf(index) != null) index,
+    ...{
+      for (final p in combat.panels) p.classIndex,
+      for (final e in combat.panelErrors) e.classIndex,
+    }.where((index) => !known.contains(index)),
+  ];
 }

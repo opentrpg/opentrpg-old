@@ -14,7 +14,6 @@ class CombatSummary {
     this.pactSlots,
     this.resources = const [],
     this.quickConsumables = const [],
-    this.classPanels = const [],
     this.panels = const [],
     this.panelErrors = const [],
     this.onceSinceLongRest = const [],
@@ -30,7 +29,6 @@ class CombatSummary {
       pactSlots: pact == null ? null : SpellSlot.fromJson(pact),
       resources: jsonObjects(json['resources'], CharacterResource.fromJson),
       quickConsumables: jsonObjects(json['quickConsumables'], QuickConsumable.fromJson),
-      classPanels: jsonObjects(json['classPanels'], ClassPanel.fromJson),
       panels: parsed.panels,
       panelErrors: parsed.errors,
       onceSinceLongRest: jsonObjects(json['onceSinceLongRest'], OnceSinceLongRest.fromJson),
@@ -41,7 +39,6 @@ class CombatSummary {
   final SpellSlot? pactSlots;
   final List<CharacterResource> resources;
   final List<QuickConsumable> quickConsumables;
-  final List<ClassPanel> classPanels;
   final List<PanelData> panels;
   final List<PanelLoadError> panelErrors;
   final List<OnceSinceLongRest> onceSinceLongRest;
@@ -58,19 +55,6 @@ class CombatSummary {
     }
     return null;
   }
-
-  ClassPanel? panelOf(String classIndex) {
-    for (final p in classPanels) {
-      if (p.classIndex == classIndex) return p;
-    }
-    return null;
-  }
-}
-
-class DivineSmiteResult {
-  const DivineSmiteResult({required this.character, required this.damageDice});
-  final CharacterDetail character;
-  final String damageDice;
 }
 
 enum SpellCastCost {

@@ -3,23 +3,20 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/character_fakes.dart';
 
+import 'class_panel_renderer_fixtures.dart' show rangerJson;
+import 'class_panels_six_fixtures.dart';
 import 'combat_fixtures.dart';
+import 'combat_server_panels_fixtures.dart';
 
 void main() {
   group('concentration', () {
-    FakeCharactersRepository concentrating({
-      int? dc,
-      bool ended = false,
-      List<Map<String, dynamic>>? classes,
-      Map<String, dynamic>? combat,
-    }) =>
+    FakeCharactersRepository concentrating({int? dc, bool ended = false}) =>
         FakeCharactersRepository(
             characters: [
               makeCharacterJson(
                 status: 'Active',
                 temporaryHitPoints: 0,
-                combat: combat ?? makeCombatJson(),
-                classes: classes,
+                combat: makeCombatJson(),
                 concentratingOnSpellIndex: 'bless',
               ),
             ],
@@ -76,26 +73,29 @@ void main() {
     testWidgets(
       "casting Hunter's Mark while concentrating on another spell asks for confirmation",
       (tester) async {
-        final repo = concentrating(
-          classes: [
-            {'classIndex': 'ranger', 'className': 'Ranger', 'level': 6},
+        final repo = RunPanelsRepository(
+          characters: [
+            makeCharacterJson(
+              status: 'Active',
+              ownerUserId: 'u1',
+              temporaryHitPoints: 0,
+              classes: rangerClasses,
+              combat: combatWithPanels([rangerJson()]),
+              concentratingOnSpellIndex: 'bless',
+            ),
           ],
-          combat: makeCombatJson(
-            classPanels: [
-              {'classIndex': 'ranger', 'level': 6, 'data': <String, dynamic>{}},
-            ],
-          ),
         );
         await pumpCombat(tester, characters: repo);
 
-        await tapCombat(tester, 'ranger-hunters-mark');
+        await tapCombat(tester, 'hunters-mark-use');
         expect(find.text('You will stop concentrating on Bless.'), findsOneWidget);
         await tapCombat(tester, 'concentration-replace-cancel');
-        expect(repo.concentrationCalls, isEmpty);
+        expect(repo.runs, isEmpty);
 
-        await tapCombat(tester, 'ranger-hunters-mark');
+        await tapCombat(tester, 'hunters-mark-use');
         await tapCombat(tester, 'concentration-replace-confirm');
-        expect(repo.concentrationCalls, ['hunters-mark']);
+        expect(repo.runs.single.row, 'hunters-mark');
+        expect(repo.runs.single.classIndex, 'ranger');
       },
     );
   });

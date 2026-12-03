@@ -14,6 +14,8 @@ class PanelContext {
     this.featureInfo,
     this.slots = const [],
     this.openItem,
+    this.uses = const {},
+    this.confirmConcentration,
   });
 
   final String classIndex;
@@ -24,6 +26,8 @@ class PanelContext {
   final Widget? Function(String feature)? featureInfo;
   final List<SpellSlot> slots;
   final void Function(BuildContext context, ListRow row, PanelItem item)? openItem;
+  final Map<String, PanelUses> uses;
+  final Future<bool> Function(BuildContext context, String spell)? confirmConcentration;
 
   Future<bool> run(PanelRow row, Map<String, Object?> params) =>
       runner.runClassAction(classIndex, row, params);

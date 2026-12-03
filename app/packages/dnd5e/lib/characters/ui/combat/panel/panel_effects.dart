@@ -119,12 +119,11 @@ class PanelEffect {
   bool get needsChoice => switch (kind) {
     PanelEffectKind.convert ||
     PanelEffectKind.recoverSlots ||
+    PanelEffectKind.concentrate ||
     PanelEffectKind.spendSlotForDice => true,
     PanelEffectKind.spend => amount == null,
     _ => false,
   };
-
-  bool get choiceSupported => needsChoice && kind != PanelEffectKind.convert;
 }
 
 List<PanelEffect> parseEffects(JsonObj o) => [

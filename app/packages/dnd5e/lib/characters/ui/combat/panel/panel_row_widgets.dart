@@ -3,7 +3,7 @@ import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../../../l10n/dnd5e_l10n.dart';
-import '../panels/critical_damage_roll.dart';
+import 'critical_damage_roll.dart';
 import 'panel_context.dart';
 import 'panel_frame.dart';
 import 'panel_rows.dart';

@@ -15,6 +15,7 @@ public static partial class ConditionAtoms
     public const string AttackAbilityKey = "attackAbility";
     public const string OffHandKey = "offHand";
     public const string CantripKey = "cantrip";
+    public const string ItemModeKey = "itemMode";
 
     private static IEnumerable<ConditionAtom> AttackAtoms() =>
     [
@@ -54,6 +55,15 @@ public static partial class ConditionAtoms
         },
         Flag(OffHandKey, ConditionScope.Attack, () => Strings.ConditionAtomOffHand, a => a.OffHand, () => Strings.ConditionTextOffHand),
         Flag(CantripKey, ConditionScope.Spell, () => Strings.ConditionAtomCantrip, a => a.Cantrip, () => Strings.CatalogConditionCantrip),
+        new(ItemModeKey, ConditionScope.Attack)
+        {
+            Label = () => Strings.ConditionAtomItemMode,
+            Parse = ConditionValues.Index,
+            Evaluate = (v, c) => c.Attack?.Mode is { } mode && mode == ConditionValues.Text(v),
+            Describe = (v, negated) => string.Format(negated ? Strings.ConditionTextNoItemMode : Strings.ConditionTextItemMode, ConditionValues.Text(v)),
+            Schema = ConditionValues.IndexSchema,
+            References = v => [new ConditionReference(ConditionReferenceKinds.ItemMode, ConditionValues.Text(v))],
+        },
     ];
 
     private static ConditionAtom Named<T>(string key, Func<string> label, Func<ConditionAttackFacts, T?> read, Func<T, string> valueLabel, Func<T, string> text)

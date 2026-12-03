@@ -1557,4 +1557,13 @@
   <data name="CharPlanFixedInChoice" xml:space="preserve">
     <value>This choice already gives it.</value>
   </data>
+  <data name="Dnd5eEntryActiveModeInvalid" xml:space="preserve">
+    <value>The active mode must be the key of one of the item's modes.</value>
+  </data>
+  <data name="Dnd5eEntryActiveModeNone" xml:space="preserve">
+    <value>This item has no modes.</value>
+  </data>
+  <data name="Dnd5eEntryActiveModeUnknown" xml:space="preserve">
+    <value>This item has no "{0}" mode. Modes: {1}.</value>
+  </data>
 </root>

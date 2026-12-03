@@ -50,5 +50,5 @@ public static class Dnd5eInventory
     }
 
     public static EnhancedItem Enhance(CharacterItem item, IReadOnlyDictionary<Guid, ItemTemplate> templates, Func<CharacterItem, IReadOnlyList<AppliedEnhancement>>? enhancements) =>
-        ItemEnhancer.Apply(InventoryView.Resolve(templates, item), enhancements?.Invoke(item) ?? []);
+        ItemEnhancer.Apply(ItemModes.Apply(InventoryView.Resolve(templates, item), item.ActiveMode), enhancements?.Invoke(item) ?? []);
 }

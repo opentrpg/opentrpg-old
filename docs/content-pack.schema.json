@@ -467,73 +467,6 @@
       },
       "additionalProperties": false
     },
-    "AlternateWeapon": {
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "name": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "range": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "damage": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "damageType": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "versatileDamage": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "properties": {
-          "type": [
-            "array",
-            "null"
-          ],
-          "items": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "rangeNormal": {
-          "type": [
-            "string",
-            "integer",
-            "null"
-          ],
-          "pattern": "^-?(?:0|[1-9]\\d*)$"
-        },
-        "rangeLong": {
-          "type": [
-            "string",
-            "integer",
-            "null"
-          ],
-          "pattern": "^-?(?:0|[1-9]\\d*)$"
-        }
-      },
-      "additionalProperties": false
-    },
     "Armor": {
       "type": [
         "object",
@@ -1776,6 +1709,11 @@
         },
         "cantrip": {
           "const": true
+        },
+        "itemMode": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "maxLength": 100
         },
         "armor": {
           "anyOf": [
@@ -3090,6 +3028,33 @@
         "weapon": {
           "$ref": "#/$defs/Weapon"
         },
+        "modes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/ItemMode"
+          }
+        },
+        "defaultMode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "switchCost": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "switchText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "armor": {
           "$ref": "#/$defs/Armor"
         },
@@ -3266,6 +3231,45 @@
               "null"
             ],
             "pattern": "^-?(?:0|[1-9]\\d*)$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ItemMode": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weapon": {
+          "$ref": "#/$defs/Weapon"
+        },
+        "proficiencyAs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modifiers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Modifier"
           }
         }
       },
@@ -6496,9 +6500,6 @@
             ],
             "pattern": "^-?(?:0|[1-9]\\d*)$"
           }
-        },
-        "alternate": {
-          "$ref": "#/$defs/AlternateWeapon"
         }
       },
       "additionalProperties": false

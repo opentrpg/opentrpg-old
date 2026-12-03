@@ -22,63 +22,11 @@ internal sealed partial class ContentPackValidator
     };
 
     private static ItemCategory? ImpliedCategory(PackItemJson item) =>
-        item.Weapon is not null ? ItemCategory.Weapon
+        item.Weapon is not null || item.Modes is not null ? ItemCategory.Weapon
         : item.Armor is { Category: { } armor } ? (string.Equals(armor.Trim(), "shield", StringComparison.OrdinalIgnoreCase) ? ItemCategory.Shield : ItemCategory.Armor)
         : item.Tool == true ? ItemCategory.Tool
         : item.Ammunition == true ? ItemCategory.Consumable
         : null;
-
-    private Dictionary<string, object?> AlternateProfile(string path, PackAlternateWeaponJson alternate)
-    {
-        var profile = new Dictionary<string, object?>(StringComparer.Ordinal);
-        if (NullableText($"{path}.name", alternate.Name, ItemLimits.NameMaxLength) is { } name)
-        {
-            profile["name"] = name;
-        }
-
-        if (alternate.Range?.Trim().ToLowerInvariant() is { Length: > 0 } range)
-        {
-            if (WeaponRanges.Contains(range))
-            {
-                profile["range"] = range;
-            }
-            else
-            {
-                AddError($"{path}.range", Strings.PackRangeMeleeOrRanged);
-            }
-        }
-
-        profile["damage"] = RequiredText($"{path}.damage", alternate.Damage, Dnd5eItemLimits.DiceMaxLength);
-        if (NullableText($"{path}.damageType", alternate.DamageType, Dnd5eItemLimits.DamageTypeMaxLength) is { } type)
-        {
-            profile["damageType"] = type.ToLowerInvariant();
-        }
-
-        if (NullableText($"{path}.versatileDamage", alternate.VersatileDamage, Dnd5eItemLimits.DiceMaxLength) is { } versatile)
-        {
-            profile["versatileDamage"] = versatile;
-        }
-
-        var properties = TextList($"{path}.properties", alternate.Properties, ItemLimits.MaxListEntries, Dnd5eItemLimits.PropertyMaxLength)
-            .Select(p => p.ToLowerInvariant())
-            .ToList();
-        if (properties.Count > 0)
-        {
-            profile["properties"] = properties;
-        }
-
-        if (OptionalInt($"{path}.rangeNormal", alternate.RangeNormal, 0, Dnd5eItemLimits.MaxRange) is { } normal)
-        {
-            profile["rangeNormal"] = normal;
-        }
-
-        if (OptionalInt($"{path}.rangeLong", alternate.RangeLong, 0, Dnd5eItemLimits.MaxRange) is { } far)
-        {
-            profile["rangeLong"] = far;
-        }
-
-        return profile;
-    }
 
     private Dnd5eItemData WeaponSection(string path, PackItemJson item, PackWeaponJson weapon, bool flatWeapon, Dictionary<string, object?> systemData, Dnd5eItemData data)
     {
@@ -137,11 +85,6 @@ internal sealed partial class ContentPackValidator
             }
 
             systemData["requires"] = minimums;
-        }
-
-        if (weapon.Alternate is { } alternate)
-        {
-            systemData["alternate"] = AlternateProfile($"{path}.weapon.alternate", alternate);
         }
 
         data = data with

@@ -821,7 +821,7 @@ deduced from them if missing (`Weapon`, `Armor` or `Shield`, `Tool`, `Consumable
 
 | Section | Fields |
 | --- | --- |
-| `weapon` | `category` (**required**: `simple`, `martial` or `exotic`), `range` (**required**: `melee` or `ranged`), `damage` (**required**, dice), `damageType` (**required**), `versatileDamage`, `properties` (`string[]`), `rangeNormal`, `rangeLong`, `special` (text of a special property, ≤ 10,000), `addAbilityToDamage`, `requires` and `alternate` (see below). The default subcategory is "Martial Ranged", "Simple Melee"... |
+| `weapon` | `category` (**required**: `simple`, `martial` or `exotic`), `range` (**required**: `melee` or `ranged`), `damage` (**required**, dice), `damageType` (**required**), `versatileDamage`, `properties` (`string[]`), `rangeNormal`, `rangeLong`, `special` (text of a special property, ≤ 10,000), `addAbilityToDamage` and `requires` (see below). The default subcategory is "Martial Ranged", "Simple Melee"... |
 | `armor` | `category` (**required**: `light`, `medium`, `heavy` or `shield`), `baseAc` (**required**), `dexBonus` (default: yes except heavy), `maxDexBonus` (default 2 for medium), `strMin`, `stealthDisadvantage` and `exotic` (`true`: exotic armor; it keeps its weight category and adds the `exotic` property; not allowed on shields). |
 | `tool` | `true`: the item is a tool. |
 | `ammunition` | `true`: the item is ammunition ("Ammunition" subcategory). |
@@ -860,7 +860,6 @@ The firearm type is the `weapon.category` itself (an `exotic` blunderbuss with `
 | --- | --- |
 | `addAbilityToDamage` | `bool`. Whether the damage adds the ability modifier. Defaults to yes, **except firearms**, which do not add it unless `true` is set. |
 | `requires` | Minimum scores to use it without penalty: `{ "str": 15 }` (1–30). Below them, the attack carries the warning "Requires Strength 15; you have 12." in `warnings`. |
-| `alternate` | Second profile (double or switch weapons): `{ "name"?, "range"?, "damage", "damageType"?, "versatileDamage"?, "properties"?, "rangeNormal"?, "rangeLong"? }`. The sheet shows a second attack with the same `itemId`, named `name` or "<weapon> (alternate profile)"; what is missing is taken from the weapon. |
 
 `heavy` weapons add the warning "Disadvantage: heavy weapon and small size." to characters of
 size `tiny` or `small` (see `grants.size`).
@@ -869,11 +868,55 @@ size `tiny` or `small` (see `grants.size`).
 {"index": "mipaquete-pistola", "name": "Pistola de ejemplo",
  "weapon": {"category": "martial", "range": "ranged", "damage": "1d8", "damageType": "piercing", "rangeNormal": 30, "rangeLong": 90, "requires": {"dex": 13}},
  "firearm": {"misfire": 1, "era": "renaissance"}},
-{"index": "mipaquete-maza-doble", "name": "Maza doble",
- "weapon": {"category": "exotic", "range": "melee", "damage": "1d8", "damageType": "bludgeoning", "properties": ["heavy"],
-            "alternate": {"name": "Maza doble (mango)", "damage": "1d4", "properties": ["light"]}}},
 {"index": "mipaquete-amuleto", "name": "Amuleto del vigía", "category": "MagicItem", "rarity": "Uncommon",
  "requiresAttunement": true, "attunementClasses": ["mipaquete-vigia"]}
+```
+
+#### Item modes (`modes`)
+
+An item with several complete forms (double, switch or transforming weapons, fire modes) carries `modes`
+instead of `weapon`; an item has one or the other, never both (`items[i].modes`: error). `category` is
+deduced as `Weapon`.
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `modes` | `Mode[]` | 2–6 modes with unique keys. |
+| `defaultMode` | `string` | **Required** with `modes`: the key of one of them. The mode an item starts in. |
+| `switchCost` | `string?` | What switching costs: `None` (any time, between attacks too; the default), `ObjectInteraction`, `BonusAction`, `Action` or `Custom`. |
+| `switchText` | `string?` | ≤ 200. **Required** with `Custom` and only allowed with it: the cost in words. |
+
+**`Mode`**:
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `key` | `string` | **Required**: lowercase letters, digits and hyphens (≤ 100), unique in the item. |
+| `name` | `string` | **Required**, ≤ 200. |
+| `weapon` | `object` | **Required**: a complete [`weapon` section](#weapon-armor-tool-ammunition-and-firearm-sections) with its own `properties`, `requires`, `addAbilityToDamage` and `special`. Errors carry the path `items[i].modes[j].weapon.*`. |
+| `proficiencyAs` | `string?` | Index of a weapon whose proficiency also covers this mode (`"warhammer"`). |
+| `modifiers` | `Modifier[]?` | Like the item's `modifiers`, but active only while the item is equipped (and attuned if needed) **and** this mode is active. The item's own `modifiers` apply in every mode. |
+
+`defaultMode`, `switchCost` and `switchText` without `modes` are an error at `items[i].modes`. A
+`firearm` section adds the `firearm` property to every mode. The catalog shows the item with the
+default mode's data (subcategory, damage, properties, range) and every mode in `system.modes`
+(`{ key, name, weapon: { subcategory, damage: { dice, type, versatile }, properties, range: { normal, long },
+requires?, addAbilityToDamage?, special? }, proficiencyAs?, modifiers? }`), next to `defaultMode`, `switchCost` and
+`switchText`.
+
+**On the character.** Each inventory entry keeps its mode in `system.activeMode`, set to `defaultMode` when
+the item is added; a missing or unknown stored key reads as `defaultMode`. The owner (or the DM) switches it
+with `PATCH …/inventory/{itemId}` `{ "system": { "activeMode": "maza" } }`, with no approval, like equipping;
+a key the item does not have is a 400 at `system.activeMode`, and the change sends `character.updated`.
+The sheet lists **only the active mode's attack**, with `mode: { key, name }`, `modes: [{ key, name }]`,
+`switchCost` and `switchText`; damage, properties, range, proficiency, requirements (as `warnings`) and the
+mode's `modifiers` are the active mode's. A condition can ask for it with
+[`itemMode`](#conditions). Items made in the app have no modes.
+
+```json
+{"index": "mipaquete-martillo-doble", "name": "Martillo doble de ejemplo", "defaultMode": "filo", "switchCost": "None",
+ "modes": [
+  {"key": "filo", "name": "Filo", "weapon": {"category": "martial", "range": "melee", "damage": "1d8", "damageType": "slashing"}},
+  {"key": "maza", "name": "Maza", "weapon": {"category": "martial", "range": "melee", "damage": "1d12", "damageType": "bludgeoning",
+    "properties": ["heavy", "reach", "two-handed", "mipaquete-superpesada"], "requires": {"str": 16}}, "proficiencyAs": "warhammer"}]}
 ```
 
 **Catalog filter.** `GET /api/v1/systems/dnd5e/catalog/items?group=<group>` filters by group:
@@ -2764,6 +2807,7 @@ nesting and 12 atoms in total.
 | `otherWeapon` | `bool` | another weapon is equipped. |
 | `attackAbility` | `str`…`cha` | the line uses that ability. |
 | `offHand` | `true` | the line is the off-hand attack (no such line is built yet, so it never holds). |
+| `itemMode` | mode key | the line is made with an item whose active [mode](#item-modes-modes) has that key. |
 
 **Spell atom** (`context: "Spell"`): `cantrip: true`, only in `SpellSaveDcBonus` and `SpellAttackBonus`. The
 sheet then gives `cantripSaveDc` / `cantripAttackBonus` with the breakdowns `spellSaveDc.<class>.cantrip` and
@@ -2787,7 +2831,7 @@ Other systems and later features register their own atoms in the open atom regis
 `SpellSaveDcBonus` and `SpellAttackBonus`; sheet atoms everywhere a condition is accepted. `AbilityBonus`,
 `AbilitySet`, `AbilityMax`, `ResourceMaxBonus`, `DeathSaveFailures` and `HitDiceRecovery` take no condition.
 References must exist: `state` in a panel of the pack or of a pack it reaches, `hasCondition` among the
-conditions, `resource.key` among the resources of the pack or the catalog.
+conditions, `resource.key` among the resources of the pack or the catalog, `itemMode` among the mode keys of the items of the pack or of the packs it reaches.
 
 **Breakdowns**: a conditional bonus shows its line with `condition`, the text of the condition in the
 request language ("while wearing no armor or light armor"); the app shows it under the line.

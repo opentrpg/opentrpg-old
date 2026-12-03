@@ -36,7 +36,17 @@ public sealed record AttackDto(
     public bool Natural { get; init; }
 
     public PowerAttackDto? PowerAttack { get; init; }
+
+    public AttackModeDto? Mode { get; init; }
+
+    public IReadOnlyList<AttackModeDto> Modes { get; init; } = [];
+
+    public string? SwitchCost { get; init; }
+
+    public string? SwitchText { get; init; }
 }
+
+public sealed record AttackModeDto(string Key, string Name);
 
 public sealed record PowerAttackDto(int AttackPenalty, int DamageBonus, string Source);
 

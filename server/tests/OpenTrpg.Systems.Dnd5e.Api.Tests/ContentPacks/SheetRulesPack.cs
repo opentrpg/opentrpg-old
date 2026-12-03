@@ -172,22 +172,4 @@ public static partial class SheetRulesPack
         },
         ["firearm"] = new JsonObject { ["misfire"] = 1, ["era"] = "Renaissance" },
     };
-
-    private static JsonObject DoubleMace() => new()
-    {
-        ["index"] = I("maza-doble"),
-        ["name"] = "Maza doble de ejemplo",
-        ["costCp"] = 3000,
-        ["weightLb"] = 8,
-        ["description"] = new JsonArray("Arma ficticia."),
-        ["weapon"] = new JsonObject
-        {
-            ["category"] = "exotic",
-            ["range"] = "melee",
-            ["damage"] = "1d8",
-            ["damageType"] = "bludgeoning",
-            ["properties"] = new JsonArray("heavy"),
-            ["alternate"] = new JsonObject { ["name"] = "Maza doble (mango)", ["damage"] = "1d4", ["properties"] = new JsonArray("light") },
-        },
-    };
 }

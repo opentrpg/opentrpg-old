@@ -6,19 +6,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-public sealed record AlternateWeaponProfile(string? Name, string Damage, string? DamageType)
-{
-    public string? VersatileDamage { get; init; }
-
-    public string? Range { get; init; }
-
-    public IReadOnlyList<string> Properties { get; init; } = [];
-
-    public int? RangeNormal { get; init; }
-
-    public int? RangeLong { get; init; }
-}
-
 public sealed record WeaponRules
 {
     public static WeaponRules None { get; } = new();
@@ -26,8 +13,6 @@ public sealed record WeaponRules
     public bool? AddAbilityToDamage { get; init; }
 
     public IReadOnlyDictionary<string, int> Requires { get; init; } = new Dictionary<string, int>();
-
-    public AlternateWeaponProfile? Alternate { get; init; }
 
     public IReadOnlyList<string> AttunementClasses { get; init; } = [];
 
@@ -63,26 +48,10 @@ public sealed record WeaponRules
                 }
             }
 
-            AlternateWeaponProfile? alternate = null;
-            if (root.TryGetProperty("alternate", out var alt) && alt.ValueKind == JsonValueKind.Object && Text(alt, "damage") is { } damage)
-            {
-                alternate = new AlternateWeaponProfile(Text(alt, "name"), damage, Text(alt, "damageType"))
-                {
-                    VersatileDamage = Text(alt, "versatileDamage"),
-                    Range = Text(alt, "range"),
-                    Properties = alt.TryGetProperty("properties", out var props) && props.ValueKind == JsonValueKind.Array
-                        ? props.EnumerateArray().Where(p => p.ValueKind == JsonValueKind.String).Select(p => p.GetString()!).ToList()
-                        : [],
-                    RangeNormal = Int(alt, "rangeNormal"),
-                    RangeLong = Int(alt, "rangeLong"),
-                };
-            }
-
             return new WeaponRules
             {
                 AddAbilityToDamage = root.TryGetProperty("addAbilityToDamage", out var add) && add.ValueKind is JsonValueKind.True or JsonValueKind.False ? add.GetBoolean() : null,
                 Requires = requires,
-                Alternate = alternate,
                 AttunementClasses = root.TryGetProperty("attunementClasses", out var classes) && classes.ValueKind == JsonValueKind.Array
                     ? classes.EnumerateArray().Where(c => c.ValueKind == JsonValueKind.String).Select(c => c.GetString()!).ToList()
                     : [],
@@ -98,9 +67,6 @@ public sealed record WeaponRules
 
     private static string? Text(JsonElement element, string name) =>
         element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String && value.GetString()?.Trim() is { Length: > 0 } text ? text : null;
-
-    private static int? Int(JsonElement element, string name) =>
-        element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var number) ? number : null;
 
     public IEnumerable<string> UnmetRequirements(Func<string, int> score, Func<string, string> abilityName)
     {

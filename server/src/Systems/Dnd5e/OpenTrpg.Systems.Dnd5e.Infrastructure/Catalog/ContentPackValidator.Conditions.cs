@@ -1,4 +1,6 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
@@ -97,6 +99,7 @@ internal sealed partial class ContentPackValidator
             .OfType<string>()
             .Concat((_context.ResourceKeys ?? []).Where(r => IsOtherSource(r.Source)).Select(r => r.Key))
             .ToHashSet(StringComparer.Ordinal);
+        var modes = ItemModeKeys(rows.Items.Select(i => i.Data.SystemJson)).Concat(_context.ItemModes ?? new HashSet<string>()).ToHashSet(StringComparer.Ordinal);
         foreach (var (path, reference) in _conditionReferences)
         {
             var error = reference.Kind switch
@@ -107,6 +110,7 @@ internal sealed partial class ContentPackValidator
                     => string.Format(Strings.PackStateUnknown, string.Join(", ", Domain.Catalog.DamageTypes.Conditions)),
                 ConditionReferenceKinds.Resource when !resources.Contains(reference.Key) =>
                     string.Format(Strings.PackResourceUnknown, reference.Key, string.Join(", ", resources.Order(StringComparer.Ordinal))),
+                ConditionReferenceKinds.ItemMode when !modes.Contains(reference.Key) => string.Format(Strings.PackConditionItemModeUnknown, reference.Key),
                 _ => null,
             };
             if (error is not null)
@@ -115,6 +119,12 @@ internal sealed partial class ContentPackValidator
             }
         }
     }
+
+    internal static IEnumerable<string> ItemModeKeys(IEnumerable<string?> systems) =>
+        systems
+            .Where(json => json?.Contains($"\"{ItemModeSet.ModesKey}\"", StringComparison.Ordinal) == true)
+            .Select(json => ItemModeSet.Of(JsonNode.Parse(json!) as JsonObject))
+            .SelectMany(set => set?.Modes.Select(m => m.Key) ?? []);
 
     internal static IEnumerable<string> PanelStates(IEnumerable<string?> panels) =>
         panels

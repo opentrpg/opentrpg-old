@@ -36,11 +36,13 @@ public static class CombatSummaryBuilder
         var attacks = CombatCalculator.Attacks(
                 character,
                 sheet,
-                equipped.Select(i => new EquippedWeapon(i.Entry.Id, i.Template?.Index, i.Effective, i.Entry.Attuned)
-                {
-                    Rules = WeaponRules.Parse(i.Template?.SystemJson),
-                    EnhancementBonuses = i.Enhanced.Bonuses,
-                }),
+                equipped.Select(i => ItemModes.Apply(
+                    new EquippedWeapon(i.Entry.Id, i.Template?.Index, i.Effective, i.Entry.Attuned)
+                    {
+                        Rules = WeaponRules.Parse(i.Template?.SystemJson),
+                        EnhancementBonuses = i.Enhanced.Bonuses,
+                    },
+                    i.Entry.ActiveMode)),
                 PanelResolver.StateModifiers(character, sheet, catalog))
             .Select(a => new AttackDto(
                 a.ItemId, a.Name, a.AttackBonus, a.Damage, a.DamageType, a.VersatileDamage, a.Range, a.Properties, a.Notes,
@@ -51,6 +53,10 @@ public static class CombatSummaryBuilder
                 Warnings = a.Warnings,
                 Natural = a.Natural,
                 PowerAttack = a.PowerAttack is { } power ? new PowerAttackDto(power.AttackPenalty, power.DamageBonus, power.Source) : null,
+                Mode = a.Modes is { } modes ? new AttackModeDto(modes.Active.Key, modes.Active.Name) : null,
+                Modes = a.Modes?.Modes.Select(m => new AttackModeDto(m.Key, m.Name)).ToList() ?? [],
+                SwitchCost = a.Modes?.SwitchCost.ToString(),
+                SwitchText = a.Modes?.SwitchText,
             })
             .ToList();
 

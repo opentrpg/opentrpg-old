@@ -37,7 +37,7 @@ public interface IItemSystem
 
     JsonObject? DescribeOverrides(string? systemJson);
 
-    JsonObject DescribeEntry(CharacterItem entry);
+    JsonObject DescribeEntry(CharacterItem entry, EffectiveItem item);
 
     JsonObject DescribeInventory(CharacterRef character, int carryingCapacity);
 

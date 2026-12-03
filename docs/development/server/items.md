@@ -30,10 +30,11 @@
   handlers with the campaign's, an unknown category answers 400 on `category`. An item without a
   category shows the system's `FallbackCategory` (5e: `Other`).
 - Per-entry state: `CharacterItem.SystemStateJson` is an opaque JSON object the core stores and never
-  reads (5e: `{"attuned":true}`). The system describes it (`DescribeEntry`, `DescribeInventory`),
+  reads (5e: `{"attuned":true,"activeMode":"maza"}`). The system describes it (`DescribeEntry`, which also gets
+  the effective item, and `DescribeInventory`),
   validates and applies the inventory PATCH's `system` object, which the core passes on untouched
   (`ValidateEntrySystem`, errors under `system.*`; `ApplyEntrySystemAsync`; 5e:
-  `{ equipped?, notes?, sortOrder?, charges?, system?: { attuned?, replaceAttunedItemId? } }`) and
+  `{ equipped?, notes?, sortOrder?, charges?, system?: { attuned?, replaceAttunedItemId?, activeMode? } }`) and
   answers whether an entry is locked for a sale or a return to the stash (`EntryLockProblem`, with its
   own message).
 - Entry uses: `IItemSystem.EntryUses` (default `null`) fills `CharacterItemDto.uses` (`ElementUsesDto`);

@@ -51,6 +51,14 @@ internal sealed class PackItemJson
 
     public PackWeaponJson? Weapon { get; set; }
 
+    public List<PackItemModeJson?>? Modes { get; set; }
+
+    public string? DefaultMode { get; set; }
+
+    public string? SwitchCost { get; set; }
+
+    public string? SwitchText { get; set; }
+
     public PackArmorJson? Armor { get; set; }
 
     public bool? Tool { get; set; }
@@ -93,27 +101,19 @@ internal sealed class PackWeaponJson
     public bool? AddAbilityToDamage { get; set; }
 
     public Dictionary<string, int?>? Requires { get; set; }
-
-    public PackAlternateWeaponJson? Alternate { get; set; }
 }
 
-internal sealed class PackAlternateWeaponJson
+internal sealed class PackItemModeJson
 {
+    public string? Key { get; set; }
+
     public string? Name { get; set; }
 
-    public string? Range { get; set; }
+    public PackWeaponJson? Weapon { get; set; }
 
-    public string? Damage { get; set; }
+    public string? ProficiencyAs { get; set; }
 
-    public string? DamageType { get; set; }
-
-    public string? VersatileDamage { get; set; }
-
-    public List<string?>? Properties { get; set; }
-
-    public int? RangeNormal { get; set; }
-
-    public int? RangeLong { get; set; }
+    public List<PackModifierJson?>? Modifiers { get; set; }
 }
 
 internal sealed class PackArmorJson

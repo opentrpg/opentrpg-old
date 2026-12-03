@@ -92,6 +92,8 @@ public sealed record ConditionAttackFacts(AttackRange? Range, AttackWith With)
 
     public bool Cantrip { get; init; }
 
+    public string? Mode { get; init; }
+
     public static WeaponCategory? CategoryOf(string? subcategory)
     {
         var first = (subcategory ?? string.Empty).Trim().Split(' ', 2)[0];

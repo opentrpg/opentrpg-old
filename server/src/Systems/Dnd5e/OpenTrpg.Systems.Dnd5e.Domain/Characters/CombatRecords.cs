@@ -5,6 +5,7 @@ using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
@@ -14,6 +15,10 @@ public sealed record EquippedWeapon(Guid? ItemId, string? TemplateIndex, Effecti
     public WeaponRules Rules { get; init; } = WeaponRules.None;
 
     public IReadOnlyList<EnhancementBonus> EnhancementBonuses { get; init; } = [];
+
+    public string? ProficiencyAs { get; init; }
+
+    public WeaponModes? Modes { get; init; }
 }
 
 public sealed record AttackValue(
@@ -48,6 +53,8 @@ public sealed record AttackValue(
     public string? VersatileDice { get; init; }
 
     public ConditionContext? Conditions { get; init; }
+
+    public WeaponModes? Modes { get; init; }
 
     public AttackValue With(IReadOnlyList<StateAttackModifier> modifiers)
     {

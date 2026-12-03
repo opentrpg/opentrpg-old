@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Items;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
@@ -56,7 +57,16 @@ public sealed class Dnd5eItemSystem(
 
     public JsonObject? DescribeOverrides(string? systemJson) => systemJson is null ? null : Dnd5eItemOverrides.Parse(systemJson).ToJson();
 
-    public JsonObject DescribeEntry(CharacterItem entry) => new() { ["attuned"] = entry.Attuned };
+    public JsonObject DescribeEntry(CharacterItem entry, EffectiveItem item)
+    {
+        var json = new JsonObject { ["attuned"] = entry.Attuned };
+        if (ItemModes.Of(item) is { } modes)
+        {
+            json[Dnd5eEntryChange.ActiveModeKey] = modes.Active(entry.ActiveMode).Key;
+        }
+
+        return json;
+    }
 
     public ElementUsesDto? EntryUses(CharacterItem entry) => UsesOf(entry);
 
@@ -80,13 +90,19 @@ public sealed class Dnd5eItemSystem(
     public async Task OnInventoryChangedAsync(CharacterRef character, InventoryChange change, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
-        var pending = loaded.Items.Where(i => i.TemplateId is not null && i.Uses is null).ToList();
+        var pending = loaded.Items.Where(i => i.TemplateId is not null && (i.Uses is null || i.ActiveMode is null)).ToList();
         var templates = await InventoryView.LoadTemplatesAsync(itemTemplates, pending.Select(i => i.TemplateId), cancellationToken);
         foreach (var entry in pending)
         {
-            if (InventoryView.Resolve(templates, entry).Uses is { } uses)
+            var effective = InventoryView.Resolve(templates, entry);
+            if (entry.Uses is null && effective.Uses is { } uses)
             {
                 loaded.StartItemUses(entry.Id, uses, clock.UtcNow);
+            }
+
+            if (entry.ActiveMode is null && ItemModes.Of(effective) is { } modes)
+            {
+                loaded.Character.SetItemSystemState(entry.Id, entry.WithActiveMode(modes.Active(null).Key), clock.UtcNow);
             }
         }
 
@@ -110,6 +126,19 @@ public sealed class Dnd5eItemSystem(
         CancellationToken cancellationToken = default)
     {
         var change = Dnd5eEntryChange.ReadChecked(system);
+        if (change.ActiveMode is { } mode)
+        {
+            var modes = ItemModes.Of(InventoryView.Resolve(templates, entry));
+            if (modes is null || !modes.Has(mode))
+            {
+                throw AppException.Validation("system." + Dnd5eEntryChange.ActiveModeKey, modes is null
+                    ? Strings.Dnd5eEntryActiveModeNone
+                    : string.Format(Strings.Dnd5eEntryActiveModeUnknown, mode, string.Join(", ", modes.Modes.Select(m => m.Key))));
+            }
+
+            character.Character.SetItemSystemState(entry.Id, entry.WithActiveMode(mode), now);
+        }
+
         if (!change.ChangesAttunement)
         {
             return;

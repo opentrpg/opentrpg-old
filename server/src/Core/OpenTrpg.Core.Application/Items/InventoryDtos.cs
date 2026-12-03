@@ -45,7 +45,7 @@ public sealed record CharacterItemDto(
             effective.IsCustom,
             template?.Index)
         {
-            System = items.DescribeEntry(item),
+            System = items.DescribeEntry(item, effective),
             Uses = items.EntryUses(item),
         };
     }

@@ -909,4 +909,28 @@
   <data name="PackFixedKinds" xml:space="preserve">
     <value>Solo se admite en elecciones de estos tipos: {0}.</value>
   </data>
+  <data name="PackItemModesRequired" xml:space="preserve">
+    <value>"defaultMode", "switchCost" y "switchText" solo van con "modes".</value>
+  </data>
+  <data name="PackItemWeaponAndModes" xml:space="preserve">
+    <value>Un objeto lleva "weapon" o "modes", nunca los dos.</value>
+  </data>
+  <data name="PackItemModesCount" xml:space="preserve">
+    <value>Un objeto tiene entre {0} y {1} modos.</value>
+  </data>
+  <data name="PackItemModeKeyDuplicate" xml:space="preserve">
+    <value>El modo "{0}" está repetido en este objeto.</value>
+  </data>
+  <data name="PackItemDefaultModeUnknown" xml:space="preserve">
+    <value>El modo por defecto debe ser uno de los modos del objeto: {0}.</value>
+  </data>
+  <data name="PackSwitchTextRequired" xml:space="preserve">
+    <value>Un coste de cambio "Custom" necesita "switchText".</value>
+  </data>
+  <data name="PackSwitchTextOnlyCustom" xml:space="preserve">
+    <value>"switchText" solo va con el coste de cambio "Custom".</value>
+  </data>
+  <data name="PackConditionItemModeUnknown" xml:space="preserve">
+    <value>Ningún objeto del paquete ni de los paquetes que requiere tiene el modo "{0}".</value>
+  </data>
 </root>

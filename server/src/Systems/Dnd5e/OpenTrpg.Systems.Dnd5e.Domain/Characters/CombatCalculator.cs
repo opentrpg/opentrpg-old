@@ -88,7 +88,7 @@ public static partial class CombatCalculator
 
     private static IEnumerable<string> WeaponKeys(EquippedWeapon weapon)
     {
-        foreach (var key in new[] { weapon.TemplateIndex, weapon.Item.Name }.Where(k => !string.IsNullOrWhiteSpace(k)).Select(k => Slug(k!)))
+        foreach (var key in new[] { weapon.ProficiencyAs, weapon.TemplateIndex, weapon.Item.Name }.Where(k => !string.IsNullOrWhiteSpace(k)).Select(k => Slug(k!)))
         {
             yield return key;
             yield return key + "s";

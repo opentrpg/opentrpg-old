@@ -60,9 +60,9 @@ public partial class SheetRulesPackTests
         Assert.Equal("1d8", shot.Damage);
         Assert.DoesNotContain(shot.DamageBreakdown.Parts, p => p.Source == "ability");
         Assert.Contains("Requires Dexterity 16; you have 14.", shot.Warnings);
-        var profiles = armed.Combat.Attacks.Where(a => a.ItemId == mace).Select(a => a.Name).ToList();
-        Assert.Equal(["Maza doble de ejemplo", "Maza doble (mango)"], profiles);
-        Assert.StartsWith("1d4", armed.Combat.Attacks.Single(a => a.Name == "Maza doble (mango)").Damage, StringComparison.Ordinal);
+        var line = Assert.Single(armed.Combat.Attacks, a => a.ItemId == mace);
+        Assert.Equal(("Maza doble de ejemplo", "cabeza", "None", 0), (line.Name, line.Mode!.Key, line.SwitchCost, line.Warnings.Count));
+        Assert.StartsWith("1d8", line.Damage, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -137,7 +137,7 @@ public partial class SheetRulesPackTests
         pack["feats"]![1]!["choices"]![0]!["from"] = new JsonArray("cold", "lava");
         var items = pack["items"]!.AsArray();
         items[0]!["weapon"]!["requires"] = new JsonObject { ["luck"] = 12 };
-        items[1]!["weapon"]!["alternate"]!["range"] = "orbital";
+        items[1]!["modes"]![1]!["weapon"]!["range"] = "orbital";
         items[3]!["requiresAttunement"] = false;
         pack["feats"]![0]!["index"] = "reglas-malas-renuncia";
         pack["feats"]![1]!["index"] = "reglas-malas-elemental";
@@ -167,7 +167,7 @@ public partial class SheetRulesPackTests
                      "races[0].grants.naturalWeapons[0].damage",
                      "feats[1].choices[0].from[1]",
                      "items[0].weapon.requires.luck",
-                     "items[1].weapon.alternate.range",
+                     "items[1].modes[1].weapon.range",
                      "items[3].attunementClasses",
                  })
         {

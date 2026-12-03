@@ -36,8 +36,12 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
 - Item modifiers are added before overrides, except for weapon attack/damage bonuses, which the combat view
   applies per weapon. Overridden ability scores, proficiency bonus and Perception feed the values derived from them.
 - Ability improvements and feats cannot raise a score above 20 unless a feature raises the cap.
-- `CombatCalculator.Attacks` builds one `AttackValue` per weapon profile (an alternate profile of a weapon counts
-  as a second weapon), natural weapons and the unarmed strike. Critical range and power attacks come from feature
+- `CombatCalculator.Attacks` builds one `AttackValue` per equipped weapon, natural weapon and the unarmed strike.
+  A weapon with modes gives only its active mode's line: `ItemModes.Apply` replaces the item's damage,
+  properties, range, subcategory and modifiers with the mode's (marking the effective system with `activeMode` so a
+  second call is a no-op) and the weapon's `requires`, `addAbilityToDamage` and `proficiencyAs` with the mode's.
+  `Dnd5eInventory.Enhance` applies it with the entry's stored mode, so the gear, the item effects and the attacks
+  agree; `CombatCalculator` applies the default mode to any weapon that reaches it unapplied. Critical range and power attacks come from feature
   modifiers; weapon requirements and heavy-weapon-for-small-size produce warnings.
 - `ItemEnhancer` steps damage dice along `1, 1d4, 1d6, 1d8, 1d10, 1d12, 2d8, 2d10, 2d12` (2d6 counts as 1d12).
 - Multiclassing (`MulticlassRules`): only the class's `multiclassing` pack data (minimum scores, `anyOf`

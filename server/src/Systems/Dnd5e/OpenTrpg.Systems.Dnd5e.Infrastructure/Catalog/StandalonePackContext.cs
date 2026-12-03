@@ -72,6 +72,8 @@ internal static class StandalonePackContext
                 .ToList(),
             Conditions = all.SelectMany(r => r.Conditions).Where(x => Other(x.Source)).Select(x => x.Index).ToHashSet(StringComparer.Ordinal),
             Creatures = all.SelectMany(r => r.Creatures).Where(x => Other(x.Source)).Select(x => x.Index).ToHashSet(StringComparer.Ordinal),
+            ItemModes = ContentPackValidator.ItemModeKeys(packs.Where(p => Other(p.Id)).SelectMany(p => p.Rows.Items.Select(i => i.Data.SystemJson)))
+                .ToHashSet(StringComparer.Ordinal),
             PanelStates = ContentPackValidator.PanelStates(classRows.Where(x => Other(x.Source)).Select(x => x.PanelJson)
                     .Concat(subclassRows.Where(x => Other(x.Source)).Select(x => x.PanelJson)))
                 .ToHashSet(StringComparer.Ordinal),

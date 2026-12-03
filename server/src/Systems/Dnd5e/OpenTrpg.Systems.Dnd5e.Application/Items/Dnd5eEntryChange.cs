@@ -6,10 +6,12 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Items;
 
-public sealed record Dnd5eEntryChange(bool? Attuned, Guid? ReplaceAttunedItemId)
+public sealed record Dnd5eEntryChange(bool? Attuned, Guid? ReplaceAttunedItemId, string? ActiveMode = null)
 {
     public const string AttunedKey = "attuned";
     public const string ReplaceAttunedItemIdKey = "replaceAttunedItemId";
+    public const string ActiveModeKey = "activeMode";
+    private const int ActiveModeMaxLength = 100;
 
     public bool ChangesAttunement => Attuned is not null || ReplaceAttunedItemId is not null;
 
@@ -41,7 +43,20 @@ public sealed record Dnd5eEntryChange(bool? Attuned, Guid? ReplaceAttunedItemId)
             }
         }
 
-        return new Dnd5eEntryChange(attuned, replace);
+        string? mode = null;
+        if (Find(system, ActiveModeKey) is { } modeNode)
+        {
+            if (modeNode is JsonValue value && value.TryGetValue<string>(out var text) && text.Trim() is { Length: > 0 and <= ActiveModeMaxLength } key)
+            {
+                mode = key;
+            }
+            else
+            {
+                errors.Add("system." + ActiveModeKey, Strings.Dnd5eEntryActiveModeInvalid);
+            }
+        }
+
+        return new Dnd5eEntryChange(attuned, replace, mode);
     }
 
     public static Dnd5eEntryChange ReadChecked(JsonObject system)

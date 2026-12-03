@@ -33,7 +33,8 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
 - `ConditionAtoms` is an open registry: each `ConditionAtom` brings its scope (`Sheet`, `Attack`, `Spell`,
   `TargetRoll`), parse (validates and normalizes the value), evaluate, describe (with a negated form when it reads
   better than "not (…)"), schema fragment, vocabulary values and the references the pack validator must find
-  (`state`, `condition`, `resource`, later `itemMode` and `counter`). Later features call `Register` once at
+  (`state`, `condition`, `resource`, `itemMode`, later `counter`). `itemMode` reads `ConditionAttackFacts.Mode`, the
+  key of the weapon's active mode. Later features call `Register` once at
   startup with a key that is not taken; the vocabulary, the pack schema and the validator pick it up.
 - `ConditionEvaluator.Holds(condition, context)`: no condition holds; attack atoms need `context.Attack` and are
   false on the sheet; `TargetRoll` atoms never hold (nobody records the target's roll). `ConditionContext.Sheet`

@@ -303,6 +303,11 @@
             "context": "Spell"
           },
           {
+            "key": "itemMode",
+            "label": "Modo del objeto",
+            "context": "Attack"
+          },
+          {
             "key": "armor",
             "label": "Armadura puesta",
             "context": "Sheet",
@@ -4367,7 +4372,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [],
@@ -5474,7 +5483,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -8220,7 +8233,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -9955,7 +9972,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -11735,7 +11756,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -13338,7 +13363,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -14941,7 +14970,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -16545,7 +16578,11 @@
               "criticalRangeSource": null,
               "warnings": [],
               "natural": false,
-              "powerAttack": null
+              "powerAttack": null,
+              "mode": null,
+              "modes": [],
+              "switchCost": null,
+              "switchText": null
             }
           ],
           "spellSlots": [
@@ -18157,7 +18194,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -19760,7 +19801,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -21363,7 +21408,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -22966,7 +23015,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -24570,7 +24623,11 @@
               "criticalRangeSource": null,
               "warnings": [],
               "natural": false,
-              "powerAttack": null
+              "powerAttack": null,
+              "mode": null,
+              "modes": [],
+              "switchCost": null,
+              "switchText": null
             }
           ],
           "spellSlots": [
@@ -26262,7 +26319,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -27911,7 +27972,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -29567,7 +29632,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -31170,7 +31239,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -32897,7 +32970,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -34500,7 +34577,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -36103,7 +36184,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -39908,7 +39993,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -41713,7 +41802,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -44455,7 +44548,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": null,
@@ -44496,7 +44593,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -46626,7 +46727,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": null,
@@ -46667,7 +46772,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -50377,7 +50486,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": "<id125>",
@@ -50420,7 +50533,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": null,
@@ -50461,7 +50578,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -53149,7 +53270,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": "<id125>",
@@ -53192,7 +53317,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": null,
@@ -53233,7 +53362,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -55209,7 +55342,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": "<id125>",
@@ -55252,7 +55389,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": null,
@@ -55293,7 +55434,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -57269,7 +57414,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": "<id125>",
@@ -57312,7 +57461,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": null,
@@ -57353,7 +57506,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -59357,7 +59514,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": "<id125>",
@@ -59400,7 +59561,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           },
           {
             "itemId": null,
@@ -59441,7 +59606,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [
@@ -60878,7 +61047,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [],
@@ -61694,7 +61867,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [],
@@ -62510,7 +62687,11 @@
             "criticalRangeSource": null,
             "warnings": [],
             "natural": false,
-            "powerAttack": null
+            "powerAttack": null,
+            "mode": null,
+            "modes": [],
+            "switchCost": null,
+            "switchText": null
           }
         ],
         "spellSlots": [],

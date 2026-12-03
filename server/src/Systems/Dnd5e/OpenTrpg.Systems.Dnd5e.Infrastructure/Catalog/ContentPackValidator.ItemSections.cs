@@ -16,7 +16,7 @@ internal sealed partial class ContentPackValidator
             AddError($"{path}.armor", Strings.PackArmorConflict);
         }
 
-        if (item.Weapon is not null)
+        if (item.Weapon is not null || item.Modes is not null)
         {
             AddError($"{path}.armor", Strings.PackItemWeaponAndArmor);
         }
@@ -66,6 +66,8 @@ internal sealed partial class ContentPackValidator
             data = WeaponSection(path, item, weapon, flatWeapon, systemData, data);
         }
 
+        data = ModesSection(path, item, flatWeapon, systemData, data);
+
         if (item.Armor is { } armor)
         {
             data = ArmorSection(path, item, armor, flatArmor, data);
@@ -84,7 +86,7 @@ internal sealed partial class ContentPackValidator
 
         if (item.Firearm is { } firearm)
         {
-            if (item.Weapon is null)
+            if (item.Weapon is null && item.Modes is null)
             {
                 AddError($"{path}.firearm", Strings.PackFirearmNeedsWeapon);
             }

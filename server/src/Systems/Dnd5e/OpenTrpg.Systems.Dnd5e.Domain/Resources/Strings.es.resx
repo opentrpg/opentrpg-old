@@ -489,9 +489,6 @@
   <data name="SheetAlreadyMaxLevel" xml:space="preserve">
     <value>El personaje ya está en el nivel {0}.</value>
   </data>
-  <data name="SheetAlternateProfileName" xml:space="preserve">
-    <value>{0} (perfil alternativo)</value>
-  </data>
   <data name="SheetAmountAtLeastOne" xml:space="preserve">
     <value>La cantidad debe ser al menos 1.</value>
   </data>
@@ -1214,5 +1211,14 @@
   </data>
   <data name="SheetWeightRange" xml:space="preserve">
     <value>El peso debe estar entre {0} y {1} libras.</value>
+  </data>
+  <data name="ConditionAtomItemMode" xml:space="preserve">
+    <value>Modo del objeto</value>
+  </data>
+  <data name="ConditionTextItemMode" xml:space="preserve">
+    <value>con el arma en su modo {0}</value>
+  </data>
+  <data name="ConditionTextNoItemMode" xml:space="preserve">
+    <value>salvo con el arma en su modo {0}</value>
   </data>
 </root>

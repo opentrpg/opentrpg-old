@@ -23,7 +23,7 @@ public static partial class CombatCalculator
             var monkWeapon = _martialArts is not null && IsMonkWeapon(weapon, _martialArts);
             var useDex = IsRanged(item) || ((HasProperty(item, Finesse) || monkWeapon) && _dex > _str);
             var ability = useDex ? Abilities.Dex : Abilities.Str;
-            var facts = WeaponFacts(item, ranged, ability, _equippedWeapons.Count > 1);
+            var facts = WeaponFacts(item, ranged, ability, _equippedWeapons.Count > 1) with { Mode = weapon.Modes?.Active.Key };
             var context = _conditions.WithAttack(facts);
             var versatile = _conditions.WithAttack(facts with { Grip = WeaponGrip.TwoHanded });
             var proficient = IsProficient(_weaponKeys, weapon);
@@ -100,6 +100,7 @@ public static partial class CombatCalculator
                 Conditions = context,
                 DamageDice = string.IsNullOrWhiteSpace(dice) ? string.Empty : dice,
                 VersatileDice = string.IsNullOrWhiteSpace(rules.VersatileDice) ? null : rules.VersatileDice,
+                Modes = weapon.Modes,
             };
         }
 

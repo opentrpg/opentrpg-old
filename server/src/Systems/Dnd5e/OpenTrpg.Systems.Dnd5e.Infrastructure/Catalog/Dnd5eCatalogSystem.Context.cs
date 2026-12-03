@@ -40,6 +40,10 @@ internal sealed partial class Dnd5eCatalogSystem
             .Where(x => x.CampaignId == null && reach.Contains(x.Source) && x.Source != ownId && x.Index != null)
             .Select(x => x.Index!)
             .ToListAsync(cancellationToken);
+        var itemModes = await db.ItemTemplates.AsNoTracking()
+            .Where(x => x.CampaignId == null && reach.Contains(x.Source) && x.Source != ownId && x.SystemJson.Contains("\"modes\""))
+            .Select(x => x.SystemJson)
+            .ToListAsync(cancellationToken);
         var categories = await db.Set<EquipmentCategory>().AsNoTracking().Select(x => x.Index).ToListAsync(cancellationToken);
         var casterClasses = await db.Set<ClassDefinition>().AsNoTracking()
             .Where(x => reach.Contains(x.Source) && x.Source != ownId && (x.SpellcastingAbility != null || x.SpellcastingLevel > 0))
@@ -141,6 +145,7 @@ internal sealed partial class Dnd5eCatalogSystem
             Conditions = conditions.ToHashSet(StringComparer.Ordinal),
             Creatures = creatures.ToHashSet(StringComparer.Ordinal),
             PanelStates = ContentPackValidator.PanelStates(panels).ToHashSet(StringComparer.Ordinal),
+            ItemModes = ContentPackValidator.ItemModeKeys(itemModes).ToHashSet(StringComparer.Ordinal),
         };
     }
 }

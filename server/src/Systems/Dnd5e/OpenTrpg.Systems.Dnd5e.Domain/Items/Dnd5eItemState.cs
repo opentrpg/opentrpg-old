@@ -9,6 +9,8 @@ public static class Dnd5eItemState
 {
     public const string AttunedKey = "attuned";
 
+    public const string ActiveModeKey = ItemModes.ActiveKey;
+
     private static readonly ConditionalWeakTable<CharacterItem, Parsed> Entries = [];
 
     extension(CharacterItem entry)
@@ -41,6 +43,15 @@ public static class Dnd5eItemState
                 state.Remove(AttunedKey);
             }
 
+            return state.ToJsonString();
+        }
+
+        public string? ActiveMode => ItemJson.Text(Parse(entry.SystemStateJson), ActiveModeKey);
+
+        public string WithActiveMode(string mode)
+        {
+            var state = Parse(entry.SystemStateJson);
+            state[ActiveModeKey] = mode;
             return state.ToJsonString();
         }
     }

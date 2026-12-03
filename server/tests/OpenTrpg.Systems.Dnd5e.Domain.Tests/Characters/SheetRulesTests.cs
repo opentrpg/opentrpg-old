@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Common;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 
@@ -59,8 +60,7 @@ public class SheetRulesTests
     {
         const string json = """
             {"addAbilityToDamage":true,"requires":{"str":15,"luck":3},"attunementClasses":["vigia-ejemplo"],
-             "firearm":{"misfire":2,"era":"renaissance"},
-             "alternate":{"name":"Culata","damage":"1d4","damageType":"bludgeoning","properties":["light"]}}
+             "firearm":{"misfire":2,"era":"renaissance"}}
             """;
 
         var rules = WeaponRules.Parse(json);
@@ -69,9 +69,30 @@ public class SheetRulesTests
         Assert.Equal(new Dictionary<string, int> { ["str"] = 15 }, rules.Requires);
         Assert.Equal(["vigia-ejemplo"], rules.AttunementClasses);
         Assert.Equal("renaissance", rules.FirearmEra);
-        Assert.Equal(("Culata", "1d4", "bludgeoning"), (rules.Alternate!.Name, rules.Alternate.Damage, rules.Alternate.DamageType));
         Assert.Equal(["Requires Fuerza 15; you have 12."], rules.UnmetRequirements(_ => 12, _ => "Fuerza").ToList());
         Assert.Same(WeaponRules.None, WeaponRules.Parse("not json"));
+    }
+
+    [Fact]
+    public void Item_modes_are_read_from_the_system_data_with_their_own_weapon_rules()
+    {
+        const string json = """
+            {"modes":[{"key":"filo","name":"Filo","weapon":{"damage":{"dice":"1d8"}}},
+              {"key":"maza","name":"Maza","proficiencyAs":"warhammer","modifiers":[{"kind":"AttackBonus","value":1}],
+               "weapon":{"damage":{"dice":"1d12"},"requires":{"str":16},"addAbilityToDamage":false}},{"name":"Sin clave"}],
+             "defaultMode":"maza","switchCost":"Custom","switchText":"Gira el mango."}
+            """;
+
+        var set = ItemModeSet.Of(System.Text.Json.Nodes.JsonNode.Parse(json)!.AsObject())!;
+
+        Assert.Equal(["filo", "maza"], set.Modes.Select(m => m.Key));
+        Assert.Equal((SwitchCost.Custom, "Gira el mango."), (set.SwitchCost, set.SwitchText));
+        Assert.Equal("maza", set.Active(null).Key);
+        Assert.Equal("filo", set.Active("filo").Key);
+        Assert.Equal(("warhammer", 1), (set.Modes[1].ProficiencyAs, set.Modes[1].Modifiers.Single().Value));
+        Assert.Equal((16, false), (set.Modes[1].Rules.Requires["str"], set.Modes[1].Rules.AddAbilityToDamage));
+        Assert.Empty(set.Modes[0].Rules.Requires);
+        Assert.Null(ItemModeSet.Of(System.Text.Json.Nodes.JsonNode.Parse("""{"modes":[{"key":"x"}]}""")!.AsObject()));
     }
 
     [Fact]

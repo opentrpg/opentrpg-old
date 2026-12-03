@@ -47,7 +47,7 @@ public static partial class CombatCalculator
             _globalDamage = ItemBonuses(_sheet.ItemEffects.Where(e => e.Kind == ItemModifierKind.DamageBonus));
             _featureAttack = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.AttackBonus).ToList();
             _featureDamage = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.DamageBonus).ToList();
-            _equippedWeapons = weapons.Where(w => w.Item.Kind == ItemCategory.Weapon).ToList();
+            _equippedWeapons = weapons.Select(w => ItemModes.Apply(w, null)).Where(w => w.Item.Kind == ItemCategory.Weapon).ToList();
             _powerAttacks = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.PowerAttack && m.Value > 0).ToList();
 
             _criticals = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.CriticalRange && (m.Target is null or ModifierTargets.Weapon)).ToList();
@@ -56,7 +56,7 @@ public static partial class CombatCalculator
         public List<AttackValue> Build()
         {
             var attacks = new List<AttackValue>();
-            foreach (var weapon in Profiles())
+            foreach (var weapon in _equippedWeapons)
             {
                 attacks.Add(WeaponAttack(weapon));
             }
@@ -91,38 +91,6 @@ public static partial class CombatCalculator
                 .OrderBy(m => m.Value)
                 .FirstOrDefault();
             return best is null ? (SheetCalculator.DefaultCriticalRange, null) : (best.Value, best.Label);
-        }
-
-        private List<EquippedWeapon> Profiles()
-        {
-            var profiles = new List<EquippedWeapon>();
-            foreach (var weapon in _equippedWeapons)
-            {
-                profiles.Add(weapon);
-                if (weapon.Rules.Alternate is { } alternate)
-                {
-                    var range = alternate.Range ?? (IsRanged(weapon.Item) ? "ranged" : "melee");
-                    var category = (weapon.Item.Subcategory ?? string.Empty).Split(' ', 2)[0];
-                    profiles.Add(weapon with
-                    {
-                        Item = (weapon.Item with
-                        {
-                            Name = alternate.Name ?? string.Format(Strings.SheetAlternateProfileName, weapon.Item.Name),
-                            Subcategory = $"{(category.Length > 0 ? category : "Simple")} {(range == "ranged" ? "Ranged" : "Melee")}",
-                        }).WithDnd5e(weapon.Item.Dnd5e with
-                        {
-                            DamageDice = alternate.Damage,
-                            DamageType = alternate.DamageType ?? weapon.Item.Dnd5e.DamageType,
-                            VersatileDice = alternate.VersatileDamage,
-                            Properties = alternate.Properties.Count > 0 ? alternate.Properties : weapon.Item.Dnd5e.Properties,
-                            RangeNormal = alternate.RangeNormal,
-                            RangeLong = alternate.RangeLong,
-                        }),
-                        Rules = weapon.Rules with { Alternate = null },
-                    });
-                }
-            }
-            return profiles;
         }
     }
 }

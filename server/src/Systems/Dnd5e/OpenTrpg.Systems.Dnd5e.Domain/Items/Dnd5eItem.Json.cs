@@ -75,19 +75,28 @@ public sealed partial record Dnd5eItem
         return json;
     }
 
-    public JsonObject ToEffectiveJson() => new()
+    public JsonObject ToEffectiveJson()
     {
-        ["rarity"] = Rarity?.ToString(),
-        ["requiresAttunement"] = RequiresAttunement,
-        ["damage"] = DamageJson(),
-        ["properties"] = Array(Properties),
-        ["range"] = RangeJson(),
-        ["armor"] = ArmorJson(),
-        ["attackBonus"] = AttackBonus,
-        ["damageBonus"] = DamageBonus,
-        ["effects"] = Array(Effects),
-        ["modifiers"] = Array(Modifiers),
-    };
+        var json = new JsonObject
+        {
+            ["rarity"] = Rarity?.ToString(),
+            ["requiresAttunement"] = RequiresAttunement,
+            ["damage"] = DamageJson(),
+            ["properties"] = Array(Properties),
+            ["range"] = RangeJson(),
+            ["armor"] = ArmorJson(),
+            ["attackBonus"] = AttackBonus,
+            ["damageBonus"] = DamageBonus,
+            ["effects"] = Array(Effects),
+            ["modifiers"] = Array(Modifiers),
+        };
+        foreach (var key in ItemModeSet.Keys.Where(Extra.ContainsKey))
+        {
+            json[key] = Extra[key]?.DeepClone();
+        }
+
+        return json;
+    }
 
     public JsonObject ToSummaryJson() => new()
     {

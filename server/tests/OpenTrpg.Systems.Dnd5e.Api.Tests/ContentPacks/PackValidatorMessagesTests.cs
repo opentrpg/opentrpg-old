@@ -68,6 +68,19 @@ public class PackValidatorMessagesTests(ContentPackApiFactory factory) : IClassF
         Assert.Equal([error], errors);
     }
 
+    [Fact]
+    public async Task A_panel_value_with_an_unknown_formula_name_gets_only_the_formula_error()
+    {
+        var errors = await ValidateAsync($$"""
+            { {{Head}} "classes": [ { "extends": "wizard", "subclasses": [ {
+              "index": "sample-lamps-lamp-school", "name": "Lamp School",
+              "panel": [ { "id": "sample-lamps-glow-dc", "kind": "note", "text": "Glow DC",
+                "values": { "dc": "8+proficiencyBonus+mod:wis" }, "labels": { "dc": "DC" } } ] } ] } ] }
+            """);
+
+        Assert.Equal("classes[0].subclasses[0].panel[0].values.dc:", Assert.Single(errors).Split(' ')[0]);
+    }
+
     private static string BeastsSubclass(string rowId) => $$"""
         { {{Head}} "classes": [ { "extends": "druid", "subclasses": [ {
           "index": "sample-lamps-circle-of-lamps", "name": "Circle of Lamps",

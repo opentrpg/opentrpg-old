@@ -76,7 +76,7 @@ internal sealed partial class ContentPackValidator
             }
         }
 
-        foreach (var extra in (row.Labels?.Keys ?? Enumerable.Empty<string>()).Where(k => parsed.Values?.ContainsKey(k) != true))
+        foreach (var extra in (row.Labels?.Keys ?? Enumerable.Empty<string>()).Where(k => row.Values?.ContainsKey(k) != true))
         {
             AddError($"{path}.labels.{extra}", Strings.PackPanelLabelWithoutValue);
         }

@@ -76,7 +76,20 @@ enum AppIcons {
   conditionRestrained('conditionRestrained', Icons.link),
   conditionStunned('conditionStunned', Icons.flare),
   conditionUnconscious('conditionUnconscious', Icons.bedtime),
-  conditionExhaustion('conditionExhaustion', Icons.battery_alert);
+  conditionExhaustion('conditionExhaustion', Icons.battery_alert),
+  damageAcid('damageAcid', Icons.opacity),
+  damageBludgeoning('damageBludgeoning', Icons.gavel),
+  damageCold('damageCold', Icons.ac_unit),
+  damageFire('damageFire', Icons.whatshot),
+  damageForce('damageForce', Icons.blur_circular),
+  damageLightning('damageLightning', Icons.thunderstorm),
+  damageNecrotic('damageNecrotic', Icons.dangerous),
+  damagePiercing('damagePiercing', Icons.call_made),
+  damagePoison('damagePoison', Icons.coronavirus),
+  damagePsychic('damagePsychic', Icons.psychology),
+  damageRadiant('damageRadiant', Icons.wb_sunny),
+  damageSlashing('damageSlashing', Icons.content_cut),
+  damageThunder('damageThunder', Icons.volume_up);
 
   const AppIcons(this.file, this.fallback);
 

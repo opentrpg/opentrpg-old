@@ -11,7 +11,7 @@ void main() {
       final repository = FakeCharactersRepository(
         characters: [
           makeCharacterJson(id: 'ch1', name: 'Thorin', status: 'Active'),
-          makeCharacterJson(id: 'ch2', name: 'Elara', ownerUserId: null),
+          makeCharacterJson(id: 'ch2', name: 'Elara'),
         ],
       );
       await pumpCharactersApp(tester, characters: repository, location: '/campaigns/c1/characters');
@@ -22,7 +22,7 @@ void main() {
       expect(find.text('Human · Fighter 3 · Level 3'), findsNWidgets(2));
       expect(find.text('Active'), findsOneWidget);
       expect(find.text('Draft'), findsOneWidget);
-      expect(find.text('HP 20 / 28'), findsOneWidget);
+      expect(find.text('HP 20 / 28'), findsNWidgets(2));
       expect(find.text('New character'), findsOneWidget);
     });
 

@@ -16,6 +16,7 @@ void main() {
       final files = FakeFileTransfer(picked: (path: '/tmp/mina.otrpg', name: 'mina.otrpg'));
       final campaigns = FakeCampaignsRepository(campaigns: [makeCampaign()]);
       final characters = FakeCharactersRepository(
+        isDm: true,
         characters: [
           importedCharacterJson('i1', 'Guerrera'),
           importedCharacterJson('i2', 'Tejedora'),

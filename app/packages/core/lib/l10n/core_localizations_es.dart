@@ -4103,6 +4103,15 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get charactersTabQuick => 'Crear rápido (PNJ)';
 
   @override
+  String get charactersTabMine => 'Tus personajes';
+
+  @override
+  String get charactersTabParty => 'El grupo';
+
+  @override
+  String get charactersTabNpcs => 'PNJ';
+
+  @override
   String get characterCardNpc => 'PNJ';
 
   @override

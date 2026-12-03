@@ -11,9 +11,14 @@ mixin FakeCharacterSheetOps on FakeCharactersBase {
     failIfConfigured();
     return [
       for (final json in characterJsons.values)
-        if (json['campaignId'] == campaignId) _summaryOf(json),
+        if (json['campaignId'] == campaignId && _listedFor(json)) _summaryOf(json),
     ];
   }
+
+  bool _listedFor(Map<String, dynamic> json) =>
+      isDm ||
+      json['ownerUserId'] == currentUserId ||
+      (json['ownerUserId'] != null && json['status'] == 'Active');
 
   @override
   Future<CharacterSummary> summary(String campaignId, String id) async {

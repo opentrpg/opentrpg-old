@@ -4097,6 +4097,15 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get charactersTabQuick => 'Quick create (NPC)';
 
   @override
+  String get charactersTabMine => 'Your characters';
+
+  @override
+  String get charactersTabParty => 'The party';
+
+  @override
+  String get charactersTabNpcs => 'NPCs';
+
+  @override
   String get characterCardNpc => 'NPC';
 
   @override

@@ -13,7 +13,7 @@ import '../../campaigns/domain/campaign_models.dart';
 import '../../campaigns/ui/feedback.dart';
 import '../data/characters_controller.dart';
 import '../../../core/systems/system_registry.dart';
-import 'character_card.dart';
+import 'characters_tab_list.dart';
 import 'new_character_dialog.dart';
 
 export 'character_card.dart';
@@ -108,15 +108,10 @@ class CharactersTab extends ConsumerWidget {
                     ),
                   ],
                 )
-              : ListView(
-                  padding: const EdgeInsets.only(top: 8, bottom: 96),
-                  children: [
-                    for (final c in list)
-                      CharacterCard(
-                        character: c,
-                        canOpen: campaign.myRole.isAtLeastDm || c.ownerUserId == myUserId,
-                      ),
-                  ],
+              : CharactersTabList(
+                  characters: list,
+                  myUserId: myUserId,
+                  isDm: campaign.myRole.isAtLeastDm,
                 ),
         ),
       ),

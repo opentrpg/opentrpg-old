@@ -36,3 +36,10 @@
   session adds a first "Session" sub-tab.
 - The header puts the portrait, the identity and the buttons in one row; when the buttons do not
   fit (a phone, a large text) they go under the identity.
+
+## Characters tab
+- The server lists to a player their own characters (drafts included) and the other players'
+  active ones, never NPCs. The tab shows them in two sections: "Your characters" (they open, with
+  class, level and hit points) and "The party" (name, class and player; they do not open).
+- The DM sees every character: player characters first, then the NPCs under their own header.
+- `FakeCharactersRepository.listByCampaign` applies the same rule unless `isDm` is set.

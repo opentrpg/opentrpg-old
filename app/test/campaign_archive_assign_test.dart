@@ -12,6 +12,7 @@ void main() {
   group('asignar personajes', () {
     Future<FakeCharactersRepository> pumpAssign(WidgetTester tester, {bool offline = false}) async {
       final characters = FakeCharactersRepository(
+        isDm: true,
         characters: [
           importedCharacterJson('i1', 'Guerrera'),
           importedCharacterJson('i2', 'Tejedora', previous: 'Bruno'),
@@ -83,6 +84,7 @@ void main() {
         fakes: AppFakes(
           campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(id: 'c9')]),
           characters: FakeCharactersRepository(
+            isDm: true,
             characters: [
               importedCharacterJson('i1', 'Guerrera'),
               importedCharacterJson('i2', 'Tejedora'),

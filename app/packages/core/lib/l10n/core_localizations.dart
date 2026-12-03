@@ -7131,6 +7131,24 @@ abstract class CoreLocalizations {
   /// **'Quick create (NPC)'**
   String get charactersTabQuick;
 
+  /// No description provided for @charactersTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your characters'**
+  String get charactersTabMine;
+
+  /// No description provided for @charactersTabParty.
+  ///
+  /// In en, this message translates to:
+  /// **'The party'**
+  String get charactersTabParty;
+
+  /// No description provided for @charactersTabNpcs.
+  ///
+  /// In en, this message translates to:
+  /// **'NPCs'**
+  String get charactersTabNpcs;
+
   /// No description provided for @characterCardNpc.
   ///
   /// In en, this message translates to:

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
+import 'package:opentrpg_core/core/ui/source_chip.dart';
 
 import '../../../catalog/data/beast_models.dart';
 import '../../../catalog/data/catalog_controllers.dart';
@@ -71,7 +72,7 @@ class CompanionPickerPage extends ConsumerWidget {
                 for (final b in allowed)
                   ListTile(
                     key: Key('companion-beast-${b.index}'),
-                    title: Text(b.name),
+                    title: NameWithSource(b.name, b.source, showBase: true),
                     subtitle: Text(
                       [
                         companionSizeLabel(l, b.size),

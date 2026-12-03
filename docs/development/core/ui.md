@@ -41,7 +41,8 @@
   and its action is not shown. The uses line wraps as text; the maximum is a widget only when it has
   a breakdown to open.
 - `SourceChip` shows nothing for the SRD, "Campaign" for homebrew and the pack name for a content
-  pack (the id while the name cannot be loaded).
+  pack (the id while the name cannot be loaded). Lists where two results can share a name (the monster
+  and companion pickers) pass `showBase`, so the base pack shows its title too.
 - Markdown: `[[slug]]` references become `lore:<slug>` links; server images load with the session
   token.
 - `ArrowText` draws the arrow of "from -> to" texts as an icon: the glyph is missing from the bundled

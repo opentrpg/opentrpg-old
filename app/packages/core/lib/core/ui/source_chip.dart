@@ -6,8 +6,16 @@ import '../../l10n/device_locale.dart';
 import '../catalog/catalog_models.dart';
 import '../catalog/catalog_sources.dart';
 
-String? sourceLabel(String? source, Map<String, String> names, [CoreLocalizations? l10n]) {
-  if (source == null || source.isEmpty || source == 'srd') return null;
+const baseSourceId = 'srd';
+
+String? sourceLabel(
+  String? source,
+  Map<String, String> names, [
+  CoreLocalizations? l10n,
+  bool showBase = false,
+]) {
+  if (source == null || source.isEmpty) return null;
+  if (source == baseSourceId) return showBase ? names[source] ?? source.toUpperCase() : null;
   if (source == 'homebrew') {
     return (l10n ?? lookupCoreLocalizations(deviceLocale())).sourceChipHomebrew;
   }
@@ -15,14 +23,17 @@ String? sourceLabel(String? source, Map<String, String> names, [CoreLocalization
 }
 
 class SourceChip extends ConsumerWidget {
-  const SourceChip(this.source, {super.key});
+  const SourceChip(this.source, {super.key, this.showBase = false});
 
   final String? source;
+  final bool showBase;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final source = this.source;
-    if (source == null || source.isEmpty || source == 'srd') return const SizedBox.shrink();
+    if (source == null || source.isEmpty || (source == baseSourceId && !showBase)) {
+      return const SizedBox.shrink();
+    }
     final String? label;
     if (source == 'homebrew') {
       label = context.l10n.sourceChipHomebrew;
@@ -30,7 +41,7 @@ class SourceChip extends ConsumerWidget {
       final sources = ref.watch(catalogSourcesProvider);
       if (sources.isLoading) return const SizedBox.shrink();
       final names = {for (final s in sources.value ?? const <CatalogSource>[]) s.id: s.name};
-      label = sourceLabel(source, names, context.l10n);
+      label = sourceLabel(source, names, context.l10n, showBase);
     }
     if (label == null) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
@@ -50,11 +61,12 @@ class SourceChip extends ConsumerWidget {
 }
 
 class NameWithSource extends StatelessWidget {
-  const NameWithSource(this.name, this.source, {super.key, this.style});
+  const NameWithSource(this.name, this.source, {super.key, this.style, this.showBase = false});
 
   final String name;
   final String? source;
   final TextStyle? style;
+  final bool showBase;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +76,7 @@ class NameWithSource extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(name, style: style),
-        SourceChip(source),
+        SourceChip(source, showBase: showBase),
       ],
     );
   }

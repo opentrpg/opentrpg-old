@@ -13,6 +13,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../l10n/core_l10n.dart';
 import 'server_diagnostics_view.dart';
 import 'server_failure_view.dart';
+import 'server_live_connection.dart';
 import 'server_recent_list.dart';
 
 class ServerPage extends ConsumerStatefulWidget {
@@ -172,6 +173,7 @@ class _ServerPageState extends ConsumerState<ServerPage> {
                     onSelect: _select,
                     onRemove: ref.read(serverConfigProvider.notifier).removeRecent,
                   ),
+                const ServerLiveConnection(),
               ],
             ),
           ),

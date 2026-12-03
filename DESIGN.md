@@ -308,11 +308,6 @@ components:
     stripeColor: "{colors.ember}"
     stripeWidth: "4px"
     rounded: "{rounded.control}"
-  connection-band:
-    backgroundColor: "{colors.stone-raised}"
-    textColor: "{colors.bone-muted}"
-    stripeColor: "{colors.arcane}"
-    stripeWidth: "4px"
   offline-band:
     backgroundColor: "{colors.stone-raised}"
     textColor: "{colors.bone-muted}"
@@ -464,8 +459,7 @@ The values live in `app/packages/core/lib/core/theme/palettes.dart` and `meaning
 - **Bands and notices.** Snackbars, the connection and offline bands and the notices inside a
   screen use the raised surface with a 4 px stripe of the colour (`StripeBorder`, `StripeBand`,
   `StyledCard(stripe:)`): the snackbar stripe is `ember` by default and `arcane` for a secret
-  message, the reconnecting band `arcane`, the offline bands `blood`. An accent never fills a whole
-  band.
+  message, the offline bands `blood`. An accent never fills a whole band.
 - **Light mode** is almost white paper; colour goes only on actions and meanings.
 - **One accent per screen** to act. A meaning appears only where a value carries it.
 - **Class colours** go only on the class stripe and icon, never on buttons. A content pack declares
@@ -584,8 +578,8 @@ wide layout keeps Damage, amount and Heal under the meter.
   band. Signing in again returns to where the user was.
 - **Offline.** A thin band (`StripeBand`): the raised surface with a 4 px `blood`
   stripe, a small cloud icon in `blood` and muted text that says how old the data is, plus Retry
-  (or "Sign in again" when the session ended); write buttons are disabled. Reconnecting is the same
-  band with an `arcane` stripe, a sync icon and the seconds to the next try.
+  (or "Sign in again" when the session ended); write buttons are disabled. A reconnection shows no
+  band: the live connection state is in the Server screen and the seal in the app bar.
 - **Long lists** (inventory, shop, stash, messages, lore) carry search on top and filters as chips
   with their count.
 

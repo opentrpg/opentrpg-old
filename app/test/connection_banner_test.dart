@@ -25,13 +25,7 @@ class _FixedRealtime extends CampaignRealtime {
   Future<void> retryNow() async => retries++;
 }
 
-final _t0 = DateTime(2026, 10, 6, 20);
-
-Future<_FixedRealtime> _pump(
-  WidgetTester tester,
-  RealtimeState state, {
-  DateTime Function()? now,
-}) async {
+Future<_FixedRealtime> _pump(WidgetTester tester, RealtimeState state) async {
   final fake = _FixedRealtime(state);
   await tester.pumpWidget(
     ProviderScope(
@@ -42,9 +36,7 @@ Future<_FixedRealtime> _pump(
         supportedLocales: CoreLocalizations.supportedLocales,
         home: Scaffold(
           appBar: AppBar(actions: const [RealtimeStatusIcon(campaignId: 'c1')]),
-          body: Column(
-            children: [ConnectionBanner(campaignId: 'c1', now: now ?? () => _t0)],
-          ),
+          body: const Column(children: [ConnectionBanner(campaignId: 'c1')]),
         ),
       ),
     ),
@@ -53,125 +45,73 @@ Future<_FixedRealtime> _pump(
   return fake;
 }
 
-const _amber = Key('connection-banner-reconnecting');
-const _red = Key('connection-banner-offline');
+const _band = Key('connection-banner-offline');
+
+Future<void> _goOffline(WidgetTester tester) async {
+  final container = ProviderScope.containerOf(tester.element(find.byType(ConnectionBanner)));
+  container.read(connectivityProvider.notifier).reportRequestFailed();
+  await tester.pump();
+}
 
 void main() {
   group('ConnectionBanner', () {
-    testWidgets('connected: no strip and the gold icon says "Live"', (tester) async {
+    testWidgets('connected: no band and the icon says "Live"', (tester) async {
       await _pump(tester, const RealtimeState(status: RealtimeStatus.connected));
 
-      expect(find.byKey(_amber), findsNothing);
-      expect(find.byKey(_red), findsNothing);
+      expect(find.byKey(_band), findsNothing);
       expect(find.byKey(const Key('realtime-retry')), findsNothing);
       expect(find.byKey(const Key('realtime-connected')), findsOneWidget);
       expect(find.byTooltip('Live'), findsOneWidget);
     });
 
-    for (final status in [RealtimeStatus.connecting, RealtimeStatus.reconnecting]) {
-      testWidgets('$status: amber "Reconnecting…" strip and grey icon', (tester) async {
-        await _pump(tester, RealtimeState(status: status));
+    for (final state in [
+      const RealtimeState(status: RealtimeStatus.connecting),
+      const RealtimeState(status: RealtimeStatus.reconnecting),
+      RealtimeState(status: RealtimeStatus.disconnected, nextRetryAt: DateTime(2026, 10, 6, 20)),
+    ]) {
+      testWidgets('${state.status} while writes work: no band, only the grey seal', (tester) async {
+        await _pump(tester, state);
 
-        expect(find.byKey(_amber), findsOneWidget);
-        expect(find.text('Reconnecting…'), findsOneWidget);
-        expect(find.byKey(_red), findsNothing);
-        expect(find.byKey(const Key('realtime-reconnecting')), findsOneWidget);
+        expect(find.byKey(_band), findsNothing);
+        expect(find.textContaining('Reconnecting'), findsNothing);
         expect(find.byKey(const Key('realtime-connected')), findsNothing);
       });
     }
 
-    testWidgets('disconnected with a scheduled retry: amber with a countdown', (tester) async {
-      var now = _t0;
-      final fake = await _pump(
-        tester,
-        RealtimeState(
-          status: RealtimeStatus.disconnected,
-          nextRetryAt: _t0.add(const Duration(seconds: 5)),
-        ),
-        now: () => now,
-      );
-
-      expect(find.byKey(_amber), findsOneWidget);
-      expect(find.text('Reconnecting… (5 s)'), findsOneWidget);
-
-      now = _t0.add(const Duration(seconds: 2));
-      await tester.pump(const Duration(seconds: 1));
-      expect(find.text('Reconnecting… (3 s)'), findsOneWidget);
-
-      now = _t0.add(const Duration(seconds: 9));
-      await tester.pump(const Duration(seconds: 1));
-      expect(find.text('Reconnecting… (0 s)'), findsOneWidget);
-
-      await tester.tap(find.byKey(const Key('realtime-retry')));
-      expect(fake.retries, 1);
-    });
-
-    testWidgets('disconnected without a retry: red with the age of the data and Retry', (
-      tester,
-    ) async {
-      final fake = await _pump(
-        tester,
-        RealtimeState(
-          status: RealtimeStatus.disconnected,
-          lastConnectedAt: _t0.subtract(const Duration(minutes: 5)),
-        ),
-      );
-
-      expect(find.byKey(_red), findsOneWidget);
-      expect(find.byKey(_amber), findsNothing);
-      expect(find.text('No live connection · data from 5 min ago'), findsOneWidget);
-      expect(find.byKey(const Key('realtime-offline')), findsOneWidget);
-
-      await tester.tap(find.byKey(const Key('realtime-retry')));
-      expect(fake.retries, 1);
-    });
-
-    testWidgets('offline: red; without previous data it does not invent an age', (tester) async {
-      final fake = await _pump(tester, const RealtimeState(status: RealtimeStatus.offline));
-
-      expect(find.byKey(_red), findsOneWidget);
-      expect(find.text('No live connection'), findsOneWidget);
-      expect(find.byTooltip('Realtime: no network'), findsOneWidget);
-
-      await tester.tap(find.byKey(const Key('realtime-retry')));
-      expect(fake.retries, 1);
-    });
-
     testWidgets('the band is a thin raised surface with muted text and a stripe', (tester) async {
-      await _pump(tester, const RealtimeState(status: RealtimeStatus.reconnecting));
+      await _pump(tester, const RealtimeState(status: RealtimeStatus.offline));
+      await _goOffline(tester);
 
-      final tokens = tester.element(find.byKey(_amber)).tokens;
+      final tokens = tester.element(find.byKey(_band)).tokens;
       final band = tester.widget<Material>(
-        find.descendant(of: find.byKey(_amber), matching: find.byType(Material)).first,
+        find.descendant(of: find.byKey(_band), matching: find.byType(Material)).first,
       );
       expect(band.color, tokens.stoneRaised);
       final text = tester
           .widgetList<RichText>(
-            find.descendant(of: find.byKey(_amber), matching: find.byType(RichText)),
+            find.descendant(of: find.byKey(_band), matching: find.byType(RichText)),
           )
-          .firstWhere((t) => t.text.toPlainText().startsWith('Reconnecting'));
+          .firstWhere((t) => t.text.toPlainText().startsWith('Offline'));
       expect(text.text.style?.color, tokens.boneMuted);
     });
 
-    testWidgets('without network it says read only', (tester) async {
-      await _pump(tester, const RealtimeState(status: RealtimeStatus.offline));
-      final container = ProviderScope.containerOf(tester.element(find.byType(ConnectionBanner)));
-      container.read(connectivityProvider.notifier).reportRequestFailed();
-      await tester.pump();
+    testWidgets('without network it says read only and Retry tries again', (tester) async {
+      final fake = await _pump(tester, const RealtimeState(status: RealtimeStatus.offline));
+      await _goOffline(tester);
 
       expect(find.text('Offline · read only'), findsOneWidget);
-      expect(find.byKey(const Key('realtime-retry')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('realtime-retry')));
+      expect(fake.retries, 1);
     });
 
     testWidgets('after a session end it is read only and reopens the sheet', (tester) async {
-      await _pump(tester, const RealtimeState(status: RealtimeStatus.offline));
+      await _pump(tester, const RealtimeState(status: RealtimeStatus.connected));
       final container = ProviderScope.containerOf(tester.element(find.byType(ConnectionBanner)));
       container.read(sessionEndProvider.notifier).end(makeUser());
       await tester.pump();
 
-      expect(find.byKey(_red), findsOneWidget);
+      expect(find.byKey(_band), findsOneWidget);
       expect(find.text('Offline · read only'), findsOneWidget);
-      expect(find.text('Reconnecting…'), findsNothing);
 
       await tester.tap(find.byKey(const Key('connection-banner-sign-in')));
       expect(container.read(sessionEndProvider)?.prompts, 2);

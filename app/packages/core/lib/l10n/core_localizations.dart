@@ -273,6 +273,42 @@ abstract class CoreLocalizations {
   /// **'Checks the saved server, your session and the live connection.'**
   String get serverPageDiagnoseHint;
 
+  /// No description provided for @serverPageLiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live connection'**
+  String get serverPageLiveTitle;
+
+  /// No description provided for @serverPageLiveConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get serverPageLiveConnected;
+
+  /// No description provided for @serverPageLiveReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get serverPageLiveReconnecting;
+
+  /// No description provided for @serverPageLiveOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get serverPageLiveOffline;
+
+  /// No description provided for @serverPageLiveIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'It connects when you open a campaign'**
+  String get serverPageLiveIdle;
+
+  /// No description provided for @serverPageLiveLastConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Last connected {age}'**
+  String serverPageLiveLastConnected(String age);
+
   /// No description provided for @serverPageConnected.
   ///
   /// In en, this message translates to:
@@ -644,30 +680,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get connectionBannerRetry;
-
-  /// No description provided for @connectionBannerReconnecting.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconnecting…'**
-  String get connectionBannerReconnecting;
-
-  /// No description provided for @connectionBannerReconnectingIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconnecting… ({seconds} s)'**
-  String connectionBannerReconnectingIn(int seconds);
-
-  /// No description provided for @connectionBannerOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'No live connection'**
-  String get connectionBannerOffline;
-
-  /// No description provided for @connectionBannerOfflineAge.
-  ///
-  /// In en, this message translates to:
-  /// **'No live connection · data from {age}'**
-  String connectionBannerOfflineAge(String age);
 
   /// No description provided for @connectionBannerReadOnly.
   ///

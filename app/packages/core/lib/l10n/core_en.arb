@@ -44,6 +44,19 @@
   "serverPageTest": "Test connection",
   "serverPageDiagnose": "Diagnose connection",
   "serverPageDiagnoseHint": "Checks the saved server, your session and the live connection.",
+  "serverPageLiveTitle": "Live connection",
+  "serverPageLiveConnected": "Connected",
+  "serverPageLiveReconnecting": "Reconnecting…",
+  "serverPageLiveOffline": "No connection",
+  "serverPageLiveIdle": "It connects when you open a campaign",
+  "serverPageLiveLastConnected": "Last connected {age}",
+  "@serverPageLiveLastConnected": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
   "serverPageConnected": "Connected to {name} v{version}",
   "@serverPageConnected": {
     "placeholders": {
@@ -123,24 +136,6 @@
   "realtimeTooltipDisconnected": "Realtime: no connection to the server",
   "realtimeTooltipOffline": "Realtime: no network",
   "connectionBannerRetry": "Retry",
-  "connectionBannerReconnecting": "Reconnecting…",
-  "connectionBannerReconnectingIn": "Reconnecting… ({seconds} s)",
-  "@connectionBannerReconnectingIn": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "connectionBannerOffline": "No live connection",
-  "connectionBannerOfflineAge": "No live connection · data from {age}",
-  "@connectionBannerOfflineAge": {
-    "placeholders": {
-      "age": {
-        "type": "String"
-      }
-    }
-  },
   "connectionBannerReadOnly": "Offline · read only",
   "sessionEndedTitle": "Your session ended",
   "sessionEndedBody": "Sign in again to keep playing. What you see is not lost.",

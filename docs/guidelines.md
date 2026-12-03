@@ -25,6 +25,8 @@ Rules for anyone changing this repository. How a change reaches `master` is in
   plus a small versioned delta for HP, temporary HP and resource uses that the client patches in place;
   anything else, and any version gap, is fetched again over HTTP. Private dice with local history.
 - **Offline is read-only**: the app caches the last state; writes are disabled without network.
+- **Connection state lives in the Server screen**, never in a constant bar: a band only when
+  writes are blocked (offline, read only, session ended), never for a reconnection.
 - **Never open a screen the user did not ask for**, and never block back. An event is told (sound,
   system notification) and what it leaves to do goes to the "To do" tray of My session, which the
   player opens when they want; wizards can be paused and resumed. The single exception is the

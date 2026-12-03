@@ -1,7 +1,7 @@
 part of 'signalr_realtime_hub.dart';
 
 extension _HubConnecting on SignalRRealtimeHub {
-  Future<void> _connect(String campaignId) async {
+  Future<void> _connect(String campaignId, {bool renewed = false}) async {
     if (_disposed || _campaignId != campaignId) return;
     final target = endpoint();
     if (target.baseUrl.isEmpty) throw StateError('No server configured');
@@ -31,8 +31,13 @@ extension _HubConnecting on SignalRRealtimeHub {
           if (!identical(_connection, connection)) return;
           debugPrint('Realtime: could not connect: $error');
           _detach();
-          _setStatus(RealtimeStatus.disconnected);
-          if (SignalRRealtimeHub.isUnauthorized(error)) await onUnauthorized?.call();
+          if (!renewed && SignalRRealtimeHub.isUnauthorized(error)) {
+            await onUnauthorized?.call();
+            if (!_disposed && _campaignId == campaignId && _connection == null) {
+              return _connect(campaignId, renewed: true);
+            }
+          }
+          if (_connection == null) _setStatus(RealtimeStatus.disconnected);
           rethrow;
         }
       case HubConnectionState.Reconnecting:

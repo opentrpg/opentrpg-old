@@ -108,6 +108,26 @@ class CoreLocalizationsEn extends CoreLocalizations {
       'Checks the saved server, your session and the live connection.';
 
   @override
+  String get serverPageLiveTitle => 'Live connection';
+
+  @override
+  String get serverPageLiveConnected => 'Connected';
+
+  @override
+  String get serverPageLiveReconnecting => 'Reconnecting…';
+
+  @override
+  String get serverPageLiveOffline => 'No connection';
+
+  @override
+  String get serverPageLiveIdle => 'It connects when you open a campaign';
+
+  @override
+  String serverPageLiveLastConnected(String age) {
+    return 'Last connected $age';
+  }
+
+  @override
   String serverPageConnected(String name, String version) {
     return 'Connected to $name v$version';
   }
@@ -304,22 +324,6 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get connectionBannerRetry => 'Retry';
-
-  @override
-  String get connectionBannerReconnecting => 'Reconnecting…';
-
-  @override
-  String connectionBannerReconnectingIn(int seconds) {
-    return 'Reconnecting… ($seconds s)';
-  }
-
-  @override
-  String get connectionBannerOffline => 'No live connection';
-
-  @override
-  String connectionBannerOfflineAge(String age) {
-    return 'No live connection · data from $age';
-  }
 
   @override
   String get connectionBannerReadOnly => 'Offline · read only';

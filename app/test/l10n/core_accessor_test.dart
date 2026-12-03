@@ -34,7 +34,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.byTooltip('Realtime: reconnecting…'), findsOneWidget);
-    expect(find.textContaining('Reconnecting…'), findsOneWidget);
+    expect(find.textContaining('Reconnecting…'), findsNothing);
   });
 
   testWidgets('the compendium builds in a bare MaterialApp', (tester) async {

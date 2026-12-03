@@ -7,12 +7,15 @@
 - The JWT goes in the `access_token` query parameter. Negotiate and every reconnection take it from
   `SessionRenewal.validToken`, the same renewal the HTTP client uses, so a token about to expire is
   renewed first. A `401` from the hub (`HttpError` 401) calls `onUnauthorized`, which renews the
-  session before the next attempt; the retry then connects by itself.
+  session, and the hub tries once more with the new token before it reports `disconnected`.
 - Nothing can leave the hub stuck: `start` and the join give up after `startTimeout`, a
   reconnection longer than `reconnectingTimeout` is abandoned (the package's attempts have no
   timeout and may hang on a dead route) and `restart` (network change) throws the connection away
   without waiting. Each time the hub ends `disconnected`, `CampaignRealtime` retries with its own
   growing delays and always a brand-new connection (new sockets, new DNS lookup).
+- The hub only emits a status when it changes, so `CampaignRealtime` adopts the hub's status after
+  every connect or restart, and a failed attempt that ends after a newer one already connected
+  takes the live status instead of scheduling a retry. Its state never lags behind the hub.
 - Keep-alive 15 s and server timeout 30 s: the server closes a client it has not heard from in
   60 s, which must be at least twice the keep-alive; the client timeout must be at least twice the
   server ping.
@@ -85,14 +88,17 @@
   matches keys ignoring case and gives `UnknownCampaignEvent` for a type the core does not know.
 
 ## UI
+- Connection state is reported in the Server screen, never as a constant bar. A band only appears
+  when writes are blocked; a reconnection, failed or not, shows no band.
 - `RealtimeStatusIcon`: rune seal in the app bar (pulsing green when connected, still grey
-  otherwise); the banner explains why.
-- `ConnectionBanner`: a thin `stoneRaised` band with `boneMuted` text, never an accent colour.
-  "Offline · read only" when writes are disabled (no network, or the session ended, then with a
-  "Sign in again" action that reopens the session ended sheet); otherwise a countdown while
-  connecting or a retry is scheduled, or the age of the data; invisible when connected. The age
-  comes from the oldest stale scope of the campaign (and of its game system) or the last
-  connection.
+  otherwise).
+- `ConnectionBanner`: a thin `stoneRaised` band with `boneMuted` text and a `blood` stripe, never
+  an accent fill, only while writes are disabled and the hub is not connected: "Offline · read
+  only" with Retry, or with "Sign in again" when the session ended (it reopens the session ended
+  sheet), shown even while connected.
+- `ServerLiveConnection` (Server screen) shows the hub's live state from `liveConnectionProvider`:
+  connected, reconnecting, no connection, or not connected until a campaign is open; when not
+  connected, how long ago it last was.
 
 ## Connection diagnostics
 - Four steps: `/health`, session (`/auth/me`), hub negotiate, a real hub connection and its

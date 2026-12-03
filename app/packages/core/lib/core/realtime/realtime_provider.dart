@@ -10,12 +10,14 @@ import '../auth/session_end.dart';
 import '../network/connectivity.dart';
 import 'background_connection.dart';
 import 'campaign_refresher.dart';
+import 'live_connection.dart';
 import 'realtime_events.dart';
 import 'realtime_hub.dart';
 import 'realtime_hub_provider.dart';
 import 'realtime_state.dart';
 
 export 'background_connection.dart';
+export 'live_connection.dart';
 export 'realtime_hub_provider.dart';
 export 'realtime_state.dart';
 
@@ -54,6 +56,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     final signedIn = ref.watch(authControllerProvider.select((s) => s is AuthSignedIn));
     final suspended = ref.watch(realtimeSuspendedProvider);
     final ended = ref.watch(sessionEndedProvider);
+    ref.read(liveConnectionProvider);
     _link = null;
     if (!hasNetwork || !signedIn || suspended || ended) {
       return const RealtimeState(status: RealtimeStatus.offline);
@@ -89,10 +92,10 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     try {
       await link.hub.restart();
     } catch (_) {
-      if (!link.alive) return;
-      state = state.copyWith(status: RealtimeStatus.disconnected);
-      _scheduleRetry(link);
+      _failed(link);
+      return;
     }
+    _adopt(link);
   }
 
   Future<void> retryNow() async {
@@ -109,11 +112,23 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     try {
       await link.hub.connect(campaignId);
     } catch (_) {
-      if (!link.alive) return;
-      _missedBeforeJoin = true;
-      state = state.copyWith(status: RealtimeStatus.disconnected);
-      _scheduleRetry(link);
+      _failed(link);
+      return;
     }
+    _adopt(link);
+  }
+
+  void _failed(_Connection link) {
+    if (!link.alive) return;
+    _missedBeforeJoin = true;
+    if (link.hub.status == RealtimeStatus.connected) return _adopt(link);
+    state = state.copyWith(status: RealtimeStatus.disconnected);
+    _scheduleRetry(link);
+  }
+
+  void _adopt(_Connection link) {
+    final live = link.hub.status;
+    if (live != state.status) _onStatus(link, live);
   }
 
   void _scheduleRetry(_Connection link) {

@@ -108,6 +108,26 @@ class CoreLocalizationsEs extends CoreLocalizations {
       'Comprueba el servidor guardado, tu sesión y la conexión en vivo.';
 
   @override
+  String get serverPageLiveTitle => 'Conexión en vivo';
+
+  @override
+  String get serverPageLiveConnected => 'Conectada';
+
+  @override
+  String get serverPageLiveReconnecting => 'Reconectando…';
+
+  @override
+  String get serverPageLiveOffline => 'Sin conexión';
+
+  @override
+  String get serverPageLiveIdle => 'Se conecta cuando abres una campaña';
+
+  @override
+  String serverPageLiveLastConnected(String age) {
+    return 'Última conexión $age';
+  }
+
+  @override
   String serverPageConnected(String name, String version) {
     return 'Conectado a $name v$version';
   }
@@ -303,22 +323,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get connectionBannerRetry => 'Reintentar';
-
-  @override
-  String get connectionBannerReconnecting => 'Reconectando…';
-
-  @override
-  String connectionBannerReconnectingIn(int seconds) {
-    return 'Reconectando… ($seconds s)';
-  }
-
-  @override
-  String get connectionBannerOffline => 'Sin conexión en vivo';
-
-  @override
-  String connectionBannerOfflineAge(String age) {
-    return 'Sin conexión en vivo · datos de $age';
-  }
 
   @override
   String get connectionBannerReadOnly => 'Sin conexión · solo lectura';

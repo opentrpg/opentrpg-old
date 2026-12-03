@@ -82,29 +82,20 @@ void main() {
       expect(hub.connects, ['c1']);
       expect(find.byKey(const Key('realtime-connected')), findsOneWidget);
       expect(find.byTooltip('Live'), findsOneWidget);
-      expect(find.byKey(const Key('connection-banner-reconnecting')), findsNothing);
       expect(find.byKey(const Key('connection-banner-offline')), findsNothing);
     });
 
-    testWidgets(
-      'when the hub fails to connect, the amber banner counts down and Retry connects now',
-      (tester) async {
-        final failing = FakeRealtimeHub(failConnect: true);
-        await pumpRealtimeShell(tester, hub: failing);
+    testWidgets('when the hub fails to connect while writes work, no band is shown', (
+      tester,
+    ) async {
+      final failing = FakeRealtimeHub(failConnect: true);
+      await pumpRealtimeShell(tester, hub: failing);
 
-        expect(failing.connects, ['c1']);
-        expect(find.byKey(const Key('connection-banner-reconnecting')), findsOneWidget);
-        expect(find.textContaining('Reconnecting… ('), findsOneWidget);
-
-        failing.failConnect = false;
-        await tester.tap(find.byKey(const Key('realtime-retry')));
-        await tester.pumpAndSettle();
-
-        expect(failing.connects, ['c1', 'c1']);
-        expect(find.byKey(const Key('realtime-connected')), findsOneWidget);
-        expect(find.byKey(const Key('connection-banner-reconnecting')), findsNothing);
-      },
-    );
+      expect(failing.connects, ['c1']);
+      expect(find.byKey(const Key('realtime-offline')), findsOneWidget);
+      expect(find.byKey(const Key('connection-banner-offline')), findsNothing);
+      expect(find.textContaining('Reconnecting'), findsNothing);
+    });
 
     testWidgets('without network the banner is red and Retry does nothing until it returns', (
       tester,

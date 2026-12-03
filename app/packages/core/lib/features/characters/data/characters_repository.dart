@@ -33,11 +33,12 @@ class CharactersRepository {
     String campaignId, {
     required String name,
     ({String? userId})? owner,
+    Map<String, Object?>? system,
   }) async {
     final json = await _json(
       'POST',
       '$_api/campaigns/$campaignId/characters',
-      data: {'name': name, if (owner != null) 'ownerUserId': owner.userId},
+      data: {'name': name, if (owner != null) 'ownerUserId': owner.userId, 'system': ?system},
     );
     return CharacterDetail.fromJson(json);
   }

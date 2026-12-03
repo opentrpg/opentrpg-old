@@ -3893,27 +3893,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get sheetEditorRetry => 'Reintentar';
 
   @override
-  String get notesTabPersonality => 'Personalidad';
-
-  @override
-  String get notesTabNoPersonality => 'Sin personalidad.';
-
-  @override
-  String get notesTabTraits => 'Rasgos de personalidad';
-
-  @override
-  String get notesTabIdeal => 'Ideal';
-
-  @override
-  String get notesTabBond => 'Vínculo';
-
-  @override
-  String get notesTabFlaw => 'Defecto';
-
-  @override
-  String get notesTabBackgroundDetail => 'Detalle del trasfondo';
-
-  @override
   String get notesTabNotes => 'Notas';
 
   @override

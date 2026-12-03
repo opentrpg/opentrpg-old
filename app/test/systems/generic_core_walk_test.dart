@@ -69,6 +69,10 @@ void main() {
     expectGenericScreen(tester, 'inventory');
     expect(find.text('Rope'), findsOneWidget);
     expect(find.text('Gear'), findsWidgets);
+    await openDetailTab(tester, 'tab-notes');
+    expectGenericScreen(tester, 'notes');
+    expect(find.byKey(const Key('sheet-personality')), findsNothing);
+    expect(find.byKey(const Key('sheet-personality-empty')), findsNothing);
 
     router.go('/');
     await tester.pumpAndSettle();

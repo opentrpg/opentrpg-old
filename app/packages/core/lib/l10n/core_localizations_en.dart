@@ -3887,27 +3887,6 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get sheetEditorRetry => 'Retry';
 
   @override
-  String get notesTabPersonality => 'Personality';
-
-  @override
-  String get notesTabNoPersonality => 'No personality.';
-
-  @override
-  String get notesTabTraits => 'Personality traits';
-
-  @override
-  String get notesTabIdeal => 'Ideal';
-
-  @override
-  String get notesTabBond => 'Bond';
-
-  @override
-  String get notesTabFlaw => 'Flaw';
-
-  @override
-  String get notesTabBackgroundDetail => 'Background detail';
-
-  @override
   String get notesTabNotes => 'Notes';
 
   @override

@@ -19,8 +19,12 @@ class CampaignCharactersController extends AsyncNotifier<List<CharacterSummary>>
     state = await AsyncValue.guard(() => _repository.listByCampaign(campaignId));
   }
 
-  Future<CharacterDetail> create(String name, {({String? userId})? owner}) async {
-    final created = await _repository.create(campaignId, name: name, owner: owner);
+  Future<CharacterDetail> create(
+    String name, {
+    ({String? userId})? owner,
+    Map<String, Object?>? system,
+  }) async {
+    final created = await _repository.create(campaignId, name: name, owner: owner, system: system);
     await reload();
     return created;
   }

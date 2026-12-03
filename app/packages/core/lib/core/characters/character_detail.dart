@@ -14,11 +14,6 @@ class CharacterDetail {
     this.money = 0,
     this.notes = '',
     this.backstory = '',
-    this.personalityTraits = '',
-    this.ideals = '',
-    this.bonds = '',
-    this.flaws = '',
-    this.backgroundDetail = '',
     this.portraitUrl,
     this.pendingChangeRequests = const [],
     this.pendingRest,
@@ -39,11 +34,6 @@ class CharacterDetail {
       money: jsonInt(json['money']) ?? 0,
       notes: jsonStr(json['notes']),
       backstory: jsonStr(json['backstory']),
-      personalityTraits: jsonStr(json['personalityTraits']),
-      ideals: jsonStr(json['ideals']),
-      bonds: jsonStr(json['bonds']),
-      flaws: jsonStr(json['flaws']),
-      backgroundDetail: jsonStr(json['backgroundDetail']),
       portraitUrl: jsonStrOrNull(json['portraitUrl']),
       pendingChangeRequests: jsonObjects(json['pendingChangeRequests'], ChangeRequest.fromJson),
       pendingRest: pendingRest == null ? null : PendingRest.fromJson(pendingRest),
@@ -63,15 +53,6 @@ class CharacterDetail {
   final int money;
   final String notes;
   final String backstory;
-
-  final String personalityTraits;
-  final String ideals;
-  final String bonds;
-  final String flaws;
-  final String backgroundDetail;
-
-  bool get hasPersonality =>
-      [personalityTraits, ideals, bonds, flaws, backgroundDetail].any((t) => t.trim().isNotEmpty);
 
   final String? portraitUrl;
   final List<ChangeRequest> pendingChangeRequests;

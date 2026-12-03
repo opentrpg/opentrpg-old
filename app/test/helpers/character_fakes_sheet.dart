@@ -24,6 +24,7 @@ mixin FakeCharacterSheetOps on FakeCharactersBase {
     String campaignId, {
     required String name,
     ({String? userId})? owner,
+    Map<String, Object?>? system,
   }) async {
     failIfConfigured();
     created.add((name: name, owner: owner));

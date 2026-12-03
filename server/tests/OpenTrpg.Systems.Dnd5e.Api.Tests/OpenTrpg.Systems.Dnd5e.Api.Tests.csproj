@@ -24,8 +24,8 @@
   <ItemGroup>
     <!-- The test host and helpers are shared with the core API tests. -->
     <Compile Include="..\OpenTrpg.Core.Api.Tests\Infrastructure\**\*.cs" LinkBase="Infrastructure" />
-    <Compile Include="..\OpenTrpg.Core.Api.Tests\Items\ItemTestHelpers.cs" Link="Items\ItemTestHelpers.cs" />
-    <Compile Include="..\OpenTrpg.Core.Api.Tests\Content\ContentTestHelpers.cs" Link="Content\ContentTestHelpers.cs" />
+    <Compile Include="..\OpenTrpg.Core.Api.Tests\Items\ItemTestHelpers*.cs" LinkBase="Items" />
+    <Compile Include="..\OpenTrpg.Core.Api.Tests\Content\ContentTestHelpers*.cs" LinkBase="Content" />
     <None Update="Fixtures\**\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

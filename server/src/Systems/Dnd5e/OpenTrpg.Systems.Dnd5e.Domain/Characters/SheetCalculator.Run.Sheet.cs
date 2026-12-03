@@ -96,6 +96,7 @@ public static partial class SheetCalculator
                 Senses = _senses,
                 Triggers = _triggers,
                 Counters = _counters,
+                CounterActions = _counterActions,
             };
         }
     }

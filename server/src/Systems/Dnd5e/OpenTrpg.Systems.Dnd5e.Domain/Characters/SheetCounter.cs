@@ -2,6 +2,8 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
+public sealed record SheetCounterAction(string Key, string Name, string Counter, string Add, CounterActionTiming? Timing, string? ClassIndex, string? ResourceKey);
+
 public sealed record SheetCounterThreshold(int At, int? Until, string? Label, bool Active);
 
 public sealed record SheetCounter(

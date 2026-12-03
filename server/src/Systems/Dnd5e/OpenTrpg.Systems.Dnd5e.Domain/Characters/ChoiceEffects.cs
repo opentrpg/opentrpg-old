@@ -28,6 +28,8 @@ public sealed partial record ChoiceEffects(
 
     public IReadOnlyList<CounterSourceEffect> CounterSources { get; init; } = [];
 
+    public IReadOnlyList<CounterActionEffect> CounterActions { get; init; } = [];
+
     public static string SpellClassIndex(OptionGrants grants, string sourceIndex, string classIndex)
     {
         ArgumentNullException.ThrowIfNull(grants);

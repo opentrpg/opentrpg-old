@@ -48,7 +48,9 @@ public sealed record CounterSet(IReadOnlyList<CounterRule> Counters, IReadOnlyLi
 {
     public static CounterSet Empty { get; } = new([], []);
 
-    public bool IsEmpty => Counters.Count == 0 && Sources.Count == 0;
+    public IReadOnlyList<CounterActionRule> Actions { get; init; } = [];
+
+    public bool IsEmpty => Counters.Count == 0 && Sources.Count == 0 && Actions.Count == 0;
 
     public static CounterSet Parse(string? json)
     {
@@ -69,7 +71,8 @@ public sealed record CounterSet(IReadOnlyList<CounterRule> Counters, IReadOnlyLi
                 .Select(s => s["counter"]?.GetValue<string>() is { } key && Named<CounterEventKind>(s["on"]) is { } on ? new CounterSourceRule(key, on) : null)
                 .OfType<CounterSourceRule>()
                 .ToList();
-            return new CounterSet(counters, sources);
+            var actions = (root["counterActions"] as JsonArray ?? []).OfType<JsonObject>().Select(CounterActionRule.FromNode).OfType<CounterActionRule>().ToList();
+            return new CounterSet(counters, sources) { Actions = actions };
         }
         catch (Exception error) when (error is JsonException or InvalidOperationException or FormatException)
         {
@@ -81,6 +84,7 @@ public sealed record CounterSet(IReadOnlyList<CounterRule> Counters, IReadOnlyLi
     {
         ["counters"] = new JsonArray([.. Counters.Select(c => (JsonNode)CounterNode(c))]),
         ["counterSources"] = new JsonArray([.. Sources.Select(s => (JsonNode)new JsonObject { ["counter"] = s.Counter, ["on"] = s.On.ToString() })]),
+        ["counterActions"] = new JsonArray([.. Actions.Select(a => (JsonNode)a.ToNode())]),
     }.ToJsonString();
 
     private static JsonObject CounterNode(CounterRule counter)

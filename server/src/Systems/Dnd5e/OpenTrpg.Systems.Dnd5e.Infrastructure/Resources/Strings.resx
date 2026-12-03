@@ -1059,6 +1059,9 @@
   <data name="PackCounterKeyTaken" xml:space="preserve">
     <value>The counter key {0} is already used.</value>
   </data>
+  <data name="PackCounterActionKeyTaken" xml:space="preserve">
+    <value>The counter action key {0} is already used in this pack.</value>
+  </data>
   <data name="PackCounterUnknown" xml:space="preserve">
     <value>Unknown counter {0}. Known counters: {1}.</value>
   </data>

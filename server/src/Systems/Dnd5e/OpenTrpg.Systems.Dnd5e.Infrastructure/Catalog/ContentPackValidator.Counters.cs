@@ -13,9 +13,9 @@ internal sealed partial class ContentPackValidator
 
     private static string EventNames => string.Join(", ", Enum.GetNames<CounterEventKind>());
 
-    private string? Counters(string path, List<PackCounterJson?>? counters, List<PackCounterSourceRefJson?>? sources)
+    private string? Counters(string path, List<PackCounterJson?>? counters, List<PackCounterSourceRefJson?>? sources, List<PackCounterActionJson?>? actions)
     {
-        if (counters is null && sources is null)
+        if (counters is null && sources is null && actions is null)
         {
             return null;
         }
@@ -49,7 +49,7 @@ internal sealed partial class ContentPackValidator
                 refs.Add(new CounterSourceRule(key, on));
             }
         });
-        var set = new CounterSet(rules, refs);
+        var set = new CounterSet(rules, refs) { Actions = CounterActions($"{path}.counterActions", actions) };
         return set.IsEmpty ? null : set.ToJson();
     }
 

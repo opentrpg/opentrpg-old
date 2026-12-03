@@ -92,6 +92,8 @@ internal sealed class PackFeatureJson
 
     public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
 
+    public List<PackCounterActionJson?>? CounterActions { get; set; }
+
     public PackItemEnhancementJson? ItemEnhancement { get; set; }
 
     public PackProvenanceJson? Provenance { get; set; }

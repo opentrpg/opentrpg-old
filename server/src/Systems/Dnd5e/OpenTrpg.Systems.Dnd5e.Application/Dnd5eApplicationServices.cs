@@ -83,6 +83,7 @@ public static class Dnd5eApplicationServices
         services.AddScoped<ResourceHandler>();
         services.AddScoped<CounterEvents>();
         services.AddScoped<CounterHandler>();
+        services.AddScoped<CounterActionHandler>();
         services.AddScoped<RestHandler>();
         services.AddScoped<ClassActionHandler>();
         services.AddScoped<PanelActionHandler>();

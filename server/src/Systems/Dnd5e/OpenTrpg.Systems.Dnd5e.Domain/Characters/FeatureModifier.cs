@@ -61,6 +61,8 @@ public sealed record CounterEffect(string Label, string? ClassIndex, CounterRule
 
 public sealed record CounterSourceEffect(string Label, CounterSourceRule Rule);
 
+public sealed record CounterActionEffect(string Label, string? ClassIndex, CounterActionRule Rule);
+
 public sealed record GrantedSpellcasting(string Key, string Name, string Ability);
 
 public sealed record ChosenResistance(string Label, string DamageType);

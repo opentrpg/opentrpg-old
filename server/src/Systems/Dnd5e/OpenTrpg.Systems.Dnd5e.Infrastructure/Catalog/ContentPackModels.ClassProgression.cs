@@ -117,6 +117,8 @@ internal sealed class PackFeatJson
 
     public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
 
+    public List<PackCounterActionJson?>? CounterActions { get; set; }
+
     public PackGrantsJson? Grants { get; set; }
 
     public PackResourceJson? Resource { get; set; }

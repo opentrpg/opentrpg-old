@@ -27,12 +27,14 @@ public sealed partial record ChoiceEffects
         var triggers = new List<TriggerEffect>();
         var counters = new List<CounterEffect>();
         var counterSources = new List<CounterSourceEffect>();
+        var counterActions = new List<CounterActionEffect>();
         void AddOption(OptionDefinition option, string? classIndex, string label, string? chosenAbility, string source, string kind, IReadOnlyList<string>? removedSaves = null)
         {
             modifiers.AddRange(option.Modifiers.Select(m => FeatureModifier.From(label, m, classIndex, option.Index)));
             triggers.AddRange(option.Triggers.Select(t => new TriggerEffect(label, classIndex, t)));
             counters.AddRange(option.Counters.Counters.Select(c => new CounterEffect(label, classIndex, c)));
             counterSources.AddRange(option.Counters.Sources.Select(s => new CounterSourceEffect(label, s)));
+            counterActions.AddRange(option.Counters.Actions.Select(a => new CounterActionEffect(label, classIndex, a)));
             if (option.Grants is { HasSheetEffects: true } sheetGrants)
             {
                 grants.Add(new GrantEffect(label, source, sheetGrants) { RemovedSavingThrows = removedSaves ?? [] });
@@ -134,6 +136,7 @@ public sealed partial record ChoiceEffects
             Triggers = triggers,
             Counters = counters,
             CounterSources = counterSources,
+            CounterActions = counterActions,
         };
     }
 }

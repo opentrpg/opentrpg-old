@@ -114,7 +114,7 @@ internal sealed partial class ContentPackValidator
             var description = Paragraphs($"{traitPath}.description", trait.Description);
             var resource = Resource($"{traitPath}.resource", trait.Resource);
             var traitTriggers = Triggers($"{traitPath}.triggers", trait.Triggers);
-            var traitCounters = Counters(traitPath, trait.Counters, trait.CounterSources);
+            var traitCounters = Counters(traitPath, trait.Counters, trait.CounterSources, trait.CounterActions);
             if (index is null)
             {
                 return;

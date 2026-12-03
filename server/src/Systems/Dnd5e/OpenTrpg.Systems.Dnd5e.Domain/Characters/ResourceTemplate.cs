@@ -89,4 +89,6 @@ public static class ResourceSourceKinds
     public const string ItemEnhancement = "itemEnhancement";
 
     public const string Companion = "companion";
+
+    public const string CounterAction = "counterAction";
 }

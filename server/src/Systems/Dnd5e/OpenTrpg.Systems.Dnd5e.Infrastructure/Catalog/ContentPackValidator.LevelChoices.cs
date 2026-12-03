@@ -71,7 +71,7 @@ internal sealed partial class ContentPackValidator
             PrerequisitesJson = Prerequisites($"{path}.prerequisites", option.Prerequisites),
             ModifiersJson = ChoiceModifiers($"{path}.modifiers", option.Modifiers),
             TriggersJson = Triggers($"{path}.triggers", option.Triggers),
-            CountersJson = Counters(path, option.Counters, option.CounterSources),
+            CountersJson = Counters(path, option.Counters, option.CounterSources, option.CounterActions),
             AbilityIncreaseJson = AbilityIncreaseOf($"{path}.abilityIncrease", option.AbilityIncrease),
             GrantsJson = option.Grants is null ? null : Grants($"{path}.grants", option.Grants),
             ResourceJson = option.Resource is null && option.EntityUpgrade?.Resource is { } upgradeResource

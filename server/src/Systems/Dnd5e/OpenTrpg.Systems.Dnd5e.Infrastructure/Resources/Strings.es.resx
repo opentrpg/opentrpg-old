@@ -1059,6 +1059,9 @@
   <data name="PackCounterKeyTaken" xml:space="preserve">
     <value>La clave de contador {0} ya está en uso.</value>
   </data>
+  <data name="PackCounterActionKeyTaken" xml:space="preserve">
+    <value>La clave de acción de contador {0} ya está en uso en este paquete.</value>
+  </data>
   <data name="PackCounterUnknown" xml:space="preserve">
     <value>Contador desconocido {0}. Contadores conocidos: {1}.</value>
   </data>

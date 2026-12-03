@@ -156,6 +156,8 @@ public sealed record CharacterSheet
 
     public IReadOnlyList<SheetCounter> Counters { get; init; } = [];
 
+    public IReadOnlyList<SheetCounterAction> CounterActions { get; init; } = [];
+
     public string? HitDiceRecoverySource { get; init; }
 
     public IReadOnlyDictionary<string, int> AbilityModifiers => Abilities.ToDictionary(a => a.Key, a => a.Value.Modifier);

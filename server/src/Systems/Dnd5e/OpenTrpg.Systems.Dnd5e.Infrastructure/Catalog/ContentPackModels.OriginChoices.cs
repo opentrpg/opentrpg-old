@@ -142,6 +142,8 @@ internal sealed class PackTraitJson
 
     public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
 
+    public List<PackCounterActionJson?>? CounterActions { get; set; }
+
     [JsonIgnore]
     public bool IsReference { get; set; }
 

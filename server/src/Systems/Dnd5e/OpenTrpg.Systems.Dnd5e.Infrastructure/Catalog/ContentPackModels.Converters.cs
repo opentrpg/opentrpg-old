@@ -57,12 +57,37 @@ internal sealed class PackTraitConverter : JsonConverter<PackTraitJson>
                 return new PackTraitJson { Index = reader.GetString(), IsReference = true };
             default:
                 var shape = JsonSerializer.Deserialize<Shape>(ref reader, options);
-                return shape is null ? null : new PackTraitJson { Index = shape.Index, Name = shape.Name, Description = shape.Description, Resource = shape.Resource, Provenance = shape.Provenance };
+                return shape is null ? null : new PackTraitJson
+                {
+                    Index = shape.Index,
+                    Name = shape.Name,
+                    Description = shape.Description,
+                    Resource = shape.Resource,
+                    Triggers = shape.Triggers,
+                    Counters = shape.Counters,
+                    CounterSources = shape.CounterSources,
+                    CounterActions = shape.CounterActions,
+                    Provenance = shape.Provenance,
+                };
         }
     }
 
     public override void Write(Utf8JsonWriter writer, PackTraitJson value, JsonSerializerOptions options) =>
-        JsonSerializer.Serialize(writer, new Shape { Index = value.Index, Name = value.Name, Description = value.Description, Resource = value.Resource, Provenance = value.Provenance }, options);
+        JsonSerializer.Serialize(
+            writer,
+            new Shape
+            {
+                Index = value.Index,
+                Name = value.Name,
+                Description = value.Description,
+                Resource = value.Resource,
+                Triggers = value.Triggers,
+                Counters = value.Counters,
+                CounterSources = value.CounterSources,
+                CounterActions = value.CounterActions,
+                Provenance = value.Provenance,
+            },
+            options);
 
     private sealed class Shape
     {
@@ -73,6 +98,14 @@ internal sealed class PackTraitConverter : JsonConverter<PackTraitJson>
         public List<string?>? Description { get; set; }
 
         public PackResourceJson? Resource { get; set; }
+
+        public List<PackTriggerJson?>? Triggers { get; set; }
+
+        public List<PackCounterJson?>? Counters { get; set; }
+
+        public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
+
+        public List<PackCounterActionJson?>? CounterActions { get; set; }
 
         public PackProvenanceJson? Provenance { get; set; }
     }

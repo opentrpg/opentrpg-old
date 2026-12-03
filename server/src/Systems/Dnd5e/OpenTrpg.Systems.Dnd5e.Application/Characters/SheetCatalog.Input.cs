@@ -66,6 +66,9 @@ public sealed partial class SheetCatalog
         var (featureCounters, featureCounterSources) = ChoiceEffects.FeatureCounters(character, _featureResources);
         var counters = featureCounters.Concat(TraitsOf(character).SelectMany(t => t.Counters.Counters.Select(c => new CounterEffect(t.Name, null, c)))).ToList();
         var counterSources = featureCounterSources.Concat(TraitsOf(character).SelectMany(t => t.Counters.Sources.Select(c => new CounterSourceEffect(t.Name, c)))).ToList();
+        var counterActions = ChoiceEffects.FeatureCounterActions(character, _featureResources)
+            .Concat(TraitsOf(character).SelectMany(t => t.Counters.Actions.Select(a => new CounterActionEffect(t.Name, null, a))))
+            .ToList();
 
         var subclassCasting = new List<GrantedSpellcasting>();
         foreach (var level in _subclassLevels.Where(l => l.Grants.HasSpells).OrderBy(l => l.Level))
@@ -90,7 +93,7 @@ public sealed partial class SheetCatalog
         }
 
         if (featureResources.Count > 0 || featureModifiers.Count > 0 || subclassGrants.Count > 0 || subclassCasting.Count > 0 || triggers.Count > 0
-            || counters.Count > 0 || counterSources.Count > 0)
+            || counters.Count > 0 || counterSources.Count > 0 || counterActions.Count > 0)
         {
             var current = choices ?? ChoiceEffects.None;
             choices = current with
@@ -102,6 +105,7 @@ public sealed partial class SheetCatalog
                 Triggers = [.. current.Triggers, .. triggers],
                 Counters = [.. current.Counters, .. counters],
                 CounterSources = [.. current.CounterSources, .. counterSources],
+                CounterActions = [.. current.CounterActions, .. counterActions],
             };
         }
 

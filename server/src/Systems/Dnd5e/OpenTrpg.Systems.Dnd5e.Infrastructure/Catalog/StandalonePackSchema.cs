@@ -145,6 +145,7 @@ public static partial class StandalonePackSchema
                 ["triggers"] = new JsonObject { ["type"] = "array", ["items"] = Ref(typeof(PackTriggerJson)) },
                 ["counters"] = new JsonObject { ["type"] = "array", ["items"] = Ref(typeof(PackCounterJson)) },
                 ["counterSources"] = new JsonObject { ["type"] = "array", ["items"] = Ref(typeof(PackCounterSourceRefJson)) },
+                ["counterActions"] = new JsonObject { ["type"] = "array", ["items"] = Ref(typeof(PackCounterActionJson)) },
                 ["provenance"] = Ref(typeof(PackProvenanceJson)),
             }));
             return Ref(type.Type);

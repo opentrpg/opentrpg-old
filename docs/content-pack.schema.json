@@ -2316,6 +2316,81 @@
       },
       "additionalProperties": false
     },
+    "CounterAction": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "counter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "add": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uses": {
+          "$ref": "#/$defs/CounterActionUses"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CounterActionUses": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "max": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recharge": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rechargeText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "regain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "CounterReset": {
       "type": [
         "object",
@@ -4048,6 +4123,15 @@
             "$ref": "#/$defs/CounterSourceRef"
           }
         },
+        "counterActions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterAction"
+          }
+        },
         "grants": {
           "$ref": "#/$defs/Grants"
         },
@@ -4203,6 +4287,15 @@
           ],
           "items": {
             "$ref": "#/$defs/CounterSourceRef"
+          }
+        },
+        "counterActions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterAction"
           }
         },
         "itemEnhancement": {
@@ -5605,6 +5698,15 @@
           ],
           "items": {
             "$ref": "#/$defs/CounterSourceRef"
+          }
+        },
+        "counterActions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterAction"
           }
         },
         "abilityIncrease": {
@@ -7369,6 +7471,15 @@
             "$ref": "#/$defs/CounterSourceRef"
           }
         },
+        "counterActions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterAction"
+          }
+        },
         "provenance": {
           "$ref": "#/$defs/Provenance"
         }
@@ -8216,6 +8327,12 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/CounterSourceRef"
+              }
+            },
+            "counterActions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CounterAction"
               }
             },
             "provenance": {

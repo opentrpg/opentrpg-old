@@ -8,6 +8,7 @@ public static partial class SheetCalculator
     private sealed partial class Run
     {
         private List<SheetCounter> _counters = [];
+        private List<SheetCounterAction> _counterActions = [];
 
         private void CalculateCounters()
         {
@@ -34,6 +35,17 @@ public static partial class SheetCalculator
                     rule.Reset,
                     [.. rule.Thresholds.Select(t => new SheetCounterThreshold(t.At, t.Until, t.Label, t.AppliesAt(value)))]));
             }
+
+            _counterActions = [.. _choices.DistinctCounterActions
+                .Where(a => _counters.Any(c => c.Key == a.Rule.Counter))
+                .Select(a => new SheetCounterAction(
+                    a.Rule.Key,
+                    a.Rule.Name,
+                    a.Rule.Counter,
+                    a.Rule.Add,
+                    a.Rule.Timing,
+                    a.ClassIndex,
+                    a.Rule.Uses is null ? null : a.Rule.ResourceKey))];
         }
     }
 }

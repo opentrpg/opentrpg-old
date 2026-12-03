@@ -126,6 +126,8 @@ internal sealed class PackSharedTraitJson
 
     public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
 
+    public List<PackCounterActionJson?>? CounterActions { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

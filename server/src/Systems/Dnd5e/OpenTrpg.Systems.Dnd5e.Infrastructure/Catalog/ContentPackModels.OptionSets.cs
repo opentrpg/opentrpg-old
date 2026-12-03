@@ -35,6 +35,8 @@ internal sealed class PackOptionJson
 
     public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
 
+    public List<PackCounterActionJson?>? CounterActions { get; set; }
+
     public PackAbilityIncreaseJson? AbilityIncrease { get; set; }
 
     public PackGrantsJson? Grants { get; set; }

@@ -1731,6 +1731,12 @@
   <data name="CharCounterEventUnknown" xml:space="preserve">
     <value>El evento debe ser uno de: {0}.</value>
   </data>
+  <data name="CharCounterActionNotFound" xml:space="preserve">
+    <value>El personaje no tiene la acción de contador {0}.</value>
+  </data>
+  <data name="CharCounterActionNoUses" xml:space="preserve">
+    <value>No quedan usos de {0}.</value>
+  </data>
   <data name="CharCounterAmountRange" xml:space="preserve">
     <value>La cantidad debe estar entre 1 y {0}.</value>
   </data>

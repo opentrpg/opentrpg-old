@@ -85,6 +85,7 @@ public static class CombatSummaryBuilder
         {
             Panels = PanelResolver.Resolve(character, sheet, catalog, resources, lists),
             Counters = [.. sheet.Counters.Select(CounterDto.From)],
+            CounterActions = CounterActionDto.ListFrom(character, sheet, resources),
         };
     }
 }

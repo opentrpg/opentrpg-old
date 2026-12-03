@@ -73,7 +73,7 @@ internal sealed partial class ContentPackValidator
             });
             var resource = Resource($"{path}.resource", trait.Resource);
             var triggers = Triggers($"{path}.triggers", trait.Triggers);
-            var counters = Counters(path, trait.Counters, trait.CounterSources);
+            var counters = Counters(path, trait.Counters, trait.CounterSources, trait.CounterActions);
             if (index is null)
             {
                 return;

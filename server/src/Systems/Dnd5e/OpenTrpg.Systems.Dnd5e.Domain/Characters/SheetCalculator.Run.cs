@@ -63,7 +63,7 @@ public static partial class SheetCalculator
             _overrides = _character.Overrides.ToDictionary(o => o.Field, StringComparer.Ordinal);
             _classes = ResolveClasses(_character, input.Classes);
             _gear = input.Gear ?? EquippedGear.None;
-            _choices = (input.Choices ?? ChoiceEffects.None).WithCounterRows(_character);
+            _choices = (input.Choices ?? ChoiceEffects.None).WithCounterRows(_character).WithCounterActionUses();
             _modifiers = _gear.Modifiers
                 .Where(m => !(m.FromWeapon && m.Modifier.Kind is ItemModifierKind.AttackBonus or ItemModifierKind.DamageBonus))
                 .ToList();

@@ -46,3 +46,29 @@ internal sealed class PackCounterSourceRefJson
 
     public string? On { get; set; }
 }
+
+internal sealed class PackCounterActionJson
+{
+    public string? Key { get; set; }
+
+    public string? Name { get; set; }
+
+    public string? Counter { get; set; }
+
+    public string? Add { get; set; }
+
+    public string? Timing { get; set; }
+
+    public PackCounterActionUsesJson? Uses { get; set; }
+}
+
+internal sealed class PackCounterActionUsesJson
+{
+    public string? Max { get; set; }
+
+    public string? Recharge { get; set; }
+
+    public string? RechargeText { get; set; }
+
+    public string? Regain { get; set; }
+}

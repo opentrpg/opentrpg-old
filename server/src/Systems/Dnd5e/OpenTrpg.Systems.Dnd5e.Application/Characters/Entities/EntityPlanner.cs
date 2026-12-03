@@ -24,14 +24,22 @@ public sealed class EntityPlanner(
         var features = await catalog.ListFeatureEffectsAsync(classes, subclasses, cancellationToken);
         var optionIndexes = ChoiceEffects.OptionIndexes(character).Distinct(StringComparer.Ordinal).ToList();
         var options = await catalog.ListOptionsByIndexAsync(optionIndexes, cancellationToken);
-        return EntityGrants.Find(character, features, options);
+        return [.. EntityGrants.Find(character, features, options)
+            .Select(g => g with { Rule = EntityUpgrades.Apply(g.Rule, EntityUpgrades.Collect(character, options, g.Rule.Key), []) })];
     }
 
-    public async Task<EntityRule?> RuleAsync(CharacterEntity entity, CancellationToken cancellationToken)
+    public async Task<EntityRule?> RuleAsync(CharacterEntity entity, CancellationToken cancellationToken, Dnd5eCharacter? owner = null)
     {
         var feature = (await catalog.ListFeaturesByIndexAsync([entity.SourceIndex], cancellationToken)).FirstOrDefault();
         var rule = feature?.Entity ?? (await catalog.ListOptionsByIndexAsync([entity.SourceIndex], cancellationToken)).FirstOrDefault()?.Entity;
-        return rule is not null && rule.Key == entity.EntityKey ? rule : null;
+        if (rule is null || rule.Key != entity.EntityKey)
+        {
+            return null;
+        }
+
+        owner ??= await characters.GetWithDetailsAsync(entity.CharacterId, cancellationToken);
+        var options = owner is null ? [] : await catalog.ListOptionsByIndexAsync([.. ChoiceEffects.OptionIndexes(owner).Distinct(StringComparer.Ordinal)], cancellationToken);
+        return EntityUpgrades.Apply(rule, owner is null ? [] : EntityUpgrades.Collect(owner, options, rule.Key), entity.TogglesOn);
     }
 
     public async Task<Dnd5eCharacter> OwnerAsync(CharacterEntity entity, CancellationToken cancellationToken) =>
@@ -45,7 +53,7 @@ public sealed class EntityPlanner(
 
     public async Task<EntityView> ViewAsync(CharacterEntity entity, Dnd5eCharacter owner, CancellationToken cancellationToken, CharacterSheet? sheet = null)
     {
-        var rule = await RuleAsync(entity, cancellationToken);
+        var rule = await RuleAsync(entity, cancellationToken, owner);
         var level = (await GrantsAsync(owner, cancellationToken)).FirstOrDefault(g => g.SourceIndex == entity.SourceIndex)?.OwnerLevel ?? owner.TotalLevel;
         var sheets = services.GetRequiredService<ICharacterSheetService>();
         sheet ??= await sheets.CalculateAsync(owner, cancellationToken);
@@ -57,7 +65,8 @@ public sealed class EntityPlanner(
         var max = entity.IsForm
             ? entity.FormHitPointsMax ?? entity.HitPointsCurrent
             : Math.Clamp(EntityFormulas.Evaluate(rule?.StatBlock.HitPoints, EntityFormulas.Vocabulary, variables) ?? entity.HitPointsCurrent, 0, CharacterEntity.MaxHitPoints);
-        return new EntityView(entity, rule, max, EntityFormulas.Evaluate(rule?.StatBlock.ArmorClass, EntityFormulas.Vocabulary, variables), level, variables);
+        var armorClass = EntityFormulas.Evaluate(rule?.StatBlock.ArmorClass, EntityFormulas.Vocabulary, variables) + (rule?.ArmorClassParts.Sum(p => p.Value) ?? 0);
+        return new EntityView(entity, rule, max, armorClass, level, variables);
     }
 
     public async Task<Dnd5eCharacter?> PilotAsync(CharacterEntity entity, Dnd5eCharacter owner, CancellationToken cancellationToken)

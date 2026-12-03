@@ -49,6 +49,7 @@ internal sealed class OptionDefinitionConfiguration : IEntityTypeConfiguration<O
         builder.Ignore(x => x.LevelChoices);
         builder.Ignore(x => x.ItemEffects);
         builder.Ignore(x => x.Entity);
+        builder.Ignore(x => x.EntityUpgrade);
     }
 }
 

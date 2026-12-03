@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
@@ -7,12 +8,14 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters.Entities;
 
 public sealed record InsideContext(CharacterEntityOccupant Seat, EntitySeatRule SeatRule, EntityView View, EntityRule Rule, EntityInside Inside, EntityBlock Block)
 {
+    public IReadOnlyList<InstalledWeapon> Installed { get; init; } = [];
+
     public bool Pilots => Seat.Role == SeatRole.Pilot;
 
     public bool PoolIsEntity => Inside.Merge.HitPoints == EntityMergeValues.Entity;
 }
 
-public sealed class EntityInsideBuilder(EntityPlanner planner, ICharacterEntityRepository entities, IBeastCatalog beasts)
+public sealed class EntityInsideBuilder(EntityPlanner planner, ICharacterEntityRepository entities, IBeastCatalog beasts, EntityInstalledItems installed)
 {
     public async Task<InsideContext?> ForAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
     {
@@ -31,7 +34,10 @@ public sealed class EntityInsideBuilder(EntityPlanner planner, ICharacterEntityR
             return null;
         }
 
-        return new InsideContext(seat, seatRule, view, rule, EntityInside.For(rule, seatRule), await BlockAsync(view, rule, cancellationToken));
+        return new InsideContext(seat, seatRule, view, rule, EntityInside.For(rule, seatRule), await BlockAsync(view, rule, cancellationToken))
+        {
+            Installed = seat.Role == SeatRole.Pilot ? await installed.LoadAsync(entity, rule, owner, cancellationToken) : [],
+        };
     }
 
     private async Task<EntityBlock> BlockAsync(EntityView view, EntityRule rule, CancellationToken cancellationToken)
@@ -41,6 +47,7 @@ public sealed class EntityInsideBuilder(EntityPlanner planner, ICharacterEntityR
         var block = new EntityBlock(entity.Name)
         {
             ArmorClass = view.ArmorClass,
+            ArmorClassParts = [.. rule.ArmorClassParts.Select(p => new BreakdownPart(BreakdownSources.Feature, p.Label, p.Value))],
             Size = stat.Size,
             Speeds = entity.Speeds(rule),
             Abilities = stat.Abilities,

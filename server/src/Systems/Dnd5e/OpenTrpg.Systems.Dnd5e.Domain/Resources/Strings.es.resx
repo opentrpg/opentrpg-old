@@ -201,6 +201,9 @@
   <data name="ConditionAtomHasCondition" xml:space="preserve">
     <value>Tiene un estado</value>
   </data>
+  <data name="ConditionAtomItemMode" xml:space="preserve">
+    <value>Modo del objeto</value>
+  </data>
   <data name="ConditionAtomOffHand" xml:space="preserve">
     <value>Ataque con la otra mano</value>
   </data>
@@ -258,6 +261,9 @@
   <data name="ConditionTextInEntity" xml:space="preserve">
     <value>dentro de {0}</value>
   </data>
+  <data name="ConditionTextItemMode" xml:space="preserve">
+    <value>con el arma en su modo {0}</value>
+  </data>
   <data name="ConditionTextKindForm" xml:space="preserve">
     <value>una forma</value>
   </data>
@@ -275,6 +281,9 @@
   </data>
   <data name="ConditionTextNoEntity" xml:space="preserve">
     <value>fuera de cualquier vehículo o forma</value>
+  </data>
+  <data name="ConditionTextNoItemMode" xml:space="preserve">
+    <value>salvo con el arma en su modo {0}</value>
   </data>
   <data name="ConditionTextNoOtherWeapon" xml:space="preserve">
     <value>sin otra arma</value>
@@ -696,11 +705,20 @@
   <data name="SheetEntityAttackAbilityUnknown" xml:space="preserve">
     <value>Elige una de estas características: {0}.</value>
   </data>
+  <data name="SheetEntityEnhancementUnknown" xml:space="preserve">
+    <value>{0} no es una mejora que potencie un objeto instalado.</value>
+  </data>
   <data name="SheetEntityFormCannotBeLost" xml:space="preserve">
     <value>Una forma no se puede perder; hay que salir de ella.</value>
   </data>
   <data name="SheetEntityInside" xml:space="preserve">
     <value>{0} (dentro)</value>
+  </data>
+  <data name="SheetEntityItemAlreadyInstalled" xml:space="preserve">
+    <value>{0} ya está instalado.</value>
+  </data>
+  <data name="SheetEntityItemNotInstalled" xml:space="preserve">
+    <value>Ese objeto no está instalado en ese hueco.</value>
   </data>
   <data name="SheetEntityLost" xml:space="preserve">
     <value>{0} está perdido; primero hay que reemplazarlo.</value>
@@ -728,6 +746,27 @@
   </data>
   <data name="SheetEntityOrderUnknown" xml:space="preserve">
     <value>{0} no acepta esa orden. Órdenes: {1}.</value>
+  </data>
+  <data name="SheetEntitySlotFull" xml:space="preserve">
+    <value>El hueco {0} está lleno ({1}).</value>
+  </data>
+  <data name="SheetEntitySlotLimit" xml:space="preserve">
+    <value>Solo se pueden instalar {0} objeto(s) de tipo {1}.</value>
+  </data>
+  <data name="SheetEntitySlotNotAllowed" xml:space="preserve">
+    <value>{0} no cabe en el hueco {1}.</value>
+  </data>
+  <data name="SheetEntitySlotUnknown" xml:space="preserve">
+    <value>Este vehículo no tiene el hueco {0}.</value>
+  </data>
+  <data name="SheetEntitySlotWindowClosed" xml:space="preserve">
+    <value>El equipo de {0} solo puede cambiarse en su momento de cambio.</value>
+  </data>
+  <data name="SheetEntityToggleOccupied" xml:space="preserve">
+    <value>{0} no puede activarse con alguien dentro.</value>
+  </data>
+  <data name="SheetEntityToggleUnknown" xml:space="preserve">
+    <value>Este vehículo no tiene el interruptor {0}.</value>
   </data>
   <data name="SheetExhaustionRange" xml:space="preserve">
     <value>El nivel de agotamiento debe estar entre 0 y {0}.</value>
@@ -1292,15 +1331,6 @@
   </data>
   <data name="SheetWeightRange" xml:space="preserve">
     <value>El peso debe estar entre {0} y {1} libras.</value>
-  </data>
-  <data name="ConditionAtomItemMode" xml:space="preserve">
-    <value>Modo del objeto</value>
-  </data>
-  <data name="ConditionTextItemMode" xml:space="preserve">
-    <value>con el arma en su modo {0}</value>
-  </data>
-  <data name="ConditionTextNoItemMode" xml:space="preserve">
-    <value>salvo con el arma en su modo {0}</value>
   </data>
   <data name="SheetLinkedChoiceChangedReason" xml:space="preserve">
     <value>La elección de la que depende cambió y esta opción no está bajo la nueva respuesta.</value>

@@ -5,6 +5,7 @@ using OpenTrpg.Core.Application.Archive;
 using OpenTrpg.Core.Infrastructure.Archive;
 using OpenTrpg.Core.Infrastructure.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Rules;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
@@ -58,6 +59,11 @@ internal sealed class Dnd5eCampaignArchiveContributor(AppDbContext db) : ICampai
                 new(nameof(CharacterEntity.CampaignId), Campaign),
                 new(nameof(CharacterEntity.CharacterId), Reference, CoreArchiveTables.Characters, Required: true),
             ],
+            OnImport = (entity, _, scope) =>
+            {
+                scope.Codec.Set(entity, nameof(CharacterEntity.InstalledJson), RemapInstalled(entity.Installed, scope.Context));
+                return true;
+            },
         },
         new ArchiveTable<CharacterEntityOccupant>
         {
@@ -107,6 +113,12 @@ internal sealed class Dnd5eCampaignArchiveContributor(AppDbContext db) : ICampai
                 context.Characters.Any(core => core.Id == EF.Property<Guid>(row, characterProperty) && core.CampaignId == id)),
             Columns = [new(characterProperty, Reference, CoreArchiveTables.Characters, Required: true)],
         };
+
+    private static string RemapInstalled(IReadOnlyList<InstalledItem> installed, CampaignArchiveImportContext context) =>
+        EntityRuleJson.ToJson(installed
+            .Select(i => context.Find(CoreArchiveTables.CharacterItems, i.ItemId) is { } id ? i with { ItemId = id } : null)
+            .OfType<InstalledItem>()
+            .ToList());
 
     private static string RemapEnhancements(string json, CampaignArchiveImportContext context)
     {

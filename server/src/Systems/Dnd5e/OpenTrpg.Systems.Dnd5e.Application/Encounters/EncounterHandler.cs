@@ -50,6 +50,8 @@ public sealed partial class EncounterHandler(
             {
                 encounter.AddCharacter(character.Id, character.Name, bonuses[character.Id].Initiative, CombatantAttitude.Ally, now);
             }
+
+            await entityCombatants.CloseSlotWindowsAsync([.. missing.Select(c => c.Id)], now, cancellationToken);
         }
         else if (request.CharacterId is { } characterId)
         {
@@ -58,6 +60,7 @@ public sealed partial class EncounterHandler(
             var defaultAttitude = character.OwnerUserId is null ? CombatantAttitude.Neutral : CombatantAttitude.Ally;
             var added = encounter.AddCharacter(character.Id, request.Name ?? character.Name, sheet.Initiative, attitude ?? defaultAttitude, now);
             added.SetInitiative(request.Initiative);
+            await entityCombatants.CloseSlotWindowsAsync([character.Id], now, cancellationToken);
         }
         else
         {

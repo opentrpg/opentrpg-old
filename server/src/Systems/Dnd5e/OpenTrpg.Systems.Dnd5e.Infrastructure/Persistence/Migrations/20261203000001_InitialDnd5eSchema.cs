@@ -241,6 +241,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Repeatable = table.Column<bool>(type: "boolean", nullable: false),
                     ItemEffectsJson = table.Column<string>(type: "text", nullable: true),
                     EntityJson = table.Column<string>(type: "text", nullable: true),
+                    EntityUpgradeJson = table.Column<string>(type: "text", nullable: true),
                     ChoicesJson = table.Column<string>(type: "text", nullable: true),
                     LevelChoicesJson = table.Column<string>(type: "text", nullable: true),
                     Parent = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true)
@@ -750,6 +751,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     Order = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: true),
                     OrderDistance = table.Column<int>(type: "integer", nullable: true),
+                    InstalledJson = table.Column<string>(type: "text", nullable: false),
+                    SlotWindowOpen = table.Column<bool>(type: "boolean", nullable: false),
+                    TogglesJson = table.Column<string>(type: "text", nullable: false),
                     CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>

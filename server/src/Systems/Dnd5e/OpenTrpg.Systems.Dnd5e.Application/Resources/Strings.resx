@@ -207,6 +207,9 @@
   <data name="CharChoiceOptionOnce" xml:space="preserve">
     <value>«{0}» can only be chosen once in this level-up.</value>
   </data>
+  <data name="CharChoicePickedInTwoChoices" xml:space="preserve">
+    <value>«{0}» is picked in two choices: pick it only once.</value>
+  </data>
   <data name="CharChoiceRepeatsOption" xml:space="preserve">
     <value>The choice «{0}» repeats an option.</value>
   </data>
@@ -360,6 +363,9 @@
   <data name="CharEntityDmOnly" xml:space="preserve">
     <value>Only the DM can do that.</value>
   </data>
+  <data name="CharEntityEnteringBlocked" xml:space="preserve">
+    <value>Nobody can enter {0} right now.</value>
+  </data>
   <data name="CharEntityExtraDamage" xml:space="preserve">
     <value>Plus {0}.</value>
   </data>
@@ -374,6 +380,12 @@
   </data>
   <data name="CharEntityInactiveText" xml:space="preserve">
     <value>At 0 hit points: it cannot move or attack until repaired.</value>
+  </data>
+  <data name="CharEntityItemNotOwned" xml:space="preserve">
+    <value>The item is not in the owner's inventory.</value>
+  </data>
+  <data name="CharEntityItemRequired" xml:space="preserve">
+    <value>Choose an item to install.</value>
   </data>
   <data name="CharEntityKeyRequired" xml:space="preserve">
     <value>Choose which one (key).</value>
@@ -435,6 +447,15 @@
   <data name="CharEntityReactionPilot" xml:space="preserve">
     <value>Its reaction spends yours.</value>
   </data>
+  <data name="CharEntityReload" xml:space="preserve">
+    <value>Reload: {0}</value>
+  </data>
+  <data name="CharEntityReloadCount" xml:space="preserve">
+    <value>{0} × {1}</value>
+  </data>
+  <data name="CharEntityReloadWith" xml:space="preserve">
+    <value>{0} with {1}</value>
+  </data>
   <data name="CharEntityReplacementMoney" xml:space="preserve">
     <value>Not enough money: replacing it costs {0}.</value>
   </data>
@@ -455,6 +476,9 @@
   </data>
   <data name="CharEntityTurnPilot" xml:space="preserve">
     <value>Acts on your turn.</value>
+  </data>
+  <data name="CharEntityUpgradeRequired" xml:space="preserve">
+    <value>Choose the upgrade to apply.</value>
   </data>
   <data name="CharFeatNoAbility" xml:space="preserve">
     <value>«{0}» does not increase any ability.</value>
@@ -629,6 +653,15 @@
   </data>
   <data name="CharOriginFeatShape" xml:space="preserve">
     <value>«{0}»: send {{ "feat": "...", "ability": "..." }}.</value>
+  </data>
+  <data name="CharOriginGrantedByGroup" xml:space="preserve">
+    <value>Another group of your origin already gives it.</value>
+  </data>
+  <data name="CharOriginInsteadName" xml:space="preserve">
+    <value>{0}: instead of {1}</value>
+  </data>
+  <data name="CharOriginInsteadNote" xml:space="preserve">
+    <value>You already have {0} from another source: pick another one instead.</value>
   </data>
   <data name="CharOriginLanguagesName" xml:space="preserve">
     <value>Languages ({0})</value>
@@ -833,6 +866,9 @@
   </data>
   <data name="CharPlanClassRequired" xml:space="preserve">
     <value>Specify the class to level up in.</value>
+  </data>
+  <data name="CharPlanFixedInChoice" xml:space="preserve">
+    <value>This choice already gives it.</value>
   </data>
   <data name="CharPlanLanguageAlreadyKnown" xml:space="preserve">
     <value>You already know this language.</value>
@@ -1308,6 +1344,15 @@
   <data name="Dnd5eCurrencySilver" xml:space="preserve">
     <value>Silver pieces</value>
   </data>
+  <data name="Dnd5eEntryActiveModeInvalid" xml:space="preserve">
+    <value>The active mode must be the key of one of the item's modes.</value>
+  </data>
+  <data name="Dnd5eEntryActiveModeNone" xml:space="preserve">
+    <value>This item has no modes.</value>
+  </data>
+  <data name="Dnd5eEntryActiveModeUnknown" xml:space="preserve">
+    <value>This item has no "{0}" mode. Modes: {1}.</value>
+  </data>
   <data name="Dnd5eEntryAttunedInvalid" xml:space="preserve">
     <value>Attuned must be true or false.</value>
   </data>
@@ -1503,6 +1548,9 @@
   <data name="ItemFilterMagicItems" xml:space="preserve">
     <value>Magic items</value>
   </data>
+  <data name="ItemInstalledIn" xml:space="preserve">
+    <value>Installed in {0}; uninstall it first.</value>
+  </data>
   <data name="ItemMaxDexOutOfRange" xml:space="preserve">
     <value>The Dexterity maximum must be between 0 and {0}.</value>
   </data>
@@ -1610,30 +1658,6 @@
   </data>
   <data name="PartyRestKindInvalid" xml:space="preserve">
     <value>The rest must be short or long.</value>
-  </data>
-  <data name="CharOriginGrantedByGroup" xml:space="preserve">
-    <value>Another group of your origin already gives it.</value>
-  </data>
-  <data name="CharOriginInsteadName" xml:space="preserve">
-    <value>{0}: instead of {1}</value>
-  </data>
-  <data name="CharOriginInsteadNote" xml:space="preserve">
-    <value>You already have {0} from another source: pick another one instead.</value>
-  </data>
-  <data name="CharChoicePickedInTwoChoices" xml:space="preserve">
-    <value>«{0}» is picked in two choices: pick it only once.</value>
-  </data>
-  <data name="CharPlanFixedInChoice" xml:space="preserve">
-    <value>This choice already gives it.</value>
-  </data>
-  <data name="Dnd5eEntryActiveModeInvalid" xml:space="preserve">
-    <value>The active mode must be the key of one of the item's modes.</value>
-  </data>
-  <data name="Dnd5eEntryActiveModeNone" xml:space="preserve">
-    <value>This item has no modes.</value>
-  </data>
-  <data name="Dnd5eEntryActiveModeUnknown" xml:space="preserve">
-    <value>This item has no "{0}" mode. Modes: {1}.</value>
   </data>
   <data name="CharOriginSourceRace" xml:space="preserve">
     <value>race</value>

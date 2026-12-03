@@ -78,6 +78,7 @@ public sealed partial class CharacterEntity : EntityBase
             Name = NormalizeName(string.IsNullOrWhiteSpace(name) ? rule.Name : name),
             HitPointsCurrent = Math.Clamp(maxHp, 0, MaxHitPoints),
             Status = maxHp > 0 ? EntityStatus.Active : EntityStatus.Inactive,
+            SlotWindowOpen = rule.Kind == EntityKind.Vehicle,
             CreatedAt = now,
             UpdatedAt = now,
         };
@@ -97,6 +98,7 @@ public sealed partial class CharacterEntity : EntityBase
         if (amount > 0)
         {
             QuickRepair = false;
+            SlotWindowOpen = false;
         }
 
         if (HitPointsCurrent == 0 && Status == EntityStatus.Active)

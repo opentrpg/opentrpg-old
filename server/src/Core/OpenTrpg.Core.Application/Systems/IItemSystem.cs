@@ -80,6 +80,8 @@ public static class ItemEntryUses
     public const string Sell = "sell";
 
     public const string Stash = "stash";
+
+    public const string Remove = "remove";
 }
 
 public sealed record InventoryChange(string Kind, Guid? ItemId = null);

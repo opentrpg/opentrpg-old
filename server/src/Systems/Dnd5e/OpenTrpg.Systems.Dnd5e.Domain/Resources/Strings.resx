@@ -201,6 +201,9 @@
   <data name="ConditionAtomHasCondition" xml:space="preserve">
     <value>Has a condition</value>
   </data>
+  <data name="ConditionAtomItemMode" xml:space="preserve">
+    <value>Item mode</value>
+  </data>
   <data name="ConditionAtomOffHand" xml:space="preserve">
     <value>Off-hand attack</value>
   </data>
@@ -258,6 +261,9 @@
   <data name="ConditionTextInEntity" xml:space="preserve">
     <value>inside {0}</value>
   </data>
+  <data name="ConditionTextItemMode" xml:space="preserve">
+    <value>with the weapon in its {0} mode</value>
+  </data>
   <data name="ConditionTextKindForm" xml:space="preserve">
     <value>form</value>
   </data>
@@ -275,6 +281,9 @@
   </data>
   <data name="ConditionTextNoEntity" xml:space="preserve">
     <value>outside any vehicle or form</value>
+  </data>
+  <data name="ConditionTextNoItemMode" xml:space="preserve">
+    <value>unless the weapon is in its {0} mode</value>
   </data>
   <data name="ConditionTextNoOtherWeapon" xml:space="preserve">
     <value>with no other weapon</value>
@@ -696,11 +705,20 @@
   <data name="SheetEntityAttackAbilityUnknown" xml:space="preserve">
     <value>Choose one of these abilities: {0}.</value>
   </data>
+  <data name="SheetEntityEnhancementUnknown" xml:space="preserve">
+    <value>{0} is not an upgrade that enhances an installed item.</value>
+  </data>
   <data name="SheetEntityFormCannotBeLost" xml:space="preserve">
     <value>A form cannot be lost; exit it instead.</value>
   </data>
   <data name="SheetEntityInside" xml:space="preserve">
     <value>{0} (inside)</value>
+  </data>
+  <data name="SheetEntityItemAlreadyInstalled" xml:space="preserve">
+    <value>{0} is already installed.</value>
+  </data>
+  <data name="SheetEntityItemNotInstalled" xml:space="preserve">
+    <value>That item is not installed in that slot.</value>
   </data>
   <data name="SheetEntityLost" xml:space="preserve">
     <value>{0} is lost; replace it first.</value>
@@ -728,6 +746,27 @@
   </data>
   <data name="SheetEntityOrderUnknown" xml:space="preserve">
     <value>{0} does not take that order. Orders: {1}.</value>
+  </data>
+  <data name="SheetEntitySlotFull" xml:space="preserve">
+    <value>The slot {0} is full ({1}).</value>
+  </data>
+  <data name="SheetEntitySlotLimit" xml:space="preserve">
+    <value>Only {0} {1} item(s) can be installed.</value>
+  </data>
+  <data name="SheetEntitySlotNotAllowed" xml:space="preserve">
+    <value>{0} does not fit the slot {1}.</value>
+  </data>
+  <data name="SheetEntitySlotUnknown" xml:space="preserve">
+    <value>This vehicle has no slot {0}.</value>
+  </data>
+  <data name="SheetEntitySlotWindowClosed" xml:space="preserve">
+    <value>The equipment of {0} can only change at its change moment.</value>
+  </data>
+  <data name="SheetEntityToggleOccupied" xml:space="preserve">
+    <value>{0} cannot be switched on while someone is inside.</value>
+  </data>
+  <data name="SheetEntityToggleUnknown" xml:space="preserve">
+    <value>This vehicle has no switch {0}.</value>
   </data>
   <data name="SheetExhaustionRange" xml:space="preserve">
     <value>The exhaustion level must be between 0 and {0}.</value>
@@ -1292,15 +1331,6 @@
   </data>
   <data name="SheetWeightRange" xml:space="preserve">
     <value>The weight must be between {0} and {1} pounds.</value>
-  </data>
-  <data name="ConditionAtomItemMode" xml:space="preserve">
-    <value>Item mode</value>
-  </data>
-  <data name="ConditionTextItemMode" xml:space="preserve">
-    <value>with the weapon in its {0} mode</value>
-  </data>
-  <data name="ConditionTextNoItemMode" xml:space="preserve">
-    <value>unless the weapon is in its {0} mode</value>
   </data>
   <data name="SheetLinkedChoiceChangedReason" xml:space="preserve">
     <value>The choice this one depends on changed, and this option is not under the new answer.</value>

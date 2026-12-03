@@ -122,12 +122,17 @@ public sealed record EntityInsideRule
 
 public sealed record EntityInside(EntityMergeRule Merge, EntitySuspendRule Suspend, IReadOnlyList<ChoiceModifier> Modifiers)
 {
+    public IReadOnlyList<EntityLabelledModifier> Upgrades { get; init; } = [];
+
     public static EntityInside For(EntityRule rule, EntitySeatRule seat)
     {
         ArgumentNullException.ThrowIfNull(rule);
         ArgumentNullException.ThrowIfNull(seat);
         var own = rule.Kind == EntityKind.Form ? rule.WhileInside : seat.WhileInside;
         var merge = (own?.Merge ?? new EntityMergeRule()).Over(EntityMergeRule.Defaults(rule.Kind, seat.Role));
-        return new EntityInside(merge, own?.Suspend ?? new EntitySuspendRule(), own?.Modifiers ?? []);
+        return new EntityInside(merge, own?.Suspend ?? new EntitySuspendRule(), own?.Modifiers ?? [])
+        {
+            Upgrades = seat.Role == SeatRole.Pilot ? rule.UpgradeModifiers : [],
+        };
     }
 }

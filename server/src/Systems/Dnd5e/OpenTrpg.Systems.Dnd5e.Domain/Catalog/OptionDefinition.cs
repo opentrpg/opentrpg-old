@@ -65,6 +65,10 @@ public sealed class OptionDefinition
 
     public EntityRule? Entity => EntityRuleJson.Parse(EntityJson);
 
+    public string? EntityUpgradeJson { get; init; }
+
+    public EntityUpgradeRule? EntityUpgrade => EntityUpgradeRule.Parse(EntityUpgradeJson);
+
     public OptionPrerequisites Prerequisites => LevelChoiceJson.ParsePrerequisites(PrerequisitesJson);
 
     public IReadOnlyList<ChoiceModifier> Modifiers => LevelChoiceJson.ParseModifiers(ModifiersJson);

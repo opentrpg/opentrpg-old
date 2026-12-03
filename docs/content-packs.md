@@ -2859,7 +2859,13 @@ character in the pilot seat, or the owner while nobody pilots); `repairs.shortRe
   "withoutPilot": { "orders": ["wait", "follow"], "followMaxDistance": 30 },
   "onZero": "inactive",
   "repairs": { "quick": { "time": "1 minute", "speedFraction": "1/2" }, "shortRest": { "hitDice": "owner", "perDie": "die" }, "longRest": "full" },
-  "replacement": { "cost": { "amount": 250, "currency": "po" } }
+  "replacement": { "cost": { "amount": 250, "currency": "po" } },
+  "slots": [
+    { "key": "brazo", "count": 2, "allowed": { "kinds": ["weapon"], "categories": ["martial"] }, "wieldAs": "twoHanded", "proficient": true,
+      "reload": [ { "actionKind": "action" }, { "actionKind": "action", "count": 2, "whenProperty": "heavy" } ] }
+  ],
+  "slotLimits": [ { "range": "ranged", "max": 1 } ],
+  "changeWindow": "longRest"
 }
 ```
 
@@ -2878,6 +2884,9 @@ character in the pilot seat, or the owner while nobody pilots); `repairs.shortRe
 | `withoutPilot` | `object` | Vehicles: `orders` (`wait`, `follow`), `followMaxDistance` (feet), `text`. |
 | `onZero` | `string?` | `inactive` for vehicles, `revert` for forms (the only values). |
 | `repairs`, `replacement` | `object?` | Vehicles: quick repair, short-rest repair with the owner's hit dice (`hitDice: "owner"`), `longRest` (`full` \| `none`); replacement `cost { amount, currency }` and `text`. |
+| `slots` | `object[]?` | Vehicles: equipment slots for the owner's inventory items. `key`, `count` (1–8), `allowed { kinds[] (`weapon`), categories[] (`martial`, `simple`), range? (`melee` \| `ranged`) }`, `wieldAs` (`twoHanded`: versatile damage and the two-handed property), `proficient` (the pilot's proficiency bonus applies), `reload[] { actionKind (a seat cost but `none`), count (1–10), whenProperty? }` (labels on ranged lines; an entry whose property the item has replaces the plain ones). |
+| `slotLimits` | `object[]?` | Vehicles: `{ range, max }`, items of that range installed at most. |
+| `changeWindow` | `string?` | Vehicles: when installed items change: `longRest` (default), `shortOrLongRest` or `any`. |
 
 `merge` sets, per field, what the occupant's sheet shows while inside: `armorClass`, `speed` (`entity` \| `owner` \|
 `best`), `hitPoints` (`entity` \| `owner`: which pool a set or heal on the occupant changes), `size` (`entity` \|
@@ -2887,9 +2896,42 @@ character in the pilot seat, or the owner while nobody pilots); `repairs.shortRe
 "<entity> (inside)". Defaults: pilot seat and form take AC, HP pool, speed, size and attacks from the entity (a form
 also Str/Dex/Con, the best saves and skills, and suspends spellcasting); a passenger keeps its own sheet.
 
+**Installed items.** The owner (or a DM) installs an item of the owner's inventory in a slot; it stays in the
+inventory, unequipped, and cannot be equipped, sold, stashed or removed until it is uninstalled. Changes happen while
+the window is open: when the vehicle is built and after an approved rest of the window's kind (the DM's direct and
+party rests too); the first damage to the vehicle, joining an encounter or `slots/close` close it. A DM may change
+installed items at any time. Each installed weapon adds an attack line for the pilot (its active mode, the chosen
+attack ability, proficiency if `proficient`, installed enhancement bonuses). Replacing a lost vehicle frees them.
+
+**Upgrades by level.** An option with `entityUpgrade` changes a vehicle or form of the same pack once the character
+picks it in a `levelChoices` set of the class or subclass that grants the entity; upgrades apply in the order of the
+level they were picked at:
+
+```json
+{ "index": "relojeria-ejemplo-patas", "name": "Patas plegables",
+  "entityUpgrade": { "entity": "relojeria-ejemplo-andador",
+    "statBlock": { "speed": { "climb": 20 } },
+    "modifiers": [ { "kind": "ArmorClassBonus", "value": 1 } ],
+    "toggles": [ { "key": "plegado", "name": "Plegado", "size": "Medium", "blocksEntering": true } ],
+    "resource": { "key": "relojeria-ejemplo-impulso", "name": "Impulso", "max": 1, "recharge": "ShortRest" } } }
+```
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `entity` | `string` | **Required**. Key of a vehicle or form of this pack granted by the class or subclass that chooses the option. |
+| `statBlock` | `object?` | `size`, `speed`, `abilities`, `senses` (replace per key), `attacks` (added), `damageResistances` (added). |
+| `modifiers` | `object[]?` | Option modifiers. Plain `ArmorClassBonus` and `SpeedBonus` change the entity (breakdown line "<option> (level N)"); the rest apply to the pilot while inside. |
+| `seats`, `slots` | `object[]?` | Added passenger seats and slots, with new keys. |
+| `toggles` | `object[]?` | `{ key, name, size?, speed?, blocksEntering? }`: the owner switches them; while on, `size` and `speed` replace the entity's and `blocksEntering` refuses new occupants (it cannot be switched on with someone inside). |
+| `installedEnhancement` | `object?` | `{ modifiers[] (`AttackBonus`, `DamageBonus`), properties[], text? }` applied to one installed item the owner picks while the window is open. The vehicle needs slots. |
+| `resource` | `object?` | Uses of the upgrade, the same shape as an option `resource` (not both). |
+
 Errors carry the exact path, for example `levels[0].features[1].entity.seats[0].role`,
 `….entity.sharedDamage[0].fraction`, `….entity.control.convertedActions[2]` or `….entity.statBlock.armorClass`
-(`pilot:` is not allowed there).
+(`pilot:` is not allowed there); slots and upgrades report `….entity.slots[0].allowed.categories[0]`,
+`….entity.slotLimits[0].range`, `….entity.changeWindow`, `optionSets[0].options[0].entityUpgrade.entity` (unknown or
+not granted by the class or subclass that chooses the set), `….entityUpgrade.toggles[0].key` and
+`….entityUpgrade.installedEnhancement` (the vehicle has no slots).
 
 ### Specific item upgrades
 

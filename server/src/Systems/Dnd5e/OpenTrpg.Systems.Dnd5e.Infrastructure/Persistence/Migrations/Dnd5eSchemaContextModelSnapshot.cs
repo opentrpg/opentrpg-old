@@ -2069,6 +2069,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<string>("EntityJson")
                         .HasColumnType("text");
 
+                    b.Property<string>("EntityUpgradeJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("GrantsJson")
                         .HasColumnType("text");
 
@@ -2902,6 +2905,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<int>("HitPointsCurrent")
                         .HasColumnType("integer");
 
+                    b.Property<string>("InstalledJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Kind")
                         .IsRequired()
                         .HasMaxLength(16)
@@ -2922,6 +2929,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<bool>("QuickRepair")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("SlotWindowOpen")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("SourceIndex")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -2934,6 +2944,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<int>("TemporaryHitPoints")
                         .HasColumnType("integer");
+
+                    b.Property<string>("TogglesJson")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");

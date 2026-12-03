@@ -109,6 +109,9 @@ public static class Dnd5eApplicationServices
         services.AddScoped<Characters.Entities.EntityRests>();
         services.AddScoped<Characters.Entities.EntityControlHandler>();
         services.AddScoped<Characters.Entities.EntityCombatants>();
+        services.AddScoped<Characters.Entities.EntityInstalledItems>();
+        services.AddScoped<Characters.Entities.EntitySlotViews>();
+        services.AddScoped<Characters.Entities.EntitySlots>();
 
         return services;
     }

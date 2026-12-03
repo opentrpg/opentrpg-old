@@ -27,9 +27,16 @@ public sealed class EntityRests(EntityPlanner planner, EntityNotifier notifier, 
                 continue;
             }
 
-            if (longRest && entity.Status != EntityStatus.Lost && await planner.RuleAsync(entity, cancellationToken) is { Repairs.LongRest: EntityRule.FullRestore })
+            var owner = characters.First(c => c.Id == entity.CharacterId);
+            var rule = await planner.RuleAsync(entity, cancellationToken, owner);
+            if (rule is { Slots.Count: > 0 } && EntitySlotValues.WindowOpensOn(rule.ChangeWindow, longRest))
             {
-                var view = await planner.ViewAsync(entity, characters.First(c => c.Id == entity.CharacterId), cancellationToken);
+                entity.OpenSlotWindow(now);
+            }
+
+            if (longRest && entity.Status != EntityStatus.Lost && rule is { Repairs.LongRest: EntityRule.FullRestore })
+            {
+                var view = await planner.ViewAsync(entity, owner, cancellationToken);
                 entity.RestoreFull(view.HitPointsMax, now);
             }
         }

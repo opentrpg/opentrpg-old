@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Resources;
@@ -12,6 +13,8 @@ public sealed record EntityAttackLine(string Name, string? Range, IReadOnlyList<
 public sealed record EntityBlock(string Name)
 {
     public int? ArmorClass { get; init; }
+
+    public IReadOnlyList<BreakdownPart> ArmorClassParts { get; init; } = [];
 
     public string? Size { get; init; }
 
@@ -62,6 +65,7 @@ public static partial class EntityMerge
         var modifiers = choices.Modifiers
             .Where(m => !kinds.Contains(m.Kind) && !(m.SourceIndex is { } source && suspend.Features.Contains(source, StringComparer.Ordinal)))
             .Concat(inside.Modifiers.Select(m => FeatureModifier.From(label, m, null)))
+            .Concat(inside.Upgrades.Select(m => FeatureModifier.From(m.Label, m.Modifier, null)))
             .ToList();
         var gear = input.Gear ?? EquippedGear.None;
         var kept = gear.Modifiers.Where(m => !kinds.Contains(m.Modifier.Kind)).ToList();

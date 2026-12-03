@@ -44,6 +44,7 @@ public sealed class RemoveInventoryItemHandler(
         var character = loaded.Character;
         var mode = character.ResolveSheetEdit(currentUserId, loaded.IsDm);
         var item = character.FindItem(itemId);
+        await hooks.EnsureUnlockedAsync(character, item, ItemEntryUses.Remove, "itemId", cancellationToken);
         var quantity = request?.Quantity;
         if (quantity > item.Quantity)
         {

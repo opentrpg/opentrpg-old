@@ -88,6 +88,17 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
 - Repairs: quick (owner, inactive only, cleared by damage), owner hit dice in a short rest request
   (`entityHitDice`), full on long rest, replacement paid from the owner's money as a purchase transaction.
   Healing is refused for `construct` and `undead` unless the request lists the type in `affects`.
+- Upgrades: `EntityPlanner.RuleAsync` and `GrantsAsync` return the effective rule, `EntityUpgrades.Apply` over the
+  owner's picked options with `entityUpgrade` (level order) and the entity's `TogglesOn`. Block modifiers
+  (`ArmorClassBonus`, `SpeedBonus`) land in the rule (`ArmorClassParts`, speeds); the rest reach the pilot through
+  `EntityInside.Upgrades`. An `entityUpgrade.resource` is stored as the option's `ResourceJson`, so it is tracked
+  like any option resource.
+- Slots: `CharacterEntity.InstalledJson` (`slotKey`, `itemId`, `enhancementIndex`) and `SlotWindowOpen` (set on
+  creation and by `EntityRests.AfterRestAsync` for the window's rest kind, cleared by `TakeDamage`, by
+  `EntityCombatants.CloseSlotWindowsAsync` when a character joins an encounter and by `slots/close`). The installed
+  entry also carries `installedIn` (entity name) in its system state, which `Dnd5eItemSystem.EntryLockProblem` and
+  `EquipProblemAsync` read to refuse selling, stashing, removing and equipping it. `EntityInstalledItems` resolves
+  entries with `ItemModes.Apply`; `EntityInstalledLines` builds their pilot attack lines (`source: "entity"`).
 - Entity blocks appear only in the owner's detail (`entities`, `entityGrants`) and in an occupant's detail
   (`occupancy`); empty fields are omitted.
 

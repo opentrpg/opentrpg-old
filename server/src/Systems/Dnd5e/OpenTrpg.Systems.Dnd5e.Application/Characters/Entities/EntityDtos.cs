@@ -60,6 +60,18 @@ public sealed record CharacterEntityDto(
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public EntityOrderDto? Order { get; init; }
+
+    public IReadOnlyList<EntitySlotDto> Slots { get; init; } = [];
+
+    public IReadOnlyList<EntitySlotLimitDto> SlotLimits { get; init; } = [];
+
+    public string? ChangeWindow { get; init; }
+
+    public bool SlotWindowOpen { get; init; }
+
+    public IReadOnlyList<EntityToggleDto> Toggles { get; init; } = [];
+
+    public IReadOnlyList<EntityUpgradeDto> Upgrades { get; init; } = [];
 }
 
 public sealed record EntityGrantDto(string Key, string Kind, string Name, string SourceIndex, bool Created);

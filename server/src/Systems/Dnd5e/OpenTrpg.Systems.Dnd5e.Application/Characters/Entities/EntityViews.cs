@@ -10,7 +10,7 @@ public sealed record CharacterEntitiesDto(
     IReadOnlyList<EntityGrantDto>? Grants,
     EntityOccupancyDto? Occupancy);
 
-public sealed class EntityViews(EntityPlanner planner, ICharacterEntityRepository entities, IDnd5eCharacterRepository characters, Dnd5eSystem system)
+public sealed class EntityViews(EntityPlanner planner, EntitySlotViews slotViews, ICharacterEntityRepository entities, IDnd5eCharacterRepository characters, Dnd5eSystem system)
 {
     public async Task<CharacterEntitiesDto> ForCharacterAsync(Dnd5eCharacter character, CharacterSheet sheet, CancellationToken cancellationToken)
     {
@@ -71,7 +71,7 @@ public sealed class EntityViews(EntityPlanner planner, ICharacterEntityRepositor
             ? new EntityReplacementDto(r.Cost.Amount, r.Cost.Currency, r.Cost.Amount * coin.Value, system.Currency.Format(r.Cost.Amount * coin.Value), r.Text)
             : null;
         var types = rule?.Types ?? [];
-        return EntityRuleViews.WithRule(new CharacterEntityDto(
+        return await slotViews.WithSlotsAsync(EntityRuleViews.WithRule(new CharacterEntityDto(
             entity.Id, entity.CharacterId, entity.EntityKey, Name(entity.Kind), entity.Name, entity.SourceIndex, entity.FormIndex,
             entity.CurrentWithin(view.HitPointsMax), view.HitPointsMax, entity.TemporaryHitPoints, view.ArmorClass, rule?.StatBlock.Size,
             rule is null ? new Dictionary<string, int>() : entity.Speeds(rule), Name(entity.Status), entity.QuickRepair,
@@ -79,7 +79,7 @@ public sealed class EntityViews(EntityPlanner planner, ICharacterEntityRepositor
             (rule?.SharedDamage ?? []).Select(s => new EntitySharedDamageDto(Name(s.Role), s.Fraction)).ToList(),
             new EntityRepairsDto(quick?.Time, quick?.SpeedFraction, quick is null ? null : string.Format(Strings.CharEntityQuickRepairLabel, quick.SpeedFraction),
                 rule?.Repairs.ShortRest is not null, rule?.Repairs.ShortRest?.PerDie, rule?.Repairs.LongRest == EntityRule.FullRestore),
-            replacement, rule is null), entity, rule, occupants.Any(o => o.Role == SeatRole.Pilot));
+            replacement, rule is null), entity, rule, occupants.Any(o => o.Role == SeatRole.Pilot)), entity, rule, cancellationToken);
     }
 
     public static string CostLabel(string cost) => cost switch

@@ -62,6 +62,32 @@ public sealed record EntityRule
 
     public EntityWithoutPilotRule? WithoutPilot { get; init; }
 
+    public IReadOnlyList<EntitySlotRule> Slots { get; init; } = [];
+
+    public IReadOnlyList<EntitySlotLimitRule> SlotLimits { get; init; } = [];
+
+    public string ChangeWindow { get; init; } = EntitySlotValues.LongRest;
+
+    [JsonIgnore]
+    public IReadOnlyList<AppliedEntityUpgrade> Upgrades { get; init; } = [];
+
+    [JsonIgnore]
+    public IReadOnlyList<EntityToggleRule> Toggles { get; init; } = [];
+
+    [JsonIgnore]
+    public IReadOnlyList<string> TogglesOn { get; init; } = [];
+
+    [JsonIgnore]
+    public IReadOnlyList<EntityLabelledModifier> UpgradeModifiers { get; init; } = [];
+
+    [JsonIgnore]
+    public IReadOnlyList<EntityArmorClassPart> ArmorClassParts { get; init; } = [];
+
+    [JsonIgnore]
+    public bool BlocksEntering => Toggles.Any(t => t.BlocksEntering && TogglesOn.Contains(t.Key, StringComparer.Ordinal));
+
+    public EntitySlotRule? Slot(string key) => Slots.FirstOrDefault(s => string.Equals(s.Key, key, StringComparison.Ordinal));
+
     [JsonIgnore]
     public IReadOnlyList<EntitySeatRule> SeatsOrSelf => Kind == EntityKind.Form
         ? [new EntitySeatRule { Key = SelfSeat, Role = SeatRole.Pilot, Count = 1 }]

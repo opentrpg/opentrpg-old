@@ -22,6 +22,10 @@ internal sealed class CharacterEntityConfiguration : IEntityTypeConfiguration<Ch
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt).IsRequired();
         builder.Ignore(x => x.IsForm);
+        builder.Property(x => x.InstalledJson).IsRequired();
+        builder.Property(x => x.TogglesJson).IsRequired();
+        builder.Ignore(x => x.Installed);
+        builder.Ignore(x => x.TogglesOn);
 
         builder.HasOne<Dnd5eCharacter>().WithMany().HasForeignKey(x => x.CharacterId).OnDelete(DeleteBehavior.Cascade);
         builder.HasOne<Campaign>().WithMany().HasForeignKey(x => x.CampaignId).OnDelete(DeleteBehavior.Cascade);

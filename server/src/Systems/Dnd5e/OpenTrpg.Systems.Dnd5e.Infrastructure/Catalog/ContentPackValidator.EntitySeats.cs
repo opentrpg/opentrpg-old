@@ -25,7 +25,13 @@ internal sealed partial class ContentPackValidator
             AddError($"{path}.seats", Strings.PackEntitySeatsRequired);
         }
 
-        ForEach($"{path}.seats", entity.Seats, (seatPath, seat) =>
+        SeatRows($"{path}.seats", entity.Seats, seats);
+        return seats;
+    }
+
+    private void SeatRows(string path, List<PackEntitySeatJson?>? rows, List<EntitySeatRule> seats)
+    {
+        ForEach(path, rows, (seatPath, seat) =>
         {
             var key = Reference($"{seatPath}.key", seat.Key);
             if (key is null)
@@ -75,7 +81,6 @@ internal sealed partial class ContentPackValidator
                 WhileInside = EntityInsideOf($"{seatPath}.whileInside", seat.WhileInside),
             });
         });
-        return seats;
     }
 
     private SeatRole? Role(string path, string? value)

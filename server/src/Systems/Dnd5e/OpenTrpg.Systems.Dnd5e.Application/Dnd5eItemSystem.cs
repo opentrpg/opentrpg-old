@@ -60,6 +60,11 @@ public sealed class Dnd5eItemSystem(
     public JsonObject DescribeEntry(CharacterItem entry, EffectiveItem item)
     {
         var json = new JsonObject { ["attuned"] = entry.Attuned };
+        if (entry.InstalledIn is { } installedIn)
+        {
+            json[Dnd5eItemState.InstalledInKey] = installedIn;
+        }
+
         if (ItemModes.Of(item) is { } modes)
         {
             json[Dnd5eEntryChange.ActiveModeKey] = modes.Active(entry.ActiveMode).Key;
@@ -81,8 +86,9 @@ public sealed class Dnd5eItemSystem(
         ["attunedCount"] = Dnd5eAttunement.AttunedCount(character.Character),
     };
 
-    public string? EntryLockProblem(CharacterItem entry, string use) => !entry.Attuned
-        ? null
+    public string? EntryLockProblem(CharacterItem entry, string use) =>
+        entry.InstalledIn is { } installedIn ? string.Format(Strings.ItemInstalledIn, installedIn)
+        : !entry.Attuned || use == ItemEntryUses.Remove ? null
         : use == ItemEntryUses.Stash ? Strings.ItemStashEndAttunement : Strings.ItemSellAttuned;
 
     public string? CatalogFilterTag(string filter, string value) => Dnd5eItemCatalog.FilterTag(filter, value);
@@ -173,6 +179,11 @@ public sealed class Dnd5eItemSystem(
 
     public Task<string?> EquipProblemAsync(CharacterRef character, CharacterItem item, IReadOnlyDictionary<Guid, ItemTemplate> templates, CancellationToken cancellationToken = default)
     {
+        if (item.InstalledIn is { } installedIn)
+        {
+            return Task.FromResult<string?>(string.Format(Strings.ItemInstalledIn, installedIn));
+        }
+
         if (WeaponRules.Parse(InventoryView.TemplateOf(templates, item.TemplateId)?.SystemJson).GraftSlot is not { } slot)
         {
             return Task.FromResult<string?>(null);

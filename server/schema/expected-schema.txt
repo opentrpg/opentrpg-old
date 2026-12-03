@@ -180,6 +180,7 @@ CatalogOptions.CostJson text YES
 CatalogOptions.CreationOnly boolean NO
 CatalogOptions.Description text NO
 CatalogOptions.EntityJson text YES
+CatalogOptions.EntityUpgradeJson text YES
 CatalogOptions.GrantsJson text YES
 CatalogOptions.Index character varying(100) NO
 CatalogOptions.ItemEffectsJson text YES
@@ -343,14 +344,17 @@ CharacterEntities.FormHitPointsMax integer YES
 CharacterEntities.FormIndex character varying(100) YES
 CharacterEntities.HitPointsCurrent integer NO
 CharacterEntities.Id uuid NO
+CharacterEntities.InstalledJson text NO
 CharacterEntities.Kind character varying(16) NO
 CharacterEntities.Name character varying(100) NO
 CharacterEntities.Order character varying(16) YES
 CharacterEntities.OrderDistance integer YES
 CharacterEntities.QuickRepair boolean NO
+CharacterEntities.SlotWindowOpen boolean NO
 CharacterEntities.SourceIndex character varying(100) NO
 CharacterEntities.Status character varying(16) NO
 CharacterEntities.TemporaryHitPoints integer NO
+CharacterEntities.TogglesJson text NO
 CharacterEntities.UpdatedAt timestamp with time zone NO
 CharacterEntityOccupants.AttackAbility character varying(8) YES
 CharacterEntityOccupants.CharacterId uuid NO

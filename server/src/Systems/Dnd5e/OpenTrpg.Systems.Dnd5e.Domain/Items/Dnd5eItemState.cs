@@ -11,6 +11,8 @@ public static class Dnd5eItemState
 
     public const string ActiveModeKey = ItemModes.ActiveKey;
 
+    public const string InstalledInKey = "installedIn";
+
     private static readonly ConditionalWeakTable<CharacterItem, Parsed> Entries = [];
 
     extension(CharacterItem entry)
@@ -47,6 +49,23 @@ public static class Dnd5eItemState
         }
 
         public string? ActiveMode => ItemJson.Text(Parse(entry.SystemStateJson), ActiveModeKey);
+
+        public string? InstalledIn => ItemJson.Text(Parse(entry.SystemStateJson), InstalledInKey);
+
+        public string WithInstalledIn(string? entityName)
+        {
+            var state = Parse(entry.SystemStateJson);
+            if (entityName is null)
+            {
+                state.Remove(InstalledInKey);
+            }
+            else
+            {
+                state[InstalledInKey] = entityName;
+            }
+
+            return state.ToJsonString();
+        }
 
         public string WithActiveMode(string mode)
         {

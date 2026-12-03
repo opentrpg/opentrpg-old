@@ -44,7 +44,7 @@ public static partial class EntityMerge
             state.Moved(key, value, (skills.FirstOrDefault(s => s.Index == skill)?.Value ?? 0) - (sheet.Skills.FirstOrDefault(s => s.Index == skill)?.Value ?? 0));
         var armorClass = merge.ArmorClass == M.Owner || block.ArmorClass is not { } entityAc
             ? sheet.ArmorClass
-            : state.Pick(OverrideFields.ArmorClass, sheet.ArmorClass, entityAc, merge.ArmorClass);
+            : state.Pick(OverrideFields.ArmorClass, sheet.ArmorClass, entityAc, merge.ArmorClass, block.ArmorClassParts);
         var (speed, speeds) = Speeds(sheet, block, merge.Speed, state);
         var sized = merge.Size == M.Entity && block.Size is { Length: > 0 };
         return Defenses(sheet, block, merge.Resistances) with
@@ -112,9 +112,10 @@ public static partial class EntityMerge
 
         public Dictionary<string, ValueBreakdown> Breakdowns { get; } = new(sheet.Breakdowns, StringComparer.Ordinal);
 
-        public int Replace(string key, int value)
+        public int Replace(string key, int value, IReadOnlyList<BreakdownPart>? extra = null)
         {
-            Breakdowns[key] = new ValueBreakdown(value, [new BreakdownPart(BreakdownSources.Entity, block.Label, value)]);
+            var parts = extra ?? [];
+            Breakdowns[key] = new ValueBreakdown(value, [new BreakdownPart(BreakdownSources.Entity, block.Label, value - parts.Sum(p => p.Value)), .. parts]);
             return value;
         }
 
@@ -132,14 +133,14 @@ public static partial class EntityMerge
             return value + delta;
         }
 
-        public int Pick(string key, int own, int? entity, string? mode)
+        public int Pick(string key, int own, int? entity, string? mode, IReadOnlyList<BreakdownPart>? extra = null)
         {
             if (entity is not { } value || mode == M.Owner || (mode == M.Best && own >= value))
             {
                 return own;
             }
 
-            return Replace(key, value);
+            return Replace(key, value, extra);
         }
     }
 }

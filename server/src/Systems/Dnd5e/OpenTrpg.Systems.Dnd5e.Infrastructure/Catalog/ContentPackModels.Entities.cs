@@ -29,6 +29,12 @@ internal sealed class PackEntityJson
     public PackEntityRepairsJson? Repairs { get; set; }
 
     public PackEntityReplacementJson? Replacement { get; set; }
+
+    public List<PackEntitySlotJson?>? Slots { get; set; }
+
+    public List<PackEntitySlotLimitJson?>? SlotLimits { get; set; }
+
+    public string? ChangeWindow { get; set; }
 }
 
 internal sealed class PackEntityStatBlockJson

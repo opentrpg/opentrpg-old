@@ -65,6 +65,9 @@ internal sealed partial class ContentPackValidator
         OnlyFor(path, "withoutPilot", entity.WithoutPilot, vehicle);
         OnlyFor(path, "repairs", entity.Repairs, vehicle);
         OnlyFor(path, "replacement", entity.Replacement, vehicle);
+        OnlyFor(path, "slots", entity.Slots, vehicle);
+        OnlyFor(path, "slotLimits", entity.SlotLimits, vehicle);
+        OnlyFor(path, "changeWindow", entity.ChangeWindow, vehicle);
         var onZero = kind is null ? null : vehicle ? "inactive" : "revert";
         if (entity.OnZero is { } zero && onZero is not null && zero.Trim() != onZero)
         {
@@ -86,6 +89,9 @@ internal sealed partial class ContentPackValidator
             WithoutPilot = EntityWithoutPilot($"{path}.withoutPilot", entity.WithoutPilot),
             Repairs = EntityRepairs($"{path}.repairs", entity.Repairs),
             Replacement = EntityReplacement($"{path}.replacement", entity.Replacement),
+            Slots = EntitySlotRows($"{path}.slots", entity.Slots),
+            SlotLimits = EntitySlotLimits($"{path}.slotLimits", entity.SlotLimits),
+            ChangeWindow = EntityChangeWindow($"{path}.changeWindow", entity.ChangeWindow),
         };
         return _errors.Count == errors && key is not null && kind is not null ? EntityRuleJson.ToJson(rule) : null;
     }

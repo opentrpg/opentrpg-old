@@ -165,17 +165,17 @@
   <data name="PackComponentUnknown" xml:space="preserve">
     <value>Unknown component (V, S or M).</value>
   </data>
-  <data name="PackConditionNotAllowedForKind" xml:space="preserve">
-    <value>Condition not allowed for this modifier type. Allowed values: {0}.</value>
-  </data>
-  <data name="PackConditionUnknown" xml:space="preserve">
-    <value>Unknown condition. Allowed values: {0}.</value>
-  </data>
   <data name="PackConditionDepth" xml:space="preserve">
     <value>Conditions can be nested at most {0} levels deep.</value>
   </data>
   <data name="PackConditionEntries" xml:space="preserve">
     <value>Must be a list of {0} to {1} conditions.</value>
+  </data>
+  <data name="PackConditionItemModeUnknown" xml:space="preserve">
+    <value>No item of the pack or of its required packs has the mode "{0}".</value>
+  </data>
+  <data name="PackConditionNotAllowedForKind" xml:space="preserve">
+    <value>Condition not allowed for this modifier type. Allowed values: {0}.</value>
   </data>
   <data name="PackConditionOneKey" xml:space="preserve">
     <value>A condition is an object with exactly one key.</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="PackConditionStateUnknown" xml:space="preserve">
     <value>The state '{0}' does not exist: use the key of a state effect of a class or subclass panel.</value>
+  </data>
+  <data name="PackConditionUnknown" xml:space="preserve">
+    <value>Unknown condition. Allowed values: {0}.</value>
   </data>
   <data name="PackCreatureNotFound" xml:space="preserve">
     <value>The creature '{0}' does not exist in the SRD, in the required packs or in the pack.</value>
@@ -243,8 +246,26 @@
   <data name="PackEntitySeatsRequired" xml:space="preserve">
     <value>A vehicle needs at least one seat.</value>
   </data>
+  <data name="PackEntitySlotDuplicate" xml:space="preserve">
+    <value>The key {0} is repeated.</value>
+  </data>
   <data name="PackEntityStatBlockRequired" xml:space="preserve">
     <value>A vehicle needs a stat block; a form needs a stat block or forms.creatureIndexes.</value>
+  </data>
+  <data name="PackEntityUpgradeNoSlots" xml:space="preserve">
+    <value>The vehicle has no slots to install items in.</value>
+  </data>
+  <data name="PackEntityUpgradeOtherClass" xml:space="preserve">
+    <value>{0} is not granted by the class or subclass that chooses from {1}.</value>
+  </data>
+  <data name="PackEntityUpgradeResourceTwice" xml:space="preserve">
+    <value>Give the uses either on the option or on its upgrade, not both.</value>
+  </data>
+  <data name="PackEntityUpgradeSeat" xml:space="preserve">
+    <value>Upgrades add passenger seats with new keys.</value>
+  </data>
+  <data name="PackEntityUpgradeUnknown" xml:space="preserve">
+    <value>No vehicle or form of this pack has the key {0}.</value>
   </data>
   <data name="PackEntityValueUnknown" xml:space="preserve">
     <value>Unknown value. Allowed values: {0}.</value>
@@ -284,6 +305,9 @@
   </data>
   <data name="PackFirearmNeedsWeapon" xml:space="preserve">
     <value>A firearm also needs its "weapon" section.</value>
+  </data>
+  <data name="PackFixedKinds" xml:space="preserve">
+    <value>Only allowed in choices of these types: {0}.</value>
   </data>
   <data name="PackFormatVersionRequired" xml:space="preserve">
     <value>Required field: packs use "formatVersion": {0}.</value>
@@ -354,6 +378,24 @@
   <data name="PackFormulaUnknownName" xml:space="preserve">
     <value>Unknown name '{0}' in the formula; the names are listed in the Formulas section of the pack format.</value>
   </data>
+  <data name="PackGroupCategoryToolsOnly" xml:space="preserve">
+    <value>"fromCategory" is only allowed in tool groups.</value>
+  </data>
+  <data name="PackGroupChooseExceedsFrom" xml:space="preserve">
+    <value>Cannot exceed the number of entries in "from".</value>
+  </data>
+  <data name="PackGroupEmpty" xml:space="preserve">
+    <value>The group needs "fixed" entries or "choose" greater than 0.</value>
+  </data>
+  <data name="PackGroupFixedRepeated" xml:space="preserve">
+    <value>'{0}' is already given by another group of this list.</value>
+  </data>
+  <data name="PackGroupFromOrCategory" xml:space="preserve">
+    <value>Use "from" or "fromCategory", not both.</value>
+  </data>
+  <data name="PackGroupKeyRepeated" xml:space="preserve">
+    <value>Repeated key in this list of groups.</value>
+  </data>
   <data name="PackHitDieInvalid" xml:space="preserve">
     <value>Must be 4, 6, 8, 10 or 12.</value>
   </data>
@@ -387,8 +429,20 @@
   <data name="PackIntegerRange1To30" xml:space="preserve">
     <value>Must be an integer between 1 and 30.</value>
   </data>
+  <data name="PackItemDefaultModeUnknown" xml:space="preserve">
+    <value>The default mode must be one of the item's modes: {0}.</value>
+  </data>
   <data name="PackItemMaxModifiers" xml:space="preserve">
     <value>An item allows at most {0} modifiers.</value>
+  </data>
+  <data name="PackItemModeKeyDuplicate" xml:space="preserve">
+    <value>The mode "{0}" is repeated in this item.</value>
+  </data>
+  <data name="PackItemModesCount" xml:space="preserve">
+    <value>An item has between {0} and {1} modes.</value>
+  </data>
+  <data name="PackItemModesRequired" xml:space="preserve">
+    <value>"defaultMode", "switchCost" and "switchText" only go with "modes".</value>
   </data>
   <data name="PackItemNotFoundSrdPack" xml:space="preserve">
     <value>The item '{0}' does not exist in the SRD or in the pack.</value>
@@ -404,6 +458,9 @@
   </data>
   <data name="PackItemWeaponAndArmor" xml:space="preserve">
     <value>An item cannot be a weapon and armor at the same time.</value>
+  </data>
+  <data name="PackItemWeaponAndModes" xml:space="preserve">
+    <value>An item has either "weapon" or "modes", never both.</value>
   </data>
   <data name="PackJsonInvalid" xml:space="preserve">
     <value>{0}: Invalid JSON.</value>
@@ -590,6 +647,9 @@
   </data>
   <data name="PackOnlyForCasters" xml:space="preserve">
     <value>Only in a class with spellcasting or spellcastingAbility.</value>
+  </data>
+  <data name="PackOnlyInOptionChoices" xml:space="preserve">
+    <value>Only allowed in the choices of an option or feat.</value>
   </data>
   <data name="PackOnlyLooseFeatures" xml:space="preserve">
     <value>Only in loose features (features of the class or the subclass); here the level that lists them rules.</value>
@@ -879,6 +939,12 @@
   <data name="PackSubraceNotInPack" xml:space="preserve">
     <value>The subrace '{0}' is not in the pack.</value>
   </data>
+  <data name="PackSwitchTextOnlyCustom" xml:space="preserve">
+    <value>"switchText" only goes with the "Custom" switch cost.</value>
+  </data>
+  <data name="PackSwitchTextRequired" xml:space="preserve">
+    <value>A "Custom" switch cost needs "switchText".</value>
+  </data>
   <data name="PackTableDuplicate" xml:space="preserve">
     <value>The table '{0}' is repeated in the pack.</value>
   </data>
@@ -935,54 +1001,6 @@
   </data>
   <data name="PackWrongSystem" xml:space="preserve">
     <value>This importer belongs to the system "{0}".</value>
-  </data>
-  <data name="PackGroupKeyRepeated" xml:space="preserve">
-    <value>Repeated key in this list of groups.</value>
-  </data>
-  <data name="PackGroupFixedRepeated" xml:space="preserve">
-    <value>'{0}' is already given by another group of this list.</value>
-  </data>
-  <data name="PackGroupFromOrCategory" xml:space="preserve">
-    <value>Use "from" or "fromCategory", not both.</value>
-  </data>
-  <data name="PackGroupChooseExceedsFrom" xml:space="preserve">
-    <value>Cannot exceed the number of entries in "from".</value>
-  </data>
-  <data name="PackGroupEmpty" xml:space="preserve">
-    <value>The group needs "fixed" entries or "choose" greater than 0.</value>
-  </data>
-  <data name="PackGroupCategoryToolsOnly" xml:space="preserve">
-    <value>"fromCategory" is only allowed in tool groups.</value>
-  </data>
-  <data name="PackOnlyInOptionChoices" xml:space="preserve">
-    <value>Only allowed in the choices of an option or feat.</value>
-  </data>
-  <data name="PackFixedKinds" xml:space="preserve">
-    <value>Only allowed in choices of these types: {0}.</value>
-  </data>
-  <data name="PackItemModesRequired" xml:space="preserve">
-    <value>"defaultMode", "switchCost" and "switchText" only go with "modes".</value>
-  </data>
-  <data name="PackItemWeaponAndModes" xml:space="preserve">
-    <value>An item has either "weapon" or "modes", never both.</value>
-  </data>
-  <data name="PackItemModesCount" xml:space="preserve">
-    <value>An item has between {0} and {1} modes.</value>
-  </data>
-  <data name="PackItemModeKeyDuplicate" xml:space="preserve">
-    <value>The mode "{0}" is repeated in this item.</value>
-  </data>
-  <data name="PackItemDefaultModeUnknown" xml:space="preserve">
-    <value>The default mode must be one of the item's modes: {0}.</value>
-  </data>
-  <data name="PackSwitchTextRequired" xml:space="preserve">
-    <value>A "Custom" switch cost needs "switchText".</value>
-  </data>
-  <data name="PackSwitchTextOnlyCustom" xml:space="preserve">
-    <value>"switchText" only goes with the "Custom" switch cost.</value>
-  </data>
-  <data name="PackConditionItemModeUnknown" xml:space="preserve">
-    <value>No item of the pack or of its required packs has the mode "{0}".</value>
   </data>
   <data name="PackLinkedChoiceInvalid" xml:space="preserve">
     <value>Must be 'abilityIncrease' or the key of another choice of the same element.</value>

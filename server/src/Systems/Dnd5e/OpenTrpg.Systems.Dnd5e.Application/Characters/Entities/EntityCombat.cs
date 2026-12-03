@@ -22,7 +22,9 @@ public static class EntityCombat
         var choices = rule.Control?.AttackAbility?.Choose ?? [];
         var ability = choices.Count == 0 ? null : inside.Seat.AttackAbilityFor(rule, pilotSheet.AbilityModifiers);
         var active = inside.View.Entity.Status == EntityStatus.Active;
-        var lines = active ? inside.Block.Attacks.Select(a => Line(a, ability, pilotSheet, inside.Block.Label)).ToList() : [];
+        var lines = active
+            ? [.. inside.Block.Attacks.Select(a => Line(a, ability, pilotSheet, inside.Block.Label)), .. inside.Installed.Select(w => EntityInstalledLines.Line(w, ability, pilotSheet))]
+            : new List<AttackDto>();
         var attacks = inside.Inside.Merge.Attacks switch
         {
             EntityMergeValues.Entity => lines,

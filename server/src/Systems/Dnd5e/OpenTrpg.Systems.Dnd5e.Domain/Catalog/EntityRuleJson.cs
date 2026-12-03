@@ -13,6 +13,26 @@ public static class EntityRuleJson
 
     public static string ToJson(EntityRule rule) => JsonSerializer.Serialize(rule, Options);
 
+    public static string ToJson<T>(T value) => JsonSerializer.Serialize(value, Options);
+
+    public static T? ParseAs<T>(string? json)
+        where T : class
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return null;
+        }
+
+        try
+        {
+            return JsonSerializer.Deserialize<T>(json, Options);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
     public static EntityRule? Parse(string? json)
     {
         if (string.IsNullOrWhiteSpace(json))

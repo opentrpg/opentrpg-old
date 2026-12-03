@@ -7,6 +7,17 @@ public sealed record CombatantEntityDto(Guid Id, string Name, int? ArmorClass, i
 
 public sealed class EntityCombatants(EntityPlanner planner, ICharacterEntityRepository entities)
 {
+    public async Task CloseSlotWindowsAsync(IReadOnlyCollection<Guid> characterIds, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        foreach (var entity in await entities.ListByOwnersAsync(characterIds, cancellationToken))
+        {
+            if (entity.SlotWindowOpen)
+            {
+                entity.CloseSlotWindow(now);
+            }
+        }
+    }
+
     public async Task<CombatantEntityDto?> ForAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(character);

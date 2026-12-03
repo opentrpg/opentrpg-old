@@ -2339,6 +2339,30 @@
         },
         "replacement": {
           "$ref": "#/$defs/EntityReplacement"
+        },
+        "slots": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntitySlot"
+          }
+        },
+        "slotLimits": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntitySlotLimit"
+          }
+        },
+        "changeWindow": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -2490,6 +2514,42 @@
           ]
         },
         "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityEnhancement": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "modifiers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/ChoiceModifier"
+          }
+        },
+        "properties": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "text": {
           "type": [
             "string",
             "null"
@@ -2675,6 +2735,35 @@
       },
       "additionalProperties": false
     },
+    "EntityReload": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "actionKind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "count": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "whenProperty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "EntityRepairs": {
       "type": [
         "object",
@@ -2799,6 +2888,115 @@
       },
       "additionalProperties": false
     },
+    "EntitySlot": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "count": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "allowed": {
+          "$ref": "#/$defs/EntitySlotAllowed"
+        },
+        "wieldAs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proficient": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reload": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntityReload"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntitySlotAllowed": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "kinds": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "categories": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "range": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntitySlotLimit": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "range": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        }
+      },
+      "additionalProperties": false
+    },
     "EntityStatBlock": {
       "type": [
         "object",
@@ -2913,6 +3111,84 @@
       },
       "additionalProperties": false
     },
+    "EntityStatBlockPatch": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "size": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speed": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          }
+        },
+        "abilities": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          }
+        },
+        "senses": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          }
+        },
+        "attacks": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntityAttack"
+          }
+        },
+        "damageResistances": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "EntitySuspend": {
       "type": [
         "object",
@@ -2948,6 +3224,113 @@
             "boolean",
             "null"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityToggle": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speed": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          }
+        },
+        "blocksEntering": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityUpgrade": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "entity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statBlock": {
+          "$ref": "#/$defs/EntityStatBlockPatch"
+        },
+        "modifiers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/ChoiceModifier"
+          }
+        },
+        "seats": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntitySeat"
+          }
+        },
+        "slots": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntitySlot"
+          }
+        },
+        "toggles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntityToggle"
+          }
+        },
+        "installedEnhancement": {
+          "$ref": "#/$defs/EntityEnhancement"
+        },
+        "resource": {
+          "$ref": "#/$defs/Resource"
         }
       },
       "additionalProperties": false
@@ -4615,6 +4998,9 @@
             "string",
             "null"
           ]
+        },
+        "entityUpgrade": {
+          "$ref": "#/$defs/EntityUpgrade"
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"

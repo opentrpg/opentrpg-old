@@ -70,6 +70,11 @@ public sealed class EntitySeating(
         await EnsureOutsideAsync(occupant.Id, cancellationToken);
         var view = await planner.ViewAsync(entity, await planner.OwnerAsync(entity, cancellationToken), cancellationToken);
         var seat = view.Rule?.Seat(seatKey) ?? throw AppException.NotFound(Strings.CharEntitySeatUnknown);
+        if (view.Rule is { BlocksEntering: true })
+        {
+            throw AppException.Conflict(string.Format(Strings.CharEntityEnteringBlocked, entity.Name));
+        }
+
         if (!seat.AvailableAt(view.OwnerLevel))
         {
             throw AppException.Conflict(string.Format(Strings.CharEntitySeatFromLevel, seat.FromLevel));

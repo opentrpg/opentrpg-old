@@ -85,6 +85,7 @@ public sealed class EntityRepairs(
         var total = cost.Amount * coin.Value;
         var now = clock.UtcNow;
         context.Entity.Replace(view.HitPointsMax, now);
+        EntitySlots.Release(context.Owner, context.Entity.ClearInstalled(now).Select(i => i.ItemId), now);
         if (total > 0)
         {
             var owner = context.Owner.Character;

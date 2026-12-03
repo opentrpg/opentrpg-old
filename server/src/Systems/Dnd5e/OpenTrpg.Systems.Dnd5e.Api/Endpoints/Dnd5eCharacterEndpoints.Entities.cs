@@ -73,5 +73,7 @@ public static partial class Dnd5eCharacterEndpoints
             .WithName("OrderCharacterEntity")
             .WithSummary("Order for the vehicle while nobody pilots it ({ order: wait|follow, distance? }, limited by the pack). Stored and shown as text; nothing moves it. Owner or DM.")
             .ProducesValidationProblem();
+
+        MapEntitySlotRoutes(group);
     }
 }

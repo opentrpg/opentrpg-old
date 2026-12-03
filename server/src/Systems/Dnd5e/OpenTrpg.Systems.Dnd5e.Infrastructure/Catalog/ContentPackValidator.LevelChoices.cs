@@ -72,7 +72,9 @@ internal sealed partial class ContentPackValidator
             ModifiersJson = ChoiceModifiers($"{path}.modifiers", option.Modifiers),
             AbilityIncreaseJson = AbilityIncreaseOf($"{path}.abilityIncrease", option.AbilityIncrease),
             GrantsJson = option.Grants is null ? null : Grants($"{path}.grants", option.Grants),
-            ResourceJson = Resource($"{path}.resource", option.Resource),
+            ResourceJson = option.Resource is null && option.EntityUpgrade?.Resource is { } upgradeResource
+                ? Resource($"{path}.entityUpgrade.resource", upgradeResource)
+                : Resource($"{path}.resource", option.Resource),
             CostJson = Cost($"{path}.cost", option.Cost, setId),
             ChoicesJson = OptionChoices($"{path}.choices", option.Choices, index, atLevels: false, option.AbilityIncrease is not null),
             LevelChoicesJson = OptionChoices($"{path}.levelChoices", option.LevelChoices, index, atLevels: true, option.AbilityIncrease is not null),
@@ -83,6 +85,7 @@ internal sealed partial class ContentPackValidator
             Repeatable = repeatable,
             ItemEffectsJson = ItemEffectsOf($"{path}.itemEffects", option.ItemEffects),
             EntityJson = Entity($"{path}.entity", option.Entity, name),
+            EntityUpgradeJson = EntityUpgrade($"{path}.entityUpgrade", option.EntityUpgrade, setId, option.Resource is not null),
             ProvenanceJson = Provenance(path, option.Provenance),
             Source = _id,
         };

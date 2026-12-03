@@ -173,6 +173,7 @@ internal sealed partial class ContentPackValidator
         CheckExpandedSpellReferences(rows);
         CheckTaggedSpellReferences(rows);
         CheckCompanionCreatureReferences(rows);
+        CheckEntityUpgradeReferences(rows);
         CheckStartingEquipmentReferences(rows);
         CheckSharedTraitReferences(rows);
         RenamesOf(pack);

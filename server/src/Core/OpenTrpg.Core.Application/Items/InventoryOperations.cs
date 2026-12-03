@@ -97,6 +97,11 @@ public sealed class InventoryOperations(
                     throw AppException.Conflict(Strings.ItemNoLongerInInventory);
                 }
 
+                if ((await systems.ForCharacterAsync(character, cancellationToken)).Items.EntryLockProblem(character.FindItem(remove.ItemId), ItemEntryUses.Remove) is { } locked)
+                {
+                    throw AppException.Conflict(locked);
+                }
+
                 character.RemoveItem(remove.ItemId, remove.Quantity, now);
                 break;
             case ChangeRequestTypes.AdjustMoney:

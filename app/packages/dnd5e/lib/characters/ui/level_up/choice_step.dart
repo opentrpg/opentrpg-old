@@ -41,7 +41,7 @@ class LevelUpChoiceStep extends ConsumerWidget {
     return LevelUpStepList(
       children: [
         LevelUpHeading(
-          choice.name,
+          choice.displayName,
           subtitle: choice.note.isNotEmpty
               ? choice.note
               : choice.replacementOnly

@@ -41,7 +41,7 @@ class BackgroundPicker extends ConsumerWidget {
                 items: [
                   DropdownMenuItem(value: _noBackground, child: Text(l.wizardBackgroundNone)),
                   for (final b in backgrounds)
-                    DropdownMenuItem(value: b.index, child: Text(b.name)),
+                    DropdownMenuItem(value: b.index, child: Text(b.displayName)),
                 ],
                 onChanged: (value) => controller.selectBackground(
                   backgrounds.where((b) => b.index == value).firstOrNull,

@@ -82,7 +82,7 @@ class CharacterChoicesSection extends StatelessWidget {
               key: Key('sheet-choice-${choice.level}-${choice.key}'),
               dense: true,
               contentPadding: EdgeInsets.zero,
-              title: Text(choice.name),
+              title: Text(choice.displayName),
               subtitle: Text(describeCharacterChoice(l, choice, costOf: character.optionCost)),
             ),
         ],

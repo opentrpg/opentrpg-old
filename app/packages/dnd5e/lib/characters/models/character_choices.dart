@@ -1,5 +1,6 @@
 import 'package:opentrpg_core/core/requirements/requirement.dart';
 
+import '../../i18n/glossary.dart';
 import 'json_support.dart';
 
 class ChoiceItem {
@@ -47,6 +48,7 @@ class CharacterChoice {
   final String classIndex;
   final String key;
   final String name;
+  String get displayName => featureName(name);
   final String kind;
   final List<ChoiceItem> selected;
   final List<ChoiceItem> replaced;

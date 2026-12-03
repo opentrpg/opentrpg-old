@@ -46,11 +46,11 @@ class BackgroundDetailPage extends StatelessWidget {
     final fixedTools = fixedNames(b.choices.tools);
     final fixedLanguages = fixedNames(b.choices.languages);
     return Scaffold(
-      appBar: AppBar(title: Text(b.name)),
+      appBar: AppBar(title: Text(b.displayName)),
       body: DetailList(
         key: Key('background-detail-${b.index}'),
         children: [
-          OriginalName(shown: b.name, original: b.originalName),
+          OriginalName(shown: b.displayName, original: b.originalName),
           if (b.source != null) Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
           ProvenanceLine(b.provenance),
           if (fixedSkills.isNotEmpty) FactRow(l.catalogSkills, fixedSkills.join(', ')),

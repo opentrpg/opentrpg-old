@@ -46,3 +46,5 @@ const glossarySubraces = {
   'lightfoot-halfling': 'Mediano piesligeros',
   'rock-gnome': 'Gnomo de las rocas',
 };
+
+const glossaryBackgrounds = {'acolyte': 'Acólito'};

@@ -62,7 +62,7 @@ class LevelUpReviewStep extends ConsumerWidget {
         for (final choice in state.visibleChoices)
           row(
             LevelUpStep.choice(choice.key),
-            choice.name,
+            choice.displayName,
             describeSelection(l, state, choice) ??
                 (choice.required == 0 ? l.levelUpReviewNothingOptional : null),
             error: state.validateChoice(choice),

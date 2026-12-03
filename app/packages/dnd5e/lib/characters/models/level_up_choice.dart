@@ -1,3 +1,4 @@
+import '../../i18n/glossary.dart';
 import 'character_choices.dart';
 import 'choice_link.dart';
 import 'choice_replace.dart';
@@ -59,6 +60,7 @@ class LevelUpChoice {
   );
   final String key;
   final String name;
+  String get displayName => featureName(name);
   final LevelChoiceKind kind;
   final List<String> alsoFrom;
   final ({String choiceKey, String index})? requires;

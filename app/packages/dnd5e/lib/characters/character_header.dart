@@ -131,9 +131,14 @@ class Dnd5eNotesFacts extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l5e;
     final c = character;
-    final background =
-        c.backgroundName ??
-        (c.backgroundIndex == null ? null : titleFromSpellIndex(c.backgroundIndex!));
+    final background = c.backgroundName == null && c.backgroundIndex == null
+        ? null
+        : localizedTerm(
+            GlossaryGroup.backgrounds,
+            c.backgroundName ?? titleFromSpellIndex(c.backgroundIndex!),
+            index: c.backgroundIndex,
+            capitalize: true,
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

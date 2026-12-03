@@ -1,6 +1,7 @@
 import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
 import 'package:opentrpg_core/core/catalog/content_original.dart';
 
+import '../../i18n/glossary.dart';
 import 'json_readers.dart';
 import 'race_detail.dart';
 import 'starting_equipment_models.dart';
@@ -59,6 +60,15 @@ class Background {
   final ContentOriginal? original;
 
   String get originalName => original?.name ?? name;
+
+  String get displayName => elementTerm(
+    GlossaryGroup.backgrounds,
+    name,
+    index: index,
+    contentLanguage: language,
+    original: original,
+    capitalize: true,
+  );
 }
 
 class BackgroundTableEntry {

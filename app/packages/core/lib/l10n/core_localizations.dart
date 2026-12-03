@@ -572,6 +572,294 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'The file exceeds the maximum allowed size.'**
   String get apiErrorContentTooLarge;
+
+  /// No description provided for @networkKindWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get networkKindWifi;
+
+  /// No description provided for @networkKindMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'mobile data'**
+  String get networkKindMobile;
+
+  /// No description provided for @networkKindEthernet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethernet'**
+  String get networkKindEthernet;
+
+  /// No description provided for @networkKindVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN'**
+  String get networkKindVpn;
+
+  /// No description provided for @networkKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'other'**
+  String get networkKindOther;
+
+  /// No description provided for @networkNone.
+  ///
+  /// In en, this message translates to:
+  /// **'no network'**
+  String get networkNone;
+
+  /// No description provided for @realtimeTooltipConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get realtimeTooltipConnected;
+
+  /// No description provided for @realtimeTooltipConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Realtime: connecting…'**
+  String get realtimeTooltipConnecting;
+
+  /// No description provided for @realtimeTooltipReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Realtime: reconnecting…'**
+  String get realtimeTooltipReconnecting;
+
+  /// No description provided for @realtimeTooltipDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Realtime: no connection to the server'**
+  String get realtimeTooltipDisconnected;
+
+  /// No description provided for @realtimeTooltipOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Realtime: no network'**
+  String get realtimeTooltipOffline;
+
+  /// No description provided for @connectionBannerRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get connectionBannerRetry;
+
+  /// No description provided for @connectionBannerReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get connectionBannerReconnecting;
+
+  /// No description provided for @connectionBannerReconnectingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting… ({seconds} s)'**
+  String connectionBannerReconnectingIn(int seconds);
+
+  /// No description provided for @connectionBannerOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No live connection'**
+  String get connectionBannerOffline;
+
+  /// No description provided for @connectionBannerOfflineAge.
+  ///
+  /// In en, this message translates to:
+  /// **'No live connection · data from {age}'**
+  String connectionBannerOfflineAge(String age);
+
+  /// No description provided for @diagnosticStepHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'API reachable'**
+  String get diagnosticStepHealth;
+
+  /// No description provided for @diagnosticStepSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get diagnosticStepSession;
+
+  /// No description provided for @diagnosticStepNegotiate.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub negotiation'**
+  String get diagnosticStepNegotiate;
+
+  /// No description provided for @diagnosticStepHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Live connection'**
+  String get diagnosticStepHub;
+
+  /// No description provided for @diagnosticsSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get diagnosticsSkipped;
+
+  /// No description provided for @diagnosticsSignInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to run steps 2-4'**
+  String get diagnosticsSignInHint;
+
+  /// No description provided for @diagnosticsProxyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your proxy does not forward Upgrade/Connection: it works, but slower.'**
+  String get diagnosticsProxyHint;
+
+  /// No description provided for @diagnosticsTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed out'**
+  String get diagnosticsTimeout;
+
+  /// No description provided for @diagnosticsBadCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid certificate'**
+  String get diagnosticsBadCertificate;
+
+  /// No description provided for @diagnosticsCouldNotConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect'**
+  String get diagnosticsCouldNotConnect;
+
+  /// No description provided for @diagnosticsCauseHealthUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is not reachable: check the address, the network or the VPN.'**
+  String get diagnosticsCauseHealthUnreachable;
+
+  /// No description provided for @diagnosticsCauseHealthNotApi.
+  ///
+  /// In en, this message translates to:
+  /// **'Something answers, but it is not the API (or it is down): check the proxy and that the container is running.'**
+  String get diagnosticsCauseHealthNotApi;
+
+  /// No description provided for @diagnosticsCauseSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The session expired: sign in again.'**
+  String get diagnosticsCauseSessionExpired;
+
+  /// No description provided for @diagnosticsCauseSessionInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The API answers but does not validate the session: check the server logs.'**
+  String get diagnosticsCauseSessionInvalid;
+
+  /// No description provided for @diagnosticsCauseNegotiateToken.
+  ///
+  /// In en, this message translates to:
+  /// **'The server rejects the token: sign in again.'**
+  String get diagnosticsCauseNegotiateToken;
+
+  /// No description provided for @diagnosticsCauseNegotiateRateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests: wait a minute and try again.'**
+  String get diagnosticsCauseNegotiateRateLimit;
+
+  /// No description provided for @diagnosticsCauseNegotiateProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'The proxy does not forward /hubs/: add that route to the reverse proxy configuration.'**
+  String get diagnosticsCauseNegotiateProxy;
+
+  /// No description provided for @diagnosticsCauseNegotiateOther.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub does not answer as expected: check the proxy and the server logs.'**
+  String get diagnosticsCauseNegotiateOther;
+
+  /// No description provided for @diagnosticsCauseHub.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub negotiates but the connection cannot be opened: check that the proxy forwards Upgrade/Connection and does not cut long connections.'**
+  String get diagnosticsCauseHub;
+
+  /// No description provided for @diagnosticsNetworkLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Current network: {network}'**
+  String diagnosticsNetworkLine(String network);
+
+  /// No description provided for @diagnosticsResolveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} → could not resolve ({error})'**
+  String diagnosticsResolveFailed(String host, String error);
+
+  /// No description provided for @diagnosticsNoAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'no addresses'**
+  String get diagnosticsNoAddresses;
+
+  /// No description provided for @diagnosticsResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} → {addresses}'**
+  String diagnosticsResolved(String host, String addresses);
+
+  /// No description provided for @diagnosticsPrivateIpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On mobile data the server resolves to a private IP: it cannot be reached outside your network. Check the DNS (it must give the public IP away from home).'**
+  String get diagnosticsPrivateIpHint;
+
+  /// No description provided for @diagnosticsNotApi.
+  ///
+  /// In en, this message translates to:
+  /// **'The API does not answer: {response}'**
+  String diagnosticsNotApi(String response);
+
+  /// No description provided for @diagnosticsSessionValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid session ({name})'**
+  String diagnosticsSessionValid(String name);
+
+  /// No description provided for @diagnosticsInvalidResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid response ({reason}): {response}'**
+  String diagnosticsInvalidResponse(String reason, String response);
+
+  /// No description provided for @diagnosticsNotJson.
+  ///
+  /// In en, this message translates to:
+  /// **'not JSON: {message}'**
+  String diagnosticsNotJson(String message);
+
+  /// No description provided for @diagnosticsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'empty body'**
+  String get diagnosticsEmptyBody;
+
+  /// No description provided for @diagnosticsNoContentType.
+  ///
+  /// In en, this message translates to:
+  /// **'no content-type'**
+  String get diagnosticsNoContentType;
+
+  /// No description provided for @diagnosticsNoTransports.
+  ///
+  /// In en, this message translates to:
+  /// **'Response without availableTransports'**
+  String get diagnosticsNoTransports;
+
+  /// No description provided for @diagnosticsTransports.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP {status} · transports: {names}'**
+  String diagnosticsTransports(int status, String names);
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

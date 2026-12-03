@@ -266,4 +266,177 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get apiErrorContentTooLarge => 'The file exceeds the maximum allowed size.';
+
+  @override
+  String get networkKindWifi => 'Wi-Fi';
+
+  @override
+  String get networkKindMobile => 'mobile data';
+
+  @override
+  String get networkKindEthernet => 'Ethernet';
+
+  @override
+  String get networkKindVpn => 'VPN';
+
+  @override
+  String get networkKindOther => 'other';
+
+  @override
+  String get networkNone => 'no network';
+
+  @override
+  String get realtimeTooltipConnected => 'Live';
+
+  @override
+  String get realtimeTooltipConnecting => 'Realtime: connecting…';
+
+  @override
+  String get realtimeTooltipReconnecting => 'Realtime: reconnecting…';
+
+  @override
+  String get realtimeTooltipDisconnected => 'Realtime: no connection to the server';
+
+  @override
+  String get realtimeTooltipOffline => 'Realtime: no network';
+
+  @override
+  String get connectionBannerRetry => 'Retry';
+
+  @override
+  String get connectionBannerReconnecting => 'Reconnecting…';
+
+  @override
+  String connectionBannerReconnectingIn(int seconds) {
+    return 'Reconnecting… ($seconds s)';
+  }
+
+  @override
+  String get connectionBannerOffline => 'No live connection';
+
+  @override
+  String connectionBannerOfflineAge(String age) {
+    return 'No live connection · data from $age';
+  }
+
+  @override
+  String get diagnosticStepHealth => 'API reachable';
+
+  @override
+  String get diagnosticStepSession => 'Session';
+
+  @override
+  String get diagnosticStepNegotiate => 'Hub negotiation';
+
+  @override
+  String get diagnosticStepHub => 'Live connection';
+
+  @override
+  String get diagnosticsSkipped => 'Skipped';
+
+  @override
+  String get diagnosticsSignInHint => 'Sign in to run steps 2-4';
+
+  @override
+  String get diagnosticsProxyHint =>
+      'Your proxy does not forward Upgrade/Connection: it works, but slower.';
+
+  @override
+  String get diagnosticsTimeout => 'Timed out';
+
+  @override
+  String get diagnosticsBadCertificate => 'Invalid certificate';
+
+  @override
+  String get diagnosticsCouldNotConnect => 'Could not connect';
+
+  @override
+  String get diagnosticsCauseHealthUnreachable =>
+      'The server is not reachable: check the address, the network or the VPN.';
+
+  @override
+  String get diagnosticsCauseHealthNotApi =>
+      'Something answers, but it is not the API (or it is down): check the proxy and that the container is running.';
+
+  @override
+  String get diagnosticsCauseSessionExpired => 'The session expired: sign in again.';
+
+  @override
+  String get diagnosticsCauseSessionInvalid =>
+      'The API answers but does not validate the session: check the server logs.';
+
+  @override
+  String get diagnosticsCauseNegotiateToken => 'The server rejects the token: sign in again.';
+
+  @override
+  String get diagnosticsCauseNegotiateRateLimit =>
+      'Too many requests: wait a minute and try again.';
+
+  @override
+  String get diagnosticsCauseNegotiateProxy =>
+      'The proxy does not forward /hubs/: add that route to the reverse proxy configuration.';
+
+  @override
+  String get diagnosticsCauseNegotiateOther =>
+      'The hub does not answer as expected: check the proxy and the server logs.';
+
+  @override
+  String get diagnosticsCauseHub =>
+      'The hub negotiates but the connection cannot be opened: check that the proxy forwards Upgrade/Connection and does not cut long connections.';
+
+  @override
+  String diagnosticsNetworkLine(String network) {
+    return 'Current network: $network';
+  }
+
+  @override
+  String diagnosticsResolveFailed(String host, String error) {
+    return '$host → could not resolve ($error)';
+  }
+
+  @override
+  String get diagnosticsNoAddresses => 'no addresses';
+
+  @override
+  String diagnosticsResolved(String host, String addresses) {
+    return '$host → $addresses';
+  }
+
+  @override
+  String get diagnosticsPrivateIpHint =>
+      'On mobile data the server resolves to a private IP: it cannot be reached outside your network. Check the DNS (it must give the public IP away from home).';
+
+  @override
+  String diagnosticsNotApi(String response) {
+    return 'The API does not answer: $response';
+  }
+
+  @override
+  String diagnosticsSessionValid(String name) {
+    return 'Valid session ($name)';
+  }
+
+  @override
+  String diagnosticsInvalidResponse(String reason, String response) {
+    return 'Invalid response ($reason): $response';
+  }
+
+  @override
+  String diagnosticsNotJson(String message) {
+    return 'not JSON: $message';
+  }
+
+  @override
+  String get diagnosticsEmptyBody => 'empty body';
+
+  @override
+  String get diagnosticsNoContentType => 'no content-type';
+
+  @override
+  String get diagnosticsNoTransports => 'Response without availableTransports';
+
+  @override
+  String diagnosticsTransports(int status, String names) {
+    return 'HTTP $status · transports: $names';
+  }
 }

@@ -4,10 +4,6 @@ packages/core/lib/core/characters/change_detail.dart
 packages/core/lib/core/characters/models.dart
 packages/core/lib/core/files/image_upload.dart
 packages/core/lib/core/motion/level_up_celebration.dart
-packages/core/lib/core/network/connectivity.dart
-packages/core/lib/core/realtime/connection_banner.dart
-packages/core/lib/core/realtime/connection_diagnostics.dart
-packages/core/lib/core/realtime/realtime_status_icon.dart
 packages/core/lib/core/router/app_router.dart
 packages/core/lib/core/systems/game_system_ui.dart
 packages/core/lib/core/systems/unsupported_system_ui.dart

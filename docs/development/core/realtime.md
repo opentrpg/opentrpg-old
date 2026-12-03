@@ -1,0 +1,61 @@
+# Realtime (`core/realtime`)
+
+## Hub
+- `RealtimeHub` is the connection to `/hubs/campaign`, one per app, following one campaign at a
+  time. `SignalRRealtimeHub` implements it; tests use a fake. `campaignId` is set synchronously by
+  `connect`, before the connection completes.
+- The JWT goes in the `access_token` query parameter; `freshAccessToken` first makes an
+  authenticated request when the stored token is about to expire, so the HTTP client's
+  `AuthInterceptor` refreshes it with its shared lock (refreshing here could race with it and reuse
+  a rotated refresh token).
+- Nothing can leave the hub stuck: `start` and the join give up after `startTimeout`, a
+  reconnection longer than `reconnectingTimeout` is abandoned (the package's attempts have no
+  timeout and may hang on a dead route) and `restart` (network change) throws the connection away
+  without waiting. Each time the hub ends `disconnected`, `CampaignRealtime` retries with its own
+  growing delays and always a brand-new connection (new sockets, new DNS lookup).
+- Keep-alive 15 s and server timeout 30 s: the server closes a client it has not heard from in
+  60 s, which must be at least twice the keep-alive; the client timeout must be at least twice the
+  server ping.
+- `HubLink` is the part of `HubConnection` the hub uses, so tests replace it (`HubLinkFactory`).
+- TLS: the package clients are plain `dart:io`, so they inherit the user CAs of
+  `HttpOverrides.global` (`trust_store.dart`). A certificate pinned for the server host is accepted
+  by running the connection inside a zone with `PinnedHttpOverrides`.
+- `probe` opens throwaway connections trying WebSockets, ServerSentEvents and LongPolling in that
+  order and answers with the first that connects; it does not touch the campaign connection.
+- `signalr_hub_connecting.dart` is a `part` because connecting, joining and wiring the callbacks
+  use the private state of the hub.
+
+## Campaign link (`realtime_provider.dart`)
+- `CampaignRealtime` lives while the campaign shell is mounted. Without network or session it does
+  not try and reports `offline`; everything else comes from the hub, never from the outcome of HTTP
+  requests. A failed connection is retried with `retryDelays` (the last repeats) or at once with
+  `retryNow`.
+- A change of `networkGeneration` restarts the connection at once.
+- After a reconnection the data is refreshed (events may have been missed).
+- `CampaignRefresher` maps each event to the providers it invalidates. Notes: the pending counter of
+  the app bar derives from the change request lists; a map update refreshes every map (deleting one
+  unlinks pins of others); the fog event refetches the map (new mask revision) and the players'
+  pins depend on it; events of the campaign's game system arrive as `UnknownCampaignEvent` and go
+  to `GameSystemUi.onRealtimeEvent`, ignored when the system does not know them.
+- Events only carry ids; the app fetches again over HTTP whatever changed. `CampaignEvent.fromJson`
+  matches keys ignoring case and gives `UnknownCampaignEvent` for a type the core does not know.
+
+## UI
+- `RealtimeStatusIcon`: rune seal in the app bar (pulsing green when connected, still grey
+  otherwise); the banner explains why.
+- `ConnectionBanner`: arcane blue strip with a countdown while connecting or a retry is scheduled,
+  red strip with the age of the data otherwise, invisible when connected. The age comes from the
+  oldest stale scope of the campaign (and of its game system) or the last connection.
+
+## Connection diagnostics
+- Four steps: `/health`, session (`/auth/me`), hub negotiate, a real hub connection and its
+  transport. Steps are injected (`DiagnosticAction` receives the `CoreLocalizations`) so tests fake
+  them; `diagnosticsProvider` wires the real ones. `run` never throws.
+- Without a session, steps 2-4 are skipped. A transport other than WebSockets gives a warning: the
+  proxy does not forward `Upgrade`/`Connection`.
+- `health` only accepts the body `Healthy`: another proxy, a router page or a captive portal may
+  answer 200 to any path. `describeResponse` shows status, content type and the start of the body so
+  the user can tell who answered.
+- `NetworkReport` shows the network in use and a fresh DNS lookup of the server host (nothing in the
+  app caches DNS); on mobile data without VPN a private address gets a hint, since the name then
+  resolves to the LAN.

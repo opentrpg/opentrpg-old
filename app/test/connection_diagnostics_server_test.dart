@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/network/connectivity.dart';
+import 'package:opentrpg_core/core/realtime/connection_diagnostics.dart';
+
+import 'helpers/app_pump.dart';
+import 'helpers/arrow_text.dart';
+import 'helpers/connection_diagnostics_helpers.dart';
+import 'helpers/fake_realtime_hub.dart';
+
+Future<void> _pump(WidgetTester tester, ConnectionDiagnostics diagnostics) async {
+  await pumpRealApp(
+    tester,
+    location: '/server',
+    fakes: AppFakes(),
+    realtime: FakeRealtimeHub(),
+    overrides: [diagnosticsProvider.overrideWithValue(diagnostics)],
+  );
+}
+
+Future<void> _diagnose(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const Key('server-diagnose')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('server-diagnose')));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  group('Servidor · Diagnosticar conexión', () {
+    testWidgets('muestra una línea por paso con su icono', (tester) async {
+      await _pump(tester, diagnosticsWith(hub: diagOk('ServerSentEvents')));
+      await _diagnose(tester);
+
+      for (final step in DiagnosticStep.values) {
+        expect(find.byKey(Key('diagnose-step-${step.name}')), findsOneWidget, reason: step.name);
+      }
+      expect(find.byKey(const Key('diagnose-icon-health-ok')), findsOneWidget);
+      expect(find.byKey(const Key('diagnose-icon-negotiate-ok')), findsOneWidget);
+      expect(find.text('ServerSentEvents'), findsOneWidget);
+      expect(find.byKey(const Key('diagnose-cause-hub')), findsOneWidget);
+      expect(find.textContaining('it works, but slower'), findsOneWidget);
+    });
+
+    testWidgets('el paso 3 con 404 sale en rojo con la pista del proxy', (tester) async {
+      await _pump(tester, diagnosticsWith(negotiate: diagFail(diagHttp(404))));
+      await _diagnose(tester);
+
+      expect(find.byKey(const Key('diagnose-icon-negotiate-failed')), findsOneWidget);
+      expect(find.text('HTTP 404'), findsOneWidget);
+      expect(find.byKey(const Key('diagnose-cause-negotiate')), findsOneWidget);
+      expect(find.textContaining('proxy does not forward /hubs/'), findsOneWidget);
+    });
+
+    testWidgets('muestra la red actual y a qué IP resuelve el servidor ahora', (tester) async {
+      await _pump(
+        tester,
+        diagnosticsWith(
+          network: () async => const NetworkReport(
+            network: NetworkInterfaces({NetworkKind.mobile}),
+            host: 'dnd.example.com',
+            addresses: ['192.168.1.20'],
+          ),
+        ),
+      );
+      await _diagnose(tester);
+
+      expect(find.byKey(const Key('diagnose-network')), findsOneWidget);
+      expect(find.text('Current network: mobile data'), findsOneWidget);
+      expect(findArrowText('dnd.example.com → 192.168.1.20'), findsOneWidget);
+      expect(find.byKey(const Key('diagnose-network-hint')), findsOneWidget);
+    });
+  });
+}

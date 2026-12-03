@@ -38,3 +38,18 @@
 - `problemDetail`, `problemErrors` (ASP.NET validation `errors` map), `problemMessage` (detail
   plus each validation message once) and `problemCode` (machine-readable `code`, such as
   `attunement-limit`) read the ProblemDetails body.
+
+## Connectivity (`core/network/connectivity.dart` and parts)
+- `ConnectivityController` combines the platform interfaces (`ConnectivitySource`) with the outcome
+  of the last request: a Wi-Fi without route to the server counts as offline. The HTTP client
+  reports every request. `AlwaysConnectedSource` is the default (tests, and until `main.dart`
+  installs the platform one) so only failed requests mark the app offline.
+- `NetworkInterfaces` is the set of interfaces that are up (empty: no network). The first answer of
+  the platform is not a change; repeated values are ignored. Texts come from
+  `label(CoreLocalizations)`; `toString` uses the enum names.
+- `networkGeneration` grows on every change of the interfaces (not only connected/disconnected) and
+  when the app resumes after more than 30 s in the background (`AppResumeWatcher`, installed by
+  `main.dart`; its `onHidden`/`onResumed` are public so tests drive it without a binding).
+  Connections opened before may be bound to an address that is gone, so the HTTP client and the
+  realtime hub drop theirs when it moves.
+- `canWriteProvider`: writes need the server, so false while offline (ADR 0002).

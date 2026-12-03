@@ -15,8 +15,9 @@ class ServerNetworkLines extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final resolution = report.resolutionLine;
-    final hint = report.hint;
+    final l10n = CoreLocalizations.of(context);
+    final resolution = report.resolutionLine(l10n);
+    final hint = report.hint(l10n);
     return Row(
       key: const Key('diagnose-network'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -27,7 +28,7 @@ class ServerNetworkLines extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(report.networkLine, style: theme.textTheme.titleSmall),
+              Text(report.networkLine(l10n), style: theme.textTheme.titleSmall),
               if (resolution != null)
                 ArrowText(
                   resolution,
@@ -56,6 +57,7 @@ class ServerDiagnosticLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = CoreLocalizations.of(context);
     final (icon, color) = switch (result.outcome) {
       DiagnosticOutcome.ok => (Icons.check_circle, context.tokens.mossText),
       DiagnosticOutcome.failed => (Icons.cancel, theme.colorScheme.error),
@@ -80,7 +82,7 @@ class ServerDiagnosticLine extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$number · ${result.step.title}', style: theme.textTheme.titleSmall),
+                Text('$number · ${result.step.title(l10n)}', style: theme.textTheme.titleSmall),
                 Text(result.detail, style: theme.textTheme.bodySmall),
                 if (result.cause != null)
                   Text(
@@ -116,6 +118,7 @@ class _ServerDiagnosticsSectionState extends ConsumerState<ServerDiagnosticsSect
   NetworkReport? _network;
 
   Future<void> _diagnose() async {
+    final l10n = CoreLocalizations.of(context);
     setState(() {
       _diagnosing = true;
       _diagnostics = const [];
@@ -129,6 +132,7 @@ class _ServerDiagnosticsSectionState extends ConsumerState<ServerDiagnosticsSect
         if (mounted) setState(() => _network = report);
       }
       await diagnostics.run(
+        l10n,
         onProgress: (results) {
           if (mounted) setState(() => _diagnostics = results);
         },

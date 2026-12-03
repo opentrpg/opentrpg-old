@@ -8,24 +8,21 @@ import '../../features/campaigns/data/campaigns_repository.dart';
 import '../systems/system_registry.dart';
 import '../theme/contrast.dart';
 import '../theme/tokens.dart';
+import '../../l10n/core_localizations.dart';
 import '../ui/offline_widgets.dart';
 import 'realtime_hub.dart';
 import 'realtime_provider.dart';
 
-/// Strip under the campaign app bar while the realtime connection is not up:
-/// arcane blue "Reconectando… (N s)" while a (re)connection is under way or the next
-/// attempt is scheduled, red "Sin conexión en vivo · datos de hace X ·
-/// Reintentar" otherwise. Invisible when connected.
 class ConnectionBanner extends ConsumerWidget {
   const ConnectionBanner({super.key, required this.campaignId, this.now = DateTime.now});
 
   final String campaignId;
 
-  /// Clock (tests).
   final DateTime Function() now;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = CoreLocalizations.of(context);
     final state = ref.watch(campaignRealtimeProvider(campaignId));
     if (state.status == RealtimeStatus.connected) return const SizedBox.shrink();
 
@@ -33,7 +30,7 @@ class ConnectionBanner extends ConsumerWidget {
       key: const Key('realtime-retry'),
       style: TextButton.styleFrom(foregroundColor: color),
       onPressed: () => ref.read(campaignRealtimeProvider(campaignId).notifier).retryNow(),
-      child: const Text('Reintentar'),
+      child: Text(l10n.connectionBannerRetry),
     );
 
     final retrying =
@@ -49,18 +46,15 @@ class ConnectionBanner extends ConsumerWidget {
           final seconds = next == null
               ? null
               : (next.difference(now()).inMilliseconds / 1000).ceil();
-          final countdown = seconds == null ? '' : ' (${seconds < 0 ? 0 : seconds} s)';
-          return [
-            Expanded(child: Text('Reconectando…$countdown')),
-            if (next != null) retryButton(foreground),
-          ];
+          final text = seconds == null
+              ? l10n.connectionBannerReconnecting
+              : l10n.connectionBannerReconnectingIn(seconds < 0 ? 0 : seconds);
+          return [Expanded(child: Text(text)), if (next != null) retryButton(foreground)];
         },
         ticking: state.nextRetryAt != null,
       );
     }
 
-    // The campaign tree and the extra scope of the game system (D&D 5e: the
-    // party of the DM table, a route of the system).
     final systemScope = ref.watch(campaignSystemUiProvider(campaignId)).staleScope(campaignId);
     DateTime? stale;
     for (final scope in [
@@ -72,7 +66,7 @@ class ConnectionBanner extends ConsumerWidget {
     }
     final since = stale ?? state.lastConnectedAt;
     final age = since == null ? null : describeDataAge(since.toLocal(), now());
-    final text = age == null ? 'Sin conexión en vivo' : 'Sin conexión en vivo · datos de $age';
+    final text = age == null ? l10n.connectionBannerOffline : l10n.connectionBannerOfflineAge(age);
     return _Strip(
       key: const Key('connection-banner-offline'),
       retrying: false,
@@ -82,15 +76,12 @@ class ConnectionBanner extends ConsumerWidget {
   }
 }
 
-/// Coloured strip; rebuilds every second when [ticking] (the countdown).
 class _Strip extends StatefulWidget {
   const _Strip({super.key, required this.retrying, required this.builder, required this.ticking});
 
-  /// Reconnecting (arcane blue) rather than offline (blood).
   final bool retrying;
   final bool ticking;
 
-  /// Content of the strip, given the readable [foreground] colour.
   final List<Widget> Function(BuildContext context, Color foreground) builder;
 
   @override
@@ -131,8 +122,6 @@ class _StripState extends State<_Strip> {
 
   @override
   Widget build(BuildContext context) {
-    // Magic blue while retrying (the gold is reserved), danger when offline; the
-    // text is black or white, whichever reads better.
     final tokens = context.tokens;
     final background = widget.retrying ? tokens.arcane : tokens.blood;
     final foreground = bestOn(background, const [Colors.white, Colors.black]);

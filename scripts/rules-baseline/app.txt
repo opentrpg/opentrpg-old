@@ -35,15 +35,7 @@ comments app/packages/core/lib/core/motion/rest_celebration.dart
 comments app/packages/core/lib/core/motion/shake.dart
 comments app/packages/core/lib/core/motion/vignette.dart
 comments app/packages/core/lib/core/motion/wax_seal.dart
-comments app/packages/core/lib/core/network/connectivity.dart
 comments app/packages/core/lib/core/projector/table_projector.dart
-comments app/packages/core/lib/core/realtime/connection_banner.dart
-comments app/packages/core/lib/core/realtime/connection_diagnostics.dart
-comments app/packages/core/lib/core/realtime/realtime_events.dart
-comments app/packages/core/lib/core/realtime/realtime_hub.dart
-comments app/packages/core/lib/core/realtime/realtime_provider.dart
-comments app/packages/core/lib/core/realtime/realtime_status_icon.dart
-comments app/packages/core/lib/core/realtime/signalr_realtime_hub.dart
 comments app/packages/core/lib/core/router/app_router.dart
 comments app/packages/core/lib/core/systems/game_system_ui.dart
 comments app/packages/core/lib/core/systems/system_registry.dart
@@ -268,8 +260,6 @@ comments app/test/combat_resin_test.dart
 comments app/test/combat_test.dart
 comments app/test/combat_undo_test.dart
 comments app/test/companion_test.dart
-comments app/test/connection_banner_test.dart
-comments app/test/connection_diagnostics_test.dart
 comments app/test/desktop_workspace_test.dart
 comments app/test/detail_tabs_fab_test.dart
 comments app/test/dice/dice_3d_test.dart
@@ -317,7 +307,6 @@ comments app/test/lore_maps_library_test.dart
 comments app/test/map_tree_test.dart
 comments app/test/motion_test.dart
 comments app/test/navigation_bar_scale_test.dart
-comments app/test/network_change_test.dart
 comments app/test/npc_names_test.dart
 comments app/test/offline_test.dart
 comments app/test/origin_choices_test.dart
@@ -353,12 +342,7 @@ length app/packages/core/lib/core/characters/models.dart
 length app/packages/core/lib/core/motion/flames.dart
 length app/packages/core/lib/core/motion/level_up_celebration.dart
 length app/packages/core/lib/core/motion/rest_animations.dart
-length app/packages/core/lib/core/network/connectivity.dart
 length app/packages/core/lib/core/projector/table_projector.dart
-length app/packages/core/lib/core/realtime/connection_diagnostics.dart
-length app/packages/core/lib/core/realtime/realtime_events.dart
-length app/packages/core/lib/core/realtime/realtime_provider.dart
-length app/packages/core/lib/core/realtime/signalr_realtime_hub.dart
 length app/packages/core/lib/core/router/app_router.dart
 length app/packages/core/lib/core/systems/game_system_ui.dart
 length app/packages/core/lib/core/systems/unsupported_system_ui.dart
@@ -443,7 +427,6 @@ length app/test/combat_resin_test.dart
 length app/test/combat_test.dart
 length app/test/combat_undo_test.dart
 length app/test/companion_test.dart
-length app/test/connection_diagnostics_test.dart
 length app/test/dice_test.dart
 length app/test/encounter_test.dart
 length app/test/first_class_choices_test.dart
@@ -466,7 +449,6 @@ length app/test/items_test.dart
 length app/test/level_up_test.dart
 length app/test/lore_maps_library_test.dart
 length app/test/motion_test.dart
-length app/test/network_change_test.dart
 length app/test/offline_test.dart
 length app/test/origin_choices_test.dart
 length app/test/palettes_test.dart

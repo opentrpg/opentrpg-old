@@ -265,4 +265,178 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get apiErrorContentTooLarge => 'El fichero supera el tamaño máximo permitido.';
+
+  @override
+  String get networkKindWifi => 'Wi-Fi';
+
+  @override
+  String get networkKindMobile => 'datos móviles';
+
+  @override
+  String get networkKindEthernet => 'Ethernet';
+
+  @override
+  String get networkKindVpn => 'VPN';
+
+  @override
+  String get networkKindOther => 'otra';
+
+  @override
+  String get networkNone => 'sin red';
+
+  @override
+  String get realtimeTooltipConnected => 'En vivo';
+
+  @override
+  String get realtimeTooltipConnecting => 'Tiempo real: conectando…';
+
+  @override
+  String get realtimeTooltipReconnecting => 'Tiempo real: reconectando…';
+
+  @override
+  String get realtimeTooltipDisconnected => 'Tiempo real: sin conexión con el servidor';
+
+  @override
+  String get realtimeTooltipOffline => 'Tiempo real: sin red';
+
+  @override
+  String get connectionBannerRetry => 'Reintentar';
+
+  @override
+  String get connectionBannerReconnecting => 'Reconectando…';
+
+  @override
+  String connectionBannerReconnectingIn(int seconds) {
+    return 'Reconectando… ($seconds s)';
+  }
+
+  @override
+  String get connectionBannerOffline => 'Sin conexión en vivo';
+
+  @override
+  String connectionBannerOfflineAge(String age) {
+    return 'Sin conexión en vivo · datos de $age';
+  }
+
+  @override
+  String get diagnosticStepHealth => 'API alcanzable';
+
+  @override
+  String get diagnosticStepSession => 'Sesión';
+
+  @override
+  String get diagnosticStepNegotiate => 'Negociación del hub';
+
+  @override
+  String get diagnosticStepHub => 'Conexión en vivo';
+
+  @override
+  String get diagnosticsSkipped => 'Omitido';
+
+  @override
+  String get diagnosticsSignInHint => 'Inicia sesión para probar los pasos 2-4';
+
+  @override
+  String get diagnosticsProxyHint =>
+      'Tu proxy no reenvía Upgrade/Connection: funciona, pero más lento.';
+
+  @override
+  String get diagnosticsTimeout => 'Tiempo de espera agotado';
+
+  @override
+  String get diagnosticsBadCertificate => 'Certificado no válido';
+
+  @override
+  String get diagnosticsCouldNotConnect => 'No se pudo conectar';
+
+  @override
+  String get diagnosticsCauseHealthUnreachable =>
+      'El servidor no es alcanzable: revisa la dirección, la red o la VPN.';
+
+  @override
+  String get diagnosticsCauseHealthNotApi =>
+      'Algo responde, pero no es la API (o está caída): revisa el proxy y que el contenedor esté en marcha.';
+
+  @override
+  String get diagnosticsCauseSessionExpired => 'La sesión caducó: vuelve a iniciar sesión.';
+
+  @override
+  String get diagnosticsCauseSessionInvalid =>
+      'La API responde pero no valida la sesión: mira los registros del servidor.';
+
+  @override
+  String get diagnosticsCauseNegotiateToken =>
+      'El servidor rechaza el token: vuelve a iniciar sesión.';
+
+  @override
+  String get diagnosticsCauseNegotiateRateLimit =>
+      'Demasiadas peticiones: espera un minuto y vuelve a probar.';
+
+  @override
+  String get diagnosticsCauseNegotiateProxy =>
+      'El proxy no reenvía /hubs/: añade esa ruta a la configuración del reverse proxy.';
+
+  @override
+  String get diagnosticsCauseNegotiateOther =>
+      'El hub no responde como se espera: revisa el proxy y los registros del servidor.';
+
+  @override
+  String get diagnosticsCauseHub =>
+      'El hub negocia pero no se puede abrir la conexión: revisa que el proxy reenvíe Upgrade/Connection y no corte las conexiones largas.';
+
+  @override
+  String diagnosticsNetworkLine(String network) {
+    return 'Red actual: $network';
+  }
+
+  @override
+  String diagnosticsResolveFailed(String host, String error) {
+    return '$host → no se pudo resolver ($error)';
+  }
+
+  @override
+  String get diagnosticsNoAddresses => 'sin direcciones';
+
+  @override
+  String diagnosticsResolved(String host, String addresses) {
+    return '$host → $addresses';
+  }
+
+  @override
+  String get diagnosticsPrivateIpHint =>
+      'Con datos móviles el servidor resuelve a una IP privada: fuera de tu red no se alcanza. Revisa el DNS (debe dar la IP pública fuera de casa).';
+
+  @override
+  String diagnosticsNotApi(String response) {
+    return 'No responde la API: $response';
+  }
+
+  @override
+  String diagnosticsSessionValid(String name) {
+    return 'Sesión válida ($name)';
+  }
+
+  @override
+  String diagnosticsInvalidResponse(String reason, String response) {
+    return 'Respuesta no válida ($reason): $response';
+  }
+
+  @override
+  String diagnosticsNotJson(String message) {
+    return 'no es JSON: $message';
+  }
+
+  @override
+  String get diagnosticsEmptyBody => 'cuerpo vacío';
+
+  @override
+  String get diagnosticsNoContentType => 'sin content-type';
+
+  @override
+  String get diagnosticsNoTransports => 'Respuesta sin availableTransports';
+
+  @override
+  String diagnosticsTransports(int status, String names) {
+    return 'HTTP $status · transportes: $names';
+  }
 }

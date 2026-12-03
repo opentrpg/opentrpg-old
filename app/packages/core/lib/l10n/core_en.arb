@@ -103,5 +103,135 @@
   "apiErrorForbiddenShort": "You do not have permission to do that.",
   "apiErrorItemNotFound": "The item, the shop or the character does not exist, or you have no access.",
   "apiErrorContentNotFound": "The content does not exist or you have no access.",
-  "apiErrorContentTooLarge": "The file exceeds the maximum allowed size."
+  "apiErrorContentTooLarge": "The file exceeds the maximum allowed size.",
+  "networkKindWifi": "Wi-Fi",
+  "networkKindMobile": "mobile data",
+  "networkKindEthernet": "Ethernet",
+  "networkKindVpn": "VPN",
+  "networkKindOther": "other",
+  "networkNone": "no network",
+  "realtimeTooltipConnected": "Live",
+  "realtimeTooltipConnecting": "Realtime: connecting…",
+  "realtimeTooltipReconnecting": "Realtime: reconnecting…",
+  "realtimeTooltipDisconnected": "Realtime: no connection to the server",
+  "realtimeTooltipOffline": "Realtime: no network",
+  "connectionBannerRetry": "Retry",
+  "connectionBannerReconnecting": "Reconnecting…",
+  "connectionBannerReconnectingIn": "Reconnecting… ({seconds} s)",
+  "@connectionBannerReconnectingIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "connectionBannerOffline": "No live connection",
+  "connectionBannerOfflineAge": "No live connection · data from {age}",
+  "@connectionBannerOfflineAge": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticStepHealth": "API reachable",
+  "diagnosticStepSession": "Session",
+  "diagnosticStepNegotiate": "Hub negotiation",
+  "diagnosticStepHub": "Live connection",
+  "diagnosticsSkipped": "Skipped",
+  "diagnosticsSignInHint": "Sign in to run steps 2-4",
+  "diagnosticsProxyHint": "Your proxy does not forward Upgrade/Connection: it works, but slower.",
+  "diagnosticsTimeout": "Timed out",
+  "diagnosticsBadCertificate": "Invalid certificate",
+  "diagnosticsCouldNotConnect": "Could not connect",
+  "diagnosticsCauseHealthUnreachable": "The server is not reachable: check the address, the network or the VPN.",
+  "diagnosticsCauseHealthNotApi": "Something answers, but it is not the API (or it is down): check the proxy and that the container is running.",
+  "diagnosticsCauseSessionExpired": "The session expired: sign in again.",
+  "diagnosticsCauseSessionInvalid": "The API answers but does not validate the session: check the server logs.",
+  "diagnosticsCauseNegotiateToken": "The server rejects the token: sign in again.",
+  "diagnosticsCauseNegotiateRateLimit": "Too many requests: wait a minute and try again.",
+  "diagnosticsCauseNegotiateProxy": "The proxy does not forward /hubs/: add that route to the reverse proxy configuration.",
+  "diagnosticsCauseNegotiateOther": "The hub does not answer as expected: check the proxy and the server logs.",
+  "diagnosticsCauseHub": "The hub negotiates but the connection cannot be opened: check that the proxy forwards Upgrade/Connection and does not cut long connections.",
+  "diagnosticsNetworkLine": "Current network: {network}",
+  "@diagnosticsNetworkLine": {
+    "placeholders": {
+      "network": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsResolveFailed": "{host} → could not resolve ({error})",
+  "@diagnosticsResolveFailed": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsNoAddresses": "no addresses",
+  "diagnosticsResolved": "{host} → {addresses}",
+  "@diagnosticsResolved": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "addresses": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsPrivateIpHint": "On mobile data the server resolves to a private IP: it cannot be reached outside your network. Check the DNS (it must give the public IP away from home).",
+  "diagnosticsNotApi": "The API does not answer: {response}",
+  "@diagnosticsNotApi": {
+    "placeholders": {
+      "response": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsSessionValid": "Valid session ({name})",
+  "@diagnosticsSessionValid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsInvalidResponse": "Invalid response ({reason}): {response}",
+  "@diagnosticsInvalidResponse": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "response": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsNotJson": "not JSON: {message}",
+  "@diagnosticsNotJson": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsEmptyBody": "empty body",
+  "diagnosticsNoContentType": "no content-type",
+  "diagnosticsNoTransports": "Response without availableTransports",
+  "diagnosticsTransports": "HTTP {status} · transports: {names}",
+  "@diagnosticsTransports": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

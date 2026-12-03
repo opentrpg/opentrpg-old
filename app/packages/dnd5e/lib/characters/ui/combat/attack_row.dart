@@ -17,6 +17,7 @@ import 'attack_mode_switch.dart';
 import 'attack_warnings.dart';
 import 'combat_rows.dart';
 import 'combat_support.dart';
+import 'trigger_chips.dart';
 import '../../../dice/d20_rolls.dart';
 
 class AttackRow extends StatefulWidget {
@@ -26,12 +27,14 @@ class AttackRow extends StatefulWidget {
     required this.attack,
     this.onDetail,
     this.onSwitchMode,
+    this.triggers = const [],
   });
 
   final int index;
   final CombatAttack attack;
   final VoidCallback? onDetail;
   final VoidCallback? onSwitchMode;
+  final List<SheetTrigger> triggers;
 
   @override
   State<AttackRow> createState() => _AttackRowState();
@@ -137,6 +140,12 @@ class _AttackRowState extends State<AttackRow> {
             style: small,
           ),
         AttackWarnings(index: widget.index, warnings: a.warnings),
+        TriggerChips(
+          triggers: widget.triggers,
+          keyPrefix: 'attack-${widget.index}',
+          name: name,
+          damage: a.damage,
+        ),
       ],
       actions: [
         if (a.hasModes) AttackModeChip(attack: a, onPressed: widget.onSwitchMode),

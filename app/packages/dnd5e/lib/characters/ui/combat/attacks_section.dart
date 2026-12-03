@@ -19,6 +19,10 @@ class AttacksSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l5e;
     final attacks = character.combat.attacks;
+    final triggers = [
+      for (final t in character.sheet.triggers)
+        if (t.onAttacks) t,
+    ];
     if (attacks.isEmpty) return const SizedBox.shrink();
     return CombatGroup(
       key: const Key('combat-attacks'),
@@ -29,6 +33,7 @@ class AttacksSection extends ConsumerWidget {
             key: Key('attack-$i'),
             index: i,
             attack: attacks[i],
+            triggers: triggers,
             onDetail: attacks[i].itemId == null
                 ? null
                 : () => openCombatItemDetail(context, ref, character.id, attacks[i].itemId!),

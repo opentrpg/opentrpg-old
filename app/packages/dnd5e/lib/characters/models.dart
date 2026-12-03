@@ -20,6 +20,7 @@ export 'models/panel_run_result.dart';
 export 'models/sheet_enums.dart';
 export 'models/sheet_patch.dart';
 export 'models/sheet_stats.dart';
+export 'models/sheet_triggers.dart';
 export 'models/spell_preparation.dart';
 export 'models/spellcasting.dart';
 

@@ -6310,5 +6310,31 @@
         "type": "String"
       }
     }
+  },
+  "triggerRollAgain": "Roll dice again",
+  "triggerRollExtra": "Roll extra",
+  "triggerRollAgainLabel": "{name}: damage dice again",
+  "@triggerRollAgainLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "triggerRollExtraLabel": "{name}: extra damage",
+  "@triggerRollExtraLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "triggerSource": "From {source}",
+  "@triggerSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -13,6 +13,7 @@ import 'spell_row.dart';
 import 'spell_row_casting.dart';
 import 'spell_row_data.dart';
 import 'spells_section.dart';
+import 'trigger_chips.dart';
 
 mixin SpellRowFacts on ConsumerState<SpellRow>, SpellRowData, SpellRowCasting {
   String attackLabel(Dnd5eLocalizations l) => switch (spellDetail.attackType) {
@@ -20,6 +21,16 @@ mixin SpellRowFacts on ConsumerState<SpellRow>, SpellRowData, SpellRowCasting {
     'melee' => l.spellsAttackMelee,
     _ => l.spellsAttack,
   };
+
+  Widget saveTriggers(String? damage) => TriggerChips(
+    triggers: [
+      for (final t in widget.character.sheet.triggers)
+        if (t.onSpellSaves) t,
+    ],
+    keyPrefix: 'spell-$spellIndex',
+    name: spellDetail.name,
+    damage: damage,
+  );
 
   String? get damageTypeText {
     final type = spellDetail.damageType;

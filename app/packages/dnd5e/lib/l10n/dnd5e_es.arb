@@ -1945,5 +1945,10 @@
   "linkedChoiceSame": "{value}, tomado de «{source}»",
   "linkedChoiceSamePending": "Toma el valor elegido en «{source}».",
   "linkedChoiceWithin": "Solo las opciones bajo tu respuesta en «{source}».",
-  "linkedChoiceWithinPending": "Elige primero «{source}»."
+  "linkedChoiceWithinPending": "Elige primero «{source}».",
+  "triggerRollAgain": "Tirar dados otra vez",
+  "triggerRollExtra": "Tirar extra",
+  "triggerRollAgainLabel": "{name}: dados de daño otra vez",
+  "triggerRollExtraLabel": "{name}: daño extra",
+  "triggerSource": "De {source}"
 }

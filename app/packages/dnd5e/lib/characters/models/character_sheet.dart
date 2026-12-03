@@ -3,6 +3,7 @@ import 'package:opentrpg_core/core/ui/breakdown.dart';
 import '../../catalog/data/beast_json.dart' show beastSpeedMap, beastSpeedTags;
 import 'json_support.dart';
 import 'sheet_stats.dart';
+import 'sheet_triggers.dart';
 import 'spellcasting.dart';
 
 class BreathWeapon {
@@ -67,6 +68,10 @@ class CharacterSheet {
     this.deathSaveFailuresSource,
     this.recoversAllHitDice = false,
     this.hitDiceRecoverySource,
+    this.senses = const {},
+    this.attacksPerAction = 1,
+    this.attacksPerActionSource,
+    this.triggers = const [],
   });
   factory CharacterSheet.fromJson(Map<String, dynamic> json) {
     final abilities = jsonMap(json['abilities']) ?? const {};
@@ -119,6 +124,10 @@ class CharacterSheet {
       deathSaveFailuresSource: jsonStrOrNull(json['deathSaveFailuresSource']),
       recoversAllHitDice: json['recoversAllHitDice'] == true,
       hitDiceRecoverySource: jsonStrOrNull(json['hitDiceRecoverySource']),
+      senses: sheetSenses(json['senses']),
+      attacksPerAction: jsonInt(json['attacksPerAction']) ?? 1,
+      attacksPerActionSource: jsonStrOrNull(json['attacksPerActionSource']),
+      triggers: jsonObjects(json['triggers'], SheetTrigger.fromJson),
     );
   }
   final Map<String, AbilityScore> abilities;
@@ -153,6 +162,10 @@ class CharacterSheet {
   final String? deathSaveFailuresSource;
   final bool recoversAllHitDice;
   final String? hitDiceRecoverySource;
+  final Map<String, SheetSense> senses;
+  final int attacksPerAction;
+  final String? attacksPerActionSource;
+  final List<SheetTrigger> triggers;
   int abilityMax(String key) => abilityMaxScores[key] ?? 20;
   ValueBreakdown? breakdown(String key) => breakdowns[key];
   AbilityScore ability(String key) => abilities[key] ?? const AbilityScore(score: 10, modifier: 0);

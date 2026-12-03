@@ -11775,6 +11775,36 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Choose «{source}» first.'**
   String linkedChoiceWithinPending(String source);
+
+  /// No description provided for @triggerRollAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll dice again'**
+  String get triggerRollAgain;
+
+  /// No description provided for @triggerRollExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll extra'**
+  String get triggerRollExtra;
+
+  /// No description provided for @triggerRollAgainLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: damage dice again'**
+  String triggerRollAgainLabel(String name);
+
+  /// No description provided for @triggerRollExtraLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: extra damage'**
+  String triggerRollExtraLabel(String name);
+
+  /// No description provided for @triggerSource.
+  ///
+  /// In en, this message translates to:
+  /// **'From {source}'**
+  String triggerSource(String source);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

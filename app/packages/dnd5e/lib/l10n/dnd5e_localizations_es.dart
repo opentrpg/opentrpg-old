@@ -7367,4 +7367,25 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String linkedChoiceWithinPending(String source) {
     return 'Elige primero «$source».';
   }
+
+  @override
+  String get triggerRollAgain => 'Tirar dados otra vez';
+
+  @override
+  String get triggerRollExtra => 'Tirar extra';
+
+  @override
+  String triggerRollAgainLabel(String name) {
+    return '$name: dados de daño otra vez';
+  }
+
+  @override
+  String triggerRollExtraLabel(String name) {
+    return '$name: daño extra';
+  }
+
+  @override
+  String triggerSource(String source) {
+    return 'De $source';
+  }
 }

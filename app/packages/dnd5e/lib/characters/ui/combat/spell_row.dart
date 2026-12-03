@@ -118,6 +118,7 @@ class _SpellRowState extends ConsumerState<SpellRow>
             title: d.name,
             textKey: Key('spell-summary-$spellIndex'),
           ),
+        if (rolls && d.dcAbility != null) saveTriggers(damage),
         if (d.level > 0 && withHitPoints && levels.isNotEmpty && widget.castable)
           Text(
             l.spellsHitPointCost(castLevelNow, hitPointCastCost(castingInfo!, castLevelNow)),

@@ -1,12 +1,17 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_dnd5e/characters/domain/class_theme.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/character_fakes.dart';
 
 void main() {
+  final l = lookupDnd5eLocalizations(const Locale('en'));
+
   group('classThemeOf', () {
     const expected = {
       'barbarian': ('Bárbaro', Color(0xFFA6341B), AppIcons.barbarian),
@@ -23,7 +28,7 @@ void main() {
       'wizard': ('Mago', Color(0xFF3A5CA8), AppIcons.wizard),
     };
 
-    test('las 12 clases del SRD tienen nombre, acento e icono', () {
+    test('the 12 SRD classes have a name, an accent and an icon', () {
       expect(classThemes.keys.toSet(), expected.keys.toSet());
       for (final MapEntry(key: index, value: (label, accent, icon)) in expected.entries) {
         final theme = classThemeOf(index);
@@ -35,7 +40,7 @@ void main() {
       }
     });
 
-    test('la variante oscura es el acento aclarado un 20 %', () {
+    test('the dark variant is the accent lightened by 20 %', () {
       for (final theme in classThemes.values) {
         expect(theme.accentDark, lightenAccent(theme.accentLight), reason: theme.index);
         expect(theme.accent(Brightness.dark), theme.accentDark);
@@ -47,7 +52,7 @@ void main() {
       }
     });
 
-    test('ningún acento de clase baja de 3:1 sobre las tarjetas en ningún set ni brillo', () {
+    test('no class accent drops below 3:1 on the cards in any set or brightness', () {
       for (final palette in AppPalette.values) {
         for (final brightness in Brightness.values) {
           final tokens = brightness == Brightness.dark ? palette.dark : palette.light;
@@ -57,7 +62,7 @@ void main() {
               expect(
                 contrastRatio(accent, surface),
                 greaterThanOrEqualTo(classAccentMinContrast),
-                reason: '${theme.index} en ${palette.name} ${brightness.name}',
+                reason: '${theme.index} in ${palette.name} ${brightness.name}',
               );
             }
           }
@@ -65,9 +70,7 @@ void main() {
       }
     });
 
-    test('el acento conserva el tono de la clase cuando ya se lee', () {
-      // The cleric gold reads on the Nebulosa night but not on its lavender
-      // cards, where it darkens towards the text colour.
+    test('the accent keeps the hue of the class when it is already readable', () {
       final cleric = classThemeOf('cleric');
       expect(cleric.accentOn(AppPalette.ember.dark, Brightness.dark), cleric.accentDark);
       final light = cleric.accentOn(AppPalette.ember.light, Brightness.light);
@@ -75,18 +78,18 @@ void main() {
       expect(light.computeLuminance(), lessThan(cleric.accentLight.computeLuminance()));
     });
 
-    test('una clase desconocida o ninguna usa "aventurero" con d20 y la resina', () {
+    test('an unknown class or none uses the adventurer with the d20 and the resin', () {
       for (final index in ['artificer', '', null]) {
         final theme = classThemeOf(index);
         expect(theme.index, 'aventurero');
-        expect(theme.labelEs, 'Aventurero');
+        expect(theme.labelOf(l), 'Adventurer');
         expect(theme.icon, AppIcons.d20);
         expect(theme.accentLight, AppTokens.light.ember);
         expect(theme.accentDark, AppTokens.dark.ember);
       }
     });
 
-    test('la clase principal es la de más nivel (la primera si empatan)', () {
+    test('the main class is the highest level one (the first on a tie)', () {
       CharacterDetail withClasses(List<Map<String, dynamic>> classes) =>
           CharacterDetail.fromJson(makeCharacterJson(classes: classes));
       expect(
@@ -128,12 +131,11 @@ void main() {
           ),
         ),
       );
-      // The theme change from the previous pump animates.
       await tester.pumpAndSettle();
       return inner;
     }
 
-    testWidgets('cambia el primary por el acento de la clase en claro y oscuro', (tester) async {
+    testWidgets('the primary color becomes the class accent in light and dark', (tester) async {
       final light = await themeInside(tester, Brightness.light, 'druid');
       expect(
         light.colorScheme.primary,
@@ -148,14 +150,13 @@ void main() {
       );
 
       final paladin = await themeInside(tester, Brightness.dark, 'paladin');
-      // Light gold accent: dark text on top.
       expect(paladin.colorScheme.onPrimary, Colors.black);
 
       final none = await themeInside(tester, Brightness.light, null);
       expect(none.colorScheme.primary, AppTokens.light.ember);
     });
 
-    testWidgets('sin colores de clase usa el acento de la paleta', (tester) async {
+    testWidgets('without class colors it uses the accent of the palette', (tester) async {
       late ThemeData inner;
       late Color accent;
       await tester.pumpWidget(
@@ -181,7 +182,7 @@ void main() {
       expect(accent, AppPalette.graphite.dark.ember);
     });
 
-    testWidgets('no toca el resto del esquema', (tester) async {
+    testWidgets('it leaves the rest of the scheme alone', (tester) async {
       final base = ThemeData(brightness: Brightness.light).colorScheme;
       final inner = await themeInside(tester, Brightness.light, 'wizard');
       expect(inner.colorScheme.secondary, base.secondary);

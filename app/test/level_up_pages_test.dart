@@ -69,11 +69,11 @@ void main() {
       expect(find.text('Roll 1d10 and write the result'), findsOneWidget);
 
       await levelUpNext(tester);
-      expect(levelUpError('Escribe el resultado del dado (1-10)'), findsOneWidget);
+      expect(levelUpError('Enter the die result (1-10)'), findsOneWidget);
 
       await levelUpWriteHp(tester, '11');
       await levelUpNext(tester);
-      expect(levelUpError('Escribe el resultado del dado (1-10)'), findsOneWidget);
+      expect(levelUpError('Enter the die result (1-10)'), findsOneWidget);
       expect(find.byKey(const Key('levelup-hp')), findsOneWidget);
 
       await levelUpWriteHp(tester, '0');

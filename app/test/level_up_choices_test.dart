@@ -14,7 +14,7 @@ void main() {
 
       expect(find.byKey(const Key('levelup-dot-choice-maneuvers')), findsNothing);
       await levelUpNext(tester);
-      expect(levelUpError('Elige 1 opción'), findsOneWidget);
+      expect(levelUpError('Choose 1 option'), findsOneWidget);
 
       await levelUpTapKey(tester, 'levelup-option-subclass-champion');
       expect(find.byKey(const Key('levelup-dot-choice-maneuvers')), findsNothing);
@@ -29,7 +29,7 @@ void main() {
       await levelUpTapKey(tester, 'levelup-option-maneuvers-parry');
       expect(find.text('2 of 3'), findsOneWidget);
       await levelUpNext(tester);
-      expect(levelUpError('Elige 3 opciones'), findsOneWidget);
+      expect(levelUpError('Choose 3 options'), findsOneWidget);
       expect(find.byKey(const Key('levelup-choice-maneuvers')), findsOneWidget);
 
       await levelUpTapKey(tester, 'levelup-option-maneuvers-rally');

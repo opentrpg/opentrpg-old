@@ -107,7 +107,7 @@ class LevelUpFeatPanelState extends State<LevelUpFeatPanel> {
                 ChoiceChip(
                   key: Key('levelup-feat-ability-$ability'),
                   label: ArrowText(
-                    '${abilityAbbreviation(ability)} ${state.naturalScore(ability)} → '
+                    '${abilityAbbreviation(l, ability)} ${state.naturalScore(ability)} → '
                     '${state.naturalScore(ability) + increase.amount}',
                   ),
                   selected: selection.featAbility == ability,
@@ -134,7 +134,7 @@ class LevelUpFeatPanelState extends State<LevelUpFeatPanel> {
               for (final ability in remove.from.isEmpty ? abilityKeys : remove.from)
                 FilterChip(
                   key: Key('levelup-removed-save-$ability'),
-                  label: Text(abilityAbbreviation(ability)),
+                  label: Text(abilityAbbreviation(l, ability)),
                   selected: selection.removedSavingThrows.contains(ability),
                   onSelected: (_) => controller.toggleRemovedSave(choice, ability),
                 ),

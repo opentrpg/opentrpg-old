@@ -48,7 +48,7 @@ class CompanionPickerPage extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                 child: Text(
-                  l.companionBeastsOf(feature.filterText),
+                  l.companionBeastsOf(feature.filterTextOf(l)),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
@@ -61,7 +61,7 @@ class CompanionPickerPage extends ConsumerWidget {
                     title: Text(b.name),
                     subtitle: Text(
                       [
-                        companionSizeLabels[b.size] ?? b.size,
+                        companionSizeLabel(l, b.size),
                         l.companionCr(b.challengeRatingText),
                         l.companionAc(b.armorClass),
                         l.companionHp(b.hitPoints),
@@ -111,7 +111,7 @@ class CompanionPickerPage extends ConsumerWidget {
               subtitle: Text(
                 [
                   if (k.type.isNotEmpty) k.type,
-                  if (k.size.isNotEmpty) companionSizeLabels[k.size] ?? k.size,
+                  if (k.size.isNotEmpty) companionSizeLabel(l, k.size),
                   l.companionCr(k.challengeRatingText),
                 ].join(' · '),
               ),

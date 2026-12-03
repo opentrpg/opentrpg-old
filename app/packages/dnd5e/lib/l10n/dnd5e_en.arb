@@ -5540,5 +5540,685 @@
   "spellCategoryBuff": "Support",
   "spellCategoryDefense": "Defense",
   "spellCategoryUtility": "Utility",
-  "spellCategorySummoning": "Summoning"
+  "spellCategorySummoning": "Summoning",
+  "characterActivityRage": "Rage",
+  "characterActivityLayOnHands": "Lay on Hands",
+  "characterActivityArcaneRecovery": "Arcane Recovery",
+  "characterActivityNaturalRecovery": "Natural Recovery",
+  "characterActivityResourceLeft": "{left} of {max} left",
+  "@characterActivityResourceLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "characterActivityLayOnHandsSelf": "{amount} HP",
+  "@characterActivityLayOnHandsSelf": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "characterActivityLayOnHandsOther": "{amount} HP to another",
+  "@characterActivityLayOnHandsOther": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "characterActivityDivineSmite": "Divine Smite",
+  "characterActivitySmiteDetail": "Level {level} slot: +{dice} radiant",
+  "@characterActivitySmiteDetail": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "characterActivityCastRitual": "As a ritual",
+  "characterActivityCastSlot": "Spell with a level {level} slot",
+  "@characterActivityCastSlot": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "characterActivityCast": "Spell",
+  "combatMathNatural20": "Natural 20! You regain 1 HP.",
+  "combatMathNatural1Dead": "Natural 1: two failures. You have died.",
+  "combatMathNatural1": "Natural 1: two failures.",
+  "combatMathSuccessStable": "Success ({natural}): you stabilize.",
+  "@combatMathSuccessStable": {
+    "placeholders": {
+      "natural": {
+        "type": "int"
+      }
+    }
+  },
+  "combatMathSuccess": "Success ({natural}).",
+  "@combatMathSuccess": {
+    "placeholders": {
+      "natural": {
+        "type": "int"
+      }
+    }
+  },
+  "combatMathFailureDead": "Failure ({natural}). You have died.",
+  "@combatMathFailureDead": {
+    "placeholders": {
+      "natural": {
+        "type": "int"
+      }
+    }
+  },
+  "combatMathFailure": "Failure ({natural}).",
+  "@combatMathFailure": {
+    "placeholders": {
+      "natural": {
+        "type": "int"
+      }
+    }
+  },
+  "companionModelsSizeTiny": "Tiny",
+  "companionModelsSizeSmall": "Small",
+  "companionModelsSizeMedium": "Medium",
+  "companionModelsSizeLarge": "Large",
+  "companionModelsSizeHuge": "Huge",
+  "companionModelsSizeGargantuan": "Gargantuan",
+  "companionModelsFilterRating": "CR {rating} or less",
+  "@companionModelsFilterRating": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "companionModelsFilterSize": "size {sizes}",
+  "@companionModelsFilterSize": {
+    "placeholders": {
+      "sizes": {
+        "type": "String"
+      }
+    }
+  },
+  "companionModelsFilterOr": " or ",
+  "characterFormatAbilityAbbrStr": "Str",
+  "characterFormatAbilityAbbrDex": "Dex",
+  "characterFormatAbilityAbbrCon": "Con",
+  "characterFormatAbilityAbbrInt": "Int",
+  "characterFormatAbilityAbbrWis": "Wis",
+  "characterFormatAbilityAbbrCha": "Cha",
+  "characterFormatSkillAcrobatics": "Acrobatics",
+  "characterFormatSkillAnimalHandling": "Animal Handling",
+  "characterFormatSkillArcana": "Arcana",
+  "characterFormatSkillAthletics": "Athletics",
+  "characterFormatSkillDeception": "Deception",
+  "characterFormatSkillHistory": "History",
+  "characterFormatSkillInsight": "Insight",
+  "characterFormatSkillIntimidation": "Intimidation",
+  "characterFormatSkillInvestigation": "Investigation",
+  "characterFormatSkillMedicine": "Medicine",
+  "characterFormatSkillNature": "Nature",
+  "characterFormatSkillPerception": "Perception",
+  "characterFormatSkillPerformance": "Performance",
+  "characterFormatSkillPersuasion": "Persuasion",
+  "characterFormatSkillReligion": "Religion",
+  "characterFormatSkillSleightOfHand": "Sleight of Hand",
+  "characterFormatSkillStealth": "Stealth",
+  "characterFormatSkillSurvival": "Survival",
+  "characterFormatAlignmentLawfulGood": "Lawful good",
+  "characterFormatAlignmentNeutralGood": "Neutral good",
+  "characterFormatAlignmentChaoticGood": "Chaotic good",
+  "characterFormatAlignmentLawfulNeutral": "Lawful neutral",
+  "characterFormatAlignmentNeutral": "Neutral",
+  "characterFormatAlignmentChaoticNeutral": "Chaotic neutral",
+  "characterFormatAlignmentLawfulEvil": "Lawful evil",
+  "characterFormatAlignmentNeutralEvil": "Neutral evil",
+  "characterFormatAlignmentChaoticEvil": "Chaotic evil",
+  "characterFormatIdealLawful": "Lawful",
+  "characterFormatIdealChaotic": "Chaotic",
+  "characterFormatIdealGood": "Good",
+  "characterFormatIdealEvil": "Evil",
+  "characterFormatIdealAny": "Any",
+  "characterFormatOverrideHitPointsMax": "Maximum hit points",
+  "characterFormatOverrideArmorClass": "Armor class",
+  "characterFormatOverrideSpeed": "Speed",
+  "characterFormatOverrideInitiative": "Initiative",
+  "characterFormatOverrideProficiencyBonus": "Proficiency bonus",
+  "characterFormatOverridePassivePerception": "Passive perception",
+  "characterFormatOverrideSpellSaveDc": "Spell save DC",
+  "characterFormatOverrideSpellAttackBonus": "Spell attack",
+  "characterFormatOverrideAbilityScore": "{ability} score",
+  "@characterFormatOverrideAbilityScore": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "characterFormatOverrideSave": "{ability} saving throw",
+  "@characterFormatOverrideSave": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "characterFormatOverrideSkill": "Skill: {skill}",
+  "@characterFormatOverrideSkill": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "characterFormatOverrideSpellcastingAbility": "Spellcasting ability ({className})",
+  "@characterFormatOverrideSpellcastingAbility": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      }
+    }
+  },
+  "characterFormatRitualActive": "Ritual active: {spell}",
+  "@characterFormatRitualActive": {
+    "placeholders": {
+      "spell": {
+        "type": "String"
+      }
+    }
+  },
+  "characterFormatSpeedSwim": "Swim",
+  "characterFormatSpeedClimb": "Climb",
+  "characterFormatSpeedFly": "Fly",
+  "characterFormatProficiencyLightArmor": "Light armor",
+  "characterFormatProficiencyMediumArmor": "Medium armor",
+  "characterFormatProficiencyHeavyArmor": "Heavy armor",
+  "characterFormatProficiencyAllArmor": "All armor",
+  "characterFormatProficiencyShields": "Shields",
+  "characterFormatProficiencyExoticArmor": "Exotic armor",
+  "characterFormatProficiencySimpleWeapons": "Simple weapons",
+  "characterFormatProficiencyMartialWeapons": "Martial weapons",
+  "characterFormatProficiencyExoticWeapons": "Exotic weapons",
+  "characterFormatProficiencySimpleFirearms": "Simple firearms",
+  "characterFormatProficiencyMartialFirearms": "Martial firearms",
+  "characterFormatProficiencyExoticFirearms": "Exotic firearms",
+  "characterFormatProficiencyBombs": "Bombs",
+  "characterHeaderNoClass": "No class",
+  "characterHeaderNoRace": "No race",
+  "characterHeaderLevel": "Level {level}",
+  "@characterHeaderLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "characterHeaderMissingTooltip": "Missing from the catalog: {missing}. The sheet keeps its data.",
+  "@characterHeaderMissingTooltip": {
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "characterHeaderMissingBadge": "Content unavailable",
+  "characterHeaderBackground": "Background",
+  "characterHeaderAlignment": "Alignment",
+  "classThemeAdventurer": "Adventurer",
+  "heightWeightRoll": "Roll",
+  "heightWeightRaceTable": "Race table: {table}",
+  "@heightWeightRaceTable": {
+    "placeholders": {
+      "table": {
+        "type": "String"
+      }
+    }
+  },
+  "heightWeightNoTable": "This race has no height and weight table; type them by hand.",
+  "heightWeightTableRow": "base {height} + {heightDice}; {weight} lb × {weightDice}",
+  "@heightWeightTableRow": {
+    "placeholders": {
+      "height": {
+        "type": "String"
+      },
+      "heightDice": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "int"
+      },
+      "weightDice": {
+        "type": "String"
+      }
+    }
+  },
+  "heightWeightRollSummary": "Height {heightDice} = {heightRoll} → {height} · Weight {weightDice} = {weightRoll} → {weight} lb",
+  "@heightWeightRollSummary": {
+    "placeholders": {
+      "heightDice": {
+        "type": "String"
+      },
+      "heightRoll": {
+        "type": "int"
+      },
+      "height": {
+        "type": "String"
+      },
+      "weightDice": {
+        "type": "String"
+      },
+      "weightRoll": {
+        "type": "int"
+      },
+      "weight": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpControllerEnterValues": "{count, plural, =1{Enter 1 value} other{Enter {count} values}}",
+  "@levelUpControllerEnterValues": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpControllerChooseOptions": "{count, plural, =1{Choose 1 option} other{Choose {count} options}}",
+  "@levelUpControllerChooseOptions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpControllerNotEligible": "{name}: {reason}",
+  "@levelUpControllerNotEligible": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpControllerRequirementsFallback": "you do not meet the requirements",
+  "levelUpControllerDependsOnOther": "{name}: depends on another choice of this level",
+  "@levelUpControllerDependsOnOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpControllerTheirMaximum": "their maximum",
+  "levelUpControllerSpreadPoints": "Spread {points} points (none can go above {cap})",
+  "@levelUpControllerSpreadPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpControllerChooseFeat": "Choose a feat",
+  "levelUpControllerChooseAbility": "Choose the ability that {name} raises",
+  "@levelUpControllerChooseAbility": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpControllerCannotRaise": "{name} cannot raise {ability} above {max}",
+  "@levelUpControllerCannotRaise": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ability": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpControllerChooseSaves": "{count, plural, =1{Choose the saving throw you lose with {name}} other{Choose the {count} saving throws you lose with {name}}}",
+  "@levelUpControllerChooseSaves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpControllerLoadingPlan": "Loading the level up plan…",
+  "levelUpControllerCannotLevelClass": "You cannot level up in this class.",
+  "levelUpControllerEnterDie": "Enter the die result (1-{die})",
+  "@levelUpControllerEnterDie": {
+    "placeholders": {
+      "die": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpControllerNoGrantedLevel": "You have no level granted by the DM.",
+  "characterModelsHpModeAverage": "Average",
+  "characterModelsHpModeManual": "Manual",
+  "characterModelsProficiencyTypeSkill": "Skill",
+  "characterModelsProficiencyTypeSavingThrow": "Saving throw",
+  "characterModelsProficiencyTypeArmor": "Armor",
+  "characterModelsProficiencyTypeWeapon": "Weapon",
+  "characterModelsProficiencyTypeTool": "Tool",
+  "characterModelsProficiencyTypeLanguage": "Language",
+  "characterModelsProficiencySourceClass": "Class",
+  "characterModelsProficiencySourceRace": "Race",
+  "characterModelsProficiencySourceBackground": "Background",
+  "characterModelsProficiencySourceManual": "Manual",
+  "characterModelsRechargeShortRest": "Short rest",
+  "characterModelsRechargeLongRest": "Long rest",
+  "characterModelsRechargeDawn": "Dawn",
+  "characterModelsRechargeManual": "Manual",
+  "characterModelsRechargeInitiative": "On rolling initiative",
+  "characterModelsPreparationCreation": "First preparation",
+  "characterModelsPreparationLongRest": "After the long rest",
+  "characterModelsPreparationLevelUp": "New level",
+  "characterModelsMissingClass": "class or subclass",
+  "characterModelsMissingRace": "race",
+  "characterModelsMissingSpells": "spells",
+  "characterModelsMissingBackground": "background",
+  "characterModelsMissingContent": "content",
+  "characterModelsInvalidPackDisabled": "This content belongs to a content pack that is disabled in the campaign.",
+  "characterModelsInvalidRequirements": "You no longer meet its requirements.",
+  "payloadFormatName": "Name",
+  "payloadFormatRace": "Race",
+  "payloadFormatSubrace": "Subrace",
+  "payloadFormatBackground": "Background",
+  "payloadFormatAlignment": "Alignment",
+  "payloadFormatApplyRacialBonuses": "Apply racial bonuses",
+  "payloadFormatHpMode": "Hit point mode",
+  "payloadFormatBaseAbilities": "Base scores",
+  "payloadFormatClasses": "Classes",
+  "payloadFormatProficiencies": "Proficiencies",
+  "payloadFormatSpells": "Spells",
+  "payloadFormatOverrides": "Modified values",
+  "payloadFormatNotes": "Notes",
+  "payloadFormatBackstory": "Background (story)",
+  "payloadFormatPersonalityTraits": "Personality traits",
+  "payloadFormatIdeals": "Ideal",
+  "payloadFormatBonds": "Bond",
+  "payloadFormatFlaws": "Flaw",
+  "payloadFormatBackgroundDetail": "Background detail",
+  "payloadFormatHeight": "Height (inches)",
+  "payloadFormatWeight": "Weight (pounds)",
+  "payloadFormatMoney": "Money",
+  "payloadFormatNoneFeminine": "None",
+  "payloadFormatNoneMasculine": "None",
+  "payloadFormatYes": "Yes",
+  "payloadFormatNo": "No",
+  "payloadFormatExpertise": "{name} (expertise)",
+  "@payloadFormatExpertise": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payloadFormatPrepared": "{name} (prepared)",
+  "@payloadFormatPrepared": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeDetailsRetrain": "Improvement or feat",
+  "changeDetailsBeast": "Beast",
+  "changeDetailsName": "Name",
+  "changeDetailsItemFallback": "item",
+  "changeDetailsItemName": "Item",
+  "changeDetailsCatalogItem": "Catalog item",
+  "changeDetailsCategory": "Category",
+  "changeDetailsDamage": "Damage",
+  "changeDetailsArmorClass": "AC",
+  "changeDetailsProperties": "Properties",
+  "changeDetailsAttackBonus": "Attack bonus",
+  "changeDetailsDamageBonus": "Damage bonus",
+  "changeDetailsAttunement": "Attunement",
+  "changeDetailsRequiresAttunement": "Requires attunement",
+  "changeDetailsWeight": "Weight",
+  "changeDetailsCatalogPrice": "Catalog price",
+  "changeDetailsDescription": "Description",
+  "changeDetailsEffects": "Effects",
+  "changeDetailsEnhancements": "{item} upgrades",
+  "@changeDetailsEnhancements": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardControllerMethodPointBuy": "Point buy",
+  "wizardControllerMethodArray": "Standard array",
+  "wizardControllerMethodRolled": "Rolled (4d6, drop the lowest)",
+  "wizardControllerMethodManual": "Manual",
+  "wizardControllerMethodPointBuyShort": "Points",
+  "wizardControllerMethodArrayShort": "Array",
+  "wizardControllerMethodRolledShort": "Rolled",
+  "wizardControllerHelpPointBuy": "Point buy: spend {budget} points; each score goes from 8 to 15.",
+  "@wizardControllerHelpPointBuy": {
+    "placeholders": {
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerHelpArray": "Standard array: the same six values, one per ability.",
+  "wizardControllerHelpRolled": "Rolled (4d6, drop the lowest): each score comes from the dice.",
+  "wizardControllerHelpManual": "Manual: type each score, from 1 to 20.",
+  "wizardControllerKindTraits": "Personality traits",
+  "wizardControllerKindIdeal": "Ideal",
+  "wizardControllerKindBond": "Bond",
+  "wizardControllerKindFlaw": "Flaw",
+  "wizardControllerOriginClass": "Class",
+  "wizardControllerOriginBackground": "Background",
+  "wizardControllerOriginStepLabelBoth": "Origin and class choices",
+  "wizardControllerOriginStepLabelClass": "Class choices",
+  "wizardControllerOriginStepLabelRace": "Race and background choices",
+  "wizardControllerOriginStepTitleBoth": "Your origin and your class",
+  "wizardControllerOriginStepTitleClass": "Your class",
+  "wizardControllerOriginStepTitleRace": "Your origin",
+  "wizardControllerOriginStepSubtitleBoth": "Your race, your background and your class ask you to decide the following.",
+  "wizardControllerOriginStepSubtitleClass": "Your class asks you to decide the following from level 1.",
+  "wizardControllerOriginStepSubtitleRace": "Your race and your background ask you to decide the following.",
+  "wizardControllerChooseFeat": "{name}: choose a feat",
+  "@wizardControllerChooseFeat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardControllerChooseAbility": "{name}: choose the ability that {feat} raises",
+  "@wizardControllerChooseAbility": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "feat": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardControllerMissingChoices": "{count, plural, =1{{name}: 1 choice missing} other{{name}: {count} choices missing}}",
+  "@wizardControllerMissingChoices": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerChooseSaves": "{count, plural, =1{{name}: choose the saving throw you lose with {feat}} other{{name}: choose the {count} saving throws you lose with {feat}}}",
+  "@wizardControllerChooseSaves": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "feat": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardControllerStarterSkills": "{count, plural, =1{With this feat you choose 1 class skill: adjust them in Background} other{With this feat you choose {count} class skills: adjust them in Background}}",
+  "@wizardControllerStarterSkills": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerLoadingChoices": "Loading the choices…",
+  "wizardControllerTrinketRange": "The trinket roll goes from {min} to {max}",
+  "@wizardControllerTrinketRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerMissingTraits": "the traits",
+  "wizardControllerMissingOneTrait": "one trait",
+  "wizardControllerMissingIdeal": "the ideal",
+  "wizardControllerMissingBond": "the bond",
+  "wizardControllerMissingFlaw": "the flaw",
+  "wizardControllerMissingBackgroundDetail": "the background detail",
+  "wizardControllerAnd": " and ",
+  "wizardControllerPersonalityIncomplete": "Incomplete personality: {list} missing. You can complete it later on the sheet.",
+  "@wizardControllerPersonalityIncomplete": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardControllerEnterGoldRoll": "Enter the result of the gold roll",
+  "wizardControllerGoldRange": "The roll goes from {min} to {max}",
+  "@wizardControllerGoldRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerCompleteEquipment": "Complete all equipment choices",
+  "wizardControllerEnterName": "Enter a name",
+  "wizardControllerNameTooLong": "The name allows at most 100 characters",
+  "wizardControllerChooseRace": "Choose a race",
+  "wizardControllerLoadingRace": "Loading the race…",
+  "wizardControllerChooseSubrace": "Choose a subrace",
+  "wizardControllerChooseClass": "Choose a class",
+  "wizardControllerLoadingClass": "Loading the class…",
+  "wizardControllerChooseSubclass": "Choose a subclass",
+  "wizardControllerChooseSkills": "{count, plural, =1{Choose 1 skill} other{Choose {count} skills}}",
+  "@wizardControllerChooseSkills": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerNoLanguages": "Your race and background give you no additional languages",
+  "wizardControllerMaxLanguages": "{count, plural, =1{At most 1 language to choose} other{At most {count} languages to choose}}",
+  "@wizardControllerMaxLanguages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerKindTooLong": "{kind}: at most {max} characters",
+  "@wizardControllerKindTooLong": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerDetailTooLong": "The background detail allows at most {max} characters",
+  "@wizardControllerDetailTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerMaxCantrips": "{count, plural, =1{At most 1 cantrip} other{At most {count} cantrips}}",
+  "@wizardControllerMaxCantrips": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerMaxSpells": "{count, plural, =1{At most 1 spell} other{At most {count} spells}}",
+  "@wizardControllerMaxSpells": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerMaxPrepared": "{count, plural, =1{Prepare at most 1 spell} other{Prepare at most {count} spells}}",
+  "@wizardControllerMaxPrepared": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerOverBudget": "You went over {budget} points",
+  "@wizardControllerOverBudget": {
+    "placeholders": {
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardControllerAssignSix": "Assign the six scores",
+  "wizardControllerEnterSixRolls": "Enter the six rolls (3 to 18)",
+  "wizardControllerScoresRange": "Scores go from 1 to 20",
+  "wizardControllerRaceLoadFailed": "Could not load the race. Try again.",
+  "wizardControllerClassLoadFailed": "Could not load the class. Try again.",
+  "wizardControllerTrinketName": "Trinket"
 }

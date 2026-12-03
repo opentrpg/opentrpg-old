@@ -44,7 +44,7 @@ class OriginFeatExtras extends StatelessWidget {
               for (final ability in increase.options)
                 ChoiceChip(
                   key: Key('origin-feat-ability-$ability'),
-                  label: Text(abilityAbbreviation(ability)),
+                  label: Text(abilityAbbreviation(l, ability)),
                   selected: answer.ability == ability,
                   onSelected: (_) => onFeatAbility(ability),
                 ),
@@ -66,7 +66,7 @@ class OriginFeatExtras extends StatelessWidget {
               for (final ability in remove.from.isEmpty ? abilityKeys : remove.from)
                 FilterChip(
                   key: Key('origin-removed-save-$ability'),
-                  label: Text(abilityAbbreviation(ability)),
+                  label: Text(abilityAbbreviation(l, ability)),
                   selected: answer.removedSavingThrows.contains(ability),
                   onSelected: (_) => onRemovedSave!(ability),
                 ),

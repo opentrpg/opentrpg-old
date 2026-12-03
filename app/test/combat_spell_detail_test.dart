@@ -94,7 +94,7 @@ void main() {
           tester.widget<Text>(find.byKey(const Key('breakdown-line-0'))).data,
           'Spell table at level 1: 1d8 + MOD',
         );
-        expect(find.text('Sabiduría modifier'), findsOneWidget);
+        expect(find.text('Wisdom modifier'), findsOneWidget);
         expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '1d8+1');
       });
 

@@ -41,7 +41,7 @@ class InvalidChoicesNotice extends StatelessWidget {
             const SizedBox(height: 4),
             for (final invalid in character.invalidChoices)
               Text(
-                '${invalid.item.name}: ${invalid.displayReason}',
+                '${invalid.item.name}: ${invalid.displayReasonOf(l)}',
                 key: Key('invalid-choice-${invalid.item.index}'),
                 style: theme.textTheme.bodySmall?.copyWith(color: scheme.onErrorContainer),
               ),

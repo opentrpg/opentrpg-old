@@ -1,4 +1,5 @@
-import '../../characters/domain/character_format.dart' show formatModifier, skillLabel, skillLabels;
+import '../../characters/domain/character_format.dart'
+    show formatModifier, skillIndexes, skillLabel;
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/models.dart' show ItemModifier, titleFromIndex;
 import 'catalog_format.dart' show abilityLabel;
@@ -26,7 +27,7 @@ bool modifierTargetsSkill(String kind) => kind == 'SkillBonus';
 bool modifierHasTarget(String kind) =>
     modifierTargetsAbility(kind) || modifierTargetsSave(kind) || modifierTargetsSkill(kind);
 
-List<String> get modifierSkillIndexes => skillLabels.keys.toList();
+List<String> get modifierSkillIndexes => skillIndexes.toList();
 
 String describeItemModifier(Dnd5eLocalizations l, ItemModifier m) {
   final value = formatModifier(m.value);
@@ -47,7 +48,7 @@ String describeItemModifier(Dnd5eLocalizations l, ItemModifier m) {
     case 'SkillBonus':
       return target == null
           ? l.itemModifierSkillBonusAll(value)
-          : l.itemModifierSkillBonus(value, skillLabel(target));
+          : l.itemModifierSkillBonus(value, skillLabel(l, target));
     case 'ArmorClassBonus':
       return l.itemModifierArmorClassBonus(value);
     case 'AttackBonus':

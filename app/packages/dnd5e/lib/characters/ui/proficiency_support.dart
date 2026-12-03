@@ -9,12 +9,12 @@ typedef ProficiencyGroupRow = ({String key, bool expertise, List<ProficiencySour
 
 String proficiencySourceLabel(Dnd5eLocalizations l, ProficiencySource source) => switch (source) {
   ProficiencySource.manual => l.proficienciesSourceManual,
-  _ => source.label.toLowerCase(),
+  _ => source.labelOf(l).toLowerCase(),
 };
 
-String armorWeaponProficiencyName(String key) {
+String armorWeaponProficiencyName(Dnd5eLocalizations l, String key) {
   final normalized = catalogKeyOf(key);
-  final label = armorWeaponProficiencyLabels[normalized];
+  final label = armorWeaponProficiencyLabel(l, normalized);
   if (label != null) return label;
   return _titled(key);
 }

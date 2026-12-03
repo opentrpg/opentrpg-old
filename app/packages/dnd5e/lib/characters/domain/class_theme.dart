@@ -6,10 +6,9 @@ import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../i18n/glossary.dart';
+import '../../l10n/dnd5e_l10n.dart';
 import '../models.dart';
 
-/// Visual identity of an SRD class: Spanish name, accent colour (light and
-/// dark variants) and icon.
 @immutable
 class ClassTheme {
   const ClassTheme({
@@ -20,8 +19,6 @@ class ClassTheme {
     required this.icon,
   });
 
-  /// Lighter variant of [accent] for dark backgrounds (~20 % towards white).
-  /// The Spanish name comes from the glossary ([glossaryClasses]).
   factory ClassTheme.of({required String index, required Color accent, required AppIcons icon}) =>
       ClassTheme(
         index: index,
@@ -37,22 +34,17 @@ class ClassTheme {
   final Color accentDark;
   final AppIcons icon;
 
-  /// The accent for [brightness]: the class hue before it meets a palette.
+  String labelOf(Dnd5eLocalizations l) =>
+      index == adventurerThemeIndex ? l.classThemeAdventurer : labelEs;
+
   Color accent(Brightness brightness) => brightness == Brightness.dark ? accentDark : accentLight;
 
-  /// The accent on the surfaces of [tokens] (its brightness picks the variant):
-  /// the class hue, moved towards the text colour just enough to reach 3:1
-  /// on the cards ([AppTokens.stone] and [AppTokens.stoneRaised]).
   Color accentOn(AppTokens tokens, Brightness brightness) =>
       readableClassAccent(accent(brightness), tokens);
 }
 
-/// Minimum contrast of a class accent (icons, borders) on the cards.
 const classAccentMinContrast = 3.0;
 
-/// [accent] adjusted to the active set: unchanged when it already reaches
-/// [classAccentMinContrast] on [AppTokens.stone] and [AppTokens.stoneRaised],
-/// otherwise moved towards [AppTokens.bone].
 Color readableClassAccent(Color accent, AppTokens tokens) => readableOn(
   accent,
   [tokens.stone, tokens.stoneRaised],
@@ -60,23 +52,18 @@ Color readableClassAccent(Color accent, AppTokens tokens) => readableOn(
   ratio: classAccentMinContrast,
 );
 
-/// [color] moved 20 % towards white: the accent variant used in dark mode.
 Color lightenAccent(Color color) => Color.lerp(color, Colors.white, 0.2)!;
 
-/// Index of the fallback theme (no class, or a class outside the SRD).
 const adventurerThemeIndex = 'aventurero';
 
-/// Fallback: d20 icon and the set's resin as accent (the gold is reserved
-/// for a turn or a decision that waits).
 final ClassTheme adventurerTheme = ClassTheme(
   index: adventurerThemeIndex,
-  labelEs: 'Aventurero',
+  labelEs: '',
   accentLight: AppTokens.light.ember,
   accentDark: AppTokens.dark.ember,
   icon: AppIcons.d20,
 );
 
-/// The 12 SRD classes by index.
 final Map<String, ClassTheme> classThemes = {
   for (final theme in [
     ClassTheme.of(index: 'barbarian', accent: const Color(0xFFA6341B), icon: AppIcons.barbarian),
@@ -95,25 +82,14 @@ final Map<String, ClassTheme> classThemes = {
     theme.index: theme,
 };
 
-/// The Spanish name of the class [index] ("Guerrero"), the one the combat
-/// view titles its class panels with: the `localizedNames.es` of a content
-/// pack ([localized]), the glossary ([glossaryClasses]) or [fallback] (the
-/// name the content gives) for a class outside both.
 String classLabelOf(String? index, String fallback, {String? localized}) =>
     localizedTerm(GlossaryGroup.classes, fallback, index: index, localized: localized);
 
-/// "Guerrero 3 / Mago 2": [classes] with their Spanish names ([classLabelOf]);
-/// empty without classes.
 String localizedClassesLabel(List<CharacterClass> classes) =>
     classes.map((c) => '${classLabelOf(c.classIndex, c.className)} ${c.level}').join(' / ');
 
-/// The theme of [index]; [adventurerTheme] for null or unknown classes.
 ClassTheme classThemeOf(String? index) => classThemes[index] ?? adventurerTheme;
 
-/// The accent [classIndex] shows at [context]: the class colour adjusted to
-/// the active set ([ClassTheme.accentOn]), or the set's resin
-/// ([AppTokens.ember]) when class colours are off ([AppStyle.classColors])
-/// or there is no SRD class.
 Color classAccentOf(BuildContext context, String? classIndex) {
   final theme = classThemes[classIndex];
   final tokens = context.tokens;
@@ -121,11 +97,8 @@ Color classAccentOf(BuildContext context, String? classIndex) {
   return theme.accentOn(tokens, Theme.of(context).brightness);
 }
 
-/// The class that gives a character its colour: the highest level one (the
-/// first on a tie); null without classes.
 String? mainClassIndex(CharacterDetail character) => mainClassIndexOf(character.classes);
 
-/// [mainClassIndex] of a list of classes (a summary or a party member).
 String? mainClassIndexOf(List<CharacterClass> classes) {
   CharacterClass? best;
   for (final c in classes) {
@@ -134,10 +107,6 @@ String? mainClassIndexOf(List<CharacterClass> classes) {
   return best?.classIndex;
 }
 
-/// Gives [child] the accent of [classIndex] as `colorScheme.primary` (with a
-/// readable `onPrimary`). Used only on the character header and the class
-/// panels. Follows [classAccentOf], so with class colours
-/// off it is the palette accent.
 class ClassAccent extends StatelessWidget {
   const ClassAccent({super.key, required this.classIndex, required this.child});
 

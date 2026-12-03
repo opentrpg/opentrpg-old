@@ -49,7 +49,7 @@ class SummaryCombatGrid extends StatelessWidget {
             statKey: 'speed-$mode',
             breakdownKey: 'speed.$mode',
             totalText: l.sheetSummaryFeet(sheet.speeds[mode]!),
-            label: speedModeLabel(mode),
+            label: speedModeLabel(l, mode),
             value: l.sheetSummaryFeet(sheet.speeds[mode]!),
             breakdown: sheet.breakdown('speed.$mode'),
           ),

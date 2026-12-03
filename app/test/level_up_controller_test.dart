@@ -42,7 +42,7 @@ void main() {
       controller.toggleOption(maneuvers, 'feint');
       controller.toggleOption(maneuvers, 'parry');
       expect(controller.canConfirm, isFalse);
-      expect(state().validateChoice(maneuvers), 'Elige 3 opciones');
+      expect(state().validateChoice(maneuvers), 'Choose 3 options');
 
       controller.toggleOption(maneuvers, 'sweep');
       expect(controller.canConfirm, isTrue);

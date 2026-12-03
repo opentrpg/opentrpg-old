@@ -111,7 +111,7 @@ void main() {
       expect(find.text('There are choices from a disabled pack'), findsOneWidget);
       expect(
         find.text(
-          'Dote de ejemplo: Este contenido pertenece a un paquete desactivado en la campaña.',
+          'Dote de ejemplo: This content belongs to a content pack that is disabled in the campaign.',
         ),
         findsOneWidget,
       );

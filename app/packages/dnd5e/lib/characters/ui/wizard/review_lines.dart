@@ -7,7 +7,7 @@ import '../../models.dart';
 
 List<String> reviewNameLines(Dnd5eLocalizations l, WizardState state, String owner) => [
   state.name.trim(),
-  if (state.alignment != null) alignmentLabel(state.alignment!),
+  if (state.alignment != null) alignmentLabel(l, state.alignment!),
   l.wizardReviewFor(owner),
 ];
 
@@ -32,16 +32,18 @@ List<String> reviewClassLines(Dnd5eLocalizations l, WizardState state) {
   ];
 }
 
-List<String> reviewAbilityLines(WizardState state) => [
-  state.method.label,
-  [for (final k in abilityKeys) '${abilityAbbreviation(k)} ${state.finalScore(k) ?? '—'}']
+List<String> reviewAbilityLines(Dnd5eLocalizations l, WizardState state) => [
+  state.method.labelOf(l),
+  [for (final k in abilityKeys) '${abilityAbbreviation(l, k)} ${state.finalScore(k) ?? '—'}']
       .join(' · '),
 ];
 
 List<String> reviewBackgroundLines(Dnd5eLocalizations l, WizardState state) => [
   l.wizardReviewBackground(state.background?.name ?? l.wizardReviewBackgroundNone),
   if (state.skills.isNotEmpty || state.backgroundSkills.isNotEmpty)
-    l.wizardReviewSkills([...state.skills, ...state.backgroundSkills].map(skillLabel).join(', ')),
+    l.wizardReviewSkills(
+      [...state.skills, ...state.backgroundSkills].map((s) => skillLabel(l, s)).join(', '),
+    ),
   if (state.allLanguages.isNotEmpty)
     l.wizardReviewLanguages(state.allLanguages.map(languageLabel).join(', ')),
 ];
@@ -49,7 +51,7 @@ List<String> reviewBackgroundLines(Dnd5eLocalizations l, WizardState state) => [
 List<String> reviewPersonalityLines(Dnd5eLocalizations l, WizardState state) => [
   for (final kind in PersonalityKind.values)
     if (state.personalityText(kind) != null)
-      '${kind.label}: ${state.personalityText(kind)!.replaceAll('\n', ' · ')}',
+      '${kind.labelOf(l)}: ${state.personalityText(kind)!.replaceAll('\n', ' · ')}',
   if (state.backgroundDetail.trim().isNotEmpty) state.backgroundDetail.trim(),
   if (state.personalityWarning != null) l.wizardReviewPersonalityIncomplete,
 ];

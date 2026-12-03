@@ -4,14 +4,12 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import '../catalog/data/models.dart' show titleFromIndex;
 import '../catalog/ui/detail_widgets.dart' show FactRow;
 import '../i18n/glossary.dart';
+import '../l10n/dnd5e_l10n.dart';
 import 'domain/character_format.dart';
 import 'domain/class_theme.dart';
 import 'models.dart';
 import 'ui/character_tabs.dart' show titleFromSpellIndex;
 
-/// The race of [character] in Spanish (the glossary, ADR 0013; the name the
-/// content gives for a race outside it), with the subrace in brackets when
-/// [subrace] ("Enano (Enano de las colinas)"); null without a race.
 String? raceLabelOf(CharacterDetail character, {bool subrace = true}) {
   if (character.raceName == null && character.raceIndex == null) return null;
   final race = localizedTerm(
@@ -30,10 +28,6 @@ String? raceLabelOf(CharacterDetail character, {bool subrace = true}) {
   return '$race ($sub)';
 }
 
-/// "Raza (subraza) · Clases · Nivel N" under the name of a character, with the
-/// icon of its main class; the classes by their Spanish name
-/// ([localizedClassesLabel]). Key: `character-subtitle` (and
-/// `character-class-icon`).
 class Dnd5eCharacterHeadline extends StatelessWidget {
   const Dnd5eCharacterHeadline({super.key, required this.character});
 
@@ -41,17 +35,20 @@ class Dnd5eCharacterHeadline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     final c = character;
-    final classes = c.classes.isEmpty ? 'Sin clase' : localizedClassesLabel(c.classes);
+    final classes = c.classes.isEmpty ? l.characterHeaderNoClass : localizedClassesLabel(c.classes);
     final text = Text(
-      '${raceLabelOf(c) ?? 'Sin raza'} · $classes'
-      '${c.classes.isEmpty ? '' : ' · Nivel ${c.totalLevel}'}',
+      [
+        raceLabelOf(c) ?? l.characterHeaderNoRace,
+        classes,
+        if (c.classes.isNotEmpty) l.characterHeaderLevel(c.totalLevel),
+      ].join(' · '),
       key: const Key('character-subtitle'),
       style: Theme.of(context).textTheme.bodyMedium,
     );
     final main = mainClassIndex(c);
     if (main == null) return text;
-    // As wide as its text: it shares a row with the buttons of the header.
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -60,7 +57,7 @@ class Dnd5eCharacterHeadline extends StatelessWidget {
           key: const Key('character-class-icon'),
           size: 18,
           color: Theme.of(context).colorScheme.primary,
-          semanticLabel: classThemeOf(main).labelEs,
+          semanticLabel: classThemeOf(main).labelOf(l),
         ),
         const SizedBox(width: 6),
         Flexible(child: text),
@@ -69,11 +66,6 @@ class Dnd5eCharacterHeadline extends StatelessWidget {
   }
 }
 
-/// "Guerrero 3 · Humano" with the icon of the main class: the short line under
-/// the name in the app bar of the sheet and in the header of "Mi sesión". The
-/// classes and the race carry their Spanish names ([localizedClassesLabel],
-/// [raceLabelOf]).
-/// Key: `character-compact-subtitle`.
 class Dnd5eCompactHeadline extends StatelessWidget {
   const Dnd5eCompactHeadline({super.key, required this.character});
 
@@ -99,8 +91,6 @@ class Dnd5eCompactHeadline extends StatelessWidget {
   }
 }
 
-/// "Contenido no disponible": part of the character comes from a content pack
-/// that was removed. The tooltip names what is missing.
 class CatalogMissingBadge extends StatelessWidget {
   const CatalogMissingBadge({super.key, required this.character});
 
@@ -108,15 +98,19 @@ class CatalogMissingBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     final scheme = Theme.of(context).colorScheme;
-    final missing = character.missingContent.join(', ');
+    final missing = character.missingContent.map((m) => m.labelOf(l)).join(', ');
     return Tooltip(
-      message: 'Falta en el catálogo: $missing. La ficha conserva los datos.',
+      message: l.characterHeaderMissingTooltip(missing),
       triggerMode: TooltipTriggerMode.tap,
       child: Chip(
         key: const Key('catalog-missing'),
         avatar: Icon(Icons.warning_amber_rounded, size: 16, color: scheme.onErrorContainer),
-        label: Text('Contenido no disponible', style: TextStyle(color: scheme.onErrorContainer)),
+        label: Text(
+          l.characterHeaderMissingBadge,
+          style: TextStyle(color: scheme.onErrorContainer),
+        ),
         backgroundColor: scheme.errorContainer,
         side: BorderSide.none,
         visualDensity: VisualDensity.compact,
@@ -125,7 +119,6 @@ class CatalogMissingBadge extends StatelessWidget {
   }
 }
 
-/// Background and alignment, on top of "Notas".
 class Dnd5eNotesFacts extends StatelessWidget {
   const Dnd5eNotesFacts({super.key, required this.character});
 
@@ -133,6 +126,7 @@ class Dnd5eNotesFacts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     final c = character;
     final background =
         c.backgroundName ??
@@ -140,8 +134,11 @@ class Dnd5eNotesFacts extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FactRow('Trasfondo', background),
-        FactRow('Alineamiento', c.alignment == null ? null : alignmentLabel(c.alignment!)),
+        FactRow(l.characterHeaderBackground, background),
+        FactRow(
+          l.characterHeaderAlignment,
+          c.alignment == null ? null : alignmentLabel(l, c.alignment!),
+        ),
       ],
     );
   }

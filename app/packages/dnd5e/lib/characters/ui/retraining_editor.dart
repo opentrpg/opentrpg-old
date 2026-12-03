@@ -63,7 +63,7 @@ mixin RetrainingEditor on ConsumerState<RetrainingPage>, RetrainingActions {
               for (final key in picked.abilityIncrease!.options)
                 ChoiceChip(
                   key: Key('retrain-ability-$key'),
-                  label: Text(abilityAbbreviation(key)),
+                  label: Text(abilityAbbreviation(l, key)),
                   selected: ability == key,
                   onSelected: (_) => setState(() => ability = key),
                 ),
@@ -113,7 +113,7 @@ mixin RetrainingEditor on ConsumerState<RetrainingPage>, RetrainingActions {
     return Row(
       key: Key('retrain-asi-$key'),
       children: [
-        Expanded(child: Text(abilityName(key))),
+        Expanded(child: Text(abilityName(l, key))),
         Text(current == 0 ? '$score' : '$score → ${score + current}'),
         IconButton(
           key: Key('retrain-asi-$key-minus'),

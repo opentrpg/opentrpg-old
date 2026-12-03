@@ -40,7 +40,7 @@ class ConditionsPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = character;
     final l = context.l5e;
-    final states = combatStatesOf(ref, c);
+    final states = combatStatesOf(l, ref, c);
     final concentrating = states.spellIndex;
 
     return Wrap(
@@ -95,7 +95,7 @@ class ConditionsPanel extends ConsumerWidget {
                     characterId: c.id,
                     action: () =>
                         combatController(ref, c).patchCombat(const CombatPatch(exhaustionLevel: 0)),
-                    describe: (_, _) => l.vitalsConditionRemoved(conditionTitle('exhaustion')),
+                    describe: (_, _) => l.vitalsConditionRemoved(conditionTitle(l, 'exhaustion')),
                   )
                 : null,
           ),

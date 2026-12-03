@@ -80,7 +80,7 @@ class PartyMemberChips extends StatelessWidget {
           Chip(
             key: Key('party-condition-${m.id}-${c.index}'),
             avatar: AppIcon(AppIcons.chains, size: 16, color: tokens.boneMuted),
-            label: Text(conditionTitle(c.index, conditionNames[c.index], c.note)),
+            label: Text(conditionTitle(l, c.index, conditionNames[c.index], c.note)),
             visualDensity: VisualDensity.compact,
             padding: EdgeInsets.zero,
           ),

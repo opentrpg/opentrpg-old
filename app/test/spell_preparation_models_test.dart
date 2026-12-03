@@ -1,11 +1,16 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 import 'package:opentrpg_dnd5e/ui/spell_category.dart';
 
 import 'helpers/character_fakes.dart';
 import 'spell_preparation_fixtures.dart';
 
 void main() {
+  final l = lookupDnd5eLocalizations(const Locale('en'));
+
   group('models', () {
     test('SpellPreparation reads classes, candidates and reason', () {
       final prep = SpellPreparation.fromJson(
@@ -18,7 +23,7 @@ void main() {
       );
       expect(prep.pending, isTrue);
       expect(prep.reason, SpellPreparationReason.levelUp);
-      expect(prep.reason!.label, 'Nuevo nivel');
+      expect(prep.reason!.labelOf(l), 'New level');
       expect(prep.canKeep, isFalse);
       expect(prep.keepProblem, 'Ahora puedes preparar como máximo 1.');
       final cleric = prep.classes.single;

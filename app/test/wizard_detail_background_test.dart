@@ -18,7 +18,7 @@ void main() {
       await wizardTap(tester, find.byKey(const Key('skill-info-arcana')));
       final skillSheet = find.byKey(const Key('skill-sheet-arcana'));
       expect(skillSheet, findsOneWidget);
-      expect(find.descendant(of: skillSheet, matching: find.text('Arcanos')), findsOneWidget);
+      expect(find.descendant(of: skillSheet, matching: find.text('Arcana')), findsOneWidget);
       expect(
         find.descendant(of: skillSheet, matching: find.text('Ability: Intelligence')),
         findsOneWidget,

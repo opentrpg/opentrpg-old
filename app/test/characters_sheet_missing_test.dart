@@ -43,12 +43,12 @@ void main() {
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
       expect(find.byKey(const Key('catalog-missing')), findsOneWidget);
-      expect(find.text('Contenido no disponible'), findsOneWidget);
+      expect(find.text('Content unavailable'), findsOneWidget);
       final tooltip = tester.widget<Tooltip>(
         find.ancestor(of: find.byKey(const Key('catalog-missing')), matching: find.byType(Tooltip)),
       );
-      expect(tooltip.message, contains('clase o subclase, raza, conjuros'));
-      expect(tooltip.message, isNot(contains('trasfondo')));
+      expect(tooltip.message, contains('class or subclass, race, spells'));
+      expect(tooltip.message, isNot(contains('background')));
     });
 
     testWidgets('without missing content there is no warning', (tester) async {
@@ -66,10 +66,10 @@ void main() {
       });
       expect(detail.backgroundCatalogMissing, isTrue);
       expect(detail.raceCatalogMissing, isFalse);
-      expect(detail.missingContent, ['trasfondo']);
+      expect(detail.missingContent, [MissingContent.background]);
 
       final generic = CharacterDetail.fromJson({...makeCharacterJson(), 'catalogMissing': true});
-      expect(generic.missingContent, ['contenido']);
+      expect(generic.missingContent, [MissingContent.content]);
       expect(CharacterDetail.fromJson(makeCharacterJson()).missingContent, isEmpty);
     });
 

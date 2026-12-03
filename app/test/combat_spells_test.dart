@@ -58,7 +58,7 @@ void main() {
           .map((t) => t.data)
           .join(' ');
       expect(facts('fire-bolt'), 'Ranged attack +7 Damage 2d10 fuego');
-      expect(facts('fireball'), 'Save DC 15 (Destreza) Damage 8d6 fuego');
+      expect(facts('fireball'), 'Save DC 15 (Dexterity) Damage 8d6 fuego');
       expect(facts('cure-wounds'), 'Heals 1d8+1');
     });
 

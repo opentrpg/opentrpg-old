@@ -38,7 +38,7 @@ void main() {
       expect(find.text('Ya la tienes.'), findsOneWidget);
 
       await levelUpNext(tester);
-      expect(levelUpError('Elige 1 opción'), findsOneWidget);
+      expect(levelUpError('Choose 1 option'), findsOneWidget);
       await levelUpTapKey(tester, 'levelup-option-multiclass-skill-stealth');
       await levelUpNext(tester);
       await levelUpTapKey(tester, 'levelup-confirm');
@@ -90,7 +90,7 @@ void main() {
       expect(find.byKey(const Key('levelup-replace-replace.grappler-grappler')), findsNothing);
 
       await levelUpNext(tester);
-      expect(levelUpError('Elige una dote'), findsOneWidget);
+      expect(levelUpError('Choose a feat'), findsOneWidget);
       await levelUpTapKey(tester, 'levelup-option-replace.grappler-sturdy');
       await levelUpTapKey(tester, 'levelup-feat-ability-con');
       await levelUpNext(tester);

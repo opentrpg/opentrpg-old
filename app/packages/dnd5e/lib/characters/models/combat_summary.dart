@@ -1,0 +1,128 @@
+import 'package:opentrpg_core/core/characters/models.dart';
+
+import 'character_resource.dart';
+import 'combat_attack.dart';
+import 'json_support.dart';
+import 'sheet_stats.dart';
+
+class CombatSummary {
+  const CombatSummary({
+    this.attacks = const [],
+    this.spellSlots = const [],
+    this.pactSlots,
+    this.resources = const [],
+    this.quickConsumables = const [],
+    this.classPanels = const [],
+    this.onceSinceLongRest = const [],
+  });
+  factory CombatSummary.fromJson(Object? raw) {
+    final json = jsonMap(raw);
+    if (json == null) return const CombatSummary();
+    final pact = jsonMap(json['pactSlots']);
+    return CombatSummary(
+      attacks: jsonObjects(json['attacks'], CombatAttack.fromJson),
+      spellSlots: jsonObjects(json['spellSlots'], SpellSlot.fromJson),
+      pactSlots: pact == null ? null : SpellSlot.fromJson(pact),
+      resources: jsonObjects(json['resources'], CharacterResource.fromJson),
+      quickConsumables: jsonObjects(json['quickConsumables'], QuickConsumable.fromJson),
+      classPanels: jsonObjects(json['classPanels'], ClassPanel.fromJson),
+      onceSinceLongRest: jsonObjects(json['onceSinceLongRest'], OnceSinceLongRest.fromJson),
+    );
+  }
+  final List<CombatAttack> attacks;
+  final List<SpellSlot> spellSlots;
+  final SpellSlot? pactSlots;
+  final List<CharacterResource> resources;
+  final List<QuickConsumable> quickConsumables;
+  final List<ClassPanel> classPanels;
+  final List<OnceSinceLongRest> onceSinceLongRest;
+  ClassPanel? panelOf(String classIndex) {
+    for (final p in classPanels) {
+      if (p.classIndex == classIndex) return p;
+    }
+    return null;
+  }
+}
+
+class DivineSmiteResult {
+  const DivineSmiteResult({required this.character, required this.damageDice});
+  final CharacterDetail character;
+  final String damageDice;
+}
+
+enum SpellCastCost {
+  cantrip,
+
+  ritual,
+
+  use,
+
+  slot,
+
+  pactSlot,
+
+  hitPoints;
+
+  static SpellCastCost fromApi(Object? value) => switch (value) {
+    'cantrip' => cantrip,
+    'ritual' => ritual,
+    'use' => use,
+    'pactSlot' => pactSlot,
+    'hitPoints' => hitPoints,
+    _ => slot,
+  };
+}
+
+class SpellCastResult {
+  const SpellCastResult({
+    required this.character,
+    required this.cost,
+    this.slotLevel,
+    this.usesLeft,
+    this.hitPointsLost,
+  });
+  factory SpellCastResult.fromJson(Map<String, dynamic> json) => SpellCastResult(
+    character: CharacterDetail.fromJson(Map<String, dynamic>.from(json['character'] as Map)),
+    cost: SpellCastCost.fromApi(json['cost']),
+    slotLevel: jsonInt(json['slotLevel']),
+    usesLeft: jsonInt(json['usesLeft']),
+    hitPointsLost: jsonInt(json['hitPointsLost']),
+  );
+  final CharacterDetail character;
+  final SpellCastCost cost;
+  final int? slotLevel;
+  final int? usesLeft;
+  final int? hitPointsLost;
+}
+
+class DamageOutcome {
+  const DamageOutcome({
+    this.characterId = '',
+    this.damage = 0,
+    this.hitPointsCurrent = 0,
+    this.concentratingOn,
+    this.concentrationCheckDc,
+    this.concentrationEnded = false,
+  });
+  factory DamageOutcome.fromJson(Map<String, dynamic> json) => DamageOutcome(
+    characterId: jsonStr(json['characterId']),
+    damage: jsonInt(json['damage']) ?? 0,
+    hitPointsCurrent: jsonInt(json['hitPointsCurrent']) ?? 0,
+    concentratingOn: jsonStrOrNull(json['concentratingOn']),
+    concentrationCheckDc: jsonInt(json['concentrationCheckDc']),
+    concentrationEnded: jsonBool(json['concentrationEnded']),
+  );
+  final String characterId;
+  final int damage;
+  final int hitPointsCurrent;
+  final String? concentratingOn;
+  final int? concentrationCheckDc;
+  final bool concentrationEnded;
+  bool get affectsConcentration => concentrationCheckDc != null || concentrationEnded;
+}
+
+class DamageResult {
+  const DamageResult({required this.character, required this.outcome});
+  final CharacterDetail character;
+  final DamageOutcome outcome;
+}

@@ -48,10 +48,7 @@ void main() {
           .toggleSkill('history');
       await tester.pumpAndSettle();
 
-      expect(
-        wizardText(tester, 'wizard-error'),
-        'Background and proficiencies: elige 2 habilidades',
-      );
+      expect(wizardText(tester, 'wizard-error'), 'Background and proficiencies: choose 2 skills');
       expect(find.byKey(const Key('review-error-background')), findsOneWidget);
       expect(find.byKey(const Key('review-error-race')), findsNothing);
       final card = tester.widget<Card>(find.byKey(const Key('review-background')));
@@ -66,7 +63,7 @@ void main() {
 
       await wizardTap(tester, find.byKey(const Key('review-edit-background')));
       expect(find.byKey(const Key('step-background')), findsOneWidget);
-      expect(wizardText(tester, 'wizard-error'), 'Elige 2 habilidades');
+      expect(wizardText(tester, 'wizard-error'), 'Choose 2 skills');
       expect(
         tester.widget<Text>(find.byKey(const Key('wizard-skills-counter'))).style?.color,
         error,
@@ -94,7 +91,7 @@ void main() {
         await wizardNext(tester);
 
         expect(find.byKey(const Key('step-background')), findsOneWidget);
-        expect(wizardText(tester, 'wizard-error'), 'Elige 2 habilidades');
+        expect(wizardText(tester, 'wizard-error'), 'Choose 2 skills');
         final error = Theme.of(tester.element(find.byKey(const Key('step-background'))))
             .colorScheme
             .error;

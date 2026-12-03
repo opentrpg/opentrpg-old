@@ -53,7 +53,7 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('a ${scale}x el método de características cabe en una línea', (tester) async {
+      testWidgets('at ${scale}x the ability method fits on one line', (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await pumpWizard(tester, size: const Size(400, 860));
@@ -65,61 +65,62 @@ void main() {
         await wizardTap(tester, find.byKey(const Key('class-wizard')));
         await wizardNext(tester);
 
-        for (final label in ['Puntos', 'Matriz', 'Tirada', 'Manual']) {
+        for (final label in ['Points', 'Array', 'Rolled', 'Manual']) {
           final text = paragraph(tester, find.text(label));
           final line = text.getFullHeightForCaret(const TextPosition(offset: 0));
           expect(text.size.height, lessThan(line * 1.5), reason: '"$label" on several lines');
           expect(text.didExceedMaxLines, isFalse, reason: '"$label" clipped');
         }
         expect(
-          find.text('Compra por puntos: reparte 27 puntos; cada puntuación va de 8 a 15.'),
+          find.text('Point buy: spend 27 points; each score goes from 8 to 15.'),
           findsOneWidget,
         );
-        await wizardTap(tester, find.text('Tirada'));
+        await wizardTap(tester, find.text('Rolled'));
         expect(find.byKey(const Key('wizard-method-help')), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('a ${scale}x el equipo no repite el nombre y traduce las elecciones', (
-        tester,
-      ) async {
-        tester.platformDispatcher.textScaleFactorTestValue = scale;
-        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        await pumpWizard(tester, structured: true, size: const Size(400, 860));
-        await wizardToBackground(tester, classIndex: 'fighter');
-        await wizardTap(tester, find.byKey(const Key('wizard-background')));
-        await wizardTap(tester, find.text('Acolyte').last);
-        await wizardTap(tester, find.byKey(const Key('skill-athletics')));
-        await wizardTap(tester, find.byKey(const Key('skill-perception')));
-        await wizardNext(tester);
-        expect(find.byKey(const Key('step-equipment')), findsOneWidget);
+      testWidgets(
+        'at ${scale}x the equipment does not repeat the name and translates the choices',
+        (tester) async {
+          tester.platformDispatcher.textScaleFactorTestValue = scale;
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+          await pumpWizard(tester, structured: true, size: const Size(400, 860));
+          await wizardToBackground(tester, classIndex: 'fighter');
+          await wizardTap(tester, find.byKey(const Key('wizard-background')));
+          await wizardTap(tester, find.text('Acolyte').last);
+          await wizardTap(tester, find.byKey(const Key('skill-athletics')));
+          await wizardTap(tester, find.byKey(const Key('skill-perception')));
+          await wizardNext(tester);
+          expect(find.byKey(const Key('step-equipment')), findsOneWidget);
 
-        final heading = find.byKey(const Key('equipment-choice-heading-0'));
-        expect(
-          wizardText(tester, 'equipment-choice-heading-0'),
-          '(a) chain mail or (b) leather armor',
-        );
-        expect(paragraph(tester, heading).text.style!.fontFamily, isNot(contains('Cinzel')));
-        expect(
-          wizardText(tester, 'equipment-choice-heading-1'),
-          '(a) a martial weapon and a shield or (b) two martial weapons',
-        );
-        expect(wizardText(tester, 'equipment-option-title-1-0'), 'A martial weapon and a shield');
-        expect(wizardText(tester, 'equipment-option-title-1-1'), 'Dos armas marciales');
-        expect(find.byKey(const Key('equipment-option-original-1-0')), findsNothing);
-        expect(find.byKey(const Key('equipment-option-original-0-0')), findsNothing);
+          final heading = find.byKey(const Key('equipment-choice-heading-0'));
+          expect(
+            wizardText(tester, 'equipment-choice-heading-0'),
+            '(a) chain mail or (b) leather armor',
+          );
+          expect(paragraph(tester, heading).text.style!.fontFamily, isNot(contains('Cinzel')));
+          expect(
+            wizardText(tester, 'equipment-choice-heading-1'),
+            '(a) a martial weapon and a shield or (b) two martial weapons',
+          );
+          expect(wizardText(tester, 'equipment-option-title-1-0'), 'A martial weapon and a shield');
+          expect(wizardText(tester, 'equipment-option-title-1-1'), 'Dos armas marciales');
+          expect(find.byKey(const Key('equipment-option-original-1-0')), findsNothing);
+          expect(find.byKey(const Key('equipment-option-original-0-0')), findsNothing);
 
-        final chain = find.byKey(const Key('equipment-option-0-0'));
-        expect(find.descendant(of: chain, matching: find.text('Chain mail')), findsOneWidget);
-        expect(find.descendant(of: chain, matching: find.text('Chain Mail')), findsNothing);
-        expect(
-          find.descendant(of: chain, matching: find.byKey(const Key('detail-item-chain-mail'))),
-          findsOneWidget,
-        );
-        expectBodyFace700(tester, find.byKey(const Key('equipment-option-title-0-0')));
-        expect(find.text('Choose 2: Martial Weapons'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-      });
+          final chain = find.byKey(const Key('equipment-option-0-0'));
+          expect(find.descendant(of: chain, matching: find.text('Chain mail')), findsOneWidget);
+          expect(find.descendant(of: chain, matching: find.text('Chain Mail')), findsNothing);
+          expect(
+            find.descendant(of: chain, matching: find.byKey(const Key('detail-item-chain-mail'))),
+            findsOneWidget,
+          );
+          expectBodyFace700(tester, find.byKey(const Key('equipment-option-title-0-0')));
+          expect(find.text('Choose 2: Martial Weapons'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        },
+      );
     }
   });
 }

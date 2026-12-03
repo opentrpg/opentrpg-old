@@ -85,7 +85,7 @@ void main() {
         expect(
           find.descendant(
             of: find.byKey(const Key('pending-change-cr1')),
-            matching: findArrowText('Fuerza 15 (+2) → 17 (+3)'),
+            matching: findArrowText('Strength 15 (+2) → 17 (+3)'),
           ),
           findsOneWidget,
         );

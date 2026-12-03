@@ -1,41 +1,45 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_dnd5e/characters/domain/combat_math.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/dice_helpers.dart';
 import 'helpers/fakes.dart';
 
+final l = lookupDnd5eLocalizations(const Locale('en'));
+
 void main() {
   group('combat_math', () {
-    test('el daño consume primero los PG temporales y no baja de 0', () {
+    test('damage uses temporary HP first and never goes below 0', () {
       expect(applyDamage(hp: 20, temp: 3, amount: 2), (hp: 20, temp: 1));
       expect(applyDamage(hp: 20, temp: 3, amount: 5), (hp: 18, temp: 0));
       expect(applyDamage(hp: 4, temp: 0, amount: 9), (hp: 0, temp: 0));
     });
 
-    test('la curación no pasa del máximo', () {
+    test('healing never goes above the maximum', () {
       expect(applyHealing(hp: 20, max: 28, amount: 5), 25);
       expect(applyHealing(hp: 20, max: 28, amount: 50), 28);
       expect(applyHealing(hp: 0, max: 0, amount: 3), 3);
     });
 
-    test('una salvación de muerte tirada suma éxito, fallo, dos fallos o 1 PG', () {
-      final success = applyDeathSaveRoll(natural: 10, successes: 1, failures: 1);
+    test('a rolled death save adds a success, a failure, two failures or 1 HP', () {
+      final success = applyDeathSaveRoll(l: l, natural: 10, successes: 1, failures: 1);
       expect((success.successes, success.failures, success.revived), (2, 1, false));
-      final failure = applyDeathSaveRoll(natural: 9, successes: 1, failures: 1);
+      final failure = applyDeathSaveRoll(l: l, natural: 9, successes: 1, failures: 1);
       expect((failure.successes, failure.failures), (1, 2));
-      final one = applyDeathSaveRoll(natural: 1, successes: 0, failures: 2);
+      final one = applyDeathSaveRoll(l: l, natural: 1, successes: 0, failures: 2);
       expect(one.failures, 3);
-      final twenty = applyDeathSaveRoll(natural: 20, successes: 2, failures: 2);
+      final twenty = applyDeathSaveRoll(l: l, natural: 20, successes: 2, failures: 2);
       expect((twenty.successes, twenty.failures, twenty.revived), (0, 0, true));
-      expect(applyDeathSaveRoll(natural: 15, successes: 3, failures: 0).successes, 3);
+      expect(applyDeathSaveRoll(l: l, natural: 15, successes: 3, failures: 0).successes, 3);
     });
 
-    test('las salvaciones de muerte se marcan y se desmarcan', () {
+    test('death saves are marked and unmarked', () {
       expect(toggleDeathSave(0, 0), 1);
       expect(toggleDeathSave(1, 2), 3);
       expect(toggleDeathSave(2, 1), 1);
@@ -43,7 +47,7 @@ void main() {
     });
   });
 
-  group('historial y favoritos', () {
+  group('history and favorites', () {
     DiceResult roll(String text) => DiceExpression.parse(text).roll(SequenceRandom.always(3));
 
     Future<ProviderContainer> open(Map<String, Object> stored, {SharedPreferences? prefs}) async {
@@ -60,7 +64,7 @@ void main() {
       return container;
     }
 
-    test('guarda las últimas 100 tiradas y las recupera al reabrir', () async {
+    test('keeps the last 100 rolls and restores them on reopening', () async {
       final container = await open({});
       final controller = container.read(diceControllerProvider.notifier);
       for (var i = 0; i < 105; i++) {
@@ -93,7 +97,7 @@ void main() {
       expect(prefs.getStringList('dice.history'), isEmpty);
     });
 
-    test('sin almacenamiento el historial vive en memoria', () {
+    test('without storage the history lives in memory', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       container.read(diceControllerProvider.notifier).record(roll('1d6'));
@@ -101,7 +105,7 @@ void main() {
     });
 
     test(
-      'el historial guarda el tipo de tirada y solo resalta ataques y salvaciones de muerte',
+      'the history keeps the kind of roll and only highlights attacks and death saves',
       () async {
         final container = await open({});
         final controller = container.read(diceControllerProvider.notifier);
@@ -122,7 +126,7 @@ void main() {
       },
     );
 
-    test('las tiradas guardadas sin tipo son tiradas normales', () async {
+    test('stored rolls without a kind are normal rolls', () async {
       final container = await open({
         'dice.history': [
           '{"expression":"1d20+5","total":6,"label":"Ataque: Espada","fumble":true}',
@@ -134,7 +138,7 @@ void main() {
       expect(history.map((e) => e.showsFumble || e.showsCritical), [false, false]);
     });
 
-    test('las líneas corruptas del historial se saltan y el resto se conserva', () async {
+    test('corrupt history lines are skipped and the rest is kept', () async {
       final container = await open({
         'dice.history': ['no es json', '[]', '{"expression":"1d4","total":3,"detail":"[3]"}'],
       });

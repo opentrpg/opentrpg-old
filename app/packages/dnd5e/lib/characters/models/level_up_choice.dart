@@ -1,0 +1,119 @@
+import 'character_choices.dart';
+import 'json_support.dart';
+import 'level_up_option.dart';
+import 'level_up_plan_parts.dart';
+
+class LevelUpChoice {
+  const LevelUpChoice({
+    required this.key,
+    required this.name,
+    required this.kind,
+    this.choose = 0,
+    this.required = 0,
+    this.replaces = false,
+    this.cumulative = false,
+    this.note = '',
+    this.subclassIndex,
+    this.setId,
+    this.freeText = false,
+    this.options = const [],
+    this.known = const [],
+    this.warning,
+    this.alsoFrom = const [],
+    this.requires,
+  });
+  factory LevelUpChoice.fromJson(Map<String, dynamic> json) => LevelUpChoice(
+    key: jsonStr(json['key']),
+    name: jsonStr(json['name'], jsonStr(json['key'])),
+    kind: LevelChoiceKind.fromApi(json['kind']),
+    choose: jsonInt(json['choose']) ?? 0,
+    required: jsonInt(json['required']) ?? jsonInt(json['choose']) ?? 0,
+    replaces: jsonBool(json['replaces']),
+    cumulative: jsonBool(json['cumulative']),
+    note: jsonStr(json['note']),
+    subclassIndex: jsonStrOrNull(json['subclassIndex']),
+    setId: jsonStrOrNull(json['setId']),
+    freeText: jsonBool(json['freeText']),
+    options: jsonObjects(json['options'], LevelUpOption.fromJson),
+    known: jsonObjects(json['known'], ChoiceItem.fromJson),
+    warning: jsonStrOrNull(json['warning']),
+    alsoFrom: jsonStrings(json['alsoFrom']),
+    requires: switch (jsonMap(json['requires'])) {
+      final r? => (choiceKey: jsonStr(r['choiceKey']), index: jsonStr(r['index'])),
+      null => null,
+    },
+  );
+  final String key;
+  final String name;
+  final LevelChoiceKind kind;
+  final List<String> alsoFrom;
+  final ({String choiceKey, String index})? requires;
+  final int choose;
+  final int required;
+  final bool replaces;
+  final bool cumulative;
+  final String note;
+  final String? subclassIndex;
+  final String? setId;
+  final bool freeText;
+  final List<LevelUpOption> options;
+  final List<ChoiceItem> known;
+  final String? warning;
+  bool get replacementOnly => choose == 0;
+  bool get isReplacement => key.startsWith(replacementKeyPrefix);
+  LevelUpOption? option(String index) {
+    for (final o in options) {
+      if (o.index == index) return o;
+    }
+    return null;
+  }
+}
+
+class LevelUpSpellcasting {
+  const LevelUpSpellcasting({
+    required this.classIndex,
+    this.ability,
+    this.isPactCaster = false,
+    this.cantripsKnown,
+    this.spellsKnown,
+    this.maxSpellLevel = 0,
+    this.currentCantrips = 0,
+    this.currentSpells = 0,
+    this.spellSlots = const [],
+    this.preparesSpells = false,
+  });
+  factory LevelUpSpellcasting.fromJson(Map<String, dynamic> json) => LevelUpSpellcasting(
+    classIndex: jsonStr(json['classIndex']),
+    ability: jsonStrOrNull(json['ability']),
+    isPactCaster: jsonBool(json['isPactCaster']),
+    cantripsKnown: jsonInt(json['cantripsKnown']),
+    spellsKnown: jsonInt(json['spellsKnown']),
+    maxSpellLevel: jsonInt(json['maxSpellLevel']) ?? 0,
+    currentCantrips: jsonInt(json['currentCantrips']) ?? 0,
+    currentSpells: jsonInt(json['currentSpells']) ?? 0,
+    spellSlots: [for (final s in (json['spellSlots'] as List? ?? const [])) jsonInt(s) ?? 0],
+    preparesSpells: jsonBool(json['preparesSpells']),
+  );
+  final String classIndex;
+  final String? ability;
+  final bool isPactCaster;
+  final int? cantripsKnown;
+  final int? spellsKnown;
+  final int maxSpellLevel;
+  final int currentCantrips;
+  final int currentSpells;
+  final List<int> spellSlots;
+  final bool preparesSpells;
+}
+
+class LevelUpNewFeature {
+  const LevelUpNewFeature({required this.name, this.description = const [], this.subclassIndex});
+  factory LevelUpNewFeature.fromJson(Map<String, dynamic> json) => LevelUpNewFeature(
+    name: jsonStr(json['name']),
+    description: jsonStrings(json['description']),
+    subclassIndex: jsonStrOrNull(json['subclassIndex']),
+  );
+  final String name;
+  final List<String> description;
+  final String? subclassIndex;
+}

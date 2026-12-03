@@ -4,6 +4,7 @@ import '../../../catalog/data/catalog_controllers.dart';
 import '../../../catalog/data/models.dart' show Condition;
 import '../../dnd5e_characters_controller.dart';
 import '../../domain/character_format.dart';
+import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
 import '../character_tabs.dart' show titleFromSpellIndex;
 
@@ -32,7 +33,7 @@ class CombatStates {
   ];
 }
 
-CombatStates combatStatesOf(WidgetRef ref, CharacterDetail c) {
+CombatStates combatStatesOf(Dnd5eLocalizations l, WidgetRef ref, CharacterDetail c) {
   final names = {
     for (final cond in ref.watch(conditionsProvider(null)).value ?? const <Condition>[])
       cond.index: cond.displayName,
@@ -44,6 +45,7 @@ CombatStates combatStatesOf(WidgetRef ref, CharacterDetail c) {
       : ref.watch(spellInfoProvider(spellInfoKey([concentrating]))).value?[concentrating]?.name ??
             titleFromSpellIndex(concentrating);
   final concentrationTitle = conditionTitle(
+    l,
     concentrationConditionIndex,
     names[concentrationConditionIndex],
   );
@@ -57,10 +59,10 @@ CombatStates combatStatesOf(WidgetRef ref, CharacterDetail c) {
     conditions: [
       for (final cond in c.conditions)
         if (cond.index != concentrationConditionIndex)
-          (cond.index, conditionTitle(cond.index, names[cond.index], cond.note)),
+          (cond.index, conditionTitle(l, cond.index, names[cond.index], cond.note)),
     ],
     exhaustion: c.exhaustionLevel == 0
         ? null
-        : '${conditionTitle('exhaustion', names['exhaustion'])} ${c.exhaustionLevel}',
+        : '${conditionTitle(l, 'exhaustion', names['exhaustion'])} ${c.exhaustionLevel}',
   );
 }

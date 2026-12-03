@@ -64,10 +64,10 @@ class ClassSkillsSection extends ConsumerWidget {
                 onInfo: skillCatalog[skill] == null
                     ? null
                     : () => _showSkill(context, skill, skillCatalog[skill]!),
-                label: skillLabel(skill),
+                label: skillLabel(l, skill),
                 caption: granted.contains(skill)
                     ? l.wizardSkillFromBackground
-                    : abilityAbbreviation(skillAbilities[skill] ?? ''),
+                    : abilityAbbreviation(l, skillAbilities[skill] ?? ''),
                 state: granted.contains(skill)
                     ? SelectionState.locked
                     : state.skills.contains(skill)
@@ -88,7 +88,7 @@ void _showSkill(BuildContext context, String index, Skill skill) {
   showInfoSheet(
     context,
     key: Key('skill-sheet-$index'),
-    title: skillLabel(index, skill.name),
+    title: skillLabel(context.l5e, index, skill.name),
     subtitle: ability == null
         ? null
         : context.l5e.wizardSkillAbility(abilityLabel(context.l5e, ability)),

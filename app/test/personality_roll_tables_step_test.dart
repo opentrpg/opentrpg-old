@@ -10,8 +10,8 @@ void main() {
       final characters = await toPersonalityPersonalityRollTables(tester, 'Cartógrafo de ejemplo');
       expect(find.text('Roll d3'), findsOneWidget);
       expect(find.text('Roll d2'), findsNWidgets(4));
-      expect(find.text('Legal'), findsOneWidget);
-      expect(find.text('Cualquiera'), findsOneWidget);
+      expect(find.text('Lawful'), findsOneWidget);
+      expect(find.text('Any'), findsOneWidget);
 
       await tapKeyPersonalityRollTables(tester, 'personality-roll-traits');
       expect(
@@ -79,8 +79,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         find.text(
-          'Personalidad incompleta: falta un rasgo, el ideal, el vínculo y el defecto. '
-          'Puedes completarla más tarde en la hoja.',
+          'Incomplete personality: one trait, the ideal, the bond and the flaw missing. '
+          'You can complete it later on the sheet.',
         ),
         findsOneWidget,
       );

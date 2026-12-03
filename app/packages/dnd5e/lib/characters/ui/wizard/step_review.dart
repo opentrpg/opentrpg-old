@@ -65,7 +65,7 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
         section(WizardStep.name, reviewNameLines(l, state, _ownerText(l, state))),
         section(WizardStep.race, reviewRaceLines(l, state)),
         section(WizardStep.classChoice, reviewClassLines(l, state)),
-        section(WizardStep.abilities, reviewAbilityLines(state)),
+        section(WizardStep.abilities, reviewAbilityLines(l, state)),
         section(WizardStep.background, reviewBackgroundLines(l, state)),
         section(WizardStep.personality, reviewPersonalityLines(l, state)),
         if (steps.contains(WizardStep.starterFeat))

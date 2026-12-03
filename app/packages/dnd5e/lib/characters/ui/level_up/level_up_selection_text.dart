@@ -10,7 +10,7 @@ String? describeSelection(Dnd5eLocalizations l, LevelUpState state, LevelUpChoic
       final parts = [
         for (final ability in abilityKeys)
           if ((selection.asi[ability] ?? 0) > 0)
-            '+${selection.asi[ability]} ${abilityAbbreviation(ability)}',
+            '+${selection.asi[ability]} ${abilityAbbreviation(l, ability)}',
       ];
       return parts.isEmpty ? null : parts.join(', ');
     }
@@ -22,7 +22,7 @@ String? describeSelection(Dnd5eLocalizations l, LevelUpState state, LevelUpChoic
         (increase != null && !increase.needsPick ? increase.options.first : null);
     return increase == null || ability == null
         ? feat.name
-        : '${feat.name} (+${increase.amount} ${abilityAbbreviation(ability)})';
+        : '${feat.name} (+${increase.amount} ${abilityAbbreviation(l, ability)})';
   }
   final names = [
     for (final s in selection.selected)

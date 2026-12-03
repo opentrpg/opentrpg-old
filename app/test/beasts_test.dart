@@ -142,7 +142,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Armor class: 13 (natural armor)', findRichText: true), findsOneWidget);
       expect(find.text('Hit points: 11 (2d8+2)', findRichText: true), findsOneWidget);
-      expect(find.text('Skills: Percepción +3, Sigilo +4', findRichText: true), findsOneWidget);
+      expect(find.text('Skills: Perception +3, Stealth +4', findRichText: true), findsOneWidget);
       expect(find.text('Pack Tactics'), findsOneWidget);
       expect(find.text('DC 11 Strength'), findsOneWidget);
     });

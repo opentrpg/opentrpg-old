@@ -13,8 +13,8 @@ void main() {
 
       await openDetailTab(tester, 'tab-skills');
 
-      expect(find.text('Atletismo'), findsOneWidget);
-      expect(find.text('Sigilo'), findsOneWidget);
+      expect(find.text('Athletics'), findsOneWidget);
+      expect(find.text('Stealth'), findsOneWidget);
       expect(find.text('Proficient'), findsOneWidget);
       expect(find.text('Fue · Proficient'), findsNothing);
     });

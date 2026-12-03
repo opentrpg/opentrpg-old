@@ -53,7 +53,7 @@ void main() {
       expect(find.descendant(of: section, matching: find.text('Grappler')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('Level 4')), findsOneWidget);
       expect(
-        find.descendant(of: section, matching: find.text('Race or background · +1 Fue')),
+        find.descendant(of: section, matching: find.text('Race or background · +1 Str')),
         findsOneWidget,
       );
 
@@ -111,7 +111,7 @@ void main() {
       expect(find.descendant(of: section, matching: find.text('Level 1')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('Defense')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('Level 4')), findsOneWidget);
-      expect(find.descendant(of: section, matching: find.text('+1 Fue, +1 Des')), findsOneWidget);
+      expect(find.descendant(of: section, matching: find.text('+1 Str, +1 Dex')), findsOneWidget);
     });
   });
 }

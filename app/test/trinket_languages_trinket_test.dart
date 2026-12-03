@@ -52,7 +52,7 @@ void main() {
       await trinketSubmit(tester);
       final added = setup.inventory.added.single;
       expect(added.templateId, isNull);
-      expect(added.overrides.name, 'Baratija');
+      expect(added.overrides.name, 'Trinket');
       expect(added.overrides.description, ['Un botón de latón']);
     });
 
@@ -68,7 +68,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('trinket-roll')), '101');
       await tester.pumpAndSettle();
       await trinketNext(tester);
-      expect(find.text('La tirada de baratija va de 1 a 100'), findsWidgets);
+      expect(find.text('The trinket roll goes from 1 to 100'), findsWidgets);
       expect(find.byKey(const Key('step-equipment')), findsOneWidget);
 
       await trinketTap(tester, find.byKey(const Key('trinket-none')));

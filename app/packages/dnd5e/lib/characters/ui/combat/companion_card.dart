@@ -66,7 +66,7 @@ class _CompanionCardState extends ConsumerState<CompanionCard> with CompanionCar
           Text(
             [
               p.beastName,
-              if (p.size.isNotEmpty) companionSizeLabels[p.size] ?? p.size,
+              if (p.size.isNotEmpty) companionSizeLabel(l, p.size),
               l.companionCr(p.challengeRatingText),
               if (p.speeds.isNotEmpty) formatBeastSpeeds(context.l5e, p.speeds),
             ].join(' · '),

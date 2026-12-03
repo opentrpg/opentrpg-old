@@ -16,9 +16,9 @@ class StatesSummary extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final labels = combatStatesOf(ref, character).labels;
     final theme = Theme.of(context);
     final l = context.l5e;
+    final labels = combatStatesOf(l, ref, character).labels;
     return Row(
       children: [
         Expanded(

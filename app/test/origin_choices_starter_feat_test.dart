@@ -33,7 +33,7 @@ void main() {
       );
       await originNext(tester);
       expect(find.byKey(const Key('step-origin')), findsOneWidget);
-      expect(find.text('Step 7 of 11 · Elecciones de raza y trasfondo'), findsOneWidget);
+      expect(find.text('Step 7 of 11 · Race and background choices'), findsOneWidget);
       expect(find.text('Chispa de ejemplo'), findsNothing);
       await originTap(tester, find.byKey(const Key('origin-option-race.abilityBonuses-str')));
       await originTap(tester, find.byKey(const Key('origin-option-race.abilityBonuses-wis')));
@@ -99,7 +99,7 @@ void main() {
 
       await originNext(tester);
       expect(
-        find.text('Dote inicial: elige la salvación que pierdes con Renuncia de ejemplo'),
+        find.text('Dote inicial: choose the saving throw you lose with Renuncia de ejemplo'),
         findsOneWidget,
       );
       expect(find.byKey(const Key('step-starter-feat')), findsOneWidget);

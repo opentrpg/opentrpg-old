@@ -1,12 +1,17 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 import 'package:opentrpg_dnd5e/characters/data/character_wizard_controller.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/character_fakes.dart';
 import 'first_class_choices_fixtures.dart';
 
 void main() {
+  final l = lookupDnd5eLocalizations(const Locale('en'));
+
   group('model', () {
     test('a class choice carries its class, level, set and requirement', () {
       final choice = OriginChoice.fromJson(
@@ -65,8 +70,8 @@ void main() {
       final fighter = plain.copyWith(classDetail: fighterWithChoices);
       expect(fighter.needsOriginStep, isTrue);
       expect(fighter.steps, contains(WizardStep.origin));
-      expect(fighter.originStepTitle, 'Tu clase');
-      expect(fighter.originStepLabel, 'Elecciones de clase');
+      expect(fighter.originStepTitleOf(l), 'Your class');
+      expect(fighter.originStepLabelOf(l), 'Class choices');
 
       final both = fighter.copyWith(
         race: const RaceDetail(
@@ -76,8 +81,8 @@ void main() {
           choices: OriginChoiceSpec(kinds: {'skills'}),
         ),
       );
-      expect(both.originStepTitle, 'Tu origen y tu clase');
-      expect(both.originStepLabel, 'Elecciones de origen y clase');
+      expect(both.originStepTitleOf(l), 'Your origin and your class');
+      expect(both.originStepLabelOf(l), 'Origin and class choices');
     });
 
     test('a language class choice is asked in the step and the one of an option waits', () {

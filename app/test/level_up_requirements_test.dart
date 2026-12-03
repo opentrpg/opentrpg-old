@@ -137,7 +137,7 @@ void main() {
       expect(find.byKey(const Key('sheet-features')), findsOneWidget);
       expect(find.text('Missing: Nivel 7 de Guerrero (tienes 3)'), findsOneWidget);
       expect(find.byKey(const Key('feature-ejemplo-reflejo-trigger')), findsOneWidget);
-      expect(find.text('Uses: 1 of 1 · Descanso corto'), findsOneWidget);
+      expect(find.text('Uses: 1 of 1 · Short rest'), findsOneWidget);
       expect(find.text('1 not available yet'), findsOneWidget);
 
       await levelUpTapKey(tester, 'features-available-now');

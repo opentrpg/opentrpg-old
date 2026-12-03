@@ -21,15 +21,9 @@ List<String> panelStrings(Object? value) =>
 Dnd5eCharacterController panelController(WidgetRef ref, CharacterDetail character) =>
     ref.read(dnd5eCharacterControllerProvider(character.id).notifier);
 
-CharacterResource? findResource(CharacterDetail character, String key, [String? nameFragment]) {
-  final resources = resourcesOf(character);
-  for (final r in resources) {
+CharacterResource? findResource(CharacterDetail character, String key) {
+  for (final r in resourcesOf(character)) {
     if (r.key == key) return r;
-  }
-  if (nameFragment == null) return null;
-  final fragment = nameFragment.toLowerCase();
-  for (final r in resources) {
-    if (r.name.toLowerCase().contains(fragment)) return r;
   }
   return null;
 }

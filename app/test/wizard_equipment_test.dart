@@ -37,9 +37,9 @@ void main() {
       final dagger = find.byKey(const Key('equipment-default-dagger'));
       expect(dagger, findsOneWidget);
       expect(find.descendant(of: dagger, matching: find.text('Quantity: 2')), findsOneWidget);
-      expect(find.descendant(of: dagger, matching: find.text('Clase')), findsOneWidget);
+      expect(find.descendant(of: dagger, matching: find.text('Class')), findsOneWidget);
       final symbol = find.byKey(const Key('equipment-default-holy-symbol'));
-      expect(find.descendant(of: symbol, matching: find.text('Trasfondo')), findsOneWidget);
+      expect(find.descendant(of: symbol, matching: find.text('Background')), findsOneWidget);
       expect(
         tester.getTopLeft(find.byKey(const Key('equipment-origin-characterClass'))).dy,
         lessThan(tester.getTopLeft(dagger).dy),
@@ -52,7 +52,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('equipment-choice-0')),
-          matching: find.text('Clase'),
+          matching: find.text('Class'),
         ),
         findsOneWidget,
       );
@@ -66,7 +66,7 @@ void main() {
       expect(find.text('Choices 0 of 2'), findsOneWidget);
 
       await wizardNext(tester);
-      expect(find.text('Completa todas las elecciones de equipo'), findsOneWidget);
+      expect(find.text('Complete all equipment choices'), findsOneWidget);
 
       await wizardTap(tester, find.byKey(const Key('equipment-option-0-0')));
       expect(find.text('Choices 1 of 2'), findsOneWidget);
@@ -129,7 +129,7 @@ void main() {
       expect(find.byKey(const Key('equipment-option-0-0')), findsNothing);
 
       await wizardNext(tester);
-      expect(find.text('Escribe el resultado de la tirada de oro'), findsOneWidget);
+      expect(find.text('Enter the result of the gold roll'), findsOneWidget);
 
       await tester.enterText(find.byKey(const Key('equipment-gold-roll')), '4');
       await tester.pumpAndSettle();

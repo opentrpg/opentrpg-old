@@ -37,14 +37,14 @@ class SkillRow extends StatelessWidget {
         size: 18,
         semanticLabel: status ?? l.sheetNotProficient,
       ),
-      title: Text(skillLabel(skill.index, skill.name)),
+      title: Text(skillLabel(l, skill.index, skill.name)),
       subtitle: status == null ? null : Text(status),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           StatValue(
             statKey: 'skill.${skill.index}',
-            title: skillLabel(skill.index, skill.name),
+            title: skillLabel(l, skill.index, skill.name),
             text: formatModifier(skill.value),
             breakdown: character.sheet.breakdown('skill.${skill.index}'),
             style: sheetNumeric(Theme.of(context).textTheme.titleMedium),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
 import 'sheet_editor_form.dart';
@@ -83,14 +84,15 @@ mixin SheetEditorFields on ConsumerState<SheetEditorForm> {
   int get totalLevel => classes.fold(0, (sum, c) => sum + c.level);
 
   List<({String index, String label, String ability})> get skills {
+    final l = context.l5e;
     final fromSheet = initial.sheet.skills;
     if (fromSheet.isNotEmpty) {
       return [
         for (final s in fromSheet)
-          (index: s.index, label: skillLabel(s.index, s.name), ability: s.ability),
+          (index: s.index, label: skillLabel(l, s.index, s.name), ability: s.ability),
       ];
     }
-    return [for (final e in skillLabels.entries) (index: e.key, label: e.value, ability: '')];
+    return [for (final i in skillIndexes) (index: i, label: skillLabel(l, i), ability: '')];
   }
 
   void disposeEditor() {

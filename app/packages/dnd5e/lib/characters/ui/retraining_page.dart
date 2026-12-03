@@ -76,11 +76,11 @@ class _RetrainingPageState extends ConsumerState<RetrainingPage>
     if (choice.featName case final name?) {
       return choice.ability == null
           ? l.retrainingCurrentFeat(name)
-          : l.retrainingCurrentFeatAbility(name, abilityAbbreviation(choice.ability!));
+          : l.retrainingCurrentFeatAbility(name, abilityAbbreviation(l, choice.ability!));
     }
     return [
       for (final e in (choice.asi ?? const <String, int>{}).entries)
-        l.retrainingCurrentAsi(e.value, abilityName(e.key)),
+        l.retrainingCurrentAsi(e.value, abilityName(l, e.key)),
     ].join(', ');
   }
 

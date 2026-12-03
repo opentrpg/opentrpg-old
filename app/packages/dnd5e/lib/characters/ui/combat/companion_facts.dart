@@ -69,11 +69,11 @@ class CompanionFacts extends StatelessWidget {
             children: [
               for (final e in p.skills.entries)
                 CompanionFact(
-                  label: skillLabel(e.key),
+                  label: skillLabel(l, e.key),
                   value: StatValue(
                     statKey: 'companion.skill.${e.key}',
                     text: formatModifier(e.value),
-                    title: skillLabel(e.key),
+                    title: skillLabel(l, e.key),
                     breakdown: p.breakdowns['skill.${e.key}'],
                   ),
                 ),

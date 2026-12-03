@@ -19,8 +19,8 @@ Future<void> addCombatState(BuildContext context, WidgetRef ref, CharacterDetail
     await setCombatExhaustion(context, ref, character);
     return;
   }
-  final title = conditionTitle(picked.index, picked.displayName);
   final l = context.l5e;
+  final title = conditionTitle(l, picked.index, picked.displayName);
   await runUndoableCombat(
     context,
     ref,
@@ -67,6 +67,6 @@ Future<void> setCombatExhaustion(
     ref,
     characterId: character.id,
     action: () => combatController(ref, character).patchCombat(CombatPatch(exhaustionLevel: level)),
-    describe: (_, _) => l.vitalsExhaustionSet(conditionTitle('exhaustion'), level),
+    describe: (_, _) => l.vitalsExhaustionSet(conditionTitle(l, 'exhaustion'), level),
   );
 }

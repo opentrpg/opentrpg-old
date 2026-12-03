@@ -77,7 +77,7 @@ void main() {
       expect(find.text('Points spent: 1 of 2'), findsOneWidget);
 
       await levelUpNext(tester);
-      expect(levelUpError('Reparte 2 puntos (ninguna puede pasar de 20)'), findsOneWidget);
+      expect(levelUpError('Spread 2 points (none can go above 20)'), findsOneWidget);
 
       await levelUpTapKey(tester, 'levelup-asi-dex-plus');
       expect(find.text('Points spent: 2 of 2'), findsOneWidget);
@@ -87,7 +87,7 @@ void main() {
 
       await levelUpNext(tester);
       expect(find.byKey(const Key('levelup-review')), findsOneWidget);
-      expect(find.text('+1 Fue, +1 Des'), findsOneWidget);
+      expect(find.text('+1 Str, +1 Dex'), findsOneWidget);
     });
 
     testWidgets('Improvement: a maximum of the sheet itself allows going over 20', (tester) async {
@@ -114,7 +114,7 @@ void main() {
 
       await levelUpNext(tester);
       expect(find.byKey(const Key('levelup-review')), findsOneWidget);
-      expect(find.text('+2 Fue'), findsOneWidget);
+      expect(find.text('+2 Str'), findsOneWidget);
     });
   });
 }

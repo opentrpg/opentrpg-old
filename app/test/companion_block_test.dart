@@ -20,7 +20,7 @@ void main() {
 
     expect(find.byKey(const Key('companion-pending')), findsOneWidget);
     expect(
-      find.text('Vínculo de ejemplo: choose a beast (VD 1/4 o menos, tamaño pequeña o mediana).'),
+      find.text('Vínculo de ejemplo: choose a beast (CR 1/4 or less, size small or medium).'),
       findsOneWidget,
     );
 
@@ -46,7 +46,7 @@ void main() {
     final characters = repoCompanion(companion: makeCompanionJson());
     await pumpCompanion(tester, characters: characters);
 
-    expect(find.text('Wolf · Mediana · CR 1/4 · 40 ft.'), findsOneWidget);
+    expect(find.text('Wolf · Medium · CR 1/4 · 40 ft.'), findsOneWidget);
     expect(find.byKey(const Key('companion-hp')), findsOneWidget);
 
     await tapCompanion(tester, 'stat-companion.armorClass');
@@ -117,8 +117,8 @@ void main() {
 
     final detail = describeChange(request) as SheetChangeDetail;
     expect(detail.fields, [
-      (label: 'Bestia', before: 'Wolf', after: 'Boar'),
-      (label: 'Nombre', before: 'Ceniza', after: 'Colmillo'),
+      (label: 'Beast', before: 'Wolf', after: 'Boar'),
+      (label: 'Name', before: 'Ceniza', after: 'Colmillo'),
     ]);
     expect(request.type.label, 'Animal companion');
   });

@@ -25,10 +25,13 @@ class SkillsTab extends StatelessWidget {
       for (final ability in _skillAbilities)
         (
           ability: ability,
-          skills: [
-            for (final skill in character.sheet.skills)
-              if (abilityKeyOf(skill.ability) == ability) skill,
-          ]..sort((a, b) => skillLabel(a.index, a.name).compareTo(skillLabel(b.index, b.name))),
+          skills:
+              [
+                for (final skill in character.sheet.skills)
+                  if (abilityKeyOf(skill.ability) == ability) skill,
+              ]..sort(
+                (a, b) => skillLabel(l, a.index, a.name).compareTo(skillLabel(l, b.index, b.name)),
+              ),
         ),
     ];
     final passives = [

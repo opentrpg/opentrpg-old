@@ -40,8 +40,8 @@ class AbilitiesStep extends ConsumerWidget {
             for (final m in AbilityMethod.values)
               ButtonSegment(
                 value: m,
-                tooltip: m.label,
-                label: Text(m.shortLabel, maxLines: 1, softWrap: false),
+                tooltip: m.labelOf(l),
+                label: Text(m.shortLabelOf(l), maxLines: 1, softWrap: false),
               ),
           ],
           selected: {state.method},
@@ -49,7 +49,7 @@ class AbilitiesStep extends ConsumerWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          state.method.help,
+          state.method.helpOf(l),
           key: const Key('wizard-method-help'),
           style: theme.textTheme.bodySmall,
         ),

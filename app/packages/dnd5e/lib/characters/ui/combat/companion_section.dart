@@ -89,7 +89,7 @@ class CompanionSection extends ConsumerWidget {
         children: [
           Text(
             feature.creatures.isEmpty
-                ? l.companionPickBeast(feature.featureName, feature.filterText)
+                ? l.companionPickBeast(feature.featureName, feature.filterTextOf(l))
                 : l.companionPickCreature(feature.featureName),
             style: theme.textTheme.bodyMedium,
           ),

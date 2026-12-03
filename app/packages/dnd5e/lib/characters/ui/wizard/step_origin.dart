@@ -46,7 +46,7 @@ class OriginStep extends ConsumerWidget {
       key: const Key('step-origin'),
       padding: stepPadding,
       children: [
-        LevelUpHeading(state.originStepTitle, subtitle: state.originStepSubtitle),
+        LevelUpHeading(state.originStepTitleOf(l), subtitle: state.originStepSubtitleOf(l)),
         if (choices.isEmpty) Text(l.wizardOriginNothing),
         for (final choice in choices)
           OriginChoiceView(

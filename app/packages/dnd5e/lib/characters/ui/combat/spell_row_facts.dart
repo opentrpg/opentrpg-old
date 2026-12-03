@@ -76,13 +76,13 @@ mixin SpellRowFacts on ConsumerState<SpellRow>, SpellRowData, SpellRowCasting {
         ),
       if (d.dcAbility != null)
         casting == null
-            ? Text(l.spellsSaveOf(abilityName(d.dcAbility!)), style: theme.textTheme.bodyMedium)
+            ? Text(l.spellsSaveOf(abilityName(l, d.dcAbility!)), style: theme.textTheme.bodyMedium)
             : factRow(
                 l.spellsSave,
                 StatValue(
                   statKey: 'spell.$spellIndex.dc',
                   title: l.spellsSaveDcTitle(d.name),
-                  text: l.spellsSaveDcAbility(saveDc, abilityName(d.dcAbility!)),
+                  text: l.spellsSaveDcAbility(saveDc, abilityName(l, d.dcAbility!)),
                   totalText: l.spellsSaveDc(saveDc),
                   breakdown: breakdowns[dcKey],
                   style: style,
@@ -122,7 +122,7 @@ mixin SpellRowFacts on ConsumerState<SpellRow>, SpellRowData, SpellRowCasting {
                     source: 'ability',
                     label: ability.isEmpty
                         ? l.spellsAbilityModifier
-                        : l.spellsAbilityModifierOf(abilityName(ability)),
+                        : l.spellsAbilityModifierOf(abilityName(l, ability)),
                     value: modifier,
                   ),
               ],
@@ -152,7 +152,7 @@ mixin SpellRowFacts on ConsumerState<SpellRow>, SpellRowData, SpellRowCasting {
         key: Key('spell-spend-$spellIndex'),
         onPressed: null,
         child: Text(
-          l.spellsNoUsesUntil(use.recharge.label.toLowerCase()),
+          l.spellsNoUsesUntil(use.recharge.labelOf(l).toLowerCase()),
           maxLines: 2,
           textAlign: TextAlign.center,
         ),

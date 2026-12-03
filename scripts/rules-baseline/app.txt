@@ -1,8 +1,6 @@
 comments app/test/appearance_test.dart
-comments app/test/class_theme_test.dart
 comments app/test/combat_fixed_height_test.dart
 comments app/test/combat_landscape_test.dart
-comments app/test/features/characters/condition_picker_test.dart
 comments app/test/game_system_test.dart
 comments app/test/helpers/app_pump.dart
 comments app/test/helpers/character_fakes.dart

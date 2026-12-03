@@ -94,8 +94,8 @@ void main() {
       expect(find.text('Size: Small · Escamado', findRichText: true), findsOneWidget);
       expect(find.byKey(const Key('tile-speed-swim')), findsOneWidget);
       expect(find.byKey(const Key('tile-speed-climb')), findsOneWidget);
-      expect(find.text('Nado'), findsOneWidget);
-      expect(find.text('Trepar'), findsOneWidget);
+      expect(find.text('Swim'), findsOneWidget);
+      expect(find.text('Climb'), findsOneWidget);
 
       await tapSheetRules(tester, find.byKey(const Key('class-save-dc-classSaveDc.vigia.0')));
       final sheet = find.byKey(const Key('breakdown-sheet'));

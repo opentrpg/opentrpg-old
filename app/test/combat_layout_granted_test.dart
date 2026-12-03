@@ -43,7 +43,7 @@ void main() {
     testWidgets('"Cast" spends a use of the spell and not a slot', (tester) async {
       final repo = granted();
       await layoutPump(tester, characters: repo, catalog: catalog);
-      expect(text(tester, 'spell-cost-shield'), '1/descanso largo');
+      expect(text(tester, 'spell-cost-shield'), '1/long rest');
       expect(find.byKey(const Key('spell-level-shield')), findsNothing);
 
       await layoutTap(tester, 'spell-spend-shield');
@@ -60,7 +60,7 @@ void main() {
       final cast = find.byKey(const Key('spell-spend-shield'));
       expect(tester.widget<ButtonStyleButton>(cast).onPressed, isNull);
       expect(
-        find.descendant(of: cast, matching: find.text('No uses until descanso largo')),
+        find.descendant(of: cast, matching: find.text('No uses until long rest')),
         findsOneWidget,
       );
     });
@@ -70,7 +70,7 @@ void main() {
       await layoutPump(tester, characters: repo, catalog: catalog);
       final cast = find.byKey(const Key('spell-spend-shield'));
       expect(tester.widget<ButtonStyleButton>(cast).onPressed, isNull);
-      expect(find.text('No uses until descanso largo'), findsOneWidget);
+      expect(find.text('No uses until long rest'), findsOneWidget);
       expect(repo.spellCasts, isEmpty);
     });
 

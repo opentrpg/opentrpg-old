@@ -1,0 +1,104 @@
+import '../models.dart';
+import 'controller_base.dart';
+
+mixin SheetActions on CharacterControllerBase {
+  Future<SheetSaveResult> saveSheet(SheetPatch patch) async {
+    final result = await repository.patchSheet(id, patch);
+    switch (result) {
+      case Saved(:final detail):
+        core.apply(detail);
+      case PendingApproval():
+        await core.reload();
+    }
+    return result;
+  }
+
+  Future<void> prepareSpells(Map<String, List<String>> classes) async =>
+      core.apply(await repository.prepareSpells(id, classes));
+
+  Future<void> keepSpellPreparation() async =>
+      core.apply(await repository.keepSpellPreparation(id));
+
+  Future<void> patchCombat(CombatPatch patch) async =>
+      core.apply(await repository.patchCombat(id, patch));
+
+  Future<DamageOutcome> applyDamage(int amount) async {
+    final result = await repository.applyDamage(id, amount);
+    core.apply(result.character);
+    return result.outcome;
+  }
+
+  Future<SheetSaveResult> setCompanion({
+    required String beastIndex,
+    required String name,
+    String? companionId,
+  }) async {
+    final result = await repository.setCompanion(
+      id,
+      beastIndex: beastIndex,
+      name: name,
+      companionId: companionId,
+    );
+    switch (result) {
+      case Saved(:final detail):
+        core.apply(detail);
+      case PendingApproval():
+        await core.reload();
+    }
+    return result;
+  }
+
+  Future<SheetSaveResult> setItemEnhancements(String itemId, List<String> options) async {
+    final result = await repository.setItemEnhancements(id, itemId, options);
+    switch (result) {
+      case Saved(:final detail):
+        core.apply(detail);
+      case PendingApproval():
+        await core.reload();
+    }
+    return result;
+  }
+
+  Future<void> addCompanion({required String beastIndex, required String name}) async =>
+      core.apply(await repository.addCompanion(id, beastIndex: beastIndex, name: name));
+
+  Future<void> trackCompanionHp({int? delta, int? current, String? companionId}) async =>
+      core.apply(
+        await repository.trackCompanionHp(
+          id,
+          delta: delta,
+          current: current,
+          companionId: companionId,
+        ),
+      );
+
+  Future<void> deleteCompanion({String? companionId}) async {
+    await repository.deleteCompanion(id, companionId: companionId);
+    await core.reload();
+  }
+
+  Future<SheetSaveResult> retrain({
+    required String choiceId,
+    Map<String, int>? asi,
+    String? feat,
+    String? ability,
+  }) async {
+    final result = await repository.retrain(
+      id,
+      choiceId: choiceId,
+      asi: asi,
+      feat: feat,
+      ability: ability,
+    );
+    switch (result) {
+      case Saved(:final detail):
+        core.apply(detail);
+      case PendingApproval():
+        await core.reload();
+    }
+    return result;
+  }
+
+  Future<void> replaceInvalidChoices(List<LevelUpChoiceAnswer> answers) async =>
+      core.apply(await repository.replaceInvalidChoices(id, answers));
+}

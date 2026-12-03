@@ -48,11 +48,11 @@ Future<void> rollSkill(
 ]) => rollAndShow(
   context,
   d20Expression(skill.value, mode: mode),
-  label: skillLabel(skill.index, skill.name),
+  label: skillLabel(context.l5e, skill.index, skill.name),
 );
 
 Future<void> rollSkillWithMode(BuildContext context, SheetSkill skill) async {
-  final mode = await pickAdvantageMode(context, skillLabel(skill.index, skill.name));
+  final mode = await pickAdvantageMode(context, skillLabel(context.l5e, skill.index, skill.name));
   if (mode == null || !context.mounted) return;
   await rollSkill(context, skill, mode);
 }

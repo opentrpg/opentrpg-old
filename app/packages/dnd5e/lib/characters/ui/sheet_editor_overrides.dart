@@ -47,7 +47,7 @@ mixin SheetEditorOverrides
                                   DropdownMenuItem(
                                     value: f,
                                     child: Text(
-                                      overrideFieldLabel(f),
+                                      overrideFieldLabel(l, f),
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),

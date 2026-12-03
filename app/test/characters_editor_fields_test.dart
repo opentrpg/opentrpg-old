@@ -113,7 +113,7 @@ void main() {
       );
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1/edit');
 
-      expect(find.text('Característica de conjuros (Wizard)'), findsOneWidget);
+      expect(find.text('Spellcasting ability (Wizard)'), findsOneWidget);
       expect(find.textContaining('5 Wisdom'), findsOneWidget);
       await tester.enterText(find.byKey(const Key('override-value-0')), '4');
       await tapAndSettle(tester, find.byKey(const Key('editor-save-bottom')));

@@ -99,18 +99,18 @@ void main() {
     await _pump(tester, character, inventory);
 
     expect(find.byType(Chip), findsNothing);
-    expect(find.text('Armaduras ligeras'), findsOneWidget);
-    expect(find.text('Escudos'), findsOneWidget);
-    expect(find.text('Armas sencillas'), findsOneWidget);
+    expect(find.text('Light armor'), findsOneWidget);
+    expect(find.text('Shields'), findsOneWidget);
+    expect(find.text('Simple weapons'), findsOneWidget);
     expect(find.text('Hand crossbows'), findsOneWidget);
     expect(find.text('thieves-tools'), findsNothing);
 
     expect(find.text("Thieves' Tools"), findsOneWidget);
     expect(
       _detail(tester, 'tool-thieves-tools'),
-      'Expertise · Source: clase, trasfondo · In the inventory',
+      'Expertise · Source: class, background · In the inventory',
     );
-    expect(_detail(tester, 'tool-brewers-supplies'), 'Source: trasfondo · You do not have it');
+    expect(_detail(tester, 'tool-brewers-supplies'), 'Source: background · You do not have it');
     expect(_detail(tester, 'tool-lute'), 'Source: added by hand · In the inventory');
     expect(
       find.descendant(
@@ -121,9 +121,9 @@ void main() {
     );
 
     expect(find.text('Dwarvish'), findsOneWidget);
-    expect(_detail(tester, 'language-dwarvish'), 'Source: raza');
+    expect(_detail(tester, 'language-dwarvish'), 'Source: race');
     expect(find.text('Secret cant'), findsOneWidget);
-    expect(_detail(tester, 'weapon-hand-crossbows'), 'Source: raza');
+    expect(_detail(tester, 'weapon-hand-crossbows'), 'Source: race');
     expect(find.byKey(const Key('proficiency-info-weapon-simple-weapons')), findsNothing);
 
     final brewer = tester.getTopLeft(find.text("Brewer's Supplies")).dy;

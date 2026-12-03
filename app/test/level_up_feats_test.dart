@@ -64,12 +64,12 @@ void main() {
 
       await levelUpTapKey(tester, 'levelup-option-asi-grappler');
       await levelUpNext(tester);
-      expect(levelUpError('Elige una dote'), findsOneWidget);
+      expect(levelUpError('Choose a feat'), findsOneWidget);
 
       await levelUpTapKey(tester, 'levelup-option-asi-sturdy');
       expect(find.byKey(const Key('levelup-feat-ability-str')), findsOneWidget);
       await levelUpNext(tester);
-      expect(levelUpError('Elige la característica que sube Sturdy'), findsOneWidget);
+      expect(levelUpError('Choose the ability that Sturdy raises'), findsOneWidget);
 
       await levelUpTapKey(tester, 'levelup-feat-ability-con');
       await levelUpNext(tester);
@@ -125,7 +125,7 @@ void main() {
       expect(find.byKey(const Key('levelup-removed-save-dex')), findsNothing);
       await levelUpNext(tester);
       expect(
-        levelUpError('Elige la salvación que pierdes con Renuncia de ejemplo'),
+        levelUpError('Choose the saving throw you lose with Renuncia de ejemplo'),
         findsOneWidget,
       );
 

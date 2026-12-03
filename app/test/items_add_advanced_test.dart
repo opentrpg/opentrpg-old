@@ -60,7 +60,7 @@ void main() {
       expect(find.text('• +3 Dexterity'), findsOneWidget);
       expect(find.text('• Strength 19'), findsOneWidget);
       expect(find.text('• +1 to all saves'), findsOneWidget);
-      expect(find.text('• +2 Sigilo'), findsOneWidget);
+      expect(find.text('• +2 Stealth'), findsOneWidget);
       expect(find.text('• +1 AC'), findsOneWidget);
       expect(find.byKey(const Key('override-mark-modifiers')), findsOneWidget);
     });

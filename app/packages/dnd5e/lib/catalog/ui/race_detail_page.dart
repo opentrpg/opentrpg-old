@@ -44,7 +44,7 @@ class RaceDetailPage extends ConsumerWidget {
             if (r.heightWeight != null)
               FactRow(
                 l.catalogRaceHeightWeight,
-                describeHeightWeightTable(r.heightWeight!),
+                describeHeightWeightTable(l, r.heightWeight!),
                 key: const Key('race-height-weight'),
               ),
             if (r.traits.isNotEmpty) ...[
@@ -94,7 +94,7 @@ List<Widget> subraceDetails(Dnd5eLocalizations l, Subrace subrace) => [
   if (subrace.heightWeight != null)
     FactRow(
       l.catalogRaceHeightWeight,
-      describeHeightWeightTable(subrace.heightWeight!),
+      describeHeightWeightTable(l, subrace.heightWeight!),
       key: Key('subrace-height-weight-${subrace.index}'),
     ),
   if (subrace.description.isNotEmpty) Paragraphs(subrace.description),

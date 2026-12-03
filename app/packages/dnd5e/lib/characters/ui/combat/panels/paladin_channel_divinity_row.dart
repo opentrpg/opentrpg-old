@@ -24,7 +24,7 @@ class PaladinChannelDivinityRow extends ConsumerWidget {
     final left = channel.max - channel.used;
 
     Future<void> use() async {
-      final resource = findResource(c, 'channel-divinity', 'channel divinity');
+      final resource = findResource(c, 'channel-divinity');
       if (resource == null) {
         showCombatMessage(context, l.paladinChannelMissing);
         return;

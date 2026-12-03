@@ -37,7 +37,7 @@ class EquipmentOriginBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
-        origin.label,
+        origin.labelOf(context.l5e),
         style: Theme.of(context).textTheme.labelSmall?.copyWith(color: tokens.boneMuted),
       ),
     );

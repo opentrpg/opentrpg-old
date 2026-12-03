@@ -59,7 +59,7 @@ mixin SheetEditorProficiencies
               ),
               Expanded(
                 child: Text(
-                  s.ability.isEmpty ? s.label : '${s.label} (${abilityAbbreviation(s.ability)})',
+                  s.ability.isEmpty ? s.label : '${s.label} (${abilityAbbreviation(l, s.ability)})',
                 ),
               ),
               Text(l.sheetEditorExpertise),

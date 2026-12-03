@@ -72,7 +72,7 @@ class ProficienciesSection extends ConsumerWidget {
     String nameOf(ProficiencyType type, String key) => switch (type) {
       ProficiencyType.tool => tools.nameOf(key),
       ProficiencyType.language => languages.nameOf(key),
-      _ => armorWeaponProficiencyName(key),
+      _ => armorWeaponProficiencyName(l, key),
     };
 
     return Column(

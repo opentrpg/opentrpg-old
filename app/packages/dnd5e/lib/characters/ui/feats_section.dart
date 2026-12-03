@@ -23,7 +23,7 @@ class FeatsSection extends StatelessWidget {
         : l.sheetFeatsLevel(feat.level);
     return [
       where,
-      if (feat.ability != null) l.sheetFeatsAbility(abilityAbbreviation(feat.ability!)),
+      if (feat.ability != null) l.sheetFeatsAbility(abilityAbbreviation(l, feat.ability!)),
     ].join(' · ');
   }
 
@@ -68,7 +68,7 @@ class FeatsSection extends StatelessWidget {
               trigger: feat.trigger,
               requirements: feat.requirements,
               uses: feat.uses,
-              rechargeLabel: rechargeLabelOf,
+              rechargeLabel: (recharge) => rechargeLabelOf(l, recharge),
               description: feat.description.isEmpty
                   ? Text(l.sheetFeatsMissing)
                   : ClampedDescription(

@@ -102,7 +102,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm>
                 key: const Key('editor-hp-mode'),
                 showSelectedIcon: false,
                 segments: [
-                  for (final m in HpMode.values) ButtonSegment(value: m, label: Text(m.label)),
+                  for (final m in HpMode.values) ButtonSegment(value: m, label: Text(m.labelOf(l))),
                 ],
                 selected: {hpMode},
                 onSelectionChanged: (s) => setState(() {

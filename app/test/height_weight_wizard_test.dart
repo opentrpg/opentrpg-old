@@ -18,7 +18,7 @@ void main() {
       await tapHeightWeight(tester, find.byKey(const Key('basics-roll-height-weight')));
       expect(fieldText(tester, 'basics-height'), '58');
       expect(fieldText(tester, 'basics-weight'), '164');
-      expect(find.text('Altura 2d8 = 8 → 4\' 10" · Peso 2d4 = 8 → 164 lb'), findsOneWidget);
+      expect(find.text('Height 2d8 = 8 → 4\' 10" · Weight 2d4 = 8 → 164 lb'), findsOneWidget);
       expect(find.text('4\' 10" (147 cm) · 164 lb (74 kg)'), findsOneWidget);
       await tapHeightWeight(tester, find.byKey(const Key('subrace-tall-folk')));
       await tapHeightWeight(tester, find.byKey(const Key('basics-roll-height-weight')));
@@ -41,7 +41,7 @@ void main() {
       expect(find.byKey(const Key('basics-height')), findsOneWidget);
       expect(find.byKey(const Key('basics-roll-height-weight')), findsNothing);
       expect(
-        find.text('Esta raza no tiene tabla de altura y peso; escríbelos a mano.'),
+        find.text('This race has no height and weight table; type them by hand.'),
         findsOneWidget,
       );
       expect(find.byKey(const Key('basics-no-height-weight-table')), findsOneWidget);

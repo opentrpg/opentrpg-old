@@ -14,16 +14,12 @@ enum SlotRecovery {
     classIndex: 'wizard',
     panelKey: 'arcaneRecovery',
     resourceKey: 'arcane-recovery',
-    resourceName: 'arcane recovery',
-    resourceNameEs: 'recuperación arcana',
     action: 'arcane-recovery',
   ),
   natural(
     classIndex: 'druid',
     panelKey: 'naturalRecovery',
     resourceKey: 'natural-recovery',
-    resourceName: 'natural recovery',
-    resourceNameEs: 'recuperación natural',
     action: 'natural-recovery',
   );
 
@@ -31,8 +27,6 @@ enum SlotRecovery {
     required this.classIndex,
     required this.panelKey,
     required this.resourceKey,
-    required this.resourceName,
-    required this.resourceNameEs,
     required this.action,
   });
 
@@ -40,8 +34,6 @@ enum SlotRecovery {
 
   final String panelKey;
   final String resourceKey;
-  final String resourceName;
-  final String resourceNameEs;
 
   final String action;
 
@@ -58,9 +50,7 @@ enum SlotRecovery {
 int? slotRecoveryBudget(CharacterDetail character, SlotRecovery recovery) {
   final panel = character.combat.panelOf(recovery.classIndex);
   if (panel == null) return null;
-  final resource =
-      findResource(character, recovery.resourceKey, recovery.resourceName) ??
-      findResource(character, recovery.resourceKey, recovery.resourceNameEs);
+  final resource = findResource(character, recovery.resourceKey);
   final data = panelMap(panel.data[recovery.panelKey]);
   final available = resource != null
       ? remainingOf(resource) > 0

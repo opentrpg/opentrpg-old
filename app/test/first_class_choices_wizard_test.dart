@@ -9,19 +9,19 @@ import 'first_class_choices_fixtures.dart';
 
 void main() {
   group('creation wizard', () {
-    testWidgets('a human fighter chooses a style in the "Tu clase" step', (tester) async {
+    testWidgets('a human fighter chooses a style in the "Your class" step', (tester) async {
       final characters = await firstClassToBackground(tester, choices: firstClassChoicesJson());
       await firstClassNext(tester);
 
       expect(find.byKey(const Key('step-origin')), findsOneWidget);
-      expect(find.text('Step 7 of 10 · Elecciones de clase'), findsOneWidget);
-      expect(find.text('Tu clase'), findsOneWidget);
+      expect(find.text('Step 7 of 10 · Class choices'), findsOneWidget);
+      expect(find.text('Your class'), findsOneWidget);
       expect(find.text('Fighting Style'), findsOneWidget);
       expect(find.text('Class · level 1'), findsWidgets);
       expect(find.byKey(const Key('origin-choice-class.estilo-arma-weapon')), findsNothing);
 
       await firstClassNext(tester);
-      expect(find.text('Fighting Style: falta 1 elección'), findsOneWidget);
+      expect(find.text('Fighting Style: 1 choice missing'), findsOneWidget);
 
       await firstClassTap(
         tester,
@@ -29,7 +29,7 @@ void main() {
       );
       expect(find.byKey(const Key('origin-choice-class.estilo-arma-weapon')), findsOneWidget);
       await firstClassNext(tester);
-      expect(find.text('Arma del estilo: falta 1 elección'), findsOneWidget);
+      expect(find.text('Arma del estilo: 1 choice missing'), findsOneWidget);
       await firstClassTap(
         tester,
         find.byKey(const Key('origin-option-class.estilo-arma-weapon-longsword')),
@@ -56,15 +56,17 @@ void main() {
       ]);
     });
 
-    testWidgets('with race and class the step is titled "Tu origen y tu clase"', (tester) async {
+    testWidgets('with race and class the step is titled "Your origin and your class"', (
+      tester,
+    ) async {
       await firstClassToBackground(
         tester,
         race: 'half-elf',
         choices: [makeOriginChoiceJson(), ...firstClassChoicesJson().take(1)],
       );
       await firstClassNext(tester);
-      expect(find.text('Step 7 of 10 · Elecciones de origen y clase'), findsOneWidget);
-      expect(find.text('Tu origen y tu clase'), findsOneWidget);
+      expect(find.text('Step 7 of 10 · Origin and class choices'), findsOneWidget);
+      expect(find.text('Your origin and your class'), findsOneWidget);
       expect(find.text('Habilidades (raza)'), findsOneWidget);
       expect(find.text('Fighting Style'), findsOneWidget);
     });

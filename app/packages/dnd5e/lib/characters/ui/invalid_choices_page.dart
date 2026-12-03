@@ -86,7 +86,7 @@ class _InvalidChoicesPageState extends ConsumerState<InvalidChoicesPage>
                   reason: plan.invalid
                       .where((i) => i.replaceKey == choice.key)
                       .firstOrNull
-                      ?.displayReason,
+                      ?.displayReasonOf(l),
                   picked: picked[choice.key],
                   ability: abilities[choice.key],
                   onPick: (index) => toggle(choice, index),

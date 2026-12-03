@@ -1,0 +1,60 @@
+import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
+
+import '../models.dart';
+import 'activity_log.dart';
+import 'controller_base.dart';
+
+mixin ResourceActions on CharacterControllerBase, CharacterActivityLog {
+  Future<void> saveResourceRolls(String resourceId, List<int> values) async =>
+      core.apply(await repository.saveResourceRolls(id, resourceId, values));
+
+  Future<void> rechargeOnInitiative() async =>
+      core.apply(await repository.rechargeOnInitiative(id));
+
+  Future<bool> rechargeRoll(String resourceId, int value) async {
+    final result = await repository.rechargeRoll(id, resourceId, value);
+    core.apply(result.character);
+    return result.recharged;
+  }
+
+  Future<void> spendSpellSlot(int level, {int amount = 1}) async {
+    await repository.spendSpellSlot(id, level, amount: amount);
+    await core.reload();
+  }
+
+  Future<void> restoreSpellSlot(int level, {int amount = 1}) async {
+    await repository.restoreSpellSlot(id, level, amount: amount);
+    await core.reload();
+  }
+
+  Future<void> spendResource(String resourceId, {int amount = 1}) async {
+    await repository.spendResource(id, resourceId, amount: amount);
+    await core.reload();
+    final resource = ref
+        .read(characterControllerProvider(id))
+        .value
+        ?.dnd5e
+        .resources
+        .where((r) => r.id == resourceId)
+        .firstOrNull;
+    if (resource != null) {
+      report(
+        resource.name,
+        detail: logStrings.characterActivityResourceLeft(
+          resource.max - resource.used,
+          resource.max,
+        ),
+      );
+    }
+  }
+
+  Future<void> restoreResource(String resourceId, {int amount = 1}) async {
+    await repository.restoreResource(id, resourceId, amount: amount);
+    await core.reload();
+  }
+
+  Future<void> shortRest({Map<String, int> hitDice = const {}}) async =>
+      core.apply(await repository.shortRest(id, hitDice: hitDice));
+
+  Future<void> longRest() async => core.apply(await repository.longRest(id));
+}

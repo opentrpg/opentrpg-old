@@ -71,7 +71,7 @@ class SpellcastingRow extends StatelessWidget {
           ],
           if (sc.abilityOverridden) ...[
             Text(
-              ' · ${abilityName(sc.ability)}',
+              ' · ${abilityName(l, sc.ability)}',
               key: Key('sheet-spell-ability-${sc.classIndex}'),
               style: style,
             ),

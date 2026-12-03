@@ -75,7 +75,7 @@ class _PrepareSpellsPageState extends ConsumerState<PrepareSpellsPage> with Prep
             children: [
               if (reason != null)
                 Text(
-                  reason.label,
+                  reason.labelOf(l),
                   key: const Key('prepare-reason'),
                   style: theme.textTheme.titleMedium,
                 ),

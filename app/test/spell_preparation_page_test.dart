@@ -16,7 +16,7 @@ void main() {
 
       expect(locationOf(router), prepareRoute);
       expect(find.byKey(const Key('prepare-spells')), findsOneWidget);
-      expect(find.text('Tras el descanso largo'), findsOneWidget);
+      expect(find.text('After the long rest'), findsOneWidget);
       expect(find.byType(BackButton), findsNothing);
 
       await tester.binding.handlePopRoute();

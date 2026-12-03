@@ -38,7 +38,7 @@ void main() {
       await tester.tap(find.byKey(const Key('change-request-tile-cr1')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('change-field-table')), findsOneWidget);
-      expect(find.byKey(const Key('change-before-Nombre')), findsOneWidget);
+      expect(find.byKey(const Key('change-before-Name')), findsOneWidget);
       expect(find.text('Thorin'), findsWidgets);
       expect(find.text('Thorin II'), findsOneWidget);
       expect(find.text('15 (+2)'), findsOneWidget);

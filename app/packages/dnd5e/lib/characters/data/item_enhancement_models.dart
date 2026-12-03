@@ -1,8 +1,3 @@
-// Item enhancements and grafts (phase 35): the feature that lets a character
-// enhance concrete inventory entries (`ItemEnhancementFeatureDto`), the
-// enhanced entries as the sheet shows them (`CharacterItemEnhancementDto`)
-// and the grafts with their body slot (`CharacterGraftDto`).
-
 import 'package:opentrpg_core/core/ui/breakdown.dart' show ValueBreakdown;
 
 Map<String, dynamic> _map(Object? value) =>
@@ -30,7 +25,6 @@ List<T> _objects<T>(Object? value, T Function(Map<String, dynamic>) parse) => [
       if (e is Map) parse(Map<String, dynamic>.from(e)),
 ];
 
-/// What an enhancement option does to an item (`ItemEffectsDto`).
 class ItemEffects {
   const ItemEffects({
     this.appliesTo = const [],
@@ -52,7 +46,6 @@ class ItemEffects {
     damageType: _strOrNull(json['damageType']),
   );
 
-  /// "weapon", "armor", "shield".
   final List<String> appliesTo;
   final int attackBonus;
   final int damageBonus;
@@ -61,11 +54,9 @@ class ItemEffects {
   final int damageStep;
   final String? damageType;
 
-  /// Whether the option fits an item of [kind] ("weapon", "armor", "shield").
   bool appliesToKind(String kind) => appliesTo.isEmpty || appliesTo.contains(kind);
 }
 
-/// An option the feature can apply (`ItemEnhancementOptionDto`).
 class ItemEnhancementOption {
   const ItemEnhancementOption({
     required this.index,
@@ -93,12 +84,10 @@ class ItemEnhancementOption {
   final int? minLevel;
   final List<String> requiresOptions;
 
-  /// The class level reaches [minLevel].
   final bool available;
   final ItemEffects effects;
 }
 
-/// The item enhancement feature the character has reached.
 class ItemEnhancementFeature {
   const ItemEnhancementFeature({
     required this.featureIndex,
@@ -123,12 +112,10 @@ class ItemEnhancementFeature {
   final String classIndex;
   final int classLevel;
 
-  /// How many options one item may carry at the class level.
   final int maxPerItem;
   final List<ItemEnhancementOption> options;
 }
 
-/// An option applied to an item.
 class AppliedEnhancement {
   const AppliedEnhancement({required this.index, required this.name});
 
@@ -139,8 +126,6 @@ class AppliedEnhancement {
   final String name;
 }
 
-/// An enhanced inventory entry: its options, the fields after them and the
-/// breakdowns of what they add (`attack`, `damage`, `armorClass`).
 class CharacterItemEnhancement {
   const CharacterItemEnhancement({
     required this.itemId,
@@ -174,7 +159,6 @@ class CharacterItemEnhancement {
   final Map<String, ValueBreakdown> breakdowns;
 }
 
-/// A graft of the inventory with its body slot (one equipped per slot).
 class CharacterGraft {
   const CharacterGraft({
     required this.itemId,

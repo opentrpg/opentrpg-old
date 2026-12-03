@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,11 +7,10 @@ import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart' show Condition;
 import 'package:opentrpg_dnd5e/characters/domain/character_format.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/vitals_section.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import '../../helpers/catalog_fakes.dart';
 
-/// The fifteen conditions of the SRD, in its order, and the concentration
-/// the catalog ships as one more condition.
 const _srdConditions = [
   'blinded',
   'charmed',
@@ -31,8 +32,6 @@ const _srdConditions = [
 
 String _title(String index) => index[0].toUpperCase() + index.substring(1);
 
-/// Pumps a phone-sized screen with a button that opens the picker; the picked
-/// condition lands in [picked].
 Future<void> _pump(WidgetTester tester, List<Condition?> picked) async {
   tester.view.physicalSize = const Size(360, 640);
   tester.view.devicePixelRatio = 1;
@@ -64,7 +63,9 @@ Future<void> _pump(WidgetTester tester, List<Condition?> picked) async {
 }
 
 void main() {
-  testWidgets('en un móvil lista todas las condiciones del catálogo', (tester) async {
+  final l = lookupDnd5eLocalizations(const Locale('en'));
+
+  testWidgets('on a phone it lists every condition of the catalog', (tester) async {
     final picked = <Condition?>[];
     await _pump(tester, picked);
 
@@ -72,11 +73,10 @@ void main() {
       of: find.byKey(const Key('condition-picker-list')),
       matching: find.byType(Scrollable),
     );
-    // One row per condition, reachable by scrolling down in the order of the
-    // list (by Spanish name), with its info button; the concentration is one
-    // more, under its Spanish name.
     final ordered = [..._srdConditions]
-      ..sort((a, b) => foldForSort(conditionTitle(a)).compareTo(foldForSort(conditionTitle(b))));
+      ..sort(
+        (a, b) => foldForSort(conditionTitle(l, a)).compareTo(foldForSort(conditionTitle(l, b))),
+      );
     for (final index in ordered) {
       final row = find.byKey(Key('pick-condition-$index'));
       await tester.scrollUntilVisible(row, 100, scrollable: list);
@@ -88,7 +88,7 @@ void main() {
     expect(picked, isEmpty);
   });
 
-  testWidgets('en un móvil se llega a la última condición del SRD y se elige', (tester) async {
+  testWidgets('on a phone the last SRD condition is reachable and can be picked', (tester) async {
     final picked = <Condition?>[];
     await _pump(tester, picked);
 
@@ -108,9 +108,7 @@ void main() {
     expect(find.byKey(const Key('condition-picker')), findsNothing);
   });
 
-  testWidgets('el botón de información muestra la condición sin cerrar el selector', (
-    tester,
-  ) async {
+  testWidgets('the info button shows the condition without closing the picker', (tester) async {
     final picked = <Condition?>[];
     await _pump(tester, picked);
 
@@ -119,7 +117,6 @@ void main() {
     expect(find.byKey(const Key('condition-sheet')), findsOneWidget);
     expect(find.text('Rules of Blinded.'), findsOneWidget);
 
-    // Closing the rules goes back to the picker, still open.
     Navigator.of(tester.element(find.byKey(const Key('condition-sheet')))).pop();
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('condition-picker')), findsOneWidget);

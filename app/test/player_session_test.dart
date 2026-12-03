@@ -107,7 +107,7 @@ void main() {
       expect(find.byKey(const Key('inventory-money')), findsOneWidget);
 
       await openDetailTab(tester, 'tab-skills');
-      expect(find.text('Atletismo'), findsOneWidget);
+      expect(find.text('Athletics'), findsOneWidget);
     });
   });
 }

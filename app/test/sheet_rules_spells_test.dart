@@ -82,7 +82,7 @@ void main() {
       expect(find.byKey(const Key('spell-fire-bolt')), findsOneWidget);
 
       expect(find.byKey(const Key('sheet-spell-ability-wizard')), findsOneWidget);
-      expect(find.text(' · Sabiduría'), findsOneWidget);
+      expect(find.text(' · Wisdom'), findsOneWidget);
       expect(find.byKey(const Key('override-spellcastingAbility.wizard')), findsOneWidget);
     });
 

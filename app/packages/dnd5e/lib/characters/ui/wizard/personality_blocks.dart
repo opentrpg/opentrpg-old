@@ -37,7 +37,7 @@ class PersonalityBlock extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeader(
-          kind.slots > 1 ? '${kind.label} (${kind.slots})' : kind.label,
+          kind.slots > 1 ? '${kind.labelOf(l)} (${kind.slots})' : kind.labelOf(l),
           padding: const EdgeInsets.only(top: 20, bottom: 4),
           trailing: entries.isEmpty
               ? null
@@ -56,7 +56,7 @@ class PersonalityBlock extends StatelessWidget {
               wrap: true,
               label: '${i + 1}. ${entries[i]}',
               caption: i < alignments.length && alignments[i] != null
-                  ? idealAlignmentLabel(alignments[i]!)
+                  ? idealAlignmentLabel(l, alignments[i]!)
                   : null,
               state: values.contains(entries[i])
                   ? SelectionState.selected
@@ -74,7 +74,7 @@ class PersonalityBlock extends StatelessWidget {
             child: PersonalityTextField(
               fieldKey: Key('personality-text-${kind.name}-$slot'),
               value: values[slot],
-              label: kind.slots > 1 ? l.wizardPersonalityTrait(slot + 1) : kind.label,
+              label: kind.slots > 1 ? l.wizardPersonalityTrait(slot + 1) : kind.labelOf(l),
               maxLength: personalityTextMaxLength,
               onChanged: (text) => onText(slot, text),
             ),

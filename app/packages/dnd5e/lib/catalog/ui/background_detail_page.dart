@@ -22,8 +22,8 @@ String _choiceLabel(Dnd5eLocalizations l, String kind, int? languagesToChoose) =
   _ => kind,
 };
 
-String _skillOf(String name) =>
-    skillLabel(name.trim().toLowerCase().replaceAll(RegExp(r'\s+'), '-'), name);
+String _skillOf(Dnd5eLocalizations l, String name) =>
+    skillLabel(l, name.trim().toLowerCase().replaceAll(RegExp(r'\s+'), '-'), name);
 
 class BackgroundDetailPage extends StatelessWidget {
   const BackgroundDetailPage({super.key, required this.background});
@@ -45,7 +45,7 @@ class BackgroundDetailPage extends StatelessWidget {
         children: [
           if (b.source != null) Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
           if (b.skillProficiencies.isNotEmpty)
-            FactRow(l.catalogSkills, b.skillProficiencies.map(_skillOf).join(', ')),
+            FactRow(l.catalogSkills, b.skillProficiencies.map((s) => _skillOf(l, s)).join(', ')),
           if (b.startingEquipmentText != null)
             FactRow(l.catalogBackgroundEquipment, cleanText(b.startingEquipmentText!)),
           if (choices.isNotEmpty) FactRow(l.catalogBackgroundChoices, choices.join(', ')),

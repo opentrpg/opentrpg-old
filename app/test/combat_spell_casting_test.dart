@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/domain/character_format.dart' show conditionTitle;
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
@@ -127,8 +128,11 @@ void main() {
         [for (final c in detail.conditions) (c.index, c.note)],
         [('ritual-speak-with-animals', 'Speak with Animals')],
       );
-      expect(find.textContaining('Ritual activado: Speak with Animals'), findsWidgets);
-      expect(conditionTitle('ritual-speak-with-animals'), 'Ritual activado: Speak with animals');
+      expect(find.textContaining('Ritual active: Speak with Animals'), findsWidgets);
+      expect(
+        conditionTitle(lookupDnd5eLocalizations(const Locale('en')), 'ritual-speak-with-animals'),
+        'Ritual active: Speak with animals',
+      );
     });
   });
 }

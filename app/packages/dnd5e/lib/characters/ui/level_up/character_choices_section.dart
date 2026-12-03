@@ -19,12 +19,12 @@ String describeCharacterChoice(
   if (choice.feat != null) {
     final ability = choice.ability;
     final name = withCost(choice.feat!.index, choice.feat!.name);
-    return ability == null ? name : '$name (+1 ${abilityAbbreviation(ability)})';
+    return ability == null ? name : '$name (+1 ${abilityAbbreviation(l, ability)})';
   }
   if (choice.asi.isNotEmpty) {
     return [
       for (final key in abilityKeys)
-        if ((choice.asi[key] ?? 0) > 0) '+${choice.asi[key]} ${abilityAbbreviation(key)}',
+        if ((choice.asi[key] ?? 0) > 0) '+${choice.asi[key]} ${abilityAbbreviation(l, key)}',
     ].join(', ');
   }
   final names = choice.selected.map((s) => withCost(s.index, s.name)).join(', ');

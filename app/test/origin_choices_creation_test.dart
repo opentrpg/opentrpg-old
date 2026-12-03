@@ -15,7 +15,7 @@ void main() {
         await originNext(tester);
 
         expect(find.byKey(const Key('step-origin')), findsOneWidget);
-        expect(find.text('Step 7 of 10 · Elecciones de raza y trasfondo'), findsOneWidget);
+        expect(find.text('Step 7 of 10 · Race and background choices'), findsOneWidget);
         expect(characters.created.single.name, 'Merlina');
         final early = characters.patches.single;
         expect(early.raceIndex, 'half-elf');
@@ -41,7 +41,7 @@ void main() {
       await originNext(tester);
       expect(find.byKey(const Key('step-origin')), findsOneWidget);
       expect(
-        find.text('Mejora de característica (raza): faltan 2 elecciones'),
+        find.text('Mejora de característica (raza): 2 choices missing'),
         findsOneWidget,
         reason: 'the first pending error is shown under the step',
       );
@@ -52,7 +52,7 @@ void main() {
       await originTap(tester, find.byKey(const Key('origin-option-race.abilityBonuses-dex')));
       expect(find.text('2 of 2'), findsOneWidget);
       await originNext(tester);
-      expect(find.text('Habilidades (raza): falta 1 elección'), findsOneWidget);
+      expect(find.text('Habilidades (raza): 1 choice missing'), findsOneWidget);
 
       await originTap(tester, find.byKey(const Key('origin-option-race.skills-perception')));
       await originNext(tester);
@@ -139,7 +139,7 @@ void main() {
 
       await originTap(tester, find.byKey(const Key('origin-option-race.feat-grappler')));
       await originNext(tester);
-      expect(find.text('Dote (raza): elige la característica que sube Grappler'), findsOneWidget);
+      expect(find.text('Dote (raza): choose the ability that Grappler raises'), findsOneWidget);
 
       await originTap(tester, find.byKey(const Key('origin-feat-ability-dex')));
       await originNext(tester);

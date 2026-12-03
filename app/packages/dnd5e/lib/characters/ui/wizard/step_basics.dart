@@ -79,8 +79,8 @@ class _NameStepState extends ConsumerState<NameStep> {
           decoration: InputDecoration(labelText: context.l5e.wizardAlignmentLabel),
           items: [
             DropdownMenuItem(value: _noAlignment, child: Text(context.l5e.wizardAlignmentNone)),
-            for (final e in alignments.entries)
-              DropdownMenuItem(value: e.key, child: Text(e.value)),
+            for (final a in alignmentNames)
+              DropdownMenuItem(value: a, child: Text(alignmentLabel(context.l5e, a))),
           ],
           onChanged: (value) => controller.setAlignment(value == _noAlignment ? null : value),
         ),

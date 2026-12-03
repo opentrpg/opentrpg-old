@@ -1,7 +1,5 @@
 import '../models.dart';
 
-/// `GET /characters/{id}/retraining`: the Ability Score Improvements and
-/// feats already chosen at a level, each with the feats that can replace it.
 class Retraining {
   const Retraining({this.choices = const []});
 
@@ -15,9 +13,6 @@ class Retraining {
   final List<RetrainChoice> choices;
 }
 
-/// One "improvement or feat" already chosen: [asi] ("str" → 2) or [feat].
-/// [abilityScores] are the scores without it and [abilityMax] the highest
-/// each may reach.
 class RetrainChoice {
   const RetrainChoice({
     required this.choiceId,
@@ -68,9 +63,7 @@ class RetrainChoice {
   final Map<String, int> abilityMax;
   final List<LevelUpOption> feats;
 
-  /// Score of [ability] without this choice.
   int score(String ability) => abilityScores[ability] ?? 10;
 
-  /// Highest score [ability] may reach.
   int max(String ability) => abilityMax[ability] ?? 20;
 }

@@ -27,7 +27,7 @@ void main() {
 
       await openDetailTab(tester, 'tab-skills');
       await tapCombat(tester, 'skill-athletics');
-      expect(find.text('Atletismo'), findsWidgets);
+      expect(find.text('Athletics'), findsWidgets);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '19');
     });
   });

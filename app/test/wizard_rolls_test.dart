@@ -15,7 +15,7 @@ void main() {
       await wizardNext(tester);
       await wizardTap(tester, find.byKey(const Key('class-wizard')));
       await wizardNext(tester);
-      await wizardTap(tester, find.text('Tirada'));
+      await wizardTap(tester, find.text('Rolled'));
     }
 
     Future<void> typeRolls(WidgetTester tester, List<String> values) async {
@@ -67,7 +67,7 @@ void main() {
       expect(find.byKey(const Key('roll-sorted')), findsNothing);
       await wizardNext(tester);
       expect(find.byKey(const Key('step-abilities')), findsOneWidget);
-      expect(find.text('Escribe las seis tiradas (3 a 18)'), findsOneWidget);
+      expect(find.text('Enter the six rolls (3 to 18)'), findsOneWidget);
 
       await typeRolls(tester, ['12', '15', '8', '14', '10', '13']);
       expect(find.text('3 to 18'), findsNothing);
@@ -78,7 +78,7 @@ void main() {
 
       await wizardNext(tester);
       expect(find.byKey(const Key('step-abilities')), findsOneWidget);
-      expect(find.text('Asigna las seis puntuaciones'), findsOneWidget);
+      expect(find.text('Assign the six scores'), findsOneWidget);
 
       await assign(tester, 'int', 0);
       expect(wizardText(tester, 'wizard-final-int'), '16 (+3) · race +1');

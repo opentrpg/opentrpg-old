@@ -10244,6 +10244,1597 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Summoning'**
   String get spellCategorySummoning;
+
+  /// No description provided for @characterActivityRage.
+  ///
+  /// In en, this message translates to:
+  /// **'Rage'**
+  String get characterActivityRage;
+
+  /// No description provided for @characterActivityLayOnHands.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay on Hands'**
+  String get characterActivityLayOnHands;
+
+  /// No description provided for @characterActivityArcaneRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcane Recovery'**
+  String get characterActivityArcaneRecovery;
+
+  /// No description provided for @characterActivityNaturalRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural Recovery'**
+  String get characterActivityNaturalRecovery;
+
+  /// No description provided for @characterActivityResourceLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {max} left'**
+  String characterActivityResourceLeft(int left, int max);
+
+  /// No description provided for @characterActivityLayOnHandsSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} HP'**
+  String characterActivityLayOnHandsSelf(int amount);
+
+  /// No description provided for @characterActivityLayOnHandsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} HP to another'**
+  String characterActivityLayOnHandsOther(int amount);
+
+  /// No description provided for @characterActivityDivineSmite.
+  ///
+  /// In en, this message translates to:
+  /// **'Divine Smite'**
+  String get characterActivityDivineSmite;
+
+  /// No description provided for @characterActivitySmiteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} slot: +{dice} radiant'**
+  String characterActivitySmiteDetail(int level, String dice);
+
+  /// No description provided for @characterActivityCastRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'As a ritual'**
+  String get characterActivityCastRitual;
+
+  /// No description provided for @characterActivityCastSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell with a level {level} slot'**
+  String characterActivityCastSlot(int level);
+
+  /// No description provided for @characterActivityCast.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell'**
+  String get characterActivityCast;
+
+  /// No description provided for @combatMathNatural20.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural 20! You regain 1 HP.'**
+  String get combatMathNatural20;
+
+  /// No description provided for @combatMathNatural1Dead.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural 1: two failures. You have died.'**
+  String get combatMathNatural1Dead;
+
+  /// No description provided for @combatMathNatural1.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural 1: two failures.'**
+  String get combatMathNatural1;
+
+  /// No description provided for @combatMathSuccessStable.
+  ///
+  /// In en, this message translates to:
+  /// **'Success ({natural}): you stabilize.'**
+  String combatMathSuccessStable(int natural);
+
+  /// No description provided for @combatMathSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success ({natural}).'**
+  String combatMathSuccess(int natural);
+
+  /// No description provided for @combatMathFailureDead.
+  ///
+  /// In en, this message translates to:
+  /// **'Failure ({natural}). You have died.'**
+  String combatMathFailureDead(int natural);
+
+  /// No description provided for @combatMathFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Failure ({natural}).'**
+  String combatMathFailure(int natural);
+
+  /// No description provided for @companionModelsSizeTiny.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiny'**
+  String get companionModelsSizeTiny;
+
+  /// No description provided for @companionModelsSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get companionModelsSizeSmall;
+
+  /// No description provided for @companionModelsSizeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get companionModelsSizeMedium;
+
+  /// No description provided for @companionModelsSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get companionModelsSizeLarge;
+
+  /// No description provided for @companionModelsSizeHuge.
+  ///
+  /// In en, this message translates to:
+  /// **'Huge'**
+  String get companionModelsSizeHuge;
+
+  /// No description provided for @companionModelsSizeGargantuan.
+  ///
+  /// In en, this message translates to:
+  /// **'Gargantuan'**
+  String get companionModelsSizeGargantuan;
+
+  /// No description provided for @companionModelsFilterRating.
+  ///
+  /// In en, this message translates to:
+  /// **'CR {rating} or less'**
+  String companionModelsFilterRating(String rating);
+
+  /// No description provided for @companionModelsFilterSize.
+  ///
+  /// In en, this message translates to:
+  /// **'size {sizes}'**
+  String companionModelsFilterSize(String sizes);
+
+  /// No description provided for @companionModelsFilterOr.
+  ///
+  /// In en, this message translates to:
+  /// **' or '**
+  String get companionModelsFilterOr;
+
+  /// No description provided for @characterFormatAbilityAbbrStr.
+  ///
+  /// In en, this message translates to:
+  /// **'Str'**
+  String get characterFormatAbilityAbbrStr;
+
+  /// No description provided for @characterFormatAbilityAbbrDex.
+  ///
+  /// In en, this message translates to:
+  /// **'Dex'**
+  String get characterFormatAbilityAbbrDex;
+
+  /// No description provided for @characterFormatAbilityAbbrCon.
+  ///
+  /// In en, this message translates to:
+  /// **'Con'**
+  String get characterFormatAbilityAbbrCon;
+
+  /// No description provided for @characterFormatAbilityAbbrInt.
+  ///
+  /// In en, this message translates to:
+  /// **'Int'**
+  String get characterFormatAbilityAbbrInt;
+
+  /// No description provided for @characterFormatAbilityAbbrWis.
+  ///
+  /// In en, this message translates to:
+  /// **'Wis'**
+  String get characterFormatAbilityAbbrWis;
+
+  /// No description provided for @characterFormatAbilityAbbrCha.
+  ///
+  /// In en, this message translates to:
+  /// **'Cha'**
+  String get characterFormatAbilityAbbrCha;
+
+  /// No description provided for @characterFormatSkillAcrobatics.
+  ///
+  /// In en, this message translates to:
+  /// **'Acrobatics'**
+  String get characterFormatSkillAcrobatics;
+
+  /// No description provided for @characterFormatSkillAnimalHandling.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal Handling'**
+  String get characterFormatSkillAnimalHandling;
+
+  /// No description provided for @characterFormatSkillArcana.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcana'**
+  String get characterFormatSkillArcana;
+
+  /// No description provided for @characterFormatSkillAthletics.
+  ///
+  /// In en, this message translates to:
+  /// **'Athletics'**
+  String get characterFormatSkillAthletics;
+
+  /// No description provided for @characterFormatSkillDeception.
+  ///
+  /// In en, this message translates to:
+  /// **'Deception'**
+  String get characterFormatSkillDeception;
+
+  /// No description provided for @characterFormatSkillHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get characterFormatSkillHistory;
+
+  /// No description provided for @characterFormatSkillInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'Insight'**
+  String get characterFormatSkillInsight;
+
+  /// No description provided for @characterFormatSkillIntimidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Intimidation'**
+  String get characterFormatSkillIntimidation;
+
+  /// No description provided for @characterFormatSkillInvestigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Investigation'**
+  String get characterFormatSkillInvestigation;
+
+  /// No description provided for @characterFormatSkillMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get characterFormatSkillMedicine;
+
+  /// No description provided for @characterFormatSkillNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get characterFormatSkillNature;
+
+  /// No description provided for @characterFormatSkillPerception.
+  ///
+  /// In en, this message translates to:
+  /// **'Perception'**
+  String get characterFormatSkillPerception;
+
+  /// No description provided for @characterFormatSkillPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance'**
+  String get characterFormatSkillPerformance;
+
+  /// No description provided for @characterFormatSkillPersuasion.
+  ///
+  /// In en, this message translates to:
+  /// **'Persuasion'**
+  String get characterFormatSkillPersuasion;
+
+  /// No description provided for @characterFormatSkillReligion.
+  ///
+  /// In en, this message translates to:
+  /// **'Religion'**
+  String get characterFormatSkillReligion;
+
+  /// No description provided for @characterFormatSkillSleightOfHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleight of Hand'**
+  String get characterFormatSkillSleightOfHand;
+
+  /// No description provided for @characterFormatSkillStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth'**
+  String get characterFormatSkillStealth;
+
+  /// No description provided for @characterFormatSkillSurvival.
+  ///
+  /// In en, this message translates to:
+  /// **'Survival'**
+  String get characterFormatSkillSurvival;
+
+  /// No description provided for @characterFormatAlignmentLawfulGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Lawful good'**
+  String get characterFormatAlignmentLawfulGood;
+
+  /// No description provided for @characterFormatAlignmentNeutralGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral good'**
+  String get characterFormatAlignmentNeutralGood;
+
+  /// No description provided for @characterFormatAlignmentChaoticGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Chaotic good'**
+  String get characterFormatAlignmentChaoticGood;
+
+  /// No description provided for @characterFormatAlignmentLawfulNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Lawful neutral'**
+  String get characterFormatAlignmentLawfulNeutral;
+
+  /// No description provided for @characterFormatAlignmentNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral'**
+  String get characterFormatAlignmentNeutral;
+
+  /// No description provided for @characterFormatAlignmentChaoticNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Chaotic neutral'**
+  String get characterFormatAlignmentChaoticNeutral;
+
+  /// No description provided for @characterFormatAlignmentLawfulEvil.
+  ///
+  /// In en, this message translates to:
+  /// **'Lawful evil'**
+  String get characterFormatAlignmentLawfulEvil;
+
+  /// No description provided for @characterFormatAlignmentNeutralEvil.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral evil'**
+  String get characterFormatAlignmentNeutralEvil;
+
+  /// No description provided for @characterFormatAlignmentChaoticEvil.
+  ///
+  /// In en, this message translates to:
+  /// **'Chaotic evil'**
+  String get characterFormatAlignmentChaoticEvil;
+
+  /// No description provided for @characterFormatIdealLawful.
+  ///
+  /// In en, this message translates to:
+  /// **'Lawful'**
+  String get characterFormatIdealLawful;
+
+  /// No description provided for @characterFormatIdealChaotic.
+  ///
+  /// In en, this message translates to:
+  /// **'Chaotic'**
+  String get characterFormatIdealChaotic;
+
+  /// No description provided for @characterFormatIdealGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get characterFormatIdealGood;
+
+  /// No description provided for @characterFormatIdealEvil.
+  ///
+  /// In en, this message translates to:
+  /// **'Evil'**
+  String get characterFormatIdealEvil;
+
+  /// No description provided for @characterFormatIdealAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get characterFormatIdealAny;
+
+  /// No description provided for @characterFormatOverrideHitPointsMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum hit points'**
+  String get characterFormatOverrideHitPointsMax;
+
+  /// No description provided for @characterFormatOverrideArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor class'**
+  String get characterFormatOverrideArmorClass;
+
+  /// No description provided for @characterFormatOverrideSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get characterFormatOverrideSpeed;
+
+  /// No description provided for @characterFormatOverrideInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiative'**
+  String get characterFormatOverrideInitiative;
+
+  /// No description provided for @characterFormatOverrideProficiencyBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency bonus'**
+  String get characterFormatOverrideProficiencyBonus;
+
+  /// No description provided for @characterFormatOverridePassivePerception.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive perception'**
+  String get characterFormatOverridePassivePerception;
+
+  /// No description provided for @characterFormatOverrideSpellSaveDc.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell save DC'**
+  String get characterFormatOverrideSpellSaveDc;
+
+  /// No description provided for @characterFormatOverrideSpellAttackBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell attack'**
+  String get characterFormatOverrideSpellAttackBonus;
+
+  /// No description provided for @characterFormatOverrideAbilityScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} score'**
+  String characterFormatOverrideAbilityScore(String ability);
+
+  /// No description provided for @characterFormatOverrideSave.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} saving throw'**
+  String characterFormatOverrideSave(String ability);
+
+  /// No description provided for @characterFormatOverrideSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill: {skill}'**
+  String characterFormatOverrideSkill(String skill);
+
+  /// No description provided for @characterFormatOverrideSpellcastingAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellcasting ability ({className})'**
+  String characterFormatOverrideSpellcastingAbility(String className);
+
+  /// No description provided for @characterFormatRitualActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Ritual active: {spell}'**
+  String characterFormatRitualActive(String spell);
+
+  /// No description provided for @characterFormatSpeedSwim.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim'**
+  String get characterFormatSpeedSwim;
+
+  /// No description provided for @characterFormatSpeedClimb.
+  ///
+  /// In en, this message translates to:
+  /// **'Climb'**
+  String get characterFormatSpeedClimb;
+
+  /// No description provided for @characterFormatSpeedFly.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly'**
+  String get characterFormatSpeedFly;
+
+  /// No description provided for @characterFormatProficiencyLightArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'Light armor'**
+  String get characterFormatProficiencyLightArmor;
+
+  /// No description provided for @characterFormatProficiencyMediumArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium armor'**
+  String get characterFormatProficiencyMediumArmor;
+
+  /// No description provided for @characterFormatProficiencyHeavyArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy armor'**
+  String get characterFormatProficiencyHeavyArmor;
+
+  /// No description provided for @characterFormatProficiencyAllArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'All armor'**
+  String get characterFormatProficiencyAllArmor;
+
+  /// No description provided for @characterFormatProficiencyShields.
+  ///
+  /// In en, this message translates to:
+  /// **'Shields'**
+  String get characterFormatProficiencyShields;
+
+  /// No description provided for @characterFormatProficiencyExoticArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'Exotic armor'**
+  String get characterFormatProficiencyExoticArmor;
+
+  /// No description provided for @characterFormatProficiencySimpleWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple weapons'**
+  String get characterFormatProficiencySimpleWeapons;
+
+  /// No description provided for @characterFormatProficiencyMartialWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Martial weapons'**
+  String get characterFormatProficiencyMartialWeapons;
+
+  /// No description provided for @characterFormatProficiencyExoticWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Exotic weapons'**
+  String get characterFormatProficiencyExoticWeapons;
+
+  /// No description provided for @characterFormatProficiencySimpleFirearms.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple firearms'**
+  String get characterFormatProficiencySimpleFirearms;
+
+  /// No description provided for @characterFormatProficiencyMartialFirearms.
+  ///
+  /// In en, this message translates to:
+  /// **'Martial firearms'**
+  String get characterFormatProficiencyMartialFirearms;
+
+  /// No description provided for @characterFormatProficiencyExoticFirearms.
+  ///
+  /// In en, this message translates to:
+  /// **'Exotic firearms'**
+  String get characterFormatProficiencyExoticFirearms;
+
+  /// No description provided for @characterFormatProficiencyBombs.
+  ///
+  /// In en, this message translates to:
+  /// **'Bombs'**
+  String get characterFormatProficiencyBombs;
+
+  /// No description provided for @characterHeaderNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class'**
+  String get characterHeaderNoClass;
+
+  /// No description provided for @characterHeaderNoRace.
+  ///
+  /// In en, this message translates to:
+  /// **'No race'**
+  String get characterHeaderNoRace;
+
+  /// No description provided for @characterHeaderLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String characterHeaderLevel(int level);
+
+  /// No description provided for @characterHeaderMissingTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing from the catalog: {missing}. The sheet keeps its data.'**
+  String characterHeaderMissingTooltip(String missing);
+
+  /// No description provided for @characterHeaderMissingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Content unavailable'**
+  String get characterHeaderMissingBadge;
+
+  /// No description provided for @characterHeaderBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get characterHeaderBackground;
+
+  /// No description provided for @characterHeaderAlignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment'**
+  String get characterHeaderAlignment;
+
+  /// No description provided for @classThemeAdventurer.
+  ///
+  /// In en, this message translates to:
+  /// **'Adventurer'**
+  String get classThemeAdventurer;
+
+  /// No description provided for @heightWeightRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll'**
+  String get heightWeightRoll;
+
+  /// No description provided for @heightWeightRaceTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Race table: {table}'**
+  String heightWeightRaceTable(String table);
+
+  /// No description provided for @heightWeightNoTable.
+  ///
+  /// In en, this message translates to:
+  /// **'This race has no height and weight table; type them by hand.'**
+  String get heightWeightNoTable;
+
+  /// No description provided for @heightWeightTableRow.
+  ///
+  /// In en, this message translates to:
+  /// **'base {height} + {heightDice}; {weight} lb × {weightDice}'**
+  String heightWeightTableRow(String height, String heightDice, int weight, String weightDice);
+
+  /// No description provided for @heightWeightRollSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Height {heightDice} = {heightRoll} → {height} · Weight {weightDice} = {weightRoll} → {weight} lb'**
+  String heightWeightRollSummary(
+    String heightDice,
+    int heightRoll,
+    String height,
+    String weightDice,
+    int weightRoll,
+    int weight,
+  );
+
+  /// No description provided for @levelUpControllerEnterValues.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Enter 1 value} other{Enter {count} values}}'**
+  String levelUpControllerEnterValues(int count);
+
+  /// No description provided for @levelUpControllerChooseOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Choose 1 option} other{Choose {count} options}}'**
+  String levelUpControllerChooseOptions(int count);
+
+  /// No description provided for @levelUpControllerNotEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {reason}'**
+  String levelUpControllerNotEligible(String name, String reason);
+
+  /// No description provided for @levelUpControllerRequirementsFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'you do not meet the requirements'**
+  String get levelUpControllerRequirementsFallback;
+
+  /// No description provided for @levelUpControllerDependsOnOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: depends on another choice of this level'**
+  String levelUpControllerDependsOnOther(String name);
+
+  /// No description provided for @levelUpControllerTheirMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'their maximum'**
+  String get levelUpControllerTheirMaximum;
+
+  /// No description provided for @levelUpControllerSpreadPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread {points} points (none can go above {cap})'**
+  String levelUpControllerSpreadPoints(int points, String cap);
+
+  /// No description provided for @levelUpControllerChooseFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a feat'**
+  String get levelUpControllerChooseFeat;
+
+  /// No description provided for @levelUpControllerChooseAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the ability that {name} raises'**
+  String levelUpControllerChooseAbility(String name);
+
+  /// No description provided for @levelUpControllerCannotRaise.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cannot raise {ability} above {max}'**
+  String levelUpControllerCannotRaise(String name, String ability, int max);
+
+  /// No description provided for @levelUpControllerChooseSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Choose the saving throw you lose with {name}} other{Choose the {count} saving throws you lose with {name}}}'**
+  String levelUpControllerChooseSaves(int count, String name);
+
+  /// No description provided for @levelUpControllerLoadingPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the level up plan…'**
+  String get levelUpControllerLoadingPlan;
+
+  /// No description provided for @levelUpControllerCannotLevelClass.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot level up in this class.'**
+  String get levelUpControllerCannotLevelClass;
+
+  /// No description provided for @levelUpControllerEnterDie.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the die result (1-{die})'**
+  String levelUpControllerEnterDie(int die);
+
+  /// No description provided for @levelUpControllerNoGrantedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no level granted by the DM.'**
+  String get levelUpControllerNoGrantedLevel;
+
+  /// No description provided for @characterModelsHpModeAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get characterModelsHpModeAverage;
+
+  /// No description provided for @characterModelsHpModeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get characterModelsHpModeManual;
+
+  /// No description provided for @characterModelsProficiencyTypeSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill'**
+  String get characterModelsProficiencyTypeSkill;
+
+  /// No description provided for @characterModelsProficiencyTypeSavingThrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throw'**
+  String get characterModelsProficiencyTypeSavingThrow;
+
+  /// No description provided for @characterModelsProficiencyTypeArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor'**
+  String get characterModelsProficiencyTypeArmor;
+
+  /// No description provided for @characterModelsProficiencyTypeWeapon.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon'**
+  String get characterModelsProficiencyTypeWeapon;
+
+  /// No description provided for @characterModelsProficiencyTypeTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool'**
+  String get characterModelsProficiencyTypeTool;
+
+  /// No description provided for @characterModelsProficiencyTypeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get characterModelsProficiencyTypeLanguage;
+
+  /// No description provided for @characterModelsProficiencySourceClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get characterModelsProficiencySourceClass;
+
+  /// No description provided for @characterModelsProficiencySourceRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race'**
+  String get characterModelsProficiencySourceRace;
+
+  /// No description provided for @characterModelsProficiencySourceBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get characterModelsProficiencySourceBackground;
+
+  /// No description provided for @characterModelsProficiencySourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get characterModelsProficiencySourceManual;
+
+  /// No description provided for @characterModelsRechargeShortRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rest'**
+  String get characterModelsRechargeShortRest;
+
+  /// No description provided for @characterModelsRechargeLongRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest'**
+  String get characterModelsRechargeLongRest;
+
+  /// No description provided for @characterModelsRechargeDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn'**
+  String get characterModelsRechargeDawn;
+
+  /// No description provided for @characterModelsRechargeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get characterModelsRechargeManual;
+
+  /// No description provided for @characterModelsRechargeInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'On rolling initiative'**
+  String get characterModelsRechargeInitiative;
+
+  /// No description provided for @characterModelsPreparationCreation.
+  ///
+  /// In en, this message translates to:
+  /// **'First preparation'**
+  String get characterModelsPreparationCreation;
+
+  /// No description provided for @characterModelsPreparationLongRest.
+  ///
+  /// In en, this message translates to:
+  /// **'After the long rest'**
+  String get characterModelsPreparationLongRest;
+
+  /// No description provided for @characterModelsPreparationLevelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'New level'**
+  String get characterModelsPreparationLevelUp;
+
+  /// No description provided for @characterModelsMissingClass.
+  ///
+  /// In en, this message translates to:
+  /// **'class or subclass'**
+  String get characterModelsMissingClass;
+
+  /// No description provided for @characterModelsMissingRace.
+  ///
+  /// In en, this message translates to:
+  /// **'race'**
+  String get characterModelsMissingRace;
+
+  /// No description provided for @characterModelsMissingSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'spells'**
+  String get characterModelsMissingSpells;
+
+  /// No description provided for @characterModelsMissingBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'background'**
+  String get characterModelsMissingBackground;
+
+  /// No description provided for @characterModelsMissingContent.
+  ///
+  /// In en, this message translates to:
+  /// **'content'**
+  String get characterModelsMissingContent;
+
+  /// No description provided for @characterModelsInvalidPackDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This content belongs to a content pack that is disabled in the campaign.'**
+  String get characterModelsInvalidPackDisabled;
+
+  /// No description provided for @characterModelsInvalidRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer meet its requirements.'**
+  String get characterModelsInvalidRequirements;
+
+  /// No description provided for @payloadFormatName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get payloadFormatName;
+
+  /// No description provided for @payloadFormatRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race'**
+  String get payloadFormatRace;
+
+  /// No description provided for @payloadFormatSubrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Subrace'**
+  String get payloadFormatSubrace;
+
+  /// No description provided for @payloadFormatBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get payloadFormatBackground;
+
+  /// No description provided for @payloadFormatAlignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment'**
+  String get payloadFormatAlignment;
+
+  /// No description provided for @payloadFormatApplyRacialBonuses.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply racial bonuses'**
+  String get payloadFormatApplyRacialBonuses;
+
+  /// No description provided for @payloadFormatHpMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit point mode'**
+  String get payloadFormatHpMode;
+
+  /// No description provided for @payloadFormatBaseAbilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Base scores'**
+  String get payloadFormatBaseAbilities;
+
+  /// No description provided for @payloadFormatClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get payloadFormatClasses;
+
+  /// No description provided for @payloadFormatProficiencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiencies'**
+  String get payloadFormatProficiencies;
+
+  /// No description provided for @payloadFormatSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get payloadFormatSpells;
+
+  /// No description provided for @payloadFormatOverrides.
+  ///
+  /// In en, this message translates to:
+  /// **'Modified values'**
+  String get payloadFormatOverrides;
+
+  /// No description provided for @payloadFormatNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get payloadFormatNotes;
+
+  /// No description provided for @payloadFormatBackstory.
+  ///
+  /// In en, this message translates to:
+  /// **'Background (story)'**
+  String get payloadFormatBackstory;
+
+  /// No description provided for @payloadFormatPersonalityTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality traits'**
+  String get payloadFormatPersonalityTraits;
+
+  /// No description provided for @payloadFormatIdeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal'**
+  String get payloadFormatIdeals;
+
+  /// No description provided for @payloadFormatBonds.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond'**
+  String get payloadFormatBonds;
+
+  /// No description provided for @payloadFormatFlaws.
+  ///
+  /// In en, this message translates to:
+  /// **'Flaw'**
+  String get payloadFormatFlaws;
+
+  /// No description provided for @payloadFormatBackgroundDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Background detail'**
+  String get payloadFormatBackgroundDetail;
+
+  /// No description provided for @payloadFormatHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (inches)'**
+  String get payloadFormatHeight;
+
+  /// No description provided for @payloadFormatWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (pounds)'**
+  String get payloadFormatWeight;
+
+  /// No description provided for @payloadFormatMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get payloadFormatMoney;
+
+  /// No description provided for @payloadFormatNoneFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get payloadFormatNoneFeminine;
+
+  /// No description provided for @payloadFormatNoneMasculine.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get payloadFormatNoneMasculine;
+
+  /// No description provided for @payloadFormatYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get payloadFormatYes;
+
+  /// No description provided for @payloadFormatNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get payloadFormatNo;
+
+  /// No description provided for @payloadFormatExpertise.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (expertise)'**
+  String payloadFormatExpertise(String name);
+
+  /// No description provided for @payloadFormatPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (prepared)'**
+  String payloadFormatPrepared(String name);
+
+  /// No description provided for @changeDetailsRetrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvement or feat'**
+  String get changeDetailsRetrain;
+
+  /// No description provided for @changeDetailsBeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Beast'**
+  String get changeDetailsBeast;
+
+  /// No description provided for @changeDetailsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get changeDetailsName;
+
+  /// No description provided for @changeDetailsItemFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'item'**
+  String get changeDetailsItemFallback;
+
+  /// No description provided for @changeDetailsItemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get changeDetailsItemName;
+
+  /// No description provided for @changeDetailsCatalogItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog item'**
+  String get changeDetailsCatalogItem;
+
+  /// No description provided for @changeDetailsCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get changeDetailsCategory;
+
+  /// No description provided for @changeDetailsDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get changeDetailsDamage;
+
+  /// No description provided for @changeDetailsArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'AC'**
+  String get changeDetailsArmorClass;
+
+  /// No description provided for @changeDetailsProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'Properties'**
+  String get changeDetailsProperties;
+
+  /// No description provided for @changeDetailsAttackBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack bonus'**
+  String get changeDetailsAttackBonus;
+
+  /// No description provided for @changeDetailsDamageBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage bonus'**
+  String get changeDetailsDamageBonus;
+
+  /// No description provided for @changeDetailsAttunement.
+  ///
+  /// In en, this message translates to:
+  /// **'Attunement'**
+  String get changeDetailsAttunement;
+
+  /// No description provided for @changeDetailsRequiresAttunement.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires attunement'**
+  String get changeDetailsRequiresAttunement;
+
+  /// No description provided for @changeDetailsWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get changeDetailsWeight;
+
+  /// No description provided for @changeDetailsCatalogPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog price'**
+  String get changeDetailsCatalogPrice;
+
+  /// No description provided for @changeDetailsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get changeDetailsDescription;
+
+  /// No description provided for @changeDetailsEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get changeDetailsEffects;
+
+  /// No description provided for @changeDetailsEnhancements.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} upgrades'**
+  String changeDetailsEnhancements(String item);
+
+  /// No description provided for @wizardControllerMethodPointBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Point buy'**
+  String get wizardControllerMethodPointBuy;
+
+  /// No description provided for @wizardControllerMethodArray.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard array'**
+  String get wizardControllerMethodArray;
+
+  /// No description provided for @wizardControllerMethodRolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolled (4d6, drop the lowest)'**
+  String get wizardControllerMethodRolled;
+
+  /// No description provided for @wizardControllerMethodManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get wizardControllerMethodManual;
+
+  /// No description provided for @wizardControllerMethodPointBuyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get wizardControllerMethodPointBuyShort;
+
+  /// No description provided for @wizardControllerMethodArrayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Array'**
+  String get wizardControllerMethodArrayShort;
+
+  /// No description provided for @wizardControllerMethodRolledShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolled'**
+  String get wizardControllerMethodRolledShort;
+
+  /// No description provided for @wizardControllerHelpPointBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Point buy: spend {budget} points; each score goes from 8 to 15.'**
+  String wizardControllerHelpPointBuy(int budget);
+
+  /// No description provided for @wizardControllerHelpArray.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard array: the same six values, one per ability.'**
+  String get wizardControllerHelpArray;
+
+  /// No description provided for @wizardControllerHelpRolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolled (4d6, drop the lowest): each score comes from the dice.'**
+  String get wizardControllerHelpRolled;
+
+  /// No description provided for @wizardControllerHelpManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual: type each score, from 1 to 20.'**
+  String get wizardControllerHelpManual;
+
+  /// No description provided for @wizardControllerKindTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality traits'**
+  String get wizardControllerKindTraits;
+
+  /// No description provided for @wizardControllerKindIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal'**
+  String get wizardControllerKindIdeal;
+
+  /// No description provided for @wizardControllerKindBond.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond'**
+  String get wizardControllerKindBond;
+
+  /// No description provided for @wizardControllerKindFlaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Flaw'**
+  String get wizardControllerKindFlaw;
+
+  /// No description provided for @wizardControllerOriginClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get wizardControllerOriginClass;
+
+  /// No description provided for @wizardControllerOriginBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get wizardControllerOriginBackground;
+
+  /// No description provided for @wizardControllerOriginStepLabelBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin and class choices'**
+  String get wizardControllerOriginStepLabelBoth;
+
+  /// No description provided for @wizardControllerOriginStepLabelClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class choices'**
+  String get wizardControllerOriginStepLabelClass;
+
+  /// No description provided for @wizardControllerOriginStepLabelRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race and background choices'**
+  String get wizardControllerOriginStepLabelRace;
+
+  /// No description provided for @wizardControllerOriginStepTitleBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Your origin and your class'**
+  String get wizardControllerOriginStepTitleBoth;
+
+  /// No description provided for @wizardControllerOriginStepTitleClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Your class'**
+  String get wizardControllerOriginStepTitleClass;
+
+  /// No description provided for @wizardControllerOriginStepTitleRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your origin'**
+  String get wizardControllerOriginStepTitleRace;
+
+  /// No description provided for @wizardControllerOriginStepSubtitleBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Your race, your background and your class ask you to decide the following.'**
+  String get wizardControllerOriginStepSubtitleBoth;
+
+  /// No description provided for @wizardControllerOriginStepSubtitleClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Your class asks you to decide the following from level 1.'**
+  String get wizardControllerOriginStepSubtitleClass;
+
+  /// No description provided for @wizardControllerOriginStepSubtitleRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your race and your background ask you to decide the following.'**
+  String get wizardControllerOriginStepSubtitleRace;
+
+  /// No description provided for @wizardControllerChooseFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: choose a feat'**
+  String wizardControllerChooseFeat(String name);
+
+  /// No description provided for @wizardControllerChooseAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: choose the ability that {feat} raises'**
+  String wizardControllerChooseAbility(String name, String feat);
+
+  /// No description provided for @wizardControllerMissingChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{name}: 1 choice missing} other{{name}: {count} choices missing}}'**
+  String wizardControllerMissingChoices(String name, int count);
+
+  /// No description provided for @wizardControllerChooseSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{name}: choose the saving throw you lose with {feat}} other{{name}: choose the {count} saving throws you lose with {feat}}}'**
+  String wizardControllerChooseSaves(String name, int count, String feat);
+
+  /// No description provided for @wizardControllerStarterSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{With this feat you choose 1 class skill: adjust them in Background} other{With this feat you choose {count} class skills: adjust them in Background}}'**
+  String wizardControllerStarterSkills(int count);
+
+  /// No description provided for @wizardControllerLoadingChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the choices…'**
+  String get wizardControllerLoadingChoices;
+
+  /// No description provided for @wizardControllerTrinketRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The trinket roll goes from {min} to {max}'**
+  String wizardControllerTrinketRange(int min, int max);
+
+  /// No description provided for @wizardControllerMissingTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'the traits'**
+  String get wizardControllerMissingTraits;
+
+  /// No description provided for @wizardControllerMissingOneTrait.
+  ///
+  /// In en, this message translates to:
+  /// **'one trait'**
+  String get wizardControllerMissingOneTrait;
+
+  /// No description provided for @wizardControllerMissingIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'the ideal'**
+  String get wizardControllerMissingIdeal;
+
+  /// No description provided for @wizardControllerMissingBond.
+  ///
+  /// In en, this message translates to:
+  /// **'the bond'**
+  String get wizardControllerMissingBond;
+
+  /// No description provided for @wizardControllerMissingFlaw.
+  ///
+  /// In en, this message translates to:
+  /// **'the flaw'**
+  String get wizardControllerMissingFlaw;
+
+  /// No description provided for @wizardControllerMissingBackgroundDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'the background detail'**
+  String get wizardControllerMissingBackgroundDetail;
+
+  /// No description provided for @wizardControllerAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get wizardControllerAnd;
+
+  /// No description provided for @wizardControllerPersonalityIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete personality: {list} missing. You can complete it later on the sheet.'**
+  String wizardControllerPersonalityIncomplete(String list);
+
+  /// No description provided for @wizardControllerEnterGoldRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the result of the gold roll'**
+  String get wizardControllerEnterGoldRoll;
+
+  /// No description provided for @wizardControllerGoldRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The roll goes from {min} to {max}'**
+  String wizardControllerGoldRange(int min, int max);
+
+  /// No description provided for @wizardControllerCompleteEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete all equipment choices'**
+  String get wizardControllerCompleteEquipment;
+
+  /// No description provided for @wizardControllerEnterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get wizardControllerEnterName;
+
+  /// No description provided for @wizardControllerNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The name allows at most 100 characters'**
+  String get wizardControllerNameTooLong;
+
+  /// No description provided for @wizardControllerChooseRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a race'**
+  String get wizardControllerChooseRace;
+
+  /// No description provided for @wizardControllerLoadingRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the race…'**
+  String get wizardControllerLoadingRace;
+
+  /// No description provided for @wizardControllerChooseSubrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a subrace'**
+  String get wizardControllerChooseSubrace;
+
+  /// No description provided for @wizardControllerChooseClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class'**
+  String get wizardControllerChooseClass;
+
+  /// No description provided for @wizardControllerLoadingClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the class…'**
+  String get wizardControllerLoadingClass;
+
+  /// No description provided for @wizardControllerChooseSubclass.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a subclass'**
+  String get wizardControllerChooseSubclass;
+
+  /// No description provided for @wizardControllerChooseSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Choose 1 skill} other{Choose {count} skills}}'**
+  String wizardControllerChooseSkills(int count);
+
+  /// No description provided for @wizardControllerNoLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Your race and background give you no additional languages'**
+  String get wizardControllerNoLanguages;
+
+  /// No description provided for @wizardControllerMaxLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{At most 1 language to choose} other{At most {count} languages to choose}}'**
+  String wizardControllerMaxLanguages(int count);
+
+  /// No description provided for @wizardControllerKindTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}: at most {max} characters'**
+  String wizardControllerKindTooLong(String kind, int max);
+
+  /// No description provided for @wizardControllerDetailTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The background detail allows at most {max} characters'**
+  String wizardControllerDetailTooLong(int max);
+
+  /// No description provided for @wizardControllerMaxCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{At most 1 cantrip} other{At most {count} cantrips}}'**
+  String wizardControllerMaxCantrips(int count);
+
+  /// No description provided for @wizardControllerMaxSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{At most 1 spell} other{At most {count} spells}}'**
+  String wizardControllerMaxSpells(int count);
+
+  /// No description provided for @wizardControllerMaxPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Prepare at most 1 spell} other{Prepare at most {count} spells}}'**
+  String wizardControllerMaxPrepared(int count);
+
+  /// No description provided for @wizardControllerOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'You went over {budget} points'**
+  String wizardControllerOverBudget(int budget);
+
+  /// No description provided for @wizardControllerAssignSix.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign the six scores'**
+  String get wizardControllerAssignSix;
+
+  /// No description provided for @wizardControllerEnterSixRolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the six rolls (3 to 18)'**
+  String get wizardControllerEnterSixRolls;
+
+  /// No description provided for @wizardControllerScoresRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores go from 1 to 20'**
+  String get wizardControllerScoresRange;
+
+  /// No description provided for @wizardControllerRaceLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the race. Try again.'**
+  String get wizardControllerRaceLoadFailed;
+
+  /// No description provided for @wizardControllerClassLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the class. Try again.'**
+  String get wizardControllerClassLoadFailed;
+
+  /// No description provided for @wizardControllerTrinketName.
+  ///
+  /// In en, this message translates to:
+  /// **'Trinket'**
+  String get wizardControllerTrinketName;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

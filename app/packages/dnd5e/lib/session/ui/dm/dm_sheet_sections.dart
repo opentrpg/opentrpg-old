@@ -89,10 +89,10 @@ class DmSheetConditions extends StatelessWidget {
                 InputChip(
                   key: Key('dm-condition-${c.index}'),
                   avatar: AppIcon(AppIcons.chains, size: 16, color: tokens.boneMuted),
-                  label: Text(conditionTitle(c.index, names[c.index], c.note)),
+                  label: Text(conditionTitle(l, c.index, names[c.index], c.note)),
                   deleteButtonTooltipMessage: l.dmSheetRemove,
                   onDeleted: canWrite
-                      ? () => onRemove(c.index, conditionTitle(c.index, names[c.index], c.note))
+                      ? () => onRemove(c.index, conditionTitle(l, c.index, names[c.index], c.note))
                       : null,
                 ),
               if (member.conditions.isEmpty) Text(l.dmSheetNoConditions),

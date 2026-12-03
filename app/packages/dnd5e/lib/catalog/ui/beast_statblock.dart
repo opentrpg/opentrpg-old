@@ -66,7 +66,7 @@ class BeastStatblock extends StatelessWidget {
       if (b.skills.isNotEmpty)
         FactRow(
           l.catalogSkills,
-          [for (final e in b.skills.entries) '${skillLabel(e.key)} ${signedNumber(e.value)}']
+          [for (final e in b.skills.entries) '${skillLabel(l, e.key)} ${signedNumber(e.value)}']
               .join(', '),
         ),
       if (b.damageVulnerabilities.isNotEmpty)

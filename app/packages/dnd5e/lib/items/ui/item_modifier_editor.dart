@@ -42,7 +42,7 @@ class ItemModifierCard extends StatelessWidget {
         ),
       if (modifierTargetsSkill(row.kind))
         for (final skill in modifierSkillIndexes)
-          DropdownMenuItem<String?>(value: skill, child: Text(skillLabel(skill)))
+          DropdownMenuItem<String?>(value: skill, child: Text(skillLabel(l, skill)))
       else
         for (final ability in abilityKeys)
           DropdownMenuItem<String?>(value: ability, child: Text(abilityLabel(l, ability))),

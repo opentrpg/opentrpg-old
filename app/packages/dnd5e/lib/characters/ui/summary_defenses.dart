@@ -65,7 +65,7 @@ class DefensesSection extends StatelessWidget {
         if (sheet.lostSkills.isNotEmpty)
           group(l.sheetDefensesLostSkills, 'lost-skills', [
             for (final lost in sheet.lostSkills)
-              chip('lost-skill-${lost.type}', skillLabel(lost.type), lost.label),
+              chip('lost-skill-${lost.type}', skillLabel(l, lost.type), lost.label),
           ]),
       ],
     );

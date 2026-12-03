@@ -16,14 +16,14 @@ void main() {
       expect(find.byKey(const Key('step-name')), findsOneWidget);
       await wizardNext(tester);
 
-      expect(find.text('Introduce un nombre'), findsOneWidget);
+      expect(find.text('Enter a name'), findsOneWidget);
       expect(find.byKey(const Key('step-name')), findsOneWidget);
       expect(find.byKey(const Key('step-race')), findsNothing);
 
       await wizardName(tester);
       await wizardNext(tester);
       expect(find.byKey(const Key('step-race')), findsOneWidget);
-      expect(find.text('Introduce un nombre'), findsNothing);
+      expect(find.text('Enter a name'), findsNothing);
     });
 
     testWidgets('race and subrace are required', (tester) async {
@@ -32,7 +32,7 @@ void main() {
       await wizardNext(tester);
 
       await wizardNext(tester);
-      expect(find.text('Elige una raza'), findsOneWidget);
+      expect(find.text('Choose a race'), findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(const Key('race-elf')),
@@ -43,7 +43,7 @@ void main() {
 
       await wizardTap(tester, find.byKey(const Key('race-elf')));
       await wizardNext(tester);
-      expect(find.text('Elige una subraza'), findsOneWidget);
+      expect(find.text('Choose a subrace'), findsOneWidget);
       expect(find.byKey(const Key('step-race')), findsOneWidget);
 
       await wizardTap(tester, find.byKey(const Key('subrace-high-elf')));
@@ -59,12 +59,12 @@ void main() {
       await wizardNext(tester);
 
       await wizardNext(tester);
-      expect(find.text('Elige una clase'), findsOneWidget);
+      expect(find.text('Choose a class'), findsOneWidget);
 
       await wizardTap(tester, find.byKey(const Key('class-cleric')));
       expect(find.byKey(const Key('subclass-life')), findsOneWidget);
       await wizardNext(tester);
-      expect(find.text('Elige una subclase'), findsOneWidget);
+      expect(find.text('Choose a subclass'), findsOneWidget);
 
       await wizardTap(tester, find.byKey(const Key('subclass-life')));
       await wizardNext(tester);
@@ -80,12 +80,12 @@ void main() {
       await wizardTap(tester, find.byKey(const Key('class-fighter')));
       await wizardNext(tester);
 
-      await wizardTap(tester, find.text('Matriz'));
+      await wizardTap(tester, find.text('Array'));
       await wizardTap(tester, find.byKey(const Key('wizard-array-str')));
       await wizardTap(tester, find.text('15').last);
       await wizardNext(tester);
 
-      expect(find.text('Asigna las seis puntuaciones'), findsOneWidget);
+      expect(find.text('Assign the six scores'), findsOneWidget);
       expect(find.byKey(const Key('step-abilities')), findsOneWidget);
 
       await wizardTap(tester, find.byKey(const Key('wizard-array-dex')));
@@ -102,11 +102,11 @@ void main() {
       await wizardToBackground(tester);
 
       await wizardNext(tester);
-      expect(find.text('Elige 2 habilidades'), findsOneWidget);
+      expect(find.text('Choose 2 skills'), findsOneWidget);
 
       await wizardTap(tester, find.byKey(const Key('skill-arcana')));
       await wizardNext(tester);
-      expect(find.text('Elige 2 habilidades'), findsOneWidget);
+      expect(find.text('Choose 2 skills'), findsOneWidget);
       expect(find.text('Class skills 1/2'), findsOneWidget);
 
       await wizardTap(tester, find.byKey(const Key('skill-history')));
@@ -146,7 +146,7 @@ void main() {
       expect(spellsStep, isNonNegative);
 
       state = state.copyWith(cantrips: [for (var i = 0; i < 4; i++) spell('c$i', 0)]);
-      expect(state.validate(spellsStep), 'Como máximo 3 trucos');
+      expect(state.validate(spellsStep), 'At most 3 cantrips');
 
       state = state.copyWith(
         cantrips: [spell('c1', 0)],
@@ -155,13 +155,13 @@ void main() {
       );
       expect(state.maxSpells, wizardSpellbookSize);
       expect(state.maxPrepared, 1);
-      expect(state.validate(spellsStep), 'Prepara como máximo 1 hechizo');
+      expect(state.validate(spellsStep), 'Prepare at most 1 spell');
 
       state = state.copyWith(preparedSpells: {'s1'});
       expect(state.validate(spellsStep), isNull);
 
       state = state.copyWith(leveledSpells: [for (var i = 0; i < 7; i++) spell('s$i', 1)]);
-      expect(state.validate(spellsStep), 'Como máximo 6 hechizos');
+      expect(state.validate(spellsStep), 'At most 6 spells');
       state = state.copyWith(leveledSpells: [spell('s1', 1)]);
 
       state = state.copyWith(

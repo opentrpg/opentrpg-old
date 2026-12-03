@@ -97,7 +97,7 @@ class _EquipmentTrinketSectionState extends ConsumerState<EquipmentTrinketSectio
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
                 labelText: l.wizardEquipmentTrinketDescribe,
-                helperText: l.wizardEquipmentTrinketHelper(trinketItemName),
+                helperText: l.wizardEquipmentTrinketHelper(trinketItemName(l)),
               ),
               onChanged: controller.setTrinketText,
             ),

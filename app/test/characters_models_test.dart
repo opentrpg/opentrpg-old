@@ -1,13 +1,18 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_dnd5e/characters/domain/change_details.dart';
 import 'package:opentrpg_dnd5e/characters/domain/character_format.dart';
 import 'package:opentrpg_dnd5e/characters/domain/payload_format.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/character_fakes.dart';
 
 void main() {
+  final l = lookupDnd5eLocalizations(const Locale('en'));
+
   group('models and utilities', () {
     test('CharacterDetail reads the stored fields and the sheet', () {
       final detail = CharacterDetail.fromJson(
@@ -67,7 +72,7 @@ void main() {
     });
 
     test('describePayload gives readable labels and values', () {
-      final lines = describePayload({
+      final lines = describePayload(l, {
         'classes': [
           {'classIndex': 'wizard', 'level': 2, 'subclassIndex': 'evocation'},
         ],
@@ -77,9 +82,9 @@ void main() {
         ],
         'extra': {'a': 1},
       });
-      expect(lines[0], (label: 'Clases', value: 'Wizard 2 (Evocation)'));
-      expect(lines[1], (label: 'Aplicar bonos raciales', value: 'Sí'));
-      expect(lines[2].value, 'Clase de armadura: 17 (Escudo)');
+      expect(lines[0], (label: 'Classes', value: 'Wizard 2 (Evocation)'));
+      expect(lines[1], (label: 'Apply racial bonuses', value: 'Yes'));
+      expect(lines[2].value, 'Armor class: 17 (Escudo)');
       expect(lines[3], (label: 'extra', value: 'a: 1'));
     });
 
@@ -92,12 +97,12 @@ void main() {
       );
       expect(sheet, isA<SheetChangeDetail>());
       expect((sheet as SheetChangeDetail).fields, [
-        (label: 'Nombre', before: 'A', after: 'B'),
-        (label: 'Dinero', before: '0.2 gp', after: '1 gp'),
+        (label: 'Name', before: 'A', after: 'B'),
+        (label: 'Money', before: '0.2 gp', after: '1 gp'),
       ]);
 
-      final legacy = describeChange(makeChangeRequest(payload: {'name': 'B'}));
-      expect((legacy as SheetChangeDetail).fields.single.before, isNull);
+      final withoutBefore = describeChange(makeChangeRequest(payload: {'name': 'B'}));
+      expect((withoutBefore as SheetChangeDetail).fields.single.before, isNull);
 
       final item = describeChange(
         makeChangeRequest(
@@ -117,7 +122,7 @@ void main() {
       expect((item as ItemChangeDetail).name, 'Cinturón de oso');
       expect(item.quantity, 2);
       expect(item.custom, isTrue);
-      expect(item.modifiers, ['Fuerza 19']);
+      expect(item.modifiers, ['Strength 19']);
 
       final catalog = describeChange(
         makeChangeRequest(
@@ -138,8 +143,8 @@ void main() {
       );
       expect((catalog as ItemChangeDetail).name, 'Longsword');
       expect(catalog.custom, isFalse);
-      expect(catalog.lines.map((l) => l.label), contains('Daño'));
-      expect(catalog.lines.firstWhere((l) => l.label == 'Daño').value, '1d8 cortante');
+      expect(catalog.lines.map((l) => l.label), contains('Damage'));
+      expect(catalog.lines.firstWhere((l) => l.label == 'Damage').value, '1d8 cortante');
 
       final remove = describeChange(
         makeChangeRequest(
@@ -161,7 +166,7 @@ void main() {
       expect(money.reason, 'Posada');
     });
 
-    test('request statuses and types have a Spanish label', () {
+    test('request statuses and types have a label', () {
       expect(ChangeRequestStatus.fromApi('Approved').label, 'Approved');
       expect(ChangeRequestType.fromApi('EditSheet').label, 'Sheet edit');
       expect(ChangeRequestType.fromApi('???'), ChangeRequestType.other);

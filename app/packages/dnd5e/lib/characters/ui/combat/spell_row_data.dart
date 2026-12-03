@@ -90,7 +90,7 @@ mixin SpellRowData on ConsumerState<SpellRow> {
 
   String costLabel(Dnd5eLocalizations l) {
     if (spellDetail.level == 0) return l.spellsCostCantrip;
-    if (useResource case final use?) return l.spellsCostUse(use.recharge.label.toLowerCase());
+    if (useResource case final use?) return l.spellsCostUse(use.recharge.labelOf(l).toLowerCase());
     if (ritualOnly) return l.spellsCostRitual;
     if (withHitPoints) return l.spellsCostHitPoints(hitPointCastCost(castingInfo!, castLevelNow));
     return l.spellsCostSlot(castLevelNow);

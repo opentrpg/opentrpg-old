@@ -72,7 +72,7 @@ class ResourceRow extends ConsumerWidget {
       title: r.name,
       cost: isPool ? null : '$remaining / ${r.max}',
       costKey: Key('resource-${r.id}-count'),
-      subtitle: r.recharge.label,
+      subtitle: r.recharge.labelOf(l),
       info: origin == null
           ? null
           : DetailInfoButton(

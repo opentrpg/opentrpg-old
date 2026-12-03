@@ -138,7 +138,7 @@ mixin SheetEditorIdentity on ConsumerState<SheetEditorForm>, SheetEditorFields {
           fieldKey: const Key('editor-alignment'),
           label: l.sheetEditorAlignment,
           value: alignment,
-          options: [for (final e in alignments.entries) (index: e.key, name: e.value)],
+          options: [for (final a in alignmentNames) (index: a, name: alignmentLabel(l, a))],
           onChanged: (value) => setState(() => alignment = value),
         ),
       ],

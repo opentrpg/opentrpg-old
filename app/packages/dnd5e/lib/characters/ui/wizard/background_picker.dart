@@ -61,7 +61,7 @@ class BackgroundPicker extends ConsumerWidget {
           const SizedBox(height: 8),
           if (granted.isNotEmpty)
             Text(
-              l.wizardBackgroundSkills(granted.map(skillLabel).join(', ')),
+              l.wizardBackgroundSkills(granted.map((s) => skillLabel(l, s)).join(', ')),
               key: const Key('wizard-background-skills'),
             ),
           if (background.startingEquipmentText != null)

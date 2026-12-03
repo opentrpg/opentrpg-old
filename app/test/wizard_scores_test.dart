@@ -17,7 +17,7 @@ void main() {
       expect(const WizardState(pointBuyScores: over).pointBuySpent, 28);
       expect(
         const WizardState(pointBuyScores: over).validate(abilities),
-        'Te has pasado de 27 puntos',
+        'You went over 27 points',
       );
     });
 

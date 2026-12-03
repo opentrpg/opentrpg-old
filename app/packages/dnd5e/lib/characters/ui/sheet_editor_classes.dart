@@ -126,10 +126,10 @@ mixin SheetEditorClasses on ConsumerState<SheetEditorForm>, SheetEditorFields, S
       if (c.feat case final feat?) {
         return c.ability == null
             ? feat.name
-            : l.sheetEditorImprovementFeat(feat.name, abilityAbbreviation(c.ability!));
+            : l.sheetEditorImprovementFeat(feat.name, abilityAbbreviation(l, c.ability!));
       }
       return [
-        for (final e in c.asi.entries) l.sheetEditorImprovementAsi(e.value, abilityName(e.key)),
+        for (final e in c.asi.entries) l.sheetEditorImprovementAsi(e.value, abilityName(l, e.key)),
       ].join(', ');
     }
 

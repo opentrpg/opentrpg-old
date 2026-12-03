@@ -65,7 +65,7 @@ class InvalidChoiceReplacement extends StatelessWidget {
                 for (final key in increase.options)
                   ChoiceChip(
                     key: Key('replace-ability-${choice.key}-$key'),
-                    label: Text(abilityAbbreviation(key)),
+                    label: Text(abilityAbbreviation(l, key)),
                     selected: ability == key,
                     onSelected: (_) => onAbility(key),
                   ),

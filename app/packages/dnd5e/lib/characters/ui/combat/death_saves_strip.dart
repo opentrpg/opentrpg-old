@@ -105,6 +105,7 @@ class DeathSavesStrip extends ConsumerWidget {
         final natural = result.d20Value;
         if (!canEdit || natural == null) return;
         final outcome = applyDeathSaveRoll(
+          l: context.l5e,
           natural: natural,
           successes: c.deathSaveSuccesses,
           failures: c.deathSaveFailures,

@@ -29,7 +29,7 @@ class CatalogDropdown extends StatelessWidget {
     final l = context.l5e;
     final items = [...options];
     if (value != null && !items.any((o) => o.index == value)) {
-      items.add((index: value!, name: alignmentLabel(titleFromIndex(value!))));
+      items.add((index: value!, name: alignmentLabel(l, titleFromIndex(value!))));
     }
     return DropdownButtonFormField<String?>(
       style: controlTextStyle(context),

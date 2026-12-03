@@ -133,7 +133,7 @@ void main() {
       expect(d('ArmorClassBonus', 1), '+1 AC');
       expect(d('SaveBonus', 1), '+1 to all saves');
       expect(d('SaveBonus', 2, 'wis'), '+2 to the Wisdom save');
-      expect(d('SkillBonus', 2, 'stealth'), '+2 Sigilo');
+      expect(d('SkillBonus', 2, 'stealth'), '+2 Stealth');
       expect(d('SkillBonus', 1), '+1 to all skills');
       expect(d('SpeedBonus', 10), '+10 ft. of speed');
       expect(d('HitPointsMaxBonus', -2), '-2 max HP');

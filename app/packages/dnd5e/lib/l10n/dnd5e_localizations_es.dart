@@ -6303,4 +6303,975 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get spellCategorySummoning => 'Invocación';
+
+  @override
+  String get characterActivityRage => 'Furia';
+
+  @override
+  String get characterActivityLayOnHands => 'Imposición de manos';
+
+  @override
+  String get characterActivityArcaneRecovery => 'Recuperación arcana';
+
+  @override
+  String get characterActivityNaturalRecovery => 'Recuperación natural';
+
+  @override
+  String characterActivityResourceLeft(int left, int max) {
+    return 'Quedan $left de $max';
+  }
+
+  @override
+  String characterActivityLayOnHandsSelf(int amount) {
+    return '$amount PG';
+  }
+
+  @override
+  String characterActivityLayOnHandsOther(int amount) {
+    return '$amount PG a otro';
+  }
+
+  @override
+  String get characterActivityDivineSmite => 'Castigo divino';
+
+  @override
+  String characterActivitySmiteDetail(int level, String dice) {
+    return 'Espacio de nivel $level: +$dice radiante';
+  }
+
+  @override
+  String get characterActivityCastRitual => 'Como ritual';
+
+  @override
+  String characterActivityCastSlot(int level) {
+    return 'Conjuro con espacio de nivel $level';
+  }
+
+  @override
+  String get characterActivityCast => 'Conjuro';
+
+  @override
+  String get combatMathNatural20 => '¡20 natural! Recuperas 1 PG.';
+
+  @override
+  String get combatMathNatural1Dead => '1 natural: dos fallos. Has muerto.';
+
+  @override
+  String get combatMathNatural1 => '1 natural: dos fallos.';
+
+  @override
+  String combatMathSuccessStable(int natural) {
+    return 'Éxito ($natural): te estabilizas.';
+  }
+
+  @override
+  String combatMathSuccess(int natural) {
+    return 'Éxito ($natural).';
+  }
+
+  @override
+  String combatMathFailureDead(int natural) {
+    return 'Fallo ($natural). Has muerto.';
+  }
+
+  @override
+  String combatMathFailure(int natural) {
+    return 'Fallo ($natural).';
+  }
+
+  @override
+  String get companionModelsSizeTiny => 'Diminuta';
+
+  @override
+  String get companionModelsSizeSmall => 'Pequeña';
+
+  @override
+  String get companionModelsSizeMedium => 'Mediana';
+
+  @override
+  String get companionModelsSizeLarge => 'Grande';
+
+  @override
+  String get companionModelsSizeHuge => 'Enorme';
+
+  @override
+  String get companionModelsSizeGargantuan => 'Gargantuesca';
+
+  @override
+  String companionModelsFilterRating(String rating) {
+    return 'VD $rating o menos';
+  }
+
+  @override
+  String companionModelsFilterSize(String sizes) {
+    return 'tamaño $sizes';
+  }
+
+  @override
+  String get companionModelsFilterOr => ' o ';
+
+  @override
+  String get characterFormatAbilityAbbrStr => 'Fue';
+
+  @override
+  String get characterFormatAbilityAbbrDex => 'Des';
+
+  @override
+  String get characterFormatAbilityAbbrCon => 'Con';
+
+  @override
+  String get characterFormatAbilityAbbrInt => 'Int';
+
+  @override
+  String get characterFormatAbilityAbbrWis => 'Sab';
+
+  @override
+  String get characterFormatAbilityAbbrCha => 'Car';
+
+  @override
+  String get characterFormatSkillAcrobatics => 'Acrobacias';
+
+  @override
+  String get characterFormatSkillAnimalHandling => 'Trato con animales';
+
+  @override
+  String get characterFormatSkillArcana => 'Arcanos';
+
+  @override
+  String get characterFormatSkillAthletics => 'Atletismo';
+
+  @override
+  String get characterFormatSkillDeception => 'Engaño';
+
+  @override
+  String get characterFormatSkillHistory => 'Historia';
+
+  @override
+  String get characterFormatSkillInsight => 'Perspicacia';
+
+  @override
+  String get characterFormatSkillIntimidation => 'Intimidación';
+
+  @override
+  String get characterFormatSkillInvestigation => 'Investigación';
+
+  @override
+  String get characterFormatSkillMedicine => 'Medicina';
+
+  @override
+  String get characterFormatSkillNature => 'Naturaleza';
+
+  @override
+  String get characterFormatSkillPerception => 'Percepción';
+
+  @override
+  String get characterFormatSkillPerformance => 'Interpretación';
+
+  @override
+  String get characterFormatSkillPersuasion => 'Persuasión';
+
+  @override
+  String get characterFormatSkillReligion => 'Religión';
+
+  @override
+  String get characterFormatSkillSleightOfHand => 'Juego de manos';
+
+  @override
+  String get characterFormatSkillStealth => 'Sigilo';
+
+  @override
+  String get characterFormatSkillSurvival => 'Supervivencia';
+
+  @override
+  String get characterFormatAlignmentLawfulGood => 'Legal bueno';
+
+  @override
+  String get characterFormatAlignmentNeutralGood => 'Neutral bueno';
+
+  @override
+  String get characterFormatAlignmentChaoticGood => 'Caótico bueno';
+
+  @override
+  String get characterFormatAlignmentLawfulNeutral => 'Legal neutral';
+
+  @override
+  String get characterFormatAlignmentNeutral => 'Neutral';
+
+  @override
+  String get characterFormatAlignmentChaoticNeutral => 'Caótico neutral';
+
+  @override
+  String get characterFormatAlignmentLawfulEvil => 'Legal malvado';
+
+  @override
+  String get characterFormatAlignmentNeutralEvil => 'Neutral malvado';
+
+  @override
+  String get characterFormatAlignmentChaoticEvil => 'Caótico malvado';
+
+  @override
+  String get characterFormatIdealLawful => 'Legal';
+
+  @override
+  String get characterFormatIdealChaotic => 'Caótico';
+
+  @override
+  String get characterFormatIdealGood => 'Bueno';
+
+  @override
+  String get characterFormatIdealEvil => 'Malvado';
+
+  @override
+  String get characterFormatIdealAny => 'Cualquiera';
+
+  @override
+  String get characterFormatOverrideHitPointsMax => 'Puntos de golpe máximos';
+
+  @override
+  String get characterFormatOverrideArmorClass => 'Clase de armadura';
+
+  @override
+  String get characterFormatOverrideSpeed => 'Velocidad';
+
+  @override
+  String get characterFormatOverrideInitiative => 'Iniciativa';
+
+  @override
+  String get characterFormatOverrideProficiencyBonus => 'Bonificador de competencia';
+
+  @override
+  String get characterFormatOverridePassivePerception => 'Percepción pasiva';
+
+  @override
+  String get characterFormatOverrideSpellSaveDc => 'CD de conjuros';
+
+  @override
+  String get characterFormatOverrideSpellAttackBonus => 'Ataque de conjuros';
+
+  @override
+  String characterFormatOverrideAbilityScore(String ability) {
+    return 'Puntuación de $ability';
+  }
+
+  @override
+  String characterFormatOverrideSave(String ability) {
+    return 'Salvación de $ability';
+  }
+
+  @override
+  String characterFormatOverrideSkill(String skill) {
+    return 'Habilidad: $skill';
+  }
+
+  @override
+  String characterFormatOverrideSpellcastingAbility(String className) {
+    return 'Característica de conjuros ($className)';
+  }
+
+  @override
+  String characterFormatRitualActive(String spell) {
+    return 'Ritual activado: $spell';
+  }
+
+  @override
+  String get characterFormatSpeedSwim => 'Nado';
+
+  @override
+  String get characterFormatSpeedClimb => 'Trepar';
+
+  @override
+  String get characterFormatSpeedFly => 'Vuelo';
+
+  @override
+  String get characterFormatProficiencyLightArmor => 'Armaduras ligeras';
+
+  @override
+  String get characterFormatProficiencyMediumArmor => 'Armaduras medias';
+
+  @override
+  String get characterFormatProficiencyHeavyArmor => 'Armaduras pesadas';
+
+  @override
+  String get characterFormatProficiencyAllArmor => 'Todas las armaduras';
+
+  @override
+  String get characterFormatProficiencyShields => 'Escudos';
+
+  @override
+  String get characterFormatProficiencyExoticArmor => 'Armaduras exóticas';
+
+  @override
+  String get characterFormatProficiencySimpleWeapons => 'Armas sencillas';
+
+  @override
+  String get characterFormatProficiencyMartialWeapons => 'Armas marciales';
+
+  @override
+  String get characterFormatProficiencyExoticWeapons => 'Armas exóticas';
+
+  @override
+  String get characterFormatProficiencySimpleFirearms => 'Armas de fuego sencillas';
+
+  @override
+  String get characterFormatProficiencyMartialFirearms => 'Armas de fuego marciales';
+
+  @override
+  String get characterFormatProficiencyExoticFirearms => 'Armas de fuego exóticas';
+
+  @override
+  String get characterFormatProficiencyBombs => 'Bombas';
+
+  @override
+  String get characterHeaderNoClass => 'Sin clase';
+
+  @override
+  String get characterHeaderNoRace => 'Sin raza';
+
+  @override
+  String characterHeaderLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String characterHeaderMissingTooltip(String missing) {
+    return 'Falta en el catálogo: $missing. La ficha conserva los datos.';
+  }
+
+  @override
+  String get characterHeaderMissingBadge => 'Contenido no disponible';
+
+  @override
+  String get characterHeaderBackground => 'Trasfondo';
+
+  @override
+  String get characterHeaderAlignment => 'Alineamiento';
+
+  @override
+  String get classThemeAdventurer => 'Aventurero';
+
+  @override
+  String get heightWeightRoll => 'Tirar';
+
+  @override
+  String heightWeightRaceTable(String table) {
+    return 'Tabla de la raza: $table';
+  }
+
+  @override
+  String get heightWeightNoTable => 'Esta raza no tiene tabla de altura y peso; escríbelos a mano.';
+
+  @override
+  String heightWeightTableRow(String height, String heightDice, int weight, String weightDice) {
+    return 'base $height + $heightDice; $weight lb × $weightDice';
+  }
+
+  @override
+  String heightWeightRollSummary(
+    String heightDice,
+    int heightRoll,
+    String height,
+    String weightDice,
+    int weightRoll,
+    int weight,
+  ) {
+    return 'Altura $heightDice = $heightRoll → $height · Peso $weightDice = $weightRoll → $weight lb';
+  }
+
+  @override
+  String levelUpControllerEnterValues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Escribe $count valores',
+      one: 'Escribe 1 valor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelUpControllerChooseOptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elige $count opciones',
+      one: 'Elige 1 opción',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelUpControllerNotEligible(String name, String reason) {
+    return '$name: $reason';
+  }
+
+  @override
+  String get levelUpControllerRequirementsFallback => 'no cumples los requisitos';
+
+  @override
+  String levelUpControllerDependsOnOther(String name) {
+    return '$name: depende de otra elección de este nivel';
+  }
+
+  @override
+  String get levelUpControllerTheirMaximum => 'su máximo';
+
+  @override
+  String levelUpControllerSpreadPoints(int points, String cap) {
+    return 'Reparte $points puntos (ninguna puede pasar de $cap)';
+  }
+
+  @override
+  String get levelUpControllerChooseFeat => 'Elige una dote';
+
+  @override
+  String levelUpControllerChooseAbility(String name) {
+    return 'Elige la característica que sube $name';
+  }
+
+  @override
+  String levelUpControllerCannotRaise(String name, String ability, int max) {
+    return '$name no puede subir $ability por encima de $max';
+  }
+
+  @override
+  String levelUpControllerChooseSaves(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elige las $count salvaciones que pierdes con $name',
+      one: 'Elige la salvación que pierdes con $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get levelUpControllerLoadingPlan => 'Cargando el plan de subida…';
+
+  @override
+  String get levelUpControllerCannotLevelClass => 'No puedes subir de nivel en esta clase.';
+
+  @override
+  String levelUpControllerEnterDie(int die) {
+    return 'Escribe el resultado del dado (1-$die)';
+  }
+
+  @override
+  String get levelUpControllerNoGrantedLevel => 'No tienes ningún nivel concedido por el DM.';
+
+  @override
+  String get characterModelsHpModeAverage => 'Promedio';
+
+  @override
+  String get characterModelsHpModeManual => 'Manual';
+
+  @override
+  String get characterModelsProficiencyTypeSkill => 'Habilidad';
+
+  @override
+  String get characterModelsProficiencyTypeSavingThrow => 'Salvación';
+
+  @override
+  String get characterModelsProficiencyTypeArmor => 'Armadura';
+
+  @override
+  String get characterModelsProficiencyTypeWeapon => 'Arma';
+
+  @override
+  String get characterModelsProficiencyTypeTool => 'Herramienta';
+
+  @override
+  String get characterModelsProficiencyTypeLanguage => 'Idioma';
+
+  @override
+  String get characterModelsProficiencySourceClass => 'Clase';
+
+  @override
+  String get characterModelsProficiencySourceRace => 'Raza';
+
+  @override
+  String get characterModelsProficiencySourceBackground => 'Trasfondo';
+
+  @override
+  String get characterModelsProficiencySourceManual => 'Manual';
+
+  @override
+  String get characterModelsRechargeShortRest => 'Descanso corto';
+
+  @override
+  String get characterModelsRechargeLongRest => 'Descanso largo';
+
+  @override
+  String get characterModelsRechargeDawn => 'Amanecer';
+
+  @override
+  String get characterModelsRechargeManual => 'Manual';
+
+  @override
+  String get characterModelsRechargeInitiative => 'Al tirar iniciativa';
+
+  @override
+  String get characterModelsPreparationCreation => 'Primera preparación';
+
+  @override
+  String get characterModelsPreparationLongRest => 'Tras el descanso largo';
+
+  @override
+  String get characterModelsPreparationLevelUp => 'Nuevo nivel';
+
+  @override
+  String get characterModelsMissingClass => 'clase o subclase';
+
+  @override
+  String get characterModelsMissingRace => 'raza';
+
+  @override
+  String get characterModelsMissingSpells => 'conjuros';
+
+  @override
+  String get characterModelsMissingBackground => 'trasfondo';
+
+  @override
+  String get characterModelsMissingContent => 'contenido';
+
+  @override
+  String get characterModelsInvalidPackDisabled =>
+      'Este contenido pertenece a un paquete desactivado en la campaña.';
+
+  @override
+  String get characterModelsInvalidRequirements => 'Ya no cumples sus requisitos.';
+
+  @override
+  String get payloadFormatName => 'Nombre';
+
+  @override
+  String get payloadFormatRace => 'Raza';
+
+  @override
+  String get payloadFormatSubrace => 'Subraza';
+
+  @override
+  String get payloadFormatBackground => 'Trasfondo';
+
+  @override
+  String get payloadFormatAlignment => 'Alineamiento';
+
+  @override
+  String get payloadFormatApplyRacialBonuses => 'Aplicar bonos raciales';
+
+  @override
+  String get payloadFormatHpMode => 'Modo de puntos de golpe';
+
+  @override
+  String get payloadFormatBaseAbilities => 'Puntuaciones base';
+
+  @override
+  String get payloadFormatClasses => 'Clases';
+
+  @override
+  String get payloadFormatProficiencies => 'Competencias';
+
+  @override
+  String get payloadFormatSpells => 'Hechizos';
+
+  @override
+  String get payloadFormatOverrides => 'Valores modificados';
+
+  @override
+  String get payloadFormatNotes => 'Notas';
+
+  @override
+  String get payloadFormatBackstory => 'Trasfondo (historia)';
+
+  @override
+  String get payloadFormatPersonalityTraits => 'Rasgos de personalidad';
+
+  @override
+  String get payloadFormatIdeals => 'Ideal';
+
+  @override
+  String get payloadFormatBonds => 'Vínculo';
+
+  @override
+  String get payloadFormatFlaws => 'Defecto';
+
+  @override
+  String get payloadFormatBackgroundDetail => 'Detalle del trasfondo';
+
+  @override
+  String get payloadFormatHeight => 'Altura (pulgadas)';
+
+  @override
+  String get payloadFormatWeight => 'Peso (libras)';
+
+  @override
+  String get payloadFormatMoney => 'Dinero';
+
+  @override
+  String get payloadFormatNoneFeminine => 'Ninguna';
+
+  @override
+  String get payloadFormatNoneMasculine => 'Ninguno';
+
+  @override
+  String get payloadFormatYes => 'Sí';
+
+  @override
+  String get payloadFormatNo => 'No';
+
+  @override
+  String payloadFormatExpertise(String name) {
+    return '$name (pericia)';
+  }
+
+  @override
+  String payloadFormatPrepared(String name) {
+    return '$name (preparado)';
+  }
+
+  @override
+  String get changeDetailsRetrain => 'Mejora o dote';
+
+  @override
+  String get changeDetailsBeast => 'Bestia';
+
+  @override
+  String get changeDetailsName => 'Nombre';
+
+  @override
+  String get changeDetailsItemFallback => 'objeto';
+
+  @override
+  String get changeDetailsItemName => 'Objeto';
+
+  @override
+  String get changeDetailsCatalogItem => 'Objeto del catálogo';
+
+  @override
+  String get changeDetailsCategory => 'Categoría';
+
+  @override
+  String get changeDetailsDamage => 'Daño';
+
+  @override
+  String get changeDetailsArmorClass => 'CA';
+
+  @override
+  String get changeDetailsProperties => 'Propiedades';
+
+  @override
+  String get changeDetailsAttackBonus => 'Bonificador de ataque';
+
+  @override
+  String get changeDetailsDamageBonus => 'Bonificador de daño';
+
+  @override
+  String get changeDetailsAttunement => 'Sintonización';
+
+  @override
+  String get changeDetailsRequiresAttunement => 'Requiere sintonización';
+
+  @override
+  String get changeDetailsWeight => 'Peso';
+
+  @override
+  String get changeDetailsCatalogPrice => 'Precio de catálogo';
+
+  @override
+  String get changeDetailsDescription => 'Descripción';
+
+  @override
+  String get changeDetailsEffects => 'Efectos';
+
+  @override
+  String changeDetailsEnhancements(String item) {
+    return 'Mejoras de $item';
+  }
+
+  @override
+  String get wizardControllerMethodPointBuy => 'Compra por puntos';
+
+  @override
+  String get wizardControllerMethodArray => 'Matriz estándar';
+
+  @override
+  String get wizardControllerMethodRolled => 'Tirada (4d6, descarta el menor)';
+
+  @override
+  String get wizardControllerMethodManual => 'Manual';
+
+  @override
+  String get wizardControllerMethodPointBuyShort => 'Puntos';
+
+  @override
+  String get wizardControllerMethodArrayShort => 'Matriz';
+
+  @override
+  String get wizardControllerMethodRolledShort => 'Tirada';
+
+  @override
+  String wizardControllerHelpPointBuy(int budget) {
+    return 'Compra por puntos: reparte $budget puntos; cada puntuación va de 8 a 15.';
+  }
+
+  @override
+  String get wizardControllerHelpArray =>
+      'Matriz estándar: los mismos seis valores, uno por característica.';
+
+  @override
+  String get wizardControllerHelpRolled =>
+      'Tirada (4d6, descarta el menor): cada puntuación sale de los dados.';
+
+  @override
+  String get wizardControllerHelpManual => 'Manual: escribe cada puntuación, de 1 a 20.';
+
+  @override
+  String get wizardControllerKindTraits => 'Rasgos de personalidad';
+
+  @override
+  String get wizardControllerKindIdeal => 'Ideal';
+
+  @override
+  String get wizardControllerKindBond => 'Vínculo';
+
+  @override
+  String get wizardControllerKindFlaw => 'Defecto';
+
+  @override
+  String get wizardControllerOriginClass => 'Clase';
+
+  @override
+  String get wizardControllerOriginBackground => 'Trasfondo';
+
+  @override
+  String get wizardControllerOriginStepLabelBoth => 'Elecciones de origen y clase';
+
+  @override
+  String get wizardControllerOriginStepLabelClass => 'Elecciones de clase';
+
+  @override
+  String get wizardControllerOriginStepLabelRace => 'Elecciones de raza y trasfondo';
+
+  @override
+  String get wizardControllerOriginStepTitleBoth => 'Tu origen y tu clase';
+
+  @override
+  String get wizardControllerOriginStepTitleClass => 'Tu clase';
+
+  @override
+  String get wizardControllerOriginStepTitleRace => 'Tu origen';
+
+  @override
+  String get wizardControllerOriginStepSubtitleBoth =>
+      'Tu raza, tu trasfondo y tu clase te piden decidir lo siguiente.';
+
+  @override
+  String get wizardControllerOriginStepSubtitleClass =>
+      'Tu clase te pide decidir lo siguiente desde el nivel 1.';
+
+  @override
+  String get wizardControllerOriginStepSubtitleRace =>
+      'Tu raza y tu trasfondo te piden decidir lo siguiente.';
+
+  @override
+  String wizardControllerChooseFeat(String name) {
+    return '$name: elige una dote';
+  }
+
+  @override
+  String wizardControllerChooseAbility(String name, String feat) {
+    return '$name: elige la característica que sube $feat';
+  }
+
+  @override
+  String wizardControllerMissingChoices(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name: faltan $count elecciones',
+      one: '$name: falta 1 elección',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardControllerChooseSaves(String name, int count, String feat) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name: elige las $count salvaciones que pierdes con $feat',
+      one: '$name: elige la salvación que pierdes con $feat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardControllerStarterSkills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Con esta dote eliges $count habilidades de clase: ajústalas en Trasfondo',
+      one: 'Con esta dote eliges 1 habilidad de clase: ajústalas en Trasfondo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wizardControllerLoadingChoices => 'Cargando las elecciones…';
+
+  @override
+  String wizardControllerTrinketRange(int min, int max) {
+    return 'La tirada de baratija va de $min a $max';
+  }
+
+  @override
+  String get wizardControllerMissingTraits => 'los rasgos';
+
+  @override
+  String get wizardControllerMissingOneTrait => 'un rasgo';
+
+  @override
+  String get wizardControllerMissingIdeal => 'el ideal';
+
+  @override
+  String get wizardControllerMissingBond => 'el vínculo';
+
+  @override
+  String get wizardControllerMissingFlaw => 'el defecto';
+
+  @override
+  String get wizardControllerMissingBackgroundDetail => 'el detalle del trasfondo';
+
+  @override
+  String get wizardControllerAnd => ' y ';
+
+  @override
+  String wizardControllerPersonalityIncomplete(String list) {
+    return 'Personalidad incompleta: falta $list. Puedes completarla más tarde en la hoja.';
+  }
+
+  @override
+  String get wizardControllerEnterGoldRoll => 'Escribe el resultado de la tirada de oro';
+
+  @override
+  String wizardControllerGoldRange(int min, int max) {
+    return 'La tirada va de $min a $max';
+  }
+
+  @override
+  String get wizardControllerCompleteEquipment => 'Completa todas las elecciones de equipo';
+
+  @override
+  String get wizardControllerEnterName => 'Introduce un nombre';
+
+  @override
+  String get wizardControllerNameTooLong => 'El nombre admite como máximo 100 caracteres';
+
+  @override
+  String get wizardControllerChooseRace => 'Elige una raza';
+
+  @override
+  String get wizardControllerLoadingRace => 'Cargando la raza…';
+
+  @override
+  String get wizardControllerChooseSubrace => 'Elige una subraza';
+
+  @override
+  String get wizardControllerChooseClass => 'Elige una clase';
+
+  @override
+  String get wizardControllerLoadingClass => 'Cargando la clase…';
+
+  @override
+  String get wizardControllerChooseSubclass => 'Elige una subclase';
+
+  @override
+  String wizardControllerChooseSkills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elige $count habilidades',
+      one: 'Elige 1 habilidad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wizardControllerNoLanguages => 'Tu raza y trasfondo no te dan idiomas adicionales';
+
+  @override
+  String wizardControllerMaxLanguages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Como máximo $count idiomas a elegir',
+      one: 'Como máximo 1 idioma a elegir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardControllerKindTooLong(String kind, int max) {
+    return '$kind: como máximo $max caracteres';
+  }
+
+  @override
+  String wizardControllerDetailTooLong(int max) {
+    return 'El detalle del trasfondo admite como máximo $max caracteres';
+  }
+
+  @override
+  String wizardControllerMaxCantrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Como máximo $count trucos',
+      one: 'Como máximo 1 truco',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardControllerMaxSpells(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Como máximo $count hechizos',
+      one: 'Como máximo 1 hechizo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardControllerMaxPrepared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prepara como máximo $count hechizos',
+      one: 'Prepara como máximo 1 hechizo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardControllerOverBudget(int budget) {
+    return 'Te has pasado de $budget puntos';
+  }
+
+  @override
+  String get wizardControllerAssignSix => 'Asigna las seis puntuaciones';
+
+  @override
+  String get wizardControllerEnterSixRolls => 'Escribe las seis tiradas (3 a 18)';
+
+  @override
+  String get wizardControllerScoresRange => 'Las puntuaciones van de 1 a 20';
+
+  @override
+  String get wizardControllerRaceLoadFailed => 'No se pudo cargar la raza. Inténtalo de nuevo.';
+
+  @override
+  String get wizardControllerClassLoadFailed => 'No se pudo cargar la clase. Inténtalo de nuevo.';
+
+  @override
+  String get wizardControllerTrinketName => 'Baratija';
 }

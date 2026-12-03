@@ -19,7 +19,7 @@ extension WizardStepInfo on WizardStep {
   };
 
   String titleIn(Dnd5eLocalizations l, WizardState state) =>
-      this == WizardStep.origin ? state.originStepLabel : titleOf(l);
+      this == WizardStep.origin ? state.originStepLabelOf(l) : titleOf(l);
 
   String reviewError(Dnd5eLocalizations l, WizardState state, String error) =>
       l.wizardStepError(titleIn(l, state), _lowerFirst(error));

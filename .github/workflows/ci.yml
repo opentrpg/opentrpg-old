@@ -137,6 +137,20 @@ jobs:
         run: flutter test
       - name: Build the Linux bundle
         run: flutter build linux --release --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
+      - name: Install the Flatpak tooling and runtime
+        run: |
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
+      - name: Build the Flatpak bundle
+        run: |
+          version="$(../scripts/version.sh name)"
+          packaging/build-flatpak.sh "$version" "$PWD/opentrpg-desktop-$version-x86_64.flatpak"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-flatpak
+          path: desktop/*.flatpak
+          if-no-files-found: error
 
   image:
     name: API Docker image

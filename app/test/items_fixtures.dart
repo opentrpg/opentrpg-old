@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
+import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/core/systems/system_registry.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_repository.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/characters/ui/character_page.dart';
@@ -90,6 +92,7 @@ Future<void> pumpAppItems(
   FakeCatalogRepository? catalog,
   CampaignRole role = CampaignRole.player,
   List<Map<String, dynamic>>? characters,
+  List<GameSystemUi>? systems,
 }) async {
   final router = buildTestRouter(
     location: location,
@@ -122,7 +125,10 @@ Future<void> pumpAppItems(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        dnd5eSystemsOverride(),
+        if (systems == null)
+          dnd5eSystemsOverride()
+        else
+          gameSystemsProvider.overrideWithValue(systems),
         fakeSystemsOverride(),
         messagesRepositoryProvider.overrideWithValue(FakeMessagesRepository()),
         fakeRealtimeOverride(),

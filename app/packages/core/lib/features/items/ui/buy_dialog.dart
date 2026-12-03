@@ -33,7 +33,15 @@ class _BuyDialogState extends ConsumerState<BuyDialog> {
     final total = item.price * _quantity;
     final maxQuantity = item.stock;
     return AlertDialog(
-      title: Text(l.buyTitle(item.effective.name)),
+      title: Text(
+        l.buyTitle(
+          system.itemDisplayName(
+            item.effective.name,
+            index: item.effective.index,
+            raw: item.effective.raw,
+          ),
+        ),
+      ),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
+import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 import 'helpers/item_fakes.dart';
 import 'items_fixtures.dart';
@@ -65,6 +66,20 @@ void main() {
       expect(find.byKey(const Key('buy-left-after')), findsNothing);
       expect(find.byKey(const Key('buy-insufficient')), findsOneWidget);
     });
+    testWidgets('the buy dialog names the item as its row does', (tester) async {
+      final inventory = FakeInventoryRepository(money: {'ch1': 1550});
+      await pumpAppItems(
+        tester,
+        location: '/campaigns/c1/shops/s1',
+        inventory: inventory,
+        shops: shopsOf(inventory),
+        systems: const [_TranslatingUi()],
+      );
+
+      expect(find.text('Cuerda'), findsOneWidget);
+      await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
+      expect(find.text('Buy Cuerda'), findsOneWidget);
+    });
     testWidgets('an unlimited shop shows ∞', (tester) async {
       final inventory = FakeInventoryRepository(money: {'ch1': 1550});
       await pumpAppItems(
@@ -121,4 +136,12 @@ void main() {
       );
     });
   });
+}
+
+class _TranslatingUi extends Dnd5eUi {
+  const _TranslatingUi();
+
+  @override
+  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) =>
+      name == 'Rope' ? 'Cuerda' : name;
 }

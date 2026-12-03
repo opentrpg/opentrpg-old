@@ -113,7 +113,12 @@ enum AppIcons {
   itemConsumable('itemConsumable', Icons.local_drink),
   itemMagic('itemMagic', Icons.diamond),
   itemOther('itemOther', Icons.category),
-  itemAmmunition('itemAmmunition', Icons.north);
+  itemAmmunition('itemAmmunition', Icons.north),
+  actionMain('actionMain', Icons.circle_outlined),
+  actionBonus('actionBonus', Icons.change_history),
+  actionReaction('actionReaction', Icons.reply),
+  actionFree('actionFree', Icons.crop_din),
+  actionTime('actionTime', Icons.hourglass_empty);
 
   const AppIcons(this.file, this.fallback);
 

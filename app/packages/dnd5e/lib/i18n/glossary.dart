@@ -39,6 +39,7 @@ enum GlossaryGroup {
   creatureSubtypes,
   languages,
   coins,
+  hitPointModes,
 }
 
 Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
@@ -59,6 +60,7 @@ Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
   GlossaryGroup.creatureSubtypes => glossaryCreatureSubtypes,
   GlossaryGroup.languages => glossaryLanguages,
   GlossaryGroup.coins => glossaryCoins,
+  GlossaryGroup.hitPointModes => glossaryHitPointModes,
 };
 
 String glossaryIndexOf(String name) => name

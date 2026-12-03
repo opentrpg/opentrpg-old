@@ -2,6 +2,8 @@ import '../characters/models.dart' show HpMode;
 
 import 'package:opentrpg_core/core/catalog/content_original.dart';
 
+import '../i18n/glossary.dart';
+
 HpMode? hpModeOfKind(Object? kind) => switch (kind) {
   'fixed' => HpMode.fixed,
   'roll' => HpMode.roll,
@@ -46,7 +48,14 @@ class HitPointMode {
   final String? source;
   final bool allowed;
 
-  String get displayName => name;
+  String get displayName => elementTerm(
+    GlossaryGroup.hitPointModes,
+    name,
+    index: index,
+    contentLanguage: language,
+    original: original,
+    capitalize: true,
+  );
 
   String get originalName => original?.name ?? name;
 

@@ -25,4 +25,12 @@ void main() {
       'Acólito',
     );
   });
+
+  test('the SRD hit point modes, in Spanish', () {
+    final pack = jsonDecode(File('${srdSeed().parent.path}/srd-5.1.pack.json').readAsStringSync());
+    expectCovered(GlossaryGroup.hitPointModes, [
+      for (final m in (pack['hitPointModes'] as List).cast<Map<String, dynamic>>())
+        m['index'] as String,
+    ]);
+  });
 }

@@ -90,3 +90,5 @@ const glossaryCategorySingulars = {
   'arcane-foci': 'canalizador arcano',
   'druidic-foci': 'canalizador druídico',
 };
+
+const glossaryHitPointModes = {'roll': 'Tirar el dado de golpe', 'fixed': 'Valor fijo'};

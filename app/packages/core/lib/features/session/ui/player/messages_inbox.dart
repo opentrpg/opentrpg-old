@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/motion/wax_seal.dart';
 import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/app_icon.dart';
-import '../../../../core/theme/components.dart';
 import '../../../../core/theme/icons.dart';
 import '../../../../core/theme/reserved_gold.dart';
+import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/markdown_view.dart';
 import '../../../../l10n/core_l10n.dart';
@@ -85,7 +85,7 @@ class MessagesInbox extends ConsumerWidget {
         ref.watch(unreadMessagesCountProvider(campaignId)).value ??
         (messages.value?.where((m) => !m.isRead).length ?? 0);
 
-    return ParchmentCard(
+    return RuneCard(
       key: const Key('messages-inbox'),
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.all(12),
@@ -134,7 +134,7 @@ class MessagesInbox extends ConsumerWidget {
                           key: Key('message-${m.id}'),
                           contentPadding: EdgeInsets.zero,
                           leading: m.isRead
-                              ? AppIcon(AppIcons.envelope, color: tokens.inkMuted)
+                              ? AppIcon(AppIcons.envelope, color: tokens.boneMuted)
                               : AppIcon(AppIcons.seal, color: tokens.blood),
                           title: Text(
                             m.body.split('\n').first,

@@ -3,7 +3,7 @@
 ## Identity
 - "Resin dice": night ground (`obsidian`), tonal cards (`stone`), light text (`bone`) and the accents of
   a resin set: `ember` (primary), `arcane` (magic), `moss` (healing), `blood` (damage), `oldGold`
-  (glitter). Token names come from the first identity and stay; the old parchment names are aliases.
+  (glitter). Token names come from the first identity and stay.
 - Field names follow the dark variant; in the light variant `obsidian` holds the page background,
   `stone` the cards and `bone` the text (every field is a role).
 - `*Text` variants of the accents are the accent itself when it reads (WCAG AA, 4.5:1) on page, card

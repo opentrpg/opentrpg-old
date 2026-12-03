@@ -112,7 +112,7 @@ class BreakdownSheet extends StatelessWidget {
                             breakdown.parts[i].source == 'item' ||
                                 breakdown.parts[i].source == 'override'
                             ? tokens.emberText
-                            : tokens.inkMuted,
+                            : tokens.boneMuted,
                       ),
                       const SizedBox(width: 12),
                       Expanded(child: Text(breakdown.parts[i].label)),

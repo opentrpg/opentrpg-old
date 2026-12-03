@@ -52,20 +52,6 @@ TextStyle optionTitleStyle(BuildContext context) {
   );
 }
 
-class ParchmentCard extends StatelessWidget {
-  const ParchmentCard({super.key, required this.child, this.margin, this.padding, this.onTap});
-
-  final Widget child;
-
-  final EdgeInsetsGeometry? margin;
-  final EdgeInsetsGeometry? padding;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) =>
-      RuneCard(margin: margin, padding: padding, onTap: onTap, child: child);
-}
-
 class StoneCard extends StatelessWidget {
   const StoneCard({super.key, required this.child, this.margin, this.padding, this.onTap});
 

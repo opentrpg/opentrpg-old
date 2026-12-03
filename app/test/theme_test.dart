@@ -45,18 +45,6 @@ void main() {
       }
     });
 
-    test('the previous names are aliases of the new roles', () {
-      for (final t in [AppTokens.light, AppTokens.dark]) {
-        expect(t.parchment, t.obsidian);
-        expect(t.parchmentDeep, t.stone);
-        expect(t.ink, t.bone);
-        expect(t.inkMuted, t.boneMuted);
-        expect(t.gold, t.oldGold);
-        expect(t.crimson, t.ember);
-        expect(t.emerald, t.moss);
-      }
-    });
-
     test('are attached to both themes and map to the colour scheme', () {
       for (final theme in [AppTheme.light(), AppTheme.dark()]) {
         final tokens = theme.extension<AppTokens>()!;
@@ -75,7 +63,6 @@ void main() {
       final mid = AppTokens.light.lerp(AppTokens.dark, 0.5);
       expect(mid.obsidian, Color.lerp(AppTokens.light.obsidian, AppTokens.dark.obsidian, 0.5));
       expect(AppTokens.light.copyWith(oldGold: Colors.red).oldGold, Colors.red);
-      expect(AppTokens.light.copyWith(oldGold: Colors.red).gold, Colors.red);
       expect(AppTokens.light.copyWith(oldGold: Colors.red).bone, AppTokens.light.bone);
     });
 

@@ -14,7 +14,6 @@ export 'app_style.dart';
 export 'brand.dart';
 export 'components.dart'
     show
-        ParchmentCard,
         controlTextStyle,
         RuneDivider,
         SectionHeader,

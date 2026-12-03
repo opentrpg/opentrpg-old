@@ -3,9 +3,9 @@ import 'package:go_router/go_router.dart';
 
 import 'package:opentrpg_core/core/motion/pulse.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
-import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/reserved_gold.dart';
+import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../characters/models.dart';
@@ -22,7 +22,7 @@ class LevelUpCard extends StatelessWidget {
     final theme = Theme.of(context);
     final level = character.pendingLevelUpTo;
     final l = context.l5e;
-    return ParchmentCard(
+    return RuneCard(
       key: const Key('level-up-card'),
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.all(12),

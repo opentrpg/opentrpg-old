@@ -40,20 +40,6 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   final Color rune;
 
-  Color get parchment => obsidian;
-
-  Color get parchmentDeep => stone;
-
-  Color get ink => bone;
-
-  Color get inkMuted => boneMuted;
-
-  Color get gold => oldGold;
-
-  Color get crimson => ember;
-
-  Color get emerald => moss;
-
   Color get emberText => _readable(ember);
 
   Color get mossText => _readable(moss);

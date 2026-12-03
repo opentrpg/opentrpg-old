@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_icon.dart';
-import '../../../../core/theme/components.dart';
 import '../../../../core/theme/icons.dart';
+import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../items/data/items_controllers.dart';
@@ -24,7 +24,7 @@ class PlayerOpenShopsCard extends ConsumerWidget {
       for (final s in shops.value ?? const [])
         if (s.isOpen) s,
     ];
-    return ParchmentCard(
+    return RuneCard(
       key: const Key('player-shops'),
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.all(12),

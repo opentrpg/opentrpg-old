@@ -19,9 +19,8 @@ void main() {
               children: [
                 const Card(child: Text('Tarjeta')),
                 FilledButton(onPressed: () {}, child: const Text('Acción')),
-                ParchmentCard(onTap: () => tapped++, child: const Text('Pergamino')),
+                RuneCard(onTap: () => tapped++, child: const Text('Pergamino')),
                 const StoneCard(child: Text('Piedra')),
-                const RuneCard(child: Text('Runa')),
                 const SectionHeader('Sección'),
                 const RuneDivider(),
               ],
@@ -32,7 +31,7 @@ void main() {
 
         expect(tester.takeException(), isNull);
         expect(find.byType(Card), findsOneWidget);
-        expect(find.byType(RuneCard), findsNWidgets(3));
+        expect(find.byType(RuneCard), findsNWidgets(2));
         expect(find.byType(FilledButton), findsOneWidget);
         expect(find.text('Sección'), findsOneWidget);
         expect(find.byType(RuneDivider), findsOneWidget);
@@ -50,13 +49,13 @@ void main() {
       expect(material.color, AppTokens.dark.stone);
     });
 
-    testWidgets('ParchmentCard y StoneCard pintan piedra y piedra elevada', (tester) async {
+    testWidgets('RuneCard and StoneCard paint stone and raised stone', (tester) async {
       await tester.pumpWidget(
         themed(
           AppTheme.dark(),
           const Column(
             children: [
-              ParchmentCard(child: Text('a')),
+              RuneCard(child: Text('a')),
               StoneCard(child: Text('b')),
             ],
           ),

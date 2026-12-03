@@ -7,6 +7,7 @@ import '../../../../core/systems/system_registry.dart';
 import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
+import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../systems/data/systems_repository.dart';
@@ -84,12 +85,12 @@ class _Intro extends ConsumerWidget {
               campaign.myRole.labelIn(l10n, ref.watchGm(context, campaign.id)),
             ),
             key: const Key('general-meta'),
-            style: theme.textTheme.bodyMedium?.copyWith(color: context.tokens.inkMuted),
+            style: theme.textTheme.bodyMedium?.copyWith(color: context.tokens.boneMuted),
           ),
           Text(
             l10n.campaignGeneralSystem(systemName),
             key: const Key('campaign-system'),
-            style: theme.textTheme.bodyMedium?.copyWith(color: context.tokens.inkMuted),
+            style: theme.textTheme.bodyMedium?.copyWith(color: context.tokens.boneMuted),
           ),
           if (description.isNotEmpty) ...[
             const SizedBox(height: 8),
@@ -114,7 +115,7 @@ class _SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    return ParchmentCard(
+    return RuneCard(
       key: Key('general-${section.path}'),
       margin: const EdgeInsets.all(4),
       onTap: onTap,

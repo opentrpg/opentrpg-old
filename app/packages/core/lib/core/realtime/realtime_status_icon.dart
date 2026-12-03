@@ -64,7 +64,7 @@ class RealtimeStatusIcon extends ConsumerWidget {
             : AppIcon(
                 AppIcons.seal,
                 key: key,
-                color: tokens.inkMuted.withValues(alpha: 0.6),
+                color: tokens.boneMuted.withValues(alpha: 0.6),
                 size: size,
                 semanticLabel: label,
               ),

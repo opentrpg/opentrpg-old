@@ -4701,102 +4701,6 @@ abstract class Dnd5eLocalizations {
   /// **'Add another item'**
   String get wizardEquipmentAddAnother;
 
-  /// No description provided for @barbarianUnarmoredDefense.
-  ///
-  /// In en, this message translates to:
-  /// **'Unarmored Defense: AC {ac}'**
-  String barbarianUnarmoredDefense(int ac);
-
-  /// No description provided for @barbarianBrutalCritical.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Brutal Critical: {count} extra damage die on a melee critical hit.} other{Brutal Critical: {count} extra damage dice on a melee critical hit.}}'**
-  String barbarianBrutalCritical(int count);
-
-  /// No description provided for @rageActivated.
-  ///
-  /// In en, this message translates to:
-  /// **'Rage activated.'**
-  String get rageActivated;
-
-  /// No description provided for @rageUses.
-  ///
-  /// In en, this message translates to:
-  /// **'Uses: {remaining} / {max}'**
-  String rageUses(int remaining, int max);
-
-  /// No description provided for @rageDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Advantage on Strength, +{bonus} to melee damage and resistance to bludgeoning, slashing and piercing damage.'**
-  String rageDescription(int bonus);
-
-  /// No description provided for @rageStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Rage'**
-  String get rageStart;
-
-  /// No description provided for @rageStartNoUses.
-  ///
-  /// In en, this message translates to:
-  /// **'Rage (no uses)'**
-  String get rageStartNoUses;
-
-  /// No description provided for @rageActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Rage active'**
-  String get rageActive;
-
-  /// No description provided for @rageDamageBonus.
-  ///
-  /// In en, this message translates to:
-  /// **'Melee damage bonus: +{bonus}'**
-  String rageDamageBonus(int bonus);
-
-  /// No description provided for @rageRoundsLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Rounds left: {rounds}'**
-  String rageRoundsLeft(int rounds);
-
-  /// No description provided for @rageNextRound.
-  ///
-  /// In en, this message translates to:
-  /// **'Next round'**
-  String get rageNextRound;
-
-  /// No description provided for @rageEnd.
-  ///
-  /// In en, this message translates to:
-  /// **'End rage'**
-  String get rageEnd;
-
-  /// No description provided for @recklessAttackWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Reckless: until your next turn, attacks against you have advantage.'**
-  String get recklessAttackWarning;
-
-  /// No description provided for @recklessAttackDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Advantage on your Strength melee attacks this turn, but attacks against you have advantage until your next turn.'**
-  String get recklessAttackDescription;
-
-  /// No description provided for @recklessAttackEnd.
-  ///
-  /// In en, this message translates to:
-  /// **'End'**
-  String get recklessAttackEnd;
-
-  /// No description provided for @recklessAttackStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Attack'**
-  String get recklessAttackStart;
-
   /// No description provided for @bardInspire.
   ///
   /// In en, this message translates to:
@@ -5055,78 +4959,6 @@ abstract class Dnd5eLocalizations {
   /// **'Critical hit: the dice are doubled'**
   String get criticalDamageRollTooltip;
 
-  /// No description provided for @fighterSecondWindButton.
-  ///
-  /// In en, this message translates to:
-  /// **'1d10 + {level} HP'**
-  String fighterSecondWindButton(int level);
-
-  /// No description provided for @fighterSecondWindDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'You regain 1d10 + your fighter level in HP.'**
-  String get fighterSecondWindDescription;
-
-  /// No description provided for @fighterUse.
-  ///
-  /// In en, this message translates to:
-  /// **'Use'**
-  String get fighterUse;
-
-  /// No description provided for @fighterActionSurgeDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Action Surge: you have an additional action this turn.'**
-  String get fighterActionSurgeDone;
-
-  /// No description provided for @fighterActionSurgeDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'One more action on your turn (not another Surge on the same turn).'**
-  String get fighterActionSurgeDescription;
-
-  /// No description provided for @fighterIndomitableButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Reroll'**
-  String get fighterIndomitableButton;
-
-  /// No description provided for @fighterIndomitableDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Indomitable: reroll the failed saving throw.'**
-  String get fighterIndomitableDone;
-
-  /// No description provided for @fighterIndomitableDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'You reroll a failed saving throw and keep the new roll.'**
-  String get fighterIndomitableDescription;
-
-  /// No description provided for @fighterExtraAttack.
-  ///
-  /// In en, this message translates to:
-  /// **'{attacks} attacks per Attack action'**
-  String fighterExtraAttack(int attacks);
-
-  /// No description provided for @fighterSecondWindNoUses.
-  ///
-  /// In en, this message translates to:
-  /// **'No Second Wind uses left.'**
-  String get fighterSecondWindNoUses;
-
-  /// No description provided for @fighterSecondWindLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Second Wind'**
-  String get fighterSecondWindLabel;
-
-  /// No description provided for @fighterSecondWindResult.
-  ///
-  /// In en, this message translates to:
-  /// **'Second Wind: {total} ({breakdown}). You regain {healed} HP.'**
-  String fighterSecondWindResult(int total, String breakdown, int healed);
-
   /// No description provided for @rangerExtraAttack.
   ///
   /// In en, this message translates to:
@@ -5234,114 +5066,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'A level {levels} spell once per long rest each.'**
   String warlockMysticArcanum(String levels);
-
-  /// No description provided for @monkKiPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Ki points'**
-  String get monkKiPoints;
-
-  /// No description provided for @monkKiDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Each ki action spends 1 point. Saving throw DC {dc}.'**
-  String monkKiDescription(int dc);
-
-  /// No description provided for @monkKiDc.
-  ///
-  /// In en, this message translates to:
-  /// **'DC {dc}'**
-  String monkKiDc(int dc);
-
-  /// No description provided for @monkKiCost.
-  ///
-  /// In en, this message translates to:
-  /// **'1 ki'**
-  String get monkKiCost;
-
-  /// No description provided for @monkUse.
-  ///
-  /// In en, this message translates to:
-  /// **'Use'**
-  String get monkUse;
-
-  /// No description provided for @monkFlurryDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'After attacking, two unarmed strikes.'**
-  String get monkFlurryDescription;
-
-  /// No description provided for @monkFlurryDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Flurry of Blows: two unarmed attacks as a bonus action.'**
-  String get monkFlurryDone;
-
-  /// No description provided for @monkPatientDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Dodge.'**
-  String get monkPatientDescription;
-
-  /// No description provided for @monkPatientDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Patient Defense: Dodge as a bonus action.'**
-  String get monkPatientDone;
-
-  /// No description provided for @monkStepDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Disengage or Dash; your jump distance doubles.'**
-  String get monkStepDescription;
-
-  /// No description provided for @monkStepDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Step of the Wind: Disengage or Dash as a bonus action.'**
-  String get monkStepDone;
-
-  /// No description provided for @monkMartialArtsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Unarmed strike or monk weapon; an extra unarmed strike as a bonus action.'**
-  String get monkMartialArtsDescription;
-
-  /// No description provided for @monkMartialArtsDie.
-  ///
-  /// In en, this message translates to:
-  /// **'Martial Arts die'**
-  String get monkMartialArtsDie;
-
-  /// No description provided for @monkMartialArtsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Martial Arts'**
-  String get monkMartialArtsLabel;
-
-  /// No description provided for @monkStunningStrike.
-  ///
-  /// In en, this message translates to:
-  /// **'Stunning Strike: 1 ki point on a hit. The target makes a Constitution saving throw or is stunned.'**
-  String get monkStunningStrike;
-
-  /// No description provided for @monkDeflectMissiles.
-  ///
-  /// In en, this message translates to:
-  /// **'When a ranged weapon attack hits you, you reduce the damage by 1d10 + your Dexterity modifier + {level}.'**
-  String monkDeflectMissiles(int level);
-
-  /// No description provided for @monkSlowFall.
-  ///
-  /// In en, this message translates to:
-  /// **'When you fall, you reduce the falling damage by {amount}.'**
-  String monkSlowFall(int amount);
-
-  /// No description provided for @monkUnarmoredMovement.
-  ///
-  /// In en, this message translates to:
-  /// **'Unarmored Movement: +{feet} feet'**
-  String monkUnarmoredMovement(int feet);
 
   /// No description provided for @paladinDivineSense.
   ///
@@ -12309,6 +12033,36 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'You cannot sell an attuned item.'**
   String get sellAttuned;
+
+  /// No description provided for @combatPanelError.
+  ///
+  /// In en, this message translates to:
+  /// **'This class panel could not be read.'**
+  String get combatPanelError;
+
+  /// No description provided for @combatPanelListUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This list is not available.'**
+  String get combatPanelListUnavailable;
+
+  /// No description provided for @panelEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get panelEnd;
+
+  /// No description provided for @panelItemChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'CR {value}'**
+  String panelItemChallenge(String value);
+
+  /// No description provided for @panelItemSpellLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {value}'**
+  String panelItemSpellLevel(String value);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

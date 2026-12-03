@@ -2412,67 +2412,6 @@
   "wizardEquipmentAdd": "Add",
   "wizardEquipmentRemove": "Remove",
   "wizardEquipmentAddAnother": "Add another item",
-  "barbarianUnarmoredDefense": "Unarmored Defense: AC {ac}",
-  "@barbarianUnarmoredDefense": {
-    "placeholders": {
-      "ac": {
-        "type": "int"
-      }
-    }
-  },
-  "barbarianBrutalCritical": "{count, plural, =1{Brutal Critical: {count} extra damage die on a melee critical hit.} other{Brutal Critical: {count} extra damage dice on a melee critical hit.}}",
-  "@barbarianBrutalCritical": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "rageActivated": "Rage activated.",
-  "rageUses": "Uses: {remaining} / {max}",
-  "@rageUses": {
-    "placeholders": {
-      "remaining": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "rageDescription": "Advantage on Strength, +{bonus} to melee damage and resistance to bludgeoning, slashing and piercing damage.",
-  "@rageDescription": {
-    "placeholders": {
-      "bonus": {
-        "type": "int"
-      }
-    }
-  },
-  "rageStart": "Rage",
-  "rageStartNoUses": "Rage (no uses)",
-  "rageActive": "Rage active",
-  "rageDamageBonus": "Melee damage bonus: +{bonus}",
-  "@rageDamageBonus": {
-    "placeholders": {
-      "bonus": {
-        "type": "int"
-      }
-    }
-  },
-  "rageRoundsLeft": "Rounds left: {rounds}",
-  "@rageRoundsLeft": {
-    "placeholders": {
-      "rounds": {
-        "type": "int"
-      }
-    }
-  },
-  "rageNextRound": "Next round",
-  "rageEnd": "End rage",
-  "recklessAttackWarning": "Reckless: until your next turn, attacks against you have advantage.",
-  "recklessAttackDescription": "Advantage on your Strength melee attacks this turn, but attacks against you have advantage until your next turn.",
-  "recklessAttackEnd": "End",
-  "recklessAttackStart": "Attack",
   "bardInspire": "Inspire (1{die})",
   "@bardInspire": {
     "placeholders": {
@@ -2631,45 +2570,6 @@
   },
   "criticalDamageRollCritical": "Critical",
   "criticalDamageRollTooltip": "Critical hit: the dice are doubled",
-  "fighterSecondWindButton": "1d10 + {level} HP",
-  "@fighterSecondWindButton": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "fighterSecondWindDescription": "You regain 1d10 + your fighter level in HP.",
-  "fighterUse": "Use",
-  "fighterActionSurgeDone": "Action Surge: you have an additional action this turn.",
-  "fighterActionSurgeDescription": "One more action on your turn (not another Surge on the same turn).",
-  "fighterIndomitableButton": "Reroll",
-  "fighterIndomitableDone": "Indomitable: reroll the failed saving throw.",
-  "fighterIndomitableDescription": "You reroll a failed saving throw and keep the new roll.",
-  "fighterExtraAttack": "{attacks} attacks per Attack action",
-  "@fighterExtraAttack": {
-    "placeholders": {
-      "attacks": {
-        "type": "int"
-      }
-    }
-  },
-  "fighterSecondWindNoUses": "No Second Wind uses left.",
-  "fighterSecondWindLabel": "Second Wind",
-  "fighterSecondWindResult": "Second Wind: {total} ({breakdown}). You regain {healed} HP.",
-  "@fighterSecondWindResult": {
-    "placeholders": {
-      "total": {
-        "type": "int"
-      },
-      "breakdown": {
-        "type": "String"
-      },
-      "healed": {
-        "type": "int"
-      }
-    }
-  },
   "rangerExtraAttack": "Two attacks per Attack action.",
   "rangerFeatureCount": "{name} ({count})",
   "@rangerFeatureCount": {
@@ -2709,59 +2609,6 @@
     "placeholders": {
       "levels": {
         "type": "String"
-      }
-    }
-  },
-  "monkKiPoints": "Ki points",
-  "monkKiDescription": "Each ki action spends 1 point. Saving throw DC {dc}.",
-  "@monkKiDescription": {
-    "placeholders": {
-      "dc": {
-        "type": "int"
-      }
-    }
-  },
-  "monkKiDc": "DC {dc}",
-  "@monkKiDc": {
-    "placeholders": {
-      "dc": {
-        "type": "int"
-      }
-    }
-  },
-  "monkKiCost": "1 ki",
-  "monkUse": "Use",
-  "monkFlurryDescription": "After attacking, two unarmed strikes.",
-  "monkFlurryDone": "Flurry of Blows: two unarmed attacks as a bonus action.",
-  "monkPatientDescription": "Dodge.",
-  "monkPatientDone": "Patient Defense: Dodge as a bonus action.",
-  "monkStepDescription": "Disengage or Dash; your jump distance doubles.",
-  "monkStepDone": "Step of the Wind: Disengage or Dash as a bonus action.",
-  "monkMartialArtsDescription": "Unarmed strike or monk weapon; an extra unarmed strike as a bonus action.",
-  "monkMartialArtsDie": "Martial Arts die",
-  "monkMartialArtsLabel": "Martial Arts",
-  "monkStunningStrike": "Stunning Strike: 1 ki point on a hit. The target makes a Constitution saving throw or is stunned.",
-  "monkDeflectMissiles": "When a ranged weapon attack hits you, you reduce the damage by 1d10 + your Dexterity modifier + {level}.",
-  "@monkDeflectMissiles": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "monkSlowFall": "When you fall, you reduce the falling damage by {amount}.",
-  "@monkSlowFall": {
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
-  "monkUnarmoredMovement": "Unarmored Movement: +{feet} feet",
-  "@monkUnarmoredMovement": {
-    "placeholders": {
-      "feet": {
-        "type": "int"
       }
     }
   },
@@ -6440,5 +6287,24 @@
   "inventoryChipAttuned": "Attuned",
   "inventoryMenuUnattune": "Remove attunement",
   "inventoryMenuAttune": "Attune",
-  "sellAttuned": "You cannot sell an attuned item."
+  "sellAttuned": "You cannot sell an attuned item.",
+  "combatPanelError": "This class panel could not be read.",
+  "combatPanelListUnavailable": "This list is not available.",
+  "panelEnd": "End",
+  "panelItemChallenge": "CR {value}",
+  "@panelItemChallenge": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "panelItemSpellLevel": "Level {value}",
+  "@panelItemSpellLevel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

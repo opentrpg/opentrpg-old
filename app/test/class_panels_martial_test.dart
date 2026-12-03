@@ -7,44 +7,6 @@ import 'helpers/catalog_fakes.dart';
 import 'class_panels_fixtures.dart';
 
 void main() {
-  testWidgets('fighter: Second Wind spends the resource and heals 1d10 + level', (tester) async {
-    final repo = repoClassPanels(
-      'fighter',
-      3,
-      hp: 10,
-      resources: [
-        resourceClassPanels('f1', 'second-wind', 'Second Wind', 1),
-        resourceClassPanels('f2', 'action-surge', 'Action Surge', 1),
-      ],
-    );
-    await pumpClassPanels(tester, characters: repo, face: 5);
-    expect(find.byKey(const Key('class-panel-fighter')), findsOneWidget);
-    expect(find.byKey(const Key('fighter-indomitable-locked')), findsOneWidget);
-
-    await tapClassPanels(tester, 'fighter-second-wind');
-    expect(repo.resourceSpends, [(id: 'f1', amount: 1)]);
-    expect(repo.combatPatches.single.hitPointsCurrent, 18);
-    expect(find.text('18 / 28'), findsOneWidget);
-    expect(find.textContaining('You regain 8 HP'), findsOneWidget);
-    expect(enabledClassPanels(tester, 'fighter-second-wind'), isFalse);
-
-    await tapClassPanels(tester, 'fighter-action-surge');
-    expect(repo.resourceSpends.last, (id: 'f2', amount: 1));
-  });
-  testWidgets('monk: ki points, Flurry of Blows spends 1 and martial arts die', (tester) async {
-    final repo = repoClassPanels('monk', 5, resources: [resourceClassPanels('k1', 'ki', 'Ki', 5)]);
-    await pumpClassPanels(tester, characters: repo);
-    expect(find.text('Martial Arts die: d6'), findsOneWidget);
-    expect(textClassPanels(tester, 'monk-ki-dc'), 'DC 11');
-
-    await tapClassPanels(tester, 'monk-flurry-of-blows');
-    expect(repo.resourceSpends, [(id: 'k1', amount: 1)]);
-    expect(textClassPanels(tester, 'monk-ki-uses'), '4 / 5');
-    expect(find.byKey(const Key('monk-martial-arts-critical')), findsOneWidget);
-    await tapClassPanels(tester, 'monk-patient-defense');
-    await tapClassPanels(tester, 'monk-step-of-the-wind');
-    expect(repo.resourceSpends, hasLength(3));
-  });
   testWidgets('cleric: Divine Intervention rolls 1d100 and answers by level', (tester) async {
     final repo = repoClassPanels('cleric', 10);
     await pumpClassPanels(tester, characters: repo, face: 7);
@@ -52,10 +14,7 @@ void main() {
     expect(find.text('Divine Intervention'), findsWidgets);
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
-    expect(
-      find.text('7: your deity intervenes. You cannot ask again for 7 days.'),
-      findsOneWidget,
-    );
+    expect(find.text('7: your deity intervenes. You cannot ask again for 7 days.'), findsOneWidget);
   });
   testWidgets('rogue: Sneak Attack by level rolls and there are reminders', (tester) async {
     final repo = repoClassPanels('rogue', 5);

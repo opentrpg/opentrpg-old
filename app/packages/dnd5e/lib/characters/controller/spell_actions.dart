@@ -63,6 +63,16 @@ mixin SpellActions on CharacterControllerBase, CharacterActivityLog, SheetAction
     );
   }
 
+  Future<void> runClassAction(
+    String classIndex,
+    String rowId,
+    Map<String, Object?> params, {
+    required String title,
+  }) async {
+    core.apply(await repository.runClassAction(id, classIndex, rowId, params));
+    report(title);
+  }
+
   Future<void> rage() => classAction('rage');
 
   Future<void> layOnHands(int amount, {bool targetSelf = true, String? note}) =>

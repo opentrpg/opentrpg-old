@@ -20,8 +20,7 @@ class AttacksSection extends ConsumerWidget {
     final l = context.l5e;
     final attacks = character.combat.attacks;
     if (attacks.isEmpty) return const SizedBox.shrink();
-    final rage = ref.watch(rageControllerProvider(character.id));
-    final rageBonus = rage.active ? rageDamageBonusOf(character) : 0;
+    final rageBonus = rageDamageBonusOf(character);
     return CombatGroup(
       key: const Key('combat-attacks'),
       title: l.attacksTitle,

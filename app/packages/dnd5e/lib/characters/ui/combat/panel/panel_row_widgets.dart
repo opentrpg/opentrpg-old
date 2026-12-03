@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
+import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../../../l10n/dnd5e_l10n.dart';
+import '../panels/critical_damage_roll.dart';
 import 'panel_context.dart';
 import 'panel_frame.dart';
 import 'panel_rows.dart';
 
-String? usesText(BuildContext context, int? remaining, int? max) =>
-    remaining == null || max == null ? null : context.l5e.panelUses(remaining, max);
+String? usesText(BuildContext context, PanelUses? uses) =>
+    uses == null ? null : context.l5e.panelUses(uses.remaining, uses.max);
 
 class CounterRowView extends StatelessWidget {
   const CounterRowView({super.key, required this.row, required this.panel});
@@ -17,7 +19,7 @@ class CounterRowView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      PanelFrame(row: row, panel: panel, cost: usesText(context, row.remaining, row.max));
+      PanelFrame(row: row, panel: panel, cost: usesText(context, row.uses));
 }
 
 class PoolRowView extends StatefulWidget {
@@ -63,7 +65,7 @@ class _PoolRowViewState extends State<PoolRowView> {
     return PanelFrame(
       row: row,
       panel: panel,
-      cost: usesText(context, remaining, row.max),
+      cost: usesText(context, row.uses),
       details: [
         if (spend is SliderSpend && remaining > 1)
           Row(
@@ -95,19 +97,28 @@ class DieRowView extends StatelessWidget {
   final PanelContext panel;
 
   @override
-  Widget build(BuildContext context) => PanelFrame(
-    row: row,
-    panel: panel,
-    cost: usesText(context, row.remaining, row.max),
-    details: [Text(row.die, key: Key('${row.id}-die'))],
-    action: row.rollable
-        ? FilledButton(
-            key: Key('${row.id}-roll'),
-            onPressed: panel.canEdit
-                ? () => panel.run(row, {'die': row.die, 'crit': row.crit})
-                : null,
-            child: Text(context.l5e.panelRollDie(row.die)),
-          )
-        : null,
-  );
+  Widget build(BuildContext context) {
+    final l = context.l5e;
+    return PanelFrame(
+      row: row,
+      panel: panel,
+      cost: usesText(context, row.uses),
+      details: [
+        Text(row.bonus == null ? row.die : '${row.die} (${row.bonus})', key: Key('${row.id}-die')),
+        if (row.crit)
+          CriticalDamageRoll(
+            expression: row.expression,
+            label: panel.titleOf(row),
+            keyPrefix: row.id,
+          ),
+      ],
+      action: row.crit
+          ? null
+          : FilledButton(
+              key: Key('${row.id}-roll'),
+              onPressed: () => rollAndShow(context, row.expression, label: panel.titleOf(row)),
+              child: Text(l.panelRollDie(row.expression)),
+            ),
+    );
+  }
 }

@@ -6,67 +6,7 @@ import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_json.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_rows.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_view.dart';
 
-Map<String, Object?> barbarianJson({bool active = false, bool available = true}) => {
-  'classIndex': 'barbarian',
-  'level': 5,
-  'rows': [
-    {'id': 'rage-count', 'kind': 'counter', 'feature': 'rage', 'remaining': 2, 'max': 3},
-    {
-      'id': 'rage',
-      'kind': 'action',
-      'label': 'Start rage',
-      'feature': 'rage',
-      'actionKind': 'bonus',
-      'icon': 'flame',
-      'available': available,
-      'active': active,
-      'remaining': 2,
-      'max': 3,
-    },
-    {'id': 'danger', 'kind': 'note', 'feature': 'danger-sense', 'text': 'Danger sense'},
-  ],
-};
-
-Map<String, Object?> paladinJson() => {
-  'classIndex': 'paladin',
-  'subclassIndex': 'devotion',
-  'level': 5,
-  'rows': [
-    {
-      'id': 'loh',
-      'kind': 'pool',
-      'feature': 'lay-on-hands',
-      'actionKind': 'action',
-      'remaining': 10,
-      'max': 25,
-      'spend': 'slider',
-      'targets': ['self', 'other'],
-    },
-  ],
-};
-
-Map<String, Object?> bardJson() => {
-  'classIndex': 'bard',
-  'level': 5,
-  'rows': [
-    {
-      'id': 'inspiration',
-      'kind': 'die',
-      'feature': 'bardic-inspiration',
-      'die': 'd8',
-      'rollable': true,
-      'crit': false,
-    },
-    {
-      'id': 'song',
-      'kind': 'note',
-      'feature': 'song-of-rest',
-      'text': 'Song of rest',
-      'values': {'die': 'd6', 'dc': 14},
-    },
-    {'id': 'forms', 'kind': 'list', 'feature': 'wild-shape', 'source': 'beasts'},
-  ],
-};
+export 'class_panel_renderer_rows.dart';
 
 class RunCall {
   const RunCall(this.classIndex, this.row, this.params);

@@ -1,5 +1,7 @@
 import 'package:opentrpg_core/core/theme/icons.dart';
 
+import 'panel_effects.dart';
+
 enum PanelActionKind { action, bonus, reaction }
 
 enum PanelListSource { classFeatures, rollTables, spellbook, beasts }
@@ -17,6 +19,22 @@ class SliderSpend extends PanelSpend {
 class FixedSpend extends PanelSpend {
   const FixedSpend(this.amount);
 
+  final int amount;
+}
+
+class PanelUses {
+  const PanelUses({required this.max, required this.used});
+
+  final int max;
+  final int used;
+
+  int get remaining => max - used;
+}
+
+class PanelCost {
+  const PanelCost({required this.resource, required this.amount});
+
+  final String resource;
   final int amount;
 }
 
@@ -41,42 +59,37 @@ sealed class PanelRow {
 }
 
 class CounterRow extends PanelRow {
-  const CounterRow(super.header, {required this.remaining, required this.max});
+  const CounterRow(super.header, {required this.uses});
 
-  final int remaining;
-  final int max;
+  final PanelUses uses;
 }
 
 class PoolRow extends PanelRow {
-  const PoolRow(
-    super.header, {
-    required this.remaining,
-    required this.max,
-    required this.spend,
-    required this.targets,
-  });
+  const PoolRow(super.header, {required this.uses, required this.spend, required this.targets});
 
-  final int remaining;
-  final int max;
+  final PanelUses uses;
   final PanelSpend spend;
   final List<PanelTarget> targets;
+
+  int get remaining => uses.remaining;
 }
 
 class DieRow extends PanelRow {
-  const DieRow(
-    super.header, {
-    required this.die,
-    required this.rollable,
-    required this.crit,
-    this.remaining,
-    this.max,
-  });
+  const DieRow(super.header, {required this.die, required this.crit, this.bonus, this.uses});
 
   final String die;
-  final bool rollable;
+  final String? bonus;
   final bool crit;
-  final int? remaining;
-  final int? max;
+  final PanelUses? uses;
+
+  String get expression {
+    final value = int.tryParse(bonus ?? '0') ?? 0;
+    return '1$die${value == 0
+        ? ''
+        : value > 0
+        ? '+$value'
+        : '$value'}';
+  }
 }
 
 class ActionRow extends PanelRow {
@@ -85,15 +98,21 @@ class ActionRow extends PanelRow {
     required this.label,
     required this.available,
     required this.active,
-    this.remaining,
-    this.max,
+    required this.effects,
+    this.cost,
+    this.uses,
   });
 
   final String label;
   final bool available;
   final bool active;
-  final int? remaining;
-  final int? max;
+  final PanelCost? cost;
+  final PanelUses? uses;
+  final List<PanelEffect> effects;
+
+  bool get endable => effects.any((e) => e.kind == PanelEffectKind.state);
+  bool get needsChoice => effects.any((e) => e.needsChoice);
+  bool get needsRolledValue => effects.any((e) => e.needsRolledValue);
 }
 
 class NoteRow extends PanelRow {
@@ -103,11 +122,20 @@ class NoteRow extends PanelRow {
   final Map<String, String>? values;
 }
 
+class PanelItem {
+  const PanelItem({required this.id, required this.name, this.detail});
+
+  final String id;
+  final String name;
+  final String? detail;
+}
+
 class ListRow extends PanelRow {
-  const ListRow(super.header, {required this.source, this.filter});
+  const ListRow(super.header, {required this.source, this.filter, this.items = const []});
 
   final PanelListSource source;
   final String? filter;
+  final List<PanelItem> items;
 }
 
 class PanelData {

@@ -1,5 +1,6 @@
 import 'package:opentrpg_core/core/theme/icons.dart';
 
+import 'panel_effects.dart';
 import 'panel_json_reader.dart';
 import 'panel_rows.dart';
 
@@ -16,6 +17,24 @@ const _actionKinds = {
   'action': PanelActionKind.action,
   'bonus': PanelActionKind.bonus,
   'reaction': PanelActionKind.reaction,
+};
+const _icons = {
+  'rage': AppIcons.barbarian,
+  'heal': AppIcons.heart,
+  'shield': AppIcons.shield,
+  'sword': AppIcons.sword,
+  'fist': AppIcons.monk,
+  'wind': AppIcons.fog,
+  'star': AppIcons.sparkles,
+  'book': AppIcons.book,
+  'flame': AppIcons.flame,
+  'moon': AppIcons.moon,
+  'eye': AppIcons.eye,
+  'music': AppIcons.bard,
+  'paw': AppIcons.druid,
+  'bolt': AppIcons.bolt,
+  'dice': AppIcons.dice,
+  'clock': AppIcons.clock,
 };
 const _targetNames = {'self': PanelTarget.self, 'other': PanelTarget.other};
 const _sources = {
@@ -42,68 +61,93 @@ PanelRow _row(JsonObj o) {
   final parse = _rowKinds[kind];
   if (parse == null) throw PanelParseException('${o.path}: unknown row kind "$kind"');
   final row = parse(o);
-  if (row.feature == null && row is! ActionRow) {
+  if (row.feature == null && row is! ActionRow && row is! NoteRow) {
     throw PanelParseException('${o.path}: a "$kind" row needs a feature for its title');
   }
   return row;
 }
 
-RowHeader _header(JsonObj o) {
-  final key = o.optStr('icon');
-  return RowHeader(
-    id: o.str('id'),
-    feature: o.optStr('feature'),
-    actionKind: o.optNamed('actionKind', _actionKinds),
-    icon: key == null
-        ? null
-        : AppIcons.values.where((i) => i.file == key).firstOrNull ??
-              (throw PanelParseException('${o.path}.icon: unknown icon "$key"')),
-  );
+RowHeader _header(JsonObj o) => RowHeader(
+  id: o.str('id'),
+  feature: o.optStr('feature'),
+  actionKind: o.optNamed('actionKind', _actionKinds),
+  icon: o.optNamed('icon', _icons),
+);
+
+PanelUses _uses(JsonObj o) {
+  final uses = o.obj('uses');
+  return PanelUses(max: uses.integer('max'), used: uses.integer('used'));
 }
 
-PanelRow _counter(JsonObj o) =>
-    CounterRow(_header(o), remaining: o.integer('remaining'), max: o.integer('max'));
+PanelUses? _optUses(JsonObj o) => o.has('uses') ? _uses(o) : null;
+
+PanelRow _counter(JsonObj o) => CounterRow(_header(o), uses: _uses(o));
+
+PanelSpend _spend(JsonObj o) => switch (o.map['spend']) {
+  'slider' => const SliderSpend(),
+  final int amount => FixedSpend(amount),
+  final String text when int.tryParse(text) != null => FixedSpend(int.parse(text)),
+  _ => throw PanelParseException('${o.path}.spend must be "slider" or an amount'),
+};
 
 PanelRow _pool(JsonObj o) => PoolRow(
   _header(o),
-  remaining: o.integer('remaining'),
-  max: o.integer('max'),
-  spend: switch (o.map['spend']) {
-    'slider' => const SliderSpend(),
-    final int amount => FixedSpend(amount),
-    _ => throw PanelParseException('${o.path}.spend must be "slider" or an int'),
-  },
+  uses: _uses(o),
+  spend: _spend(o),
   targets: [
-    for (final t in o.list('targets'))
-      _targetNames['$t'] ?? (throw PanelParseException('${o.path}.targets: bad "$t"')),
+    for (final t in o.strings('targets'))
+      _targetNames[t] ?? (throw PanelParseException('${o.path}.targets: bad "$t"')),
   ],
 );
 
 PanelRow _die(JsonObj o) => DieRow(
   _header(o),
   die: o.str('die'),
-  rollable: o.flag('rollable'),
+  bonus: o.optStr('bonus'),
   crit: o.flag('crit'),
-  remaining: o.optInt('remaining'),
-  max: o.optInt('max'),
+  uses: _optUses(o),
 );
 
-PanelRow _action(JsonObj o) => ActionRow(
+PanelRow _action(JsonObj o) {
+  final cost = o.optObj('cost');
+  return ActionRow(
+    _header(o),
+    label: o.str('label'),
+    available: o.flag('available'),
+    active: o.flag('active'),
+    effects: parseEffects(o),
+    cost: cost == null
+        ? null
+        : PanelCost(resource: cost.str('resource'), amount: cost.integer('amount')),
+    uses: _optUses(o),
+  );
+}
+
+PanelRow _note(JsonObj o) {
+  final values = o.optObj('values');
+  return NoteRow(
+    _header(o),
+    text: o.str('text'),
+    values: values == null
+        ? null
+        : {
+            for (final e in values.map.entries)
+              '${e.key}': e.value is String
+                  ? e.value as String
+                  : throw PanelParseException('${values.path}.${e.key} must be a String'),
+          },
+  );
+}
+
+PanelRow _list(JsonObj o) => ListRow(
   _header(o),
-  label: o.str('label'),
-  available: o.flag('available'),
-  active: o.flag('active'),
-  remaining: o.optInt('remaining'),
-  max: o.optInt('max'),
+  source: o.named('source', _sources),
+  filter: o.optStr('filter'),
+  items: [
+    for (final (i, item) in (o.optList('items') ?? const []).indexed)
+      _item(JsonObj.of(item, '${o.path}.items[$i]')),
+  ],
 );
 
-PanelRow _note(JsonObj o) => NoteRow(
-  _header(o),
-  text: o.str('text'),
-  values: o.map.containsKey('values')
-      ? {for (final e in o.obj('values').map.entries) '${e.key}': '${e.value}'}
-      : null,
-);
-
-PanelRow _list(JsonObj o) =>
-    ListRow(_header(o), source: o.named('source', _sources), filter: o.optStr('filter'));
+PanelItem _item(JsonObj o) =>
+    PanelItem(id: o.str('id'), name: o.str('name'), detail: o.optStr('detail'));

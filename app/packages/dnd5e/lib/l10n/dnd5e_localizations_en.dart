@@ -2845,74 +2845,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get wizardEquipmentAddAnother => 'Add another item';
 
   @override
-  String barbarianUnarmoredDefense(int ac) {
-    return 'Unarmored Defense: AC $ac';
-  }
-
-  @override
-  String barbarianBrutalCritical(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Brutal Critical: $count extra damage dice on a melee critical hit.',
-      one: 'Brutal Critical: $count extra damage die on a melee critical hit.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rageActivated => 'Rage activated.';
-
-  @override
-  String rageUses(int remaining, int max) {
-    return 'Uses: $remaining / $max';
-  }
-
-  @override
-  String rageDescription(int bonus) {
-    return 'Advantage on Strength, +$bonus to melee damage and resistance to bludgeoning, slashing and piercing damage.';
-  }
-
-  @override
-  String get rageStart => 'Rage';
-
-  @override
-  String get rageStartNoUses => 'Rage (no uses)';
-
-  @override
-  String get rageActive => 'Rage active';
-
-  @override
-  String rageDamageBonus(int bonus) {
-    return 'Melee damage bonus: +$bonus';
-  }
-
-  @override
-  String rageRoundsLeft(int rounds) {
-    return 'Rounds left: $rounds';
-  }
-
-  @override
-  String get rageNextRound => 'Next round';
-
-  @override
-  String get rageEnd => 'End rage';
-
-  @override
-  String get recklessAttackWarning =>
-      'Reckless: until your next turn, attacks against you have advantage.';
-
-  @override
-  String get recklessAttackDescription =>
-      'Advantage on your Strength melee attacks this turn, but attacks against you have advantage until your next turn.';
-
-  @override
-  String get recklessAttackEnd => 'End';
-
-  @override
-  String get recklessAttackStart => 'Attack';
-
-  @override
   String bardInspire(String die) {
     return 'Inspire (1$die)';
   }
@@ -3081,50 +3013,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get criticalDamageRollTooltip => 'Critical hit: the dice are doubled';
 
   @override
-  String fighterSecondWindButton(int level) {
-    return '1d10 + $level HP';
-  }
-
-  @override
-  String get fighterSecondWindDescription => 'You regain 1d10 + your fighter level in HP.';
-
-  @override
-  String get fighterUse => 'Use';
-
-  @override
-  String get fighterActionSurgeDone => 'Action Surge: you have an additional action this turn.';
-
-  @override
-  String get fighterActionSurgeDescription =>
-      'One more action on your turn (not another Surge on the same turn).';
-
-  @override
-  String get fighterIndomitableButton => 'Reroll';
-
-  @override
-  String get fighterIndomitableDone => 'Indomitable: reroll the failed saving throw.';
-
-  @override
-  String get fighterIndomitableDescription =>
-      'You reroll a failed saving throw and keep the new roll.';
-
-  @override
-  String fighterExtraAttack(int attacks) {
-    return '$attacks attacks per Attack action';
-  }
-
-  @override
-  String get fighterSecondWindNoUses => 'No Second Wind uses left.';
-
-  @override
-  String get fighterSecondWindLabel => 'Second Wind';
-
-  @override
-  String fighterSecondWindResult(int total, String breakdown, int healed) {
-    return 'Second Wind: $total ($breakdown). You regain $healed HP.';
-  }
-
-  @override
   String get rangerExtraAttack => 'Two attacks per Attack action.';
 
   @override
@@ -3186,72 +3074,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   @override
   String warlockMysticArcanum(String levels) {
     return 'A level $levels spell once per long rest each.';
-  }
-
-  @override
-  String get monkKiPoints => 'Ki points';
-
-  @override
-  String monkKiDescription(int dc) {
-    return 'Each ki action spends 1 point. Saving throw DC $dc.';
-  }
-
-  @override
-  String monkKiDc(int dc) {
-    return 'DC $dc';
-  }
-
-  @override
-  String get monkKiCost => '1 ki';
-
-  @override
-  String get monkUse => 'Use';
-
-  @override
-  String get monkFlurryDescription => 'After attacking, two unarmed strikes.';
-
-  @override
-  String get monkFlurryDone => 'Flurry of Blows: two unarmed attacks as a bonus action.';
-
-  @override
-  String get monkPatientDescription => 'Dodge.';
-
-  @override
-  String get monkPatientDone => 'Patient Defense: Dodge as a bonus action.';
-
-  @override
-  String get monkStepDescription => 'Disengage or Dash; your jump distance doubles.';
-
-  @override
-  String get monkStepDone => 'Step of the Wind: Disengage or Dash as a bonus action.';
-
-  @override
-  String get monkMartialArtsDescription =>
-      'Unarmed strike or monk weapon; an extra unarmed strike as a bonus action.';
-
-  @override
-  String get monkMartialArtsDie => 'Martial Arts die';
-
-  @override
-  String get monkMartialArtsLabel => 'Martial Arts';
-
-  @override
-  String get monkStunningStrike =>
-      'Stunning Strike: 1 ki point on a hit. The target makes a Constitution saving throw or is stunned.';
-
-  @override
-  String monkDeflectMissiles(int level) {
-    return 'When a ranged weapon attack hits you, you reduce the damage by 1d10 + your Dexterity modifier + $level.';
-  }
-
-  @override
-  String monkSlowFall(int amount) {
-    return 'When you fall, you reduce the falling damage by $amount.';
-  }
-
-  @override
-  String monkUnarmoredMovement(int feet) {
-    return 'Unarmored Movement: +$feet feet';
   }
 
   @override
@@ -7610,4 +7432,23 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get sellAttuned => 'You cannot sell an attuned item.';
+
+  @override
+  String get combatPanelError => 'This class panel could not be read.';
+
+  @override
+  String get combatPanelListUnavailable => 'This list is not available.';
+
+  @override
+  String get panelEnd => 'End';
+
+  @override
+  String panelItemChallenge(String value) {
+    return 'CR $value';
+  }
+
+  @override
+  String panelItemSpellLevel(String value) {
+    return 'Level $value';
+  }
 }

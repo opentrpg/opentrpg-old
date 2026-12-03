@@ -16,11 +16,6 @@ void main() {
         expect(enabledClassPanels(tester, 'bard-inspire'), isFalse);
       },
     );
-    testWidgets('below the feature level it says when it arrives', (tester) async {
-      await pumpClassPanels(tester, characters: repoClassPanels('monk', 1));
-      expect(find.byKey(const Key('monk-ki-locked')), findsOneWidget);
-      expect(find.byKey(const Key('monk-flurry-of-blows')), findsNothing);
-    });
     testWidgets('a warlock without pact slots does not fail nor show the Spells tab', (
       tester,
     ) async {

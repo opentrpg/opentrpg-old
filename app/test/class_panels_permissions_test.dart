@@ -11,13 +11,13 @@ void main() {
       tester,
     ) async {
       final repo = repoClassPanels(
-        'monk',
+        'bard',
         5,
         ownerUserId: 'p2',
-        resources: [resourceClassPanels('k1', 'ki', 'Ki', 5)],
+        resources: [resourceClassPanels('k1', 'bardic-inspiration', 'Bardic Inspiration', 3)],
       );
       await pumpClassPanels(tester, characters: repo);
-      expect(enabledClassPanels(tester, 'monk-flurry-of-blows'), isFalse);
+      expect(enabledClassPanels(tester, 'bard-inspire'), isFalse);
       await openCombatSection(tester, 'resources');
       await tapClassPanels(tester, 'resource-k1-pips');
       expect(repo.resourceSpends, isEmpty);

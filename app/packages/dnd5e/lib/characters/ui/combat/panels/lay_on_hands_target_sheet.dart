@@ -8,10 +8,16 @@ import '../../../../l10n/dnd5e_l10n.dart';
 import '../../../models.dart';
 
 class LayOnHandsTargetSheet extends ConsumerStatefulWidget {
-  const LayOnHandsTargetSheet({super.key, required this.campaignId, required this.ownId});
+  const LayOnHandsTargetSheet({
+    super.key,
+    required this.campaignId,
+    required this.ownId,
+    this.pickIds = false,
+  });
 
   final String campaignId;
   final String ownId;
+  final bool pickIds;
 
   @override
   ConsumerState<LayOnHandsTargetSheet> createState() => _LayOnHandsTargetSheetState();
@@ -62,26 +68,28 @@ class _LayOnHandsTargetSheetState extends ConsumerState<LayOnHandsTargetSheet> {
                     leading: const AppIcon(AppIcons.hood),
                     title: Text(c.name),
                     subtitle: c.ownerDisplayName == null ? null : Text(c.ownerDisplayName!),
-                    onTap: () => Navigator.of(context).pop(c.name),
+                    onTap: () => Navigator.of(context).pop(widget.pickIds ? c.id : c.name),
                   ),
-              const SizedBox(height: 8),
-              TextField(
-                key: const Key('loh-target-free'),
-                controller: _controller,
-                textCapitalization: TextCapitalization.sentences,
-                onChanged: (_) => setState(() {}),
-                onSubmitted: (_) => name.isEmpty ? null : Navigator.of(context).pop(name),
-                decoration: InputDecoration(
-                  labelText: l.layOnHandsTargetOther,
-                  border: const OutlineInputBorder(),
+              if (!widget.pickIds) ...[
+                const SizedBox(height: 8),
+                TextField(
+                  key: const Key('loh-target-free'),
+                  controller: _controller,
+                  textCapitalization: TextCapitalization.sentences,
+                  onChanged: (_) => setState(() {}),
+                  onSubmitted: (_) => name.isEmpty ? null : Navigator.of(context).pop(name),
+                  decoration: InputDecoration(
+                    labelText: l.layOnHandsTargetOther,
+                    border: const OutlineInputBorder(),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              FilledButton(
-                key: const Key('loh-target-free-confirm'),
-                onPressed: name.isEmpty ? null : () => Navigator.of(context).pop(name),
-                child: Text(l.layOnHandsTargetConfirm),
-              ),
+                const SizedBox(height: 8),
+                FilledButton(
+                  key: const Key('loh-target-free-confirm'),
+                  onPressed: name.isEmpty ? null : () => Navigator.of(context).pop(name),
+                  child: Text(l.layOnHandsTargetConfirm),
+                ),
+              ],
             ],
           ),
         ),

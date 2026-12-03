@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_core/core/motion/flames.dart';
 import 'package:opentrpg_core/core/motion/flash.dart';
 import 'package:opentrpg_core/core/motion/pulse.dart';
 import 'package:opentrpg_core/core/motion/shake.dart';
@@ -60,49 +59,6 @@ void main() {
 
       await motionDamage(tester, 5, button: 'hp-plus');
       expect(tester.widget<DarkVignette>(vignette).active, isFalse);
-    });
-
-    testWidgets('Rage and Reckless Attack light their flames', (tester) async {
-      await motionPumpPlayer(
-        tester,
-        character: makeCharacterJson(
-          status: 'Active',
-          classes: const [
-            {'classIndex': 'barbarian', 'className': 'Barbarian', 'level': 3},
-          ],
-          combat: makeCombatJson(
-            classPanels: [
-              {
-                'classIndex': 'barbarian',
-                'level': 3,
-                'data': {
-                  'rageDamageBonus': 2,
-                  'rageUses': {'max': 3, 'used': 0},
-                  'recklessAttack': true,
-                },
-              },
-            ],
-          ),
-        ),
-      );
-      final rage = find.byKey(const Key('rage-flames'));
-      final reckless = find.byKey(const Key('reckless-flames'));
-      expect(tester.widget<FlameBorder>(rage).active, isFalse);
-      expect(tester.widget<FlameBorder>(reckless).active, isFalse);
-
-      await motionTapKey(tester, 'rage-start');
-      expect(tester.widget<FlameBorder>(rage).active, isTrue);
-      expect(find.descendant(of: rage, matching: find.byKey(const Key('rage-active'))), findsOne);
-
-      await motionTapKey(tester, 'reckless-toggle');
-      expect(tester.widget<FlameBorder>(reckless).active, isTrue);
-
-      await motionTapKey(tester, 'rage-next-round');
-      expect(tester.widget<FlameBorder>(reckless).active, isFalse);
-      expect(tester.widget<FlameBorder>(rage).active, isTrue);
-
-      await motionTapKey(tester, 'rage-end');
-      expect(tester.widget<FlameBorder>(rage).active, isFalse);
     });
 
     testWidgets('Divine Smite fires the golden flash', (tester) async {

@@ -8,7 +8,6 @@ import 'package:opentrpg_core/features/characters/data/characters_controller.dar
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../dnd5e_characters_controller.dart';
 import '../../models.dart';
-import 'combat_state.dart';
 import 'combat_support.dart';
 import 'recovery_reminder.dart';
 import 'rest_section.dart';
@@ -56,9 +55,7 @@ mixin RestActions on ConsumerState<RestSection> {
       confirmLabel: l.restConfirm,
     );
     if (!confirmed || !mounted) return;
-    final rage = ref.read(rageControllerProvider(character.id).notifier);
-    final done = await runCombat(context, () => controller.longRest(), success: l.restLongDone);
-    if (done) rage.end();
+    await runCombat(context, () => controller.longRest(), success: l.restLongDone);
   }
 
   Future<void> requestShort() async {
@@ -115,9 +112,6 @@ mixin RestActions on ConsumerState<RestSection> {
         before.exhaustionLevel != after.exhaustionLevel ||
         !mapEquals(before.hitDiceUsed, after.hitDiceUsed);
     final kind = before.pendingRest!.kind;
-    if (changed && kind == Dnd5eRest.long) {
-      ref.read(rageControllerProvider(after.id).notifier).end();
-    }
     final option = restOptionOf(dnd5eRestOptions(context.l5e), kind);
     if (changed && option != null) showRestCelebration(context, option);
     if (changed && kind != Dnd5eRest.long && showRecoveryReminder(context, ref, after)) {

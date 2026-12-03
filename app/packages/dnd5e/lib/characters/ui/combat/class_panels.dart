@@ -8,13 +8,11 @@ import '../../domain/class_theme.dart';
 import '../../models.dart';
 import '../character_tabs.dart' show titleFromSpellIndex;
 import 'combat_rows.dart';
-import 'panels/barbarian.dart';
 import 'panels/bard.dart';
 import 'panels/cleric.dart';
 import 'panels/druid.dart';
-import 'panels/fighter.dart';
-import 'panels/monk.dart';
 import 'panels/paladin.dart';
+import 'panel_host/panel_host.dart';
 import 'panels/panel_support.dart';
 import 'panels/ranger.dart';
 import 'panels/rogue.dart';
@@ -22,12 +20,9 @@ import 'panels/sorcerer.dart';
 import 'panels/warlock.dart';
 import 'panels/wizard.dart';
 
-export 'panels/barbarian.dart';
 export 'panels/bard.dart';
 export 'panels/cleric.dart';
 export 'panels/druid.dart';
-export 'panels/fighter.dart';
-export 'panels/monk.dart';
 export 'panels/paladin.dart';
 export 'panels/panel_support.dart';
 export 'panels/ranger.dart';
@@ -37,12 +32,9 @@ export 'panels/warlock.dart';
 export 'panels/wizard.dart';
 
 final Map<String, ClassPanelSpec> classPanelSpecs = {
-  'barbarian': barbarianPanel,
   'bard': bardPanel,
   'cleric': clericPanel,
   'druid': druidPanel,
-  'fighter': fighterPanel,
-  'monk': monkPanel,
   'paladin': paladinPanel,
   'ranger': rangerPanel,
   'rogue': roguePanel,
@@ -51,26 +43,30 @@ final Map<String, ClassPanelSpec> classPanelSpecs = {
   'wizard': wizardPanel,
 };
 
-const serverPanelClasses = {'barbarian', 'wizard', 'paladin'};
+const serverPanelClasses = {'wizard', 'paladin'};
 
 List<ClassPanel> classPanelsOf(CharacterDetail character) {
   final classes = {for (final c in character.classes) c.classIndex};
   return [
     for (final c in character.classes)
-      if (character.combat.panelOf(c.classIndex) case final panel?)
+      if (hasServerPanel(character, c.classIndex))
+        ClassPanel(classIndex: c.classIndex, level: c.level)
+      else if (character.combat.panelOf(c.classIndex) case final panel?)
         panel
       else if (!serverPanelClasses.contains(c.classIndex) &&
           classPanelSpecs.containsKey(c.classIndex))
         ClassPanel(classIndex: c.classIndex, level: c.level),
     for (final panel in character.combat.classPanels)
       if (!classes.contains(panel.classIndex)) panel,
+    for (final index in strayServerPanelClasses(character)) ClassPanel(classIndex: index),
   ];
 }
 
 enum ClassPanelPart { actions, spells, more }
 
-bool hasClassSpellRows(CharacterDetail character) =>
-    classPanelsOf(character).any((p) => classPanelSpecs[p.classIndex]?.spells != null);
+bool hasClassSpellRows(CharacterDetail character) => classPanelsOf(character).any(
+  (p) => !hasServerPanel(character, p.classIndex) && classPanelSpecs[p.classIndex]?.spells != null,
+);
 
 class ClassPanelGroups extends ConsumerWidget {
   const ClassPanelGroups({
@@ -91,6 +87,12 @@ class ClassPanelGroups extends ConsumerWidget {
     final groups = <Widget>[];
     for (final panel in classPanelsOf(character)) {
       final index = panel.classIndex;
+      if (hasServerPanel(character, index)) {
+        if (part == ClassPanelPart.actions) {
+          groups.add(ServerPanelGroup(character: character, classIndex: index, canEdit: canEdit));
+        }
+        continue;
+      }
       final spec = classPanelSpecs[index] ?? genericClassPanel;
       final builder = switch (part) {
         ClassPanelPart.actions => spec.actions,

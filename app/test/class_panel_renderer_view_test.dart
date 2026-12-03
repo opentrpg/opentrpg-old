@@ -7,17 +7,18 @@ import 'class_panel_renderer_fixtures.dart';
 void main() {
   testWidgets('barbarian rows render in order with keys', (tester) async {
     await pumpPanel(tester, barbarianJson(), FakeRunner());
-    expect(find.byKey(const Key('rage-count-uses')), findsOneWidget);
-    expect(find.text('2 / 3 uses'), findsWidgets);
     expect(find.text('Feature rage'), findsWidgets);
     expect(find.byKey(const Key('rage-use')), findsOneWidget);
     expect(find.byKey(const Key('rage-active')), findsNothing);
-    expect(find.byKey(const Key('danger-text')), findsOneWidget);
-    final first = tester.getTopLeft(find.byKey(const Key('rage-count-row'))).dy;
-    expect(first, lessThan(tester.getTopLeft(find.byKey(const Key('danger-row'))).dy));
+    expect(find.byKey(const Key('rage-end')), findsNothing);
+    expect(find.byKey(const Key('rage-damage-text')), findsOneWidget);
+    expect(find.byKey(const Key('rage-damage-value-bonus')), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
+    final first = tester.getTopLeft(find.byKey(const Key('rage-row'))).dy;
+    expect(first, lessThan(tester.getTopLeft(find.byKey(const Key('brutal-critical-row'))).dy));
   });
 
-  testWidgets('tapping the action calls the runner with class, row and params', (tester) async {
+  testWidgets('tapping the action calls the runner with class, row and no params', (tester) async {
     final runner = FakeRunner();
     await pumpPanel(tester, barbarianJson(), runner);
     await tester.tap(find.byKey(const Key('rage-use')));
@@ -28,14 +29,40 @@ void main() {
     expect(call.params, isEmpty);
   });
 
-  testWidgets('active state shows and unavailable or read-only disables', (tester) async {
+  testWidgets('an active state shows End, which sends end true', (tester) async {
+    final runner = FakeRunner();
+    await pumpPanel(tester, barbarianJson(active: true), runner);
+    expect(find.byKey(const Key('rage-active')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('rage-end')));
+    expect(runner.calls.single.params, {'end': true});
+  });
+
+  testWidgets('unavailable or read-only disables the action and the end button', (tester) async {
     final runner = FakeRunner();
     await pumpPanel(tester, barbarianJson(active: true, available: false), runner);
-    expect(find.byKey(const Key('rage-active')), findsOneWidget);
     await tester.tap(find.byKey(const Key('rage-use')), warnIfMissed: false);
-    await pumpPanel(tester, barbarianJson(), runner, canEdit: false);
+    await pumpPanel(tester, barbarianJson(active: true), runner, canEdit: false);
     await tester.tap(find.byKey(const Key('rage-use')), warnIfMissed: false);
+    await tester.tap(find.byKey(const Key('rage-end')), warnIfMissed: false);
     expect(runner.calls, isEmpty);
+  });
+
+  testWidgets('fighter counter shows remaining uses and the heal action runs bare', (tester) async {
+    final runner = FakeRunner();
+    await pumpPanel(tester, fighterJson(), runner);
+    expect(find.text('1 / 1 uses'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('second-wind-use')));
+    expect(runner.calls.single.params, isEmpty);
+  });
+
+  testWidgets('monk die shows its bonus, ki uses and a cost-only action', (tester) async {
+    final runner = FakeRunner();
+    await pumpPanel(tester, monkJson(), runner);
+    expect(find.text('d6 (3)'), findsOneWidget);
+    expect(find.text('4 / 5 uses'), findsOneWidget);
+    expect(find.byKey(const Key('martial-arts-roll')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('flurry-of-blows-use')));
+    expect(runner.calls.single.row.id, 'flurry-of-blows');
   });
 
   testWidgets('paladin pool sends amount and target', (tester) async {
@@ -50,14 +77,12 @@ void main() {
     expect(runner.calls[1].row, isA<PoolRow>());
   });
 
-  testWidgets('bard die, note values and list render; roll sends the die', (tester) async {
-    final runner = FakeRunner();
-    await pumpPanel(tester, bardJson(), runner);
-    expect(find.byKey(const Key('inspiration-die')), findsOneWidget);
-    expect(find.text('d8'), findsOneWidget);
-    expect(find.text('dc: 14'), findsOneWidget);
-    expect(find.byKey(const Key('forms-list')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('inspiration-roll')));
-    expect(runner.calls.single.params, {'die': 'd8', 'crit': false});
+  testWidgets('list rows draw the server items; roll tables ask the host', (tester) async {
+    await pumpPanel(tester, listsJson(), FakeRunner());
+    expect(find.byKey(const Key('forms-item-wolf')), findsOneWidget);
+    expect(find.text('CR 1/4'), findsOneWidget);
+    expect(find.text('Level 1'), findsOneWidget);
+    expect(find.text('Cantrip'), findsOneWidget);
+    expect(find.byKey(const Key('tables-list')), findsOneWidget);
   });
 }

@@ -1,28 +1,62 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_effects.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_json.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_json_reader.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_rows.dart';
 
 import 'class_panel_renderer_fixtures.dart';
 
+List<Map<String, Object?>> rowsOf(Map<String, Object?> json) =>
+    (json['rows']! as List).cast<Map<String, Object?>>();
+
 void main() {
-  test('barbarian shape parses a counter and a resolved state action', () {
+  test('barbarian rows parse with cost, state effect and values', () {
     final data = parsePanels([barbarianJson(active: true)]).single;
-    final counter = data.rows[0] as CounterRow;
-    final action = data.rows[1] as ActionRow;
+    final rage = data.rows[0] as ActionRow;
+    final damage = data.rows[1] as NoteRow;
     expect(data.classIndex, 'barbarian');
     expect(data.subclassIndex, isNull);
-    expect(data.level, 5);
-    expect(counter.remaining, 2);
-    expect(counter.max, 3);
-    expect(action.actionKind, PanelActionKind.bonus);
-    expect(action.icon, isNotNull);
-    expect(action.available, isTrue);
-    expect(action.active, isTrue);
-    expect(data.rows[2], isA<NoteRow>());
+    expect(data.level, 9);
+    expect(rage.actionKind, PanelActionKind.bonus);
+    expect(rage.icon, isNotNull);
+    expect(rage.cost!.resource, 'rage');
+    expect(rage.effects.single.kind, PanelEffectKind.state);
+    expect(rage.effects.single.rounds, 10);
+    expect(rage.active, isTrue);
+    expect(rage.endable, isTrue);
+    expect(rage.needsRolledValue, isFalse);
+    expect(damage.values, {'bonus': '3'});
   });
 
-  test('paladin shape parses a pool with remaining and two targets', () {
+  test('fighter parses a heal effect that needs a rolled value and a counter with uses', () {
+    final rows = parsePanels([fighterJson(used: 1)]).single.rows;
+    final secondWind = rows[0] as ActionRow;
+    final heal = secondWind.effects.single;
+    expect((heal.expr, heal.min, heal.max, heal.target), ('1d10+5', 6, 15, PanelTarget.self));
+    expect(secondWind.needsRolledValue, isTrue);
+    expect(secondWind.available, isFalse);
+    expect(secondWind.uses, isNull);
+    final surge = rows[1] as CounterRow;
+    expect((surge.uses.max, surge.uses.used, surge.uses.remaining), (1, 1, 0));
+  });
+
+  test('monk parses a die with its bonus, an action with no effects and an active state', () {
+    final rows = parsePanels([monkJson()]).single.rows;
+    final die = rows[0] as DieRow;
+    expect((die.die, die.bonus, die.crit, die.expression), ('d6', '3', false, '1d6+3'));
+    expect((rows[3] as ActionRow).effects, isEmpty);
+    expect((rows[4] as ActionRow).active, isTrue);
+  });
+
+  test('a die bonus of zero or below shapes the expression', () {
+    final json = monkJson();
+    rowsOf(json)[0]['bonus'] = '-1';
+    expect((parsePanels([json]).single.rows[0] as DieRow).expression, '1d6-1');
+    rowsOf(json)[0]['bonus'] = '0';
+    expect((parsePanels([json]).single.rows[0] as DieRow).expression, '1d6');
+  });
+
+  test('paladin parses a pool with uses, a slider spend and two targets', () {
     final data = parsePanels([paladinJson()]).single;
     final pool = data.rows.single as PoolRow;
     expect(data.subclassIndex, 'devotion');
@@ -31,57 +65,70 @@ void main() {
     expect(pool.targets, [PanelTarget.self, PanelTarget.other]);
   });
 
-  test('bard shape parses a resolved die, note values and a list', () {
-    final rows = parsePanels([bardJson()]).single.rows;
-    final die = rows[0] as DieRow;
-    final note = rows[1] as NoteRow;
-    expect(die.die, 'd8');
-    expect(die.rollable, isTrue);
-    expect(note.values, {'die': 'd6', 'dc': '14'});
-    expect((rows[2] as ListRow).source, PanelListSource.beasts);
-  });
-
-  test('a fixed spend parses as an integer', () {
-    final json = paladinJson();
-    ((json['rows']! as List).single as Map)['spend'] = 5;
-    final pool = parsePanels([json]).single.rows.single as PoolRow;
-    expect((pool.spend as FixedSpend).amount, 5);
-  });
-
-  test('unknown row kind fails with a clear error', () {
-    final json = paladinJson();
-    ((json['rows']! as List).single as Map)['kind'] = 'bogus';
-    expect(
-      () => parsePanels([json]),
-      throwsA(
-        isA<PanelParseException>().having((e) => e.message, 'message', contains('unknown row')),
-      ),
-    );
-  });
-
-  test('unknown icon, target and list source fail', () {
-    for (final change in [
-      ('icon', 'nope'),
-      ('targets', ['moon']),
-    ]) {
+  test('a fixed spend parses from a number or a numeric string', () {
+    for (final spend in [5, '5']) {
       final json = paladinJson();
-      ((json['rows']! as List).single as Map)[change.$1] = change.$2;
-      expect(() => parsePanels([json]), throwsA(isA<PanelParseException>()));
+      rowsOf(json).single['spend'] = spend;
+      expect(((parsePanels([json]).single.rows.single as PoolRow).spend as FixedSpend).amount, 5);
     }
-    final json = bardJson();
-    ((json['rows']! as List)[2] as Map)['source'] = 'nope';
-    expect(() => parsePanels([json]), throwsA(isA<PanelParseException>()));
   });
 
-  test('a row other than an action needs a feature for its title', () {
-    final json = bardJson();
-    ((json['rows']! as List)[0] as Map).remove('feature');
-    expect(() => parsePanels([json]), throwsA(isA<PanelParseException>()));
+  test('list rows parse their resolved items', () {
+    final rows = parsePanels([listsJson()]).single.rows;
+    final forms = rows[0] as ListRow;
+    expect(forms.source, PanelListSource.beasts);
+    expect(forms.items.map((i) => (i.id, i.name, i.detail)), [
+      ('wolf', 'Wolf', '1/4'),
+      ('bat', 'Bat', '0'),
+    ]);
+    expect((rows[2] as ListRow).items, isEmpty);
   });
 
-  test('a missing required field fails instead of defaulting', () {
-    final json = bardJson();
-    ((json['rows']! as List)[0] as Map).remove('rollable');
+  test('every icon of the contract maps to an app icon', () {
+    for (final icon in [
+      'rage', 'heal', 'shield', 'sword', 'fist', 'wind', 'star', 'book', //
+      'flame', 'moon', 'eye', 'music', 'paw', 'bolt', 'dice', 'clock',
+    ]) {
+      final json = monkJson();
+      rowsOf(json)[0]['icon'] = icon;
+      expect(parsePanels([json]).single.rows[0].icon, isNotNull, reason: icon);
+    }
+  });
+
+  test('unknown row kind, icon, target, source and effect kind fail', () {
+    void expectFails(Map<String, Object?> json, String what) => expect(
+      () => parsePanels([json]),
+      throwsA(isA<PanelParseException>().having((e) => e.message, 'message', contains(what))),
+    );
+    final kind = paladinJson();
+    rowsOf(kind).single['kind'] = 'bogus';
+    expectFails(kind, 'unknown row kind');
+    final icon = paladinJson();
+    rowsOf(icon).single['icon'] = 'nope';
+    expectFails(icon, 'icon');
+    final target = paladinJson();
+    rowsOf(target).single['targets'] = ['moon'];
+    expectFails(target, 'targets');
+    final source = listsJson();
+    rowsOf(source)[0]['source'] = 'nope';
+    expectFails(source, 'source');
+    final effect = barbarianJson();
+    (rowsOf(effect)[0]['effects']! as List)[0] = effectJson('teleport', {});
+    expectFails(effect, 'kind');
+  });
+
+  test('a counter without uses or a die without its die fails instead of defaulting', () {
+    final counter = monkJson();
+    rowsOf(counter)[1]['uses'] = null;
+    expect(() => parsePanels([counter]), throwsA(isA<PanelParseException>()));
+    final die = monkJson();
+    rowsOf(die)[0]['die'] = null;
+    expect(() => parsePanels([die]), throwsA(isA<PanelParseException>()));
+  });
+
+  test('a row other than an action or a note needs a feature for its title', () {
+    final json = monkJson();
+    rowsOf(json)[1]['feature'] = null;
     expect(() => parsePanels([json]), throwsA(isA<PanelParseException>()));
   });
 }

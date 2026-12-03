@@ -13,6 +13,7 @@ import 'package:opentrpg_core/features/items/data/inventory_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'class_panel_renderer_fixtures.dart' show fighterJson;
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
@@ -22,7 +23,15 @@ import 'helpers/motion.dart';
 const combatPortraitPhone = Size(400, 850);
 
 FakeCharactersRepository combatCharactersRepo() => FakeCharactersRepository(
-  characters: [makeCharacterJson(status: 'Active', combat: makeCombatJson())],
+  characters: [
+    makeCharacterJson(
+      status: 'Active',
+      combat: {
+        ...makeCombatJson(),
+        'panels': [fighterJson(level: 3)],
+      },
+    ),
+  ],
 );
 
 Future<void> pumpCombatCharacterPage(WidgetTester tester, Size size) async {

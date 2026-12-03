@@ -1,6 +1,8 @@
 import 'package:opentrpg_core/core/characters/models.dart';
 
+import '../ui/combat/panel/panel_rows.dart' show PanelData;
 import 'character_resource.dart';
+import 'combat_panels.dart';
 import 'combat_attack.dart';
 import 'json_support.dart';
 import 'sheet_stats.dart';
@@ -13,12 +15,15 @@ class CombatSummary {
     this.resources = const [],
     this.quickConsumables = const [],
     this.classPanels = const [],
+    this.panels = const [],
+    this.panelErrors = const [],
     this.onceSinceLongRest = const [],
   });
   factory CombatSummary.fromJson(Object? raw) {
     final json = jsonMap(raw);
     if (json == null) return const CombatSummary();
     final pact = jsonMap(json['pactSlots']);
+    final parsed = parseCombatPanels(json['panels']);
     return CombatSummary(
       attacks: jsonObjects(json['attacks'], CombatAttack.fromJson),
       spellSlots: jsonObjects(json['spellSlots'], SpellSlot.fromJson),
@@ -26,6 +31,8 @@ class CombatSummary {
       resources: jsonObjects(json['resources'], CharacterResource.fromJson),
       quickConsumables: jsonObjects(json['quickConsumables'], QuickConsumable.fromJson),
       classPanels: jsonObjects(json['classPanels'], ClassPanel.fromJson),
+      panels: parsed.panels,
+      panelErrors: parsed.errors,
       onceSinceLongRest: jsonObjects(json['onceSinceLongRest'], OnceSinceLongRest.fromJson),
     );
   }
@@ -35,7 +42,23 @@ class CombatSummary {
   final List<CharacterResource> resources;
   final List<QuickConsumable> quickConsumables;
   final List<ClassPanel> classPanels;
+  final List<PanelData> panels;
+  final List<PanelLoadError> panelErrors;
   final List<OnceSinceLongRest> onceSinceLongRest;
+  PanelData? serverPanelOf(String classIndex) {
+    for (final p in panels) {
+      if (p.classIndex == classIndex) return p;
+    }
+    return null;
+  }
+
+  PanelLoadError? panelErrorOf(String classIndex) {
+    for (final e in panelErrors) {
+      if (e.classIndex == classIndex) return e;
+    }
+    return null;
+  }
+
   ClassPanel? panelOf(String classIndex) {
     for (final p in classPanels) {
       if (p.classIndex == classIndex) return p;

@@ -4,13 +4,14 @@ import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/combat_rows.dart';
 import 'package:opentrpg_dnd5e/ui/action_type.dart';
 
+import 'combat_resin_cards_fixtures.dart';
 import 'combat_resin_fixtures.dart';
 
 void main() {
   group('cards and header', () {
     testWidgets('at 1.3x on 400 dp the "Bonus action" chip is shown whole', (tester) async {
       await tester.runAsync(resinLoadFonts);
-      await resinPump(tester, scale: 1.3, theme: AppTheme.dark());
+      await resinPumpFighter(tester, scale: 1.3, theme: AppTheme.dark());
       final chip = find.byKey(const Key('action-kind-bonusAction')).first;
       await tester.scrollUntilVisible(chip, 200, scrollable: find.byType(Scrollable).last);
       await tester.pumpAndSettle();
@@ -109,7 +110,7 @@ void main() {
     });
 
     testWidgets('the subtitle uses the Spanish names of the class and the race', (tester) async {
-      await resinPump(tester);
+      await resinPumpFighter(tester);
       expect(find.text('Fighter (level 3)'), findsOneWidget);
       final subtitle = tester.widget<Text>(find.byKey(const Key('character-compact-subtitle')));
       expect(subtitle.data, 'Fighter 3 · Human');

@@ -2854,74 +2854,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardEquipmentAddAnother => 'Añadir otro objeto';
 
   @override
-  String barbarianUnarmoredDefense(int ac) {
-    return 'Defensa sin armadura: CA $ac';
-  }
-
-  @override
-  String barbarianBrutalCritical(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Crítico brutal: $count dados de daño adicional en un crítico cuerpo a cuerpo.',
-      one: 'Crítico brutal: $count dado de daño adicional en un crítico cuerpo a cuerpo.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rageActivated => 'Furia activada.';
-
-  @override
-  String rageUses(int remaining, int max) {
-    return 'Usos: $remaining / $max';
-  }
-
-  @override
-  String rageDescription(int bonus) {
-    return 'Ventaja en Fuerza, +$bonus al daño cuerpo a cuerpo y resistencia al daño contundente, cortante y perforante.';
-  }
-
-  @override
-  String get rageStart => 'Furia';
-
-  @override
-  String get rageStartNoUses => 'Furia (sin usos)';
-
-  @override
-  String get rageActive => 'Furia activa';
-
-  @override
-  String rageDamageBonus(int bonus) {
-    return 'Bono de daño cuerpo a cuerpo: +$bonus';
-  }
-
-  @override
-  String rageRoundsLeft(int rounds) {
-    return 'Asaltos restantes: $rounds';
-  }
-
-  @override
-  String get rageNextRound => 'Siguiente asalto';
-
-  @override
-  String get rageEnd => 'Terminar furia';
-
-  @override
-  String get recklessAttackWarning =>
-      'Temerario: hasta tu próximo turno, los ataques contra ti tienen ventaja.';
-
-  @override
-  String get recklessAttackDescription =>
-      'Ventaja en tus ataques cuerpo a cuerpo con Fuerza este turno, pero los ataques contra ti tienen ventaja hasta tu próximo turno.';
-
-  @override
-  String get recklessAttackEnd => 'Terminar';
-
-  @override
-  String get recklessAttackStart => 'Atacar';
-
-  @override
   String bardInspire(String die) {
     return 'Inspirar (1$die)';
   }
@@ -3091,50 +3023,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get criticalDamageRollTooltip => 'Golpe crítico: se duplican los dados';
 
   @override
-  String fighterSecondWindButton(int level) {
-    return '1d10 + $level PG';
-  }
-
-  @override
-  String get fighterSecondWindDescription => 'Recuperas 1d10 + tu nivel de guerrero en PG.';
-
-  @override
-  String get fighterUse => 'Usar';
-
-  @override
-  String get fighterActionSurgeDone => 'Oleada de acción: tienes una acción adicional este turno.';
-
-  @override
-  String get fighterActionSurgeDescription =>
-      'Una acción más en tu turno (no otra Oleada en el mismo turno).';
-
-  @override
-  String get fighterIndomitableButton => 'Repetir';
-
-  @override
-  String get fighterIndomitableDone => 'Indomable: repite la salvación fallida.';
-
-  @override
-  String get fighterIndomitableDescription =>
-      'Repites una salvación fallida y te quedas con la nueva tirada.';
-
-  @override
-  String fighterExtraAttack(int attacks) {
-    return '$attacks ataques por acción de Atacar';
-  }
-
-  @override
-  String get fighterSecondWindNoUses => 'No quedan usos de Segundo aliento.';
-
-  @override
-  String get fighterSecondWindLabel => 'Segundo aliento';
-
-  @override
-  String fighterSecondWindResult(int total, String breakdown, int healed) {
-    return 'Segundo aliento: $total ($breakdown). Recuperas $healed PG.';
-  }
-
-  @override
   String get rangerExtraAttack => 'Dos ataques por acción de Atacar.';
 
   @override
@@ -3198,72 +3086,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   @override
   String warlockMysticArcanum(String levels) {
     return 'Un conjuro de nivel $levels una vez por descanso largo cada uno.';
-  }
-
-  @override
-  String get monkKiPoints => 'Puntos de ki';
-
-  @override
-  String monkKiDescription(int dc) {
-    return 'Cada acción de ki gasta 1 punto. CD de salvación $dc.';
-  }
-
-  @override
-  String monkKiDc(int dc) {
-    return 'CD $dc';
-  }
-
-  @override
-  String get monkKiCost => '1 ki';
-
-  @override
-  String get monkUse => 'Usar';
-
-  @override
-  String get monkFlurryDescription => 'Tras atacar, dos golpes sin armas.';
-
-  @override
-  String get monkFlurryDone => 'Ráfaga de golpes: dos ataques sin armas como acción adicional.';
-
-  @override
-  String get monkPatientDescription => 'Esquivar.';
-
-  @override
-  String get monkPatientDone => 'Defensa paciente: Esquivar como acción adicional.';
-
-  @override
-  String get monkStepDescription => 'Destrabarse o Correr; tu salto se duplica.';
-
-  @override
-  String get monkStepDone => 'Paso del viento: Destrabarse o Correr como acción adicional.';
-
-  @override
-  String get monkMartialArtsDescription =>
-      'Golpe sin armas o arma de monje; ataque sin armas extra como acción adicional.';
-
-  @override
-  String get monkMartialArtsDie => 'Dado de artes marciales';
-
-  @override
-  String get monkMartialArtsLabel => 'Artes marciales';
-
-  @override
-  String get monkStunningStrike =>
-      'Golpe aturdidor: 1 punto de ki al impactar. El objetivo hace una salvación de Constitución o queda aturdido.';
-
-  @override
-  String monkDeflectMissiles(int level) {
-    return 'Cuando te impacta un ataque con arma a distancia, reduces el daño en 1d10 + tu modificador de Destreza + $level.';
-  }
-
-  @override
-  String monkSlowFall(int amount) {
-    return 'Al caer, reduces el daño por caída en $amount.';
-  }
-
-  @override
-  String monkUnarmoredMovement(int feet) {
-    return 'Movimiento sin armadura: +$feet pies';
   }
 
   @override
@@ -7625,4 +7447,23 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get sellAttuned => 'No puedes vender un objeto sintonizado.';
+
+  @override
+  String get combatPanelError => 'No se pudo leer este panel de clase.';
+
+  @override
+  String get combatPanelListUnavailable => 'Esta lista no está disponible.';
+
+  @override
+  String get panelEnd => 'Terminar';
+
+  @override
+  String panelItemChallenge(String value) {
+    return 'VD $value';
+  }
+
+  @override
+  String panelItemSpellLevel(String value) {
+    return 'Nivel $value';
+  }
 }

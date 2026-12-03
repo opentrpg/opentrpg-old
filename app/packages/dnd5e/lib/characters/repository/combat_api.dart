@@ -124,6 +124,21 @@ mixin CharacterCombatApi on Dnd5eRepositoryBase {
     await jsonRequest('POST', '$dnd5eRoot/characters/$id/class-actions/$action', data: body),
   );
 
+  Future<CharacterDetail> runClassAction(
+    String id,
+    String classIndex,
+    String rowId,
+    Map<String, Object?> params,
+  ) async {
+    final json = await jsonRequest(
+      'POST',
+      '$dnd5eRoot/characters/$id/class-actions/run',
+      data: {'classIndex': classIndex, 'row': rowId, 'params': params},
+    );
+    final character = json['character'];
+    return CharacterDetail.fromJson(character is Map ? Map<String, dynamic>.from(character) : json);
+  }
+
   Future<DivineSmiteResult> divineSmite(String id, int slotLevel) async {
     final json = await jsonRequest(
       'POST',

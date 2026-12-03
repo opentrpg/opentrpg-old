@@ -7376,4 +7376,384 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String triggerSource(String source) {
     return 'From $source';
   }
+
+  @override
+  String get entitySectionTitle => 'Vehicles and forms';
+
+  @override
+  String get entityKindVehicle => 'Vehicle';
+
+  @override
+  String get entityKindForm => 'Form';
+
+  @override
+  String get entityStatusInactive => 'Inactive';
+
+  @override
+  String get entityStatusLost => 'Lost';
+
+  @override
+  String entitySpeed(int feet) {
+    return 'Speed $feet ft.';
+  }
+
+  @override
+  String entityArmorClass(int value) {
+    return 'AC $value';
+  }
+
+  @override
+  String entityHitPoints(int current, int max) {
+    return 'HP $current / $max';
+  }
+
+  @override
+  String entityTemporary(int value) {
+    return '+$value temp';
+  }
+
+  @override
+  String entitySharedDamage(String role, String fraction) {
+    return '$role takes $fraction of the damage';
+  }
+
+  @override
+  String get entityRolePilot => 'Pilot';
+
+  @override
+  String get entityRolePassenger => 'Passenger';
+
+  @override
+  String get entityCover => 'Cover';
+
+  @override
+  String get entityCoverTooltip => 'Total cover: not a valid target from outside';
+
+  @override
+  String get entityAmount => 'Amount';
+
+  @override
+  String get entityAmountInvalid => 'Enter a positive amount.';
+
+  @override
+  String get entityDamage => 'Damage';
+
+  @override
+  String get entityRepair => 'Repair';
+
+  @override
+  String get entityHeal => 'Heal';
+
+  @override
+  String get entityQuickRepair => 'Quick repair';
+
+  @override
+  String get entityQuickRepairDone => 'Quick repair done.';
+
+  @override
+  String get entityMenuTooltip => 'Vehicle options';
+
+  @override
+  String get entityMenuLost => 'Mark as lost';
+
+  @override
+  String entityMenuReplace(String cost) {
+    return 'Replace ($cost)';
+  }
+
+  @override
+  String entityLostTitle(String name) {
+    return 'Mark $name as lost?';
+  }
+
+  @override
+  String get entityLostBody => 'Everyone inside gets out. You can replace it later.';
+
+  @override
+  String get entityCancel => 'Cancel';
+
+  @override
+  String entityMarkedLost(String name) {
+    return '$name is lost.';
+  }
+
+  @override
+  String entityReplaced(String name) {
+    return '$name replaced.';
+  }
+
+  @override
+  String get entityGrantVehicle => 'Granted vehicle, not built yet.';
+
+  @override
+  String get entityGrantForm => 'Granted form, ready to take.';
+
+  @override
+  String get entityGrantBuild => 'Build';
+
+  @override
+  String get entityGrantTakeForm => 'Take form';
+
+  @override
+  String entityBuilt(String name) {
+    return '$name built.';
+  }
+
+  @override
+  String entityFormTaken(String name) {
+    return 'You take the form of $name.';
+  }
+
+  @override
+  String get entityFormLeave => 'Leave form';
+
+  @override
+  String get entitySeatsTitle => 'Seats';
+
+  @override
+  String entitySeatEnterCost(String cost) {
+    return 'enter: $cost';
+  }
+
+  @override
+  String entitySeatExitCost(String cost) {
+    return 'exit: $cost';
+  }
+
+  @override
+  String entitySeatFromLevel(int level) {
+    return 'from level $level';
+  }
+
+  @override
+  String entitySeatFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count free seats',
+      one: '1 free seat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get entitySeatEnter => 'Enter';
+
+  @override
+  String get entitySeatLeave => 'Leave';
+
+  @override
+  String get entitySeatUnseat => 'Unseat';
+
+  @override
+  String get entitySeatOther => 'Seat a character';
+
+  @override
+  String get entitySeatPickTitle => 'Who sits here?';
+
+  @override
+  String entityEntered(String name) {
+    return '$name is inside.';
+  }
+
+  @override
+  String entityLeft(String name) {
+    return 'Out of $name.';
+  }
+
+  @override
+  String entityUnseated(String name) {
+    return '$name is out.';
+  }
+
+  @override
+  String entityInsideTitle(String name) {
+    return 'Inside $name';
+  }
+
+  @override
+  String get entityOrdersTitle => 'Orders without a pilot';
+
+  @override
+  String get entityOrderSaved => 'Order given.';
+
+  @override
+  String get entitySlotsTitle => 'Weapon slots';
+
+  @override
+  String get entityWindowOpen => 'Change window open';
+
+  @override
+  String get entityWindowClosed => 'Change window closed';
+
+  @override
+  String get entityWindowLongRest => 'opens after a long rest';
+
+  @override
+  String get entityWindowShortOrLong => 'opens after a short or long rest';
+
+  @override
+  String get entityWindowAny => 'changes at any time';
+
+  @override
+  String get entityWindowClose => 'Close window';
+
+  @override
+  String get entityWindowCloseDone => 'Window closed until the next rest.';
+
+  @override
+  String entitySlotCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slots',
+      one: '1 slot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get entitySlotWeapons => 'weapons';
+
+  @override
+  String get entitySlotMartial => 'martial weapons';
+
+  @override
+  String get entitySlotSimple => 'simple weapons';
+
+  @override
+  String get entitySlotMelee => 'melee';
+
+  @override
+  String get entitySlotRanged => 'ranged';
+
+  @override
+  String get entitySlotTwoHanded => 'wielded two-handed';
+
+  @override
+  String entitySlotEmpty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count empty slots',
+      one: '1 empty slot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get entitySlotInstall => 'Install';
+
+  @override
+  String get entitySlotUninstall => 'Uninstall';
+
+  @override
+  String get entitySlotEnhance => 'Enhance';
+
+  @override
+  String get entityInstallPickTitle => 'Install a weapon from the inventory';
+
+  @override
+  String get entityInstallNone => 'No item in the inventory fits this slot.';
+
+  @override
+  String entityInstalled(String item) {
+    return '$item installed.';
+  }
+
+  @override
+  String entityUninstalled(String item) {
+    return '$item is back in the inventory.';
+  }
+
+  @override
+  String entityEnhancementOf(String name) {
+    return 'Enhancement: $name';
+  }
+
+  @override
+  String entityEnhancePickTitle(String item) {
+    return 'Enhance $item';
+  }
+
+  @override
+  String entityEnhanced(String upgrade, String item) {
+    return '$upgrade applied to $item.';
+  }
+
+  @override
+  String entityInstalledIn(String name) {
+    return 'Installed in $name';
+  }
+
+  @override
+  String get entityUpgradesTitle => 'Upgrades';
+
+  @override
+  String entityUpgradeLevel(int level) {
+    return 'level $level';
+  }
+
+  @override
+  String entityUpgradeUses(int left, int max, String recharge) {
+    return '$left/$max uses · $recharge';
+  }
+
+  @override
+  String get entityTogglesTitle => 'Configurations';
+
+  @override
+  String get entityToggleBlocks => 'blocks entering';
+
+  @override
+  String entityToggleOn(String name) {
+    return '$name on.';
+  }
+
+  @override
+  String entityToggleOff(String name) {
+    return '$name off.';
+  }
+
+  @override
+  String get entityRepairsTitle => 'Repairs';
+
+  @override
+  String entityRepairQuickLine(String time, String effect) {
+    return '$time: $effect';
+  }
+
+  @override
+  String get entityRepairShortRest => 'short rest: spend hit dice';
+
+  @override
+  String get entityRepairLongRest => 'long rest: full HP';
+
+  @override
+  String entityReplacementCost(String cost) {
+    return 'replacement: $cost';
+  }
+
+  @override
+  String get entityAttackAbility => 'Ability';
+
+  @override
+  String entityAttackAbilitySaved(String ability) {
+    return 'Attacks use $ability.';
+  }
+
+  @override
+  String combatantEntityArmorClass(int value) {
+    return 'AC $value';
+  }
+
+  @override
+  String combatantEntityHp(int current, int max) {
+    return '$current/$max HP';
+  }
+
+  @override
+  String restRequestEntityRepair(String name) {
+    return 'Repair $name with hit dice';
+  }
 }

@@ -1,4 +1,5 @@
 export 'data/companion_models.dart';
+export 'data/entity_models.dart';
 export 'data/item_enhancement_models.dart';
 export 'models/character_choices.dart';
 export 'models/character_class.dart';

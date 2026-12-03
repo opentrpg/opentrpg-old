@@ -2,6 +2,7 @@ import 'package:opentrpg_core/core/characters/models.dart';
 
 import '../../i18n/glossary.dart';
 import '../data/companion_models.dart';
+import '../data/entity_models.dart';
 import '../data/item_enhancement_models.dart';
 import 'character_choices.dart';
 import 'character_class.dart';
@@ -63,6 +64,9 @@ extension Dnd5eCharacterDetail on CharacterDetail {
   List<CharacterItemEnhancement> get itemEnhancements => dnd5e.itemEnhancements;
   ItemEnhancementFeature? get itemEnhancementFeature => dnd5e.itemEnhancementFeature;
   List<CharacterGraft> get grafts => dnd5e.grafts;
+  List<CharacterEntity> get entities => dnd5e.entities;
+  List<EntityGrant> get entityGrants => dnd5e.entityGrants;
+  EntityOccupancy? get occupancy => dnd5e.occupancy;
   bool get raceCatalogMissing => dnd5e.raceCatalogMissing;
   bool get backgroundCatalogMissing => dnd5e.backgroundCatalogMissing;
   bool get catalogMissing => dnd5e.catalogMissing;

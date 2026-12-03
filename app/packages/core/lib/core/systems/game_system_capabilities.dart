@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../../features/dice/domain/dice_expression.dart';
+import '../../features/items/data/models.dart' show CharacterItem;
 import '../characters/rest_models.dart';
 import 'binding_text.dart';
 import 'party_meter.dart';
@@ -45,6 +46,8 @@ mixin GameSystemCapabilities {
   bool get usesMoney;
 
   String bindingLabel(BindingText text, {int count = 0, int max = 0});
+
+  String? itemLock(CharacterItem item);
 
   String itemCategoryLabel(String category, {bool plural = false});
 

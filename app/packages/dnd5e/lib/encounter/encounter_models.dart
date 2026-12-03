@@ -1,4 +1,7 @@
 import '../session/party_models.dart';
+import 'combatant_entity.dart';
+
+export 'combatant_entity.dart';
 
 int? _int(Object? value) {
   if (value is num) return value.toInt();
@@ -39,6 +42,7 @@ class Combatant {
     this.temporaryHitPoints = 0,
     this.isDown = false,
     this.character,
+    this.entity,
   });
 
   factory Combatant.fromJson(Map<String, dynamic> json) {
@@ -62,6 +66,7 @@ class Combatant {
       character: character is Map
           ? PartyMember.fromJson(Map<String, dynamic>.from(character))
           : null,
+      entity: CombatantEntity.maybeFromJson(json['entity']),
     );
   }
 
@@ -84,6 +89,8 @@ class Combatant {
   final bool isDown;
 
   final PartyMember? character;
+
+  final CombatantEntity? entity;
 
   bool get isCharacter => !isCreature;
 
@@ -141,6 +148,7 @@ class HitPointsChange {
     this.grantTemporary,
     this.setCurrent,
     this.setTemporary,
+    this.entityId,
   });
 
   final String combatantId;
@@ -151,6 +159,7 @@ class HitPointsChange {
 
   final int? setCurrent;
   final int? setTemporary;
+  final String? entityId;
 
   Map<String, Object?> toJson() => {
     'combatantId': combatantId,
@@ -158,5 +167,6 @@ class HitPointsChange {
     'grantTemporaryHitPoints': ?grantTemporary,
     'setHitPointsCurrent': ?setCurrent,
     'setTemporaryHitPoints': ?setTemporary,
+    'entityId': ?entityId,
   };
 }

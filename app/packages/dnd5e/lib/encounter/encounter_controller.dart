@@ -78,9 +78,15 @@ class EncounterController extends AsyncNotifier<Encounter> {
     ref.read(encounterHistoryProvider(campaignId).notifier).clear();
   }
 
-  Future<String> applyHp(Dnd5eLocalizations l, List<String> combatantIds, HpEntry entry) async {
+  Future<String> applyHp(
+    Dnd5eLocalizations l,
+    List<String> combatantIds,
+    HpEntry entry, {
+    bool toEntity = false,
+  }) async {
     final before = [for (final id in combatantIds) ?_current.byId(id)];
     if (before.isEmpty) return '';
+    final entity = toEntity && before.length == 1 ? before.single.entity : null;
     final changes = [
       for (final c in before)
         HitPointsChange(
@@ -91,6 +97,7 @@ class EncounterController extends AsyncNotifier<Encounter> {
             HpChangeKind.temporary => null,
           },
           grantTemporary: entry.kind == HpChangeKind.temporary ? entry.amount : null,
+          entityId: entity?.id,
         ),
     ];
     await _write(() => _repository.hitPoints(campaignId, changes));
@@ -98,7 +105,8 @@ class EncounterController extends AsyncNotifier<Encounter> {
     final description = describeHpEntry(
       l,
       entry,
-      before.length == 1 ? before.single.name : l.encounterCombatantsCount(before.length),
+      entity?.name ??
+          (before.length == 1 ? before.single.name : l.encounterCombatantsCount(before.length)),
     );
     ref
         .read(encounterHistoryProvider(campaignId).notifier)
@@ -109,8 +117,9 @@ class EncounterController extends AsyncNotifier<Encounter> {
               for (final c in before)
                 HitPointsChange(
                   combatantId: c.id,
-                  setCurrent: c.hitPointsCurrent,
-                  setTemporary: c.temporaryHitPoints,
+                  setCurrent: entity?.hitPointsCurrent ?? c.hitPointsCurrent,
+                  setTemporary: entity == null ? c.temporaryHitPoints : null,
+                  entityId: entity?.id,
                 ),
             ],
           ),

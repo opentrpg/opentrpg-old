@@ -30,13 +30,16 @@ class InventoryItemTile extends ConsumerWidget {
     final system = ref.watch(campaignSystemUiProvider(character.campaignId));
     final e = item.effective;
     final bound = system.isBound(item);
+    final lock = system.itemLock(item);
     final campaign = ref.watch(campaignDetailControllerProvider(character.campaignId)).value;
     final canGiveBack =
         campaign != null &&
         !bound &&
+        lock == null &&
         (campaign.myRole.isAtLeastDm || campaign.playersCanTakeFromStash);
     final chips = <Widget>[
       if (item.equipped) InventoryChip(l.inventoryChipEquipped),
+      if (lock != null) InventoryChip(lock, key: Key('inv-lock-${item.id}')),
       if (bound) InventoryChip(system.bindingLabel(BindingText.chip)),
       if (item.uses case final uses?)
         InventoryChip(elementUsesLabel(l, uses), key: Key('inv-uses-${item.id}'))
@@ -91,7 +94,7 @@ class InventoryItemTile extends ConsumerWidget {
             key: Key('inv-menu-${item.id}'),
             onSelected: (action) => _act(context, ref, action),
             itemBuilder: (_) => [
-              if (system.canEquip(e))
+              if (system.canEquip(e) && lock == null)
                 PopupMenuItem(
                   value: InventoryItemAction.equip,
                   child: Text(item.equipped ? l.inventoryMenuUnequip : l.inventoryMenuEquip),
@@ -105,14 +108,16 @@ class InventoryItemTile extends ConsumerWidget {
                 PopupMenuItem(value: InventoryItemAction.use, child: Text(l.inventoryMenuUse)),
               PopupMenuItem(value: InventoryItemAction.notes, child: Text(l.inventoryMenuNotes)),
               PopupMenuItem(value: InventoryItemAction.detail, child: Text(l.inventoryMenuDetail)),
-              PopupMenuItem(value: InventoryItemAction.sell, child: Text(l.inventoryMenuSell)),
+              if (lock == null)
+                PopupMenuItem(value: InventoryItemAction.sell, child: Text(l.inventoryMenuSell)),
               if (canGiveBack)
                 PopupMenuItem(
                   key: const Key('inv-give-back'),
                   value: InventoryItemAction.giveBack,
                   child: Text(l.inventoryGiveBackTitle),
                 ),
-              PopupMenuItem(value: InventoryItemAction.remove, child: Text(l.itemsRemove)),
+              if (lock == null)
+                PopupMenuItem(value: InventoryItemAction.remove, child: Text(l.itemsRemove)),
             ],
           ),
         ],

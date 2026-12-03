@@ -7,6 +7,7 @@ import 'package:opentrpg_core/core/theme/typography.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../encounter_models.dart';
 import 'combatant_avatar.dart';
+import 'combatant_entity_line.dart';
 import 'combatant_labels.dart';
 import 'combatant_row_parts.dart';
 import 'hp_block.dart';
@@ -89,6 +90,8 @@ class CombatantRow extends StatelessWidget {
                             ),
                           ),
                           AttitudeLine(combatant: c),
+                          if (c.entity case final entity?)
+                            CombatantEntityLine(combatantId: c.id, entity: entity),
                         ],
                       ),
                     ),
@@ -137,6 +140,7 @@ class CombatantRow extends StatelessWidget {
         l.combatantInitiativeLabel(c.initiative?.toString() ?? l.combatantInitiativeUnrolled),
         l.combatantHpLabel(c.hitPointsCurrent, c.hitPointsMax),
         if (c.isDown) downLabel(l, c),
+        if (c.entity case final entity?) combatantEntityText(l, entity),
         if (active) l.combatantActive,
       ].join(', '),
       child: row,

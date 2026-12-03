@@ -1,4 +1,5 @@
 import '../data/companion_models.dart';
+import '../data/entity_models.dart';
 import '../data/item_enhancement_models.dart';
 import 'character_choices.dart';
 import 'character_class.dart';
@@ -75,6 +76,9 @@ Dnd5eCharacter dnd5eCharacterFromJson(Map<String, dynamic> json) {
         ? null
         : ItemEnhancementFeature.fromJson(jsonMap(json['itemEnhancementFeature'])!),
     grafts: jsonObjects(json['grafts'], CharacterGraft.fromJson),
+    entities: jsonObjects(json['entities'], CharacterEntity.fromJson),
+    entityGrants: jsonObjects(json['entityGrants'], EntityGrant.fromJson),
+    occupancy: EntityOccupancy.maybeFromJson(json['occupancy']),
     raceCatalogMissing: jsonBool(json['raceCatalogMissing']),
     backgroundCatalogMissing: jsonBool(json['backgroundCatalogMissing']),
     catalogMissing: jsonBool(json['catalogMissing']),

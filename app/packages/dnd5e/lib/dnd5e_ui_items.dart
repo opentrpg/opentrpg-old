@@ -13,6 +13,7 @@ import 'catalog/data/catalog_controllers.dart' show itemDetailProvider;
 import 'catalog/data/catalog_repository.dart';
 import 'catalog/data/models.dart' show Dnd5eItemSummary;
 import 'catalog/domain/catalog_format.dart' show rarityLabel;
+import 'characters/domain/entity_slot_fit.dart' show installedInOf;
 import 'dnd5e_item_filters.dart';
 import 'dnd5e_routes.dart';
 import 'i18n/glossary.dart';
@@ -126,6 +127,12 @@ mixin Dnd5eItemsUi on GameSystemUi {
   List<String> inventoryItemTags(CharacterItem item) => [
     if (activeModeOfEntry(item) case final mode?) _l.itemModeChip(mode.name),
   ];
+
+  @override
+  String? itemLock(CharacterItem item) => switch (installedInOf(item)) {
+    final entity? => _l.entityInstalledIn(entity),
+    null => null,
+  };
 
   @override
   Map<String, Object?> bindingPatch({required bool bound, String? replaceItemId}) => {

@@ -1,5 +1,7 @@
 import 'package:opentrpg_core/core/characters/models.dart';
 
+import '../data/entity/entity_occupancy.dart';
+
 import '../ui/combat/panel/panel_rows.dart' show PanelData;
 import 'character_resource.dart';
 import 'combat_panels.dart';
@@ -17,6 +19,7 @@ class CombatSummary {
     this.panels = const [],
     this.panelErrors = const [],
     this.onceSinceLongRest = const [],
+    this.entity,
   });
   factory CombatSummary.fromJson(Object? raw) {
     final json = jsonMap(raw);
@@ -32,6 +35,7 @@ class CombatSummary {
       panels: parsed.panels,
       panelErrors: parsed.errors,
       onceSinceLongRest: jsonObjects(json['onceSinceLongRest'], OnceSinceLongRest.fromJson),
+      entity: EntityCombatInfo.maybeFromJson(json['entity']),
     );
   }
   final List<CombatAttack> attacks;
@@ -42,6 +46,7 @@ class CombatSummary {
   final List<PanelData> panels;
   final List<PanelLoadError> panelErrors;
   final List<OnceSinceLongRest> onceSinceLongRest;
+  final EntityCombatInfo? entity;
   PanelData? serverPanelOf(String classIndex) {
     for (final p in panels) {
       if (p.classIndex == classIndex) return p;

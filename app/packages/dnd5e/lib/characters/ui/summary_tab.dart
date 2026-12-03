@@ -12,6 +12,7 @@ import 'ability_card.dart';
 import 'breath_weapon_card.dart';
 import 'class_save_dc_row.dart';
 import 'combat/companion_section.dart';
+import 'entity/entity_section.dart';
 import 'invalid_choices_notice.dart';
 import 'item_enhancements_section.dart';
 import 'saving_throw_row.dart';
@@ -59,6 +60,10 @@ class SummaryTab extends StatelessWidget {
         if (c.companion != null || c.companionFeature != null) ...[
           SectionTitle(l.sheetSummaryCompanion),
           CompanionSection(character: c, canEdit: canEdit, isDm: isDm),
+        ],
+        if (EntitySection.shows(c)) ...[
+          SectionTitle(l.entitySectionTitle),
+          EntitySection(character: c, canEdit: canEdit, isDm: isDm),
         ],
         SectionTitle(l.sheetSummarySaves),
         for (final key in abilityKeys) SavingThrowRow(character: c, abilityKey: key),

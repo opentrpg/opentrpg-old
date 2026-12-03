@@ -11805,6 +11805,582 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'From {source}'**
   String triggerSource(String source);
+
+  /// No description provided for @entitySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles and forms'**
+  String get entitySectionTitle;
+
+  /// No description provided for @entityKindVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get entityKindVehicle;
+
+  /// No description provided for @entityKindForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get entityKindForm;
+
+  /// No description provided for @entityStatusInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get entityStatusInactive;
+
+  /// No description provided for @entityStatusLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get entityStatusLost;
+
+  /// No description provided for @entitySpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed {feet} ft.'**
+  String entitySpeed(int feet);
+
+  /// No description provided for @entityArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'AC {value}'**
+  String entityArmorClass(int value);
+
+  /// No description provided for @entityHitPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'HP {current} / {max}'**
+  String entityHitPoints(int current, int max);
+
+  /// No description provided for @entityTemporary.
+  ///
+  /// In en, this message translates to:
+  /// **'+{value} temp'**
+  String entityTemporary(int value);
+
+  /// No description provided for @entitySharedDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'{role} takes {fraction} of the damage'**
+  String entitySharedDamage(String role, String fraction);
+
+  /// No description provided for @entityRolePilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot'**
+  String get entityRolePilot;
+
+  /// No description provided for @entityRolePassenger.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger'**
+  String get entityRolePassenger;
+
+  /// No description provided for @entityCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get entityCover;
+
+  /// No description provided for @entityCoverTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Total cover: not a valid target from outside'**
+  String get entityCoverTooltip;
+
+  /// No description provided for @entityAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get entityAmount;
+
+  /// No description provided for @entityAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive amount.'**
+  String get entityAmountInvalid;
+
+  /// No description provided for @entityDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get entityDamage;
+
+  /// No description provided for @entityRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get entityRepair;
+
+  /// No description provided for @entityHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Heal'**
+  String get entityHeal;
+
+  /// No description provided for @entityQuickRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick repair'**
+  String get entityQuickRepair;
+
+  /// No description provided for @entityQuickRepairDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick repair done.'**
+  String get entityQuickRepairDone;
+
+  /// No description provided for @entityMenuTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle options'**
+  String get entityMenuTooltip;
+
+  /// No description provided for @entityMenuLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as lost'**
+  String get entityMenuLost;
+
+  /// No description provided for @entityMenuReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace ({cost})'**
+  String entityMenuReplace(String cost);
+
+  /// No description provided for @entityLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} as lost?'**
+  String entityLostTitle(String name);
+
+  /// No description provided for @entityLostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone inside gets out. You can replace it later.'**
+  String get entityLostBody;
+
+  /// No description provided for @entityCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get entityCancel;
+
+  /// No description provided for @entityMarkedLost.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is lost.'**
+  String entityMarkedLost(String name);
+
+  /// No description provided for @entityReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} replaced.'**
+  String entityReplaced(String name);
+
+  /// No description provided for @entityGrantVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Granted vehicle, not built yet.'**
+  String get entityGrantVehicle;
+
+  /// No description provided for @entityGrantForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Granted form, ready to take.'**
+  String get entityGrantForm;
+
+  /// No description provided for @entityGrantBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build'**
+  String get entityGrantBuild;
+
+  /// No description provided for @entityGrantTakeForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Take form'**
+  String get entityGrantTakeForm;
+
+  /// No description provided for @entityBuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} built.'**
+  String entityBuilt(String name);
+
+  /// No description provided for @entityFormTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'You take the form of {name}.'**
+  String entityFormTaken(String name);
+
+  /// No description provided for @entityFormLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave form'**
+  String get entityFormLeave;
+
+  /// No description provided for @entitySeatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get entitySeatsTitle;
+
+  /// No description provided for @entitySeatEnterCost.
+  ///
+  /// In en, this message translates to:
+  /// **'enter: {cost}'**
+  String entitySeatEnterCost(String cost);
+
+  /// No description provided for @entitySeatExitCost.
+  ///
+  /// In en, this message translates to:
+  /// **'exit: {cost}'**
+  String entitySeatExitCost(String cost);
+
+  /// No description provided for @entitySeatFromLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'from level {level}'**
+  String entitySeatFromLevel(int level);
+
+  /// No description provided for @entitySeatFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 free seat} other{{count} free seats}}'**
+  String entitySeatFree(int count);
+
+  /// No description provided for @entitySeatEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get entitySeatEnter;
+
+  /// No description provided for @entitySeatLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get entitySeatLeave;
+
+  /// No description provided for @entitySeatUnseat.
+  ///
+  /// In en, this message translates to:
+  /// **'Unseat'**
+  String get entitySeatUnseat;
+
+  /// No description provided for @entitySeatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Seat a character'**
+  String get entitySeatOther;
+
+  /// No description provided for @entitySeatPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sits here?'**
+  String get entitySeatPickTitle;
+
+  /// No description provided for @entityEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is inside.'**
+  String entityEntered(String name);
+
+  /// No description provided for @entityLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of {name}.'**
+  String entityLeft(String name);
+
+  /// No description provided for @entityUnseated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is out.'**
+  String entityUnseated(String name);
+
+  /// No description provided for @entityInsideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside {name}'**
+  String entityInsideTitle(String name);
+
+  /// No description provided for @entityOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders without a pilot'**
+  String get entityOrdersTitle;
+
+  /// No description provided for @entityOrderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Order given.'**
+  String get entityOrderSaved;
+
+  /// No description provided for @entitySlotsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon slots'**
+  String get entitySlotsTitle;
+
+  /// No description provided for @entityWindowOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Change window open'**
+  String get entityWindowOpen;
+
+  /// No description provided for @entityWindowClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Change window closed'**
+  String get entityWindowClosed;
+
+  /// No description provided for @entityWindowLongRest.
+  ///
+  /// In en, this message translates to:
+  /// **'opens after a long rest'**
+  String get entityWindowLongRest;
+
+  /// No description provided for @entityWindowShortOrLong.
+  ///
+  /// In en, this message translates to:
+  /// **'opens after a short or long rest'**
+  String get entityWindowShortOrLong;
+
+  /// No description provided for @entityWindowAny.
+  ///
+  /// In en, this message translates to:
+  /// **'changes at any time'**
+  String get entityWindowAny;
+
+  /// No description provided for @entityWindowClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close window'**
+  String get entityWindowClose;
+
+  /// No description provided for @entityWindowCloseDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Window closed until the next rest.'**
+  String get entityWindowCloseDone;
+
+  /// No description provided for @entitySlotCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 slot} other{{count} slots}}'**
+  String entitySlotCount(int count);
+
+  /// No description provided for @entitySlotWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'weapons'**
+  String get entitySlotWeapons;
+
+  /// No description provided for @entitySlotMartial.
+  ///
+  /// In en, this message translates to:
+  /// **'martial weapons'**
+  String get entitySlotMartial;
+
+  /// No description provided for @entitySlotSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'simple weapons'**
+  String get entitySlotSimple;
+
+  /// No description provided for @entitySlotMelee.
+  ///
+  /// In en, this message translates to:
+  /// **'melee'**
+  String get entitySlotMelee;
+
+  /// No description provided for @entitySlotRanged.
+  ///
+  /// In en, this message translates to:
+  /// **'ranged'**
+  String get entitySlotRanged;
+
+  /// No description provided for @entitySlotTwoHanded.
+  ///
+  /// In en, this message translates to:
+  /// **'wielded two-handed'**
+  String get entitySlotTwoHanded;
+
+  /// No description provided for @entitySlotEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 empty slot} other{{count} empty slots}}'**
+  String entitySlotEmpty(int count);
+
+  /// No description provided for @entitySlotInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get entitySlotInstall;
+
+  /// No description provided for @entitySlotUninstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall'**
+  String get entitySlotUninstall;
+
+  /// No description provided for @entitySlotEnhance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhance'**
+  String get entitySlotEnhance;
+
+  /// No description provided for @entityInstallPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install a weapon from the inventory'**
+  String get entityInstallPickTitle;
+
+  /// No description provided for @entityInstallNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No item in the inventory fits this slot.'**
+  String get entityInstallNone;
+
+  /// No description provided for @entityInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} installed.'**
+  String entityInstalled(String item);
+
+  /// No description provided for @entityUninstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} is back in the inventory.'**
+  String entityUninstalled(String item);
+
+  /// No description provided for @entityEnhancementOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhancement: {name}'**
+  String entityEnhancementOf(String name);
+
+  /// No description provided for @entityEnhancePickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhance {item}'**
+  String entityEnhancePickTitle(String item);
+
+  /// No description provided for @entityEnhanced.
+  ///
+  /// In en, this message translates to:
+  /// **'{upgrade} applied to {item}.'**
+  String entityEnhanced(String upgrade, String item);
+
+  /// No description provided for @entityInstalledIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed in {name}'**
+  String entityInstalledIn(String name);
+
+  /// No description provided for @entityUpgradesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrades'**
+  String get entityUpgradesTitle;
+
+  /// No description provided for @entityUpgradeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'level {level}'**
+  String entityUpgradeLevel(int level);
+
+  /// No description provided for @entityUpgradeUses.
+  ///
+  /// In en, this message translates to:
+  /// **'{left}/{max} uses · {recharge}'**
+  String entityUpgradeUses(int left, int max, String recharge);
+
+  /// No description provided for @entityTogglesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Configurations'**
+  String get entityTogglesTitle;
+
+  /// No description provided for @entityToggleBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'blocks entering'**
+  String get entityToggleBlocks;
+
+  /// No description provided for @entityToggleOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} on.'**
+  String entityToggleOn(String name);
+
+  /// No description provided for @entityToggleOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} off.'**
+  String entityToggleOff(String name);
+
+  /// No description provided for @entityRepairsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs'**
+  String get entityRepairsTitle;
+
+  /// No description provided for @entityRepairQuickLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}: {effect}'**
+  String entityRepairQuickLine(String time, String effect);
+
+  /// No description provided for @entityRepairShortRest.
+  ///
+  /// In en, this message translates to:
+  /// **'short rest: spend hit dice'**
+  String get entityRepairShortRest;
+
+  /// No description provided for @entityRepairLongRest.
+  ///
+  /// In en, this message translates to:
+  /// **'long rest: full HP'**
+  String get entityRepairLongRest;
+
+  /// No description provided for @entityReplacementCost.
+  ///
+  /// In en, this message translates to:
+  /// **'replacement: {cost}'**
+  String entityReplacementCost(String cost);
+
+  /// No description provided for @entityAttackAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability'**
+  String get entityAttackAbility;
+
+  /// No description provided for @entityAttackAbilitySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Attacks use {ability}.'**
+  String entityAttackAbilitySaved(String ability);
+
+  /// No description provided for @combatantEntityArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'AC {value}'**
+  String combatantEntityArmorClass(int value);
+
+  /// No description provided for @combatantEntityHp.
+  ///
+  /// In en, this message translates to:
+  /// **'{current}/{max} HP'**
+  String combatantEntityHp(int current, int max);
+
+  /// No description provided for @restRequestEntityRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair {name} with hit dice'**
+  String restRequestEntityRepair(String name);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

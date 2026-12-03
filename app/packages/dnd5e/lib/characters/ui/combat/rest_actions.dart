@@ -80,6 +80,7 @@ mixin RestActions on ConsumerState<RestSection> {
   Map<String, Object?> _payload(RestRequestAnswer answer, {bool hitDice = true}) => {
     if (hitDice) 'hitDice': answer.hitDice,
     if (answer.replacements.isNotEmpty) 'replacements': answer.replacements,
+    'entityHitDice': ?answer.entityHitDice,
   };
 
   Future<void> requestShort() async {

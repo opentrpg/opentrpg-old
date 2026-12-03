@@ -2,11 +2,15 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../../features/dice/domain/dice_expression.dart';
+import '../../features/items/data/models.dart' show CharacterItem;
 import '../characters/rest_models.dart';
 import '../../l10n/core_l10n.dart';
 import 'game_system_ui.dart';
 
 mixin UnsupportedSystemCapabilities on GameSystemUi {
+  @override
+  String? itemLock(CharacterItem item) => null;
+
   @override
   List<RollOutcome> get rollOutcomes => const [];
 

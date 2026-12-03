@@ -6336,5 +6336,381 @@
         "type": "String"
       }
     }
+  },
+  "entitySectionTitle": "Vehicles and forms",
+  "entityKindVehicle": "Vehicle",
+  "entityKindForm": "Form",
+  "entityStatusInactive": "Inactive",
+  "entityStatusLost": "Lost",
+  "entitySpeed": "Speed {feet} ft.",
+  "@entitySpeed": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "entityArmorClass": "AC {value}",
+  "@entityArmorClass": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "entityHitPoints": "HP {current} / {max}",
+  "@entityHitPoints": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "entityTemporary": "+{value} temp",
+  "@entityTemporary": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "entitySharedDamage": "{role} takes {fraction} of the damage",
+  "@entitySharedDamage": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "fraction": {
+        "type": "String"
+      }
+    }
+  },
+  "entityRolePilot": "Pilot",
+  "entityRolePassenger": "Passenger",
+  "entityCover": "Cover",
+  "entityCoverTooltip": "Total cover: not a valid target from outside",
+  "entityAmount": "Amount",
+  "entityAmountInvalid": "Enter a positive amount.",
+  "entityDamage": "Damage",
+  "entityRepair": "Repair",
+  "entityHeal": "Heal",
+  "entityQuickRepair": "Quick repair",
+  "entityQuickRepairDone": "Quick repair done.",
+  "entityMenuTooltip": "Vehicle options",
+  "entityMenuLost": "Mark as lost",
+  "entityMenuReplace": "Replace ({cost})",
+  "@entityMenuReplace": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "entityLostTitle": "Mark {name} as lost?",
+  "@entityLostTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityLostBody": "Everyone inside gets out. You can replace it later.",
+  "entityCancel": "Cancel",
+  "entityMarkedLost": "{name} is lost.",
+  "@entityMarkedLost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityReplaced": "{name} replaced.",
+  "@entityReplaced": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityGrantVehicle": "Granted vehicle, not built yet.",
+  "entityGrantForm": "Granted form, ready to take.",
+  "entityGrantBuild": "Build",
+  "entityGrantTakeForm": "Take form",
+  "entityBuilt": "{name} built.",
+  "@entityBuilt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityFormTaken": "You take the form of {name}.",
+  "@entityFormTaken": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityFormLeave": "Leave form",
+  "entitySeatsTitle": "Seats",
+  "entitySeatEnterCost": "enter: {cost}",
+  "@entitySeatEnterCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "entitySeatExitCost": "exit: {cost}",
+  "@entitySeatExitCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "entitySeatFromLevel": "from level {level}",
+  "@entitySeatFromLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "entitySeatFree": "{count, plural, =1{1 free seat} other{{count} free seats}}",
+  "@entitySeatFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "entitySeatEnter": "Enter",
+  "entitySeatLeave": "Leave",
+  "entitySeatUnseat": "Unseat",
+  "entitySeatOther": "Seat a character",
+  "entitySeatPickTitle": "Who sits here?",
+  "entityEntered": "{name} is inside.",
+  "@entityEntered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityLeft": "Out of {name}.",
+  "@entityLeft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityUnseated": "{name} is out.",
+  "@entityUnseated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityInsideTitle": "Inside {name}",
+  "@entityInsideTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityOrdersTitle": "Orders without a pilot",
+  "entityOrderSaved": "Order given.",
+  "entitySlotsTitle": "Weapon slots",
+  "entityWindowOpen": "Change window open",
+  "entityWindowClosed": "Change window closed",
+  "entityWindowLongRest": "opens after a long rest",
+  "entityWindowShortOrLong": "opens after a short or long rest",
+  "entityWindowAny": "changes at any time",
+  "entityWindowClose": "Close window",
+  "entityWindowCloseDone": "Window closed until the next rest.",
+  "entitySlotCount": "{count, plural, =1{1 slot} other{{count} slots}}",
+  "@entitySlotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "entitySlotWeapons": "weapons",
+  "entitySlotMartial": "martial weapons",
+  "entitySlotSimple": "simple weapons",
+  "entitySlotMelee": "melee",
+  "entitySlotRanged": "ranged",
+  "entitySlotTwoHanded": "wielded two-handed",
+  "entitySlotEmpty": "{count, plural, =1{1 empty slot} other{{count} empty slots}}",
+  "@entitySlotEmpty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "entitySlotInstall": "Install",
+  "entitySlotUninstall": "Uninstall",
+  "entitySlotEnhance": "Enhance",
+  "entityInstallPickTitle": "Install a weapon from the inventory",
+  "entityInstallNone": "No item in the inventory fits this slot.",
+  "entityInstalled": "{item} installed.",
+  "@entityInstalled": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "entityUninstalled": "{item} is back in the inventory.",
+  "@entityUninstalled": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "entityEnhancementOf": "Enhancement: {name}",
+  "@entityEnhancementOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityEnhancePickTitle": "Enhance {item}",
+  "@entityEnhancePickTitle": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "entityEnhanced": "{upgrade} applied to {item}.",
+  "@entityEnhanced": {
+    "placeholders": {
+      "upgrade": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "entityInstalledIn": "Installed in {name}",
+  "@entityInstalledIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityUpgradesTitle": "Upgrades",
+  "entityUpgradeLevel": "level {level}",
+  "@entityUpgradeLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "entityUpgradeUses": "{left}/{max} uses · {recharge}",
+  "@entityUpgradeUses": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "recharge": {
+        "type": "String"
+      }
+    }
+  },
+  "entityTogglesTitle": "Configurations",
+  "entityToggleBlocks": "blocks entering",
+  "entityToggleOn": "{name} on.",
+  "@entityToggleOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityToggleOff": "{name} off.",
+  "@entityToggleOff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entityRepairsTitle": "Repairs",
+  "entityRepairQuickLine": "{time}: {effect}",
+  "@entityRepairQuickLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "effect": {
+        "type": "String"
+      }
+    }
+  },
+  "entityRepairShortRest": "short rest: spend hit dice",
+  "entityRepairLongRest": "long rest: full HP",
+  "entityReplacementCost": "replacement: {cost}",
+  "@entityReplacementCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "entityAttackAbility": "Ability",
+  "entityAttackAbilitySaved": "Attacks use {ability}.",
+  "@entityAttackAbilitySaved": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "combatantEntityArmorClass": "AC {value}",
+  "@combatantEntityArmorClass": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "combatantEntityHp": "{current}/{max} HP",
+  "@combatantEntityHp": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "restRequestEntityRepair": "Repair {name} with hit dice",
+  "@restRequestEntityRepair": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

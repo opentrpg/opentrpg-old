@@ -62,6 +62,9 @@ mixin StressItems on GameSystemUi {
   bool isBound(CharacterItem item) => false;
 
   @override
+  String? itemLock(CharacterItem item) => null;
+
+  @override
   Map<String, Object?> bindingPatch({required bool bound, String? replaceItemId}) => const {};
 
   @override

@@ -2,6 +2,7 @@ import 'package:opentrpg_core/core/characters/models.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/companion_models.dart';
+import '../data/entity_models.dart';
 import '../data/item_enhancement_models.dart';
 import 'character_choices.dart';
 import 'character_class.dart';
@@ -85,6 +86,9 @@ class Dnd5eCharacter {
     this.itemEnhancements = const [],
     this.itemEnhancementFeature,
     this.grafts = const [],
+    this.entities = const [],
+    this.entityGrants = const [],
+    this.occupancy,
     this.raceCatalogMissing = false,
     this.backgroundCatalogMissing = false,
     this.catalogMissing = false,
@@ -140,6 +144,9 @@ class Dnd5eCharacter {
   final List<CharacterItemEnhancement> itemEnhancements;
   final ItemEnhancementFeature? itemEnhancementFeature;
   final List<CharacterGraft> grafts;
+  final List<CharacterEntity> entities;
+  final List<EntityGrant> entityGrants;
+  final EntityOccupancy? occupancy;
   final bool raceCatalogMissing;
   final bool backgroundCatalogMissing;
   final bool catalogMissing;

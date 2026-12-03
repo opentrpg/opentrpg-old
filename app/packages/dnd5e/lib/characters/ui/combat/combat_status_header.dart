@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../models.dart';
+import '../entity/entity_header_hp.dart';
 import 'death_save_banner.dart';
 import 'hp_strip.dart';
 import 'states_summary.dart';
@@ -34,6 +35,7 @@ class CombatStatusHeader extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             HpStrip(character: c, canEdit: canEdit),
+            if (c.occupancy case final occupancy?) EntityHeaderHp(occupancy: occupancy),
             StatesSummary(character: c, canEdit: canEdit, onTap: onShowStates),
             DeathSaveBanner(character: c),
           ],

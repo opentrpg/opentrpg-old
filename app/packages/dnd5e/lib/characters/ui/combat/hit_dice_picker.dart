@@ -18,10 +18,14 @@ class HitDicePicker extends StatelessWidget {
     required this.character,
     required this.spent,
     required this.onChanged,
+    this.reserved = const {},
+    this.keyPrefix = 'hit-dice',
   });
 
   final CharacterDetail character;
   final Map<String, int> spent;
+  final Map<String, int> reserved;
+  final String keyPrefix;
   final void Function(String classIndex, int count) onChanged;
 
   @override
@@ -34,7 +38,7 @@ class HitDicePicker extends StatelessWidget {
         if (dice.isEmpty) Text(l.restNoHitDice),
         for (final d in dice)
           Row(
-            key: Key('hit-dice-${d.classIndex}'),
+            key: Key('$keyPrefix-${d.classIndex}'),
             children: [
               Expanded(
                 child: Text(
@@ -47,7 +51,7 @@ class HitDicePicker extends StatelessWidget {
                 ),
               ),
               IconButton(
-                key: Key('hit-dice-${d.classIndex}-minus'),
+                key: Key('$keyPrefix-${d.classIndex}-minus'),
                 tooltip: l.restLess,
                 onPressed: (spent[d.classIndex] ?? 0) > 0
                     ? () => onChanged(d.classIndex, spent[d.classIndex]! - 1)
@@ -63,9 +67,9 @@ class HitDicePicker extends StatelessWidget {
                 ),
               ),
               IconButton(
-                key: Key('hit-dice-${d.classIndex}-plus'),
+                key: Key('$keyPrefix-${d.classIndex}-plus'),
                 tooltip: l.restMore,
-                onPressed: (spent[d.classIndex] ?? 0) < d.remaining
+                onPressed: (spent[d.classIndex] ?? 0) + (reserved[d.classIndex] ?? 0) < d.remaining
                     ? () => onChanged(d.classIndex, (spent[d.classIndex] ?? 0) + 1)
                     : null,
                 icon: const Icon(Icons.add_circle_outline),

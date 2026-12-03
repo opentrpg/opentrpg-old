@@ -4,9 +4,14 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/rest_descriptions.dart';
 import '../../models.dart';
 import 'hit_dice_picker.dart';
+import 'rest_entity_repair.dart';
 import 'rest_replacement_fields.dart';
 
-typedef RestRequestAnswer = ({Map<String, int> hitDice, List<Map<String, Object>> replacements});
+typedef RestRequestAnswer = ({
+  Map<String, int> hitDice,
+  List<Map<String, Object>> replacements,
+  Map<String, Object>? entityHitDice,
+});
 
 class RestRequestSheet extends StatefulWidget {
   const RestRequestSheet({
@@ -28,6 +33,7 @@ class RestRequestSheet extends StatefulWidget {
 
 class _RestRequestSheetState extends State<RestRequestSheet> {
   final Map<String, int> _spent = {};
+  final Map<String, int> _entitySpent = {};
   final Map<RestReplacementSlot, String> _replaced = {};
   final Map<RestReplacementSlot, String> _selected = {};
 
@@ -47,6 +53,9 @@ class _RestRequestSheetState extends State<RestRequestSheet> {
             'replaced': [for (final p in pairs) p.replaced],
           },
     ],
+    entityHitDice: _long
+        ? null
+        : entityHitDicePayload(hitDiceRepairTarget(widget.character), _entitySpent),
   );
 
   List<({String replaced, String selected})> _pairs(LevelUpChoice choice) => [
@@ -103,8 +112,18 @@ class _RestRequestSheetState extends State<RestRequestSheet> {
               HitDicePicker(
                 character: widget.character,
                 spent: _spent,
+                reserved: _entitySpent,
                 onChanged: (classIndex, count) => setState(() => _spent[classIndex] = count),
               ),
+              if (hitDiceRepairTarget(widget.character) case final entity?)
+                RestEntityRepair(
+                  character: widget.character,
+                  entity: entity,
+                  spent: _entitySpent,
+                  reserved: _spent,
+                  onChanged: (classIndex, count) =>
+                      setState(() => _entitySpent[classIndex] = count),
+                ),
               const SizedBox(height: 8),
               Text(
                 healing == null ? l.restRequestNoHitDice : l.restRequestHealing(healing),

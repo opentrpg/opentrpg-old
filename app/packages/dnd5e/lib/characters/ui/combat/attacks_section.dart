@@ -24,6 +24,8 @@ class AttacksSection extends ConsumerWidget {
         if (t.onAttacks) t,
     ];
     if (attacks.isEmpty) return const SizedBox.shrink();
+    String ownerOf(CombatAttack attack) =>
+        attack.fromEntity ? character.occupancy?.ownerCharacterId ?? character.id : character.id;
     return CombatGroup(
       key: const Key('combat-attacks'),
       title: l.attacksTitle,
@@ -36,10 +38,10 @@ class AttacksSection extends ConsumerWidget {
             triggers: triggers,
             onDetail: attacks[i].itemId == null
                 ? null
-                : () => openCombatItemDetail(context, ref, character.id, attacks[i].itemId!),
+                : () => openCombatItemDetail(context, ref, ownerOf(attacks[i]), attacks[i].itemId!),
             onSwitchMode: attacks[i].itemId == null
                 ? null
-                : () => switchAttackMode(context, ref, character.id, attacks[i]),
+                : () => switchAttackMode(context, ref, ownerOf(attacks[i]), attacks[i]),
           ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),

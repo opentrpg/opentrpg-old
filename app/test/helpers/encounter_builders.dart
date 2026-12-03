@@ -89,5 +89,6 @@ Combatant copyCombatant(
     temporaryHitPoints: temporary ?? c.temporaryHitPoints,
     isDown: hp == 0,
     character: c.character,
+    entity: c.entity,
   );
 }

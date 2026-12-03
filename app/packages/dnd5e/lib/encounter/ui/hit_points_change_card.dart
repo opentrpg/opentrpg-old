@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/core/theme/app_icon.dart';
-import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
@@ -13,6 +11,7 @@ import '../encounter_controller.dart';
 import '../encounter_models.dart';
 import '../hp_change.dart';
 import 'hp_kind_button.dart';
+import 'hp_target_selector.dart';
 
 class HitPointsChangeCard extends ConsumerStatefulWidget {
   const HitPointsChangeCard({
@@ -35,6 +34,10 @@ class _HitPointsChangeCardState extends ConsumerState<HitPointsChangeCard> {
   final _focus = FocusNode();
   String? _error;
   bool _busy = false;
+  bool _toEntity = false;
+
+  CombatantEntity? get _entity =>
+      widget.combatants.length == 1 ? widget.combatants.single.entity : null;
 
   @override
   void dispose() {
@@ -63,7 +66,11 @@ class _HitPointsChangeCardState extends ConsumerState<HitPointsChangeCard> {
       _busy = true;
     });
     final ids = [for (final c in widget.combatants) c.id];
-    final done = await runTableAction(context, () => _controller.applyHp(l, ids, entry));
+    final toEntity = _toEntity && _entity != null;
+    final done = await runTableAction(
+      context,
+      () => _controller.applyHp(l, ids, entry, toEntity: toEntity),
+    );
     if (!mounted) return;
     setState(() => _busy = false);
     if (done) _field.clear();
@@ -92,6 +99,8 @@ class _HitPointsChangeCardState extends ConsumerState<HitPointsChangeCard> {
     return OfflineAware(
       builder: (context, canWrite) {
         final enabled = canWrite && !_busy;
+        final entity = _entity;
+        final toEntity = _toEntity && entity != null;
         return Column(
           key: const Key('hp-change-card'),
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -101,6 +110,13 @@ class _HitPointsChangeCardState extends ConsumerState<HitPointsChangeCard> {
               style: theme.textTheme.labelLarge?.copyWith(color: tokens.boneMuted),
             ),
             const SizedBox(height: 6),
+            if (entity != null)
+              HpTargetSelector(
+                combatant: widget.combatants.single,
+                entity: entity,
+                toEntity: toEntity,
+                onChanged: enabled ? (value) => setState(() => _toEntity = value) : null,
+              ),
             TextField(
               key: const Key('hp-change-field'),
               controller: _field,
@@ -150,7 +166,7 @@ class _HitPointsChangeCardState extends ConsumerState<HitPointsChangeCard> {
                     key: const Key('hp-temporary'),
                     label: l.hpBlockTemporary,
                     color: tokens.arcane,
-                    onPressed: enabled ? () => _apply(HpChangeKind.temporary) : null,
+                    onPressed: enabled && !toEntity ? () => _apply(HpChangeKind.temporary) : null,
                   ),
                 ),
               ],
@@ -160,23 +176,7 @@ class _HitPointsChangeCardState extends ConsumerState<HitPointsChangeCard> {
               l.hpBlockRules,
               style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
             ),
-            if (last != null) ...[
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  AppIcon(AppIcons.undo, size: 16, color: tokens.boneMuted),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      last.description,
-                      key: const Key('hp-last-change'),
-                      style: theme.textTheme.bodySmall?.merge(AppTypography.numeric),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            if (last != null) HpLastChange(description: last.description),
             const SizedBox(height: 4),
             Align(
               alignment: Alignment.centerLeft,

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/features/activity/activity_repository.dart';
@@ -40,6 +41,7 @@ Future<void> pumpCombat(
   SharedPreferences? prefs,
   String location = '/characters/ch1',
   FakeActivityRepository? activity,
+  List<Override> overrides = const [],
 }) async {
   if (prefs == null) {
     SharedPreferences.setMockInitialValues({if (startInCombat) 'character.ch1.mainView': 'combat'});
@@ -76,6 +78,7 @@ Future<void> pumpCombat(
         diceRandomProvider.overrideWithValue(SequenceRandom.always(face)),
         activityRepositoryProvider.overrideWithValue(activity ?? FakeActivityRepository()),
         localPreferencesProvider.overrideWithValue(prefs),
+        ...overrides,
       ],
       child: MaterialApp.router(routerConfig: router, builder: reducedMotionBuilder),
     ),

@@ -7388,4 +7388,384 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String triggerSource(String source) {
     return 'De $source';
   }
+
+  @override
+  String get entitySectionTitle => 'Vehículos y formas';
+
+  @override
+  String get entityKindVehicle => 'Vehículo';
+
+  @override
+  String get entityKindForm => 'Forma';
+
+  @override
+  String get entityStatusInactive => 'Inactivo';
+
+  @override
+  String get entityStatusLost => 'Perdido';
+
+  @override
+  String entitySpeed(int feet) {
+    return 'Velocidad $feet pies';
+  }
+
+  @override
+  String entityArmorClass(int value) {
+    return 'CA $value';
+  }
+
+  @override
+  String entityHitPoints(int current, int max) {
+    return 'PG $current / $max';
+  }
+
+  @override
+  String entityTemporary(int value) {
+    return '+$value temp.';
+  }
+
+  @override
+  String entitySharedDamage(String role, String fraction) {
+    return '$role recibe $fraction del daño';
+  }
+
+  @override
+  String get entityRolePilot => 'Piloto';
+
+  @override
+  String get entityRolePassenger => 'Pasajero';
+
+  @override
+  String get entityCover => 'Cobertura';
+
+  @override
+  String get entityCoverTooltip => 'Cobertura total: no es un objetivo válido desde fuera';
+
+  @override
+  String get entityAmount => 'Cantidad';
+
+  @override
+  String get entityAmountInvalid => 'Escribe una cantidad positiva.';
+
+  @override
+  String get entityDamage => 'Daño';
+
+  @override
+  String get entityRepair => 'Reparar';
+
+  @override
+  String get entityHeal => 'Curar';
+
+  @override
+  String get entityQuickRepair => 'Reparación rápida';
+
+  @override
+  String get entityQuickRepairDone => 'Reparación rápida hecha.';
+
+  @override
+  String get entityMenuTooltip => 'Opciones del vehículo';
+
+  @override
+  String get entityMenuLost => 'Marcar como perdido';
+
+  @override
+  String entityMenuReplace(String cost) {
+    return 'Reemplazar ($cost)';
+  }
+
+  @override
+  String entityLostTitle(String name) {
+    return '¿Marcar $name como perdido?';
+  }
+
+  @override
+  String get entityLostBody => 'Todos los que están dentro salen. Puedes reemplazarlo más tarde.';
+
+  @override
+  String get entityCancel => 'Cancelar';
+
+  @override
+  String entityMarkedLost(String name) {
+    return '$name se ha perdido.';
+  }
+
+  @override
+  String entityReplaced(String name) {
+    return '$name reemplazado.';
+  }
+
+  @override
+  String get entityGrantVehicle => 'Vehículo concedido, aún sin construir.';
+
+  @override
+  String get entityGrantForm => 'Forma concedida, lista para adoptar.';
+
+  @override
+  String get entityGrantBuild => 'Construir';
+
+  @override
+  String get entityGrantTakeForm => 'Adoptar forma';
+
+  @override
+  String entityBuilt(String name) {
+    return '$name construido.';
+  }
+
+  @override
+  String entityFormTaken(String name) {
+    return 'Adoptas la forma de $name.';
+  }
+
+  @override
+  String get entityFormLeave => 'Dejar la forma';
+
+  @override
+  String get entitySeatsTitle => 'Asientos';
+
+  @override
+  String entitySeatEnterCost(String cost) {
+    return 'entrar: $cost';
+  }
+
+  @override
+  String entitySeatExitCost(String cost) {
+    return 'salir: $cost';
+  }
+
+  @override
+  String entitySeatFromLevel(int level) {
+    return 'desde nivel $level';
+  }
+
+  @override
+  String entitySeatFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count asientos libres',
+      one: '1 asiento libre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get entitySeatEnter => 'Entrar';
+
+  @override
+  String get entitySeatLeave => 'Salir';
+
+  @override
+  String get entitySeatUnseat => 'Sacar';
+
+  @override
+  String get entitySeatOther => 'Sentar a un personaje';
+
+  @override
+  String get entitySeatPickTitle => '¿Quién se sienta aquí?';
+
+  @override
+  String entityEntered(String name) {
+    return '$name está dentro.';
+  }
+
+  @override
+  String entityLeft(String name) {
+    return 'Fuera de $name.';
+  }
+
+  @override
+  String entityUnseated(String name) {
+    return '$name ha salido.';
+  }
+
+  @override
+  String entityInsideTitle(String name) {
+    return 'Dentro de $name';
+  }
+
+  @override
+  String get entityOrdersTitle => 'Órdenes sin piloto';
+
+  @override
+  String get entityOrderSaved => 'Orden dada.';
+
+  @override
+  String get entitySlotsTitle => 'Huecos de armas';
+
+  @override
+  String get entityWindowOpen => 'Ventana de cambio abierta';
+
+  @override
+  String get entityWindowClosed => 'Ventana de cambio cerrada';
+
+  @override
+  String get entityWindowLongRest => 'se abre tras un descanso largo';
+
+  @override
+  String get entityWindowShortOrLong => 'se abre tras un descanso corto o largo';
+
+  @override
+  String get entityWindowAny => 'cambios en cualquier momento';
+
+  @override
+  String get entityWindowClose => 'Cerrar ventana';
+
+  @override
+  String get entityWindowCloseDone => 'Ventana cerrada hasta el próximo descanso.';
+
+  @override
+  String entitySlotCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count huecos',
+      one: '1 hueco',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get entitySlotWeapons => 'armas';
+
+  @override
+  String get entitySlotMartial => 'armas marciales';
+
+  @override
+  String get entitySlotSimple => 'armas sencillas';
+
+  @override
+  String get entitySlotMelee => 'cuerpo a cuerpo';
+
+  @override
+  String get entitySlotRanged => 'a distancia';
+
+  @override
+  String get entitySlotTwoHanded => 'empuñada a dos manos';
+
+  @override
+  String entitySlotEmpty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count huecos libres',
+      one: '1 hueco libre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get entitySlotInstall => 'Instalar';
+
+  @override
+  String get entitySlotUninstall => 'Desinstalar';
+
+  @override
+  String get entitySlotEnhance => 'Mejorar';
+
+  @override
+  String get entityInstallPickTitle => 'Instalar un arma del inventario';
+
+  @override
+  String get entityInstallNone => 'Ningún objeto del inventario cabe en este hueco.';
+
+  @override
+  String entityInstalled(String item) {
+    return '$item instalado.';
+  }
+
+  @override
+  String entityUninstalled(String item) {
+    return '$item vuelve al inventario.';
+  }
+
+  @override
+  String entityEnhancementOf(String name) {
+    return 'Mejora: $name';
+  }
+
+  @override
+  String entityEnhancePickTitle(String item) {
+    return 'Mejorar $item';
+  }
+
+  @override
+  String entityEnhanced(String upgrade, String item) {
+    return '$upgrade aplicada a $item.';
+  }
+
+  @override
+  String entityInstalledIn(String name) {
+    return 'Instalado en $name';
+  }
+
+  @override
+  String get entityUpgradesTitle => 'Mejoras';
+
+  @override
+  String entityUpgradeLevel(int level) {
+    return 'nivel $level';
+  }
+
+  @override
+  String entityUpgradeUses(int left, int max, String recharge) {
+    return '$left/$max usos · $recharge';
+  }
+
+  @override
+  String get entityTogglesTitle => 'Configuraciones';
+
+  @override
+  String get entityToggleBlocks => 'impide entrar';
+
+  @override
+  String entityToggleOn(String name) {
+    return '$name activado.';
+  }
+
+  @override
+  String entityToggleOff(String name) {
+    return '$name desactivado.';
+  }
+
+  @override
+  String get entityRepairsTitle => 'Reparaciones';
+
+  @override
+  String entityRepairQuickLine(String time, String effect) {
+    return '$time: $effect';
+  }
+
+  @override
+  String get entityRepairShortRest => 'descanso corto: gastar dados de golpe';
+
+  @override
+  String get entityRepairLongRest => 'descanso largo: PG completos';
+
+  @override
+  String entityReplacementCost(String cost) {
+    return 'reemplazo: $cost';
+  }
+
+  @override
+  String get entityAttackAbility => 'Característica';
+
+  @override
+  String entityAttackAbilitySaved(String ability) {
+    return 'Los ataques usan $ability.';
+  }
+
+  @override
+  String combatantEntityArmorClass(int value) {
+    return 'CA $value';
+  }
+
+  @override
+  String combatantEntityHp(int current, int max) {
+    return '$current/$max PG';
+  }
+
+  @override
+  String restRequestEntityRepair(String name) {
+    return 'Reparar $name con dados de golpe';
+  }
 }

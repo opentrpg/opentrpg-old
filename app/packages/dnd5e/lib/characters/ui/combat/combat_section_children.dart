@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../session/ui/player/combat_items_section.dart';
+import '../entity/entity_combat_group.dart';
+import '../entity/entity_section.dart';
 import 'attacks_section.dart';
 import 'class_panels.dart';
 import 'combat_view.dart';
@@ -18,6 +20,7 @@ mixin CombatSectionChildren on ConsumerState<CombatView> {
     final isDm = widget.isDm;
     return switch (section) {
       CombatSection.actions => [
+        EntityCombatGroup(character: c, canEdit: canEdit),
         AttacksSection(character: c),
         SpellsSection(character: c, canEdit: canEdit),
         ClassPanelGroups(character: c, canEdit: canEdit),
@@ -29,6 +32,7 @@ mixin CombatSectionChildren on ConsumerState<CombatView> {
       ],
       CombatSection.more => [
         CompanionSection(character: c, canEdit: canEdit, isDm: isDm),
+        if (EntitySection.shows(c)) EntitySection(character: c, canEdit: canEdit, isDm: isDm),
         if (widget.inSession)
           CombatItemsSection(character: c, canEdit: canEdit)
         else

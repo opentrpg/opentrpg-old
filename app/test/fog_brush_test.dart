@@ -5,8 +5,6 @@ import 'package:opentrpg_core/features/maps/ui/workbench/fog_brush.dart';
 
 import 'helpers/content_fakes.dart';
 
-/// Phase 42: the fog brush paints the mask of ADR 0011 in memory and saves it
-/// with `If-Match` on the revision it started from.
 void main() {
   group('FogMask', () {
     test('una máscara nueva tiene la proporción del mapa', () {
@@ -26,7 +24,6 @@ void main() {
       expect((decoded.width, decoded.height), (64, 32));
       expect(decoded.at(16, 16), FogMask.revealed);
       expect(decoded.at(30, 16), FogMask.covered);
-      // Same threshold as the server: a revealed point is visible.
       expect(decoded.hides(16 / 64, 16 / 32), isFalse);
       expect(decoded.hides(30 / 64, 16 / 32), isTrue);
     });
@@ -37,16 +34,13 @@ void main() {
         (FogMask.revealed, FogMask.covered),
       ]) {
         final mask = FogMask.filled(64, 1, background)..paintCircle(32, 32, 10, value);
-        // The centre is fully painted, far away untouched.
         expect(mask.at(32, 32), value);
         expect(mask.at(28, 30), value);
         expect(mask.at(2, 2), background);
-        // Along a row through the centre, some pixels lie in between.
         final row = [for (var x = 0; x < 64; x++) mask.at(x, 32)];
         final between = row.where((v) => v != FogMask.revealed && v != FogMask.covered);
         expect(between, isNotEmpty, reason: 'pintando $value');
         expect(between.length, lessThanOrEqualTo(6), reason: 'el borde mide 2–3 px a cada lado');
-        // The ramp only moves one way, from the painted centre outwards.
         for (var x = 33; x < 63; x++) {
           final step = row[x + 1] - row[x];
           expect(value == FogMask.revealed ? step >= 0 : step <= 0, isTrue, reason: 'x=$x');
@@ -74,7 +68,6 @@ void main() {
     });
 
     test('el umbral de 140 sigue el radio del pincel', () {
-      // Centred on the pixel (32, 32): along its row, d = x - 32.
       final revealed = FogMask.filled(64, 1, FogMask.covered)
         ..paintCircle(32.5, 32.5, 10, FogMask.revealed);
       final covered = FogMask.filled(64, 1, FogMask.revealed)

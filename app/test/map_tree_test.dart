@@ -1,8 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/maps/domain/map_tree.dart';
 
-/// Phase 45: the tree of maps comes from the pins that lead to another map,
-/// as in the first desktop client.
 void main() {
   test('los puntos arman el árbol y un punto de "volver" no lo da vuelta', () {
     const order = ['mundo', 'ciudad', 'mazmorra', 'salon', 'suelto'];
@@ -16,13 +14,10 @@ void main() {
     expect(tree.parent['mazmorra'], 'mundo');
     expect(tree.parent.containsKey('mundo'), isFalse);
     expect(tree.parent.containsKey('suelto'), isFalse);
-    expect([for (final n in tree.flatten()) (n.id, n.depth)], [
-      ('mundo', 0),
-      ('ciudad', 1),
-      ('salon', 2),
-      ('mazmorra', 1),
-      ('suelto', 0),
-    ]);
+    expect(
+      [for (final n in tree.flatten()) (n.id, n.depth)],
+      [('mundo', 0), ('ciudad', 1), ('salon', 2), ('mazmorra', 1), ('suelto', 0)],
+    );
     expect(tree.ancestors('salon'), ['mundo', 'ciudad']);
     expect(tree.ancestors('mundo'), isEmpty);
   });

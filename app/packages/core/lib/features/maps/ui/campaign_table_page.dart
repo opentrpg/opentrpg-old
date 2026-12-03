@@ -6,16 +6,13 @@ import '../../../core/router/app_router.dart';
 import '../../../core/storage/local_preferences.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/ui/empty_state.dart';
+import '../../../l10n/core_l10n.dart';
 import '../../campaigns/ui/general/campaign_section_page.dart';
 import '../data/maps_controllers.dart';
 import 'workbench/map_workbench.dart';
 
-/// Preference key of the map the table of [campaignId] showed last.
 String lastTableMapKey(String campaignId) => 'maps.$campaignId.table';
 
-/// "Mesa": the map table of the DM, straight, without going through the
-/// fight: the map it showed last in this campaign (on this device), or the
-/// first one. The fight joins from there ("Empezar combate").
 class CampaignTablePage extends ConsumerWidget {
   const CampaignTablePage({super.key, required this.campaignId});
 
@@ -30,12 +27,12 @@ class CampaignTablePage extends ConsumerWidget {
       error: (error, _) => Scaffold(
         body: EmptyState(
           key: const Key('table-maps-error'),
-          title: 'No se pudieron cargar los mapas',
+          title: context.l10n.mapsTableLoadError,
           icon: AppIcons.map,
           actions: [
             FilledButton(
               onPressed: () => ref.invalidate(mapsControllerProvider(campaignId)),
-              child: const Text('Reintentar'),
+              child: Text(context.l10n.mapsTableRetry),
             ),
           ],
         ),
@@ -43,19 +40,18 @@ class CampaignTablePage extends ConsumerWidget {
       data: (maps) {
         if (maps.isEmpty) {
           return Scaffold(
-            appBar: AppBar(title: const Text('Mesa')),
+            appBar: AppBar(title: Text(context.l10n.mapsTableTitle)),
             body: EmptyState(
               key: const Key('table-no-maps'),
-              title: 'Aún no hay mapas',
+              title: context.l10n.mapsTableNoMaps,
               icon: AppIcons.map,
-              message: 'La mesa muestra un mapa de la campaña y lo lleva a la TV o al proyector. '
-                  'Sube uno en Mapas.',
+              message: context.l10n.mapsTableNoMapsMessage,
               actions: [
                 FilledButton(
                   key: const Key('table-go-maps'),
                   onPressed: () =>
                       context.go(AppRoutes.campaignSection(campaignId, CampaignSection.maps)),
-                  child: const Text('Ir a Mapas'),
+                  child: Text(context.l10n.mapsTableGoMaps),
                 ),
               ],
             ),

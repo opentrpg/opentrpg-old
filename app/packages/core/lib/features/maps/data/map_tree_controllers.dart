@@ -7,9 +7,6 @@ import 'maps_controllers.dart';
 import 'maps_repository.dart';
 import 'models.dart';
 
-/// For each map of the campaign [campaignId], the maps its pins lead to (in
-/// the order of the pins): what the tree of maps is deduced from. A map that
-/// cannot be loaded counts as one without links.
 final mapLinksProvider = FutureProvider.autoDispose.family<Map<String, List<String>>, String>((
   ref,
   campaignId,
@@ -25,18 +22,10 @@ final mapLinksProvider = FutureProvider.autoDispose.family<Map<String, List<Stri
   };
 });
 
-/// The maps the pins of [map] lead to, in the order of the pins.
-List<String> mapLinksOf(MapDetail map) => [
-  for (final pin in map.pins) ?pin.linkedMapId,
-];
+List<String> mapLinksOf(MapDetail map) => [for (final pin in map.pins) ?pin.linkedMapId];
 
-/// Preference key of the parents picked by hand for the maps of a campaign.
 String mapParentsKey(String campaignId) => 'maps.$campaignId.parents';
 
-/// The parents the DM picked by hand for the maps of [campaignId] on this
-/// device (map id → parent id, `''` = at the top), over the ones deduced from
-/// the pins. Kept in `shared_preferences`, like the other conveniences of the
-/// device; only for this session when there is no storage.
 class MapParentOverrides extends Notifier<Map<String, String>> {
   MapParentOverrides(this.campaignId);
 
@@ -53,8 +42,6 @@ class MapParentOverrides extends Notifier<Map<String, String>> {
     }
   }
 
-  /// Hangs [mapId] from [parentId] (`''`: at the top); null goes back to what
-  /// the pins say.
   void pick(String mapId, String? parentId) {
     final next = {...state};
     if (parentId == null) {
@@ -63,9 +50,14 @@ class MapParentOverrides extends Notifier<Map<String, String>> {
       next[mapId] = parentId;
     }
     state = next;
-    ref.read(localPreferencesProvider)?.setString(mapParentsKey(campaignId), jsonEncode(next)).ignore();
+    ref
+        .read(localPreferencesProvider)
+        ?.setString(mapParentsKey(campaignId), jsonEncode(next))
+        .ignore();
   }
 }
 
 final mapParentOverridesProvider =
-    NotifierProvider.family<MapParentOverrides, Map<String, String>, String>(MapParentOverrides.new);
+    NotifierProvider.family<MapParentOverrides, Map<String, String>, String>(
+      MapParentOverrides.new,
+    );

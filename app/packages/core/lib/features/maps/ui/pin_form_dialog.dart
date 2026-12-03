@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../core/content/content_visibility.dart';
 import '../../../core/theme/components.dart' show controlTextStyle;
+import '../../../l10n/core_l10n.dart';
 import '../../lore/data/models.dart';
 import '../data/models.dart';
+import 'pin_color_picker.dart';
 
-/// Create or edit a pin: title, note (markdown), icon, colour, lore entry, map
-/// it leads to and visibility. Pops a [PinDraft].
 class PinFormDialog extends StatefulWidget {
   const PinFormDialog({
     super.key,
@@ -19,10 +19,8 @@ class PinFormDialog extends StatefulWidget {
   final String title;
   final PinDraft? initial;
 
-  /// Entries a pin can link to.
   final List<LoreSummary> loreEntries;
 
-  /// Other maps of the campaign a pin can lead to.
   final List<MapSummary> maps;
 
   @override
@@ -63,6 +61,7 @@ class _PinFormDialogState extends State<PinFormDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final lore = [...widget.loreEntries]
       ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
     final loreValue = lore.any((e) => e.id == _loreEntryId) ? _loreEntryId : null;
@@ -83,8 +82,8 @@ class _PinFormDialogState extends State<PinFormDialog> {
                   controller: _title,
                   autofocus: true,
                   maxLength: 100,
-                  decoration: const InputDecoration(labelText: 'Título'),
-                  validator: (v) => (v ?? '').trim().isEmpty ? 'Escribe un título.' : null,
+                  decoration: InputDecoration(labelText: l10n.mapsPinFormTitleLabel),
+                  validator: (v) => (v ?? '').trim().isEmpty ? l10n.mapsPinFormTitleRequired : null,
                 ),
                 TextFormField(
                   key: const Key('pin-field-note'),
@@ -92,13 +91,13 @@ class _PinFormDialogState extends State<PinFormDialog> {
                   minLines: 2,
                   maxLines: 5,
                   maxLength: 10000,
-                  decoration: const InputDecoration(
-                    labelText: 'Nota (markdown)',
+                  decoration: InputDecoration(
+                    labelText: l10n.mapsPinFormNoteLabel,
                     alignLabelWithHint: true,
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text('Icono', style: Theme.of(context).textTheme.labelLarge),
+                Text(l10n.mapsPinFormIcon, style: Theme.of(context).textTheme.labelLarge),
                 const SizedBox(height: 4),
                 Wrap(
                   spacing: 6,
@@ -108,43 +107,25 @@ class _PinFormDialogState extends State<PinFormDialog> {
                       ChoiceChip(
                         key: Key('pin-icon-${icon.apiValue}'),
                         avatar: Icon(icon.icon, size: 18),
-                        label: Text(icon.label),
+                        label: Text(icon.labelIn(l10n)),
                         selected: _icon == icon,
                         onSelected: (_) => setState(() => _icon = icon),
                       ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                Text('Color', style: Theme.of(context).textTheme.labelLarge),
+                Text(l10n.mapsPinFormColor, style: Theme.of(context).textTheme.labelLarge),
                 const SizedBox(height: 4),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _ColorDot(
-                      key: const Key('pin-color-none'),
-                      color: null,
-                      selected: _color == null,
-                      onTap: () => setState(() => _color = null),
-                    ),
-                    for (final hex in pinColors)
-                      _ColorDot(
-                        key: Key('pin-color-$hex'),
-                        color: parsePinColor(hex),
-                        selected: _color == hex,
-                        onTap: () => setState(() => _color = hex),
-                      ),
-                  ],
-                ),
+                PinColorPicker(selected: _color, onSelected: (hex) => setState(() => _color = hex)),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String?>(
                   style: controlTextStyle(context),
                   key: const Key('pin-field-lore'),
                   initialValue: loreValue,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Entrada de lore'),
+                  decoration: InputDecoration(labelText: l10n.mapsPinFormLoreLabel),
                   items: [
-                    const DropdownMenuItem<String?>(value: null, child: Text('Ninguna')),
+                    DropdownMenuItem<String?>(value: null, child: Text(l10n.mapsPinFormNoLore)),
                     for (final e in lore)
                       DropdownMenuItem<String?>(
                         value: e.id,
@@ -159,9 +140,9 @@ class _PinFormDialogState extends State<PinFormDialog> {
                     key: const Key('pin-field-linked-map'),
                     initialValue: mapValue,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: 'Lleva al mapa'),
+                    decoration: InputDecoration(labelText: l10n.mapsPinFormLinkedMapLabel),
                     items: [
-                      const DropdownMenuItem<String?>(value: null, child: Text('Ninguno')),
+                      DropdownMenuItem<String?>(value: null, child: Text(l10n.mapsPinFormNoMap)),
                       for (final m in widget.maps)
                         DropdownMenuItem<String?>(
                           value: m.id,
@@ -174,10 +155,10 @@ class _PinFormDialogState extends State<PinFormDialog> {
                   style: controlTextStyle(context),
                   key: const Key('pin-field-visibility'),
                   initialValue: _visibility,
-                  decoration: const InputDecoration(labelText: 'Visibilidad'),
+                  decoration: InputDecoration(labelText: l10n.mapsPinFormVisibility),
                   items: [
                     for (final v in ContentVisibility.values)
-                      DropdownMenuItem(value: v, child: Text(v.label)),
+                      DropdownMenuItem(value: v, child: Text(v.text(l10n))),
                   ],
                   onChanged: (v) => setState(() => _visibility = v ?? _visibility),
                 ),
@@ -187,43 +168,16 @@ class _PinFormDialogState extends State<PinFormDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.mapsPinFormCancel),
+        ),
         FilledButton(
           key: const Key('pin-form-submit'),
           onPressed: _submit,
-          child: const Text('Guardar'),
+          child: Text(l10n.mapsPinFormSave),
         ),
       ],
-    );
-  }
-}
-
-class _ColorDot extends StatelessWidget {
-  const _ColorDot({super.key, required this.color, required this.selected, required this.onTap});
-
-  final Color? color;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return InkResponse(
-      onTap: onTap,
-      radius: 22,
-      child: Container(
-        width: 30,
-        height: 30,
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: selected ? scheme.primary : scheme.outline,
-            width: selected ? 3 : 1,
-          ),
-        ),
-        child: color == null ? Icon(Icons.block, size: 16, color: scheme.outline) : null,
-      ),
     );
   }
 }

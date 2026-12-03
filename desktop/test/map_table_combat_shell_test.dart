@@ -72,7 +72,7 @@ void main() {
       expect(find.byKey(Key('table-shortcut-hint-$i')), findsOneWidget);
     }
     expect(find.text('Open or close Documents'), findsOneWidget);
-    await tester.tap(find.text('Cerrar'));
+    await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
 
     await tester.sendKeyEvent(LogicalKeyboardKey.keyT);

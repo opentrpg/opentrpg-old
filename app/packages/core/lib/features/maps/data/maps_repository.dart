@@ -12,14 +12,11 @@ import '../../../core/network/api_error.dart';
 import 'fog.dart';
 import 'models.dart';
 
-/// Map endpoints: `/campaigns/{id}/maps` and `/maps/{id}`.
 class MapsRepository {
   MapsRepository(this._client, [this._fogCache]);
 
   final ApiClient _client;
 
-  /// Last fog downloaded per map, with its ETag, to revalidate it and to show
-  /// it without network.
   final FileDiskCache? _fogCache;
 
   static const _api = '/api/v1';
@@ -29,10 +26,8 @@ class MapsRepository {
     parse: parseList(MapSummary.fromJson),
   )).data;
 
-  /// Root of everything cached for the map [id].
   static String mapPath(String id) => '$_api/maps/$id';
 
-  /// Creates a map from an image uploaded as `MapImage`.
   Future<MapDetail> create(
     String campaignId, {
     required String name,
@@ -49,7 +44,6 @@ class MapsRepository {
   Future<MapDetail> get(String id) async =>
       (await _client.getCached('$_api/maps/$id', parse: parseObject(MapDetail.fromJson))).data;
 
-  /// Only the non-null fields are sent.
   Future<MapDetail> update(String id, {String? name, ContentVisibility? visibility}) async {
     final response = await _client.dio.patch<Map<String, dynamic>>(
       '$_api/maps/$id',
@@ -62,8 +56,6 @@ class MapsRepository {
     await _client.dio.delete<void>('$_api/maps/$id');
   }
 
-  /// The fog of war of the map, or null when it has none (404). Revalidated
-  /// with `If-None-Match`; without network, the last copy downloaded.
   Future<MapFogImage?> getFog(String mapId) async {
     final path = '$_api/maps/$mapId/fog';
     final etagKey = '$path#etag';
@@ -104,13 +96,8 @@ class MapsRepository {
     return MapFogImage(bytes, etag: newTag);
   }
 
-  /// ETag of the fog at [version] (`If-Match` of [putFog]).
   static String fogETag(int version) => '"fog-$version"';
 
-  /// Replaces the fog of the map with [png] (an 8-bit grayscale mask) and
-  /// returns its new revision. With [ifMatch], the server only takes it if
-  /// the fog is still at that revision: otherwise [FogConflictException]
-  /// (412) and nothing changes. The copy kept for offline use is updated.
   Future<int> putFog(String mapId, Uint8List png, {String? ifMatch}) async {
     final path = '$_api/maps/$mapId/fog';
     final Response<Map<String, dynamic>> response;
@@ -149,7 +136,6 @@ class MapsRepository {
     return MapPin.fromJson(response.data!);
   }
 
-  /// Moves a pin: only x and y are sent.
   Future<MapPin> movePin(String mapId, String pinId, {required double x, required double y}) async {
     final response = await _client.dio.patch<Map<String, dynamic>>(
       '$_api/maps/$mapId/pins/$pinId',
@@ -171,7 +157,6 @@ class MapsRepository {
   }
 }
 
-/// The fog changed on the server since it was read (412 on `If-Match`).
 class FogConflictException implements Exception {
   const FogConflictException();
 

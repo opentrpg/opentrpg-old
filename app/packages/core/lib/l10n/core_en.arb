@@ -637,6 +637,252 @@
       }
     }
   },
+  "mapsPinIconPlace": "Place",
+  "mapsPinIconCity": "City",
+  "mapsPinIconDungeon": "Dungeon",
+  "mapsPinIconQuest": "Quest",
+  "mapsPinIconNpc": "NPC",
+  "mapsPinIconDanger": "Danger",
+  "mapsPinIconCustom": "Other",
+  "mapsPinNewTitle": "New pin",
+  "mapsPinAdded": "Pin added.",
+  "mapsPinEditTitle": "Edit pin",
+  "mapsPinUpdated": "Pin updated.",
+  "mapsPinDeleteTitle": "Delete pin",
+  "mapsPinDeleteMessage": "Are you sure you want to delete \"{title}\"?",
+  "@mapsPinDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsPinDeleteConfirm": "Delete",
+  "mapsPinDeleted": "Pin deleted.",
+  "mapsPinMissingEntry": "There is no entry \"{slug}\".",
+  "@mapsPinMissingEntry": {
+    "placeholders": {
+      "slug": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsPinSheetNoNote": "No note.",
+  "mapsPinSheetLoreLink": "View lore entry",
+  "mapsPinSheetLoreLinkTitled": "View \"{title}\"",
+  "@mapsPinSheetLoreLinkTitled": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsPinSheetOpenMap": "Open map",
+  "mapsPinSheetEdit": "Edit",
+  "mapsPinSheetDelete": "Delete",
+  "mapsPinFormTitleLabel": "Title",
+  "mapsPinFormTitleRequired": "Enter a title.",
+  "mapsPinFormNoteLabel": "Note (markdown)",
+  "mapsPinFormIcon": "Icon",
+  "mapsPinFormColor": "Color",
+  "mapsPinFormLoreLabel": "Lore entry",
+  "mapsPinFormNoLore": "None",
+  "mapsPinFormLinkedMapLabel": "Leads to map",
+  "mapsPinFormNoMap": "None",
+  "mapsPinFormVisibility": "Visibility",
+  "mapsPinFormCancel": "Cancel",
+  "mapsPinFormSave": "Save",
+  "mapsTabNewTitle": "New map",
+  "mapsTabCreated": "Map created.",
+  "mapsTabEditTitle": "Edit map",
+  "mapsTabUpdated": "Map updated.",
+  "mapsTabDeleteTitle": "Delete map",
+  "mapsTabDeleteMessage": "Are you sure you want to delete \"{name}\" and all its pins?",
+  "@mapsTabDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTabDeleteConfirm": "Delete",
+  "mapsTabDeleted": "Map deleted.",
+  "mapsTabUpload": "Upload map",
+  "mapsTabEmptyDm": "There are no maps in this campaign yet",
+  "mapsTabEmptyPlayer": "The DM has not published any maps yet",
+  "mapsTabMenuEdit": "Edit",
+  "mapsTabMenuDelete": "Delete",
+  "mapsFormNameLabel": "Name",
+  "mapsFormNameRequired": "Enter a name.",
+  "mapsFormVisibility": "Visibility",
+  "mapsFormCancel": "Cancel",
+  "mapsFormSave": "Save",
+  "mapsTableLoadError": "The maps could not be loaded",
+  "mapsTableRetry": "Retry",
+  "mapsTableTitle": "Table",
+  "mapsTableNoMaps": "There are no maps yet",
+  "mapsTableNoMapsMessage": "The table shows a campaign map and takes it to the TV or the projector. Upload one in Maps.",
+  "mapsTableGoMaps": "Go to Maps",
+  "mapsToolMove": "Move",
+  "mapsToolPin": "New point",
+  "mapsToolReveal": "Reveal",
+  "mapsToolCover": "Cover",
+  "mapsShortcutMove": "Move: drag the map or a point",
+  "mapsShortcutNewPin": "New point: click where it goes",
+  "mapsShortcutReveal": "Reveal: paint to remove the fog",
+  "mapsShortcutCover": "Cover: paint to add fog",
+  "mapsShortcutUndo": "Undo the last fog stroke",
+  "mapsShortcutBrushSmaller": "Smaller brush",
+  "mapsShortcutBrushBigger": "Bigger brush",
+  "mapsShortcutViewAsPlayers": "View as players",
+  "mapsShortcutBringToTable": "Bring what you see to the table",
+  "mapsShortcutPauseTable": "Pause the table or show it again",
+  "mapsShortcutHelp": "This sheet of shortcuts",
+  "mapsShortcutGroupTools": "Tools",
+  "mapsShortcutGroupFog": "Fog",
+  "mapsShortcutGroupTable": "The table",
+  "mapsShortcutGroupHelp": "Help",
+  "mapsShortcutsTitle": "Shortcuts",
+  "mapsShortcutsTitleWithHints": "Table tools",
+  "mapsShortcutsTypingNote": "Single-letter keys do nothing while you type in a field.",
+  "mapsShortcutsClose": "Close",
+  "mapsShortcutHelpKeys": "? or F1",
+  "mapsViewerFogConflict": "Someone else changed this map's fog: theirs was loaded.",
+  "mapsFogSaveError": "The fog could not be saved. It will be retried with the next stroke.",
+  "mapsViewerTitle": "Map",
+  "mapsViewerFullScreen": "Full screen",
+  "mapsViewerFogEnd": "Finish with the fog",
+  "mapsViewerFogStart": "Cover or reveal parts of the map",
+  "mapsViewerFog": "Fog",
+  "mapsViewerViewAsDm": "View as DM",
+  "mapsViewerViewAsPlayers": "View as players",
+  "mapsViewerAddPin": "Add pin",
+  "mapsFogBarUnsaved": "Unsaved changes",
+  "mapsFogBarSaving": "Saving…",
+  "mapsFogBarSaved": "Fog saved",
+  "mapsFogBarCover": "Cover",
+  "mapsFogBarReveal": "Reveal",
+  "mapsFogBarSmaller": "Smaller brush",
+  "mapsFogBarBigger": "Bigger brush",
+  "mapsFogBarUndo": "Undo",
+  "mapsFogBarDone": "Done",
+  "mapsTableFogConflict": "The fog changed on another device: the latest version was reloaded.",
+  "mapsTableWindowError": "The table window could not be opened or updated.",
+  "mapsTableBrought": "On the table: {name}",
+  "@mapsTableBrought": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableBringError": "The map could not be brought to the table.",
+  "mapsParentTitle": "Which map does {name} hang from?",
+  "@mapsParentTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsParentAuto": "By its points (automatic)",
+  "mapsParentTop": "At the very top",
+  "mapsParentShow": "Show to players",
+  "mapsParentHide": "Hide from players",
+  "mapsParentNowDmOnly": "Now it is DM only",
+  "mapsParentNowPlayers": "Now players see it",
+  "mapsVisibilityShowTitle": "Show «{name}» to players",
+  "@mapsVisibilityShowTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsVisibilityHideTitle": "Hide «{name}» from players",
+  "@mapsVisibilityHideTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsVisibilityShowMessage": "Players will be able to see this map and its visible points on their devices. Make sure it does not show anything they should not discover yet.",
+  "mapsVisibilityHideMessage": "Players will no longer see this map and its points on their devices. The table (TV or projector) does not change: it only shows what you bring with \"Bring to the table\".",
+  "mapsVisibilityShowConfirm": "Show",
+  "mapsVisibilityHideConfirm": "Hide",
+  "mapsVisibilityShown": "Players now see «{name}».",
+  "@mapsVisibilityShown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsVisibilityHidden": "«{name}» is now DM only.",
+  "@mapsVisibilityHidden": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableStatusOff": "The table is off.",
+  "mapsTableStatusPaused": "Paused: the table shows nothing.",
+  "mapsTableStatusWaiting": "The table is waiting: you have not brought anything yet.",
+  "mapsTableStatusLive": "Live on the table: {name}",
+  "@mapsTableStatusLive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableStatusLiveReframed": "Live on the table: {name} (the TV has a different framing; L brings yours)",
+  "@mapsTableStatusLiveReframed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableStatusOn": "On the table: {name} (not what you see)",
+  "@mapsTableStatusOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableViewAsPlayers": "View as players",
+  "mapsTableViewAsPlayersTooltip": "View as players (J)",
+  "mapsTableBringTooltip": "Bring to the table (L)",
+  "mapsTableBring": "Bring to the table",
+  "mapsTableResumeTooltip": "Resume (B)",
+  "mapsTablePauseTooltip": "Pause (B)",
+  "mapsTableResume": "Resume",
+  "mapsTablePause": "Pause",
+  "mapsTableCloseTooltip": "Close the table window",
+  "mapsTableOpenTooltip": "Open the table window on standby, showing nothing",
+  "mapsTableTurnOff": "Turn off",
+  "mapsTableTurnOn": "Turn on",
+  "mapsTableLive": "Live on the table",
+  "mapsWorkbenchShowPanel": "Show the maps panel",
+  "mapsWorkbenchHidePanel": "Hide the maps panel",
+  "mapsWorkbenchBack": "Back",
+  "mapsWorkbenchHideList": "Hide the list of maps",
+  "mapsWorkbenchShowList": "Show the list of maps",
+  "mapsWorkbenchSearch": "Search map",
+  "mapsWorkbenchNoMaps": "There are no maps yet.",
+  "mapsWorkbenchNoMatch": "No map has that name.",
+  "mapsToolsUnsaved": "Unsaved changes",
+  "mapsToolsSaving": "Saving the fog…",
+  "mapsToolsSaved": "Fog saved",
+  "mapsToolsSmallerTooltip": "Smaller brush ([)",
+  "mapsToolsBiggerTooltip": "Bigger brush (])",
+  "mapsToolsUndoTooltip": "Undo (Ctrl+Z)",
+  "mapsToolsUndo": "Undo",
+  "mapsToolsHelp": "Shortcuts (?)",
   "adminImportEntry": "Entry",
   "adminImportEntryNumber": "Entry {number}",
   "@adminImportEntryNumber": {

@@ -9,10 +9,6 @@ import '../data/fog.dart';
 import '../data/models.dart';
 import 'map_canvas.dart';
 
-/// The table (TV or projector): the [scene] the DM brought with "Llevar a la
-/// mesa", framed as the DM framed it, with the fog opaque and only the pins
-/// the players may see. Without a scene, or [paused], the waiting screen: the
-/// mark on the night of the set, so nothing of the map shows in between.
 class TableSceneView extends StatelessWidget {
   const TableSceneView({super.key, required this.scene, this.paused = false});
 
@@ -31,8 +27,7 @@ class TableSceneView extends StatelessWidget {
               child: Opacity(opacity: 0.6, child: BrandMark(size: 120)),
             )
           : LayoutBuilder(
-              builder: (context, constraints) =>
-                  _framed(constraints.biggest, scene, tokens),
+              builder: (context, constraints) => _framed(constraints.biggest, scene, tokens),
             ),
     );
   }
@@ -41,7 +36,6 @@ class TableSceneView extends StatelessWidget {
     final view = scene.view.width <= 0 || scene.view.height <= 0
         ? const Rect.fromLTWH(0, 0, 1, 1)
         : scene.view;
-    // The whole map at the size that makes the framed part fill the screen.
     final width = math.min(
       screen.width / view.width,
       screen.height * scene.aspectRatio / view.height,
@@ -71,9 +65,7 @@ class TableSceneView extends StatelessWidget {
                   ),
                 ),
                 if (fog != null)
-                  Positioned.fill(
-                    child: FogLayer(fog: MapFogImage(fog), opacity: 1),
-                  ),
+                  Positioned.fill(child: FogLayer(fog: MapFogImage(fog), opacity: 1)),
                 for (final pin in scene.pins)
                   if (pin.title.trim().isNotEmpty)
                     Positioned(

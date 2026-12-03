@@ -1,0 +1,89 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/content/content_visibility.dart';
+import '../../../core/theme/components.dart' show controlTextStyle;
+import '../../../l10n/core_l10n.dart';
+
+class MapFormData {
+  const MapFormData({required this.name, required this.visibility});
+
+  final String name;
+  final ContentVisibility visibility;
+}
+
+class MapFormDialog extends StatefulWidget {
+  const MapFormDialog({
+    super.key,
+    required this.title,
+    this.initialName = '',
+    this.initialVisibility = ContentVisibility.players,
+  });
+
+  final String title;
+  final String initialName;
+  final ContentVisibility initialVisibility;
+
+  @override
+  State<MapFormDialog> createState() => _MapFormDialogState();
+}
+
+class _MapFormDialogState extends State<MapFormDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _name = TextEditingController(text: widget.initialName);
+  late ContentVisibility _visibility = widget.initialVisibility;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+    Navigator.of(context).pop(MapFormData(name: _name.text.trim(), visibility: _visibility));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              key: const Key('map-field-name'),
+              controller: _name,
+              autofocus: true,
+              maxLength: 100,
+              decoration: InputDecoration(labelText: l10n.mapsFormNameLabel),
+              validator: (v) => (v ?? '').trim().isEmpty ? l10n.mapsFormNameRequired : null,
+              onFieldSubmitted: (_) => _submit(),
+            ),
+            DropdownButtonFormField<ContentVisibility>(
+              style: controlTextStyle(context),
+              key: const Key('map-field-visibility'),
+              initialValue: _visibility,
+              decoration: InputDecoration(labelText: l10n.mapsFormVisibility),
+              items: [
+                for (final v in ContentVisibility.values)
+                  DropdownMenuItem(value: v, child: Text(v.text(l10n))),
+              ],
+              onChanged: (v) => setState(() => _visibility = v ?? _visibility),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.mapsFormCancel)),
+        FilledButton(
+          key: const Key('map-form-submit'),
+          onPressed: _submit,
+          child: Text(l10n.mapsFormSave),
+        ),
+      ],
+    );
+  }
+}

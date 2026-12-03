@@ -6,10 +6,8 @@ import 'fog.dart';
 import 'maps_repository.dart';
 import 'models.dart';
 
-/// Errors are shown with a retry button instead of being retried silently.
 Duration? _noRetry(int retryCount, Object error) => null;
 
-/// The maps of one campaign. Mutations rethrow errors for the UI.
 class MapsController extends AsyncNotifier<List<MapSummary>> {
   MapsController(this.campaignId);
 
@@ -27,7 +25,6 @@ class MapsController extends AsyncNotifier<List<MapSummary>> {
     state = await AsyncValue.guard(() => _repository.list(campaignId));
   }
 
-  /// Creates a map from an uploaded `MapImage` file.
   Future<MapDetail> create({
     required String name,
     required String fileId,
@@ -58,8 +55,6 @@ class MapsController extends AsyncNotifier<List<MapSummary>> {
 final mapsControllerProvider = AsyncNotifierProvider.autoDispose
     .family<MapsController, List<MapSummary>, String>(MapsController.new, retry: _noRetry);
 
-/// One map with its pins. Pin writes update the state from the server's answer;
-/// [movePin] is applied at once and undone if the server rejects it.
 class MapDetailController extends AsyncNotifier<MapDetail> {
   MapDetailController(this.id);
 
@@ -81,8 +76,6 @@ class MapDetailController extends AsyncNotifier<MapDetail> {
     state = AsyncData(await _repository.get(id));
   }
 
-  /// The fog was saved from this device at [version]: the map points to it,
-  /// so the mask fetched next is the one just sent.
   void setFogVersion(int version) {
     final current = state.value;
     if (current != null) state = AsyncData(current.copyWithFogVersion(version));
@@ -118,10 +111,6 @@ class MapDetailController extends AsyncNotifier<MapDetail> {
 final mapDetailControllerProvider = AsyncNotifierProvider.autoDispose
     .family<MapDetailController, MapDetail, String>(MapDetailController.new, retry: _noRetry);
 
-/// The fog of war of a map at one revision ([MapSummary.fogVersion]; null
-/// when the server answers 404). A new revision (after `map.fog.updated`
-/// reloads the map) is a new key, so the mask is fetched again; the same one
-/// is revalidated with its ETag.
 final mapFogProvider = FutureProvider.autoDispose
     .family<MapFogImage?, ({String mapId, int version})>(
       (ref, key) => ref.read(mapsRepositoryProvider).getFog(key.mapId),

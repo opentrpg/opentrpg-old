@@ -25,12 +25,4 @@ packages/core/lib/features/items/ui/transactions_page.dart
 packages/core/lib/features/lore/ui/lore_editor_page.dart
 packages/core/lib/features/lore/ui/lore_entry_page.dart
 packages/core/lib/features/lore/ui/lore_tab.dart
-packages/core/lib/features/maps/data/models.dart
-packages/core/lib/features/maps/ui/campaign_table_page.dart
-packages/core/lib/features/maps/ui/map_pin_actions.dart
-packages/core/lib/features/maps/ui/map_viewer_page.dart
-packages/core/lib/features/maps/ui/maps_tab.dart
-packages/core/lib/features/maps/ui/pin_form_dialog.dart
-packages/core/lib/features/maps/ui/workbench/map_workbench.dart
-packages/core/lib/features/maps/ui/workbench/table_shortcuts.dart
 ../desktop/lib/projector/projector_app.dart

@@ -742,7 +742,7 @@ void main() {
         final w = sent.width, h = sent.height;
         expect(sent.at(w ~/ 4, h ~/ 2), lessThan(FogMask.hiddenThreshold));
         expect(sent.at(0, 0), FogMask.covered);
-        expect(find.text('Niebla guardada'), findsOneWidget);
+        expect(find.text('Fog saved'), findsOneWidget);
 
         await tester.tap(find.byKey(const Key('map-fog-undo')));
         await tester.pump(const Duration(seconds: 1));
@@ -829,7 +829,7 @@ void main() {
         );
         await tester.tap(find.byKey(const Key('map-pin-p1')));
         await tester.pumpAndSettle();
-        expect(find.text('Abrir mapa'), findsOneWidget);
+        expect(find.text('Open map'), findsOneWidget);
 
         await tester.tap(find.byKey(const Key('pin-open-map')));
         await tester.pumpAndSettle();

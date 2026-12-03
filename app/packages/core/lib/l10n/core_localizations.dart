@@ -1749,6 +1749,936 @@ abstract class CoreLocalizations {
   /// **'{count, plural, =1{1 trinket} other{{count} trinkets}}'**
   String contentPackCountTrinkets(int count);
 
+  /// No description provided for @mapsPinIconPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get mapsPinIconPlace;
+
+  /// No description provided for @mapsPinIconCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get mapsPinIconCity;
+
+  /// No description provided for @mapsPinIconDungeon.
+  ///
+  /// In en, this message translates to:
+  /// **'Dungeon'**
+  String get mapsPinIconDungeon;
+
+  /// No description provided for @mapsPinIconQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest'**
+  String get mapsPinIconQuest;
+
+  /// No description provided for @mapsPinIconNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'NPC'**
+  String get mapsPinIconNpc;
+
+  /// No description provided for @mapsPinIconDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger'**
+  String get mapsPinIconDanger;
+
+  /// No description provided for @mapsPinIconCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get mapsPinIconCustom;
+
+  /// No description provided for @mapsPinNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New pin'**
+  String get mapsPinNewTitle;
+
+  /// No description provided for @mapsPinAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin added.'**
+  String get mapsPinAdded;
+
+  /// No description provided for @mapsPinEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit pin'**
+  String get mapsPinEditTitle;
+
+  /// No description provided for @mapsPinUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin updated.'**
+  String get mapsPinUpdated;
+
+  /// No description provided for @mapsPinDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete pin'**
+  String get mapsPinDeleteTitle;
+
+  /// No description provided for @mapsPinDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{title}\"?'**
+  String mapsPinDeleteMessage(String title);
+
+  /// No description provided for @mapsPinDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get mapsPinDeleteConfirm;
+
+  /// No description provided for @mapsPinDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin deleted.'**
+  String get mapsPinDeleted;
+
+  /// No description provided for @mapsPinMissingEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no entry \"{slug}\".'**
+  String mapsPinMissingEntry(String slug);
+
+  /// No description provided for @mapsPinSheetNoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No note.'**
+  String get mapsPinSheetNoNote;
+
+  /// No description provided for @mapsPinSheetLoreLink.
+  ///
+  /// In en, this message translates to:
+  /// **'View lore entry'**
+  String get mapsPinSheetLoreLink;
+
+  /// No description provided for @mapsPinSheetLoreLinkTitled.
+  ///
+  /// In en, this message translates to:
+  /// **'View \"{title}\"'**
+  String mapsPinSheetLoreLinkTitled(String title);
+
+  /// No description provided for @mapsPinSheetOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open map'**
+  String get mapsPinSheetOpenMap;
+
+  /// No description provided for @mapsPinSheetEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get mapsPinSheetEdit;
+
+  /// No description provided for @mapsPinSheetDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get mapsPinSheetDelete;
+
+  /// No description provided for @mapsPinFormTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get mapsPinFormTitleLabel;
+
+  /// No description provided for @mapsPinFormTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title.'**
+  String get mapsPinFormTitleRequired;
+
+  /// No description provided for @mapsPinFormNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (markdown)'**
+  String get mapsPinFormNoteLabel;
+
+  /// No description provided for @mapsPinFormIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get mapsPinFormIcon;
+
+  /// No description provided for @mapsPinFormColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get mapsPinFormColor;
+
+  /// No description provided for @mapsPinFormLoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lore entry'**
+  String get mapsPinFormLoreLabel;
+
+  /// No description provided for @mapsPinFormNoLore.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get mapsPinFormNoLore;
+
+  /// No description provided for @mapsPinFormLinkedMapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads to map'**
+  String get mapsPinFormLinkedMapLabel;
+
+  /// No description provided for @mapsPinFormNoMap.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get mapsPinFormNoMap;
+
+  /// No description provided for @mapsPinFormVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Visibility'**
+  String get mapsPinFormVisibility;
+
+  /// No description provided for @mapsPinFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get mapsPinFormCancel;
+
+  /// No description provided for @mapsPinFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get mapsPinFormSave;
+
+  /// No description provided for @mapsTabNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New map'**
+  String get mapsTabNewTitle;
+
+  /// No description provided for @mapsTabCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Map created.'**
+  String get mapsTabCreated;
+
+  /// No description provided for @mapsTabEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit map'**
+  String get mapsTabEditTitle;
+
+  /// No description provided for @mapsTabUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Map updated.'**
+  String get mapsTabUpdated;
+
+  /// No description provided for @mapsTabDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete map'**
+  String get mapsTabDeleteTitle;
+
+  /// No description provided for @mapsTabDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\" and all its pins?'**
+  String mapsTabDeleteMessage(String name);
+
+  /// No description provided for @mapsTabDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get mapsTabDeleteConfirm;
+
+  /// No description provided for @mapsTabDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Map deleted.'**
+  String get mapsTabDeleted;
+
+  /// No description provided for @mapsTabUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload map'**
+  String get mapsTabUpload;
+
+  /// No description provided for @mapsTabEmptyDm.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no maps in this campaign yet'**
+  String get mapsTabEmptyDm;
+
+  /// No description provided for @mapsTabEmptyPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM has not published any maps yet'**
+  String get mapsTabEmptyPlayer;
+
+  /// No description provided for @mapsTabMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get mapsTabMenuEdit;
+
+  /// No description provided for @mapsTabMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get mapsTabMenuDelete;
+
+  /// No description provided for @mapsFormNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get mapsFormNameLabel;
+
+  /// No description provided for @mapsFormNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get mapsFormNameRequired;
+
+  /// No description provided for @mapsFormVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Visibility'**
+  String get mapsFormVisibility;
+
+  /// No description provided for @mapsFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get mapsFormCancel;
+
+  /// No description provided for @mapsFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get mapsFormSave;
+
+  /// No description provided for @mapsTableLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The maps could not be loaded'**
+  String get mapsTableLoadError;
+
+  /// No description provided for @mapsTableRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get mapsTableRetry;
+
+  /// No description provided for @mapsTableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get mapsTableTitle;
+
+  /// No description provided for @mapsTableNoMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no maps yet'**
+  String get mapsTableNoMaps;
+
+  /// No description provided for @mapsTableNoMapsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The table shows a campaign map and takes it to the TV or the projector. Upload one in Maps.'**
+  String get mapsTableNoMapsMessage;
+
+  /// No description provided for @mapsTableGoMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Maps'**
+  String get mapsTableGoMaps;
+
+  /// No description provided for @mapsToolMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get mapsToolMove;
+
+  /// No description provided for @mapsToolPin.
+  ///
+  /// In en, this message translates to:
+  /// **'New point'**
+  String get mapsToolPin;
+
+  /// No description provided for @mapsToolReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal'**
+  String get mapsToolReveal;
+
+  /// No description provided for @mapsToolCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get mapsToolCover;
+
+  /// No description provided for @mapsShortcutMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move: drag the map or a point'**
+  String get mapsShortcutMove;
+
+  /// No description provided for @mapsShortcutNewPin.
+  ///
+  /// In en, this message translates to:
+  /// **'New point: click where it goes'**
+  String get mapsShortcutNewPin;
+
+  /// No description provided for @mapsShortcutReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal: paint to remove the fog'**
+  String get mapsShortcutReveal;
+
+  /// No description provided for @mapsShortcutCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover: paint to add fog'**
+  String get mapsShortcutCover;
+
+  /// No description provided for @mapsShortcutUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the last fog stroke'**
+  String get mapsShortcutUndo;
+
+  /// No description provided for @mapsShortcutBrushSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller brush'**
+  String get mapsShortcutBrushSmaller;
+
+  /// No description provided for @mapsShortcutBrushBigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger brush'**
+  String get mapsShortcutBrushBigger;
+
+  /// No description provided for @mapsShortcutViewAsPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'View as players'**
+  String get mapsShortcutViewAsPlayers;
+
+  /// No description provided for @mapsShortcutBringToTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring what you see to the table'**
+  String get mapsShortcutBringToTable;
+
+  /// No description provided for @mapsShortcutPauseTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause the table or show it again'**
+  String get mapsShortcutPauseTable;
+
+  /// No description provided for @mapsShortcutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This sheet of shortcuts'**
+  String get mapsShortcutHelp;
+
+  /// No description provided for @mapsShortcutGroupTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get mapsShortcutGroupTools;
+
+  /// No description provided for @mapsShortcutGroupFog.
+  ///
+  /// In en, this message translates to:
+  /// **'Fog'**
+  String get mapsShortcutGroupFog;
+
+  /// No description provided for @mapsShortcutGroupTable.
+  ///
+  /// In en, this message translates to:
+  /// **'The table'**
+  String get mapsShortcutGroupTable;
+
+  /// No description provided for @mapsShortcutGroupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get mapsShortcutGroupHelp;
+
+  /// No description provided for @mapsShortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get mapsShortcutsTitle;
+
+  /// No description provided for @mapsShortcutsTitleWithHints.
+  ///
+  /// In en, this message translates to:
+  /// **'Table tools'**
+  String get mapsShortcutsTitleWithHints;
+
+  /// No description provided for @mapsShortcutsTypingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Single-letter keys do nothing while you type in a field.'**
+  String get mapsShortcutsTypingNote;
+
+  /// No description provided for @mapsShortcutsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get mapsShortcutsClose;
+
+  /// No description provided for @mapsShortcutHelpKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'? or F1'**
+  String get mapsShortcutHelpKeys;
+
+  /// No description provided for @mapsViewerFogConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else changed this map\'s fog: theirs was loaded.'**
+  String get mapsViewerFogConflict;
+
+  /// No description provided for @mapsFogSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The fog could not be saved. It will be retried with the next stroke.'**
+  String get mapsFogSaveError;
+
+  /// No description provided for @mapsViewerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapsViewerTitle;
+
+  /// No description provided for @mapsViewerFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get mapsViewerFullScreen;
+
+  /// No description provided for @mapsViewerFogEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish with the fog'**
+  String get mapsViewerFogEnd;
+
+  /// No description provided for @mapsViewerFogStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover or reveal parts of the map'**
+  String get mapsViewerFogStart;
+
+  /// No description provided for @mapsViewerFog.
+  ///
+  /// In en, this message translates to:
+  /// **'Fog'**
+  String get mapsViewerFog;
+
+  /// No description provided for @mapsViewerViewAsDm.
+  ///
+  /// In en, this message translates to:
+  /// **'View as DM'**
+  String get mapsViewerViewAsDm;
+
+  /// No description provided for @mapsViewerViewAsPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'View as players'**
+  String get mapsViewerViewAsPlayers;
+
+  /// No description provided for @mapsViewerAddPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Add pin'**
+  String get mapsViewerAddPin;
+
+  /// No description provided for @mapsFogBarUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get mapsFogBarUnsaved;
+
+  /// No description provided for @mapsFogBarSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get mapsFogBarSaving;
+
+  /// No description provided for @mapsFogBarSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Fog saved'**
+  String get mapsFogBarSaved;
+
+  /// No description provided for @mapsFogBarCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get mapsFogBarCover;
+
+  /// No description provided for @mapsFogBarReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal'**
+  String get mapsFogBarReveal;
+
+  /// No description provided for @mapsFogBarSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller brush'**
+  String get mapsFogBarSmaller;
+
+  /// No description provided for @mapsFogBarBigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger brush'**
+  String get mapsFogBarBigger;
+
+  /// No description provided for @mapsFogBarUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get mapsFogBarUndo;
+
+  /// No description provided for @mapsFogBarDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get mapsFogBarDone;
+
+  /// No description provided for @mapsTableFogConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The fog changed on another device: the latest version was reloaded.'**
+  String get mapsTableFogConflict;
+
+  /// No description provided for @mapsTableWindowError.
+  ///
+  /// In en, this message translates to:
+  /// **'The table window could not be opened or updated.'**
+  String get mapsTableWindowError;
+
+  /// No description provided for @mapsTableBrought.
+  ///
+  /// In en, this message translates to:
+  /// **'On the table: {name}'**
+  String mapsTableBrought(String name);
+
+  /// No description provided for @mapsTableBringError.
+  ///
+  /// In en, this message translates to:
+  /// **'The map could not be brought to the table.'**
+  String get mapsTableBringError;
+
+  /// No description provided for @mapsParentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which map does {name} hang from?'**
+  String mapsParentTitle(String name);
+
+  /// No description provided for @mapsParentAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'By its points (automatic)'**
+  String get mapsParentAuto;
+
+  /// No description provided for @mapsParentTop.
+  ///
+  /// In en, this message translates to:
+  /// **'At the very top'**
+  String get mapsParentTop;
+
+  /// No description provided for @mapsParentShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show to players'**
+  String get mapsParentShow;
+
+  /// No description provided for @mapsParentHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide from players'**
+  String get mapsParentHide;
+
+  /// No description provided for @mapsParentNowDmOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Now it is DM only'**
+  String get mapsParentNowDmOnly;
+
+  /// No description provided for @mapsParentNowPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Now players see it'**
+  String get mapsParentNowPlayers;
+
+  /// No description provided for @mapsVisibilityShowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show «{name}» to players'**
+  String mapsVisibilityShowTitle(String name);
+
+  /// No description provided for @mapsVisibilityHideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide «{name}» from players'**
+  String mapsVisibilityHideTitle(String name);
+
+  /// No description provided for @mapsVisibilityShowMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Players will be able to see this map and its visible points on their devices. Make sure it does not show anything they should not discover yet.'**
+  String get mapsVisibilityShowMessage;
+
+  /// No description provided for @mapsVisibilityHideMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Players will no longer see this map and its points on their devices. The table (TV or projector) does not change: it only shows what you bring with \"Bring to the table\".'**
+  String get mapsVisibilityHideMessage;
+
+  /// No description provided for @mapsVisibilityShowConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get mapsVisibilityShowConfirm;
+
+  /// No description provided for @mapsVisibilityHideConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get mapsVisibilityHideConfirm;
+
+  /// No description provided for @mapsVisibilityShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Players now see «{name}».'**
+  String mapsVisibilityShown(String name);
+
+  /// No description provided for @mapsVisibilityHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'«{name}» is now DM only.'**
+  String mapsVisibilityHidden(String name);
+
+  /// No description provided for @mapsTableStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The table is off.'**
+  String get mapsTableStatusOff;
+
+  /// No description provided for @mapsTableStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: the table shows nothing.'**
+  String get mapsTableStatusPaused;
+
+  /// No description provided for @mapsTableStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The table is waiting: you have not brought anything yet.'**
+  String get mapsTableStatusWaiting;
+
+  /// No description provided for @mapsTableStatusLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live on the table: {name}'**
+  String mapsTableStatusLive(String name);
+
+  /// No description provided for @mapsTableStatusLiveReframed.
+  ///
+  /// In en, this message translates to:
+  /// **'Live on the table: {name} (the TV has a different framing; L brings yours)'**
+  String mapsTableStatusLiveReframed(String name);
+
+  /// No description provided for @mapsTableStatusOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On the table: {name} (not what you see)'**
+  String mapsTableStatusOn(String name);
+
+  /// No description provided for @mapsTableViewAsPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'View as players'**
+  String get mapsTableViewAsPlayers;
+
+  /// No description provided for @mapsTableViewAsPlayersTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'View as players (J)'**
+  String get mapsTableViewAsPlayersTooltip;
+
+  /// No description provided for @mapsTableBringTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring to the table (L)'**
+  String get mapsTableBringTooltip;
+
+  /// No description provided for @mapsTableBring.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring to the table'**
+  String get mapsTableBring;
+
+  /// No description provided for @mapsTableResumeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume (B)'**
+  String get mapsTableResumeTooltip;
+
+  /// No description provided for @mapsTablePauseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause (B)'**
+  String get mapsTablePauseTooltip;
+
+  /// No description provided for @mapsTableResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get mapsTableResume;
+
+  /// No description provided for @mapsTablePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get mapsTablePause;
+
+  /// No description provided for @mapsTableCloseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the table window'**
+  String get mapsTableCloseTooltip;
+
+  /// No description provided for @mapsTableOpenTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the table window on standby, showing nothing'**
+  String get mapsTableOpenTooltip;
+
+  /// No description provided for @mapsTableTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get mapsTableTurnOff;
+
+  /// No description provided for @mapsTableTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get mapsTableTurnOn;
+
+  /// No description provided for @mapsTableLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live on the table'**
+  String get mapsTableLive;
+
+  /// No description provided for @mapsWorkbenchShowPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the maps panel'**
+  String get mapsWorkbenchShowPanel;
+
+  /// No description provided for @mapsWorkbenchHidePanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the maps panel'**
+  String get mapsWorkbenchHidePanel;
+
+  /// No description provided for @mapsWorkbenchBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get mapsWorkbenchBack;
+
+  /// No description provided for @mapsWorkbenchHideList.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the list of maps'**
+  String get mapsWorkbenchHideList;
+
+  /// No description provided for @mapsWorkbenchShowList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the list of maps'**
+  String get mapsWorkbenchShowList;
+
+  /// No description provided for @mapsWorkbenchSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search map'**
+  String get mapsWorkbenchSearch;
+
+  /// No description provided for @mapsWorkbenchNoMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no maps yet.'**
+  String get mapsWorkbenchNoMaps;
+
+  /// No description provided for @mapsWorkbenchNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No map has that name.'**
+  String get mapsWorkbenchNoMatch;
+
+  /// No description provided for @mapsToolsUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get mapsToolsUnsaved;
+
+  /// No description provided for @mapsToolsSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the fog…'**
+  String get mapsToolsSaving;
+
+  /// No description provided for @mapsToolsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Fog saved'**
+  String get mapsToolsSaved;
+
+  /// No description provided for @mapsToolsSmallerTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller brush ([)'**
+  String get mapsToolsSmallerTooltip;
+
+  /// No description provided for @mapsToolsBiggerTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger brush (])'**
+  String get mapsToolsBiggerTooltip;
+
+  /// No description provided for @mapsToolsUndoTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo (Ctrl+Z)'**
+  String get mapsToolsUndoTooltip;
+
+  /// No description provided for @mapsToolsUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get mapsToolsUndo;
+
+  /// No description provided for @mapsToolsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts (?)'**
+  String get mapsToolsHelp;
+
   /// No description provided for @adminImportEntry.
   ///
   /// In en, this message translates to:

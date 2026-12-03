@@ -1060,6 +1060,502 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
+  String get mapsPinIconPlace => 'Place';
+
+  @override
+  String get mapsPinIconCity => 'City';
+
+  @override
+  String get mapsPinIconDungeon => 'Dungeon';
+
+  @override
+  String get mapsPinIconQuest => 'Quest';
+
+  @override
+  String get mapsPinIconNpc => 'NPC';
+
+  @override
+  String get mapsPinIconDanger => 'Danger';
+
+  @override
+  String get mapsPinIconCustom => 'Other';
+
+  @override
+  String get mapsPinNewTitle => 'New pin';
+
+  @override
+  String get mapsPinAdded => 'Pin added.';
+
+  @override
+  String get mapsPinEditTitle => 'Edit pin';
+
+  @override
+  String get mapsPinUpdated => 'Pin updated.';
+
+  @override
+  String get mapsPinDeleteTitle => 'Delete pin';
+
+  @override
+  String mapsPinDeleteMessage(String title) {
+    return 'Are you sure you want to delete \"$title\"?';
+  }
+
+  @override
+  String get mapsPinDeleteConfirm => 'Delete';
+
+  @override
+  String get mapsPinDeleted => 'Pin deleted.';
+
+  @override
+  String mapsPinMissingEntry(String slug) {
+    return 'There is no entry \"$slug\".';
+  }
+
+  @override
+  String get mapsPinSheetNoNote => 'No note.';
+
+  @override
+  String get mapsPinSheetLoreLink => 'View lore entry';
+
+  @override
+  String mapsPinSheetLoreLinkTitled(String title) {
+    return 'View \"$title\"';
+  }
+
+  @override
+  String get mapsPinSheetOpenMap => 'Open map';
+
+  @override
+  String get mapsPinSheetEdit => 'Edit';
+
+  @override
+  String get mapsPinSheetDelete => 'Delete';
+
+  @override
+  String get mapsPinFormTitleLabel => 'Title';
+
+  @override
+  String get mapsPinFormTitleRequired => 'Enter a title.';
+
+  @override
+  String get mapsPinFormNoteLabel => 'Note (markdown)';
+
+  @override
+  String get mapsPinFormIcon => 'Icon';
+
+  @override
+  String get mapsPinFormColor => 'Color';
+
+  @override
+  String get mapsPinFormLoreLabel => 'Lore entry';
+
+  @override
+  String get mapsPinFormNoLore => 'None';
+
+  @override
+  String get mapsPinFormLinkedMapLabel => 'Leads to map';
+
+  @override
+  String get mapsPinFormNoMap => 'None';
+
+  @override
+  String get mapsPinFormVisibility => 'Visibility';
+
+  @override
+  String get mapsPinFormCancel => 'Cancel';
+
+  @override
+  String get mapsPinFormSave => 'Save';
+
+  @override
+  String get mapsTabNewTitle => 'New map';
+
+  @override
+  String get mapsTabCreated => 'Map created.';
+
+  @override
+  String get mapsTabEditTitle => 'Edit map';
+
+  @override
+  String get mapsTabUpdated => 'Map updated.';
+
+  @override
+  String get mapsTabDeleteTitle => 'Delete map';
+
+  @override
+  String mapsTabDeleteMessage(String name) {
+    return 'Are you sure you want to delete \"$name\" and all its pins?';
+  }
+
+  @override
+  String get mapsTabDeleteConfirm => 'Delete';
+
+  @override
+  String get mapsTabDeleted => 'Map deleted.';
+
+  @override
+  String get mapsTabUpload => 'Upload map';
+
+  @override
+  String get mapsTabEmptyDm => 'There are no maps in this campaign yet';
+
+  @override
+  String get mapsTabEmptyPlayer => 'The DM has not published any maps yet';
+
+  @override
+  String get mapsTabMenuEdit => 'Edit';
+
+  @override
+  String get mapsTabMenuDelete => 'Delete';
+
+  @override
+  String get mapsFormNameLabel => 'Name';
+
+  @override
+  String get mapsFormNameRequired => 'Enter a name.';
+
+  @override
+  String get mapsFormVisibility => 'Visibility';
+
+  @override
+  String get mapsFormCancel => 'Cancel';
+
+  @override
+  String get mapsFormSave => 'Save';
+
+  @override
+  String get mapsTableLoadError => 'The maps could not be loaded';
+
+  @override
+  String get mapsTableRetry => 'Retry';
+
+  @override
+  String get mapsTableTitle => 'Table';
+
+  @override
+  String get mapsTableNoMaps => 'There are no maps yet';
+
+  @override
+  String get mapsTableNoMapsMessage =>
+      'The table shows a campaign map and takes it to the TV or the projector. Upload one in Maps.';
+
+  @override
+  String get mapsTableGoMaps => 'Go to Maps';
+
+  @override
+  String get mapsToolMove => 'Move';
+
+  @override
+  String get mapsToolPin => 'New point';
+
+  @override
+  String get mapsToolReveal => 'Reveal';
+
+  @override
+  String get mapsToolCover => 'Cover';
+
+  @override
+  String get mapsShortcutMove => 'Move: drag the map or a point';
+
+  @override
+  String get mapsShortcutNewPin => 'New point: click where it goes';
+
+  @override
+  String get mapsShortcutReveal => 'Reveal: paint to remove the fog';
+
+  @override
+  String get mapsShortcutCover => 'Cover: paint to add fog';
+
+  @override
+  String get mapsShortcutUndo => 'Undo the last fog stroke';
+
+  @override
+  String get mapsShortcutBrushSmaller => 'Smaller brush';
+
+  @override
+  String get mapsShortcutBrushBigger => 'Bigger brush';
+
+  @override
+  String get mapsShortcutViewAsPlayers => 'View as players';
+
+  @override
+  String get mapsShortcutBringToTable => 'Bring what you see to the table';
+
+  @override
+  String get mapsShortcutPauseTable => 'Pause the table or show it again';
+
+  @override
+  String get mapsShortcutHelp => 'This sheet of shortcuts';
+
+  @override
+  String get mapsShortcutGroupTools => 'Tools';
+
+  @override
+  String get mapsShortcutGroupFog => 'Fog';
+
+  @override
+  String get mapsShortcutGroupTable => 'The table';
+
+  @override
+  String get mapsShortcutGroupHelp => 'Help';
+
+  @override
+  String get mapsShortcutsTitle => 'Shortcuts';
+
+  @override
+  String get mapsShortcutsTitleWithHints => 'Table tools';
+
+  @override
+  String get mapsShortcutsTypingNote => 'Single-letter keys do nothing while you type in a field.';
+
+  @override
+  String get mapsShortcutsClose => 'Close';
+
+  @override
+  String get mapsShortcutHelpKeys => '? or F1';
+
+  @override
+  String get mapsViewerFogConflict => 'Someone else changed this map\'s fog: theirs was loaded.';
+
+  @override
+  String get mapsFogSaveError =>
+      'The fog could not be saved. It will be retried with the next stroke.';
+
+  @override
+  String get mapsViewerTitle => 'Map';
+
+  @override
+  String get mapsViewerFullScreen => 'Full screen';
+
+  @override
+  String get mapsViewerFogEnd => 'Finish with the fog';
+
+  @override
+  String get mapsViewerFogStart => 'Cover or reveal parts of the map';
+
+  @override
+  String get mapsViewerFog => 'Fog';
+
+  @override
+  String get mapsViewerViewAsDm => 'View as DM';
+
+  @override
+  String get mapsViewerViewAsPlayers => 'View as players';
+
+  @override
+  String get mapsViewerAddPin => 'Add pin';
+
+  @override
+  String get mapsFogBarUnsaved => 'Unsaved changes';
+
+  @override
+  String get mapsFogBarSaving => 'Saving…';
+
+  @override
+  String get mapsFogBarSaved => 'Fog saved';
+
+  @override
+  String get mapsFogBarCover => 'Cover';
+
+  @override
+  String get mapsFogBarReveal => 'Reveal';
+
+  @override
+  String get mapsFogBarSmaller => 'Smaller brush';
+
+  @override
+  String get mapsFogBarBigger => 'Bigger brush';
+
+  @override
+  String get mapsFogBarUndo => 'Undo';
+
+  @override
+  String get mapsFogBarDone => 'Done';
+
+  @override
+  String get mapsTableFogConflict =>
+      'The fog changed on another device: the latest version was reloaded.';
+
+  @override
+  String get mapsTableWindowError => 'The table window could not be opened or updated.';
+
+  @override
+  String mapsTableBrought(String name) {
+    return 'On the table: $name';
+  }
+
+  @override
+  String get mapsTableBringError => 'The map could not be brought to the table.';
+
+  @override
+  String mapsParentTitle(String name) {
+    return 'Which map does $name hang from?';
+  }
+
+  @override
+  String get mapsParentAuto => 'By its points (automatic)';
+
+  @override
+  String get mapsParentTop => 'At the very top';
+
+  @override
+  String get mapsParentShow => 'Show to players';
+
+  @override
+  String get mapsParentHide => 'Hide from players';
+
+  @override
+  String get mapsParentNowDmOnly => 'Now it is DM only';
+
+  @override
+  String get mapsParentNowPlayers => 'Now players see it';
+
+  @override
+  String mapsVisibilityShowTitle(String name) {
+    return 'Show «$name» to players';
+  }
+
+  @override
+  String mapsVisibilityHideTitle(String name) {
+    return 'Hide «$name» from players';
+  }
+
+  @override
+  String get mapsVisibilityShowMessage =>
+      'Players will be able to see this map and its visible points on their devices. Make sure it does not show anything they should not discover yet.';
+
+  @override
+  String get mapsVisibilityHideMessage =>
+      'Players will no longer see this map and its points on their devices. The table (TV or projector) does not change: it only shows what you bring with \"Bring to the table\".';
+
+  @override
+  String get mapsVisibilityShowConfirm => 'Show';
+
+  @override
+  String get mapsVisibilityHideConfirm => 'Hide';
+
+  @override
+  String mapsVisibilityShown(String name) {
+    return 'Players now see «$name».';
+  }
+
+  @override
+  String mapsVisibilityHidden(String name) {
+    return '«$name» is now DM only.';
+  }
+
+  @override
+  String get mapsTableStatusOff => 'The table is off.';
+
+  @override
+  String get mapsTableStatusPaused => 'Paused: the table shows nothing.';
+
+  @override
+  String get mapsTableStatusWaiting => 'The table is waiting: you have not brought anything yet.';
+
+  @override
+  String mapsTableStatusLive(String name) {
+    return 'Live on the table: $name';
+  }
+
+  @override
+  String mapsTableStatusLiveReframed(String name) {
+    return 'Live on the table: $name (the TV has a different framing; L brings yours)';
+  }
+
+  @override
+  String mapsTableStatusOn(String name) {
+    return 'On the table: $name (not what you see)';
+  }
+
+  @override
+  String get mapsTableViewAsPlayers => 'View as players';
+
+  @override
+  String get mapsTableViewAsPlayersTooltip => 'View as players (J)';
+
+  @override
+  String get mapsTableBringTooltip => 'Bring to the table (L)';
+
+  @override
+  String get mapsTableBring => 'Bring to the table';
+
+  @override
+  String get mapsTableResumeTooltip => 'Resume (B)';
+
+  @override
+  String get mapsTablePauseTooltip => 'Pause (B)';
+
+  @override
+  String get mapsTableResume => 'Resume';
+
+  @override
+  String get mapsTablePause => 'Pause';
+
+  @override
+  String get mapsTableCloseTooltip => 'Close the table window';
+
+  @override
+  String get mapsTableOpenTooltip => 'Open the table window on standby, showing nothing';
+
+  @override
+  String get mapsTableTurnOff => 'Turn off';
+
+  @override
+  String get mapsTableTurnOn => 'Turn on';
+
+  @override
+  String get mapsTableLive => 'Live on the table';
+
+  @override
+  String get mapsWorkbenchShowPanel => 'Show the maps panel';
+
+  @override
+  String get mapsWorkbenchHidePanel => 'Hide the maps panel';
+
+  @override
+  String get mapsWorkbenchBack => 'Back';
+
+  @override
+  String get mapsWorkbenchHideList => 'Hide the list of maps';
+
+  @override
+  String get mapsWorkbenchShowList => 'Show the list of maps';
+
+  @override
+  String get mapsWorkbenchSearch => 'Search map';
+
+  @override
+  String get mapsWorkbenchNoMaps => 'There are no maps yet.';
+
+  @override
+  String get mapsWorkbenchNoMatch => 'No map has that name.';
+
+  @override
+  String get mapsToolsUnsaved => 'Unsaved changes';
+
+  @override
+  String get mapsToolsSaving => 'Saving the fog…';
+
+  @override
+  String get mapsToolsSaved => 'Fog saved';
+
+  @override
+  String get mapsToolsSmallerTooltip => 'Smaller brush ([)';
+
+  @override
+  String get mapsToolsBiggerTooltip => 'Bigger brush (])';
+
+  @override
+  String get mapsToolsUndoTooltip => 'Undo (Ctrl+Z)';
+
+  @override
+  String get mapsToolsUndo => 'Undo';
+
+  @override
+  String get mapsToolsHelp => 'Shortcuts (?)';
+
+  @override
   String get adminImportEntry => 'Entry';
 
   @override

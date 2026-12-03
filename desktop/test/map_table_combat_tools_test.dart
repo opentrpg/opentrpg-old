@@ -130,10 +130,10 @@ void main() {
 
     await tester.tap(find.byKey(const Key('tool-rail-help')));
     await tester.pumpAndSettle();
-    expect(find.text('Herramientas de la mesa'), findsOneWidget);
+    expect(find.text('Table tools'), findsOneWidget);
     expect(find.text('Open or close Quick NPC'), findsOneWidget);
     expect(find.byKey(const Key('table-shortcut-reveal')), findsOneWidget);
-    await tester.tap(find.text('Cerrar'));
+    await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('tool-rail-help-highlight')), findsNothing);
   });

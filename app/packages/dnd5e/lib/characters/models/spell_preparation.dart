@@ -113,6 +113,7 @@ class InvalidChoice {
     this.classIndex,
     this.key = '',
     this.level = 1,
+    this.kind = '',
     this.setId = '',
     required this.item,
     this.reason = '',
@@ -123,6 +124,7 @@ class InvalidChoice {
     classIndex: jsonStrOrNull(json['classIndex']),
     key: jsonStr(json['key']),
     level: jsonInt(json['level']) ?? 1,
+    kind: jsonStr(json['kind']),
     setId: jsonStr(json['setId']),
     item: ChoiceItem.fromJson(jsonMap(json['item']) ?? const {}),
     reason: jsonStr(json['reason']),
@@ -132,15 +134,19 @@ class InvalidChoice {
   static const contentRemovedCode = 'content-removed';
   static const contentChangedCode = 'content-changed';
   static const linkedChoiceChangedCode = 'linked-choice-changed';
+  static const contentKind = 'content';
   final String replaceKey;
   final String? classIndex;
   final String key;
   final int level;
+  final String kind;
   final String setId;
   final ChoiceItem item;
   final String reason;
   final String code;
   bool get packDisabled => code == packDisabledCode;
+  bool get isContentNotice => kind == contentKind;
+  bool get contentRemoved => code == contentRemovedCode;
   bool get linkedChanged => code == linkedChoiceChangedCode;
   bool get contentUpdated => code == contentRemovedCode || code == contentChangedCode;
   String displayReasonOf(Dnd5eLocalizations l) => reason.isNotEmpty

@@ -11752,6 +11752,90 @@ abstract class Dnd5eLocalizations {
   /// **'There are choices whose linked choice changed'**
   String get sheetInvalidNoticeLinked;
 
+  /// No description provided for @sheetContentNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A content pack update changed content this character uses'**
+  String get sheetContentNoticeTitle;
+
+  /// No description provided for @sheetContentNoticeGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get sheetContentNoticeGotIt;
+
+  /// No description provided for @sheetContentNoticeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get sheetContentNoticeClass;
+
+  /// No description provided for @sheetContentNoticeSubclass.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclass'**
+  String get sheetContentNoticeSubclass;
+
+  /// No description provided for @sheetContentNoticeRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race'**
+  String get sheetContentNoticeRace;
+
+  /// No description provided for @sheetContentNoticeSubrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Subrace'**
+  String get sheetContentNoticeSubrace;
+
+  /// No description provided for @sheetContentNoticeBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get sheetContentNoticeBackground;
+
+  /// No description provided for @sheetContentNoticeSpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell'**
+  String get sheetContentNoticeSpell;
+
+  /// No description provided for @sheetContentNoticeCreature.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion or form'**
+  String get sheetContentNoticeCreature;
+
+  /// No description provided for @sheetContentNoticeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get sheetContentNoticeItem;
+
+  /// No description provided for @sheetContentNoticeFixSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM changes it in the sheet editor.'**
+  String get sheetContentNoticeFixSheet;
+
+  /// No description provided for @sheetContentNoticeFixSpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove or replace it in the spell list.'**
+  String get sheetContentNoticeFixSpell;
+
+  /// No description provided for @sheetContentNoticeFixCreature.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the companion or the form.'**
+  String get sheetContentNoticeFixCreature;
+
+  /// No description provided for @sheetContentNoticeFixItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove it from the inventory.'**
+  String get sheetContentNoticeFixItem;
+
   /// No description provided for @linkedChoiceSame.
   ///
   /// In en, this message translates to:

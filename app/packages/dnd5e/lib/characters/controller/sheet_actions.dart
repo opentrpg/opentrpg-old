@@ -122,4 +122,7 @@ mixin SheetActions on CharacterControllerBase {
 
   Future<void> replaceInvalidChoices(List<LevelUpChoiceAnswer> answers) async =>
       core.apply(await repository.replaceInvalidChoices(id, answers));
+
+  Future<void> acknowledgeContentNotice(String type, String index) async =>
+      core.apply(await repository.acknowledgeContentNotice(id, type, index));
 }

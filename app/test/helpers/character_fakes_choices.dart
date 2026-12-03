@@ -119,4 +119,18 @@ mixin FakeChoicePlanOps on FakeCharactersBase {
     invalidPlans.remove(id);
     return get(id);
   }
+
+  final List<(String, String)> acknowledgedNotices = [];
+
+  @override
+  Future<CharacterDetail> acknowledgeContentNotice(String id, String type, String index) async {
+    failIfConfigured();
+    acknowledgedNotices.add((type, index));
+    final json = characterJson(id);
+    json['invalidChoices'] = [
+      for (final i in json['invalidChoices'] as List? ?? const [])
+        if (!(i['setId'] == type && (i['item'] as Map)['index'] == index)) i,
+    ];
+    return get(id);
+  }
 }

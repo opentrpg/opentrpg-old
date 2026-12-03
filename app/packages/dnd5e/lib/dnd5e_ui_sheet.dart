@@ -70,7 +70,9 @@ mixin Dnd5eSheetUi on GameSystemUi {
   @override
   String? pendingActionRoute(CharacterDetail character) {
     if (character.pendingLevelUpTo != null) return Dnd5eRoutes.levelUp(character.id);
-    if (character.invalidChoices.isNotEmpty) return Dnd5eRoutes.invalidChoices(character.id);
+    if (character.invalidChoices.any((i) => !i.isContentNotice)) {
+      return Dnd5eRoutes.invalidChoices(character.id);
+    }
     if (character.spellPreparationPending) return Dnd5eRoutes.prepareSpells(character.id);
     if (character.restRollsPending) return Dnd5eRoutes.restRolls(character.id);
     return null;

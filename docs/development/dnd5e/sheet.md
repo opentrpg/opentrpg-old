@@ -44,6 +44,11 @@
   (`content-removed`, `content-changed`; `InvalidChoice.contentUpdated`), or that sit outside a linked
   choice's new answer (`linked-choice-changed`; `InvalidChoice.linkedChanged`), must be replaced. Cannot be
   left while invalid picks remain. The notice and the intro say which case applies.
+- Content notices (`InvalidChoice.isContentNotice`, `kind: "content"`) share the summary card
+  (`InvalidChoicesNotice`) but never force that page: `ContentNoticeRow` shows the type label, the reason
+  and, for `content-removed`, where to fix it (sheet editor, spell list, companion, inventory); a
+  `content-changed` row has a "Got it" button that calls `content-notices/acknowledge`, disabled offline.
+  The Replace button only shows when there are real invalid picks.
 - Retraining (`/characters/:id/retraining`): every Ability Score Improvement or feat chosen at a level
   can be chosen again. DMs and the owner of a draft change it at once; the owner of an active
   character sends it to the DM.

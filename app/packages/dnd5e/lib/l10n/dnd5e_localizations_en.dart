@@ -7337,6 +7337,48 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get sheetInvalidNoticeLinked => 'There are choices whose linked choice changed';
 
   @override
+  String get sheetContentNoticeTitle => 'A content pack update changed content this character uses';
+
+  @override
+  String get sheetContentNoticeGotIt => 'Got it';
+
+  @override
+  String get sheetContentNoticeClass => 'Class';
+
+  @override
+  String get sheetContentNoticeSubclass => 'Subclass';
+
+  @override
+  String get sheetContentNoticeRace => 'Race';
+
+  @override
+  String get sheetContentNoticeSubrace => 'Subrace';
+
+  @override
+  String get sheetContentNoticeBackground => 'Background';
+
+  @override
+  String get sheetContentNoticeSpell => 'Spell';
+
+  @override
+  String get sheetContentNoticeCreature => 'Companion or form';
+
+  @override
+  String get sheetContentNoticeItem => 'Item';
+
+  @override
+  String get sheetContentNoticeFixSheet => 'The DM changes it in the sheet editor.';
+
+  @override
+  String get sheetContentNoticeFixSpell => 'Remove or replace it in the spell list.';
+
+  @override
+  String get sheetContentNoticeFixCreature => 'Change the companion or the form.';
+
+  @override
+  String get sheetContentNoticeFixItem => 'Remove it from the inventory.';
+
+  @override
   String linkedChoiceSame(String value, String source) {
     return '$value, taken from «$source»';
   }

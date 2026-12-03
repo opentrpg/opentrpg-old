@@ -45,6 +45,15 @@ mixin CharacterSheetApi on Dnd5eRepositoryBase {
     ),
   );
 
+  Future<CharacterDetail> acknowledgeContentNotice(String id, String type, String index) async =>
+      CharacterDetail.fromJson(
+        await jsonRequest(
+          'POST',
+          '$dnd5eRoot/characters/$id/content-notices/acknowledge',
+          data: {'type': type, 'index': index},
+        ),
+      );
+
   Future<Retraining> retraining(String id) async =>
       Retraining.fromJson(await jsonRequest('GET', '$dnd5eRoot/characters/$id/retraining'));
 

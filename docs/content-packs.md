@@ -1,48 +1,46 @@
-# Paquetes de contenido
+# Content packs
 
-El repositorio solo incluye el SRD 5.1 (CC-BY 4.0). Cada instancia puede ampliar su catálogo con
-**paquetes de contenido**: ficheros JSON que el administrador crea a partir de material que posea
-y que importa en su servidor. Un paquete puede contener un libro entero: clases completas,
-subclases, dotes, razas, trasfondos, objetos (armas de fuego incluidas), conjuros, criaturas,
-condiciones, documentos de reglas y vocabularios. Ver
-[ADR 0007](ADR/0007-paquetes-de-contenido-privados.md).
+The repository only includes the SRD 5.1 (CC-BY 4.0). Each instance can extend its catalog with
+**content packs**: JSON files that the administrator creates from material they own and imports
+into their server. A pack can contain a whole book: complete classes, subclasses, feats, races,
+backgrounds, items (firearms included), spells, creatures, conditions, rules documents and
+vocabularies. See [ADR 0007](ADR/0007-paquetes-de-contenido-privados.md).
 
-> **Nunca se commitean.** Los paquetes suelen contener material con copyright. Guárdalos fuera del
-> repositorio o en `content-packs/`, que está en `.gitignore`. Todos los paquetes de este documento
-> ("Ecos de Ejemplo", "Tierras de Ejemplo"...) son ficticios.
+> **Never commit them.** Packs often contain copyrighted material. Keep them outside the
+> repository or in `content-packs/`, which is in `.gitignore`. Every pack in this document
+> ("Ecos de Ejemplo", "Tierras de Ejemplo"...) is fictitious.
 
-Este documento describe el **formato 3** (`"formatVersion": 3`), el único que acepta el servidor. Un
-paquete de un formato anterior se rechaza con `formatVersion: Versión de formato no admitida`:
-conviértelo (las diferencias están en [Cambios respecto al formato 2](#cambios-respecto-al-formato-2)).
+This document describes **format 3** (`"formatVersion": 3`), the only one the server accepts. A pack
+in an earlier format is rejected with `formatVersion: Unsupported format version; only 3 is supported (convert the pack to the current format).`:
+convert it (the differences are in [Changes from format 2](#changes-from-format-2)).
 
-## Paquete base, activación por campaña y dependencias
+## Base pack, per-campaign activation and dependencies
 
-- **Paquete base.** El SRD es el paquete base del sistema D&D 5e (`id` `srd`): siempre está activo en
-  todas las campañas y no se puede borrar ni reemplazar. Es un paquete del formato 3 como los demás,
-  incrustado en el servidor ([ver abajo](#el-srd-como-paquete-base)).
-- **Activación por campaña.** Un paquete importado **no se activa en ninguna campaña**. El Owner o
-  un DM de cada campaña elige qué paquetes usa (`PUT /api/v1/campaigns/{id}/content-packs`). Dentro de
-  una campaña, el asistente de creación, las elecciones de origen, la subida de nivel, la preparación
-  de conjuros, las sustituciones, la tienda, el alijo y la búsqueda de objetos solo ofrecen el SRD, los
-  paquetes activos y el homebrew de la campaña.
-- **Desactivar no rompe nada.** Lo que un personaje ya tiene (clase, subclase, raza, conjuros, objetos
-  del inventario) se sigue resolviendo aunque su paquete se desactive. Las opciones y dotes elegidas de
-  un paquete desactivado aparecen en `invalidChoices` con `code: "pack-disabled"` ("Este contenido
-  pertenece a un paquete desactivado en la campaña.") para que el jugador las sustituya. Una edición
-  de la hoja no puede **añadir** contenido de un paquete desactivado.
-- **Compendio.** Las rutas `GET /api/v1/systems/dnd5e/catalog/*` muestran todo lo importado; con
-  `?campaignId=<id>` (solo miembros de la campaña) muestran solo lo activo en ella.
-- **Dependencias.** Un paquete que amplía contenido de otro paquete (p. ej. subclases para una clase
-  de otro paquete) lo declara en `requires`. El importador solo deja ver al paquete el SRD, los
-  paquetes de `requires` (ya importados) y el propio paquete; una campaña no puede activar un paquete
-  sin activar también los que requiere (`400 missing-requirement`), y no se puede borrar un paquete
-  que otros requieren (`409 required-by`).
+- **Base pack.** The SRD is the base pack of the D&D 5e system (`id` `srd`): it is always active in
+  every campaign and cannot be deleted or replaced. It is a format 3 pack like the others,
+  embedded in the server ([see below](#the-srd-as-base-pack)).
+- **Per-campaign activation.** An imported pack is **not active in any campaign**. The Owner or
+  a DM of each campaign chooses which packs it uses (`PUT /api/v1/campaigns/{id}/content-packs`). Within
+  a campaign, the creation wizard, origin choices, level-up, spell preparation, substitutions, the
+  shop, the stash and the item search only offer the SRD, the active packs and the campaign's
+  homebrew.
+- **Deactivating breaks nothing.** What a character already has (class, subclass, race, spells,
+  inventory items) keeps resolving even if its pack is deactivated. Options and feats chosen from
+  a deactivated pack appear in `invalidChoices` with `code: "pack-disabled"` ("This content belongs to a pack that is disabled in the campaign.")
+  so the player can replace them. A sheet edit cannot **add** content from a deactivated pack.
+- **Compendium.** The `GET /api/v1/systems/dnd5e/catalog/*` routes show everything imported; with
+  `?campaignId=<id>` (campaign members only) they show only what is active in it.
+- **Dependencies.** A pack that extends content from another pack (e.g. subclasses for a class
+  from another pack) declares it in `requires`. The importer only lets the pack see the SRD, the
+  packs in `requires` (already imported) and the pack itself; a campaign cannot activate a pack
+  without also activating the ones it requires (`400 missing-requirement`), and a pack that
+  others require cannot be deleted (`409 required-by`).
 
-## Ejemplo ficticio
+## Fictitious example
 
-Un paquete con una clase completa de 20 niveles con su propia tabla de espacios de conjuro, un
-recurso que sale de `classSpecific` y una subclase; una dote, una raza, un arma de fuego con su
-munición, dos conjuros, una criatura, una condición, una regla y dos vocabularios:
+A pack with a complete 20-level class with its own spell slot table, a
+resource that comes from `classSpecific`, and a subclass; a feat, a race, a firearm with its
+ammunition, two spells, a creature, a condition, a rule and two vocabularies:
 
 ```json
 {
@@ -289,164 +287,164 @@ munición, dos conjuros, una criatura, una condición, una regla y dos vocabular
 }
 ```
 
-El mismo fichero se usa en los tests del servidor:
-`server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-v3-example.json`. Al activarlo en
-una campaña, el asistente de creación ofrece el "Tejedor de ecos" y la raza "Resonante"; al subir a
-nivel 2 se elige el coro (`subclassLevel: 2`), al nivel 4 la mejora de característica o una dote (la
-"Oído fino" aparece junto a las del SRD) y un truco más, y la hoja calcula los espacios de la tabla
-propia (nivel 5: 4/3/2) y el recurso "Ecos" (2 hasta el nivel 4, 3 desde el 5).
+The same file is used in the server tests:
+`server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-v3-example.json`. When it is activated in
+a campaign, the creation wizard offers the "Tejedor de ecos" class and the "Resonante" race; on reaching
+level 2 the choir is chosen (`subclassLevel: 2`), at level 4 the ability score improvement or a feat (the
+"Oído fino" feat appears alongside the SRD ones) and one more cantrip, and the sheet computes the slots from the
+custom table (level 5: 4/3/2) and the "Ecos" resource (2 up to level 4, 3 from level 5).
 
-## Reglas generales
+## General rules
 
-- **Codificación**: UTF-8. Se admiten comentarios `//` y comas finales; los nombres de propiedad no
-  distinguen mayúsculas, pero se recomienda `camelCase` como en el ejemplo.
-- **Propiedades desconocidas**: son un error (`items[0].damgeDice: Propiedad desconocida`), para
-  detectar erratas.
-- **Índices**: todos los `index` del paquete empiezan por `<id>-` (prefijo del paquete), solo
-  contienen minúsculas, números y guiones y tienen como máximo 100 caracteres. No pueden repetirse
-  dentro del mismo tipo ni coincidir con un índice del SRD o de otro paquete. Una clase y una subclase
-  tampoco pueden compartir índice.
-- **Textos**: se recortan los espacios de los extremos. Los nombres (`name`, `title`, `featureName`,
-  `flavor`) tienen como máximo 200 caracteres. Los campos de descripción son listas de párrafos
-  (`string[]`): como máximo 200 párrafos de 10 000 caracteres; los párrafos vacíos se descartan.
-- **Listas**: como máximo 1000 entradas en cada lista del formato (`items`, `spells`,
-  `classes[].subclasses`, `levels[].features`, `traits`...), salvo los límites menores que se indican.
-- **Referencias** (`extends`, `classes` y `subclasses` de conjuros, `spellList`, `setId`, `requires`...):
-  deben existir en el SRD, en los paquetes de `requires` o en el propio paquete. Las subrazas y los
-  rasgos se declaran dentro de su raza; las subclases, dentro de su clase. Los objetos de
-  `startingEquipment` deben existir en el SRD, en un paquete de `requires` o en el propio paquete, y
-  sus categorías en las categorías de equipo del SRD.
-- **Tamaño máximo del fichero**: 20 MB.
-- El contenido se muestra tal cual: escribe los textos en el idioma que prefieras (el SRD está en
-  inglés). Las clases, subclases, razas, subrazas, objetos y condiciones admiten además un nombre en
-  español con [`localizedNames`](#nombres-en-español-localizednames).
+- **Encoding**: UTF-8. `//` comments and trailing commas are accepted; property names are
+  case-insensitive, but `camelCase` is recommended, as in the example.
+- **Unknown properties**: they are an error (`items[0].damgeDice: Unknown property (check the name).`), to
+  catch typos.
+- **Indices**: every `index` in the pack starts with `<id>-` (the pack prefix), contains only
+  lowercase letters, numbers and hyphens, and is at most 100 characters long. They cannot be repeated
+  within the same type or match an index of the SRD or of another pack. A class and a subclass
+  cannot share an index either.
+- **Text**: leading and trailing whitespace is trimmed. Names (`name`, `title`, `featureName`,
+  `flavor`) are at most 200 characters. Description fields are lists of paragraphs
+  (`string[]`): at most 200 paragraphs of 10,000 characters; empty paragraphs are discarded.
+- **Lists**: at most 1000 entries in each list of the format (`items`, `spells`,
+  `classes[].subclasses`, `levels[].features`, `traits`...), except for the smaller limits indicated.
+- **References** (`extends`, `classes` and `subclasses` of spells, `spellList`, `setId`, `requires`...):
+  they must exist in the SRD, in the packs in `requires` or in the pack itself. Subraces and
+  traits are declared inside their race; subclasses, inside their class. The items in
+  `startingEquipment` must exist in the SRD, in a pack in `requires` or in the pack itself, and
+  their categories among the SRD equipment categories.
+- **Maximum file size**: 20 MB.
+- Content is displayed as is: write the texts in whatever language you prefer (the SRD is in
+  English). Classes, subclasses, races, subraces, items and conditions also accept a Spanish
+  name through [`localizedNames`](#spanish-names-localizednames).
 
-## Campos
+## Fields
 
-Notación: `string?` admite `null` o ausencia; **obligatorio** indica que no puede faltar ni estar vacío.
+Notation: `string?` allows `null` or absence; **required** means it cannot be missing or empty.
 
-### Raíz
+### Root
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `formatVersion` | `int` | **Obligatorio**: `3`. |
-| `system` | `string?` | Sistema de juego del paquete. Por defecto `dnd5e`, el único instalado hoy. |
-| `id` | `string` | **Obligatorio**. `[a-z0-9-]{3,40}`. Identifica el paquete y es el prefijo de sus índices. `srd` y `homebrew` están reservados. |
-| `name` | `string` | **Obligatorio**, ≤ 200. Nombre visible ("Ecos de Ejemplo"). |
-| `version` | `string` | **Obligatorio**, ≤ 40. Versión libre del paquete (`3.0.0`). |
-| `requires` | `string[]?` | Paquetes (ya importados, del mismo sistema) cuyo contenido usa este. Ver [dependencias](#paquete-base-activación-por-campaña-y-dependencias). |
-| `attribution` | `string?` | ≤ 10 000. Aviso de licencia o de atribución del contenido (el SRD lleva el de CC-BY 4.0). |
-| `skills` | `Skill[]?` | Solo el [paquete base](#el-srd-como-paquete-base): las habilidades del juego, `{ "index", "name", "ability": "dex", "description"? }`. En cualquier otro paquete es un error. |
-| `traits` | `SharedTrait[]?` | Rasgos compartidos por varias razas o subrazas, que estas citan por índice ([ver abajo](#rasgos-compartidos)). |
-| `classes` | `Class[]?` | Clases completas nuevas o ampliaciones de clases existentes con `extends` ([ver abajo](#class)). |
-| `feats` | `Feat[]?` | Dotes ([ver abajo](#feat)). |
-| `items` | `Item[]?` | Objetos, con secciones de arma, armadura, herramienta, munición y arma de fuego. |
-| `itemOverrides` | `ItemOverride[]?` | Nuevas descripciones para objetos del SRD o de los paquetes de `requires` ([ver abajo](#itemoverride)). |
-| `spells` | `Spell[]?` | Conjuros. |
-| `races` | `Race[]?` | Razas con sus rasgos y subrazas, o ampliaciones de razas existentes. |
-| `backgrounds` | `Background[]?` | Trasfondos. |
-| `optionSets` | `OptionSet[]?` | Conjuntos de opciones (estilos de combate, invocaciones, maniobras...); [ver abajo](#elecciones-por-nivel-y-opciones). |
-| `trinkets` | `Trinket[]?` | Tabla de baratijas (d100) del asistente de creación ([ver abajo](#trinket)). |
-| `rollTables` | `RollTable[]?` | Tablas de tirada genéricas (oleada de magia salvaje...), [ver abajo](#rolltable). |
-| `creatures` | `Creature[]?` | Criaturas del compendio; las bestias sirven de compañero animal ([ver abajo](#creature)). |
-| `conditions` | `Condition[]?` | Condiciones nuevas ([ver abajo](#condition)). |
-| `rules` | `Rule[]?` | Documentos de reglas sin efecto mecánico ([ver abajo](#rule)). |
-| `reference` | `Reference?` | Vocabularios: idiomas, propiedades de arma, categorías de equipo, tipos de daño, escuelas de magia y herramientas ([ver abajo](#reference)). |
+| `formatVersion` | `int` | **Required**: `3`. |
+| `system` | `string?` | Game system of the pack. Defaults to `dnd5e`, the only one installed today. |
+| `id` | `string` | **Required**. `[a-z0-9-]{3,40}`. Identifies the pack and is the prefix of its indices. `srd` and `homebrew` are reserved. |
+| `name` | `string` | **Required**, ≤ 200. Display name ("Ecos de Ejemplo"). |
+| `version` | `string` | **Required**, ≤ 40. Free-form pack version (`3.0.0`). |
+| `requires` | `string[]?` | Packs (already imported, of the same system) whose content this one uses. See [dependencies](#base-pack-per-campaign-activation-and-dependencies). |
+| `attribution` | `string?` | ≤ 10,000. License or attribution notice for the content (the SRD carries the CC-BY 4.0 one). |
+| `skills` | `Skill[]?` | Only in the [base pack](#the-srd-as-base-pack): the game's skills, `{ "index", "name", "ability": "dex", "description"? }`. In any other pack it is an error. |
+| `traits` | `SharedTrait[]?` | Traits shared by several races or subraces, which cite them by index ([see below](#shared-traits)). |
+| `classes` | `Class[]?` | New complete classes or extensions of existing classes with `extends` ([see below](#class)). |
+| `feats` | `Feat[]?` | Feats ([see below](#feat)). |
+| `items` | `Item[]?` | Items, with weapon, armor, tool, ammunition and firearm sections. |
+| `itemOverrides` | `ItemOverride[]?` | New descriptions for items of the SRD or of the packs in `requires` ([see below](#itemoverride)). |
+| `spells` | `Spell[]?` | Spells. |
+| `races` | `Race[]?` | Races with their traits and subraces, or extensions of existing races. |
+| `backgrounds` | `Background[]?` | Backgrounds. |
+| `optionSets` | `OptionSet[]?` | Option sets (fighting styles, invocations, maneuvers...); [see below](#level-choices-and-options). |
+| `trinkets` | `Trinket[]?` | Trinket table (d100) for the creation wizard ([see below](#trinket)). |
+| `rollTables` | `RollTable[]?` | Generic roll tables (wild magic surge...), [see below](#rolltable). |
+| `creatures` | `Creature[]?` | Compendium creatures; beasts can serve as an animal companion ([see below](#creature)). |
+| `conditions` | `Condition[]?` | New conditions ([see below](#condition)). |
+| `rules` | `Rule[]?` | Rules documents with no mechanical effect ([see below](#rule)). |
+| `reference` | `Reference?` | Vocabularies: languages, weapon properties, equipment categories, damage types, schools of magic and tools ([see below](#reference)). |
 
 ### `Class`
 
-Cada entrada de `classes` es **una clase completa** (con `index`) o **la ampliación de una clase
-existente** (con `extends`).
+Each entry in `classes` is **a complete class** (with `index`) or **an extension of an existing
+class** (with `extends`).
 
-**Clase completa**
+**Complete class**
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo. |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `localizedNames` | `object?` | Nombre en español: `{ "es": "…" }`, ≤ 100 ([ver abajo](#nombres-en-español-localizednames)). |
-| `hitDie` | `int` | **Obligatorio**: 4, 6, 8, 10 o 12. |
-| `savingThrows` | `string[]?` | Características (`str`...`cha`) con competencia en salvaciones. |
-| `proficiencies` | `{ armor, weapons, tools }?` | Listas de texto (≤ 50 de ≤ 100): "Light Armor", "Simple Weapons"... (los mismos nombres que el SRD). En `tools`, cada entrada puede ser el índice del objeto (`thieves-tools`) o su nombre (`Thieves' Tools`, cuya forma de índice es la misma): `GET /catalog/classes/{index}` devuelve en `toolProficiencies` los índices de las herramientas fijas de la clase que existen en el catálogo. |
-| `skillChoices` | `{ choose, from }?` | Habilidades a elegir en el nivel 1 (`from`: índices como `arcana`; vacío = todas). |
-| `startingEquipment` | `StartingEquipment?` | Equipo inicial estructurado, [como el de los trasfondos](#startingequipment), más `gold` (`{ "dice": "5d4", "multiplier": 10 }`: riqueza inicial alternativa). |
-| `startingEquipmentText` | `string?` | ≤ 10 000. Texto del equipo inicial. |
-| `multiclassing` | `Multiclassing?` | Requisitos y competencias al tomar la clase como multiclase (ver abajo). Sin él no hay requisitos ni competencias. |
-| `spellcasting` | `ClassSpellcasting?` | Solo los lanzadores (ver abajo). |
-| `spellcastingAbility` | `string?` | Alternativa a `spellcasting` (no se admiten ambos) para dar las tablas de conjuros nivel a nivel, como el SRD: característica de lanzamiento; los espacios y los trucos y conjuros conocidos van en `levels[]` (`spellSlots`, `cantripsKnown`, `spellsKnown`). |
-| `multiclassSpellcasting` | `string?` | Con `spellcastingAbility`: cómo suma la clase al nivel de lanzador multiclase, `full` (por defecto), `half`, `third`, `pact` o `none`. |
-| `spellList` | `SpellListEntry[]?` | Lista de conjuros de la clase: índices de conjuro y `{ "class": "<índice>" }` para incluir la lista de otra clase. Se suma a los conjuros que nombran la clase en `classes`. |
-| `subclassFlavor` | `string?` | ≤ 200. Nombre de la elección de subclase ("Coro"); por defecto "Subclass". |
-| `subclassLevel` | `int?` | 1–20. Nivel en que se elige la subclase; si falta y hay subclases, 3. |
-| `description` | `string[]?` | Párrafos. |
-| `levels` | `ClassLevel[]` | **Obligatorio**: los niveles 1 a 20, cada uno una vez. |
-| `resources` | `Resource[]?` | Recursos de la clase (usos por descanso), [como los de los rasgos](#levelsfeaturesresource), con un máximo más: `"classSpecific:<clave>"` (ver abajo). |
-| `saveDc` | `ClassSaveDc` o `ClassSaveDc[]` | CD de salvación de los rasgos de la clase, distinta de la de conjuros: `{ "name": "CD de maniobras de ejemplo", "ability": "wis" }` (`name` ≤ 100, **obligatorio**; `ability` `str`...`cha`). La hoja la muestra como 8 + competencia + modificador, con su desglose (`classSaveDc.<clase>`; la segunda, `classSaveDc.<clase>.1`...). No se admite con `extends`. |
-| `subclasses` | `Subclass[]?` | Subclases de la clase. |
-| `levelChoices` | `LevelChoice[]?` | Elecciones por nivel ([ver abajo](#levelchoices)); se suman a las generadas. |
-| `features` | `Feature[]?` | Rasgos de la clase que **no** aparecen en la lista de ningún nivel (los que solo cita una opción o una elección, como los dados de Inspiración bárdica que mejoran). Cada uno lleva `level` (1–20). |
-| `auxiliary` | `bool?` | `true`: **nivel auxiliar** (ver abajo): un solo nivel que se toma al subir de nivel en lugar de un nivel de clase. |
-| `prerequisites` | `Prerequisites?` | Solo con `auxiliary`: requisitos estructurados ([como los de las opciones](#option)). |
-| `prerequisitesText` | `string?` | Solo con `auxiliary`, ≤ 2000: requisitos literales o narrativos, que la app muestra tal cual. |
-| `countsAsCasterLevel` | `bool?` | Solo con `auxiliary`: cuenta como un nivel más de la clase lanzadora para los **espacios** (no para conocidos ni preparados). |
+| `index` | `string` | **Required**, with prefix. |
+| `name` | `string` | **Required**, ≤ 200. |
+| `localizedNames` | `object?` | Spanish name: `{ "es": "…" }`, ≤ 100 ([see below](#spanish-names-localizednames)). |
+| `hitDie` | `int` | **Required**: 4, 6, 8, 10 or 12. |
+| `savingThrows` | `string[]?` | Abilities (`str`...`cha`) with saving throw proficiency. |
+| `proficiencies` | `{ armor, weapons, tools }?` | Text lists (≤ 50 of ≤ 100): "Light Armor", "Simple Weapons"... (the same names as the SRD). In `tools`, each entry can be the item index (`thieves-tools`) or its name (`Thieves' Tools`, whose index form is the same): `GET /catalog/classes/{index}` returns in `toolProficiencies` the indices of the class's fixed tools that exist in the catalog. |
+| `skillChoices` | `{ choose, from }?` | Skills to choose at level 1 (`from`: indices such as `arcana`; empty = all). |
+| `startingEquipment` | `StartingEquipment?` | Structured starting equipment, [like that of backgrounds](#startingequipment), plus `gold` (`{ "dice": "5d4", "multiplier": 10 }`: alternative starting wealth). |
+| `startingEquipmentText` | `string?` | ≤ 10,000. Starting equipment text. |
+| `multiclassing` | `Multiclassing?` | Requirements and proficiencies when taking the class as a multiclass (see below). Without it there are no requirements or proficiencies. |
+| `spellcasting` | `ClassSpellcasting?` | Casters only (see below). |
+| `spellcastingAbility` | `string?` | Alternative to `spellcasting` (both are not allowed) for giving the spell tables level by level, like the SRD: the spellcasting ability; slots and cantrips and spells known go in `levels[]` (`spellSlots`, `cantripsKnown`, `spellsKnown`). |
+| `multiclassSpellcasting` | `string?` | With `spellcastingAbility`: how the class adds to the multiclass caster level, `full` (default), `half`, `third`, `pact` or `none`. |
+| `spellList` | `SpellListEntry[]?` | The class's spell list: spell indices and `{ "class": "<index>" }` to include another class's list. It is added to the spells that name the class in `classes`. |
+| `subclassFlavor` | `string?` | ≤ 200. Name of the subclass choice ("Coro"); defaults to "Subclass". |
+| `subclassLevel` | `int?` | 1–20. Level at which the subclass is chosen; if missing and there are subclasses, 3. |
+| `description` | `string[]?` | Paragraphs. |
+| `levels` | `ClassLevel[]` | **Required**: levels 1 to 20, each once. |
+| `resources` | `Resource[]?` | Class resources (uses per rest), [like those of features](#levelsfeaturesresource), with one more maximum: `"classSpecific:<key>"` (see below). |
+| `saveDc` | `ClassSaveDc` or `ClassSaveDc[]` | Saving throw DC of the class features, distinct from the spell one: `{ "name": "CD de maniobras de ejemplo", "ability": "wis" }` (`name` ≤ 100, **required**; `ability` `str`...`cha`). The sheet shows it as 8 + proficiency + modifier, with its breakdown (`classSaveDc.<class>`; the second one, `classSaveDc.<class>.1`...). Not allowed with `extends`. |
+| `subclasses` | `Subclass[]?` | Subclasses of the class. |
+| `levelChoices` | `LevelChoice[]?` | Per-level choices ([see below](#levelchoices)); they are added to the generated ones. |
+| `features` | `Feature[]?` | Class features that do **not** appear in the list of any level (those that are only cited by an option or a choice, such as the Bardic Inspiration dice that improve). Each one carries `level` (1–20). |
+| `auxiliary` | `bool?` | `true`: **auxiliary level** (see below): a single level taken when leveling up instead of a class level. |
+| `prerequisites` | `Prerequisites?` | Only with `auxiliary`: structured requirements ([like those of options](#option)). |
+| `prerequisitesText` | `string?` | Only with `auxiliary`, ≤ 2000: literal or narrative requirements, which the app displays as is. |
+| `countsAsCasterLevel` | `bool?` | Only with `auxiliary`: counts as one more level of the casting class for **slots** (not for known or prepared spells). |
 
-**`ClassLevel`**: `level` (**obligatorio**, 1–20), `profBonus` (`int?`, 2–6; si falta, la tabla
-estándar), `features` (`Feature[]?`), `abilityScoreImprovement` (`bool?`) y `classSpecific` (objeto
-de hasta 30 valores libres: `{ "ecos": 2, "dado_de_eco": "d6" }`, que el detalle de la clase muestra
-por nivel). Con `spellcastingAbility`, además: `spellSlots` (`int[]?`, espacios de nivel 1 a 9 en ese
-nivel de clase, hasta 9 cantidades), `cantripsKnown` y `spellsKnown` (`int?`); en una clase sin
-`spellcastingAbility` son un error. Si ningún nivel marca `abilityScoreImprovement`, las mejoras son las estándar (4, 8, 12,
-16 y 19); si alguno lo marca, solo los marcados con `true`.
+**`ClassLevel`**: `level` (**required**, 1–20), `profBonus` (`int?`, 2–6; if missing, the
+standard table), `features` (`Feature[]?`), `abilityScoreImprovement` (`bool?`) and `classSpecific` (an object
+of up to 30 free-form values: `{ "ecos": 2, "dado_de_eco": "d6" }`, which the class detail shows
+per level). With `spellcastingAbility`, also: `spellSlots` (`int[]?`, slots of level 1 to 9 at that
+class level, up to 9 amounts), `cantripsKnown` and `spellsKnown` (`int?`); in a class without
+`spellcastingAbility` they are an error. If no level marks `abilityScoreImprovement`, the improvements are the standard ones (4, 8, 12,
+16 and 19); if any level marks it, only those marked `true`.
 
-**Elecciones generadas.** El servidor crea las elecciones que el SRD declara a mano para sus clases:
-la subclase en `subclassLevel`, la mejora de característica o dote en cada nivel de mejora, los
-trucos nuevos cada vez que crece `cantripsKnown` (de la lista de la clase) y, en los lanzadores
-`known`, los conjuros nuevos cada vez que crece `spellsKnown` (con sustitución de uno conocido). Una
-elección de `levelChoices` con el mismo nivel y `key` (`subclass`, `asi`, `cantrips`, `spells-known`)
-sustituye a la generada, y también una del mismo tipo (`kind`) en ese nivel; una elección de
-subclase explícita sustituye a la generada en cualquier nivel.
+**Generated choices.** The server creates the choices that the SRD declares by hand for its classes:
+the subclass at `subclassLevel`, the ability score improvement or feat at each improvement level, the
+new cantrips every time `cantripsKnown` grows (from the class list) and, for `known`
+casters, the new spells every time `spellsKnown` grows (with replacement of a known one). A
+`levelChoices` choice with the same level and `key` (`subclass`, `asi`, `cantrips`, `spells-known`)
+replaces the generated one, and so does one of the same type (`kind`) at that level; an explicit
+subclass choice replaces the generated one at any level.
 
 **`ClassSpellcasting`**
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `ability` | `string` | **Obligatorio**: `int`, `wis`, `cha`... |
-| `progression` | `string` | **Obligatorio**: `full` (como el mago), `half` (paladín), `third` (caballero arcano), `pact` (brujo), `table` (tabla propia en `slots`), `hitPoints` (sin espacios: cada conjuro gasta un uso y puntos de golpe) o `ritualsOnly` (sin espacios: solo lanza como ritual los conjuros de su libro). |
-| `slots` | `{ "<nivel>": int[] }?` | **Obligatorio** con `table`; admitido con `pact`. Claves: nivel de clase; valor: espacios de nivel 1 a 9 (de 1 a 9 cantidades). Cada nivel usa la fila de la clave más alta que no lo supere. Con `pact` sin `slots`, la tabla del brujo. |
-| `cantripsKnown` | `{ "<nivel>": int }?` | Trucos conocidos desde ese nivel de clase. |
-| `spellsKnown` | `{ "<nivel>": int }?` | Conjuros conocidos desde ese nivel (lanzadores `known`). |
-| `preparation` | `string?` | `prepared` (prepara cada día: modificador + nivel de clase, o su mitad en `half` y su tercio en `third`; mínimo 1) o `known` (conoce una cantidad fija). Por defecto `known` si hay `spellsKnown` y `prepared` si no. |
-| `ritual` | `bool?` | Puede lanzar rituales. |
-| `focus` | `string?` | ≤ 100. Foco de lanzamiento (texto). |
-| `maxSpellLevel` | `{ "<nivel>": int }?` | **Obligatorio** con `hitPoints` y `ritualsOnly`, y solo con ellas: nivel máximo de conjuro (0–9) desde ese nivel de clase. |
-| `usesResource` | `string?` | **Obligatorio** con `hitPoints`, y solo con ella: clave de un recurso de `resources` de la clase; cada conjuro gasta un uso. |
-| `hitPointCost` | `int[]?` | **Obligatorio** con `hitPoints`, y solo con ella: PG que cuesta un conjuro de nivel 1, 2... (1 a 9 cantidades, 0–999). |
-| `preparedFormula` | `string?` | Solo con `preparation: prepared`: conjuros preparados como suma de `mod:<característica>`, `classLevel`, `halfClassLevel`, `thirdClassLevel` y números (`"mod:wis+halfClassLevel"`); mínimo 1. |
-| `treatAsRitual` | `string[]?` | Conjuros (del SRD o de paquetes) que la clase lanza como rituales aunque no lo sean. El detalle del conjuro en el catálogo lo indica en `ritualForClasses`. |
+| `ability` | `string` | **Required**: `int`, `wis`, `cha`... |
+| `progression` | `string` | **Required**: `full` (like the wizard), `half` (paladin), `third` (eldritch knight), `pact` (warlock), `table` (own table in `slots`), `hitPoints` (no slots: each spell spends a use and hit points) or `ritualsOnly` (no slots: only casts as rituals the spells in its book). |
+| `slots` | `{ "<level>": int[] }?` | **Required** with `table`; allowed with `pact`. Keys: class level; value: slots of level 1 to 9 (1 to 9 amounts). Each level uses the row of the highest key that does not exceed it. With `pact` and no `slots`, the warlock table. |
+| `cantripsKnown` | `{ "<level>": int }?` | Cantrips known from that class level. |
+| `spellsKnown` | `{ "<level>": int }?` | Spells known from that level (`known` casters). |
+| `preparation` | `string?` | `prepared` (prepares each day: modifier + class level, or half of it for `half` and a third for `third`; minimum 1) or `known` (knows a fixed amount). Defaults to `known` if there is `spellsKnown` and `prepared` otherwise. |
+| `ritual` | `bool?` | Can cast rituals. |
+| `focus` | `string?` | ≤ 100. Spellcasting focus (text). |
+| `maxSpellLevel` | `{ "<level>": int }?` | **Required** with `hitPoints` and `ritualsOnly`, and only with them: maximum spell level (0–9) from that class level. |
+| `usesResource` | `string?` | **Required** with `hitPoints`, and only with it: key of a resource in the class's `resources`; each spell spends one use. |
+| `hitPointCost` | `int[]?` | **Required** with `hitPoints`, and only with it: HP that a level 1, 2... spell costs (1 to 9 amounts, 0–999). |
+| `preparedFormula` | `string?` | Only with `preparation: prepared`: prepared spells as a sum of `mod:<ability>`, `classLevel`, `halfClassLevel`, `thirdClassLevel` and numbers (`"mod:wis+halfClassLevel"`); minimum 1. |
+| `treatAsRitual` | `string[]?` | Spells (from the SRD or from packs) that the class casts as rituals even if they are not. The spell detail in the catalog shows it in `ritualForClasses`. |
 
-**Sin espacios (`hitPoints`, `ritualsOnly`).** La clase no tiene espacios ni suma al nivel de lanzador
-multiclase; los espacios de otras clases siguen funcionando aparte. El nivel máximo de conjuro sale de
-`maxSpellLevel` (en la hoja, `sheet.spellcasting[].maxSpellLevel`, y en los filtros `maxSpellLevelBySlots` del
-asistente). Con `hitPoints` la hoja devuelve además `progression`, `usesResource` y `hitPointCost` (hasta el nivel
-máximo) y el personaje lanza con
-`POST /api/v1/systems/dnd5e/characters/{id}/class-actions/hit-point-cast` (`{ "classIndex", "spellLevel" }`): gasta un
-uso del recurso y los PG del nivel (los PG temporales no pagan), sin aprobación; 400 si no quedan usos, si no tiene
-esos PG o si el nivel supera el máximo. Devuelve `{ character, hitPointsLost }`. Con `ritualsOnly` no prepara
-conjuros: aprende los de su libro con elecciones `SpellbookSpells` cuyo filtro lleve `ritualOnly: true` (solo
-rituales y los de `treatAsRitual`; `spellList: "any"` para cualquier lista).
+**No slots (`hitPoints`, `ritualsOnly`).** The class has no slots and does not add to the multiclass
+caster level; the slots of other classes keep working separately. The maximum spell level comes from
+`maxSpellLevel` (in the sheet, `sheet.spellcasting[].maxSpellLevel`, and in the wizard's `maxSpellLevelBySlots`
+filters). With `hitPoints` the sheet also returns `progression`, `usesResource` and `hitPointCost` (up to the maximum
+level) and the character casts with
+`POST /api/v1/systems/dnd5e/characters/{id}/class-actions/hit-point-cast` (`{ "classIndex", "spellLevel" }`): it spends one
+use of the resource and the HP of the level (temporary HP do not pay), with no approval; 400 if no uses are left, if it does not have
+those HP or if the level exceeds the maximum. It returns `{ character, hitPointsLost }`. With `ritualsOnly` it does not prepare
+spells: it learns those in its book with `SpellbookSpells` choices whose filter carries `ritualOnly: true` (only
+rituals and those in `treatAsRitual`; `spellList: "any"` for any list).
 
-**Lanzar un conjuro.** La app lanza siempre con
+**Casting a spell.** The app always casts with
 `POST /api/v1/systems/dnd5e/characters/{id}/spells/{spellIndex}/cast` (`{ "classIndex"?, "level"?, "ritual"? }`),
-sin aprobación, y el servidor decide el coste: nada para un truco o con `ritual: true` (el conjuro debe ser ritual
-o estar en `treatAsRitual` de su clase); un uso del recurso `<classIndex>.<spellIndex>` si el conjuro se concedió con
-usos por descanso (400 "Sin usos de … hasta el descanso largo." sin usos); los PG del nivel en una clase `hitPoints`;
-o un espacio del nivel pedido (normal y, si no queda, de pacto). Devuelve
-`{ character, cost, slotLevel?, usesLeft?, hitPointsLost? }` con `cost` = `cantrip`, `ritual`, `use`, `slot`,
-`pactSlot` o `hitPoints`.
+with no approval, and the server decides the cost: nothing for a cantrip or with `ritual: true` (the spell must be a ritual
+or be in `treatAsRitual` of its class); one use of the resource `<classIndex>.<spellIndex>` if the spell was granted with
+uses per rest (400 "No uses of … left until the long rest." with no uses); the HP of the level in a `hitPoints` class;
+or a slot of the requested level (normal and, if none is left, pact). It returns
+`{ character, cost, slotLevel?, usesLeft?, hitPointsLost? }` with `cost` = `cantrip`, `ritual`, `use`, `slot`,
+`pactSlot` or `hitPoints`.
 
-Cada recurso de la hoja indica de dónde sale: `sourceKind` (`feature`, `trait`, `option`, `feat` o `spell`),
-`sourceIndex` (el índice del rasgo, rasgo racial, opción, dote o conjuro) y, para rasgos raciales, opciones y dotes,
-`sourceDescription` con su texto; la app abre con ello el detalle del origen.
+Each resource in the sheet indicates where it comes from: `sourceKind` (`feature`, `trait`, `option`, `feat` or `spell`),
+`sourceIndex` (the index of the feature, racial trait, option, feat or spell) and, for racial traits, options and feats,
+`sourceDescription` with its text; the app uses it to open the detail of the source.
 
 ```json
 "spellcasting": {
@@ -461,27 +459,27 @@ Cada recurso de la hoja indica de dónde sale: `sourceKind` (`feature`, `trait`,
 ]
 ```
 
-Una clase con `spellcastingAbility` sin `spellSlots` en ningún nivel (solo trucos) es válida; con
-`multiclassSpellcasting: "none"` no suma al nivel de lanzador.
+A class with `spellcastingAbility` and no `spellSlots` at any level (cantrips only) is valid; with
+`multiclassSpellcasting: "none"` it does not add to the caster level.
 
-Para el multiclase, `full` cuenta el nivel completo, `half` la mitad y `third` un tercio (como en el
-SRD); `pact` y `table` no suman al nivel de lanzador conjunto: aportan sus propios espacios.
+For multiclassing, `full` counts the full level, `half` half and `third` a third (as in the
+SRD); `pact` and `table` do not add to the combined caster level: they contribute their own slots.
 
-**Niveles auxiliares (`auxiliary: true`).** Con aprobación del DM (que concede el nivel), al subir de nivel
-**después del 1.º** se puede tomar un nivel auxiliar en lugar de un nivel de clase:
+**Auxiliary levels (`auxiliary: true`).** With the DM's approval (who grants the level), when leveling up
+**after level 1** an auxiliary level can be taken instead of a class level:
 
-- `levels` tiene solo el nivel 1 (otro nivel es un error) y no admite `spellcasting`, `spellcastingAbility`,
-  `subclasses`, `subclassLevel` ni `multiclassing.prerequisites`. Las competencias que da van en
-  `multiclassing.proficiencies` y se ganan al tomarlo, como en cualquier multiclase.
-- Da PG y dado de golpe como una clase (`hitDie`). El bonificador de competencia sigue el nivel total.
-- El plan de subida (`GET .../level-up`) lo lista en `classes` con `auxiliary: true` y `prerequisitesText`; se
-  toma **una sola vez** ("Un nivel auxiliar se toma una sola vez."), sin los requisitos de característica de la
-  multiclase pero con sus `prerequisites` (motivo en `reason`). El narrativo (`prerequisitesText`) lo valora el DM.
-- No puede ser la clase inicial ni tener más de un nivel (400 en `PATCH .../sheet`); el catálogo lo marca con
-  `auxiliary: true` en `GET /catalog/classes` y en el detalle (`auxiliary`, `prerequisitesText`,
+- `levels` has only level 1 (another level is an error) and does not allow `spellcasting`, `spellcastingAbility`,
+  `subclasses`, `subclassLevel` or `multiclassing.prerequisites`. The proficiencies it gives go in
+  `multiclassing.proficiencies` and are gained when it is taken, as with any multiclass.
+- It gives HP and a hit die like a class (`hitDie`). The proficiency bonus follows the total level.
+- The level-up plan (`GET .../level-up`) lists it in `classes` with `auxiliary: true` and `prerequisitesText`; it is
+  taken **only once** ("An auxiliary level is taken only once."), without the ability requirements of
+  multiclassing but with its `prerequisites` (reason in `reason`). The narrative one (`prerequisitesText`) is judged by the DM.
+- It cannot be the starting class or have more than one level (400 in `PATCH .../sheet`); the catalog flags it with
+  `auxiliary: true` in `GET /catalog/classes` and in the detail (`auxiliary`, `prerequisitesText`,
   `countsAsCasterLevel`).
-- `countsAsCasterLevel`: con una sola clase lanzadora, sus espacios son los de un nivel más de esa clase (mago 2 +
-  nivel auxiliar = espacios de mago 3); con varias, suma 1 al nivel de lanzador multiclase.
+- `countsAsCasterLevel`: with a single casting class, its slots are those of one more level of that class (wizard 2 +
+  auxiliary level = wizard 3 slots); with several, it adds 1 to the multiclass caster level.
 
 ```json
 {
@@ -494,17 +492,17 @@ SRD); `pact` y `table` no suman al nivel de lanzador conjunto: aportan sus propi
 }
 ```
 
-**`Multiclassing`**: `prerequisites` (`{ "int": 13 }`: puntuación mínima por característica; todas
-deben cumplirse) y `proficiencies` (`armor`, `weapons`, `tools` como en la clase y `skills`: número
-de habilidades de la lista de la clase que se eligen, 0–4).
+**`Multiclassing`**: `prerequisites` (`{ "int": 13 }`: minimum score per ability; all
+must be met) and `proficiencies` (`armor`, `weapons`, `tools` as in the class, and `skills`: number
+of skills from the class list to choose, 0–4).
 
-- `prerequisites.anyOf` (opcional): lista de **al menos dos** alternativas, cada una un mapa de
-  puntuaciones mínimas; basta con cumplir una entera, además de las claves fijas. El servidor genera
-  el texto ("Fuerza 13 o Destreza 13 y Carisma 13") en `multiclassing.prerequisitesText` del detalle
-  de la clase y en el motivo de la subida de nivel.
-- `proficienciesByLevel` (opcional): competencias (`armor`, `weapons`, `tools`) que se ganan al
-  alcanzar un nivel (2–20) de la clase **tomada como multiclase**; la clase con la que empezó el
-  personaje no las recibe.
+- `prerequisites.anyOf` (optional): a list of **at least two** alternatives, each a map of
+  minimum scores; meeting one in full is enough, in addition to the fixed keys. The server generates
+  the text ("Strength 13 or Dexterity 13 and Charisma 13") in `multiclassing.prerequisitesText` of the class
+  detail and in the level-up reason.
+- `proficienciesByLevel` (optional): proficiencies (`armor`, `weapons`, `tools`) gained on
+  reaching a level (2–20) of the class **taken as a multiclass**; the class the character
+  started with does not receive them.
 
 ```json
 "multiclassing": {
@@ -514,92 +512,91 @@ de habilidades de la lista de la clase que se eligen, 0–4).
 }
 ```
 
-**Recurso desde `classSpecific`.** Un recurso de la clase con `"max": "classSpecific:ecos"` toma su
-máximo del valor numérico `ecos` de `classSpecific` en cada nivel (equivale a un `byLevel` con esos
-valores); es un error si ningún nivel lo tiene.
+**Resource from `classSpecific`.** A class resource with `"max": "classSpecific:ecos"` takes its
+maximum from the numeric value `ecos` of `classSpecific` at each level (equivalent to a `byLevel` with those
+values); it is an error if no level has it.
 
-**Ampliación (`extends`)**
+**Extension (`extends`)**
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `extends` | `string` | **Obligatorio**. Índice de una clase del SRD (`barbarian`, `bard`, `cleric`, `druid`, `fighter`, `monk`, `paladin`, `ranger`, `rogue`, `sorcerer`, `warlock`, `wizard`) o de un paquete de `requires`. |
-| `subclasses` | `Subclass[]?` | Subclases nuevas de esa clase. |
-| `levelChoices` | `LevelChoice[]?` | Elecciones nuevas de la clase base. |
+| `extends` | `string` | **Required**. Index of an SRD class (`barbarian`, `bard`, `cleric`, `druid`, `fighter`, `monk`, `paladin`, `ranger`, `rogue`, `sorcerer`, `warlock`, `wizard`) or of a class in a pack in `requires`. |
+| `subclasses` | `Subclass[]?` | New subclasses of that class. |
+| `levelChoices` | `LevelChoice[]?` | New choices for the base class. |
 
-El resto de campos de una clase completa (también `spellcastingAbility`, `multiclassSpellcasting` y
-`features`) son un error en una ampliación ("No se admite en una clase
-con extends"). Las subclases de una clase del propio paquete van en su definición, no en un `extends`.
+The remaining fields of a complete class (also `spellcastingAbility`, `multiclassSpellcasting` and
+`features`) are an error in an extension ("Not allowed in a class with extends (the base class already defines it)."). The subclasses of a class in the pack itself go in its definition, not in an `extends`.
 
 **`Subclass`**
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo. |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `localizedNames` | `object?` | Nombre en español: `{ "es": "…" }`, ≤ 100 ([ver abajo](#nombres-en-español-localizednames)). |
-| `flavor` | `string?` | ≤ 200. Nombre de la elección ("Martial Archetype"); por defecto, el de la clase. |
-| `description` | `string[]?` | Párrafos. |
-| `levels` | `SubclassLevel[]?` | Rasgos y concesiones por nivel. |
-| `levelChoices` | `LevelChoice[]?` | Elecciones de la subclase ([ver abajo](#levelchoices)). |
-| `features` | `Feature[]?` | Rasgos de la subclase fuera de la lista de sus niveles, cada uno con `level` (como los `features` de la clase). |
-| `spellcasting` | `SubclassSpellcasting?` | La subclase convierte en lanzadora a una clase que no lanza conjuros (ver [`subclasses[].spellcasting`](#subclassesspellcasting)). |
-| `expandedSpellList` | `ExpandedSpell[]?` | Conjuros que se añaden a la lista de la clase para los personajes con esta subclase, sin concederlos (ver [`subclasses[].expandedSpellList`](#subclassesexpandedspelllist)). |
-| `prerequisites` | `Prerequisites?` | Lo que el personaje necesita para elegirla (los mismos campos que en las opciones). El asistente la muestra como no elegible, con el motivo ("Requiere Fuerza 15; tienes 14"). |
-| `prerequisitesText` | `string?` | ≤ 2000. Texto del requisito (también los narrativos, que la app solo muestra). Sin él, se genera a partir de `prerequisites`. |
+| `index` | `string` | **Required**, with prefix. |
+| `name` | `string` | **Required**, ≤ 200. |
+| `localizedNames` | `object?` | Spanish name: `{ "es": "…" }`, ≤ 100 ([see below](#spanish-names-localizednames)). |
+| `flavor` | `string?` | ≤ 200. Name of the choice ("Martial Archetype"); defaults to that of the class. |
+| `description` | `string[]?` | Paragraphs. |
+| `levels` | `SubclassLevel[]?` | Features and grants per level. |
+| `levelChoices` | `LevelChoice[]?` | Subclass choices ([see below](#levelchoices)). |
+| `features` | `Feature[]?` | Subclass features outside the list of its levels, each with `level` (like the class `features`). |
+| `spellcasting` | `SubclassSpellcasting?` | The subclass turns a class that does not cast spells into a caster (see [`subclasses[].spellcasting`](#subclassesspellcasting)). |
+| `expandedSpellList` | `ExpandedSpell[]?` | Spells added to the class list for characters with this subclass, without granting them (see [`subclasses[].expandedSpellList`](#subclassesexpandedspelllist)). |
+| `prerequisites` | `Prerequisites?` | What the character needs to choose it (the same fields as in options). The wizard shows it as not selectable, with the reason ("Requires Strength 15; you have 14"). |
+| `prerequisitesText` | `string?` | ≤ 2000. Requirement text (also narrative ones, which the app only displays). Without it, it is generated from `prerequisites`. |
 
-**`SubclassLevel`**: `level` (`int`, **obligatorio**, 1–20, sin repetir dentro de la subclase),
-`features` (`Feature[]?`) y `grants` (`Grants?`, ver [`levels[].grants`](#levelsgrants)).
+**`SubclassLevel`**: `level` (`int`, **required**, 1–20, no repeats within the subclass),
+`features` (`Feature[]?`) and `grants` (`Grants?`, see [`levels[].grants`](#levelsgrants)).
 
-**`Feature`** (de clase o de subclase): `index` (**obligatorio**, con prefijo), `name`
-(**obligatorio**, ≤ 200), `description` (`string[]?`), `trigger` (`string?`, una línea ≤ 160: cuándo se
-activa, ver [requisitos y disparadores](#requisitos-disparadores-y-normalización)), `resource` (`Resource?`, ver
-[`levels[].features[].resource`](#levelsfeaturesresource)), `companion` (`Companion?`, ver
-[`levels[].features[].companion`](#levelsfeaturescompanion)) y `modifiers` (`Modifier[]?`, ver
-[`levels[].features[].modifiers`](#levelsfeaturesmodifiers)). `level` (1–20) solo se admite, y es
-obligatorio, en los `features` de la clase o de la subclase que no están en un nivel.
+**`Feature`** (of a class or subclass): `index` (**required**, with prefix), `name`
+(**required**, ≤ 200), `description` (`string[]?`), `trigger` (`string?`, one line ≤ 160: when it
+activates, see [requirements and triggers](#requirements-triggers-and-normalization)), `resource` (`Resource?`, see
+[`levels[].features[].resource`](#levelsfeaturesresource)), `companion` (`Companion?`, see
+[`levels[].features[].companion`](#levelsfeaturescompanion)) and `modifiers` (`Modifier[]?`, see
+[`levels[].features[].modifiers`](#levelsfeaturesmodifiers)). `level` (1–20) is only allowed, and is
+required, in the class or subclass `features` that are not in a level.
 
 ### `Feat`
 
-Dotes que se ofrecen en cada mejora de característica (y en las razas que conceden una dote), junto a
-las del SRD. Son opciones del conjunto `feats` y admiten los mismos campos que una
-[`Option`](#option) (salvo `cost`), más una categoría:
+Feats offered at each ability score improvement (and in races that grant a feat), alongside
+the SRD ones. They are options of the `feats` set and accept the same fields as an
+[`Option`](#option) (except `cost`), plus a category:
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo. |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `category` | `string?` | ≤ 40. Agrupación libre ("Sentidos", "Combate", "Origen"...). |
-| `description` | `string[]?` | Párrafos. |
-| `trigger` | `string?` | Una línea, ≤ 160: cuándo se activa ("Cuando una criatura que ves te impacta"). Ver [requisitos y disparadores](#requisitos-disparadores-y-normalización). |
-| `prerequisitesText`, `prerequisites` | | Como en [`Option`](#option). |
-| `abilityIncrease`, `modifiers`, `grants`, `resource` | | Como en [`Option`](#option). |
-| `creationOnly` | `bool?` | `true`: solo se ofrece en las elecciones de origen al crear el personaje (`choices.feats` de raza, subraza o trasfondo), nunca en una mejora de característica ni con `alsoFrom`. |
-| `repeatable` | `bool?` | `true`: la dote se vuelve a ofrecer en cada mejora de característica aunque ya se tenga, y cada vez cuenta por separado (sus modificadores se suman). Ver [dotes repetibles](#dotes-repetibles). |
-| `starter` | `bool?` | `true`: dote inicial. Solo se ofrece en la elección opcional "Dote inicial" de nivel 1 cuando la campaña activa las dotes iniciales (ver abajo). Implica `creationOnly` (poner `creationOnly: false` con `starter: true` es un error) y no aparece en `choices.feats`. |
+| `index` | `string` | **Required**, with prefix. |
+| `name` | `string` | **Required**, ≤ 200. |
+| `category` | `string?` | ≤ 40. Free-form grouping ("Sentidos", "Combate", "Origen"...). |
+| `description` | `string[]?` | Paragraphs. |
+| `trigger` | `string?` | One line, ≤ 160: when it activates ("When a creature you can see hits you"). See [requirements and triggers](#requirements-triggers-and-normalization). |
+| `prerequisitesText`, `prerequisites` | | As in [`Option`](#option). |
+| `abilityIncrease`, `modifiers`, `grants`, `resource` | | As in [`Option`](#option). |
+| `creationOnly` | `bool?` | `true`: only offered in the origin choices when creating the character (`choices.feats` of a race, subrace or background), never at an ability score improvement or with `alsoFrom`. |
+| `repeatable` | `bool?` | `true`: the feat is offered again at each ability score improvement even if the character already has it, and each time it counts separately (its modifiers add up). See [repeatable feats](#repeatable-feats). |
+| `starter` | `bool?` | `true`: starter feat. Only offered in the optional level 1 "Starter feat" choice when the campaign enables starter feats (see below). It implies `creationOnly` (setting `creationOnly: false` with `starter: true` is an error) and does not appear in `choices.feats`. |
 
-#### Dotes iniciales
+#### Starter feats
 
-Regla variante por campaña. El Owner o un DM la activa junto a los paquetes de contenido con
-`PUT /api/v1/systems/dnd5e/campaigns/{id}/rules` (`{ "starterFeatsEnabled": true }`); `GET` de la misma ruta
-devuelve `{ starterFeatsEnabled, starterFeatsAvailable }`, donde `starterFeatsAvailable` indica si algún paquete
-activo de la campaña trae dotes `starter` (la app solo muestra el interruptor entonces). No hay lista de dotes
-permitidas: con el ajuste activo valen todas las dotes `starter` de los paquetes activos.
+Per-campaign variant rule. The Owner or a DM enables it alongside the content packs with
+`PUT /api/v1/systems/dnd5e/campaigns/{id}/rules` (`{ "starterFeatsEnabled": true }`); `GET` on the same route
+returns `{ starterFeatsEnabled, starterFeatsAvailable }`, where `starterFeatsAvailable` indicates whether any active
+pack of the campaign brings `starter` feats (the app only shows the switch then). There is no list of allowed
+feats: with the setting on, every `starter` feat of the active packs is valid.
 
-Con el ajuste activo, un personaje de nivel 1 tiene en `GET /characters/{id}/origin-choices` la elección opcional
-`campaign.starterFeat` ("Dote inicial", `kind` `Feat`, `source` `campaign`, `required` 0), además de todas las
-demás. Se responde como cualquier dote de origen (`{ "feat": "...", "ability": "..." }`). Fuera del nivel 1 o con el
-ajuste apagado, la API la rechaza (400, `code: starter-feat-not-allowed`); una respuesta ya dada se conserva y se
-puede quitar.
+With the setting on, a level 1 character has in `GET /characters/{id}/origin-choices` the optional choice
+`campaign.starterFeat` ("Starter feat", `kind` `Feat`, `source` `campaign`, `required` 0), in addition to all the
+others. It is answered like any origin feat (`{ "feat": "...", "ability": "..." }`). Outside level 1 or with the
+setting off, the API rejects it (400, `code: starter-feat-not-allowed`); an answer already given is kept and can
+be removed.
 
-Si la dote trae `grants.removeSavingThrows` con elección (ver [Grants de hoja](#grants-de-hoja)), la respuesta lleva
-además las salvaciones que se pierden: `{ "feat": "...", "removedSavingThrows": ["con"] }` (exactamente `choose`
-de `from`). Cada opción de dote del plan trae `removeSavingThrows` (`{ choose, from }` o `null`) y
-`skillChoicesDelta`, y la respuesta guardada, `removedSavingThrows`. Esta pregunta solo existe en las dotes de origen
-(inicial, de raza o de trasfondo); en una dote de subida de nivel solo se aplica la forma fija.
+If the feat brings `grants.removeSavingThrows` with a choice (see [Sheet grants](#sheet-grants)), the answer also carries
+the saving throws that are lost: `{ "feat": "...", "removedSavingThrows": ["con"] }` (exactly `choose`
+of `from`). Each feat option in the plan carries `removeSavingThrows` (`{ choose, from }` or `null`) and
+`skillChoicesDelta`, and the saved answer, `removedSavingThrows`. This question only exists on origin feats
+(starter, from a race or from a background); on a level-up feat only the fixed form applies.
 
-En la app, el interruptor "Dotes iniciales" está en Ajustes de la campaña → "Contenido y reglas" (la misma sección se
-abre como paso "Contenido" justo después de crear una campaña), y el asistente de creación añade el paso opcional
-"Dote inicial" tras las elecciones de raza y trasfondo cuando la campaña la ofrece.
+In the app, the "Starter feats" switch is in Campaign settings → "Content and rules" (the same section
+opens as the "Content" step right after creating a campaign), and the creation wizard adds the optional
+"Starter feat" step after the race and background choices when the campaign offers it.
 
 ```json
 "feats": [
@@ -610,79 +607,79 @@ abre como paso "Contenido" justo después de crear una campaña), y el asistente
 ]
 ```
 
-Una dote también puede declararse como opción de `optionSets` con `"setId": "feats"`; `feats` es el
-atajo recomendado.
+A feat can also be declared as an `optionSets` option with `"setId": "feats"`; `feats` is the
+recommended shortcut.
 
 ### `Item`
 
-Mismos campos que los objetos homebrew de una campaña.
+Same fields as a campaign's homebrew items.
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo. |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `localizedNames` | `object?` | Nombre en español: `{ "es": "…" }`, ≤ 100 ([ver abajo](#nombres-en-español-localizednames)). |
-| `category` | `string` | **Obligatorio**. `Weapon`, `Armor`, `Shield`, `AdventuringGear`, `Tool`, `Mount`, `Consumable`, `MagicItem` u `Other` (exactamente así). |
+| `index` | `string` | **Required**, with prefix. |
+| `name` | `string` | **Required**, ≤ 200. |
+| `localizedNames` | `object?` | Spanish name: `{ "es": "…" }`, ≤ 100 ([see below](#spanish-names-localizednames)). |
+| `category` | `string` | **Required**. `Weapon`, `Armor`, `Shield`, `AdventuringGear`, `Tool`, `Mount`, `Consumable`, `MagicItem` or `Other` (exactly like that). |
 | `subcategory` | `string?` | ≤ 100 ("Martial Melee", "Light Armor", "Potion"). |
-| `rarity` | `string?` | `Common`, `Uncommon`, `Rare`, `VeryRare`, `Legendary`, `Artifact` o `Varies`. |
-| `requiresAttunement` | `bool?` | Por defecto `false`. |
-| `costCp` | `int?` | Precio en piezas de cobre, 0–1 000 000 000. |
-| `weightLb` | `number?` | Peso en libras, 0–100 000. |
+| `rarity` | `string?` | `Common`, `Uncommon`, `Rare`, `VeryRare`, `Legendary`, `Artifact` or `Varies`. |
+| `requiresAttunement` | `bool?` | Defaults to `false`. |
+| `costCp` | `int?` | Price in copper pieces, 0–1,000,000,000. |
+| `weightLb` | `number?` | Weight in pounds, 0–100,000. |
 | `damageDice` | `string?` | ≤ 32 (`1d8`). |
 | `damageType` | `string?` | ≤ 32 (`slashing`). |
-| `versatileDice` | `string?` | ≤ 32. Daño a dos manos de las armas versátiles. |
-| `properties` | `string[]?` | ≤ 50 entradas de ≤ 100 (`finesse`, `versatile`...). |
-| `rangeNormal`, `rangeLong` | `int?` | Alcance en pies, 0–10 000. |
-| `armorClassBase` | `int?` | CA base de armaduras y escudos, 0–30. |
-| `addDexModifier` | `bool?` | Si la armadura suma el modificador de Destreza. |
-| `maxDexBonus` | `int?` | Máximo de Destreza sumado, 0–10. |
-| `strengthMinimum` | `int?` | Fuerza mínima, 0–30. |
-| `stealthDisadvantage` | `bool?` | Desventaja en Sigilo. Por defecto `false`. |
-| `description` | `string[]?` | Párrafos. |
-| `effects` | `string[]?` | ≤ 50 efectos en texto libre de ≤ 500. |
-| `modifiers` | `Modifier[]?` | ≤ 10 efectos estructurados sobre la hoja (ver abajo). |
-| `attunementClasses` | `string[]?` | Con `requiresAttunement: true`: índices de las clases que pueden sintonizarlo (`["mipaquete-vigia"]`), del propio paquete o de los paquetes base; una clase que no existe es un error. Un personaje sin nivel en ninguna recibe un 400 al sintonizar ("Solo pueden sintonizar este objeto personajes de estas clases: …"). |
-| `contents` | `StartingItem[]?` | Contenido de un paquete de equipo (`explorers-pack` → mochila, saco de dormir...): la API lo muestra con el equipo inicial. Cada entrada como un [`StartingItem`](#startingequipment). |
+| `versatileDice` | `string?` | ≤ 32. Two-handed damage of versatile weapons. |
+| `properties` | `string[]?` | ≤ 50 entries of ≤ 100 (`finesse`, `versatile`...). |
+| `rangeNormal`, `rangeLong` | `int?` | Range in feet, 0–10,000. |
+| `armorClassBase` | `int?` | Base AC of armor and shields, 0–30. |
+| `addDexModifier` | `bool?` | Whether the armor adds the Dexterity modifier. |
+| `maxDexBonus` | `int?` | Maximum Dexterity added, 0–10. |
+| `strengthMinimum` | `int?` | Minimum Strength, 0–30. |
+| `stealthDisadvantage` | `bool?` | Disadvantage on Stealth. Defaults to `false`. |
+| `description` | `string[]?` | Paragraphs. |
+| `effects` | `string[]?` | ≤ 50 free-text effects of ≤ 500. |
+| `modifiers` | `Modifier[]?` | ≤ 10 structured effects on the sheet (see below). |
+| `attunementClasses` | `string[]?` | With `requiresAttunement: true`: indices of the classes that can attune to it (`["mipaquete-vigia"]`), from the pack itself or the base packs; a class that does not exist is an error. A character with no level in any of them gets a 400 when attuning ("Only characters of these classes can attune to this item: …"). |
+| `contents` | `StartingItem[]?` | Contents of an equipment pack (`explorers-pack` → backpack, bedroll...): the API shows it with the starting equipment. Each entry like a [`StartingItem`](#startingequipment). |
 
-**`Modifier`** (igual que `ItemModifier` de la fase 11, activo mientras el objeto está equipado y,
-si lo requiere, sintonizado):
+**`Modifier`** (same as `ItemModifier`, active while the item is equipped and,
+if it requires it, attuned):
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `kind` | `string` | **Obligatorio**: `AbilityBonus`, `AbilitySet`, `SaveBonus`, `SkillBonus`, `ArmorClassBonus`, `AttackBonus`, `DamageBonus`, `SpeedBonus`, `HitPointsMaxBonus` o `InitiativeBonus`. Los tipos de [reglas de la hoja](#modificadores-de-reglas-de-la-hoja) (`ArmorClassFormula`, `CriticalRange`...) solo valen en opciones, dotes y rasgos: en un objeto dan error en `items[i].modifiers[j]`. |
-| `target` | `string?` | Característica (`str`...`cha`) obligatoria en `AbilityBonus` y `AbilitySet`; característica o `null` (todas) en `SaveBonus`; índice de habilidad o `null` (todas) en `SkillBonus`, ≤ 64; `null` en el resto. |
-| `value` | `int` | **Obligatorio**. −10 a 30; en `AbilitySet`, 1 a 30. |
+| `kind` | `string` | **Required**: `AbilityBonus`, `AbilitySet`, `SaveBonus`, `SkillBonus`, `ArmorClassBonus`, `AttackBonus`, `DamageBonus`, `SpeedBonus`, `HitPointsMaxBonus` or `InitiativeBonus`. The [sheet rules](#sheet-rule-modifiers) types (`ArmorClassFormula`, `CriticalRange`...) are only valid in options, feats and features: on an item they give an error at `items[i].modifiers[j]`. |
+| `target` | `string?` | Ability (`str`...`cha`) required in `AbilityBonus` and `AbilitySet`; ability or `null` (all) in `SaveBonus`; skill index or `null` (all) in `SkillBonus`, ≤ 64; `null` in the rest. |
+| `value` | `int` | **Required**. −10 to 30; in `AbilitySet`, 1 to 30. |
 
-#### Secciones `weapon`, `armor`, `tool`, `ammunition` y `firearm`
+#### `weapon`, `armor`, `tool`, `ammunition` and `firearm` sections
 
-En lugar de los campos sueltos de arma o armadura, un objeto puede llevar secciones. `category` se
-deduce de ellas si falta (`Weapon`, `Armor` o `Shield`, `Tool`, `Consumable` para la munición).
+Instead of the loose weapon or armor fields, an item can carry sections. `category` is
+deduced from them if missing (`Weapon`, `Armor` or `Shield`, `Tool`, `Consumable` for ammunition).
 
-| Sección | Campos |
+| Section | Fields |
 | --- | --- |
-| `weapon` | `category` (**obligatorio**: `simple`, `martial` o `exotic`), `range` (**obligatorio**: `melee` o `ranged`), `damage` (**obligatorio**, dados), `damageType` (**obligatorio**), `versatileDamage`, `properties` (`string[]`), `rangeNormal`, `rangeLong`, `special` (texto de una propiedad especial, ≤ 10 000), `addAbilityToDamage`, `requires` y `alternate` (ver abajo). La subcategoría por defecto es "Martial Ranged", "Simple Melee"... |
-| `armor` | `category` (**obligatorio**: `light`, `medium`, `heavy` o `shield`), `baseAc` (**obligatorio**), `dexBonus` (por defecto, sí salvo las pesadas), `maxDexBonus` (por defecto 2 en las intermedias), `strMin`, `stealthDisadvantage` y `exotic` (`true`: armadura exótica; conserva su categoría de peso y añade la propiedad `exotic`; no admitido en escudos). |
-| `tool` | `true`: el objeto es una herramienta. |
-| `ammunition` | `true`: el objeto es munición (subcategoría "Ammunition"). |
-| `firearm` | `{ "reload": 1-100?, "misfire": 1-20?, "era": "renaissance"? }`: arma de fuego con su recarga (disparos entre recargas), su fallo (resultado del d20 igual o inferior con el que se encasquilla; sin `misfire`, el arma no se encasquilla) y su época (texto ≤ 100, en minúsculas). Son informativos: la app los muestra en el detalle del arma y no los tira. Necesita `weapon` y añade la propiedad `firearm`. |
+| `weapon` | `category` (**required**: `simple`, `martial` or `exotic`), `range` (**required**: `melee` or `ranged`), `damage` (**required**, dice), `damageType` (**required**), `versatileDamage`, `properties` (`string[]`), `rangeNormal`, `rangeLong`, `special` (text of a special property, ≤ 10,000), `addAbilityToDamage`, `requires` and `alternate` (see below). The default subcategory is "Martial Ranged", "Simple Melee"... |
+| `armor` | `category` (**required**: `light`, `medium`, `heavy` or `shield`), `baseAc` (**required**), `dexBonus` (default: yes except heavy), `maxDexBonus` (default 2 for medium), `strMin`, `stealthDisadvantage` and `exotic` (`true`: exotic armor; it keeps its weight category and adds the `exotic` property; not allowed on shields). |
+| `tool` | `true`: the item is a tool. |
+| `ammunition` | `true`: the item is ammunition ("Ammunition" subcategory). |
+| `firearm` | `{ "reload": 1-100?, "misfire": 1-20?, "era": "renaissance"? }`: a firearm with its reload (shots between reloads), its misfire (d20 result equal or lower with which it jams; without `misfire`, the weapon does not jam) and its era (text ≤ 100, lowercase). They are informational: the app shows them in the weapon detail and does not roll them. It needs `weapon` and adds the `firearm` property. |
 
-`weapon` y los campos sueltos de arma (`damageDice`, `properties`...) no se pueden combinar, ni
-`armor` con los sueltos de armadura, ni `weapon` con `armor`. Lo que no tiene columna propia
-(`special`, `tool`, `ammunition`, `firearm`) llega a la app en `systemData` del detalle del objeto
+`weapon` and the loose weapon fields (`damageDice`, `properties`...) cannot be combined, nor can
+`armor` with the loose armor fields, nor `weapon` with `armor`. What has no column of its own
+(`special`, `tool`, `ammunition`, `firearm`) reaches the app in `systemData` of the item detail
 (`GET /api/v1/systems/dnd5e/catalog/items/{id}`):
 `{ "special": "...", "firearm": { "reload": 1, "misfire": 2 } }`.
 
-**Competencias de arma y armadura.** Además de `simple-weapons`, `martial-weapons`, las armaduras
-(`light-armor`, `medium-armor`, `heavy-armor`, `shields`) y el índice de un arma, el formato reconoce
-estas claves en `grants`, en `prerequisites.proficiency`, en `multiclassing.proficiencies` y en las
-competencias de la hoja:
+**Weapon and armor proficiencies.** In addition to `simple-weapons`, `martial-weapons`, the armors
+(`light-armor`, `medium-armor`, `heavy-armor`, `shields`) and the index of a weapon, the format recognizes
+these keys in `grants`, in `prerequisites.proficiency`, in `multiclassing.proficiencies` and in the
+sheet proficiencies:
 
-| Clave (alias) | Cubre |
+| Key (alias) | Covers |
 | --- | --- |
-| `exotic-weapons` (`exotic`) | Armas con `weapon.category: "exotic"` que no son de fuego ni bombas. |
-| `simple-firearms`, `martial-firearms`, `exotic-firearms` | Armas con sección `firearm` de esa categoría. Las armas de fuego **no** las cubren `simple-weapons` ni `martial-weapons`. |
-| `bombs` (`bomb`) | Armas con la propiedad `bomb` en `weapon.properties`, sea cual sea su categoría. |
-| `exotic-armor` (`exotic`) | Armaduras con `armor.exotic: true` (`all-armor` no las cubre). |
+| `exotic-weapons` (`exotic`) | Weapons with `weapon.category: "exotic"` that are not firearms or bombs. |
+| `simple-firearms`, `martial-firearms`, `exotic-firearms` | Weapons with a `firearm` section of that category. Firearms are **not** covered by `simple-weapons` or `martial-weapons`. |
+| `bombs` (`bomb`) | Weapons with the `bomb` property in `weapon.properties`, whatever their category. |
+| `exotic-armor` (`exotic`) | Armor with `armor.exotic: true` (`all-armor` does not cover it). |
 
 ```json
 {"index": "mipaquete-guadana-doble", "name": "Guadaña doble", "weapon": {"category": "exotic", "range": "melee", "damage": "1d10", "damageType": "slashing"}},
@@ -690,19 +687,19 @@ competencias de la hoja:
 {"index": "mipaquete-coraza-de-runas", "name": "Coraza de runas", "armor": {"category": "medium", "baseAc": 15, "exotic": true}}
 ```
 
-El tipo de arma de fuego es la propia `weapon.category` (un trabuco `exotic` con `firearm` pide
+The firearm type is the `weapon.category` itself (an `exotic` blunderbuss with `firearm` requires
 `exotic-firearms`).
 
-**Reglas del arma** (en `weapon`, todas opcionales; viajan en `systemData`):
+**Weapon rules** (in `weapon`, all optional; they travel in `systemData`):
 
-| Campo | Efecto en los ataques de la hoja |
+| Field | Effect on the sheet's attacks |
 | --- | --- |
-| `addAbilityToDamage` | `bool`. Si el daño suma el modificador de característica. Por defecto sí, **salvo las armas de fuego**, que no lo suman si no se pone `true`. |
-| `requires` | Puntuaciones mínimas para usarla sin penalización: `{ "str": 15 }` (1–30). Por debajo, el ataque lleva el aviso "Requiere Fuerza 15; tienes 12." en `warnings`. |
-| `alternate` | Segundo perfil (armas dobles o de cambio): `{ "name"?, "range"?, "damage", "damageType"?, "versatileDamage"?, "properties"?, "rangeNormal"?, "rangeLong"? }`. La hoja muestra un segundo ataque con el mismo `itemId`, llamado `name` o "<arma> (perfil alternativo)"; lo que falta se toma del arma. |
+| `addAbilityToDamage` | `bool`. Whether the damage adds the ability modifier. Defaults to yes, **except firearms**, which do not add it unless `true` is set. |
+| `requires` | Minimum scores to use it without penalty: `{ "str": 15 }` (1–30). Below them, the attack carries the warning "Requires Strength 15; you have 12." in `warnings`. |
+| `alternate` | Second profile (double or switch weapons): `{ "name"?, "range"?, "damage", "damageType"?, "versatileDamage"?, "properties"?, "rangeNormal"?, "rangeLong"? }`. The sheet shows a second attack with the same `itemId`, named `name` or "<weapon> (alternate profile)"; what is missing is taken from the weapon. |
 
-Las armas `heavy` añaden el aviso "Desventaja: arma pesada y tamaño pequeño." a los personajes de
-tamaño `tiny` o `small` (ver `grants.size`).
+`heavy` weapons add the warning "Disadvantage: heavy weapon and small size." to characters of
+size `tiny` or `small` (see `grants.size`).
 
 ```json
 {"index": "mipaquete-pistola", "name": "Pistola de ejemplo",
@@ -715,17 +712,17 @@ tamaño `tiny` o `small` (ver `grants.size`).
  "requiresAttunement": true, "attunementClasses": ["mipaquete-vigia"]}
 ```
 
-**Filtro del catálogo.** `GET /api/v1/systems/dnd5e/catalog/items?group=<grupo>` filtra por grupo:
-`simple`, `martial` (armas de esa categoría), `exotic` (armas exóticas y armaduras con `exotic`),
-`firearm` (propiedad `firearm`) y `bomb` (propiedad `bomb`); otro valor da 400. El compendio de la app
-lo ofrece como desplegable "Grupo" junto a la categoría.
+**Catalog filter.** `GET /api/v1/systems/dnd5e/catalog/items?group=<group>` filters by group:
+`simple`, `martial` (weapons of that category), `exotic` (exotic weapons and armor with `exotic`),
+`firearm` (`firearm` property) and `bomb` (`bomb` property); any other value gives 400. The app's compendium
+offers it as a "Group" dropdown next to the category.
 
 ### `ItemOverride`
 
-Los índices de un paquete llevan su prefijo y no pueden coincidir con los del SRD, así que un paquete
-no puede redefinir un objeto del SRD en `items`. Con `itemOverrides` le da **otra descripción**
-(y solo la descripción: el resto de los datos del objeto no cambian) a un objeto del SRD o de un
-paquete de `requires`, por ejemplo para ampliar el texto de unas herramientas de artesano.
+A pack's indices carry its prefix and cannot match those of the SRD, so a pack
+cannot redefine an SRD item in `items`. With `itemOverrides` it gives **another description**
+(and only the description: the rest of the item's data does not change) to an item of the SRD or of a
+pack in `requires`, for example to extend the text of some artisan's tools.
 
 ```json
 "itemOverrides": [
@@ -734,91 +731,91 @@ paquete de `requires`, por ejemplo para ampliar el texto de unas herramientas de
 ]
 ```
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `item` | `string` | **Obligatorio**. Índice de un objeto del SRD o de un paquete de `requires`, sin repetir dentro de la sección. Un objeto del propio paquete es un error: su descripción va en `items`. |
-| `description` | `string[]` | **Obligatorio**: al menos un párrafo, ninguno vacío, con los límites de las descripciones de objeto (≤ 200 párrafos de ≤ 10 000). |
+| `item` | `string` | **Required**. Index of an SRD item or of an item in a pack in `requires`, with no repeats within the section. An item of the pack itself is an error: its description goes in `items`. |
+| `description` | `string[]` | **Required**: at least one paragraph, none empty, with the limits of item descriptions (≤ 200 paragraphs of ≤ 10,000). |
 
-Como mucho 500 entradas por paquete. El paquete base no admite la sección.
+At most 500 entries per pack. The base pack does not accept the section.
 
-Mientras el paquete está importado, el objeto muestra la descripción del paquete en todas partes
-(detalle del catálogo, opciones de herramienta del asistente de origen y de la subida de nivel,
-inventarios...), esté o no activo el paquete en la campaña. Si varios paquetes sobreescriben el
-mismo objeto gana el **último importado** (reimportar un paquete lo vuelve a poner por delante);
-al borrar ese paquete vuelve a valer el anterior, y al borrar el último el objeto recupera su
-descripción original. Reimportar el SRD (por un cambio de versión) conserva las sobreescrituras.
+While the pack is imported, the item shows the pack's description everywhere
+(catalog detail, tool options in the origin wizard and in level-up,
+inventories...), whether or not the pack is active in the campaign. If several packs override the
+same item, the **last one imported** wins (reimporting a pack puts it in front again);
+when that pack is deleted the previous one applies again, and when the last one is deleted the item recovers its
+original description. Reimporting the SRD (because of a version change) keeps the overrides.
 
 ### `Spell`
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo. |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `level` | `int` | **Obligatorio**, 0 (truco) a 9. |
-| `school` | `string` | **Obligatorio**: `abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`, `necromancy` o `transmutation`. |
-| `castingTime`, `range`, `duration` | `string` | **Obligatorios**, ≤ 100 ("1 action", "60 feet", "Instantaneous"). |
-| `components` | `string[]?` | `V`, `S` y/o `M`. |
-| `material` | `string?` | ≤ 10 000. |
-| `concentration`, `ritual` | `bool?` | Por defecto `false`. El servidor también los deduce de una `duration` que empieza por "Concentration" ("Concentration, up to 1 minute") y de un `castingTime` que dice "ritual" ("10 minutes (ritual)"); la API siempre devuelve los dos booleanos. |
-| `trigger` | `string?` | Una línea, ≤ 160: cuándo se lanza (una reacción: "Cuando te impacta un ataque"). Ver [requisitos y disparadores](#requisitos-disparadores-y-normalización). |
-| `description`, `higherLevel` | `string[]?` | Párrafos. |
-| `classes` | `string[]?` | Clases que pueden aprenderlo: del SRD, de `requires` o del propio paquete. `lists` es un sinónimo (se suman). Una clase también puede incluir el conjuro desde su [`spellList`](#class). |
-| `subclasses` | `string[]?` | Subclases del SRD o del propio paquete. |
-| `attackType` | `string?` | `melee`, `ranged` o `null`. |
-| `damage` | `SpellDamage?` o `SpellDamage[]?` | `null` si no hace daño. Una lista cuando el conjuro hace daño de varios tipos (golpe flamígero: fuego y radiante). |
-| `healAtSlotLevel` | `{ "<nivel>": string }?` | Curación por nivel de espacio (claves `"1"` a `"9"`): `"1d8 + MOD"` (`MOD` es el modificador de lanzamiento). Sin `category`, un conjuro que cura es `Healing`. |
-| `dcAbility` | `string?` | Característica de la salvación (`dex`, `wis`...). |
-| `tags` | `string[]?` | Etiquetas del conjuro: índices de `reference.spellTags` del paquete o de sus paquetes requeridos (ver [etiquetas de conjuro](#etiquetas-de-conjuro)). |
-| `category` | `string?` | Opcional: `Healing`, `Damage`, `Control`, `Buff`, `Defense`, `Utility` o `Summoning` (sin distinguir mayúsculas). La app la muestra como icono junto al nombre. Si falta se deduce: con `damage` → `Damage`; con `dcAbility` y sin daño → `Control`; si no, `Utility`. |
+| `index` | `string` | **Required**, with prefix. |
+| `name` | `string` | **Required**, ≤ 200. |
+| `level` | `int` | **Required**, 0 (cantrip) to 9. |
+| `school` | `string` | **Required**: `abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`, `necromancy` or `transmutation`. |
+| `castingTime`, `range`, `duration` | `string` | **Required**, ≤ 100 ("1 action", "60 feet", "Instantaneous"). |
+| `components` | `string[]?` | `V`, `S` and/or `M`. |
+| `material` | `string?` | ≤ 10,000. |
+| `concentration`, `ritual` | `bool?` | Default `false`. The server also deduces them from a `duration` that starts with "Concentration" ("Concentration, up to 1 minute") and from a `castingTime` that says "ritual" ("10 minutes (ritual)"); the API always returns both booleans. |
+| `trigger` | `string?` | One line, ≤ 160: when it is cast (a reaction: "When an attack hits you"). See [requirements and triggers](#requirements-triggers-and-normalization). |
+| `description`, `higherLevel` | `string[]?` | Paragraphs. |
+| `classes` | `string[]?` | Classes that can learn it: from the SRD, from `requires` or from the pack itself. `lists` is a synonym (they are added together). A class can also include the spell from its [`spellList`](#class). |
+| `subclasses` | `string[]?` | Subclasses from the SRD or from the pack itself. |
+| `attackType` | `string?` | `melee`, `ranged` or `null`. |
+| `damage` | `SpellDamage?` or `SpellDamage[]?` | `null` if it does no damage. A list when the spell deals damage of several types (flame strike: fire and radiant). |
+| `healAtSlotLevel` | `{ "<level>": string }?` | Healing per slot level (keys `"1"` to `"9"`): `"1d8 + MOD"` (`MOD` is the spellcasting modifier). Without `category`, a spell that heals is `Healing`. |
+| `dcAbility` | `string?` | Saving throw ability (`dex`, `wis`...). |
+| `tags` | `string[]?` | Spell tags: indices of `reference.spellTags` of the pack or of its required packs (see [spell tags](#spell-tags)). |
+| `category` | `string?` | Optional: `Healing`, `Damage`, `Control`, `Buff`, `Defense`, `Utility` or `Summoning` (case-insensitive). The app shows it as an icon next to the name. If missing it is deduced: with `damage` → `Damage`; with `dcAbility` and no damage → `Control`; otherwise `Utility`. |
 
-**`SpellDamage`**: `type` (`string?`, ≤ 32, p. ej. `Radiant`), `atSlotLevel` (objeto con claves `"1"`
-a `"9"` y dados como valor) y/o `atCharacterLevel` (claves `"1"` a `"20"`, para trucos). Al menos uno
-de los dos mapas.
+**`SpellDamage`**: `type` (`string?`, ≤ 32, e.g. `Radiant`), `atSlotLevel` (an object with keys `"1"`
+to `"9"` and dice as the value) and/or `atCharacterLevel` (keys `"1"` to `"20"`, for cantrips). At least one
+of the two maps.
 
 ### `Race`
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo. |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `localizedNames` | `object?` | Nombre en español: `{ "es": "…" }`, ≤ 100 ([ver abajo](#nombres-en-español-localizednames)). |
-| `speed` | `int` | **Obligatorio**, 0–200 pies. |
-| `size` | `string` | **Obligatorio**: `Tiny`, `Small`, `Medium`, `Large`, `Huge` o `Gargantuan`. |
-| `sizeDescription`, `age`, `alignment` | `string?` | ≤ 10 000. |
-| `abilityBonuses` | `AbilityBonus[]?` | `{ "ability": "str".."cha", "bonus": -10..10 }`, ambos obligatorios. |
-| `languages` | `string[]?` | ≤ 50 entradas de ≤ 100 ("Common"). |
-| `traits` | `(Trait \| string)[]?` | Rasgos de la raza; un texto es el índice de un [rasgo compartido](#rasgos-compartidos) de `traits[]` en la raíz. |
-| `subraces` | `Subrace[]?` | Subrazas. |
-| `choices` | `OriginChoices?` | Decisiones que la raza pide al crear el personaje (ver abajo). |
-| `resistances` | `string[]?` | Tipos de daño que la raza resiste siempre (`fire`, `poison`...). |
-| `grants` | `Grants?` | Competencias, idiomas y conjuros fijos de la raza ([ver abajo](#grants-de-raza-y-subraza)). |
-| `extends` | `string?` | Índice de una raza del SRD o de un paquete de `requires`: la entrada **amplía** esa raza en lugar de definir una nueva ([ver abajo](#ampliar-una-raza-existente)). |
-| `heightWeight` | `HeightWeight?` | Tabla de altura y peso aleatorios de la raza ([ver abajo](#heightweight-de-raza-y-subraza)). |
+| `index` | `string` | **Required**, with prefix. |
+| `name` | `string` | **Required**, ≤ 200. |
+| `localizedNames` | `object?` | Spanish name: `{ "es": "…" }`, ≤ 100 ([see below](#spanish-names-localizednames)). |
+| `speed` | `int` | **Required**, 0–200 feet. |
+| `size` | `string` | **Required**: `Tiny`, `Small`, `Medium`, `Large`, `Huge` or `Gargantuan`. |
+| `sizeDescription`, `age`, `alignment` | `string?` | ≤ 10,000. |
+| `abilityBonuses` | `AbilityBonus[]?` | `{ "ability": "str".."cha", "bonus": -10..10 }`, both required. |
+| `languages` | `string[]?` | ≤ 50 entries of ≤ 100 ("Common"). |
+| `traits` | `(Trait \| string)[]?` | Race traits; a string is the index of a [shared trait](#shared-traits) in the root `traits[]`. |
+| `subraces` | `Subrace[]?` | Subraces. |
+| `choices` | `OriginChoices?` | Decisions the race asks for when creating the character (see below). |
+| `resistances` | `string[]?` | Damage types the race always resists (`fire`, `poison`...). |
+| `grants` | `Grants?` | Fixed proficiencies, languages and spells of the race ([see below](#race-and-subrace-grants)). |
+| `extends` | `string?` | Index of an SRD race or of a race in a pack in `requires`: the entry **extends** that race instead of defining a new one ([see below](#extending-an-existing-race)). |
+| `heightWeight` | `HeightWeight?` | The race's random height and weight table ([see below](#race-and-subrace-heightweight)). |
 
-**`Subrace`**: `index` (**obligatorio**, con prefijo), `name` (**obligatorio**, ≤ 200), `localizedNames`, `description`
-(`string?`, un solo texto de ≤ 10 000), `abilityBonuses` (`AbilityBonus[]?`), `traits` (`Trait[]?`),
-`choices` (`OriginChoices?`), `resistances` (`string[]?`), `speed` (`int?`, 0–200: velocidad que
-**sustituye** a la de la raza; la hoja la desglosa como "Raza 30" + "<subraza> +5") y `grants`
-(`Grants?`, como los de la raza) y `heightWeight` (`HeightWeight?`: **sustituye**
-a la de la raza).
+**`Subrace`**: `index` (**required**, with prefix), `name` (**required**, ≤ 200), `localizedNames`, `description`
+(`string?`, a single text of ≤ 10,000), `abilityBonuses` (`AbilityBonus[]?`), `traits` (`Trait[]?`),
+`choices` (`OriginChoices?`), `resistances` (`string[]?`), `speed` (`int?`, 0–200: a speed that
+**replaces** the race's; the sheet breaks it down as "Race 30" + "<subrace> +5"), `grants`
+(`Grants?`, like the race's) and `heightWeight` (`HeightWeight?`: **replaces**
+the race's).
 
-#### Ampliar una raza existente
+#### Extending an existing race
 
-Con `extends` solo se leen `subraces`, `traits`, `grants` y `heightWeight`; el resto de campos de una raza nueva no
-aplica (`index` y `name` se ignoran y pueden servir de comentario). `speed`, `size`, `abilityBonuses` y
-`languages` dan error: los define la raza base. Reglas:
+With `extends` only `subraces`, `traits`, `grants` and `heightWeight` are read; the other fields of a new race do not
+apply (`index` and `name` are ignored and can serve as a comment). `speed`, `size`, `abilityBonuses` and
+`languages` give an error: the base race defines them. Rules:
 
-- La raza base debe existir en el SRD o en un paquete de `requires` y no puede ser del propio
-  paquete (sus subrazas van en su definición). Cada raza se amplía una sola vez por paquete.
-- Las subrazas se registran con la raza base y con el paquete como origen: aparecen en el catálogo y en
-  el asistente junto a las del SRD, y al desinstalar el paquete desaparecen. Los personajes que las
-  tenían conservan el índice y la hoja avisa de "Contenido no disponible"; sus competencias y conjuros
-  de subraza se retiran en el siguiente recálculo de la hoja.
-- `traits` y `grants` se añaden a los de la raza base (los rasgos al detalle de la raza; las
-  concesiones a todos los personajes de esa raza) mientras el paquete esté instalado.
-- `heightWeight` da a la raza base una tabla de altura y peso (el SRD no trae ninguna); si varios
-  paquetes la dan, manda la del último. La de una subraza manda siempre sobre la de la raza.
-- Reimportar el SRD o el paquete dueño de la raza base no borra las subrazas añadidas.
+- The base race must exist in the SRD or in a pack in `requires` and cannot belong to the pack
+  itself (its subraces go in its definition). Each race is extended only once per pack.
+- Subraces are registered with the base race and with the pack as origin: they appear in the catalog and in
+  the wizard alongside the SRD ones, and when the pack is uninstalled they disappear. Characters that
+  had them keep the index and the sheet warns "Content not available"; their subrace proficiencies and spells
+  are removed on the next recalculation of the sheet.
+- `traits` and `grants` are added to those of the base race (the traits to the race detail; the
+  grants to all characters of that race) while the pack is installed.
+- `heightWeight` gives the base race a height and weight table (the SRD has none); if several
+  packs provide it, the last one wins. A subrace's always takes precedence over the race's.
+- Reimporting the SRD or the pack that owns the base race does not delete the added subraces.
 
 ```json
 "races": [
@@ -840,53 +837,53 @@ aplica (`index` y `name` se ignoran y pueden servir de comentario). `speed`, `si
 ]
 ```
 
-#### `Grants` de raza y subraza
+#### Race and subrace `Grants`
 
-Mismo formato que los [`Grants` de las opciones](#option), con estas diferencias:
+Same format as the [`Grants` of options](#option), with these differences:
 
-- Se aplican al crear o cambiar la raza (o la subraza) con origen "Raza" y se retiran al cambiarla. Si
-  el personaje ya tenía la competencia por otra vía, la conserva con su origen.
-- `spells[].minLevel` es el **nivel total** del personaje (no el de una clase).
-- Un conjuro o truco que conceden a la vez la raza y la subraza es de la **subraza**: su `minLevel` sustituye al de
-  la raza (la raza lo da a nivel 3 y la subraza a nivel 1: el personaje de esa subraza lo tiene desde el nivel 1).
-- Los conjuros y trucos se conceden siempre preparados y sin clase (en la API, `classIndex` = `race`).
-  La hoja muestra la sección "Raza" en Hechizos con la CD y el ataque calculados con
-  `spellcastingAbility` (`str`..`cha`), **obligatoria** cuando hay `spells` o `cantrips`. Si raza y
-  subraza la indican, manda la de la subraza.
-- `spells[].usesPerLongRest` (`int?`, 1–20) crea un recurso automático con el nombre del conjuro, ese
-  máximo y recarga en descanso largo, desde el nivel en que se concede (clave `race.<conjuro>`).
+- They are applied when creating or changing the race (or subrace) with origin "Race" and are removed when it is changed. If
+  the character already had the proficiency another way, it keeps it with its origin.
+- `spells[].minLevel` is the character's **total level** (not that of a class).
+- A spell or cantrip granted by both the race and the subrace belongs to the **subrace**: its `minLevel` replaces that of
+  the race (the race gives it at level 3 and the subrace at level 1: a character of that subrace has it from level 1).
+- Spells and cantrips are always granted prepared and with no class (in the API, `classIndex` = `race`).
+  The sheet shows the "Race" section under Spells with the DC and attack computed with
+  `spellcastingAbility` (`str`..`cha`), **required** when there are `spells` or `cantrips`. If race and
+  subrace both specify it, the subrace's wins.
+- `spells[].usesPerLongRest` (`int?`, 1–20) creates an automatic resource named after the spell, with that
+  maximum and recharging on a long rest, from the level at which it is granted (key `race.<spell>`).
 
-Las razas del SRD importan así sus competencias fijas (las `proficiencies` de sus rasgos: armas del
-enano, Keen Senses del elfo, entrenamiento con armas del alto elfo, herramientas del gnomo de las rocas…).
+The SRD races import their fixed proficiencies this way (the `proficiencies` of their traits: dwarf weapons,
+elf Keen Senses, high elf weapon training, rock gnome tools…).
 
-#### `HeightWeight` de raza y subraza
+#### Race and subrace `HeightWeight`
 
-Tabla de altura y peso aleatorios (como la del capítulo 4 de las reglas básicas). Sin efecto mecánico:
-el asistente y el editor de la hoja ofrecen un botón "Tirar" que rellena la altura y el peso del
-personaje, que el jugador puede escribir a mano igualmente.
+Random height and weight table (like the one in chapter 4 of the basic rules). No mechanical effect:
+the wizard and the sheet editor offer a "Roll" button that fills in the character's height and weight,
+which the player can also type by hand.
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `baseHeightInches` | `int` | **Obligatorio**, 1–120 pulgadas. |
-| `heightModifier` | `string` | **Obligatorio**. Dados `NdM` (1–10 dados de 2–100 caras) o un entero 1–100. |
-| `baseWeightPounds` | `int` | **Obligatorio**, 1–1000 libras. |
-| `weightModifier` | `string` | **Obligatorio**, mismo formato que `heightModifier` (`"1"` multiplica por 1). |
+| `baseHeightInches` | `int` | **Required**, 1–120 inches. |
+| `heightModifier` | `string` | **Required**. Dice `NdM` (1–10 dice of 2–100 sides) or an integer 1–100. |
+| `baseWeightPounds` | `int` | **Required**, 1–1000 pounds. |
+| `weightModifier` | `string` | **Required**, same format as `heightModifier` (`"1"` multiplies by 1). |
 
-Altura = `baseHeightInches` + tirada de `heightModifier` (pulgadas). Peso = `baseWeightPounds` +
-(esa misma tirada de altura × tirada de `weightModifier`) (libras). La app los muestra en pies y
-pulgadas y en libras, con la conversión métrica al lado.
+Height = `baseHeightInches` + roll of `heightModifier` (inches). Weight = `baseWeightPounds` +
+(that same height roll × roll of `weightModifier`) (pounds). The app shows them in feet and
+inches and in pounds, with the metric conversion alongside.
 
 ```json
 "heightWeight": { "baseHeightInches": 50, "heightModifier": "2d8", "baseWeightPounds": 100, "weightModifier": "2d4" }
 ```
 
-**`Trait`**: `index` (**obligatorio**, con prefijo, único en todo el paquete), `name` (**obligatorio**,
-≤ 200) y `description` (`string[]?`).
+**`Trait`**: `index` (**required**, with prefix, unique across the whole pack), `name` (**required**,
+≤ 200) and `description` (`string[]?`).
 
-#### Rasgos compartidos
+#### Shared traits
 
-Un rasgo que tienen varias razas o subrazas (Visión en la oscuridad) se declara una vez en
-`traits[]`, en la raíz del paquete, y cada raza o subraza lo cita por índice en su lista de `traits`:
+A trait that several races or subraces have (Darkvision) is declared once in
+`traits[]`, at the pack root, and each race or subrace cites it by index in its `traits` list:
 
 ```json
 "traits": [
@@ -896,52 +893,52 @@ Un rasgo que tienen varias razas o subrazas (Visión en la oscuridad) se declara
 "races": [{ "index": "reinos-ejemplo-viajero", "traits": ["reinos-ejemplo-ojos-de-lechuza"] }]
 ```
 
-`races` y `subraces` son las razas (del paquete o del catálogo) y subrazas (del paquete) que tienen
-el rasgo; un índice citado en una raza que no esté en `traits[]` es un error.
+`races` and `subraces` are the races (from the pack or the catalog) and subraces (from the pack) that have
+the trait; an index cited in a race that is not in `traits[]` is an error.
 
 ### `Background`
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo. |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
+| `index` | `string` | **Required**, with prefix. |
+| `name` | `string` | **Required**, ≤ 200. |
 | `featureName` | `string?` | ≤ 200. |
-| `featureDescription` | `string[]?` | Párrafos. |
-| `skillProficiencies` | `string[]?` | Índices de habilidad del SRD (`perception`, `animal-handling`, `sleight-of-hand`...). |
-| `startingEquipmentText` | `string?` | ≤ 10 000. |
-| `startingEquipment` | `StartingEquipment?` | Equipo inicial estructurado. Sin él, el asistente de creación solo muestra `startingEquipmentText` y el jugador añade los objetos a mano. |
-| `choices` | `OriginChoices?` | Decisiones que el trasfondo pide al crear el personaje (idiomas, herramientas...). |
-| `personality` | `Personality?` | Tablas de rasgos de personalidad, ideales, vínculos y defectos ([ver abajo](#personality)). |
-| `optionalTables` | `BackgroundTable[]?` | Tablas opcionales del trasfondo (especialidad, origen...), ≤ 20 ([ver abajo](#backgroundtable)). |
+| `featureDescription` | `string[]?` | Paragraphs. |
+| `skillProficiencies` | `string[]?` | SRD skill indices (`perception`, `animal-handling`, `sleight-of-hand`...). |
+| `startingEquipmentText` | `string?` | ≤ 10,000. |
+| `startingEquipment` | `StartingEquipment?` | Structured starting equipment. Without it, the creation wizard only shows `startingEquipmentText` and the player adds the items by hand. |
+| `choices` | `OriginChoices?` | Decisions the background asks for when creating the character (languages, tools...). |
+| `personality` | `Personality?` | Tables of personality traits, ideals, bonds and flaws ([see below](#personality)). |
+| `optionalTables` | `BackgroundTable[]?` | Optional background tables (specialty, origin...), ≤ 20 ([see below](#backgroundtable)). |
 
 #### `Personality`
 
-Cada personaje tiene dos rasgos, un ideal, un vínculo y un defecto, que el asistente tira o deja elegir
-en estas tablas (o escribir a mano). El dado es implícito: el número de entradas (8 rasgos → d8). El
-SRD trae las del acólito; las demás solo llegan por paquetes.
+Each character has two traits, an ideal, a bond and a flaw, which the wizard rolls or lets the player pick
+from these tables (or type by hand). The die is implicit: the number of entries (8 traits → d8). The
+SRD brings those of the acolyte; the others only arrive through packs.
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `traits` | `string[]?` | 1..20 entradas, cada una ≤ 500. |
-| `ideals` | `Ideal[]?` | 1..20 entradas: `{ "text": string (obligatorio, ≤ 500), "alignment": string? (≤ 100) }`. |
-| `bonds` | `string[]?` | 1..20 entradas, cada una ≤ 500. |
-| `flaws` | `string[]?` | 1..20 entradas, cada una ≤ 500. |
+| `traits` | `string[]?` | 1..20 entries, each ≤ 500. |
+| `ideals` | `Ideal[]?` | 1..20 entries: `{ "text": string (required, ≤ 500), "alignment": string? (≤ 100) }`. |
+| `bonds` | `string[]?` | 1..20 entries, each ≤ 500. |
+| `flaws` | `string[]?` | 1..20 entries, each ≤ 500. |
 
-Hay que dar al menos una de las cuatro listas; una lista ausente es una tabla que el trasfondo no
-tiene (el asistente pide escribir el texto). `alignment` es un texto libre que la app muestra junto al
-ideal; el SRD usa `Lawful`, `Chaotic`, `Good`, `Evil`, `Neutral` y `Any` (la app los traduce), y
-cualquier otro texto se muestra tal cual.
+At least one of the four lists must be given; a missing list is a table the background does not
+have (the wizard asks for the text to be typed). `alignment` is free text that the app shows next to the
+ideal; the SRD uses `Lawful`, `Chaotic`, `Good`, `Evil`, `Neutral` and `Any` (the app translates them), and
+any other text is shown as is.
 
 #### `BackgroundTable`
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `key` | `string` | **Obligatorio**, minúsculas, números y guiones, ≤ 100, único en el trasfondo. |
-| `name` | `string` | **Obligatorio**, ≤ 200. Es el prefijo del resultado: "Especialidad". |
-| `entries` | `string[]` | **Obligatorio**, 1..20 entradas, cada una ≤ 500. Dado implícito = número de entradas. |
+| `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 100, unique within the background. |
+| `name` | `string` | **Required**, ≤ 200. It is the result prefix: "Especialidad". |
+| `entries` | `string[]` | **Required**, 1..20 entries, each ≤ 500. Implicit die = number of entries. |
 
-El jugador se queda con una entrada, que se guarda en la hoja como `backgroundDetail`
-(`"<name>: <entrada>"`, ≤ 200).
+The player keeps one entry, which is stored in the sheet as `backgroundDetail`
+(`"<name>: <entry>"`, ≤ 200).
 
 ```json
 "backgrounds": [
@@ -963,41 +960,41 @@ El jugador se queda con una entrada, que se guarda en la hoja como `backgroundDe
 ]
 ```
 
-`GET /api/v1/systems/dnd5e/catalog/backgrounds` devuelve `personality` (`{ traits, ideals: [{ text, alignment }],
-bonds, flaws }` o `null`) y `optionalTables` (`[{ key, name, entries }]`, vacío si no hay).
+`GET /api/v1/systems/dnd5e/catalog/backgrounds` returns `personality` (`{ traits, ideals: [{ text, alignment }],
+bonds, flaws }` or `null`) and `optionalTables` (`[{ key, name, entries }]`, empty if there are none).
 
 #### `OriginChoices`
 
-Decisiones de una raza, subraza o trasfondo (todas opcionales). El SRD las importa de
-`ability_bonus_options`, `language_options`, las elecciones de competencias de los rasgos y
-`trait_specific` (linaje dracónico, truco del alto elfo). La API las devuelve normalizadas en
-`GET /api/v1/systems/dnd5e/catalog/races/{index}` (`choices` de la raza y de cada subraza) y en
-`GET /api/v1/systems/dnd5e/catalog/backgrounds`; cada personaje las responde con
-`GET`/`PUT /api/v1/systems/dnd5e/characters/{id}/origin-choices` y no se puede activar un borrador con alguna
-obligatoria sin responder (400, `code: origin-choices-incomplete`). Los idiomas son opcionales (el
-asistente ya los pide en su propio paso).
+Decisions of a race, subrace or background (all optional). The SRD imports them from
+`ability_bonus_options`, `language_options`, the proficiency choices of the traits and
+`trait_specific` (draconic ancestry, high elf cantrip). The API returns them normalized in
+`GET /api/v1/systems/dnd5e/catalog/races/{index}` (`choices` of the race and of each subrace) and in
+`GET /api/v1/systems/dnd5e/catalog/backgrounds`; each character answers them with
+`GET`/`PUT /api/v1/systems/dnd5e/characters/{id}/origin-choices`, and a draft with any
+required one unanswered cannot be activated (400, `code: origin-choices-incomplete`). Languages are optional (the
+wizard already asks for them in its own step).
 
-La misma ruta devuelve también las **elecciones de nivel 1 de la clase inicial** (ver
-[`levelChoices`](#levelchoices)), detrás de las de origen, con `source: "class"`, `key: "class.<key>"`,
-`classIndex`, `level: 1` y, según el tipo, `setId`, `requires` (con `choiceKey` también prefijado) y
-`warning`. Se responden en el mismo `PUT` y cuentan para la activación.
+The same route also returns the **level 1 choices of the starting class** (see
+[`levelChoices`](#levelchoices)), after the origin ones, with `source: "class"`, `key: "class.<key>"`,
+`classIndex`, `level: 1` and, depending on the type, `setId`, `requires` (with `choiceKey` also prefixed) and
+`warning`. They are answered in the same `PUT` and count toward activation.
 
-| Campo | Forma | Efecto |
+| Field | Shape | Effect |
 | --- | --- | --- |
-| `abilityBonuses` | `{ "choose": 1-6, "amount": 1-2, "from": ["str", "dex"] }` | +`amount` a `choose` características distintas de `from` (sin `from`, las seis). Desglose con origen "race"/"subrace" ("Raza (elección)"). |
-| `skills` | `{ "choose": 1-10, "from": ["perception"] }` | Competencias en habilidades (índices del SRD); sin `from`, cualquiera. Origen "Raza" o "Trasfondo". |
-| `languages` | `{ "choose": 1-10, "from": ["Elvish"] }` | Idiomas (nombres, como las competencias de idioma); sin `from`, cualquiera. |
-| `tools` | `{ "choose": 1-10, "from": ["navigators-tools", "ejemplo-catalejo"] }` | Competencias en herramientas. Cada entrada de `from` es el **índice de un objeto** del catálogo (del SRD, del propio paquete o de otro instalado), nunca su nombre: la importación rechaza cualquier valor que no sea un índice existente. La API devuelve cada opción con el nombre y la descripción del objeto y su `itemId`, y la elección lleva una `note` que explica una sola vez qué da la competencia. Sin `from`, texto libre. |
-| `cantrip` | `{ "choose": 1, "spellList": "wizard", "from": ["light"] }` | Truco de la lista de esa clase (`any`: cualquiera), siempre preparado (clase `race` en la lista de conjuros). |
-| `feats` | `{ "choose": 1, "setId": "reinos-ejemplo-herencias" }` | Una dote del conjunto `feats`, con sus efectos (humano variante), salvo las `starter`. Con `setId`, una opción de ese conjunto (del SRD, de un paquete de `requires` o del propio paquete): dotes de herencia de una raza. |
-| `traitOptions` | `[{ "key": "linaje", "name": "Linaje", "choose": 1, "options": [{ "index": "linaje-escarcha", "name": "Escarcha", "description": ["..."], "damageType": "cold" }] }]` | Opciones de un rasgo; `damageType` da la resistencia a ese daño y `breathWeapon` (`{ "name", "area": "15 ft. cone", "save": "con", "damageAtCharacterLevel": { "1": "2d6", "6": "3d6" } }`) el arma de aliento de esa opción. |
+| `abilityBonuses` | `{ "choose": 1-6, "amount": 1-2, "from": ["str", "dex"] }` | +`amount` to `choose` different abilities from `from` (without `from`, all six). Breakdown with origin "race"/"subrace" ("Race (choice)"). |
+| `skills` | `{ "choose": 1-10, "from": ["perception"] }` | Skill proficiencies (SRD indices); without `from`, any. Origin "Race" or "Background". |
+| `languages` | `{ "choose": 1-10, "from": ["Elvish"] }` | Languages (names, like language proficiencies); without `from`, any. |
+| `tools` | `{ "choose": 1-10, "from": ["navigators-tools", "ejemplo-catalejo"] }` | Tool proficiencies. Each `from` entry is the **index of an item** in the catalog (from the SRD, from the pack itself or from another installed one), never its name: the import rejects any value that is not an existing index. The API returns each option with the item's name and description and its `itemId`, and the choice carries a `note` that explains once what the proficiency gives. Without `from`, free text. |
+| `cantrip` | `{ "choose": 1, "spellList": "wizard", "from": ["light"] }` | A cantrip from that class's list (`any`: any), always prepared (class `race` in the spell list). |
+| `feats` | `{ "choose": 1, "setId": "reinos-ejemplo-herencias" }` | A feat from the `feats` set, with its effects (variant human), except `starter` ones. With `setId`, an option of that set (from the SRD, from a pack in `requires` or from the pack itself): a race's heritage feats. |
+| `traitOptions` | `[{ "key": "linaje", "name": "Linaje", "choose": 1, "options": [{ "index": "linaje-escarcha", "name": "Escarcha", "description": ["..."], "damageType": "cold" }] }]` | Options of a trait; `damageType` gives resistance to that damage and `breathWeapon` (`{ "name", "area": "15 ft. cone", "save": "con", "damageAtCharacterLevel": { "1": "2d6", "6": "3d6" } }`) the breath weapon of that option. |
 
-Las entradas de `from` en `abilityBonuses`, `skills`, `languages`, `tools` y `cantrip` pueden ser un
-texto o `{ "index", "name" }` cuando el nombre visible de la opción no coincide con su índice
-(`{ "index": "str", "name": "STR" }`). En `tools` el `name` es solo informativo: la API muestra el
-nombre del objeto del catálogo.
+The `from` entries in `abilityBonuses`, `skills`, `languages`, `tools` and `cantrip` can be a
+string or `{ "index", "name" }` when the option's display name does not match its index
+(`{ "index": "str", "name": "STR" }`). In `tools` the `name` is informational only: the API shows the
+catalog item's name.
 
-Ejemplo ficticio de raza al estilo del humano variante:
+Fictitious example of a race in the style of the variant human:
 
 ```json
 {
@@ -1016,8 +1013,8 @@ Ejemplo ficticio de raza al estilo del humano variante:
 
 #### `StartingEquipment`
 
-Mismo esquema que el equipo inicial del catálogo (clases y trasfondos del SRD). En los trasfondos no
-se admite `gold`: la riqueza inicial alternativa es solo de las clases (`classes[].startingEquipment`).
+Same schema as the catalog's starting equipment (SRD classes and backgrounds). In backgrounds
+`gold` is not allowed: the alternative starting wealth belongs only to classes (`classes[].startingEquipment`).
 
 ```json
 "startingEquipment": {
@@ -1045,53 +1042,53 @@ se admite `gold`: la riqueza inicial alternativa es solo de las clases (`classes
 }
 ```
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `fixed` | `StartingItem[]?` | Objetos que recibe todo personaje con el trasfondo. |
-| `choices` | `Choice[]?` | Elecciones (a)/(b)/(c), en el orden del libro. |
-| `fixedGoldCp` | `int?` | Dinero incluido, en piezas de cobre (15 po = `1500`), 0-10 000 000. |
-| `gold` | — | No se admite en trasfondos (error con su ruta). |
+| `fixed` | `StartingItem[]?` | Items received by every character with the background. |
+| `choices` | `Choice[]?` | (a)/(b)/(c) choices, in the order of the book. |
+| `fixedGoldCp` | `int?` | Money included, in copper pieces (15 gp = `1500`), 0-10,000,000. |
+| `gold` | — | Not allowed in backgrounds (error with its path). |
 
-**`StartingItem`**: `item` (**obligatorio**: índice de un objeto **del SRD** —`chain-mail`,
-`explorers-pack`— **o del propio paquete**), `quantity` (`int?`, 1-1000, por defecto 1) y `name`
-(`string?`, ≤ 200: nombre con que se muestra, si no es el del objeto). Los paquetes de equipo
-(`explorers-pack`...) se mantienen como un objeto; la API añade su contenido (los `contents` del
-objeto) para mostrarlo.
+**`StartingItem`**: `item` (**required**: index of an item **from the SRD** —`chain-mail`,
+`explorers-pack`— **or from the pack itself**), `quantity` (`int?`, 1-1000, default 1) and `name`
+(`string?`, ≤ 200: the name it is shown with, if not the item's own). Equipment packs
+(`explorers-pack`...) are kept as a single item; the API adds their contents (the item's `contents`)
+to display them.
 
-**`Choice`**: `description` (`string?`, ≤ 10 000; si falta se componen las etiquetas de las
-opciones), `choose` (`int?`, opciones a elegir, 1 hasta el número de opciones; por defecto 1) y
-`options` (**obligatorio**, al menos una).
+**`Choice`**: `description` (`string?`, ≤ 10,000; if missing, the labels of the
+options are composed), `choose` (`int?`, options to pick, 1 up to the number of options; default 1) and
+`options` (**required**, at least one).
 
-**`Option`**: `label` (**obligatorio**, ≤ 200), `items` (`StartingItem[]?`, objetos fijos de la
-opción) y elecciones por categoría: `categories` (`[{ "category", "choose", "proficientOnly" }]`,
-`choose` 1-20, por defecto 1) o, como atajo para una sola categoría, `category` + `categoryChoose`
-(+ `proficientOnly`). Cada opción debe incluir objetos o al menos una categoría. Las categorías son
-índices de las categorías de equipo del SRD (`simple-weapons`, `martial-weapons`,
+**`Option`**: `label` (**required**, ≤ 200), `items` (`StartingItem[]?`, fixed items of the
+option) and choices by category: `categories` (`[{ "category", "choose", "proficientOnly" }]`,
+`choose` 1-20, default 1) or, as a shortcut for a single category, `category` + `categoryChoose`
+(+ `proficientOnly`). Each option must include items or at least one category. The categories are
+indices of the SRD equipment categories (`simple-weapons`, `martial-weapons`,
 `martial-melee-weapons`, `holy-symbols`, `musical-instruments`, `artisans-tools`, `arcane-foci`,
 `druidic-foci`, `equipment-packs`...); `GET /api/v1/systems/dnd5e/catalog/equipment-categories/{index}`
-lista sus objetos. `proficientOnly` (`bool?`, por defecto `false`, solo junto a una categoría): con
-`true` la app ofrece únicamente los objetos de esa categoría con los que el personaje ya tiene
-competencia ("un instrumento musical con el que seas competente").
+lists their items. `proficientOnly` (`bool?`, default `false`, only together with a category): with
+`true` the app offers only the items of that category the character is already
+proficient with ("a musical instrument you are proficient with").
 
-La API devuelve el equipo resuelto en `GET /api/v1/systems/dnd5e/catalog/backgrounds` (`startingEquipment`, o
-`null` si el trasfondo no lo define): cada objeto con `item`, `templateId`, `name` y `quantity`, y
-cada categoría con `category`, `name`, `choose` y `proficientOnly`. El mismo listado devuelve en
-`toolProficiencies` los índices de las herramientas que el trasfondo da sin elegir (una elección
-`tools` que ofrece exactamente tantas como concede: `choose` igual al número de entradas de `from`).
+The API returns the resolved equipment in `GET /api/v1/systems/dnd5e/catalog/backgrounds` (`startingEquipment`, or
+`null` if the background does not define it): each item with `item`, `templateId`, `name` and `quantity`, and
+each category with `category`, `name`, `choose` and `proficientOnly`. The same listing returns in
+`toolProficiencies` the indices of the tools the background gives without choosing (a `tools`
+choice that offers exactly as many as it grants: `choose` equal to the number of `from` entries).
 
 ### `Trinket`
 
-Tabla de baratijas que el jugador tira (1d100) al crear el personaje. La tabla no forma parte del SRD,
-así que solo existe si algún paquete la define; sin ella el asistente pide describir la baratija y la
-añade como objeto personalizado "Baratija".
+Trinket table that the player rolls (1d100) when creating the character. The table is not part of the SRD,
+so it only exists if some pack defines it; without it the wizard asks for the trinket to be described and
+adds it as a custom "Trinket" item.
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `roll` | `int` | **Obligatorio**, 1..100, sin repetir dentro del paquete. Los números sin entrada se describen a mano. |
-| `item` | `string` | **Obligatorio**. Índice de un objeto del SRD o del propio paquete. |
+| `roll` | `int` | **Required**, 1..100, with no repeats within the pack. Numbers with no entry are described by hand. |
+| `item` | `string` | **Required**. Index of an SRD item or of the pack itself. |
 
-Lo habitual es que cada baratija sea un objeto del paquete con `"category": "Other"`,
-`"subcategory": "Trinket"` y sin `costCp` ni `weightLb`:
+Typically each trinket is an item in the pack with `"category": "Other"`,
+`"subcategory": "Trinket"` and no `costCp` or `weightLb`:
 
 ```json
 "items": [
@@ -1105,27 +1102,27 @@ Lo habitual es que cada baratija sea un objeto del paquete con `"category": "Oth
 ]
 ```
 
-Si varios paquetes definen el mismo `roll`, gana el **último importado** (reimportar un paquete lo
-vuelve a poner por delante). `GET /api/v1/systems/dnd5e/catalog/trinkets` devuelve la tabla efectiva ordenada por
-tirada: `[{ roll, templateId, index, name, description }]` (vacía con solo el SRD).
+If several packs define the same `roll`, the **last one imported** wins (reimporting a pack
+puts it in front again). `GET /api/v1/systems/dnd5e/catalog/trinkets` returns the effective table sorted by
+roll: `[{ roll, templateId, index, name, description }]` (empty with only the SRD).
 
 ### `RollTable`
 
-Tabla de tirada genérica: la app la muestra en el compendio (sección "Tablas") y, si tiene subclase,
-en el panel de combate de los personajes de esa subclase (p. ej. la oleada de magia salvaje del
-hechicero, d100). No forma parte del SRD.
+Generic roll table: the app shows it in the compendium ("Tables" section) and, if it has a subclass,
+in the combat panel of characters of that subclass (e.g. the sorcerer's wild magic surge,
+d100). It is not part of the SRD.
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `key` | `string` | **Obligatorio**, minúsculas, números y guiones, ≤ 100, único en el paquete. |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `dice` | `string` | **Obligatorio**: `d2`, `d3`, `d4`, `d6`, `d8`, `d10`, `d12`, `d20` o `d100`. |
-| `entries` | `Entry[]` | **Obligatorio**: `{ "from": int, "to": int?, "text": string }`. `to` ausente = `from`; `text` obligatorio, ≤ 2000. |
-| `classIndex` | `string?` | Clase del catálogo. Si se da `subclassIndex`, se deduce de ella. |
-| `subclassIndex` | `string?` | Subclase del SRD, del propio paquete o de un paquete de `requires`. |
+| `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 100, unique within the pack. |
+| `name` | `string` | **Required**, ≤ 200. |
+| `dice` | `string` | **Required**: `d2`, `d3`, `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`. |
+| `entries` | `Entry[]` | **Required**: `{ "from": int, "to": int?, "text": string }`. A missing `to` = `from`; `text` required, ≤ 2000. |
+| `classIndex` | `string?` | Class from the catalog. If `subclassIndex` is given, it is deduced from it. |
+| `subclassIndex` | `string?` | Subclass from the SRD, from the pack itself or from a pack in `requires`. |
 
-Las entradas deben cubrir **todos** los resultados del dado (1..N) **sin huecos ni solapes**; el
-error indica el rango que falta o la entrada que se solapa.
+The entries must cover **all** the die's results (1..N) **with no gaps or overlaps**; the
+error indicates the missing range or the overlapping entry.
 
 ```json
 "classes": [
@@ -1144,114 +1141,113 @@ error indica el rango que falta o la entrada que se solapa.
 ]
 ```
 
-**Oleada de magia salvaje.** Si la subclase de un personaje tiene una tabla cuya `key` es
-`wild-magic-surge` o termina en `-wild-magic-surge` (`reinos-ejemplo-wild-magic-surge`), al gastar un
-espacio de nivel 1 o superior con "Gastar espacio" en la sección "Conjuros" de la pestaña Combate la
-tarjeta del conjuro muestra "Oleada de magia salvaje: tira 1d20" con "Tirar d20" (dado virtual; con un
-1 se abre la tabla para tirar en ella) y "Tirar oleada" (abre la tabla directamente). Si además el
-personaje tiene un recurso automático cuyo `key` termina en `tides-of-chaos` (un `resource` de rasgo,
-p. ej. `reinos-ejemplo-tides-of-chaos`), junto al aviso aparece "Recuperar Mareas del caos", que
-devuelve un uso sin aprobación del DM: es la regla tras una oleada. Por eso
-`POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/restore` admite a los jugadores, además de los
-puntos de hechicería, los recursos automáticos cuyo `key` termina en `tides-of-chaos` (el resto de
-recursos automáticos sigue dando 403 a quien no es DM).
+**Wild magic surge.** If a character's subclass has a table whose `key` is
+`wild-magic-surge` or ends in `-wild-magic-surge` (`reinos-ejemplo-wild-magic-surge`), when spending a
+slot of level 1 or higher with "Spend slot" in the "Spells" section of the Combat tab, the
+spell card shows "Wild magic surge: roll 1d20" with "Roll d20" (virtual die; on a
+1 the table opens to roll on it) and "Roll surge" (opens the table directly). If the
+character also has an automatic resource whose `key` ends in `tides-of-chaos` (a feature `resource`,
+e.g. `reinos-ejemplo-tides-of-chaos`), next to the notice "Recover Tides of Chaos" appears, which
+returns one use without DM approval: it is the rule after a surge. That is why
+`POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/restore` allows players, in addition to
+sorcery points, the automatic resources whose `key` ends in `tides-of-chaos` (the other
+automatic resources still give 403 to anyone who is not the DM).
 
-Si varios paquetes definen la misma `key`, gana el **último importado**. `GET
-/api/v1/systems/dnd5e/catalog/roll-tables` (filtros opcionales `subclass=` y `class=`) devuelve las tablas efectivas
-ordenadas por nombre: `[{ key, name, dice, classIndex, subclassIndex, source, entries: [{ from, to,
-text }] }]` (vacía con solo el SRD).
+If several packs define the same `key`, the **last one imported** wins. `GET
+/api/v1/systems/dnd5e/catalog/roll-tables` (optional filters `subclass=` and `class=`) returns the effective tables
+sorted by name: `[{ key, name, dice, classIndex, subclassIndex, source, entries: [{ from, to,
+text }] }]` (empty with only the SRD).
 
 ### `Creature`
 
-Criaturas del compendio (`GET /api/v1/systems/dnd5e/catalog/beasts`, con `type=` para filtrar por tipo).
-Las de tipo `beast` pueden elegirse como compañero animal con los rasgos `companion`.
+Compendium creatures (`GET /api/v1/systems/dnd5e/catalog/beasts`, with `type=` to filter by type).
+Those of type `beast` can be chosen as an animal companion with the `companion` features.
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo. |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `size` | `string` | **Obligatorio**: `Tiny`, `Small`, `Medium`, `Large`, `Huge` o `Gargantuan`. |
-| `type` | `string` | **Obligatorio** (`beast`, `monstrosity`, `undead`...); `subtype` opcional. |
+| `index` | `string` | **Required**, with prefix. |
+| `name` | `string` | **Required**, ≤ 200. |
+| `size` | `string` | **Required**: `Tiny`, `Small`, `Medium`, `Large`, `Huge` or `Gargantuan`. |
+| `type` | `string` | **Required** (`beast`, `monstrosity`, `undead`...); `subtype` optional. |
 | `alignment` | `string?` | ≤ 100. |
-| `armorClass` | `int` | **Obligatorio**, 1–40; `armorClassType` opcional ("natural armor"). |
-| `hitPoints` | `int` | **Obligatorio**, 1–10 000; `hitDice` opcional ("1d4+1") y `hitPointsRoll` opcional (la tirada completa, "3d8+6"). |
-| `speed` | `{ "walk": 30, "fly": 60... }?` | Pies por modo de movimiento. |
-| `abilities` | `{ "str": 10... }?` | Puntuaciones 1–30; las que falten valen 10. |
-| `savingThrows`, `skills` | `{ "dex": 4 }?`, `{ "perception": 3 }?` | Bonificadores, −10 a 30. |
-| `damageVulnerabilities`, `damageResistances`, `damageImmunities`, `conditionImmunities` | `string[]?` | ≤ 30 entradas. |
-| `senses` | `{ "darkvision": "60 ft." }?` | Texto por sentido. |
-| `passivePerception` | `int?` | 0–40, por defecto 10. |
-| `languages` | `string?` | Texto. |
-| `challengeRating` | `number` | **Obligatorio**, 0–30 (`0.125`, `0.25` y `0.5` para 1/8, 1/4 y 1/2). |
-| `xp`, `proficiencyBonus` | `int?` | `proficiencyBonus` por defecto según el desafío. |
+| `armorClass` | `int` | **Required**, 1–40; `armorClassType` optional ("natural armor"). |
+| `hitPoints` | `int` | **Required**, 1–10,000; `hitDice` optional ("1d4+1") and `hitPointsRoll` optional (the full roll, "3d8+6"). |
+| `speed` | `{ "walk": 30, "fly": 60... }?` | Feet per movement mode. |
+| `abilities` | `{ "str": 10... }?` | Scores 1–30; any that are missing are 10. |
+| `savingThrows`, `skills` | `{ "dex": 4 }?`, `{ "perception": 3 }?` | Bonuses, −10 to 30. |
+| `damageVulnerabilities`, `damageResistances`, `damageImmunities`, `conditionImmunities` | `string[]?` | ≤ 30 entries. |
+| `senses` | `{ "darkvision": "60 ft." }?` | Text per sense. |
+| `passivePerception` | `int?` | 0–40, default 10. |
+| `languages` | `string?` | Text. |
+| `challengeRating` | `number` | **Required**, 0–30 (`0.125`, `0.25` and `0.5` for 1/8, 1/4 and 1/2). |
+| `xp`, `proficiencyBonus` | `int?` | `proficiencyBonus` defaults to the one for the challenge rating. |
 | `traits`, `actions`, `reactions`, `legendaryActions` | `Action[]?` | `{ "name", "description", "attackBonus"?, "damage"?: [{ "dice", "type" }], "save"?: { "dc", "ability" }, "multiattack"? }`. |
-| `description` | `string[]?` | Párrafos. |
+| `description` | `string[]?` | Paragraphs. |
 
 ### `Condition`
 
-`index` (**obligatorio**, con prefijo), `name` (**obligatorio**, ≤ 200), `localizedNames`
-([ver abajo](#nombres-en-español-localizednames)) y `description` (`string[]?`). Se suman a las 15 condiciones del SRD (`GET /api/v1/systems/dnd5e/catalog/conditions`) y se
-pueden aplicar a los personajes como las del SRD.
+`index` (**required**, with prefix), `name` (**required**, ≤ 200), `localizedNames`
+([see below](#spanish-names-localizednames)) and `description` (`string[]?`). They are added to the 15 SRD conditions (`GET /api/v1/systems/dnd5e/catalog/conditions`) and can be
+applied to characters like the SRD ones.
 
 ### `Rule`
 
-Documentos de reglas sin efecto mecánico (reglas opcionales, armas de fuego, niveles auxiliares...):
-la app los muestra en la pestaña **Reglas** del compendio, con búsqueda.
+Rules documents with no mechanical effect (optional rules, firearms, auxiliary levels...):
+the app shows them in the compendium's **Rules** tab, with search.
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo. |
-| `title` | `string` | **Obligatorio**, ≤ 200. |
-| `category` | `string?` | Clave de agrupación en minúsculas: `variant`, `multiclassing`, `equipment`, `combat`, `general` (por defecto)... |
-| `body` | `string[]` | **Obligatorio**: al menos un párrafo (Markdown ligero). |
-| `tags` | `string[]?` | Etiquetas para la búsqueda. |
+| `index` | `string` | **Required**, with prefix. |
+| `title` | `string` | **Required**, ≤ 200. |
+| `category` | `string?` | Lowercase grouping key: `variant`, `multiclassing`, `equipment`, `combat`, `general` (default)... |
+| `body` | `string[]` | **Required**: at least one paragraph (light Markdown). |
+| `tags` | `string[]?` | Tags for search. |
 
-`GET /api/v1/systems/dnd5e/catalog/rules` (filtros `q=` y `category=`) devuelve
-`[{ index, title, category, tags, source }]`; `GET .../rules/{index}` añade `body`.
+`GET /api/v1/systems/dnd5e/catalog/rules` (filters `q=` and `category=`) returns
+`[{ index, title, category, tags, source }]`; `GET .../rules/{index}` adds `body`.
 
 ### `Reference`
 
-Vocabularios que el SRD trae de serie y que un paquete puede ampliar: un objeto con las listas
+Vocabularies that the SRD ships with and that a pack can extend: an object with the lists
 `languages`, `weaponProperties`, `armorProperties`, `equipmentCategories`, `damageTypes`, `magicSchools`,
-`tools` y `spellTags`, cuyas entradas son `{ "index", "name", "description"? }` (índice con prefijo).
-`armorProperties` son propiedades de armadura (las que añaden las [mejoras de objeto](#mejoras-de-objetos-concretos));
-las entradas de `spellTags` admiten además `spells` (`string[]?`) para etiquetar conjuros del SRD o de
-otros paquetes (ver [etiquetas de conjuro](#etiquetas-de-conjuro)). Las entradas de
-`equipmentCategories` admiten además `items` (`string[]?`, índices de objetos del catálogo o del
-paquete): la categoría se puede usar entonces en el equipo inicial (`category`) y
-`GET .../equipment-categories/{index}` lista esos objetos. Los tipos de daño de un
-paquete valen donde se pide un tipo de daño (p. ej. las resistencias de origen).
-`GET /api/v1/systems/dnd5e/catalog/reference/{kind}` (`languages`, `weaponProperties`...) devuelve
+`tools` and `spellTags`, whose entries are `{ "index", "name", "description"? }` (index with prefix).
+`armorProperties` are armor properties (those added by [item upgrades](#specific-item-upgrades));
+the `spellTags` entries also accept `spells` (`string[]?`) to tag spells of the SRD or of
+other packs (see [spell tags](#spell-tags)). The `equipmentCategories` entries also accept `items` (`string[]?`, indices of items of the catalog or of the
+pack): the category can then be used in starting equipment (`category`) and
+`GET .../equipment-categories/{index}` lists those items. A pack's damage types
+are valid wherever a damage type is requested (e.g. origin resistances).
+`GET /api/v1/systems/dnd5e/catalog/reference/{kind}` (`languages`, `weaponProperties`...) returns
 `[{ kind, index, name, description, source }]`.
 
-## Errores de validación
+## Validation errors
 
-El paquete se valida entero antes de escribir nada. Si tiene errores, la API responde `400` con un
-ProblemDetails cuyo campo `errors` es una **lista** de textos `"ruta: mensaje"`, con la ruta en el
-JSON (como máximo 100; el resto se resume en una línea):
+The pack is validated in full before anything is written. If it has errors, the API responds `400` with a
+ProblemDetails whose `errors` field is a **list** of `"path: message"` texts, with the path in the
+JSON (at most 100; the rest is summarized in one line):
 
 ```json
 {
   "status": 400,
-  "title": "El paquete de contenido no es válido.",
-  "detail": "El paquete de contenido tiene 3 errores.",
+  "title": "The content pack is not valid.",
+  "detail": "The content pack has 3 errors.",
   "errors": [
-    "items[3].modifiers[0].kind: Tipo de modificador desconocido. Valores admitidos: AbilityBonus, ...",
-    "spells[0].index: Debe empezar por \"reinos-ejemplo-\" (el id del paquete).",
-    "classes[0].extends: La clase 'artificer' no existe en el catálogo (debe ser del SRD o de un paquete de \"requires\")."
+    "items[3].modifiers[0].kind: Unknown modifier type. Allowed values: AbilityBonus, ...",
+    "spells[0].index: Must start with \"reinos-ejemplo-\" (the pack id).",
+    "classes[0].extends: The class 'artificer' does not exist in the catalog (it must be from the SRD or from a pack in \"requires\")."
   ]
 }
 ```
 
-Los errores de sintaxis JSON o de tipo (texto donde se espera un número) se informan uno a uno, con
-la línea y la posición.
+JSON syntax or type errors (text where a number is expected) are reported one by one, with
+the line and position.
 
-## Importar, reimportar y borrar
+## Import, reimport and delete
 
-Solo el administrador de la instancia.
+Instance administrator only.
 
-- **Desde la app**: Administración → Contenido → "Importar paquete" y elige el fichero `.json`.
-- **Con la API** (`URL` y credenciales ficticias; usa las de tu instancia):
+- **From the app**: Administration → Content → "Import pack" and choose the `.json` file.
+- **With the API** (fictitious `URL` and credentials; use those of your instance):
 
   ```bash
   URL=https://dnd.example.com
@@ -1259,65 +1255,65 @@ Solo el administrador de la instancia.
     -H 'Content-Type: application/json' \
     -d '{"email":"admin@example.com","password":"change-me"}' | jq -r .accessToken)
 
-  # Multipart con el campo "file"...
+  # Multipart with the "file" field...
   curl --fail-with-body -X POST "$URL/api/v1/admin/content-packs" \
     -H "Authorization: Bearer $TOKEN" -F "file=@content-packs/ecos-ejemplo.json;type=application/json"
 
-  # ...o el JSON como cuerpo
+  # ...or the JSON as the body
   curl --fail-with-body -X POST "$URL/api/v1/admin/content-packs" \
     -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
     --data-binary @content-packs/ecos-ejemplo.json
 
-  curl -fsS "$URL/api/v1/admin/content-packs" -H "Authorization: Bearer $TOKEN"     # lista
+  curl -fsS "$URL/api/v1/admin/content-packs" -H "Authorization: Bearer $TOKEN"     # list
   curl -fsS -X DELETE "$URL/api/v1/admin/content-packs/ecos-ejemplo" -H "Authorization: Bearer $TOKEN"
   ```
 
-| Petición | Respuesta |
+| Request | Response |
 | --- | --- |
-| `GET /api/v1/admin/content-packs` | `200 [{ id, systemId, name, version, formatVersion, isBase, importedAt, counts, requires }]`, el paquete base (`srd`, `formatVersion` 0) incluido |
-| `POST /api/v1/admin/content-packs` | `201 { id, systemId, name, version, formatVersion, requires, counts }`, `400` (errores), `409 base-pack` (id del paquete base), `413` (> 20 MB) |
-| `DELETE /api/v1/admin/content-packs/{id}` | `204`; `404` si no existe; `409 base-pack` para el paquete base; `409 required-by` si otro paquete lo requiere |
-| `GET /api/v1/systems/dnd5e/catalog/sources` (cualquier usuario) | `200 [{ id, name, version, isBase, enabled }]`: el SRD primero y luego los paquetes, para etiquetar el contenido. Con `?campaignId=`, `enabled` dice si está activo en esa campaña; sin él, `null`. |
+| `GET /api/v1/admin/content-packs` | `200 [{ id, systemId, name, version, formatVersion, isBase, importedAt, counts, requires }]`, the base pack (`srd`, `formatVersion` 0) included |
+| `POST /api/v1/admin/content-packs` | `201 { id, systemId, name, version, formatVersion, requires, counts }`, `400` (errors), `409 base-pack` (base pack id), `413` (> 20 MB) |
+| `DELETE /api/v1/admin/content-packs/{id}` | `204`; `404` if it does not exist; `409 base-pack` for the base pack; `409 required-by` if another pack requires it |
+| `GET /api/v1/systems/dnd5e/catalog/sources` (any user) | `200 [{ id, name, version, isBase, enabled }]`: the SRD first and then the packs, to label the content. With `?campaignId=`, `enabled` says whether it is active in that campaign; without it, `null`. |
 
-`counts` tiene el número de `classes`, `subclasses`, `features`, `feats`, `optionSets`, `options` (las
-dotes incluidas), `levelChoices` (las generadas incluidas), `items`, `spells`, `races`, `subraces`,
-`raceExtensions` (razas ampliadas con `extends`), `traits`, `backgrounds`, `trinkets`, `rollTables`,
-`creatures`, `conditions`, `rules`, `reference` e `itemOverrides` importados.
+`counts` holds the number of imported `classes`, `subclasses`, `features`, `feats`, `optionSets`, `options` (feats
+included), `levelChoices` (generated ones included), `items`, `spells`, `races`, `subraces`,
+`raceExtensions` (races extended with `extends`), `traits`, `backgrounds`, `trinkets`, `rollTables`,
+`creatures`, `conditions`, `rules`, `reference` and `itemOverrides`.
 
-### Activar paquetes en una campaña
+### Activating packs in a campaign
 
-| Petición | Respuesta |
+| Request | Response |
 | --- | --- |
-| `GET /api/v1/campaigns/{id}/content-packs` (miembros) | `200 [{ id, name, version, isBase, enabled, requires }]`: los paquetes del sistema de la campaña; el base, siempre `enabled`. |
-| `PUT /api/v1/campaigns/{id}/content-packs` (Owner o DM) `{ "packIds": ["ecos-ejemplo"] }` | `200` con la lista anterior. **Sustituye** el conjunto de paquetes activos (el base se ignora). `400 unknown-pack` si un id no existe o es de otro sistema; `400 missing-requirement` si falta activar un paquete de `requires`. Emite `campaign.updated` por el hub de la campaña. |
+| `GET /api/v1/campaigns/{id}/content-packs` (members) | `200 [{ id, name, version, isBase, enabled, requires }]`: the packs of the campaign's system; the base one is always `enabled`. |
+| `PUT /api/v1/campaigns/{id}/content-packs` (Owner or DM) `{ "packIds": ["ecos-ejemplo"] }` | `200` with the list above. It **replaces** the set of active packs (the base one is ignored). `400 unknown-pack` if an id does not exist or belongs to another system; `400 missing-requirement` if a pack in `requires` is not activated. It emits `campaign.updated` through the campaign hub. |
 
-**Reimportar** (mismo `id`, misma u otra `version`) reemplaza todo el contenido del paquete en una
-transacción y conserva su activación en las campañas. Las clases y los objetos se actualizan por
-`index` (los objetos **conservan su identificador**, así que los inventarios, tiendas y alijos que los
-usan siguen funcionando); un objeto que desaparece del paquete se borra, salvo que esté en uso.
+**Reimporting** (same `id`, same or different `version`) replaces all the pack's content in a
+transaction and keeps its activation in campaigns. Classes and items are updated by
+`index` (items **keep their identifier**, so the inventories, shops and stashes that
+use them keep working); an item that disappears from the pack is deleted, unless it is in use.
 
-**Borrar** quita del catálogo todo el contenido del paquete y su activación en las campañas (antes hay
-que borrar los paquetes que lo requieren). Los personajes conservan los índices
-que usaban y siguen cargando: la ficha marca `catalogMissing` en las clases, subclases y conjuros que
-ya no existen (y `raceCatalogMissing`/`backgroundCatalogMissing`), y una clase desconocida cuenta como
-d8 sin rasgos. Los objetos del paquete que estén en uso se conservan para esas entradas, pero dejan
-de aparecer en el catálogo. Reimportar el paquete lo restaura todo.
+**Deleting** removes all the pack's content from the catalog and its activation in campaigns (the packs
+that require it must be deleted first). Characters keep the indices
+they used and still load: the sheet marks `catalogMissing` on classes, subclasses and spells that
+no longer exist (and `raceCatalogMissing`/`backgroundCatalogMissing`), and an unknown class counts as
+d8 with no features. The pack's items that are in use are kept for those entries, but stop
+appearing in the catalog. Reimporting the pack restores everything.
 
-El contenido del catálogo indica su origen en `source` (`srd`, `homebrew` para objetos de campaña o
-el `id` del paquete). Actualizar el SRD (nueva versión del servidor) no toca los paquetes, y las
-copias de seguridad de la base de datos los incluyen.
+Catalog content indicates its origin in `source` (`srd`, `homebrew` for campaign items or
+the pack `id`). Updating the SRD (a new server version) does not touch packs, and database
+backups include them.
 
-## Elecciones por nivel y opciones
+## Level choices and options
 
-Un paquete puede ampliar el **asistente de subida de nivel**: añadir opciones a los conjuntos del SRD
-(dotes a `feats`, estilos a `fighting-styles`, invocaciones a `eldritch-invocations`...), crear
-conjuntos nuevos, declarar las elecciones de sus clases y subclases (y de las clases que amplía) y lo
-que conceden.
+A pack can extend the **level-up wizard**: add options to the SRD sets
+(feats to `feats`, styles to `fighting-styles`, invocations to `eldritch-invocations`...), create new
+sets, declare the choices of its classes and subclasses (and of the classes it extends) and what
+they grant.
 
-### Ejemplo ficticio
+### Fictitious example
 
-Añade una dote al conjunto `feats` del SRD y una subclase de guerrero con una elección de nivel 3 de
-un conjunto nuevo:
+It adds a feat to the SRD `feats` set and a fighter subclass with a level 3 choice from
+a new set:
 
 ```json
 {
@@ -1400,55 +1396,55 @@ un conjunto nuevo:
 }
 ```
 
-El mismo fichero se usa en los tests: `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-v2-example.json`.
-Al subir a guerrero 3, el asistente ofrece la subclase "Guardia de las Tierras" junto a las del SRD y,
-si se elige, también el "Juramento"; al subir a nivel 4, la dote aparece junto a Grappler.
+The same file is used in the tests: `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-v2-example.json`.
+On leveling up to fighter 3, the wizard offers the "Guardia de las Tierras" subclass alongside the SRD ones and,
+if it is chosen, also the "Juramento"; at level 4, the feat appears next to Grappler.
 
 ### `OptionSet`
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `setId` | `string` | **Obligatorio**. Si ya existe en el SRD o en otro paquete (`feats`, `fighting-styles`, `eldritch-invocations`, `metamagic`, `pact-boons`, `favored-enemies`...), las opciones se **añaden** a ese conjunto. Si no, es un conjunto nuevo y su id lleva el prefijo del paquete. |
-| `name` | `string` | **Obligatorio** en los conjuntos nuevos (≤ 200); se ignora en los existentes. |
-| `options` | `Option[]?` | Opciones del conjunto. |
+| `setId` | `string` | **Required**. If it already exists in the SRD or in another pack (`feats`, `fighting-styles`, `eldritch-invocations`, `metamagic`, `pact-boons`, `favored-enemies`...), the options are **added** to that set. Otherwise it is a new set and its id carries the pack prefix. |
+| `name` | `string` | **Required** in new sets (≤ 200); ignored in existing ones. |
+| `options` | `Option[]?` | Options of the set. |
 
 ### `Option`
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**, con prefijo (también al añadir a conjuntos del SRD). |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `description` | `string[]?` | Párrafos. |
-| `trigger` | `string?` | Una línea, ≤ 160: cuándo se activa. Ver [requisitos y disparadores](#requisitos-disparadores-y-normalización). |
-| `prerequisitesText` | `string?` | ≤ 2000. Texto literal del prerrequisito. |
-| `prerequisites` | `Prerequisites?` | Versión que la app comprueba (ver abajo). |
-| `modifiers` | `Modifier[]?` | ≤ 10 efectos numéricos: los de los objetos más `condition`. |
-| `abilityIncrease` | `AbilityIncrease?` | Dotes: `{ "amount": 1-2, "from": ["str", "dex"] }`. `from` vacío = cualquier característica; con una sola, se aplica sin preguntar; con varias, el jugador elige una al tomar la dote. El tope de 20 se respeta y el desglose de la característica nombra la dote ("Atleta (nivel 4)"). |
-| `grants` | `Grants?` | Competencias y conjuros que concede. |
-| `resource` | `Resource?` | Recurso de usos limitados que aparece como recurso automático del personaje. |
-| `cost` | `Cost?` | Lo que cuesta **usar** la opción: `{ "resource": "ki", "amount": 2 }` (ver abajo). |
-| `choices` | `LevelChoice[]?` | Elecciones que se hacen **al tomar** la opción (sin `level` ni `after`; ver abajo). También en `feats[]`. |
-| `levelChoices` | `LevelChoice[]?` | Elecciones que la opción añade a la clase de la elección en niveles **posteriores** (con `level`, nivel de esa clase). |
+| `index` | `string` | **Required**, with prefix (also when adding to SRD sets). |
+| `name` | `string` | **Required**, ≤ 200. |
+| `description` | `string[]?` | Paragraphs. |
+| `trigger` | `string?` | One line, ≤ 160: when it activates. See [requirements and triggers](#requirements-triggers-and-normalization). |
+| `prerequisitesText` | `string?` | ≤ 2000. Literal text of the prerequisite. |
+| `prerequisites` | `Prerequisites?` | Version that the app checks (see below). |
+| `modifiers` | `Modifier[]?` | ≤ 10 numeric effects: those of items plus `condition`. |
+| `abilityIncrease` | `AbilityIncrease?` | Feats: `{ "amount": 1-2, "from": ["str", "dex"] }`. Empty `from` = any ability; with only one, it is applied without asking; with several, the player chooses one when taking the feat. The cap of 20 is respected and the ability breakdown names the feat ("Atleta (level 4)"). |
+| `grants` | `Grants?` | Proficiencies and spells it grants. |
+| `resource` | `Resource?` | Limited-use resource that appears as an automatic resource of the character. |
+| `cost` | `Cost?` | What it costs to **use** the option: `{ "resource": "ki", "amount": 2 }` (see below). |
+| `choices` | `LevelChoice[]?` | Choices made **when taking** the option (without `level` or `after`; see below). Also in `feats[]`. |
+| `levelChoices` | `LevelChoice[]?` | Choices the option adds to the choice's class at **later** levels (with `level`, a level of that class). |
 
-**`Prerequisites`** (todas las condiciones dadas deben cumplirse):
+**`Prerequisites`** (all the given conditions must be met):
 
-| Campo | Significado |
+| Field | Meaning |
 | --- | --- |
-| `minLevel` | 1–20, nivel en la clase de la elección. |
-| `pactBoon` | Índice del don del pacto elegido (`pact-of-the-blade`). |
-| `cantrip` | Índice de un truco que el personaje conozca. |
-| `abilities` | Puntuaciones mínimas: `{ "str": 13 }` (1–30). Varias características = todas. |
-| `races` | Índices de raza (del SRD o de un paquete); basta con ser **una** de ellas: `["elf", "half-elf"]`. |
-| `proficiency` | `{ "armor": ["heavy"], "weapon": ["martial"] }`. Competencias que el personaje debe tener, **todas**. Armadura: `light`, `medium`, `heavy`, `shields` o `exotic` (`all-armor` del guerrero y el paladín cubre las tres armaduras, no los escudos ni las exóticas). Arma: `simple`, `martial`, `exotic`, `bombs`, `simple-firearms`, `martial-firearms`, `exotic-firearms` o el índice de un arma (`longswords`). |
-| `spellcasting` | `true`: poder lanzar al menos un conjuro (una clase lanzadora con espacios o un conjuro de cualquier origen, trucos raciales incluidos). |
-| `characterLevel` | 1–20, nivel **total** del personaje (a diferencia de `minLevel`, que cuenta la clase de la elección). |
-| `subclasses` | Índices de subclase (de cualquier clase); basta con tener **una**. |
-| `options` | Índices de opciones de cualquier conjunto (dotes incluidas) que el personaje debe tener, **todas**. Cuentan las elegidas en la misma subida. |
-| `classFeature` | `spellcasting` (una clase del personaje lanza conjuros sin magia de pacto) o `pactMagic` (una clase con magia de pacto). Con `classes`, la clase debe ser una de ellas. |
-| `classes` | Índices de clase; el personaje debe tener nivel en **una** (y, con `classFeature`, ese rasgo en ella). |
-| `spellcastingAbilityMin` | 1–30: la característica de lanzamiento de alguna de sus clases lanzadoras (de `classes`, si se da) llega a ese valor. |
-| `sizes` | Tamaños de la raza (`tiny`, `small`, `medium`, `large`, `huge`, `gargantuan`); basta con **uno**. Sin raza no se comprueba. |
-| `anyOf` | Lista de **al menos dos** alternativas con estos mismos campos (sin `anyOf` dentro); basta con cumplir **una** entera, además del resto de campos. |
+| `minLevel` | 1–20, level in the choice's class. |
+| `pactBoon` | Index of the chosen pact boon (`pact-of-the-blade`). |
+| `cantrip` | Index of a cantrip the character knows. |
+| `abilities` | Minimum scores: `{ "str": 13 }` (1–30). Several abilities = all. |
+| `races` | Race indices (from the SRD or a pack); being **one** of them is enough: `["elf", "half-elf"]`. |
+| `proficiency` | `{ "armor": ["heavy"], "weapon": ["martial"] }`. Proficiencies the character must have, **all** of them. Armor: `light`, `medium`, `heavy`, `shields` or `exotic` (the fighter's and paladin's `all-armor` covers the three armors, not shields or exotic ones). Weapon: `simple`, `martial`, `exotic`, `bombs`, `simple-firearms`, `martial-firearms`, `exotic-firearms` or a weapon index (`longswords`). |
+| `spellcasting` | `true`: being able to cast at least one spell (a casting class with slots or a spell from any source, racial cantrips included). |
+| `characterLevel` | 1–20, **total** character level (unlike `minLevel`, which counts the choice's class). |
+| `subclasses` | Subclass indices (from any class); having **one** is enough. |
+| `options` | Indices of options from any set (feats included) that the character must have, **all** of them. Those chosen in the same level-up count. |
+| `classFeature` | `spellcasting` (a character class casts spells without pact magic) or `pactMagic` (a class with pact magic). With `classes`, the class must be one of them. |
+| `classes` | Class indices; the character must have a level in **one** (and, with `classFeature`, that feature in it). |
+| `spellcastingAbilityMin` | 1–30: the spellcasting ability of any of its casting classes (of `classes`, if given) reaches that value. |
+| `sizes` | Race sizes (`tiny`, `small`, `medium`, `large`, `huge`, `gargantuan`); **one** is enough. Without a race it is not checked. |
+| `anyOf` | List of **at least two** alternatives with these same fields (no nested `anyOf`); meeting **one** in full is enough, in addition to the other fields. |
 
 ```json
 "prerequisites": {
@@ -1459,30 +1455,30 @@ si se elige, también el "Juramento"; al subir a nivel 4, la dote aparece junto 
 }
 ```
 
-Las opciones sin cumplir aparecen en el asistente como no elegibles, con el motivo, que dice qué
-falta y qué tiene el personaje ("Requiere Fuerza 13; tienes 10", "Requiere ser Elf o Half-Elf; eres
-Human", "Requiere competencia con armadura pesada; no la tienes"). Si la opción no trae
-`prerequisitesText`, el asistente muestra uno generado a partir de estos campos ("Fuerza 13,
-competencia con armadura pesada").
+Unmet options appear in the wizard as not selectable, with the reason, which says what
+is missing and what the character has ("Requires Strength 13; you have 10", "Requires being Elf or Half-Elf; you are
+Human", "Requires proficiency with heavy armor; you do not have it"). If the option has no
+`prerequisitesText`, the wizard shows one generated from these fields ("Strength 13,
+proficiency with heavy armor").
 
-En las dotes de origen (`choices.feats` de raza, subraza o trasfondo) solo cuentan `abilities`,
-`races` y `sizes`: el resto depende de clases que el personaje aún no tiene.
+In origin feats (`choices.feats` of a race, subrace or background) only `abilities`,
+`races` and `sizes` count: the rest depends on classes the character does not have yet.
 
-**`choices` y `levelChoices` de una opción o dote.** Usan el formato de [`levelChoices`](#levelchoices)
-con los tipos `OptionSet`, `Skill`, `Expertise`, `Tool`, `Language`, `CantripsKnown`, `SpellsKnown`,
-`Custom` y dos más, solo aquí:
+**`choices` and `levelChoices` of an option or feat.** They use the [`levelChoices`](#levelchoices) format
+with the types `OptionSet`, `Skill`, `Expertise`, `Tool`, `Language`, `CantripsKnown`, `SpellsKnown`,
+`Custom` and two more, only here:
 
-| `kind` | Ofrece | Al aplicar |
+| `kind` | Offers | On applying |
 | --- | --- | --- |
-| `SavingThrow` | Las seis características (o las de `from`); no elegibles las que ya tienen competencia. | Competencia en esa salvación. |
-| `Weapon` | Armas del catálogo de la campaña: `from` (índices) o `filter.weaponCategories` (`simple`, `martial`, `exotic`) y `filter.firearms` (`true` solo armas de fuego, `false` ninguna). Cada opción describe el arma (categoría, daño, versátil, alcance y propiedades) y lleva su `itemId`. | Competencia con esa arma (por índice). |
-| `Resistance` | Tipos de daño: los de `from` (del SRD o del vocabulario `reference.damageTypes`) o los 13 del SRD; no elegibles los que ya resiste. Se muestran en español ("Frío"). | Resistencia a ese tipo, en `resistances` de la hoja con el nombre de la opción ("Aguante elemental (nivel 4)"). |
+| `SavingThrow` | The six abilities (or those in `from`); those already proficient are not selectable. | Proficiency in that saving throw. |
+| `Weapon` | Weapons from the campaign catalog: `from` (indices) or `filter.weaponCategories` (`simple`, `martial`, `exotic`) and `filter.firearms` (`true` firearms only, `false` none). Each option describes the weapon (category, damage, versatile, range and properties) and carries its `itemId`. | Proficiency with that weapon (by index). |
+| `Resistance` | Damage types: those in `from` (from the SRD or from the `reference.damageTypes` vocabulary) or the 13 of the SRD; those already resisted are not selectable. They are shown translated ("Cold"). | Resistance to that type, in the sheet's `resistances` with the option's name ("Aguante elemental (level 4)"). |
 
-En el plan de subida, cada elección de `choices` aparece con la key `<índice de la opción>/<key>` y
-`requires: { "choiceKey", "index" }`: solo se pide (y solo es obligatoria) si se elige esa opción en
-esa elección, también como dote de una `AsiOrFeat` (`{"feat": "<índice>"}`). Las de `levelChoices`
-aparecen al llegar a su `level` de la clase si el personaje tiene la opción, con la misma forma de key.
-El índice de la opción, la barra y la key no pueden superar 100 caracteres.
+In the level-up plan, each `choices` choice appears with the key `<option index>/<key>` and
+`requires: { "choiceKey", "index" }`: it is only asked (and only required) if that option is chosen in
+that choice, also as the feat of an `AsiOrFeat` (`{"feat": "<index>"}`). Those in `levelChoices`
+appear on reaching their class `level` if the character has the option, with the same key form.
+The option index, the slash and the key cannot exceed 100 characters.
 
 ```json
 {
@@ -1498,55 +1494,55 @@ El índice de la opción, la barra y la key no pueden superar 100 caracteres.
 }
 ```
 
-Las elecciones de una dote de origen (raza, subraza o trasfondo) no se piden en la creación.
+The choices of an origin feat (race, subrace or background) are not asked for at creation.
 
-**`Modifier`**: `kind`, `target` y `value` como en los objetos, más `condition` opcional:
+**`Modifier`**: `kind`, `target` and `value` as in items, plus an optional `condition`:
 
-| `condition` | Se aplica cuando… | Cálculo |
+| `condition` | Applies when… | Computation |
 | --- | --- | --- |
-| *(ausente)* | siempre | hoja y ataques |
-| `wearingArmor` | lleva armadura | hoja (CA, salvaciones...) |
-| `rangedWeapon` | ataca con un arma a distancia (munición o subcategoría "Ranged") | ataques |
-| `oneHandedMeleeNoOtherWeapon` | arma cuerpo a cuerpo sin la propiedad "two-handed" y ninguna otra arma equipada (no se suma al daño a dos manos de una versátil) | ataques |
-| `twoHandedMelee` | arma cuerpo a cuerpo "two-handed", o el daño a dos manos de una versátil | ataques |
-| `twoWeaponFighting` | segunda arma al combatir con dos armas | solo texto (no hay línea de ataque de la segunda arma) |
-| `noArmor` | no lleva armadura (el escudo no cuenta) | hoja |
-| `firearm` | ataca con un arma de fuego (propiedad `firearm`) | ataques |
-| `cantrip` | solo en `SpellSaveDcBonus` y `SpellAttackBonus`: la CD y el ataque de los trucos | hoja |
+| *(absent)* | always | sheet and attacks |
+| `wearingArmor` | wearing armor | sheet (AC, saving throws...) |
+| `rangedWeapon` | attacking with a ranged weapon (ammunition or "Ranged" subcategory) | attacks |
+| `oneHandedMeleeNoOtherWeapon` | melee weapon without the "two-handed" property and no other weapon equipped (not added to the two-handed damage of a versatile weapon) | attacks |
+| `twoHandedMelee` | "two-handed" melee weapon, or the two-handed damage of a versatile weapon | attacks |
+| `twoWeaponFighting` | second weapon when fighting with two weapons | text only (there is no attack line for the second weapon) |
+| `noArmor` | not wearing armor (a shield does not count) | sheet |
+| `firearm` | attacking with a firearm (`firearm` property) | attacks |
+| `cantrip` | only in `SpellSaveDcBonus` and `SpellAttackBonus`: the DC and attack of cantrips | sheet |
 
-Los bonos aparecen en los desgloses con el nombre de la opción y el nivel: "Juramento del Muro (nivel 3)".
+Bonuses appear in the breakdowns with the option's name and the level: "Juramento del Muro (level 3)".
 
-**`Grants`**: `skills` (índices de habilidad), `armor`, `weapons`, `tools`, `languages` (textos ≤ 100),
-`savingThrows` (características), `cantrips` (índices de conjuro) y `spells`
-(`[{ "index": "hold-person", "minLevel": 3 }]`, `minLevel` opcional: nivel de la clase desde el que se
-concede). Las competencias se añaden con origen "Clase"; los conjuros, siempre preparados. Los
-conjuros y trucos deben existir en el SRD o en el paquete. En razas y subrazas (`races[].grants`,
-`subraces[].grants`) se admiten además `spellcastingAbility` y `spells[].usesPerLongRest`, y
-`minLevel` es el nivel total ([ver Race](#grants-de-raza-y-subraza)). Esos dos campos valen también en
-opciones, dotes y niveles de subclase ([conjuros concedidos](#conjuros-concedidos-con-su-característica)).
+**`Grants`**: `skills` (skill indices), `armor`, `weapons`, `tools`, `languages` (texts ≤ 100),
+`savingThrows` (abilities), `cantrips` (spell indices) and `spells`
+(`[{ "index": "hold-person", "minLevel": 3 }]`, `minLevel` optional: the class level from which it is
+granted). Proficiencies are added with origin "Class"; spells are always prepared. Spells and
+cantrips must exist in the SRD or in the pack. In races and subraces (`races[].grants`,
+`subraces[].grants`) `spellcastingAbility` and `spells[].usesPerLongRest` are also accepted, and
+`minLevel` is the total level ([see Race](#race-and-subrace-grants)). Those two fields are also valid in
+options, feats and subclass levels ([granted spells](#granted-spells-with-their-ability)).
 
-#### Modificadores de reglas de la hoja
+#### Sheet rule modifiers
 
-En opciones, dotes y rasgos de clase o subclase (no en objetos), `value` puede ser una **fórmula** en
-texto en lugar de un número: términos `characterLevel`, `halfCharacterLevel`, `classLevel`,
-`halfClassLevel` (nivel en la clase de la elección o del rasgo), `proficiencyBonus`, `mod:<característica>`
-y constantes, unidos con `+` y con factor opcional (`2*classLevel`). El desglose muestra cada término
-con el origen: "Robusto (nivel 4): nivel de personaje". No se admiten fórmulas en `AbilityBonus`,
-`AbilitySet`, `AbilityMax`, `ArmorClassFormula`, `CriticalRange`, `DeathSaveFailures` ni `HitDiceRecovery`.
+In options, feats and class or subclass features (not in items), `value` can be a text **formula**
+instead of a number: terms `characterLevel`, `halfCharacterLevel`, `classLevel`,
+`halfClassLevel` (level in the choice's or feature's class), `proficiencyBonus`, `mod:<ability>`
+and constants, joined with `+` and with an optional factor (`2*classLevel`). The breakdown shows each term
+with its origin: "Robusto (level 4): character level". Formulas are not allowed in `AbilityBonus`,
+`AbilitySet`, `AbilityMax`, `ArmorClassFormula`, `CriticalRange`, `DeathSaveFailures` or `HitDiceRecovery`.
 
-Además de los tipos de los objetos, se admiten estos `kind`:
+In addition to the item types, these `kind` values are accepted:
 
-| `kind` | `target` | `value` | Efecto |
+| `kind` | `target` | `value` | Effect |
 | --- | --- | --- | --- |
-| `ArmorClassFormula` | — | Base, 0–30 | CA = base + modificadores de `abilities` (≤ 3 características) + escudo si `allowShield` (por defecto `true`). Compite con la CA de la armadura y la defensa sin armadura del SRD: gana la más alta (en empate, la normal) y el desglose dice cuál. `condition` solo `noArmor`. |
-| `CriticalRange` | `weapon`, `spell` o ninguno (ambos) | 2–19 | Tirada mínima de crítico. Los ataques llevan `criticalRange` y `criticalRangeSource`, y la app resalta el crítico al tirar. En armas admite `rangedWeapon`, `firearm`, `oneHandedMeleeNoOtherWeapon` y `twoHandedMelee`. |
-| `SpellSaveDcBonus`, `SpellAttackBonus` | Índice de clase o ninguno (todas) | −10 a 30 o fórmula | Suma a la CD o al ataque de conjuros. Con `condition: "cantrip"` solo a los trucos: la hoja da `cantripSaveDc` y `cantripAttackBonus` (desgloses `spellSaveDc.<clase>.cantrip`, `spellAttackBonus.<clase>.cantrip`). |
-| `PassiveBonus` | `perception`, `investigation` o `insight` | −10 a 30 o fórmula | Suma a esa puntuación pasiva (la hoja calcula también Investigación y Perspicacia pasivas). |
-| `AbilityMax` | Característica | 1–30 | Máximo de esa característica en lugar de 20 (gana el más bajo si hay varios). Lo respetan las mejoras de característica. |
-| `Speed` | `swim`, `climb` o `fly` | 0–200, fórmula o `"walk"` (igual a la velocidad caminando) | Otra velocidad, en `speeds` de la hoja (gana la más alta) con su desglose `speed.<modo>`. |
-| `DeathSaveFailures` | — | 3–10 | Fallos de salvación de muerte que matan (`deathSaveFailuresToDie`; la app pinta esas casillas). |
-| `HitDiceRecovery` | `all` | — (sin `value`) | El descanso largo recupera **todos** los dados de golpe en lugar de la mitad. |
-| `PowerAttack` | `heavy` (armas pesadas cuerpo a cuerpo) o `ranged` (armas a distancia) | 1–10 o fórmula | Ataque poderoso: con un arma de ese tipo **con competencia**, el jugador puede restar `value` a la tirada de ataque para sumar el doble al daño (5 → −5/+10, como Great Weapon Master o Sharpshooter; `"proficiencyBonus"` → −BC/+2·BC). Los ataques llevan `powerAttack` (`attackPenalty`, `damageBonus`, `source`) y la app muestra un interruptor en el ataque. Sin `condition`. |
+| `ArmorClassFormula` | — | Base, 0–30 | AC = base + modifiers of `abilities` (≤ 3 abilities) + shield if `allowShield` (default `true`). It competes with the armor's AC and the SRD's unarmored defense: the highest wins (on a tie, the normal one) and the breakdown says which. `condition` only `noArmor`. |
+| `CriticalRange` | `weapon`, `spell` or none (both) | 2–19 | Minimum critical roll. Attacks carry `criticalRange` and `criticalRangeSource`, and the app highlights the critical on rolling. On weapons it accepts `rangedWeapon`, `firearm`, `oneHandedMeleeNoOtherWeapon` and `twoHandedMelee`. |
+| `SpellSaveDcBonus`, `SpellAttackBonus` | Class index or none (all) | −10 to 30 or formula | Adds to the spell DC or attack. With `condition: "cantrip"` only to cantrips: the sheet gives `cantripSaveDc` and `cantripAttackBonus` (breakdowns `spellSaveDc.<class>.cantrip`, `spellAttackBonus.<class>.cantrip`). |
+| `PassiveBonus` | `perception`, `investigation` or `insight` | −10 to 30 or formula | Adds to that passive score (the sheet also computes passive Investigation and Insight). |
+| `AbilityMax` | Ability | 1–30 | Maximum of that ability instead of 20 (the lowest wins if there are several). Ability score improvements respect it. |
+| `Speed` | `swim`, `climb` or `fly` | 0–200, formula or `"walk"` (equal to the walking speed) | Another speed, in the sheet's `speeds` (the highest wins) with its `speed.<mode>` breakdown. |
+| `DeathSaveFailures` | — | 3–10 | Death saving throw failures that kill (`deathSaveFailuresToDie`; the app draws those boxes). |
+| `HitDiceRecovery` | `all` | — (no `value`) | A long rest recovers **all** hit dice instead of half. |
+| `PowerAttack` | `heavy` (heavy melee weapons) or `ranged` (ranged weapons) | 1–10 or formula | Power attack: with a **proficient** weapon of that kind, the player can subtract `value` from the attack roll to add double to the damage (5 → −5/+10, like Great Weapon Master or Sharpshooter; `"proficiencyBonus"` → −PB/+2·PB). Attacks carry `powerAttack` (`attackPenalty`, `damageBonus`, `source`) and the app shows a switch on the attack. No `condition`. |
 
 ```json
 "modifiers": [
@@ -1563,25 +1559,25 @@ Además de los tipos de los objetos, se admiten estos `kind`:
 ]
 ```
 
-Errores con ruta: `...modifiers[0].value` (fórmula no válida o no admitida), `...modifiers[0]` (objetivo
-o valor fuera de rango), `...modifiers[0].condition` (condición no admitida en ese tipo) y
+Errors with a path: `...modifiers[0].value` (invalid or unsupported formula), `...modifiers[0]` (target
+or value out of range), `...modifiers[0].condition` (condition not supported on that type) and
 `...modifiers[0].abilities[1]`.
 
-#### Grants de hoja
+#### Sheet grants
 
-`grants` (de opciones, dotes, razas, subrazas y niveles de subclase) admite también:
+`grants` (of options, feats, races, subraces and subclass levels) also accepts:
 
-| Campo | Efecto |
+| Field | Effect |
 | --- | --- |
-| `resistances`, `immunities` | Tipos de daño (SRD o `reference.damageTypes`). Aparecen en la sección "Defensas" de la hoja con su origen. |
-| `conditionImmunities` | Estados del SRD (`charmed`, `poisoned`...), de `conditions[]` del propio paquete o de sus paquetes requeridos. |
-| `removeSkills` | Índices de habilidad (`["athletics"]`) cuya competencia se pierde aunque otra fuente la dé. La hoja las lista en `lostSkills` (con su origen) y la habilidad queda sin competencia. Lista fija: no hay "a elegir". |
-| `size` | `tiny`, `small`, `medium`, `large`, `huge` o `gargantuan`: sustituye al tamaño de la raza (el último gana). Cambia la capacidad de carga (×½ diminuto, ×2 grande, ×4 enorme, ×8 gargantuesco) y avisa al usar armas pesadas siendo pequeño o diminuto. |
-| `removeSavingThrows` | `{ "choose": 1-6, "from": ["str", "dex"] }`: competencias en salvaciones que se pierden. Si `from` tiene exactamente `choose`, se pierden sin preguntar; si no, el jugador elige (en las dotes de origen, ver [Dotes iniciales](#dotes-iniciales), y en las de una subida de nivel). La hoja las lista en `lostSavingThrows`. |
-| `skillChoicesDelta` | −10 a 10: cambio en las habilidades de clase que se eligen al crear el personaje (−1: una menos). Lo aplica el asistente de creación. |
-| `naturalWeapons` | Armas naturales: `{ "name", "damage"?, "damageByCharacterLevel"?: {"5": "1d8"}, "damageType", "finesse"?, "reach"?: 5-30 }` (`damage` o la tabla por nivel, dados `NdM` o fijo). Aparecen como ataques con competencia (`natural: true`), Fuerza o, si son sutiles, la mejor de Fuerza y Destreza, y su `attackBreakdown`. |
+| `resistances`, `immunities` | Damage types (SRD or `reference.damageTypes`). They appear in the sheet's "Defenses" section with their origin. |
+| `conditionImmunities` | SRD conditions (`charmed`, `poisoned`...), or from the `conditions[]` of the pack itself or its required packs. |
+| `removeSkills` | Skill indices (`["athletics"]`) whose proficiency is lost even if another source gives it. The sheet lists them in `lostSkills` (with their origin) and the skill is left without proficiency. Fixed list: there is no "to choose". |
+| `size` | `tiny`, `small`, `medium`, `large`, `huge` or `gargantuan`: replaces the race's size (the last one wins). It changes carrying capacity (×½ tiny, ×2 large, ×4 huge, ×8 gargantuan) and warns when using heavy weapons while small or tiny. |
+| `removeSavingThrows` | `{ "choose": 1-6, "from": ["str", "dex"] }`: saving throw proficiencies that are lost. If `from` has exactly `choose`, they are lost without asking; otherwise the player chooses (in origin feats, see [Starter feats](#starter-feats), and in level-up ones). The sheet lists them in `lostSavingThrows`. |
+| `skillChoicesDelta` | −10 to 10: change in the class skills chosen when creating the character (−1: one fewer). Applied by the creation wizard. |
+| `naturalWeapons` | Natural weapons: `{ "name", "damage"?, "damageByCharacterLevel"?: {"5": "1d8"}, "damageType", "finesse"?, "reach"?: 5-30 }` (`damage` or the per-level table, dice `NdM` or fixed). They appear as proficient attacks (`natural: true`), using Strength or, if finesse, the better of Strength and Dexterity, and their `attackBreakdown`. |
 
-Una `Resistance` a elegir se declara como elección de la opción o dote (`choices`, ver arriba).
+A `Resistance` to choose is declared as a choice of the option or feat (`choices`, see above).
 
 ```json
 "grants": {
@@ -1593,161 +1589,161 @@ Una `Resistance` a elegir se declara como elección de la opción o dote (`choic
 }
 ```
 
-`grants.options` (opciones, dotes y `levels[].grants` de subclase; no en razas, subrazas ni
-trasfondos): índices de opciones de **cualquier** conjunto que el personaje recibe sin gastar una
-elección. Se registran como elecciones `granted` de la clase del origen (el nivel en que se eligió la
-opción o el de la subclase) mientras el origen siga activo, aplican sus efectos y concesiones, no
-se vuelven a ofrecer y no se invalidan por sus prerrequisitos. Una opción concedida puede conceder
-otras. Las clases no tienen `grants` por nivel: lo que una clase da a todos se modela como rasgo.
+`grants.options` (options, feats and subclass `levels[].grants`; not in races, subraces or
+backgrounds): indices of options from **any** set that the character receives without spending a
+choice. They are registered as `granted` choices of the origin's class (the level at which the
+option or the subclass was chosen) while the origin remains active, apply their effects and grants, are not
+offered again and are not invalidated by their prerequisites. A granted option can grant
+others. Classes have no per-level `grants`: what a class gives everyone is modeled as a feature.
 
 ```json
 {"index": "mipaquete-senal-doble", "name": "Señal doble", "grants": {"options": ["mipaquete-destello"]}}
 ```
 
-**`Resource`**: recurso de usos limitados que la app crea como recurso automático del personaje.
+**`Resource`**: limited-use resource that the app creates as an automatic resource of the character.
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `key` | `string` | **Obligatorio**. Índice, sin prefijo obligatorio. Si coincide con otro recurso automático del personaje, se queda el de máximo mayor. |
-| `name` | `string` | **Obligatorio**, ≤ 100. |
-| `max` | `int`, `string` u objeto | Máximo de usos (ver abajo). |
-| `recharge` | `string?` | `ShortRest`, `LongRest` (por defecto), `Dawn`, `Manual` o `Initiative` (se recupera al tirar iniciativa y con cualquier descanso). |
-| `rechargeRoll` | `object?` | `{ "dice": "d6", "min": 5 }`: se recupera entero cuando el jugador saca `min` o más con ese dado (ver [recarga por dado](#recarga-al-tirar-iniciativa-y-por-dado)). |
-| `dice` | `string?` | Dado que se tira con cada uso: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` o `d100`. |
-| `diceByLevel` | `object?` | Dado por nivel de la clase: `{ "3": "d8", "10": "d10", "18": "d12" }`. Vale la entrada más alta no superior al nivel; por debajo de la primera, `dice` (o ninguno). |
-| `rollOnRest` | `object?` | Dados que se tiran al descansar (ver abajo). |
+| `key` | `string` | **Required**. Index, no required prefix. If it matches another automatic resource of the character, the one with the higher maximum is kept. |
+| `name` | `string` | **Required**, ≤ 100. |
+| `max` | `int`, `string` or object | Maximum uses (see below). |
+| `recharge` | `string?` | `ShortRest`, `LongRest` (default), `Dawn`, `Manual` or `Initiative` (recovered on rolling initiative and on any rest). |
+| `rechargeRoll` | `object?` | `{ "dice": "d6", "min": 5 }`: fully recovered when the player rolls `min` or more on that die (see [recharge by die](#recharge-on-initiative-and-by-die)). |
+| `dice` | `string?` | Die rolled with each use: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`. |
+| `diceByLevel` | `object?` | Die per class level: `{ "3": "d8", "10": "d10", "18": "d12" }`. The highest entry not above the level applies; below the first, `dice` (or none). |
+| `rollOnRest` | `object?` | Dice rolled when resting (see below). |
 
-**`max`** admite cinco formas:
+**`max`** accepts five forms:
 
-| Forma | Ejemplo | Valor |
+| Form | Example | Value |
 | --- | --- | --- |
-| Entero | `2` | 1–999. |
-| Fórmula | `"proficiencyBonus"`, `"2*classLevel+mod:int"` | Suma de los términos; mínimo 1. |
-| Fórmula con mínimo | `{ "formula": "mod:wis", "min": 0 }` | Suma de los términos; mínimo `min` (0–999). |
-| Tabla por nivel | `{ "byLevel": { "3": 4, "7": 5, "15": 6 } }` | La entrada más alta no superior al nivel de la clase (0–999). Por debajo de la primera entrada, el personaje aún no tiene el recurso. |
-| Tabla más fórmula | `{ "byLevel": { "3": 2, "6": 3 }, "formula": "mod:con", "min": 1 }` | La entrada de la tabla más la fórmula; `min` por defecto 0. Por debajo de la primera entrada, sin recurso. |
+| Integer | `2` | 1–999. |
+| Formula | `"proficiencyBonus"`, `"2*classLevel+mod:int"` | Sum of the terms; minimum 1. |
+| Formula with minimum | `{ "formula": "mod:wis", "min": 0 }` | Sum of the terms; minimum `min` (0–999). |
+| Table by level | `{ "byLevel": { "3": 4, "7": 5, "15": 6 } }` | The highest entry not above the class level (0–999). Below the first entry, the character does not have the resource yet. |
+| Table plus formula | `{ "byLevel": { "3": 2, "6": 3 }, "formula": "mod:con", "min": 1 }` | The table entry plus the formula; `min` defaults to 0. Below the first entry, no resource. |
 
-Gramática de las fórmulas: términos separados por `+` (hasta 10, con espacios opcionales); cada término
-es un entero (0–999) o `[n*]símbolo`, con `n` entero 1–99 y `símbolo` uno de:
+Formula grammar: terms separated by `+` (up to 10, with optional spaces); each term
+is an integer (0–999) or `[n*]symbol`, with `n` an integer 1–99 and `symbol` one of:
 
-| Símbolo | Valor |
+| Symbol | Value |
 | --- | --- |
-| `proficiencyBonus` | Bonificador de competencia del personaje. |
-| `classLevel` | Nivel en la clase de la elección o del rasgo (las elecciones de origen usan el nivel total). |
-| `halfClassLevel` | Mitad de ese nivel, redondeando hacia abajo. |
-| `mod:str` … `mod:cha` | Modificador de la característica. |
+| `proficiencyBonus` | The character's proficiency bonus. |
+| `classLevel` | Level in the choice's or feature's class (origin choices use the total level). |
+| `halfClassLevel` | Half of that level, rounded down. |
+| `mod:str` … `mod:cha` | The ability modifier. |
 
-No hay resta ni paréntesis: `"classLevel-1"` o `"classLevel*2"` son errores (se escribe `"2*classLevel"`).
-Una fórmula solo con constantes debe sumar 1–999 (0–999 con `min: 0`). El máximo nunca pasa de 999.
+There is no subtraction or parentheses: `"classLevel-1"` or `"classLevel*2"` are errors (write `"2*classLevel"`).
+A formula with only constants must sum to 1–999 (0–999 with `min: 0`). The maximum never exceeds 999.
 
-La hoja explica el máximo término a término: `"2*classLevel+mod:int"` a nivel 6 con Inteligencia 16
-se muestra como "2 × Nivel de clase 12" + "Inteligencia 3"; las constantes y la entrada de la tabla
-llevan el nombre del rasgo u opción y su nivel ("Ventaja táctica (nivel 3), tabla desde el nivel 7");
-si se aplica el mínimo, aparece la línea "Mínimo 1". El recurso del personaje incluye `source` (rasgo u
-opción y nivel), `dice` (el dado al nivel actual) y `breakdown` (el desglose); la pestaña Combate
-ofrece **Tirar** con ese dado, que gasta un uso y tira. La inspiración bárdica del SRD usa el mismo
-mecanismo (d6, d8 al 5, d10 al 10, d12 al 15).
+The sheet explains the maximum term by term: `"2*classLevel+mod:int"` at level 6 with Intelligence 16
+is shown as "2 × Class level 12" + "Intelligence 3"; constants and the table entry
+carry the name of the feature or option and its level ("Ventaja táctica (level 3), table from level 7");
+if the minimum is applied, the line "Minimum 1" appears. The character's resource includes `source` (feature or
+option and level), `dice` (the die at the current level) and `breakdown` (the breakdown); the Combat tab
+offers **Roll** with that die, which spends a use and rolls. The SRD's bardic inspiration uses the same
+mechanism (d6, d8 at 5, d10 at 10, d12 at 15).
 
-**`rollOnRest`**: `{ "dice": "d20", "count": 2, "rest": "long" }` para rasgos cuyos valores se tiran al
-descansar (al estilo de un presagio). Tras ese descanso (`long`: solo el largo; `short`: corto y largo) el
-recurso queda pendiente (`rollsPending`) hasta que el jugador escribe sus tiradas físicas con
-`POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/rolls` (`{ "values": [14, 3] }`); los valores se
-guardan en el recurso (`rolls`). `dice`: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` o `d100`; `count` 1–20.
+**`rollOnRest`**: `{ "dice": "d20", "count": 2, "rest": "long" }` for features whose values are rolled when
+resting (omen style). After that rest (`long`: long only; `short`: short and long) the
+resource is left pending (`rollsPending`) until the player enters their physical rolls with
+`POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/rolls` (`{ "values": [14, 3] }`); the values are
+stored in the resource (`rolls`). `dice`: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`; `count` 1–20.
 
-Los errores llevan la ruta exacta: `...resource.max`, `...resource.max.formula`, `...resource.max.min`,
+Errors carry the exact path: `...resource.max`, `...resource.max.formula`, `...resource.max.min`,
 `...resource.max.byLevel.3`, `...resource.dice`, `...resource.diceByLevel.10`.
 
-**`Cost`**: usos de un recurso del personaje que se gastan **cada vez** que se usa la opción (técnicas
-que cuestan ki, metamagia que cuesta puntos de hechicería...).
+**`Cost`**: uses of a character resource that are spent **each time** the option is used (techniques
+that cost ki, metamagic that costs sorcery points...).
 
 ```json
 "cost": { "resource": "ki", "amount": 2 }
 ```
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `resource` | `string` | **Obligatorio**. Key de un recurso de clase del SRD (`rage`, `bardic-inspiration`, `channel-divinity`, `wild-shape`, `second-wind`, `action-surge`, `indomitable`, `ki`, `lay-on-hands`, `sorcery-points`, `arcane-recovery`, `natural-recovery`) o el `key` de un `resource` de una opción o de un rasgo de subclase (del paquete o del catálogo). |
-| `amount` | `int` | **Obligatorio**, 1–20. |
+| `resource` | `string` | **Required**. Key of an SRD class resource (`rage`, `bardic-inspiration`, `channel-divinity`, `wild-shape`, `second-wind`, `action-surge`, `indomitable`, `ki`, `lay-on-hands`, `sorcery-points`, `arcane-recovery`, `natural-recovery`) or the `key` of a `resource` of an option or of a subclass feature (from the pack or the catalog). |
+| `amount` | `int` | **Required**, 1–20. |
 
-Validación al importar: si el conjunto de la opción lo usan elecciones de clases concretas (del paquete o
-del catálogo), un recurso de clase del SRD debe ser de una de esas clases ("`rage` es de barbarian") y el
-recurso de un rasgo de subclase, de una subclase de esas clases. Los recursos de las opciones del
-paquete valen siempre. Si el conjunto no está ligado a una clase (`feats`, o un conjunto que aún no usa
-ninguna elección), basta con que el key exista: un recurso de clase del SRD o un `resource` del paquete
-o del catálogo. Errores: `...cost.resource` (falta, no es un índice válido, no existe o es de otra
-clase) y `...cost.amount` (falta o fuera de 1–20).
+Validation on import: if the option's set is used by choices of specific classes (from the pack or
+the catalog), an SRD class resource must belong to one of those classes ("`rage` belongs to barbarian") and the
+resource of a subclass feature, to a subclass of those classes. Resources of the pack's
+options are always valid. If the set is not tied to a class (`feats`, or a set that no
+choice uses yet), it is enough for the key to exist: an SRD class resource or a `resource` of the pack
+or the catalog. Errors: `...cost.resource` (missing, not a valid index, does not exist or belongs to another
+class) and `...cost.amount` (missing or outside 1–20).
 
-En la app:
+In the app:
 
-- **Asistente de subida**: la tarjeta de la opción muestra "Coste: 2 Ki" (`cost` en las opciones del
-  plan: `{ resource, resourceName, amount, label }`; el nombre es el del recurso del personaje, el del
-  SRD o el del `resource` que lo declara).
-- **Hoja**: `optionCosts` de la ficha lista las opciones elegidas con coste
-  (`[{ index, name, resource, resourceName, amount, label }]`) y la sección "Elecciones" las muestra
-  como "Golpe sereno (2 Ki)".
-- **Combate**: cada recurso lleva `options` (las opciones elegidas que lo gastan); la pestaña Combate
-  las lista bajo el recurso con su coste y un botón **Usar** que gasta `amount` usos con
-  `POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/spend` (`{ "amount": 2 }`), sin aprobación,
-  como cualquier uso de recurso. El botón se desactiva si no quedan usos suficientes.
+- **Level-up wizard**: the option's card shows "Cost: 2 Ki" (`cost` in the plan's
+  options: `{ resource, resourceName, amount, label }`; the name is that of the character's resource, the SRD's
+  or that of the `resource` that declares it).
+- **Sheet**: the sheet's `optionCosts` lists the chosen options with a cost
+  (`[{ index, name, resource, resourceName, amount, label }]`) and the "Choices" section shows them
+  as "Golpe sereno (2 Ki)".
+- **Combat**: each resource carries `options` (the chosen options that spend it); the Combat tab
+  lists them under the resource with their cost and a **Use** button that spends `amount` uses with
+  `POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/spend` (`{ "amount": 2 }`), without approval,
+  like any resource use. The button is disabled if there are not enough uses left.
 
 ### `levelChoices`
 
-En `classes[].levelChoices` (elecciones de la clase, completa o ampliada con `extends`) y en
-`classes[].subclasses[].levelChoices` (de la subclase). Cada una:
+In `classes[].levelChoices` (choices of the class, complete or extended with `extends`) and in
+`classes[].subclasses[].levelChoices` (of the subclass). Each one:
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `level` | `int` | **Obligatorio**, 1–20: nivel de la clase en que se elige. |
-| `key` | `string` | **Obligatorio**, minúsculas, números y guiones, ≤ 100. Única por clase, subclase y nivel; no puede coincidir con una elección del SRD o de otro paquete (p. ej. `asi` del guerrero 4). |
-| `name` | `string` | **Obligatorio**, ≤ 200. |
-| `kind` | `string` | **Obligatorio**: `Subclass`, `OptionSet`, `AsiOrFeat`, `Expertise`, `Skill`, `Language`, `Tool`, `CantripsKnown`, `SpellsKnown`, `SpellbookSpells` o `Custom`. |
-| `setId` | `string?` | Conjunto de donde salen las opciones; **obligatorio** en `OptionSet`. Puede ser del SRD, de otro paquete o del propio paquete. |
-| `choose` | `int` | **Obligatorio**, 0–20: cuántas elecciones da este nivel. En `SpellsKnown`/`CantripsKnown` de una subclase con `spellcasting` puede omitirse: se toma el aumento de su tabla `spellsKnown`/`cantripsKnown` respecto al nivel anterior. |
-| `from` | `string[]?` | Opciones permitidas o, en `Language`/`Tool`, los valores posibles. Sin `from`, todo el conjunto: en `Language`, los idiomas del catálogo (SRD y `reference.languages` de los paquetes), no elegibles los que el personaje ya habla; en `Tool`, texto libre. En `Tool`, cada valor es el **índice** de un objeto del catálogo (`thieves-tools`, `lute`; del SRD, del propio paquete o de otro instalado), nunca su nombre: la importación rechaza los demás valores. La opción lleva el nombre, la descripción y el `itemId` del objeto, y la elección una `note` que explica una vez qué da la competencia. En `OptionSet` y `Custom` con `setId`, los índices pueden ser de **cualquier** conjunto del catálogo o del paquete: un conjunto puede reutilizar opciones de otro (estilos de combate del SRD junto a los propios). |
-| `alsoFrom` | `string[]?` | Solo `AsiOrFeat` y `OptionSet`: otros conjuntos cuyas opciones se ofrecen **también**. En `AsiOrFeat`, el jugador puede tomar una opción de esos conjuntos en lugar de la mejora o la dote (se envía como `{"feat": "<índice>"}`). |
-| `replaces` | `bool?` | Desde este nivel, en cada nivel de la clase se puede sustituir una elección ya hecha. |
-| `cumulative` | `bool?` | Se suma a lo elegido en niveles anteriores. |
-| `note` | `string?` | ≤ 2000. Aclaración para la interfaz. |
-| `filter` | `Filter?` | Conjuros: `spellList` (clase o `any`), `spellLevels` (`[1, 2]`), `maxSpellLevelBySlots`, `source` (`list`, `spellbook` o `known`), `cantripsOnly`, `schools`, `schoolsExceptAt`, `ritualOnly` (solo rituales y los `treatAsRitual` de la clase). |
-| `after` | `string?` | Key de otra elección de la misma clase y nivel (del paquete, de la clase base o de la misma subclase, o del catálogo) que se resuelve **antes** que esta. Ver "Orden de las elecciones". |
+| `level` | `int` | **Required**, 1–20: class level at which it is chosen. |
+| `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 100. Unique per class, subclass and level; it cannot match a choice from the SRD or another pack (e.g. the fighter 4 `asi`). |
+| `name` | `string` | **Required**, ≤ 200. |
+| `kind` | `string` | **Required**: `Subclass`, `OptionSet`, `AsiOrFeat`, `Expertise`, `Skill`, `Language`, `Tool`, `CantripsKnown`, `SpellsKnown`, `SpellbookSpells` or `Custom`. |
+| `setId` | `string?` | Set the options come from; **required** in `OptionSet`. It can be from the SRD, from another pack or from the pack itself. |
+| `choose` | `int` | **Required**, 0–20: how many choices this level gives. In `SpellsKnown`/`CantripsKnown` of a subclass with `spellcasting` it can be omitted: the increase of its `spellsKnown`/`cantripsKnown` table over the previous level is used. |
+| `from` | `string[]?` | Allowed options or, in `Language`/`Tool`, the possible values. Without `from`, the whole set: in `Language`, the catalog languages (SRD and the packs' `reference.languages`), with those the character already speaks not selectable; in `Tool`, free text. In `Tool`, each value is the **index** of a catalog item (`thieves-tools`, `lute`; from the SRD, from the pack itself or from another installed one), never its name: the import rejects other values. The option carries the item's name, description and `itemId`, and the choice a `note` that explains once what the proficiency gives. In `OptionSet` and `Custom` with `setId`, the indices can be from **any** set of the catalog or the pack: a set can reuse options from another (SRD fighting styles alongside its own). |
+| `alsoFrom` | `string[]?` | `AsiOrFeat` and `OptionSet` only: other sets whose options are offered **as well**. In `AsiOrFeat`, the player can take an option from those sets instead of the improvement or the feat (sent as `{"feat": "<index>"}`). |
+| `replaces` | `bool?` | From this level on, at each class level a choice already made can be replaced. |
+| `cumulative` | `bool?` | Added to what was chosen at earlier levels. |
+| `note` | `string?` | ≤ 2000. Clarification for the interface. |
+| `filter` | `Filter?` | Spells: `spellList` (class or `any`), `spellLevels` (`[1, 2]`), `maxSpellLevelBySlots`, `source` (`list`, `spellbook` or `known`), `cantripsOnly`, `schools`, `schoolsExceptAt`, `ritualOnly` (only rituals and the class's `treatAsRitual`). |
+| `after` | `string?` | Key of another choice of the same class and level (from the pack, from the base class or from the same subclass, or from the catalog) that is resolved **before** this one. See "Order of choices". |
 
-**Elecciones de nivel 1 de la clase inicial.** Las `levelChoices` de `level: 1` de la clase (no las
-de una subclase ni las de tipo `Subclass`) no pasan por la subida de nivel: el personaje las responde
-al crearse en `GET`/`PUT /api/v1/systems/dnd5e/characters/{id}/origin-choices` con la key
-`class.<key>` y el mismo formato de respuesta que en `.../level-up` (`{ "class.estilo": { "options":
-["fighting-style-defense"] } }`). Se guardan como elecciones de nivel 1 de la clase, cuentan para la
-hoja (modificadores, competencias, pericia, conjuros) y para las elecciones inválidas, y no se puede
-activar un personaje con alguna sin responder (400, `code: origin-choices-incomplete`). Una vez activo,
-solo el DM puede cambiarlas. `GET .../catalog/classes/{index}` indica con `hasLevelOneChoices` si la
-clase tiene alguna, y el asistente de creación añade entonces el paso de elecciones de clase. Un
-personaje existente que nunca las respondió las recibe en su siguiente subida de nivel: si en el nuevo
-nivel hay una elección con la misma key, se suman sus `choose`; si no, se añade al plan.
+**Level 1 choices of the starting class.** The `levelChoices` with `level: 1` of the class (not those
+of a subclass or of type `Subclass`) do not go through level-up: the character answers them
+at creation in `GET`/`PUT /api/v1/systems/dnd5e/characters/{id}/origin-choices` with the key
+`class.<key>` and the same answer format as in `.../level-up` (`{ "class.estilo": { "options":
+["fighting-style-defense"] } }`). They are stored as level 1 choices of the class, count toward the
+sheet (modifiers, proficiencies, expertise, spells) and toward invalid choices, and a character with any
+unanswered cannot be activated (400, `code: origin-choices-incomplete`). Once active,
+only the DM can change them. `GET .../catalog/classes/{index}` indicates with `hasLevelOneChoices` whether the
+class has any, and the creation wizard then adds the class choices step. An existing
+character that never answered them receives them on their next level-up: if the new
+level has a choice with the same key, their `choose` values are added together; otherwise it is added to the plan.
 
-`AsiOrFeat` ofrece siempre la mejora de característica y las dotes del conjunto `feats` (más las
-opciones de `alsoFrom`; cada opción del plan lleva su `setId` para que la app las agrupe). Las
-elecciones `Custom` se validan solo por número. En `Expertise`, `from` limita las habilidades que se
-pueden elegir (`["arcana", "nature"]`).
+`AsiOrFeat` always offers the ability score improvement and the feats of the `feats` set (plus the
+options from `alsoFrom`; each plan option carries its `setId` so the app groups them). `Custom`
+choices are validated by count only. In `Expertise`, `from` limits the skills that can
+be chosen (`["arcana", "nature"]`).
 
-**Orden de las elecciones.** El asistente presenta y el servidor resuelve las elecciones de un nivel en
-orden de dependencia: las que pueden dar competencias en habilidades (`Skill`, `Subclass`, `OptionSet`,
-`Custom` y `AsiOrFeat`, porque sus opciones pueden traer `grants.skills`) van antes que `Expertise`, y
-cada elección con `after` va detrás de la que nombra. Así, la pericia ofrece también las habilidades
-ganadas en ese mismo nivel:
+**Order of choices.** The wizard presents and the server resolves the choices of a level in
+dependency order: those that can give skill proficiencies (`Skill`, `Subclass`, `OptionSet`,
+`Custom` and `AsiOrFeat`, because their options can bring `grants.skills`) come before `Expertise`, and
+each choice with `after` comes after the one it names. This way, expertise also offers the skills
+gained at that same level:
 
-- las elegidas en una elección `Skill` del nivel;
-- las de `levels[].grants.skills` de la subclase (la que ya tiene el personaje, o la que elige en ese
-  nivel: un dominio de clérigo de nivel 1 que concede dos habilidades y pide pericia en ellas, que el
-  personaje creado sin subclase recibe al elegirla en la siguiente subida);
-- las de `grants.skills` de las opciones y dotes elegidas en el nivel.
+- those chosen in a `Skill` choice of the level;
+- those of the subclass's `levels[].grants.skills` (the one the character already has, or the one chosen at that
+  level: a level 1 cleric domain that grants two skills and asks for expertise in them, which a
+  character created without a subclass receives on choosing it at the next level-up);
+- those of the `grants.skills` of the options and feats chosen at the level.
 
-En el plan (`GET .../level-up`) esas habilidades llevan `requires: { "choiceKey", "index" }`: la opción
-solo vale si se elige `index` en la elección `choiceKey` del mismo nivel, y la app la oculta hasta
-entonces. Al aplicar, el servidor recalcula las opciones con todas las respuestas juntas y aplica las
-competencias antes que la pericia; una pericia en una habilidad que no se eligió da 400.
+In the plan (`GET .../level-up`) those skills carry `requires: { "choiceKey", "index" }`: the option
+is only valid if `index` is chosen in the choice `choiceKey` of the same level, and the app hides it until
+then. On applying, the server recomputes the options with all the answers together and applies the
+proficiencies before expertise; expertise in a skill that was not chosen gives 400.
 
-`after` sirve para fijar el orden cuando no es el implícito (un idioma después de una habilidad, una
-pericia antes de otra elección...). Errores en `...levelChoices[0].after`: key no válida, la propia
-elección, ninguna elección con esa key en la misma clase y nivel, o un ciclo entre elecciones del paquete.
+`after` serves to fix the order when it is not the implicit one (a language after a skill, an
+expertise before another choice...). Errors at `...levelChoices[0].after`: invalid key, the choice itself,
+no choice with that key in the same class and level, or a cycle among the pack's choices.
 
 ```json
 "levelChoices": [
@@ -1757,8 +1753,8 @@ elección, ninguna elección con esa key en la misma clase y nivel, o un ciclo e
 ]
 ```
 
-El asistente las muestra en el orden habilidad → idioma → pericia, y la pericia ofrece la habilidad
-elegida en el primer paso.
+The wizard shows them in the order skill → language → expertise, and expertise offers the skill
+chosen in the first step.
 
 ```json
 "levelChoices": [
@@ -1768,24 +1764,24 @@ elegida en el primer paso.
 ]
 ```
 
-Una `AsiOrFeat` explícita en un nivel de mejora sustituye a la generada por la clase.
+An explicit `AsiOrFeat` at an improvement level replaces the one generated by the class.
 
-**Filtro por escuela.** `filter.schools` (`["abjuration", "evocation"]`, índices de escuela del SRD en
-minúsculas: `abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`,
-`necromancy`, `transmutation`) limita los conjuros a esas escuelas; `filter.schoolsExceptAt`
-(`[3, 8, 14, 20]`, niveles 1–20 de la clase) son los niveles en que se puede elegir un conjuro de
-cualquier escuela, y solo vale junto con `schools`. El asistente muestra los demás conjuros como no
-elegibles con el motivo ("Solo abjuración o evocación salvo en los niveles 3, 8, 14 y 20"). En un nivel
-de excepción todos los conjuros de la lista son elegibles: el asistente no cuenta cuántos de los
-elegidos son de otra escuela. Errores: `...filter.schools[0]` (escuela desconocida),
-`...filter.schoolsExceptAt[0]` (fuera de 1–20), `...filter.schoolsExceptAt` (sin `schools`).
+**School filter.** `filter.schools` (`["abjuration", "evocation"]`, lowercase SRD school indices:
+`abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`,
+`necromancy`, `transmutation`) limits spells to those schools; `filter.schoolsExceptAt`
+(`[3, 8, 14, 20]`, class levels 1–20) are the levels at which a spell of
+any school can be chosen, and it is only valid together with `schools`. The wizard shows the other spells as not
+selectable with the reason ("Abjuration or evocation only, except at levels 3, 8, 14 and 20"). At an
+exception level all the spells in the list are selectable: the wizard does not count how many of the
+chosen ones are from another school. Errors: `...filter.schools[0]` (unknown school),
+`...filter.schoolsExceptAt[0]` (outside 1–20), `...filter.schoolsExceptAt` (without `schools`).
 
 ### `subclasses[].spellcasting`
 
-Una subclase de una clase que **no** lanza conjuros (guerrero, pícaro, bárbaro, monje), o que solo conoce trucos
-(`spellcastingAbility` sin `spellSlots` en ningún nivel y `multiclassSpellcasting: "none"`, o una progresión sin
-espacios), puede darle lanzamiento de conjuros. En una clase que ya conoce trucos, la clase conserva su característica
-y sus trucos (desde el nivel 1) y la subclase añade los espacios y los conjuros conocidos:
+A subclass of a class that does **not** cast spells (fighter, rogue, barbarian, monk), or that only knows cantrips
+(`spellcastingAbility` with no `spellSlots` at any level and `multiclassSpellcasting: "none"`, or a progression
+without slots), can give it spellcasting. In a class that already knows cantrips, the class keeps its ability
+and its cantrips (from level 1) and the subclass adds the slots and the spells known:
 
 ```json
 "spellcasting": {
@@ -1798,37 +1794,37 @@ y sus trucos (desde el nivel 1) y la subclase añade los espacios y los conjuros
 }
 ```
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `progression` | `string` | **Obligatorio**: `third` (tercio), `half` (medio), `full` (completo), `pact` (magia de pacto: espacios de un solo nivel que vuelven con un descanso corto; sin `slots`, la tabla del brujo por nivel de clase) o `table` (tabla propia en `slots`). `pact` y `table` no suman al nivel de lanzador multiclase. |
-| `slots` | `{ "<nivel>": int[] }?` | **Obligatorio** con `table`, admitido con `pact`: espacios de nivel 1 a 9 por nivel de clase (vale la clave más alta no superior al nivel). |
-| `ability` | `string` | **Obligatorio**: `str`, `dex`, `con`, `int`, `wis` o `cha`. Característica de la CD y del ataque de conjuros. |
-| `fromLevel` | `int?` | 1–20, por defecto 1: nivel de la clase desde el que lanza conjuros. |
-| `spellList` | `string` | **Obligatorio**: clase del catálogo cuya lista de conjuros usa (`wizard`). |
-| `cantripsKnown` | `{nivel: int}?` | Trucos conocidos por nivel de la clase (0–10); vale la entrada más alta no superior al nivel. |
-| `spellsKnown` | `{nivel: int}?` | Conjuros conocidos por nivel de la clase (0–30), igual. |
+| `progression` | `string` | **Required**: `third` (third), `half` (half), `full` (full), `pact` (pact magic: slots of a single level that return on a short rest; without `slots`, the warlock table by class level) or `table` (own table in `slots`). `pact` and `table` do not add to the multiclass caster level. |
+| `slots` | `{ "<level>": int[] }?` | **Required** with `table`, allowed with `pact`: slots of level 1 to 9 per class level (the highest key not above the level applies). |
+| `ability` | `string` | **Required**: `str`, `dex`, `con`, `int`, `wis` or `cha`. Ability for the spell DC and attack. |
+| `fromLevel` | `int?` | 1–20, default 1: class level from which it casts spells. |
+| `spellList` | `string` | **Required**: catalog class whose spell list it uses (`wizard`). |
+| `cantripsKnown` | `{level: int}?` | Cantrips known per class level (0–10); the highest entry not above the level applies. |
+| `spellsKnown` | `{level: int}?` | Spells known per class level (0–30), likewise. |
 
-Con esa subclase, la clase pasa a ser lanzadora para el personaje desde `fromLevel`:
+With that subclass, the class becomes a caster for the character from `fromLevel`:
 
-- **Espacios**: en clase única, la tabla de la progresión (tercio: 2 espacios de nivel 1 al 3, 3 al 4,
-  4 al 7; de nivel 2, 2 al 7 y 3 al 10; de nivel 3, 2 al 13 y 3 al 16; de nivel 4, 1 al 19; medio y
-  completo, las tablas del paladín y del mago). En multiclase suma `floor(nivel / 3)` (o `/ 2`, `/ 1`)
-  al nivel de lanzador compartido, como las demás clases.
-- **Hoja**: el bloque de conjuros lista la clase con su CD y su ataque calculados con `ability` (y su
-  desglose) y los máximos de conocidos (`spellsKnownMax`, `cantripsKnownMax` en `sheet.spellcasting`).
-- **Asistente**: las elecciones `SpellsKnown`/`CantripsKnown` de la subclase sin `choose` piden el
-  aumento de la tabla; `spellList` es la lista por defecto de sus filtros y `maxSpellLevelBySlots` usa
-  los espacios de la progresión.
+- **Slots**: in a single class, the progression's table (third: 2 level 1 slots at 3, 3 at 4,
+  4 at 7; level 2, 2 at 7 and 3 at 10; level 3, 2 at 13 and 3 at 16; level 4, 1 at 19; half and
+  full, the paladin and wizard tables). In multiclassing it adds `floor(level / 3)` (or `/ 2`, `/ 1`)
+  to the shared caster level, like the other classes.
+- **Sheet**: the spells block lists the class with its DC and attack computed with `ability` (and its
+  breakdown) and the maximums known (`spellsKnownMax`, `cantripsKnownMax` in `sheet.spellcasting`).
+- **Wizard**: the subclass's `SpellsKnown`/`CantripsKnown` choices without `choose` ask for the
+  increase of the table; `spellList` is the default list of their filters and `maxSpellLevelBySlots` uses
+  the progression's slots.
 
-Errores: `...spellcasting` (la clase base ya lanza conjuros con espacios), `...spellcasting.progression`, `...spellcasting.slots`,
+Errors: `...spellcasting` (the base class already casts spells with slots), `...spellcasting.progression`, `...spellcasting.slots`,
 `...spellcasting.ability`, `...spellcasting.fromLevel`, `...spellcasting.spellList`,
-`...spellcasting.spellsKnown.3` (clave que no es un nivel 1–20 o valor fuera de rango) y
-`...levelChoices[0].choose` cuando falta y la subclase no tiene la tabla correspondiente.
+`...spellcasting.spellsKnown.3` (a key that is not a level 1–20 or a value out of range) and
+`...levelChoices[0].choose` when it is missing and the subclass does not have the corresponding table.
 
 ### `subclasses[].expandedSpellList`
 
-Una subclase puede **ampliar la lista de conjuros de su clase** (patrones de brujo): los conjuros
-listados cuentan como de la lista de la clase **solo para los personajes con esa subclase**.
+A subclass can **expand its class's spell list** (warlock patrons): the listed spells
+count as part of the class list **only for characters with that subclass**.
 
 ```json
 "expandedSpellList": [
@@ -1837,41 +1833,41 @@ listados cuentan como de la lista de la clase **solo para los personajes con esa
 ]
 ```
 
-| Campo | Tipo | Reglas |
+| Field | Type | Rules |
 | --- | --- | --- |
-| `index` | `string` | **Obligatorio**: conjuro del SRD, de otro paquete o de este mismo paquete. Sin repetir dentro de la lista. |
-| `level` | `int` | **Obligatorio**, 0–9: debe coincidir con el nivel del conjuro (0 para trucos). |
+| `index` | `string` | **Required**: spell from the SRD, from another pack or from this same pack. No repeats within the list. |
+| `level` | `int` | **Required**, 0–9: must match the spell's level (0 for cantrips). |
 
-- **No se conceden**: a diferencia de `levels[].grants.spells` (conjuros de dominio siempre
-  preparados), el personaje solo puede elegirlos.
-- **Asistente de subida**: aparecen como candidatos de `SpellsKnown`, `SpellbookSpells` y, si son de
-  nivel 0, `CantripsKnown`, cuando la elección usa la lista de la clase (sin `filter.spellList` o con
-  la de la propia clase, o la de `spellcasting.spellList` de la subclase). Se aplican los demás
-  filtros (niveles con espacios, escuelas). Cuenta la subclase que el personaje ya tiene: si la elige
-  en el mismo nivel, la lista ampliada se aplica desde la siguiente subida.
-- **Preparar conjuros**: las clases que preparan de su lista (clérigo, druida, paladín) los ofrecen
-  como candidatos; el mago sigue preparando solo de su libro.
-- **Compendio**: el conjuro lleva `expandedBy` en la lista y el detalle del catálogo
-  (`[{ "subclassIndex", "subclassName", "classIndex", "source" }]`) y la app muestra la etiqueta
-  "Lista ampliada: <nombre de la subclase>".
+- **They are not granted**: unlike `levels[].grants.spells` (domain spells that are always
+  prepared), the character can only choose them.
+- **Level-up wizard**: they appear as candidates for `SpellsKnown`, `SpellbookSpells` and, if they are
+  level 0, `CantripsKnown`, when the choice uses the class list (without `filter.spellList` or with
+  the class's own, or the subclass's `spellcasting.spellList`). The other
+  filters apply (levels with slots, schools). The subclass the character already has counts: if it is chosen
+  at the same level, the expanded list applies from the next level-up.
+- **Preparing spells**: classes that prepare from their list (cleric, druid, paladin) offer them
+  as candidates; the wizard still prepares only from their book.
+- **Compendium**: the spell carries `expandedBy` in the list and in the catalog detail
+  (`[{ "subclassIndex", "subclassName", "classIndex", "source" }]`) and the app shows the label
+  "Expanded list: <subclass name>".
 
-Errores: `...expandedSpellList[0].index` (falta, índice no válido, el conjuro no existe en el
-catálogo ni en el paquete, o repetido), `...expandedSpellList[0].level` (falta, fuera de 0–9 o
-distinto del nivel del conjuro).
+Errors: `...expandedSpellList[0].index` (missing, invalid index, the spell does not exist in the
+catalog or the pack, or is repeated), `...expandedSpellList[0].level` (missing, outside 0–9 or
+different from the spell's level).
 
 ### `levels[].grants`
 
-Cada nivel de una subclase puede llevar `grants` (mismo formato): se aplican al alcanzar ese nivel de
-la clase con la subclase elegida (dominios con conjuros siempre preparados, competencias extra,
-opciones concedidas con `options`...).
+Each level of a subclass can carry `grants` (same format): they apply on reaching that class level with
+the subclass chosen (domains with always-prepared spells, extra proficiencies,
+options granted with `options`...).
 
 ### `levels[].features[].resource`
 
-Cada rasgo de un nivel de clase o de subclase puede llevar un `resource` (el mismo `Resource` de las
-opciones): el personaje lo recibe como recurso automático al alcanzar ese nivel de la clase (con esa
-subclase, si es de subclase), sin elección en el asistente, y lo pierde si cambia de subclase o baja de
-nivel. `classLevel` es el nivel en esa clase. Los `resources` de una clase completa funcionan igual
-desde el nivel 1. El origen del recurso es el rasgo con su nivel ("Ventaja táctica (nivel 3)").
+Each feature of a class or subclass level can carry a `resource` (the same `Resource` as in
+options): the character receives it as an automatic resource on reaching that class level (with that
+subclass, if it belongs to a subclass), with no choice in the wizard, and loses it if they change subclass or drop a
+level. `classLevel` is the level in that class. The `resources` of a complete class work the same way
+from level 1. The resource's origin is the feature with its level ("Ventaja táctica (level 3)").
 
 ```json
 {
@@ -1901,12 +1897,12 @@ desde el nivel 1. El origen del recurso es el rasgo con su nivel ("Ventaja táct
 
 ### `levels[].features[].modifiers`
 
-Cada rasgo de un nivel de clase o de subclase puede llevar `modifiers`: hasta 10
-`Modifier` con la misma forma y validación que los de las opciones (`kind`, `target`, `value` y
-`condition` opcional, ver [`Option`](#option)). Se aplican a la hoja mientras el personaje tenga esa
-subclase y su nivel en la clase alcance el del rasgo, y se pierden al cambiar de subclase o bajar de
-nivel. En los desgloses aparecen con el nombre del rasgo y su nivel ("Pies ligeros (nivel 3)"), igual
-que los de las opciones elegidas.
+Each feature of a class or subclass level can carry `modifiers`: up to 10
+`Modifier` with the same shape and validation as those of options (`kind`, `target`, `value` and
+optional `condition`, see [`Option`](#option)). They apply to the sheet while the character has that
+subclass and their level in the class reaches the feature's, and are lost on changing subclass or dropping a
+level. In the breakdowns they appear with the feature's name and its level ("Pies ligeros (level 3)"), just like
+those of chosen options.
 
 ```json
 {
@@ -1926,19 +1922,19 @@ que los de las opciones elegidas.
 }
 ```
 
-Sirve para los rasgos pasivos que suman números (CA, iniciativa, velocidad, salvaciones,
-habilidades, PG máximos). **Límite conocido:** lo que exige una decisión del jugador en el momento
-(reacciones, ventaja situacional, efectos de un solo uso) sigue en la descripción del rasgo.
+It is meant for passive features that add numbers (AC, initiative, speed, saving throws,
+skills, maximum HP). **Known limit:** whatever requires a player decision at the moment
+(reactions, situational advantage, single-use effects) stays in the feature description.
 
-Errores con ruta: `...features[0].modifiers` (más de 10),
-`...features[0].modifiers[0].kind`, `...modifiers[0].value`, `...modifiers[0].condition` y
-`...modifiers[0]` (objetivo no válido para el tipo).
+Errors with a path: `...features[0].modifiers` (more than 10),
+`...features[0].modifiers[0].kind`, `...modifiers[0].value`, `...modifiers[0].condition` and
+`...modifiers[0]` (target not valid for the type).
 
 ### `levels[].features[].companion`
 
-Un rasgo de subclase puede conceder un **compañero animal**: al alcanzar ese nivel de la clase con esa
-subclase, la hoja pide elegir una bestia del catálogo de bestias (las del SRD, pestaña "Bestias" del
-compendio) que cumpla el filtro, y la guarda con su nombre y sus PG actuales.
+A subclass feature can grant an **animal companion**: on reaching that class level with that
+subclass, the sheet asks to choose a beast from the beast catalog (the SRD ones, the "Beasts" tab of the
+compendium) that meets the filter, and stores it with its name and current HP.
 
 ```json
 {
@@ -1954,54 +1950,54 @@ compendio) que cumpla el filtro, y la guarda con su nombre y sus PG actuales.
 }
 ```
 
-| Campo | Tipo | Descripción |
+| Field | Type | Description |
 | --- | --- | --- |
-| `beastFilter.maxChallengeRating` | `number` | **Obligatorio** (salvo con `creatureIndexes`, ver [compañeros de lista cerrada](#compañeros-varios-de-lista-cerrada-y-con-fórmulas)). VD máximo de la bestia, entre 0 y 30 (`0.25` para 1/4). |
-| `beastFilter.sizes` | `string[]?` | Tamaños permitidos: `Tiny`, `Small`, `Medium`, `Large`, `Huge`, `Gargantuan`. Vacío o ausente: cualquiera. |
-| `hitPoints` | `string?` | `"beast"` (los PG de la bestia, por defecto) o `"max(beast, N*classLevel)"` con N entre 1 y 20: el mayor entre los PG de la bestia y N × el nivel en la clase del rasgo. |
-| `proficiencyBonusFromCharacter` | `bool?` | Suma el bonificador de competencia del personaje a la CA y a las salvaciones y habilidades en que la bestia ya es competente. |
-| `attackBonusFromCharacter` | `bool?` | Suma el bonificador de competencia del personaje a las tiradas de ataque y al daño (una vez por ataque, en el primer dado de daño). |
+| `beastFilter.maxChallengeRating` | `number` | **Required** (except with `creatureIndexes`, see [closed-list companions](#companions-several-closed-list-and-with-formulas)). Maximum CR of the beast, between 0 and 30 (`0.25` for 1/4). |
+| `beastFilter.sizes` | `string[]?` | Allowed sizes: `Tiny`, `Small`, `Medium`, `Large`, `Huge`, `Gargantuan`. Empty or absent: any. |
+| `hitPoints` | `string?` | `"beast"` (the beast's HP, default) or `"max(beast, N*classLevel)"` with N between 1 and 20: the greater of the beast's HP and N × the level in the feature's class. |
+| `proficiencyBonusFromCharacter` | `bool?` | Adds the character's proficiency bonus to AC and to the saving throws and skills in which the beast is already proficient. |
+| `attackBonusFromCharacter` | `bool?` | Adds the character's proficiency bonus to attack rolls and damage (once per attack, on the first damage die). |
 
-Errores con ruta: `...companion.beastFilter`, `...companion.beastFilter.maxChallengeRating`,
-`...companion.beastFilter.sizes[0]` y `...companion.hitPoints`.
+Errors with a path: `...companion.beastFilter`, `...companion.beastFilter.maxChallengeRating`,
+`...companion.beastFilter.sizes[0]` and `...companion.hitPoints`.
 
-En la API:
+In the API:
 
-- El detalle del personaje lleva `companionFeature` (el rasgo alcanzado: `featureIndex`, `featureName`,
+- The character detail carries `companionFeature` (the feature reached: `featureIndex`, `featureName`,
   `classIndex`, `classLevel`, `maxChallengeRating`, `maxChallengeRatingText`, `sizes`, `hitPoints`,
-  `proficiencyBonusFromCharacter`, `attackBonusFromCharacter`), `companionPending` (rasgo alcanzado y
-  sin compañero) y `companion`: `beastIndex`, `beastName`, `name`, `hitPointsCurrent`,
+  `proficiencyBonusFromCharacter`, `attackBonusFromCharacter`), `companionPending` (feature reached and
+  no companion) and `companion`: `beastIndex`, `beastName`, `name`, `hitPointsCurrent`,
   `hitPointsMax`, `armorClass`, `savingThrows`, `skills`, `attacks[]` (`attackBonus`,
-  `attackBreakdown`, `damage[]` con el bonificador ya sumado al primer dado, `damageBreakdown`) y
-  `breakdowns` (`armorClass`, `hitPointsMax`, `save.<característica>`, `skill.<habilidad>`).
-- `PUT /api/v1/systems/dnd5e/characters/{id}/companion` (`{ "beastIndex": "wolf", "name": "Ceniza" }`): el dueño o un
-  DM. El primer compañero y los cambios de nombre se aplican directamente; si un jugador cambia la
-  bestia de un personaje activo se crea una solicitud `Companion` (202, con `before`) que el DM
-  aprueba; el DM/Owner la cambia directamente. Una bestia fuera del filtro da 400 en `beastIndex`; sin
-  el rasgo, 409.
-- `POST /api/v1/systems/dnd5e/characters/{id}/companion/hp` (`{ "delta": -5 }` o `{ "current": 7 }`): auto-seguimiento
-  sin aprobación, entre 0 y el máximo. Un descanso largo lo devuelve al máximo.
-- `DELETE /api/v1/systems/dnd5e/characters/{id}/companion`: solo DM/Owner.
-- Cada cambio emite `character.updated` por el hub de la campaña.
+  `attackBreakdown`, `damage[]` with the bonus already added to the first die, `damageBreakdown`) and
+  `breakdowns` (`armorClass`, `hitPointsMax`, `save.<ability>`, `skill.<skill>`).
+- `PUT /api/v1/systems/dnd5e/characters/{id}/companion` (`{ "beastIndex": "wolf", "name": "Ceniza" }`): the owner or a
+  DM. The first companion and name changes apply directly; if a player changes the
+  beast of an active character, a `Companion` request is created (202, with `before`) that the DM
+  approves; the DM/Owner changes it directly. A beast outside the filter gives 400 on `beastIndex`; without
+  the feature, 409.
+- `POST /api/v1/systems/dnd5e/characters/{id}/companion/hp` (`{ "delta": -5 }` or `{ "current": 7 }`): self-tracking
+  without approval, between 0 and the maximum. A long rest returns it to the maximum.
+- `DELETE /api/v1/systems/dnd5e/characters/{id}/companion`: DM/Owner only.
+- Each change emits `character.updated` through the campaign hub.
 
-La pestaña Combate (y la hoja) ofrece "Elegir compañero" con las bestias que cumplen el filtro y
-muestra el bloque del compañero con CA, PG (con controles de daño y curación), salvaciones,
-habilidades y ataques con botones de tirada; cada valor abre su desglose.
+The Combat tab (and the sheet) offers "Choose companion" with the beasts that meet the filter and
+shows the companion block with AC, HP (with damage and healing controls), saving throws,
+skills and attacks with roll buttons; each value opens its breakdown.
 
-## Ampliaciones de la fase 35B3: recursos, compañeros y objetos
+## Extensions: resources, companions and items
 
-Todos los ejemplos son ficticios. Los campos nuevos se validan al importar con la ruta exacta del error
+All the examples are fictitious. The new fields are validated on import with the exact path of the error
 (`...resource.rechargeRoll.dice`, `...companion.maxCount`, `...itemEffects.damageStep`...).
 
-### Máximo de recursos con tabla y fórmula
+### Resource maximum with table and formula
 
-`max` admite una tabla por nivel **más** una fórmula: `{ "byLevel": { "3": 2, "6": 3 }, "formula": "mod:con" }`
-(con `min` opcional, 0 por defecto). El desglose muestra la entrada de la tabla y cada término de la
-fórmula por separado.
+`max` accepts a table by level **plus** a formula: `{ "byLevel": { "3": 2, "6": 3 }, "formula": "mod:con" }`
+(with optional `min`, 0 by default). The breakdown shows the table entry and each term of the
+formula separately.
 
-Un rasgo, opción o dote puede ampliar el máximo de un recurso con el modificador `ResourceMaxBonus`,
-cuyo `target` es el `key` del recurso (del SRD o de un paquete): el bono aparece en el desglose con el
-nombre del rasgo y su nivel.
+A feature, option or feat can extend a resource's maximum with the `ResourceMaxBonus` modifier,
+whose `target` is the resource `key` (from the SRD or from a pack): the bonus appears in the breakdown with the
+feature's name and its level.
 
 ```json
 {
@@ -2018,90 +2014,90 @@ nombre del rasgo y su nivel.
 }
 ```
 
-### Recarga al tirar iniciativa y por dado
+### Recharge on initiative and by die
 
-- `"recharge": "Initiative"`: el recurso se recupera entero al tirar iniciativa (y con cualquier descanso).
-  `POST /api/v1/systems/dnd5e/characters/{id}/resources/initiative` recupera todos los recursos `Initiative`
-  del personaje, sin aprobación; la app lo ofrece como **Recuperar al tirar iniciativa**.
-- `"rechargeRoll": { "dice": "d6", "min": 5 }` (`dice`: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` o `d100`; `min` entre 1 y las caras del dado):
-  el jugador tira el dado físico y escribe el resultado con
-  `POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/recharge-roll` (`{ "value": 5 }`). La respuesta
-  es `{ character, recharged }`: con `min` o más el recurso se recupera entero. Un valor fuera del dado o un
-  recurso sin `rechargeRoll` dan 400. La app muestra **Tirar recarga** junto al recurso (`rechargeRoll` en el
-  recurso del personaje).
+- `"recharge": "Initiative"`: the resource is fully recovered on rolling initiative (and on any rest).
+  `POST /api/v1/systems/dnd5e/characters/{id}/resources/initiative` recovers all the character's `Initiative`
+  resources, without approval; the app offers it as **Recover on rolling initiative**.
+- `"rechargeRoll": { "dice": "d6", "min": 5 }` (`dice`: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`; `min` between 1 and the die's faces):
+  the player rolls the physical die and enters the result with
+  `POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/recharge-roll` (`{ "value": 5 }`). The response
+  is `{ character, recharged }`: with `min` or more the resource is fully recovered. A value outside the die or a
+  resource without `rechargeRoll` gives 400. The app shows **Roll recharge** next to the resource (`rechargeRoll` in the
+  character's resource).
 
 ```json
 { "key": "brio-ejemplo-resuello", "name": "Resuello", "max": 1, "recharge": "Manual", "rechargeRoll": { "dice": "d6", "min": 5 } }
 ```
 
-### Recursos en rasgos de raza
+### Resources in race traits
 
-Los rasgos de raza (en `races[].traits` o en los [rasgos compartidos](#rasgos-compartidos)) admiten
-`resource`, con la misma forma que el de una opción; `classLevel` es el nivel total del personaje. El
-origen del recurso es "Rasgo (raza)".
+Race traits (in `races[].traits` or in the [shared traits](#shared-traits)) accept
+`resource`, with the same shape as that of an option; `classLevel` is the character's total level. The
+resource's origin is "Trait (race)".
 
 ```json
 { "index": "brio-ejemplo-tenacidad", "name": "Tenacidad", "description": ["Rasgo ficticio."],
   "resource": { "key": "brio-ejemplo-tenacidad", "name": "Tenacidad", "max": "proficiencyBonus" } }
 ```
 
-### Conjuros concedidos con su característica
+### Granted spells with their ability
 
-`grants.spellcastingAbility` y `grants.spells[].usesPerLongRest` valen también en opciones, dotes y
-`levels[].grants` de subclase. Los conjuros y trucos concedidos forman un grupo de lanzamiento propio en
-la hoja (`spellcasting[]` con `name` = nombre de la opción, dote o subclase y `classIndex` = su índice),
-con su CD y su ataque calculados con esa característica. Cada conjuro con `usesPerLongRest` crea un
-recurso automático `<índice de la opción>.<conjuro>`.
+`grants.spellcastingAbility` and `grants.spells[].usesPerLongRest` are also valid in options, feats and
+subclass `levels[].grants`. Granted spells and cantrips form a spellcasting group of their own in
+the sheet (`spellcasting[]` with `name` = the name of the option, feat or subclass and `classIndex` = its index),
+with its DC and attack computed with that ability. Each spell with `usesPerLongRest` creates an
+automatic resource `<option index>.<spell>`.
 
 ```json
 { "index": "brio-ejemplo-chispa", "name": "Chispa arcana",
   "grants": { "cantrips": ["light"], "spells": [{ "index": "magic-missile", "usesPerLongRest": 1 }], "spellcastingAbility": "int" } }
 ```
 
-### Etiquetas de conjuro
+### Spell tags
 
-Vocabulario en `reference.spellTags` (`{ index, name, description?, spells? }`). Un conjuro las lleva en
-`spells[].tags`; `spells` de la entrada etiqueta conjuros del SRD o de otros paquetes sin redefinirlos (la
-etiqueta pertenece al paquete que la declara y se borra con él). Se usan en:
+Vocabulary in `reference.spellTags` (`{ index, name, description?, spells? }`). A spell carries them in
+`spells[].tags`; the entry's `spells` tags spells of the SRD or of other packs without redefining them (the
+tag belongs to the pack that declares it and is deleted with it). They are used in:
 
-- `filter.tags` de una elección de conjuros (`levelChoices`): solo conjuros con alguna de esas etiquetas;
-- `expandedSpellList` de subclase: entradas `{ "tags": ["..."] }` que añaden todos los conjuros etiquetados;
-- el compendio: `GET /api/v1/systems/dnd5e/catalog/spells?tag=<índice>`; el resumen y el detalle de un
-  conjuro llevan `tags`.
+- `filter.tags` of a spell choice (`levelChoices`): only spells with any of those tags;
+- subclass `expandedSpellList`: entries `{ "tags": ["..."] }` that add all the tagged spells;
+- the compendium: `GET /api/v1/systems/dnd5e/catalog/spells?tag=<index>`; the summary and the detail of a
+  spell carry `tags`.
 
 ```json
 "reference": { "spellTags": [{ "index": "brio-ejemplo-luz", "name": "Luz", "spells": ["light", "magic-missile"] }] },
 "spells": [{ "index": "brio-ejemplo-destello", "name": "Destello", "level": 1, "tags": ["brio-ejemplo-luz"], "...": "..." }]
 ```
 
-### Dotes repetibles
+### Repeatable feats
 
-`feats[].repeatable: true`: la mejora de característica la vuelve a ofrecer aunque ya se tenga y cada
-elección cuenta por separado (dos veces `InitiativeBonus: 1` suman +2, con dos líneas en el desglose).
+`feats[].repeatable: true`: the ability score improvement offers it again even if the character already has it, and each
+choice counts separately (two times `InitiativeBonus: 1` add up to +2, with two lines in the breakdown).
 
-### Característica de lanzamiento sobrescrita
+### Overridden spellcasting ability
 
-El DM puede cambiar la característica de lanzamiento de un grupo de la hoja con el override
-`spellcastingAbility.<clave>` (la clase, la opción o la subclase del grupo) y un valor de 1 a 6
-(`str`, `dex`, `con`, `int`, `wis`, `cha`). La CD, el ataque y los conjuros preparados se recalculan con
-ella y el grupo lleva `abilityOverridden: true`, que la app marca.
+The DM can change the spellcasting ability of a sheet group with the override
+`spellcastingAbility.<key>` (the group's class, option or subclass) and a value from 1 to 6
+(`str`, `dex`, `con`, `int`, `wis`, `cha`). The DC, attack and prepared spells are recomputed with
+it and the group carries `abilityOverridden: true`, which the app flags.
 
 ```json
 { "overrides": [{ "field": "spellcastingAbility.wizard", "value": 5, "note": "Regla de mesa" }] }
 ```
 
-### Compañeros: varios, de lista cerrada y con fórmulas
+### Companions: several, closed-list and with formulas
 
-`levels[].features[].companion` admite además (todo opcional):
+`levels[].features[].companion` also accepts (all optional):
 
-| Campo | Tipo | Descripción |
+| Field | Type | Description |
 | --- | --- | --- |
-| `creatureIndexes` | `string[]?` | Lista cerrada de criaturas de **cualquier tipo** (de `creatures[]` del SRD, de los paquetes requeridos o del paquete). Con ella `beastFilter` deja de ser obligatorio; si se dan ambos, la criatura debe estar en la lista y cumplir el filtro. Hasta 50. |
-| `maxCount` | `int` o `"proficiencyBonus"` | Cuántos compañeros a la vez (1–20; por defecto 1). |
-| `crBudgetByLevel` | `object?` | VD total de todos los compañeros por nivel de la clase (`{ "2": 0.5, "6": 1 }`; vale la entrada más alta no superior). |
-| `hitPoints` | `string?` | Además de las formas anteriores, una suma de términos: `beast` (como mucho uno), `characterLevel`, `classLevel`, `halfClassLevel`, `mod:<característica>` (del personaje), con factor opcional `2*`, y enteros. Mínimo 1. |
-| `bonuses` | `object?` | `armorClass`, `savingThrows` (todas; las no competentes parten del modificador de la criatura), `attack` y `damage`: un entero (−10 a 30) o `"proficiencyBonus"`. Aparecen en los desgloses como "Bonificador del rasgo" o "Competencia del personaje". |
-| `featuresByLevel` | `object?` | Textos de lo que ganan los compañeros por nivel de la clase (`{ "6": "Texto..." }`); la hoja muestra los alcanzados. |
+| `creatureIndexes` | `string[]?` | Closed list of creatures of **any type** (from the SRD's `creatures[]`, from required packs or from the pack). With it `beastFilter` stops being required; if both are given, the creature must be in the list and meet the filter. Up to 50. |
+| `maxCount` | `int` or `"proficiencyBonus"` | How many companions at a time (1–20; default 1). |
+| `crBudgetByLevel` | `object?` | Total CR of all companions per class level (`{ "2": 0.5, "6": 1 }`; the highest entry not above the level applies). |
+| `hitPoints` | `string?` | In addition to the earlier forms, a sum of terms: `beast` (at most one), `characterLevel`, `classLevel`, `halfClassLevel`, `mod:<ability>` (the character's), with an optional factor `2*`, and integers. Minimum 1. |
+| `bonuses` | `object?` | `armorClass`, `savingThrows` (all; non-proficient ones start from the creature's modifier), `attack` and `damage`: an integer (−10 to 30) or `"proficiencyBonus"`. They appear in the breakdowns as "Feature bonus" or "Character proficiency". |
+| `featuresByLevel` | `object?` | Texts of what the companions gain per class level (`{ "6": "Text..." }`); the sheet shows the ones reached. |
 
 ```json
 "companion": {
@@ -2114,44 +2110,44 @@ ella y el grupo lleva `abilityOverridden: true`, que la app marca.
 }
 ```
 
-En la API, el detalle lleva `companions[]` (todos, el más antiguo primero; `companion` sigue siendo el
-primero) con `type` y `features`, y `companionFeature` añade `creatureIndexes`, `creatures[]` (índice,
-nombre, tipo, tamaño y VD), `maxCount` (al nivel actual), `challengeBudget`, `challengeBudgetText`,
-`bonuses` y `features`. Rutas por compañero:
+In the API, the detail carries `companions[]` (all of them, oldest first; `companion` is still the
+first) with `type` and `features`, and `companionFeature` adds `creatureIndexes`, `creatures[]` (index,
+name, type, size and CR), `maxCount` (at the current level), `challengeBudget`, `challengeBudgetText`,
+`bonuses` and `features`. Per-companion routes:
 
-- `POST …/characters/{id}/companions` (`{ beastIndex, name }`): añade uno sin aprobación; 409 si ya tiene el
-  máximo y 400 en `beastIndex` si se pasa del VD total o la criatura no está en la lista.
-- `PUT …/companions/{companionId}`: como `PUT …/companion` (cambiar de criatura en un personaje activo es una
-  solicitud para el DM).
-- `POST …/companions/{companionId}/hp` y `DELETE …/companions/{companionId}` (el dueño o un DM, sin aprobación).
+- `POST …/characters/{id}/companions` (`{ beastIndex, name }`): adds one without approval; 409 if it already has the
+  maximum and 400 on `beastIndex` if it exceeds the total CR or the creature is not in the list.
+- `PUT …/companions/{companionId}`: like `PUT …/companion` (changing creature on an active character is a
+  request to the DM).
+- `POST …/companions/{companionId}/hp` and `DELETE …/companions/{companionId}` (the owner or a DM, without approval).
 
-### Mejoras de objetos concretos
+### Specific item upgrades
 
-Un rasgo de clase o de subclase con `itemEnhancement` permite al personaje mejorar **una entrada concreta**
-de su inventario (un arma, armadura o escudo) con las opciones de unos conjuntos:
+A class or subclass feature with `itemEnhancement` lets the character upgrade **a specific entry**
+of their inventory (a weapon, armor or shield) with the options of some sets:
 
 ```json
 { "index": "brio-ejemplo-mano-experta", "name": "Mano experta",
   "itemEnhancement": { "optionSets": ["brio-ejemplo-mejoras"], "maxPerItemByLevel": { "3": 1, "5": 2 } } }
 ```
 
-| Campo | Tipo | Descripción |
+| Field | Type | Description |
 | --- | --- | --- |
-| `optionSets` | `string[]` | **Obligatorio**. Conjuntos (del paquete o del catálogo) cuyas opciones aplica el rasgo. Hasta 10. |
-| `maxPerItemByLevel` | `object` | **Obligatorio**. Opciones por objeto según el nivel de la clase (1–20). |
+| `optionSets` | `string[]` | **Required**. Sets (from the pack or the catalog) whose options the feature applies. Up to 10. |
+| `maxPerItemByLevel` | `object` | **Required**. Options per item according to the class level (1–20). |
 
-Las opciones de esos conjuntos describen su efecto en `itemEffects` (y, si quieren, `modifiers` de tipos de
-objeto, que cuentan mientras el objeto está activo; `prerequisites.minLevel` es el nivel de la clase del
-rasgo y `prerequisites.options`, mejoras que el mismo objeto debe tener):
+The options of those sets describe their effect in `itemEffects` (and, if they wish, `modifiers` of item
+types, which count while the item is active; `prerequisites.minLevel` is the level of the feature's class
+and `prerequisites.options`, upgrades that the same item must have):
 
-| Campo | Tipo | Descripción |
+| Field | Type | Description |
 | --- | --- | --- |
-| `appliesTo` | `string[]?` | `weapon`, `armor` y/o `shield`; vacío: cualquiera de los tres. |
-| `attackBonus`, `damageBonus` | `int?` | −10 a 10: al ataque y al daño de esa arma. |
-| `armorClassBonus` | `int?` | −10 a 10: a la CA mientras la armadura o el escudo están equipados. |
-| `addProperties` | `string[]?` | Propiedades que gana el objeto (de arma o de `reference.armorProperties`). |
-| `damageStep` | `int?` | −4 a 4: pasos del dado de daño en la escala 1 → 1d4 → 1d6 → 1d8 → 1d10 → 1d12 → 2d8 → 2d10 → 2d12 (2d6 cuenta como 1d12). |
-| `damageType` | `string?` | Tipo de daño que pasa a hacer el arma (del SRD o de `reference.damageTypes`). |
+| `appliesTo` | `string[]?` | `weapon`, `armor` and/or `shield`; empty: any of the three. |
+| `attackBonus`, `damageBonus` | `int?` | −10 to 10: to that weapon's attack and damage. |
+| `armorClassBonus` | `int?` | −10 to 10: to AC while the armor or shield is equipped. |
+| `addProperties` | `string[]?` | Properties the item gains (weapon ones or from `reference.armorProperties`). |
+| `damageStep` | `int?` | −4 to 4: steps of the damage die on the scale 1 → 1d4 → 1d6 → 1d8 → 1d10 → 1d12 → 2d8 → 2d10 → 2d12 (2d6 counts as 1d12). |
+| `damageType` | `string?` | Damage type the weapon starts dealing (from the SRD or `reference.damageTypes`). |
 
 ```json
 { "setId": "brio-ejemplo-mejoras", "name": "Mejoras", "options": [
@@ -2163,74 +2159,74 @@ rasgo y `prerequisites.options`, mejoras que el mismo objeto debe tener):
 ] }
 ```
 
-`PUT /api/v1/systems/dnd5e/characters/{id}/items/{itemId}/enhancements` (`{ "options": ["brio-ejemplo-afilado"] }`, lista
-vacía para quitarlas):
+`PUT /api/v1/systems/dnd5e/characters/{id}/items/{itemId}/enhancements` (`{ "options": ["brio-ejemplo-afilado"] }`, empty
+list to remove them):
 
-- el dueño de un personaje con el rasgo las aplica **directamente** (es una operación de su rasgo), dentro de
-  las opciones por objeto de su nivel y de los prerrequisitos;
-- sin el rasgo, en un personaje activo, se crea una solicitud `ItemEnhancement` (202) que el DM aprueba;
-- el DM (y el dueño de un borrador) las aplica directamente, sin los límites del rasgo.
+- the owner of a character with the feature applies them **directly** (it is an operation of their feature), within
+  the options per item of their level and the prerequisites;
+- without the feature, on an active character, an `ItemEnhancement` request (202) is created that the DM approves;
+- the DM (and the owner of a draft) applies them directly, without the feature's limits.
 
-La hoja aplica las mejoras: el ataque del arma lleva cada bono con su origen ("Afilado (Longsword)"), el dado
-y el tipo de daño cambiados y las propiedades añadidas; la CA y las salvaciones, los bonos de la armadura o
-el escudo. El detalle lleva `itemEnhancements[]` (`itemId`, `itemName`, `options`, `damageDice`, `damageType`,
-`properties` y `breakdowns` con `attack`, `damage` y `armorClass`) e `itemEnhancementFeature` (el rasgo
-alcanzado, `maxPerItem` y las opciones con `available`).
+The sheet applies the upgrades: the weapon's attack carries each bonus with its origin ("Afilado (Longsword)"), the changed die
+and damage type and the added properties; AC and saving throws, the bonuses of the armor or
+shield. The detail carries `itemEnhancements[]` (`itemId`, `itemName`, `options`, `damageDice`, `damageType`,
+`properties` and `breakdowns` with `attack`, `damage` and `armorClass`) and `itemEnhancementFeature` (the feature
+reached, `maxPerItem` and the options with `available`).
 
-### Injertos
+### Grafts
 
-Un objeto con `graft` ocupa un espacio corporal: solo se puede **equipar** un injerto por espacio (equipar
-otro en el mismo espacio da un error que nombra el que ya lo ocupa). Los espacios son texto libre en
-minúsculas (≤ 40). Para que se pueda equipar, el objeto debe ser equipable (`category: "MagicItem"`, o con
-`effects` o `modifiers`). El detalle del personaje lleva `grafts[]` (`itemId`, `name`, `slot`, `equipped`) y la
-app los muestra en la sección "Injertos".
+An item with `graft` occupies a body slot: only one graft per slot can be **equipped** (equipping
+another in the same slot gives an error naming the one already occupying it). Slots are free text in
+lowercase (≤ 40). To be equippable, the item must be equippable (`category: "MagicItem"`, or with
+`effects` or `modifiers`). The character detail carries `grafts[]` (`itemId`, `name`, `slot`, `equipped`) and the
+app shows them in the "Grafts" section.
 
 ```json
 { "index": "brio-ejemplo-brazo-de-hierro", "name": "Brazo de hierro", "category": "MagicItem",
   "effects": ["Texto de ejemplo."], "graft": { "slot": "brazos" } }
 ```
 
-### Restos de 35B2
+### Additional notes
 
-- `grants.removeSkills` (lista fija) y `grants.conditionImmunities` con estados de los paquetes requeridos
-  (ver [Grants de hoja](#grants-de-hoja)).
-- Una dote de subida de nivel con `removeSavingThrows` a elegir pide la salvación en el asistente: la
-  opción del plan lleva `removeSavingThrows` y la respuesta, `{ "feat": "...", "removedSavingThrows": ["str"] }`.
+- `grants.removeSkills` (fixed list) and `grants.conditionImmunities` with conditions from required packs
+  (see [Sheet grants](#sheet-grants)).
+- A level-up feat with a `removeSavingThrows` to choose asks for the saving throw in the wizard: the plan's
+  option carries `removeSavingThrows` and the answer, `{ "feat": "...", "removedSavingThrows": ["str"] }`.
 
-## Requisitos, disparadores y normalización
+## Requirements, triggers and normalization
 
-Fase 38 ([ADR 0010](ADR/0010-requisitos-disparadores-y-usos-en-el-nucleo.md)). El contrato es del
-núcleo y vale para cualquier sistema; esta sección dice cómo lo rellena D&D 5e a partir del paquete.
+See [ADR 0010](ADR/0010-requisitos-disparadores-y-usos-en-el-nucleo.md)). The contract belongs to the
+core and holds for any system; this section says how D&D 5e fills it in from the pack.
 
-**Requisitos.** Cada campo de [`Prerequisites`](#option) se convierte en un requisito con estado
-`met` (cumple) o `unmet` (no cumple, con lo que tiene el personaje: "Tienes 3"):
+**Requirements.** Each field of [`Prerequisites`](#option) becomes a requirement with status
+`met` (satisfied) or `unmet` (not satisfied, with what the character has: "You have 3"):
 
-| Campo | Requisito |
+| Field | Requirement |
 | --- | --- |
-| `minLevel` | "Nivel 5 de Guerrero" (nivel en la clase de la elección) |
-| `characterLevel` | "Nivel de personaje 5" |
-| `abilities` | Uno por característica: "Fuerza 13" |
-| `anyOf` | Uno solo, "Fuerza 13 o Destreza 13": se cumple con **cualquiera** de las alternativas |
-| `options`, `pactBoon` | "Tener «X»" / "«X»" |
-| `cantrip` | "Conocer «X»" |
-| `subclasses` | "Subclase X o Y" |
-| `races`, `sizes` | "Ser X o Y", "Tamaño Mediano" (sin raza, el tamaño no se comprueba) |
-| `proficiency` | Uno por competencia: "Competencia con armadura pesada" |
-| `spellcasting` | "Lanzar al menos un conjuro" |
-| `classFeature`, `classes` | "El rasgo Lanzamiento de conjuros de X" / "Un nivel de X" |
-| `spellcastingAbilityMin` | "Característica de lanzamiento 13" |
+| `minLevel` | "Fighter level 5" (level in the choice's class) |
+| `characterLevel` | "Character level 5" |
+| `abilities` | One per ability: "Strength 13" |
+| `anyOf` | A single one, "Strength 13 or Dexterity 13": satisfied by **any** of the alternatives |
+| `options`, `pactBoon` | "Have “X”" / "“X”" |
+| `cantrip` | "Know “X”" |
+| `subclasses` | "Subclass X or Y" |
+| `races`, `sizes` | "Be X or Y", "Size Medium" (without a race, the size is not checked) |
+| `proficiency` | One per proficiency: "Proficiency with heavy armor" |
+| `spellcasting` | "Cast at least one spell" |
+| `classFeature`, `classes` | "The Spellcasting feature of X" / "A level of X" |
+| `spellcastingAbilityMin` | "Spellcasting ability 13" |
 
-`prerequisitesText` da un requisito `judged` ("Lo decide el DM") cuando es la única condición del
-elemento: la app no puede evaluarlo y nunca lo vuelve no elegible. Si también hay `prerequisites`, el
-texto es la versión literal de esos campos y no se repite (en los niveles auxiliares, en cambio, el
-texto se suma). Los rasgos del personaje llevan además "Nivel N de Clase" según su nivel, y los
-conjuros de una clase que prepara, "Preparado".
+`prerequisitesText` gives a `judged` requirement ("Up to the DM") when it is the element's only
+condition: the app cannot evaluate it and never makes it not selectable. If there are also `prerequisites`, the
+text is the literal version of those fields and is not repeated (in auxiliary levels, on the other hand, the
+text is added). Character features also carry "Level N of Class" according to their level, and the
+spells of a class that prepares, "Prepared".
 
-**Disparador.** `trigger` (opcional, una sola línea de hasta 160 caracteres) resume cuándo se activa
-un hechizo, rasgo, dote u opción. La app lo muestra como "Se activa: …" bajo el título y nunca lo
-recorta. Sin él no hay línea de disparador y la condición queda en la descripción. Más de 160
-caracteres o un salto de línea es un error de importación (`spells[0].trigger: No puede superar los
-160 caracteres.`, `… Debe ser una sola línea.`).
+**Trigger.** `trigger` (optional, a single line of up to 160 characters) summarizes when a
+spell, feature, feat or option activates. The app shows it as "Triggers: …" under the title and never
+truncates it. Without it there is no trigger line and the condition stays in the description. More than 160
+characters or a line break is an import error (`spells[0].trigger: Cannot exceed 160 characters.`,
+`… Must be a single line.`).
 
 ```json
 {
@@ -2242,46 +2238,46 @@ caracteres o un salto de línea es un error de importación (`spells[0].trigger:
 }
 ```
 
-**Concentración y ritual.** Da igual cómo los escriba el paquete: `concentration: true` o una duración
-"Concentration, up to 1 minute"; `ritual: true` o un tiempo de lanzamiento "10 minutes (ritual)". El
-servidor los normaliza al importar y al leer, y los filtros `?concentration=` y `?ritual=` del
-catálogo usan la misma regla.
+**Concentration and ritual.** It does not matter how the pack writes them: `concentration: true` or a duration
+"Concentration, up to 1 minute"; `ritual: true` or a casting time "10 minutes (ritual)". The
+server normalizes them on import and on read, and the catalog's `?concentration=` and `?ritual=` filters
+use the same rule.
 
-## El SRD como paquete base
+## The SRD as base pack
 
-El SRD 5.1 no se carga con código propio: es un paquete del formato 3,
-`server/src/Systems/Dnd5e/seed/srd-5.1.pack.json`, incrustado en el servidor e importado al arrancar
-como paquete base (`IsBase`). Diferencias con un paquete de instancia:
+The SRD 5.1 is not loaded with dedicated code: it is a format 3 pack,
+`server/src/Systems/Dnd5e/seed/srd-5.1.pack.json`, embedded in the server and imported at startup
+as the base pack (`IsBase`). Differences from an instance pack:
 
-- `id` `srd`, sin prefijo en los índices (`wizard`, `fireball`) y sin `requires`. Es el único que
-  puede declarar `skills`.
-- Se importa solo si la versión del fichero (`5.1.<n>`) no es la ya importada; reimportar mantiene
-  los ids de los objetos y conserva el contenido de los paquetes que lo amplían.
-- No se genera a mano: lo produce `server/tools/SrdPack` a partir del dataset de
-  `server/src/Systems/Dnd5e/seed/srd/` (5e-database, CC-BY 4.0) más `level-choices.json` y
-  `option-sets.json`. Tras cambiar esos ficheros, regenera el paquete y commitéalo:
+- `id` `srd`, no prefix in the indices (`wizard`, `fireball`) and no `requires`. It is the only one that
+  can declare `skills`.
+- It is imported only if the file's version (`5.1.<n>`) is not the one already imported; reimporting keeps
+  the item ids and preserves the content of the packs that extend it.
+- It is not generated by hand: `server/tools/SrdPack` produces it from the dataset in
+  `server/src/Systems/Dnd5e/seed/srd/` (5e-database, CC-BY 4.0) plus `level-choices.json` and
+  `option-sets.json`. After changing those files, regenerate the pack and commit it:
 
   ```bash
   cd server && dotnet run --project tools/SrdPack
   ```
 
-  El conversor sube `<n>` solo si el contenido cambió, y falla si algo del dataset no se puede
-  expresar en el formato. El test `SrdPackEquivalenceTests` compara lo importado con la captura del
-  catálogo anterior al paquete.
+  The converter bumps `<n>` only if the content changed, and fails if anything in the dataset cannot be
+  expressed in the format. The `SrdPackEquivalenceTests` test compares what is imported with the capture of the
+  catalog from before the pack.
 
-Las ampliaciones del formato que necesitó el SRD sirven a cualquier paquete: `attribution`,
-[rasgos compartidos](#rasgos-compartidos), tablas de conjuros por nivel (`spellcastingAbility`,
-`spellSlots`...), `features` fuera de los niveles con `level`, `contents` de los objetos, `name` del
-equipo inicial, `items` de las categorías de equipo, `damage` como lista, `healAtSlotLevel`,
-`breathWeapon`, opciones `{ "index", "name" }` en `OriginChoices` y `hitPointsRoll`.
+The format extensions the SRD needed serve any pack: `attribution`,
+[shared traits](#shared-traits), per-level spell tables (`spellcastingAbility`,
+`spellSlots`...), `features` outside the levels with `level`, item `contents`, starting
+equipment `name`, equipment category `items`, `damage` as a list, `healAtSlotLevel`,
+`breathWeapon`, `{ "index", "name" }` options in `OriginChoices` and `hitPointsRoll`.
 
-## Nombres en español (`localizedNames`)
+## Spanish names (`localizedNames`)
 
-La app muestra en español los términos del sistema que aparecen a menudo (clases, razas, tipos de
-daño, propiedades, armas y armaduras mundanas, condiciones...) con un glosario propio indexado por el
-`index` del SRD ([ADR 0013](ADR/0013-glosario-en-espanol.md)). El contenido de un paquete no está en
-ese glosario: para darle nombre en español, las **clases**, **subclases**, **razas**, **subrazas**,
-**objetos** y **condiciones** admiten el campo opcional `localizedNames`:
+In Spanish, the app shows the system terms that appear often (classes, races, damage
+types, properties, mundane weapons and armor, conditions...) with a glossary of its own indexed by the
+SRD `index` ([ADR 0013](ADR/0013-glosario-en-espanol.md)). A pack's content is not in
+that glossary: to give it a Spanish name, **classes**, **subclasses**, **races**, **subraces**,
+**items** and **conditions** accept the optional `localizedNames` field:
 
 ```json
 {
@@ -2292,42 +2288,41 @@ ese glosario: para darle nombre en español, las **clases**, **subclases**, **ra
 }
 ```
 
-| Regla | Detalle |
+| Rule | Detail |
 | --- | --- |
-| Claves | Códigos de idioma `xx` o `xx-YY` (`es`, `es-AR`, `pt-BR`); como máximo 10. La app usa hoy `es`. |
-| Valores | **Obligatorios** si la clave está; una sola línea de ≤ 100 caracteres. |
-| `extends` | No se admite en una clase o raza con `extends`: el nombre es el de la clase o raza base. |
-| Sin el campo | Se muestra `name` tal cual: nunca un hueco ni el índice. |
+| Keys | Language codes `xx` or `xx-YY` (`es`, `es-AR`, `pt-BR`); at most 10. The app currently uses `es`. |
+| Values | **Required** if the key is present; a single line of ≤ 100 characters. |
+| `extends` | Not allowed in a class or race with `extends`: the name is that of the base class or race. |
+| Without the field | `name` is shown as is: never a blank or the index. |
 
-El nombre original no se pierde: el catálogo devuelve `name` y `localizedNames` (o `null`) en el
-listado y el detalle de clases, subclases, razas, subrazas, objetos y condiciones, y el detalle de la
-app muestra el original atenuado debajo ("Hoja lúgubre · *Gloomblade*"). La búsqueda de objetos
-(`GET /catalog/items?search=` y la de objetos de campaña) encuentra también por `localizedNames`
-cuando el término tiene 3 caracteres o más; además admite `alsoIndexes=longsword,shortsword`, los
-índices que la app añade cuando el término coincide con el glosario ("espada larga").
+The original name is not lost: the catalog returns `name` and `localizedNames` (or `null`) in the
+list and the detail of classes, subclasses, races, subraces, items and conditions, and the app's
+detail shows the original dimmed below ("Hoja lúgubre · *Gloomblade*"). The item search
+(`GET /catalog/items?search=` and the campaign item one) also finds by `localizedNames`
+when the term has 3 characters or more; it also accepts `alsoIndexes=longsword,shortsword`, the
+indices the app adds when the term matches the glossary ("espada larga").
 
-Los textos de reglas (descripciones de clases, rasgos, dotes, objetos, criaturas) y los nombres
-propios de hechizos, rasgos, dotes y objetos mágicos no se traducen: se muestran como vienen.
+Rules text (descriptions of classes, features, feats, items, creatures) and the proper
+names of spells, features, feats and magic items are not translated: they are shown as they come.
 
-## Cambios respecto al formato 2
+## Changes from format 2
 
-Para convertir un paquete del formato 2:
+To convert a format 2 pack:
 
-1. `"formatVersion": 2` → `"formatVersion": 3` (también en los paquetes sin `formatVersion`, que eran
-   del formato 1).
-2. `classesExtended` → `classes`, y en cada entrada `classIndex` → `extends`:
-   `{ "classIndex": "fighter", "subclasses": [...] }` pasa a ser
+1. `"formatVersion": 2` → `"formatVersion": 3` (also in packs without `formatVersion`, which were
+   format 1).
+2. `classesExtended` → `classes`, and in each entry `classIndex` → `extends`:
+   `{ "classIndex": "fighter", "subclasses": [...] }` becomes
    `{ "extends": "fighter", "subclasses": [...] }`.
-3. Si el paquete amplía contenido de otro paquete (una subclase de una clase de otro paquete, una
-   subraza de una raza de otro paquete, una opción de un conjunto de otro paquete...), declara ese
-   paquete en `requires`.
-4. Opcional: las dotes de `optionSets` con `"setId": "feats"` pueden pasar a `feats` (añadiendo
+3. If the pack extends content from another pack (a subclass of a class from another pack, a
+   subrace of a race from another pack, an option of a set from another pack...), declare that
+   pack in `requires`.
+4. Optional: `optionSets` feats with `"setId": "feats"` can move to `feats` (adding
    `category`).
 
-El formato 3 admite además los campos opcionales que se añadieron con el
-[SRD como paquete base](#el-srd-como-paquete-base); ningún paquete existente necesita cambios por ellos.
+Format 3 also accepts the optional fields that were added with the
+[SRD as base pack](#the-srd-as-base-pack); no existing pack needs changes because of them.
 
-Todo lo demás del formato 2 (opciones, elecciones por nivel, concesiones, recursos, modificadores,
-compañeros, razas ampliadas, altura y peso, tablas de tirada, baratijas, equipo inicial) se mantiene
-igual. Tras importar, recuerda activar el paquete en las campañas que lo usen.
-
+Everything else from format 2 (options, level choices, grants, resources, modifiers,
+companions, extended races, height and weight, roll tables, trinkets, starting equipment) stays
+the same. After importing, remember to activate the pack in the campaigns that use it.

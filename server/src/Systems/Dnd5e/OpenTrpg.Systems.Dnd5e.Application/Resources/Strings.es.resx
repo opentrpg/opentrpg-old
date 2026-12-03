@@ -24,6 +24,9 @@
   <data name="CatalogEquipmentCategoryNotFound" xml:space="preserve">
     <value>Categoría de equipo no encontrada.</value>
   </data>
+  <data name="CatalogEquipmentOptionsSeparator" xml:space="preserve">
+    <value> o </value>
+  </data>
   <data name="CatalogFeatureNotFound" xml:space="preserve">
     <value>Rasgo no encontrado.</value>
   </data>
@@ -638,6 +641,18 @@
   </data>
   <data name="CharPlanNoOptionEligible" xml:space="preserve">
     <value>Ninguna opción cumple los requisitos ahora mismo, así que esta elección no se pide en este nivel.</value>
+  </data>
+  <data name="CharPlanNoteAsi" xml:space="preserve">
+    <value>+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite.</value>
+  </data>
+  <data name="CharPlanNoteCantrips" xml:space="preserve">
+    <value>Trucos nuevos de la lista de la clase.</value>
+  </data>
+  <data name="CharPlanNoteSpellsKnown" xml:space="preserve">
+    <value>Conjuros nuevos de la lista de la clase de un nivel con espacios; se puede sustituir uno conocido.</value>
+  </data>
+  <data name="CharPlanNoteSubclass" xml:space="preserve">
+    <value>Elige la subclase.</value>
   </data>
   <data name="CharPlanProficiencyAlreadyHave" xml:space="preserve">
     <value>Ya tienes esta competencia.</value>

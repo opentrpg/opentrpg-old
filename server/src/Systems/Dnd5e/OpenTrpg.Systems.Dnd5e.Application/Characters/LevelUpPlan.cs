@@ -44,7 +44,7 @@ public sealed record PlannedOption(
 
 public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool FreeText, IReadOnlyList<PlannedOption> Options, IReadOnlyList<ChoiceItem> Known)
 {
-    public string Note { get; init; } = Rule.Note;
+    public string Note { get; init; } = GeneratedChoiceNotes.Resolve(Rule);
 
     public OptionRequirementDto? Requires { get; init; }
 

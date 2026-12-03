@@ -30,6 +30,9 @@ internal static partial class SrdSnapshot
     private const string ToolDescriptions = "The tool vocabulary (reference.tools) carries the description of the equipment entry "
         + "of each tool; the old dataset left the vocabulary without text.";
 
+    private const string PrerequisitePrefix = "The pack importer drops the \"Prerequisite:\" prefix of prerequisitesText, so the "
+        + "stored text carries no language-specific label.";
+
     private static readonly Dictionary<string, (string Before, string Now, string Why)> AcceptedDifferences = new(StringComparer.Ordinal)
     {
         ["ReferenceEntry/tools/alchemists-supplies"] = ("900e9ad2ec29ee71", "d37841ae58b8bcf5", ToolDescriptions),
@@ -84,13 +87,29 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/song-of-rest-d6"] = ("e1a28386dfdd23a8", "b2fcd6c607d6f24f", Trimmed),
         ["FeatureDefinition/song-of-rest-d8"] = ("aad7427f4754980d", "ae4d217e753cbe17", Trimmed),
         ["FeatureDefinition/supreme-healing"] = ("d69ee3e64b85b7e6", "bba5d716b3881205", SupremeHealing),
-        ["OptionDefinition/eldritch-invocation-bewitching-whispers"] = ("76195246c17475f2", "bd0c90d2272b6449", ResourceMax),
-        ["OptionDefinition/eldritch-invocation-dreadful-word"] = ("3d3a909099786764", "73df5bd6b38eb745", ResourceMax),
-        ["OptionDefinition/eldritch-invocation-minions-of-chaos"] = ("ea57901d45d1a1fc", "b397d1ece6c2d3a1", ResourceMax),
-        ["OptionDefinition/eldritch-invocation-mire-the-mind"] = ("43c06089067b77ee", "267a4a28b6eb088e", ResourceMax),
-        ["OptionDefinition/eldritch-invocation-sculptor-of-flesh"] = ("8718f0e6ffe7c170", "53c1341e247c633c", ResourceMax),
-        ["OptionDefinition/eldritch-invocation-sign-of-ill-omen"] = ("454aff1a8e46dc8c", "f4bbbd87ae4f2ed3", ResourceMax),
         ["OptionDefinition/eldritch-invocation-thief-of-five-fates"] = ("1c44cd80db01c0ef", "7891aa84039d0f4f", ResourceMax),
+        ["OptionDefinition/eldritch-invocation-agonizing-blast"] = ("c27f9de7202bb674", "8fd3c479f891f5c7", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-ascendant-step"] = ("8d29107f9bf79498", "cee05fea12d9b033", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-bewitching-whispers"] = ("76195246c17475f2", "5a0abff5971bf567", ResourceMax + " " + PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-book-of-ancient-secrets"] = ("381c05ace73ef4e2", "138df1fd8e3e7c0b", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-chains-of-carceri"] = ("c78d5dc05ac34ba6", "e6992e93eee91523", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-dreadful-word"] = ("3d3a909099786764", "7d8feaeaaf387bdc", ResourceMax + " " + PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-eldritch-spear"] = ("fdf153a17af11086", "5f7bdff4dd628234", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-lifedrinker"] = ("623eb63a89c72aab", "fda5306cab5221bd", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-master-of-myriad-forms"] = ("0b7f2b63d563f97b", "3d96865b85ea63fc", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-minions-of-chaos"] = ("ea57901d45d1a1fc", "948e0ea3eac7fda9", ResourceMax + " " + PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-mire-the-mind"] = ("43c06089067b77ee", "499cb04d5ac40a80", ResourceMax + " " + PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-one-with-shadows"] = ("203bbebabd63cb0f", "f93a9799bc7c075a", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-otherworldly-leap"] = ("5ce91529cab21387", "7b0b9271e9b9f92b", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-repelling-blast"] = ("44edba12296464fd", "e1897e1412b76e12", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-sculptor-of-flesh"] = ("8718f0e6ffe7c170", "49f345e1368458ea", ResourceMax + " " + PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-sign-of-ill-omen"] = ("454aff1a8e46dc8c", "b07ab40fcac345cf", ResourceMax + " " + PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-thirsting-blade"] = ("7b273de50d69fcbb", "5656655241762d9b", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-visions-of-distant-realms"] = ("848e9f6c57e99c02", "5d0b129cc27f7a1c", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-voice-of-the-chain-master"] = ("b6e8de78ab219cac", "681ba25288218269", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-whispers-of-the-grave"] = ("4a9252d6e1021f3d", "8c8a9942d3f498dc", PrerequisitePrefix),
+        ["OptionDefinition/eldritch-invocation-witch-sight"] = ("8d797ef24a39ad97", "5ccbe2e37856b072", PrerequisitePrefix),
+        ["OptionDefinition/grappler"] = ("b9094414a5fe7a47", "3e5a29c513c8477c", PrerequisitePrefix),
         ["SpellDefinition/scrying"] = ("b30724c548a8ad23", "ab0b46e8742b4776", Trimmed),
     };
 

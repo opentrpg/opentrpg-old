@@ -24,6 +24,9 @@
   <data name="CatalogEquipmentCategoryNotFound" xml:space="preserve">
     <value>Equipment category not found.</value>
   </data>
+  <data name="CatalogEquipmentOptionsSeparator" xml:space="preserve">
+    <value> or </value>
+  </data>
   <data name="CatalogFeatureNotFound" xml:space="preserve">
     <value>Feature not found.</value>
   </data>
@@ -638,6 +641,18 @@
   </data>
   <data name="CharPlanNoOptionEligible" xml:space="preserve">
     <value>No option meets the requirements right now, so this choice is not asked at this level.</value>
+  </data>
+  <data name="CharPlanNoteAsi" xml:space="preserve">
+    <value>+2 to one ability or +1 to two (maximum 20), or a feat if the DM allows them.</value>
+  </data>
+  <data name="CharPlanNoteCantrips" xml:space="preserve">
+    <value>New cantrips from the class list.</value>
+  </data>
+  <data name="CharPlanNoteSpellsKnown" xml:space="preserve">
+    <value>New spells from the class list of a level with slots; one known spell can be replaced.</value>
+  </data>
+  <data name="CharPlanNoteSubclass" xml:space="preserve">
+    <value>Choose the subclass.</value>
   </data>
   <data name="CharPlanProficiencyAlreadyHave" xml:space="preserve">
     <value>You already have this proficiency.</value>

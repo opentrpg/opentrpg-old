@@ -16,7 +16,7 @@ internal sealed partial class ContentPackValidator
         ClassCasting? casting,
         ContentPackRows rows)
     {
-        void Add(int level, string key, string name, LevelChoiceKind kind, int choose, string note, string? filter = null, bool replaces = false)
+        void Add(int level, string key, string name, LevelChoiceKind kind, int choose, string? filter = null, bool replaces = false)
         {
             var id = LevelChoiceRule.IdFor(classIndex, null, level, key);
             if ((_seen.TryGetValue("levelChoiceRules", out var seen) && seen.Contains(id))
@@ -38,19 +38,19 @@ internal sealed partial class ContentPackValidator
                 Choose = choose,
                 FilterJson = filter,
                 Replaces = replaces,
-                Note = note,
+                Note = string.Empty,
                 Source = _id,
             });
         }
 
         if (subclassLevel is { } subclass)
         {
-            Add(subclass, "subclass", flavor, LevelChoiceKind.Subclass, 1, Strings.PackLevelChoiceSubclassDescription);
+            Add(subclass, "subclass", flavor, LevelChoiceKind.Subclass, 1);
         }
 
         foreach (var level in asiLevels.Order())
         {
-            Add(level, "asi", "Ability Score Improvement", LevelChoiceKind.AsiOrFeat, 1, Strings.PackLevelChoiceAsiDescription);
+            Add(level, "asi", "Ability Score Improvement", LevelChoiceKind.AsiOrFeat, 1);
         }
 
         if (casting is not { } spellcasting)
@@ -63,7 +63,7 @@ internal sealed partial class ContentPackValidator
             var cantrips = (Domain.Catalog.SubclassSpellcasting.At(spellcasting.Cantrips, level) ?? 0) - (Domain.Catalog.SubclassSpellcasting.At(spellcasting.Cantrips, level - 1) ?? 0);
             if (cantrips > 0)
             {
-                Add(level, "cantrips", "Cantrips Known", LevelChoiceKind.CantripsKnown, cantrips, Strings.PackLevelChoiceCantripsDescription,
+                Add(level, "cantrips", "Cantrips Known", LevelChoiceKind.CantripsKnown, cantrips,
                     $$"""{"spellList":"{{classIndex}}","cantripsOnly":true}""");
             }
 
@@ -71,7 +71,6 @@ internal sealed partial class ContentPackValidator
             if (spellcasting.Info.Preparation == ClassSpellcastingInfo.Known && spells > 0)
             {
                 Add(level, "spells-known", "Spells Known", LevelChoiceKind.SpellsKnown, spells,
-                    Strings.PackLevelChoiceSpellsKnownDescription,
                     $$"""{"spellList":"{{classIndex}}","maxSpellLevelBySlots":true}""", replaces: true);
             }
         }

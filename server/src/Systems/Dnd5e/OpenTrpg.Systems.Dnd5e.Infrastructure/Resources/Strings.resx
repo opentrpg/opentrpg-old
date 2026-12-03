@@ -333,18 +333,6 @@
   <data name="PackLanguageCodeInvalid" xml:space="preserve">
     <value>Invalid language code (for example "es" or "es-AR").</value>
   </data>
-  <data name="PackLevelChoiceAsiDescription" xml:space="preserve">
-    <value>+2 to one ability or +1 to two (maximum 20), or a feat if the DM allows them.</value>
-  </data>
-  <data name="PackLevelChoiceCantripsDescription" xml:space="preserve">
-    <value>New cantrips from the class list.</value>
-  </data>
-  <data name="PackLevelChoiceSpellsKnownDescription" xml:space="preserve">
-    <value>New spells from the class list of a level with slots; one known spell can be replaced.</value>
-  </data>
-  <data name="PackLevelChoiceSubclassDescription" xml:space="preserve">
-    <value>Choose the subclass.</value>
-  </data>
   <data name="PackLevelDuplicateInClass" xml:space="preserve">
     <value>Duplicate level in the class.</value>
   </data>
@@ -533,9 +521,6 @@
   </data>
   <data name="PackOptionSetNotFound" xml:space="preserve">
     <value>The set '{0}' does not exist in the catalog or in the pack.</value>
-  </data>
-  <data name="PackOptionsSeparator" xml:space="preserve">
-    <value> or </value>
   </data>
   <data name="PackOwnerFeature" xml:space="preserve">
     <value>A feature</value>

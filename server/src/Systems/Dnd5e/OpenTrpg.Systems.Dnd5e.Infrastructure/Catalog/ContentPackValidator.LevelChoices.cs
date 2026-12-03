@@ -82,7 +82,7 @@ internal sealed partial class ContentPackValidator
             Name = RequiredText($"{path}.name", option.Name, NameMaxLength),
             Description = Paragraphs($"{path}.description", option.Description),
             Trigger = Trigger($"{path}.trigger", option.Trigger),
-            PrerequisitesText = NullableText($"{path}.prerequisitesText", option.PrerequisitesText, LevelChoiceRule.NoteMaxLength),
+            PrerequisitesText = PrerequisitesText($"{path}.prerequisitesText", option.PrerequisitesText, LevelChoiceRule.NoteMaxLength),
             PrerequisitesJson = Prerequisites($"{path}.prerequisites", option.Prerequisites),
             ModifiersJson = ChoiceModifiers($"{path}.modifiers", option.Modifiers),
             AbilityIncreaseJson = AbilityIncreaseOf($"{path}.abilityIncrease", option.AbilityIncrease),

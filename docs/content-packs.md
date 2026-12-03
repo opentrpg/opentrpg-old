@@ -402,7 +402,8 @@ new cantrips every time `cantripsKnown` grows (from the class list) and, for `kn
 casters, the new spells every time `spellsKnown` grows (with replacement of a known one). A
 `levelChoices` choice with the same level and `key` (`subclass`, `asi`, `cantrips`, `spells-known`)
 replaces the generated one, and so does one of the same type (`kind`) at that level; an explicit
-subclass choice replaces the generated one at any level.
+subclass choice replaces the generated one at any level. Generated choices store no `note`: the API
+adds the explanation in the language of the request.
 
 **`ClassSpellcasting`**
 
@@ -542,7 +543,7 @@ The remaining fields of a complete class (also `spellcastingAbility`, `multiclas
 | `spellcasting` | `SubclassSpellcasting?` | The subclass turns a class that does not cast spells into a caster (see [`subclasses[].spellcasting`](#subclassesspellcasting)). |
 | `expandedSpellList` | `ExpandedSpell[]?` | Spells added to the class list for characters with this subclass, without granting them (see [`subclasses[].expandedSpellList`](#subclassesexpandedspelllist)). |
 | `prerequisites` | `Prerequisites?` | What the character needs to choose it (the same fields as in options). The wizard shows it as not selectable, with the reason ("Requires Strength 15; you have 14"). |
-| `prerequisitesText` | `string?` | ≤ 2000. Requirement text (also narrative ones, which the app only displays). Without it, it is generated from `prerequisites`. |
+| `prerequisitesText` | `string?` | ≤ 2000. Requirement text (also narrative ones, which the app only displays). Without it, it is generated from `prerequisites`. A leading "Prerequisite:" (or "Prerequisites:", "Prerrequisito:", "Requisito:" and their plurals) is dropped on import. |
 
 **`SubclassLevel`**: `level` (`int`, **required**, 1–20, no repeats within the subclass),
 `features` (`Feature[]?`) and `grants` (`Grants?`, see [`levels[].grants`](#levelsgrants)).
@@ -1055,8 +1056,8 @@ Same schema as the catalog's starting equipment (SRD classes and backgrounds). I
 (`explorers-pack`...) are kept as a single item; the API adds their contents (the item's `contents`)
 to display them.
 
-**`Choice`**: `description` (`string?`, ≤ 10,000; if missing, the labels of the
-options are composed), `choose` (`int?`, options to pick, 1 up to the number of options; default 1) and
+**`Choice`**: `description` (`string?`, ≤ 10,000; if missing, the API joins the labels of the
+options with "or" in the language of the request), `choose` (`int?`, options to pick, 1 up to the number of options; default 1) and
 `options` (**required**, at least one).
 
 **`Option`**: `label` (**required**, ≤ 200), `items` (`StartingItem[]?`, fixed items of the

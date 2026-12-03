@@ -3,6 +3,7 @@ using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
@@ -62,7 +63,7 @@ internal static class StartingEquipmentResolver
                 stored.Fixed.Select(Item).ToList(),
                 stored.Choices
                     .Select(c => new StartingEquipmentChoiceDto(
-                        c.Description,
+                        c.Description.Length > 0 ? c.Description : string.Join(Strings.CatalogEquipmentOptionsSeparator, c.Options.Select(o => o.Label)),
                         c.Choose,
                         c.Options
                             .Select(o => new StartingEquipmentOptionDto(

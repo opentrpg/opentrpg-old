@@ -333,18 +333,6 @@
   <data name="PackLanguageCodeInvalid" xml:space="preserve">
     <value>Código de idioma no válido (por ejemplo "es" o "es-AR").</value>
   </data>
-  <data name="PackLevelChoiceAsiDescription" xml:space="preserve">
-    <value>+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite.</value>
-  </data>
-  <data name="PackLevelChoiceCantripsDescription" xml:space="preserve">
-    <value>Trucos nuevos de la lista de la clase.</value>
-  </data>
-  <data name="PackLevelChoiceSpellsKnownDescription" xml:space="preserve">
-    <value>Conjuros nuevos de la lista de la clase de un nivel con espacios; se puede sustituir uno conocido.</value>
-  </data>
-  <data name="PackLevelChoiceSubclassDescription" xml:space="preserve">
-    <value>Elige la subclase.</value>
-  </data>
   <data name="PackLevelDuplicateInClass" xml:space="preserve">
     <value>Nivel duplicado en la clase.</value>
   </data>
@@ -533,9 +521,6 @@
   </data>
   <data name="PackOptionSetNotFound" xml:space="preserve">
     <value>El conjunto '{0}' no existe en el catálogo ni en el paquete.</value>
-  </data>
-  <data name="PackOptionsSeparator" xml:space="preserve">
-    <value> o </value>
   </data>
   <data name="PackOwnerFeature" xml:space="preserve">
     <value>Un rasgo</value>

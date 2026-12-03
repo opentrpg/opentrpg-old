@@ -58,6 +58,19 @@ internal sealed partial class ContentPackValidator
     private string OptionalText(string path, string? value, int maxLength) =>
         NullableText(path, value, maxLength) ?? string.Empty;
 
+    private string? PrerequisitesText(string path, string? value, int maxLength)
+    {
+        var text = NullableText(path, value, maxLength);
+        if (text is null)
+        {
+            return null;
+        }
+
+        var prefix = PrerequisitesTextPrefixes.FirstOrDefault(p => text.StartsWith(p, StringComparison.OrdinalIgnoreCase));
+        var clean = prefix is null ? text : text[prefix.Length..].TrimStart();
+        return clean.Length == 0 ? null : clean;
+    }
+
     private string? NullableText(string path, string? value, int maxLength)
     {
         var text = value?.Trim();

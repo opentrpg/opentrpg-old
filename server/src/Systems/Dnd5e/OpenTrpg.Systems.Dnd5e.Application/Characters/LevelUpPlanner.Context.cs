@@ -157,7 +157,7 @@ public sealed partial class LevelUpPlanner
                 : Math.Min(rule.Choose, eligible);
             return new PlannedChoice(rule, required, freeText, list, rule.Replaces ? Known(rule) : [])
             {
-                Note = rule.Kind == LevelChoiceKind.Tool ? ToolNote(rule) : rule.Note,
+                Note = rule.Kind == LevelChoiceKind.Tool ? ToolNote(rule) : GeneratedChoiceNotes.Resolve(rule),
             };
         }
     }

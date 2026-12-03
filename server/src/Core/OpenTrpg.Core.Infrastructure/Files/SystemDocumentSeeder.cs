@@ -62,7 +62,7 @@ public sealed class SystemDocumentSeeder(
 
         var now = clock.UtcNow;
         var file = StoredFile.Create(Guid.NewGuid(), null, null, document.FileName, FileContent.Pdf, size, hash, FileKind.LibraryDocument, storagePath, null, null, now);
-        var entry = LibraryDocument.Create(document.Title, document.Description, LibraryCategory.Rules, file.Id, isSystem: true, uploadedByUserId: null, now);
+        var entry = LibraryDocument.Create(document.Title, null, LibraryCategory.Rules, file.Id, isSystem: true, uploadedByUserId: null, now);
         db.StoredFiles.Add(file);
         db.LibraryDocuments.Add(entry);
         await db.SaveChangesAsync(cancellationToken);

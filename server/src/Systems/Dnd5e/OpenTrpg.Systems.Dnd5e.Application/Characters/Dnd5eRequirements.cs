@@ -8,8 +8,6 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 public static class Dnd5eRequirements
 {
-    private static readonly string[] TextPrefixes = ["Prerequisites:", "Prerequisite:", "Prerrequisitos:", "Prerrequisito:", "Requisitos:", "Requisito:"];
-
     public static IReadOnlyList<RequirementDto> FromPrerequisites(
         OptionPrerequisites prerequisites,
         string? prerequisitesText,
@@ -55,16 +53,7 @@ public static class Dnd5eRequirements
             return null;
         }
 
-        foreach (var prefix in TextPrefixes)
-        {
-            if (label.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-            {
-                label = label[prefix.Length..].TrimStart();
-                break;
-            }
-        }
-
-        return label.Length == 0 ? null : RequirementDto.Judged(char.ToUpperInvariant(label[0]) + label[1..], source);
+        return RequirementDto.Judged(char.ToUpperInvariant(label[0]) + label[1..], source);
     }
 
     public static RequirementDto Level(int required, int have, string className, string? source = null) =>

@@ -15,7 +15,7 @@ internal sealed partial class ContentPackValidator
         if (auxiliary)
         {
             auxiliaryPrerequisites = Prerequisites($"{path}.prerequisites", definition.Prerequisites);
-            auxiliaryText = NullableText($"{path}.prerequisitesText", definition.PrerequisitesText, ClassDefinition.PrerequisitesTextMaxLength);
+            auxiliaryText = PrerequisitesText($"{path}.prerequisitesText", definition.PrerequisitesText, ClassDefinition.PrerequisitesTextMaxLength);
             foreach (var (field, present) in new[]
                      {
                          ("spellcasting", definition.Spellcasting is not null),

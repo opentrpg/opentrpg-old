@@ -9,7 +9,7 @@ import 'package:opentrpg_dnd5e/characters/domain/item_change_detail.dart';
 import 'package:opentrpg_dnd5e/items/dnd5e_item.dart';
 import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
-const _fixture = '../server/tests/OpenTrpg.Core.Api.Tests/Fixtures/api-before-32.json';
+const _fixture = '../server/tests/OpenTrpg.Core.Api.Tests/Fixtures/api-regression.json';
 
 Map<String, dynamic> _body(String step) {
   final steps = jsonDecode(File(_fixture).readAsStringSync()) as List;

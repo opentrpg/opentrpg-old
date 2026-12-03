@@ -14,7 +14,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public partial class ContentPackV3Tests
+public partial class ContentPackFullTests
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
 
@@ -33,7 +33,7 @@ public partial class ContentPackV3Tests
     private static readonly SemaphoreSlim ImportLock = new(1, 1);
 
     private static string Example() =>
-        File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "content-pack-v3-example.json"));
+        File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "content-pack-full-example.json"));
 
     private async Task<ContentPackImportResultDto?> ImportExampleAsync(HttpClient admin)
     {

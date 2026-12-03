@@ -11,12 +11,12 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public partial class ContentPackV2Tests
+public partial class ContentPackOptionSetsTests
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
 
     private static string Example() =>
-        File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "content-pack-v2-example.json"));
+        File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "content-pack-option-sets-example.json"));
 
     private static async Task<ContentPackImportResultDto> ImportAsync(HttpClient admin, string json)
     {

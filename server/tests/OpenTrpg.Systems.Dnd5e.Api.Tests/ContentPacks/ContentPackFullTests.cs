@@ -14,15 +14,15 @@ using OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public sealed class ContentPackV3ApiFactory : ApiFactory
+public sealed class ContentPackFullApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-public partial class ContentPackV3Tests(ContentPackV3ApiFactory factory) : IClassFixture<ContentPackV3ApiFactory>
+public partial class ContentPackFullTests(ContentPackFullApiFactory factory) : IClassFixture<ContentPackFullApiFactory>
 {
     [Fact]
-    public async Task A_v3_pack_imports_every_section_and_the_compendium_serves_them()
+    public async Task A_full_pack_imports_every_section_and_the_compendium_serves_them()
     {
         var admin = await factory.CreateAdminClientAsync();
         var result = await ImportExampleAsync(admin);

@@ -11,7 +11,7 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public partial class ContentPackV2Tests
+public partial class ContentPackOptionSetsTests
 {
     [Fact]
     public async Task Race_proficiency_and_spellcasting_prerequisites_explain_what_the_character_lacks()

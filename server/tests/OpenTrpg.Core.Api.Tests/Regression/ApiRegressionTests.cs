@@ -17,10 +17,10 @@ namespace OpenTrpg.Core.Api.Tests.Regression;
 
 public sealed class ApiRegressionTests(RegressionApiFactory factory) : IClassFixture<RegressionApiFactory>
 {
-    private const string FixtureName = "api-before-32.json";
+    private const string FixtureName = "api-regression.json";
 
     [Fact]
-    public async Task Every_route_answers_as_before_the_split()
+    public async Task Every_route_answers_as_the_fixture_records()
     {
         var run = new RegressionRun(factory);
         await run.ExecuteAsync();

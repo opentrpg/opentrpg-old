@@ -14,7 +14,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public partial class ContentPackV3Tests
+public partial class ContentPackFullTests
 {
     [Fact]
     public async Task Packs_are_seen_only_where_a_dm_enables_them_and_disabling_one_keeps_the_sheet()
@@ -124,7 +124,7 @@ public partial class ContentPackV3Tests
     }
 
     [Fact]
-    public async Task Invalid_v3_classes_items_and_creatures_are_reported_with_their_path()
+    public async Task Invalid_pack_classes_items_and_creatures_are_reported_with_their_path()
     {
         var admin = await factory.CreateAdminClientAsync();
         var pack = JsonNode.Parse(Example())!.AsObject();

@@ -42,7 +42,7 @@ public partial class CampaignArchiveRoundTripTests
 
     private static async Task ImportPackAsync(HttpClient admin)
     {
-        var pack = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "Fixtures", "content-pack-v3-example.json"));
+        var pack = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "Fixtures", "content-pack-full-example.json"));
         var response = await admin.PostAsync("/api/v1/admin/content-packs", new StringContent(pack, Encoding.UTF8, "application/json"));
         Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
     }

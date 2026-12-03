@@ -21,7 +21,7 @@ Integration tests of `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests`. Large test
 
 ## SRD pack equivalence
 
-- `Fixtures/srd-before-34c.json` is a fixed capture of the SRD catalog that the base pack must reproduce: row count
+- `Fixtures/srd-catalog-snapshot.json` is a snapshot of the SRD catalog the seeded pack produces: row count
   per catalog table, sample definitions and a digest of every row. JSON columns are compared by meaning (keys sorted;
   null, false, empty arrays and empty objects left out).
 - Deliberate differences are listed with their reason in `SrdSnapshot.AcceptedDifferences`; rows added on purpose in

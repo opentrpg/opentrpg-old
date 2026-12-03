@@ -55,7 +55,7 @@ public class StandalonePackValidatorTests(ContentPackApiFactory factory) : IClas
             JsonNode.Parse(BasePack)!,
             JsonNode.Parse(ExtraPack)!,
         };
-        packs.AddRange(new[] { "content-pack-example.json", "content-pack-v2-example.json", "content-pack-v3-example.json" }
+        packs.AddRange(new[] { "content-pack-example.json", "content-pack-option-sets-example.json", "content-pack-full-example.json" }
             .Select(name => JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)))!));
 
         foreach (var pack in packs)

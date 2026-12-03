@@ -305,7 +305,7 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
 ```
 
 The server tests import an equivalent pack:
-`server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-v3-example.json`. When it is activated in
+`server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-full-example.json`. When it is activated in
 a campaign, the creation wizard offers the "Echo Weaver" class and the "Resonant" race; on reaching
 level 2 the choir is chosen (`subclassLevel: 2`), at level 4 the ability score improvement or a feat (the
 "Keen Ear" feat appears alongside the SRD ones) and one more cantrip, and the sheet computes the slots from the
@@ -1984,7 +1984,7 @@ a new set:
 }
 ```
 
-The tests import an equivalent pack: `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-v2-example.json`.
+The tests import an equivalent pack: `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-option-sets-example.json`.
 On leveling up to fighter 3, the wizard offers the "Guard of the Lands" subclass alongside the SRD ones and,
 if it is chosen, also the "Oath"; at level 4, the feat appears next to Grappler.
 

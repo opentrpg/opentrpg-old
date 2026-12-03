@@ -11,10 +11,10 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public partial class ContentPackV2Tests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
+public partial class ContentPackOptionSetsTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
 {
     [Fact]
-    public async Task A_v2_pack_adds_a_feat_and_a_subclass_whose_level_3_choice_and_grants_apply_on_level_up()
+    public async Task An_option_sets_pack_adds_a_feat_and_a_subclass_whose_level_3_choice_and_grants_apply_on_level_up()
     {
         var admin = await factory.CreateAdminClientAsync();
         var result = await ImportAsync(admin, Example());
@@ -71,7 +71,7 @@ public partial class ContentPackV2Tests(ContentPackApiFactory factory) : IClassF
     }
 
     [Fact]
-    public async Task Invalid_v2_content_is_reported_with_its_path()
+    public async Task Invalid_option_set_content_is_reported_with_its_path()
     {
         var admin = await factory.CreateAdminClientAsync();
         var pack = new

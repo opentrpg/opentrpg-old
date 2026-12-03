@@ -20,10 +20,10 @@ public sealed class SrdOnlyApiFactory : ApiFactory
 
 public sealed class SrdPackEquivalenceTests(SrdOnlyApiFactory factory) : IClassFixture<SrdOnlyApiFactory>
 {
-    private const string FixtureName = "srd-before-34c.json";
+    private const string FixtureName = "srd-catalog-snapshot.json";
 
     [Fact]
-    public async Task The_srd_catalog_matches_the_capture_taken_before_the_pack()
+    public async Task The_srd_catalog_matches_the_snapshot()
     {
         factory.CreateClient().Dispose();
         JsonObject actual = null!;

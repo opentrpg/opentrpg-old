@@ -41,29 +41,30 @@ internal sealed partial class RegressionRun
             name = "Espada de prueba",
             category = "Weapon",
             subcategory = "Martial Melee",
-            rarity = "Uncommon",
-            requiresAttunement = true,
-            costCp = 1500,
-            weightLb = 3,
-            damageDice = "1d8",
-            damageType = "slashing",
-            properties = new[] { "versatile" },
-            versatileDice = "1d10",
+            cost = 1500,
+            weight = 3,
             description = new[] { "Una espada." },
-            modifiers = new[] { new { kind = "AttackBonus", target = (string?)null, value = 1 } },
+            system = new
+            {
+                rarity = "Uncommon",
+                requiresAttunement = true,
+                damage = new { dice = "1d8", type = "slashing", versatile = "1d10" },
+                properties = new[] { "versatile" },
+                modifiers = new[] { new { kind = "AttackBonus", target = (string?)null, value = 1 } },
+            },
         });
         var template = Id(homebrew, "id");
         await Step("homebrew.list", _dm, HttpMethod.Get, items);
         await Step("homebrew.get", _player, HttpMethod.Get, $"{items}/{template}");
-        await Step("homebrew.patch", _dm, HttpMethod.Patch, $"{items}/{template}", new { costCp = 2000, description = new[] { "Una espada mejor." } });
+        await Step("homebrew.patch", _dm, HttpMethod.Patch, $"{items}/{template}", new { cost = 2000, description = new[] { "Una espada mejor." } });
         await Step("catalog.item.homebrew", _player, HttpMethod.Get, $"/api/v1/systems/dnd5e/catalog/items/{template}");
 
         var shop = await Step("shop.create", _dm, HttpMethod.Post, $"/api/v1/campaigns/{c}/shops", new { name = "Herrería", description = "Armas", buybackPercent = 50 });
         var shopUrl = $"/api/v1/shops/{Id(shop, "id")}";
         await Step("shop.open", _dm, HttpMethod.Patch, shopUrl, new { isOpen = true });
-        var shopItem = await Step("shop.item.add", _dm, HttpMethod.Post, $"{shopUrl}/items", new { templateId = template, priceCp = 2000, stock = 2 });
-        await Step("shop.item.bulk", _dm, HttpMethod.Post, $"{shopUrl}/items/bulk", new { items = new[] { new { templateId = _ids["longsword"], priceCp = 1500 } } });
-        await Step("shop.item.patch", _dm, HttpMethod.Patch, $"{shopUrl}/items/{Id(shopItem, "id")}", new { priceCp = 1800 });
+        var shopItem = await Step("shop.item.add", _dm, HttpMethod.Post, $"{shopUrl}/items", new { templateId = template, price = 2000, stock = 2 });
+        await Step("shop.item.bulk", _dm, HttpMethod.Post, $"{shopUrl}/items/bulk", new { items = new[] { new { templateId = _ids["longsword"], price = 1500 } } });
+        await Step("shop.item.patch", _dm, HttpMethod.Patch, $"{shopUrl}/items/{Id(shopItem, "id")}", new { price = 1800 });
         await Step("shop.get", _player, HttpMethod.Get, shopUrl);
         await Step("shops.list", _player, HttpMethod.Get, $"/api/v1/campaigns/{c}/shops");
         var bought = await Step("shop.buy", _player, HttpMethod.Post, $"{shopUrl}/buy", new { characterId = id, shopItemId = Id(shopItem, "id"), quantity = 1 });
@@ -88,7 +89,7 @@ internal sealed partial class RegressionRun
         var inventory = await Step("inventory.get.after-stash", _player, HttpMethod.Get, $"/api/v1/characters/{id}/inventory");
         var characterItem = FindItem(inventory, _ids["longsword"], last: true);
         await Step("stash.item.return", _player, HttpMethod.Post, $"{stash}/items/return", new { characterId = id, characterItemId = characterItem, quantity = 1 });
-        await Step("stash.gold", _dm, HttpMethod.Post, $"{stash}/gold", new { deltaCp = 1000 });
+        await Step("stash.gold", _dm, HttpMethod.Post, $"{stash}/gold", new { delta = 1000 });
         await Step("stash.gold.split", _dm, HttpMethod.Post, $"{stash}/gold/split");
         await Step("stash.item.delete", _dm, HttpMethod.Delete, $"{stash}/items/{stashItem}");
 

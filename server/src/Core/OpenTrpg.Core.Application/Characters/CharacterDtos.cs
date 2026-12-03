@@ -21,7 +21,7 @@ public sealed record CharacterDetailDto
 
     public required string Status { get; init; }
 
-    public required int CopperPieces { get; init; }
+    public required int Money { get; init; }
 
     public required string Notes { get; init; }
 
@@ -34,10 +34,6 @@ public sealed record CharacterDetailDto
     public required string Bonds { get; init; }
 
     public required string Flaws { get; init; }
-
-    public required int? HeightInches { get; init; }
-
-    public required int? WeightPounds { get; init; }
 
     public required Guid? PortraitFileId { get; init; }
 

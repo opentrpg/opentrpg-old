@@ -77,7 +77,7 @@ public sealed class RemoveInventoryItemRequestValidator : AbstractValidator<Remo
 
 public sealed record RemoveItemPayload(Guid ItemId, int? Quantity, string ItemName);
 
-public sealed record AdjustMoneyRequest(int DeltaCp, string? Reason = null);
+public sealed record AdjustMoneyRequest(int Delta, string? Reason = null);
 
 public sealed class AdjustMoneyRequestValidator : AbstractValidator<AdjustMoneyRequest>
 {
@@ -85,7 +85,7 @@ public sealed class AdjustMoneyRequestValidator : AbstractValidator<AdjustMoneyR
 
     public AdjustMoneyRequestValidator()
     {
-        RuleFor(x => x.DeltaCp)
+        RuleFor(x => x.Delta)
             .NotEqual(0).WithMessage(_ => Strings.ItemMoneyAmountNonZero)
             .InclusiveBetween(-Character.MaxMoney, Character.MaxMoney)
             .WithMessage(_ => string.Format(Strings.ItemMoneyDeltaOutOfRange, Character.MaxMoney, Character.MaxMoney));

@@ -145,6 +145,8 @@ public sealed partial class CharacterSheetService
             Inspiration = character.Inspiration,
             InspirationPoints = character.InspirationPoints,
             InspirationMax = campaignLimits.InspirationMax,
+            HeightInches = character.Character.HeightInches,
+            WeightPounds = character.Character.WeightPounds,
             HitDiceUsed = character.HitDiceUsed,
             BackgroundDetail = character.BackgroundDetail,
             Classes = classes,

@@ -2168,11 +2168,13 @@
           "name": "Longsword",
           "category": "Weapon",
           "subcategory": "Martial Melee",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 1500,
-          "weightLb": 3.0,
+          "cost": 1500,
+          "weight": 3.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         }
       ],
@@ -2192,30 +2194,28 @@
       "name": "Longsword",
       "category": "Weapon",
       "subcategory": "Martial Melee",
-      "rarity": null,
-      "requiresAttunement": false,
-      "costCp": 1500,
-      "weightLb": 3.0,
-      "damageDice": "1d8",
-      "damageType": "Slashing",
-      "versatileDice": "1d10",
-      "properties": [
-        "versatile"
-      ],
-      "rangeNormal": null,
-      "rangeLong": null,
-      "armorClassBase": null,
-      "addDexModifier": null,
-      "maxDexBonus": null,
-      "strengthMinimum": null,
-      "stealthDisadvantage": false,
+      "cost": 1500,
+      "weight": 3.0,
       "description": [],
       "isSrd": true,
       "createdAt": "<time>",
-      "effects": [],
       "source": "srd",
-      "modifiers": [],
-      "systemData": null,
+      "system": {
+        "rarity": null,
+        "requiresAttunement": false,
+        "damage": {
+          "dice": "1d8",
+          "type": "Slashing",
+          "versatile": "1d10"
+        },
+        "properties": [
+          "versatile"
+        ],
+        "range": null,
+        "armor": null,
+        "effects": [],
+        "modifiers": []
+      },
       "localizedNames": null
     }
   },
@@ -2231,11 +2231,13 @@
           "name": "Potion of Healing",
           "category": "Consumable",
           "subcategory": "Potion",
-          "rarity": "Varies",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Varies",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -2244,11 +2246,13 @@
           "name": "Potion of Healing",
           "category": "Consumable",
           "subcategory": "Potion",
-          "rarity": "Common",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Common",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         }
       ],
@@ -2819,15 +2823,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión",
       "status": "Draft",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "",
       "backstory": "",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -2861,6 +2863,8 @@
       "inspiration": false,
       "inspirationPoints": 0,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -3533,10 +3537,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 150,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 150,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -3619,15 +3625,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión",
       "status": "Draft",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas de prueba",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -3661,6 +3665,8 @@
       "inspiration": false,
       "inspirationPoints": 0,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -4606,10 +4612,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -6247,15 +6255,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión",
       "status": "Draft",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas de prueba",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -6289,6 +6295,8 @@
       "inspiration": false,
       "inspirationPoints": 0,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -7241,10 +7249,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -7939,15 +7949,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas de prueba",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -7981,6 +7989,8 @@
       "inspiration": false,
       "inspirationPoints": 0,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -8933,10 +8943,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -9661,15 +9673,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -9703,6 +9713,8 @@
       "inspiration": false,
       "inspirationPoints": 0,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -10668,10 +10680,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -11220,15 +11234,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -11267,6 +11279,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -12232,10 +12246,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -12784,15 +12800,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -12831,6 +12845,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -13796,10 +13812,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -14349,15 +14367,13 @@
         "ownerDisplayName": "Player User",
         "name": "Regresión II",
         "status": "Active",
-        "copperPieces": 0,
+        "money": 0,
         "notes": "Notas del DM",
         "backstory": "Historia",
         "personalityTraits": "",
         "ideals": "",
         "bonds": "",
         "flaws": "",
-        "heightInches": 52,
-        "weightPounds": 150,
         "portraitFileId": null,
         "portraitUrl": null,
         "createdAt": "<time>",
@@ -14396,6 +14412,8 @@
         "inspiration": true,
         "inspirationPoints": 1,
         "inspirationMax": 1,
+        "heightInches": 52,
+        "weightPounds": 150,
         "hitDiceUsed": {},
         "backgroundDetail": "",
         "classes": [
@@ -15361,10 +15379,12 @@
         },
         "inventory": {
           "items": [],
-          "copperPieces": 0,
-          "totalWeightLb": 0,
-          "carryCapacityLb": 120,
-          "attunedCount": 0
+          "money": 0,
+          "totalWeight": 0,
+          "system": {
+            "carryCapacity": 120,
+            "attunedCount": 0
+          }
         },
         "combat": {
           "attacks": [
@@ -15922,15 +15942,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -15969,6 +15987,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -16934,10 +16954,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -17486,15 +17508,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -17533,6 +17553,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -18498,10 +18520,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -19050,15 +19074,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -19097,6 +19119,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -20062,10 +20086,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -20614,15 +20640,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -20661,6 +20685,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -21626,10 +21652,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -22179,15 +22207,13 @@
         "ownerDisplayName": "Player User",
         "name": "Regresión II",
         "status": "Active",
-        "copperPieces": 0,
+        "money": 0,
         "notes": "Notas del DM",
         "backstory": "Historia",
         "personalityTraits": "",
         "ideals": "",
         "bonds": "",
         "flaws": "",
-        "heightInches": 52,
-        "weightPounds": 150,
         "portraitFileId": null,
         "portraitUrl": null,
         "createdAt": "<time>",
@@ -22226,6 +22252,8 @@
         "inspiration": true,
         "inspirationPoints": 1,
         "inspirationMax": 1,
+        "heightInches": 52,
+        "weightPounds": 150,
         "hitDiceUsed": {},
         "backgroundDetail": "",
         "classes": [
@@ -23191,10 +23219,12 @@
         },
         "inventory": {
           "items": [],
-          "copperPieces": 0,
-          "totalWeightLb": 0,
-          "carryCapacityLb": 120,
-          "attunedCount": 0
+          "money": 0,
+          "totalWeight": 0,
+          "system": {
+            "carryCapacity": 120,
+            "attunedCount": 0
+          }
         },
         "combat": {
           "attacks": [
@@ -23806,15 +23836,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -23853,6 +23881,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -24838,10 +24868,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -25410,15 +25442,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -25457,6 +25487,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -26442,10 +26474,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -27042,15 +27076,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -27089,6 +27121,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {
         "wizard": 1
       },
@@ -28056,10 +28090,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -28608,15 +28644,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -28655,6 +28689,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -29620,10 +29656,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -30296,15 +30334,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -30343,6 +30379,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -31308,10 +31346,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -31860,15 +31900,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -31907,6 +31945,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -32872,10 +32912,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -33424,15 +33466,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -33471,6 +33511,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -34436,10 +34478,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -37136,15 +37180,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -37183,6 +37225,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -38194,10 +38238,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -38902,15 +38948,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -38949,6 +38993,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -39960,10 +40006,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -40663,10 +40711,12 @@
     "status": 200,
     "body": {
       "items": [],
-      "copperPieces": 0,
-      "totalWeightLb": 0,
-      "carryCapacityLb": 120,
-      "attunedCount": 0
+      "money": 0,
+      "totalWeight": 0,
+      "system": {
+        "carryCapacity": 120,
+        "attunedCount": 0
+      }
     }
   },
   {
@@ -40679,7 +40729,6 @@
       "templateName": "Longsword",
       "quantity": 1,
       "equipped": false,
-      "attuned": false,
       "charges": null,
       "chargesMax": null,
       "notes": null,
@@ -40689,27 +40738,32 @@
         "name": "Longsword",
         "category": "Weapon",
         "subcategory": "Martial Melee",
-        "rarity": null,
-        "requiresAttunement": false,
-        "weightLb": 3.0,
-        "damage": {
-          "dice": "1d8",
-          "type": "Slashing",
-          "versatile": "1d10"
-        },
-        "properties": [
-          "versatile"
-        ],
-        "range": null,
-        "armor": null,
-        "attackBonus": 0,
-        "damageBonus": 0,
-        "effects": [],
+        "weight": 3.0,
         "description": [],
-        "modifiers": []
+        "system": {
+          "rarity": null,
+          "requiresAttunement": false,
+          "damage": {
+            "dice": "1d8",
+            "type": "Slashing",
+            "versatile": "1d10"
+          },
+          "properties": [
+            "versatile"
+          ],
+          "range": null,
+          "armor": null,
+          "attackBonus": 0,
+          "damageBonus": 0,
+          "effects": [],
+          "modifiers": []
+        }
       },
       "isCustom": false,
-      "templateIndex": "longsword"
+      "templateIndex": "longsword",
+      "system": {
+        "attuned": false
+      }
     }
   },
   {
@@ -40722,7 +40776,6 @@
       "templateName": "Longsword",
       "quantity": 1,
       "equipped": true,
-      "attuned": false,
       "charges": null,
       "chargesMax": null,
       "notes": "Heredada",
@@ -40732,27 +40785,32 @@
         "name": "Longsword",
         "category": "Weapon",
         "subcategory": "Martial Melee",
-        "rarity": null,
-        "requiresAttunement": false,
-        "weightLb": 3.0,
-        "damage": {
-          "dice": "1d8",
-          "type": "Slashing",
-          "versatile": "1d10"
-        },
-        "properties": [
-          "versatile"
-        ],
-        "range": null,
-        "armor": null,
-        "attackBonus": 0,
-        "damageBonus": 0,
-        "effects": [],
+        "weight": 3.0,
         "description": [],
-        "modifiers": []
+        "system": {
+          "rarity": null,
+          "requiresAttunement": false,
+          "damage": {
+            "dice": "1d8",
+            "type": "Slashing",
+            "versatile": "1d10"
+          },
+          "properties": [
+            "versatile"
+          ],
+          "range": null,
+          "armor": null,
+          "attackBonus": 0,
+          "damageBonus": 0,
+          "effects": [],
+          "modifiers": []
+        }
       },
       "isCustom": false,
-      "templateIndex": "longsword"
+      "templateIndex": "longsword",
+      "system": {
+        "attuned": false
+      }
     }
   },
   {
@@ -40784,10 +40842,6 @@
           "name": "Potion of Healing",
           "category": "Consumable",
           "subcategory": "Potion",
-          "rarity": "Varies",
-          "requiresAttunement": false,
-          "properties": [],
-          "stealthDisadvantage": false,
           "description": [
             "Potion, varies",
             "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -40801,9 +40855,14 @@
           ],
           "isSrd": true,
           "createdAt": "<time>",
-          "effects": [],
           "source": "srd",
-          "modifiers": []
+          "system": {
+            "rarity": "Varies",
+            "requiresAttunement": false,
+            "properties": [],
+            "effects": [],
+            "modifiers": []
+          }
         }
       }
     }
@@ -40837,10 +40896,6 @@
           "name": "Potion of Healing",
           "category": "Consumable",
           "subcategory": "Potion",
-          "rarity": "Varies",
-          "requiresAttunement": false,
-          "properties": [],
-          "stealthDisadvantage": false,
           "description": [
             "Potion, varies",
             "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -40854,9 +40909,14 @@
           ],
           "isSrd": true,
           "createdAt": "<time>",
-          "effects": [],
           "source": "srd",
-          "modifiers": []
+          "system": {
+            "rarity": "Varies",
+            "requiresAttunement": false,
+            "properties": [],
+            "effects": [],
+            "modifiers": []
+          }
         }
       }
     }
@@ -40873,7 +40933,6 @@
           "templateName": "Longsword",
           "quantity": 1,
           "equipped": true,
-          "attuned": false,
           "charges": null,
           "chargesMax": null,
           "notes": "Heredada",
@@ -40883,27 +40942,32 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "isCustom": false,
-          "templateIndex": "longsword"
+          "templateIndex": "longsword",
+          "system": {
+            "attuned": false
+          }
         },
         {
           "id": "<id63>",
@@ -40911,7 +40975,6 @@
           "templateName": "Potion of Healing",
           "quantity": 2,
           "equipped": false,
-          "attuned": false,
           "charges": null,
           "chargesMax": null,
           "notes": null,
@@ -40921,16 +40984,7 @@
             "name": "Potion of Healing",
             "category": "Consumable",
             "subcategory": "Potion",
-            "rarity": "Varies",
-            "requiresAttunement": false,
-            "weightLb": null,
-            "damage": null,
-            "properties": [],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": null,
             "description": [
               "Potion, varies",
               "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -40942,16 +40996,32 @@
               "| Superior healing | Rare | 8d4 + 8 |",
               "| Supreme healing | Very rare | 10d4 + 20 |"
             ],
-            "modifiers": []
+            "system": {
+              "rarity": "Varies",
+              "requiresAttunement": false,
+              "damage": null,
+              "properties": [],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "isCustom": false,
-          "templateIndex": "potion-of-healing"
+          "templateIndex": "potion-of-healing",
+          "system": {
+            "attuned": false
+          }
         }
       ],
-      "copperPieces": 0,
-      "totalWeightLb": 3.0,
-      "carryCapacityLb": 120,
-      "attunedCount": 0
+      "money": 0,
+      "totalWeight": 3.0,
+      "system": {
+        "carryCapacity": 120,
+        "attunedCount": 0
+      }
     }
   },
   {
@@ -40966,7 +41036,6 @@
           "templateName": "Longsword",
           "quantity": 1,
           "equipped": true,
-          "attuned": false,
           "charges": null,
           "chargesMax": null,
           "notes": "Heredada",
@@ -40976,27 +41045,32 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "isCustom": false,
-          "templateIndex": "longsword"
+          "templateIndex": "longsword",
+          "system": {
+            "attuned": false
+          }
         },
         {
           "id": "<id63>",
@@ -41004,7 +41078,6 @@
           "templateName": "Potion of Healing",
           "quantity": 1,
           "equipped": false,
-          "attuned": false,
           "charges": null,
           "chargesMax": null,
           "notes": null,
@@ -41014,16 +41087,7 @@
             "name": "Potion of Healing",
             "category": "Consumable",
             "subcategory": "Potion",
-            "rarity": "Varies",
-            "requiresAttunement": false,
-            "weightLb": null,
-            "damage": null,
-            "properties": [],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": null,
             "description": [
               "Potion, varies",
               "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -41035,16 +41099,32 @@
               "| Superior healing | Rare | 8d4 + 8 |",
               "| Supreme healing | Very rare | 10d4 + 20 |"
             ],
-            "modifiers": []
+            "system": {
+              "rarity": "Varies",
+              "requiresAttunement": false,
+              "damage": null,
+              "properties": [],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "isCustom": false,
-          "templateIndex": "potion-of-healing"
+          "templateIndex": "potion-of-healing",
+          "system": {
+            "attuned": false
+          }
         }
       ],
-      "copperPieces": 0,
-      "totalWeightLb": 3.0,
-      "carryCapacityLb": 120,
-      "attunedCount": 0
+      "money": 0,
+      "totalWeight": 3.0,
+      "system": {
+        "carryCapacity": 120,
+        "attunedCount": 0
+      }
     }
   },
   {
@@ -41086,7 +41166,6 @@
           "templateName": "Longsword",
           "quantity": 1,
           "equipped": true,
-          "attuned": false,
           "charges": null,
           "chargesMax": null,
           "notes": "Heredada",
@@ -41096,27 +41175,32 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "isCustom": false,
-          "templateIndex": "longsword"
+          "templateIndex": "longsword",
+          "system": {
+            "attuned": false
+          }
         },
         {
           "id": "<id63>",
@@ -41124,7 +41208,6 @@
           "templateName": "Potion of Healing",
           "quantity": 1,
           "equipped": false,
-          "attuned": false,
           "charges": null,
           "chargesMax": null,
           "notes": null,
@@ -41134,16 +41217,7 @@
             "name": "Potion of Healing",
             "category": "Consumable",
             "subcategory": "Potion",
-            "rarity": "Varies",
-            "requiresAttunement": false,
-            "weightLb": null,
-            "damage": null,
-            "properties": [],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": null,
             "description": [
               "Potion, varies",
               "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -41155,16 +41229,32 @@
               "| Superior healing | Rare | 8d4 + 8 |",
               "| Supreme healing | Very rare | 10d4 + 20 |"
             ],
-            "modifiers": []
+            "system": {
+              "rarity": "Varies",
+              "requiresAttunement": false,
+              "damage": null,
+              "properties": [],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "isCustom": false,
-          "templateIndex": "potion-of-healing"
+          "templateIndex": "potion-of-healing",
+          "system": {
+            "attuned": false
+          }
         }
       ],
-      "copperPieces": 5000,
-      "totalWeightLb": 3.0,
-      "carryCapacityLb": 120,
-      "attunedCount": 0
+      "money": 5000,
+      "totalWeight": 3.0,
+      "system": {
+        "carryCapacity": 120,
+        "attunedCount": 0
+      }
     }
   },
   {
@@ -41180,7 +41270,7 @@
       "requestedByDisplayName": "Player User",
       "type": "AdjustMoney",
       "payload": {
-        "deltaCp": -100,
+        "delta": -100,
         "reason": "Gasto"
       },
       "status": "Pending",
@@ -41190,7 +41280,7 @@
       "comment": null,
       "createdAt": "<time>",
       "before": {
-        "copperPieces": 5000
+        "money": 5000
       }
     }
   },
@@ -41207,7 +41297,7 @@
       "requestedByDisplayName": "Player User",
       "type": "AdjustMoney",
       "payload": {
-        "deltaCp": -100,
+        "delta": -100,
         "reason": "Gasto"
       },
       "status": "Approved",
@@ -41217,7 +41307,7 @@
       "comment": null,
       "createdAt": "<time>",
       "before": {
-        "copperPieces": 5000
+        "money": 5000
       }
     }
   },
@@ -41235,7 +41325,7 @@
         "requestedByDisplayName": "Player User",
         "type": "AdjustMoney",
         "payload": {
-          "deltaCp": -100,
+          "delta": -100,
           "reason": "Gasto"
         },
         "status": "Approved",
@@ -41245,7 +41335,7 @@
         "comment": null,
         "createdAt": "<time>",
         "before": {
-          "copperPieces": 5000
+          "money": 5000
         }
       },
       {
@@ -41295,10 +41385,6 @@
             "name": "Potion of Healing",
             "category": "Consumable",
             "subcategory": "Potion",
-            "rarity": "Varies",
-            "requiresAttunement": false,
-            "properties": [],
-            "stealthDisadvantage": false,
             "description": [
               "Potion, varies",
               "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -41312,9 +41398,14 @@
             ],
             "isSrd": true,
             "createdAt": "<time>",
-            "effects": [],
             "source": "srd",
-            "modifiers": []
+            "system": {
+              "rarity": "Varies",
+              "requiresAttunement": false,
+              "properties": [],
+              "effects": [],
+              "modifiers": []
+            }
           }
         }
       },
@@ -41421,15 +41512,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 4900,
+      "money": 4900,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -41491,6 +41580,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -42508,7 +42599,6 @@
             "templateName": "Longsword",
             "quantity": 1,
             "equipped": true,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": "Heredada",
@@ -42518,27 +42608,32 @@
               "name": "Longsword",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": null,
-              "requiresAttunement": false,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "Slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [],
-              "modifiers": []
+              "system": {
+                "rarity": null,
+                "requiresAttunement": false,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "Slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "longsword"
+            "templateIndex": "longsword",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id63>",
@@ -42546,7 +42641,6 @@
             "templateName": "Potion of Healing",
             "quantity": 1,
             "equipped": false,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -42556,16 +42650,7 @@
               "name": "Potion of Healing",
               "category": "Consumable",
               "subcategory": "Potion",
-              "rarity": "Varies",
-              "requiresAttunement": false,
-              "weightLb": null,
-              "damage": null,
-              "properties": [],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": null,
               "description": [
                 "Potion, varies",
                 "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -42577,16 +42662,32 @@
                 "| Superior healing | Rare | 8d4 + 8 |",
                 "| Supreme healing | Very rare | 10d4 + 20 |"
               ],
-              "modifiers": []
+              "system": {
+                "rarity": "Varies",
+                "requiresAttunement": false,
+                "damage": null,
+                "properties": [],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "potion-of-healing"
+            "templateIndex": "potion-of-healing",
+            "system": {
+              "attuned": false
+            }
           }
         ],
-        "copperPieces": 4900,
-        "totalWeightLb": 3.0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 4900,
+        "totalWeight": 3.0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -43541,15 +43642,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 4900,
+      "money": 4900,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -43611,6 +43710,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -44628,7 +44729,6 @@
             "templateName": "Longsword",
             "quantity": 1,
             "equipped": true,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": "Heredada",
@@ -44638,27 +44738,32 @@
               "name": "Longsword",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": null,
-              "requiresAttunement": false,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "Slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [],
-              "modifiers": []
+              "system": {
+                "rarity": null,
+                "requiresAttunement": false,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "Slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "longsword"
+            "templateIndex": "longsword",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id63>",
@@ -44666,7 +44771,6 @@
             "templateName": "Potion of Healing",
             "quantity": 1,
             "equipped": false,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -44676,16 +44780,7 @@
               "name": "Potion of Healing",
               "category": "Consumable",
               "subcategory": "Potion",
-              "rarity": "Varies",
-              "requiresAttunement": false,
-              "weightLb": null,
-              "damage": null,
-              "properties": [],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": null,
               "description": [
                 "Potion, varies",
                 "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -44697,16 +44792,32 @@
                 "| Superior healing | Rare | 8d4 + 8 |",
                 "| Supreme healing | Very rare | 10d4 + 20 |"
               ],
-              "modifiers": []
+              "system": {
+                "rarity": "Varies",
+                "requiresAttunement": false,
+                "damage": null,
+                "properties": [],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "potion-of-healing"
+            "templateIndex": "potion-of-healing",
+            "system": {
+              "attuned": false
+            }
           }
         ],
-        "copperPieces": 4900,
-        "totalWeightLb": 3.0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 4900,
+        "totalWeight": 3.0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -45456,38 +45567,36 @@
       "name": "Espada de prueba",
       "category": "Weapon",
       "subcategory": "Martial Melee",
-      "rarity": "Uncommon",
-      "requiresAttunement": true,
-      "costCp": 1500,
-      "weightLb": 3,
-      "damageDice": "1d8",
-      "damageType": "slashing",
-      "versatileDice": "1d10",
-      "properties": [
-        "versatile"
-      ],
-      "rangeNormal": null,
-      "rangeLong": null,
-      "armorClassBase": null,
-      "addDexModifier": null,
-      "maxDexBonus": null,
-      "strengthMinimum": null,
-      "stealthDisadvantage": false,
+      "cost": 1500,
+      "weight": 3,
       "description": [
         "Una espada."
       ],
       "isSrd": false,
       "createdAt": "<time>",
-      "effects": [],
       "source": "homebrew",
-      "modifiers": [
-        {
-          "kind": "AttackBonus",
-          "target": null,
-          "value": 1
-        }
-      ],
-      "systemData": null,
+      "system": {
+        "rarity": "Uncommon",
+        "requiresAttunement": true,
+        "damage": {
+          "dice": "1d8",
+          "type": "slashing",
+          "versatile": "1d10"
+        },
+        "properties": [
+          "versatile"
+        ],
+        "range": null,
+        "armor": null,
+        "effects": [],
+        "modifiers": [
+          {
+            "kind": "AttackBonus",
+            "target": null,
+            "value": 1
+          }
+        ]
+      },
       "localizedNames": null
     }
   },
@@ -45503,11 +45612,13 @@
           "name": "Abacus",
           "category": "AdventuringGear",
           "subcategory": "Standard Gear",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 200,
-          "weightLb": 2.0,
+          "cost": 200,
+          "weight": 2.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45516,11 +45627,13 @@
           "name": "Acid (vial)",
           "category": "AdventuringGear",
           "subcategory": "Standard Gear",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 2500,
-          "weightLb": 1.0,
+          "cost": 2500,
+          "weight": 1.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45529,11 +45642,13 @@
           "name": "Adamantine Armor",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "Uncommon",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Uncommon",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45542,11 +45657,13 @@
           "name": "Air Elemental Gem",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "Uncommon",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Uncommon",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45555,11 +45672,13 @@
           "name": "Alchemist's Supplies",
           "category": "Tool",
           "subcategory": "Artisan's Tools",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 5000,
-          "weightLb": 8.0,
+          "cost": 5000,
+          "weight": 8.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45568,11 +45687,13 @@
           "name": "Alchemist's fire (flask)",
           "category": "AdventuringGear",
           "subcategory": "Standard Gear",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 5000,
-          "weightLb": 1.0,
+          "cost": 5000,
+          "weight": 1.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45581,11 +45702,13 @@
           "name": "Alms box",
           "category": "AdventuringGear",
           "subcategory": "Standard Gear",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 0,
-          "weightLb": 0.0,
+          "cost": 0,
+          "weight": 0.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45594,11 +45717,13 @@
           "name": "Ammunition, +1",
           "category": "Consumable",
           "subcategory": "Ammunition",
-          "rarity": "Uncommon",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Uncommon",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45607,11 +45732,13 @@
           "name": "Ammunition, +1, +2, or +3",
           "category": "Consumable",
           "subcategory": "Ammunition",
-          "rarity": "Varies",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Varies",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45620,11 +45747,13 @@
           "name": "Ammunition, +2",
           "category": "Consumable",
           "subcategory": "Ammunition",
-          "rarity": "Rare",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Rare",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45633,11 +45762,13 @@
           "name": "Ammunition, +3",
           "category": "Consumable",
           "subcategory": "Ammunition",
-          "rarity": "VeryRare",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "VeryRare",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45646,11 +45777,13 @@
           "name": "Amulet",
           "category": "AdventuringGear",
           "subcategory": "Holy Symbols",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 500,
-          "weightLb": 1.0,
+          "cost": 500,
+          "weight": 1.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45659,11 +45792,13 @@
           "name": "Amulet of Health",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "Rare",
-          "requiresAttunement": true,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Rare",
+            "requiresAttunement": true
+          },
           "localizedNames": null
         },
         {
@@ -45672,11 +45807,13 @@
           "name": "Amulet of Proof against Detection and Location",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "Uncommon",
-          "requiresAttunement": true,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Uncommon",
+            "requiresAttunement": true
+          },
           "localizedNames": null
         },
         {
@@ -45685,11 +45822,13 @@
           "name": "Amulet of the Planes",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "VeryRare",
-          "requiresAttunement": true,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "VeryRare",
+            "requiresAttunement": true
+          },
           "localizedNames": null
         },
         {
@@ -45698,11 +45837,13 @@
           "name": "Anchor Feather Token",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "Rare",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Rare",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45711,11 +45852,13 @@
           "name": "Animal Feed (1 day)",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 5,
-          "weightLb": 10.0,
+          "cost": 5,
+          "weight": 10.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45724,11 +45867,13 @@
           "name": "Animated Shield",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "VeryRare",
-          "requiresAttunement": true,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "VeryRare",
+            "requiresAttunement": true
+          },
           "localizedNames": null
         },
         {
@@ -45737,11 +45882,13 @@
           "name": "Antitoxin (vial)",
           "category": "AdventuringGear",
           "subcategory": "Standard Gear",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 5000,
-          "weightLb": 0.0,
+          "cost": 5000,
+          "weight": 0.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45750,11 +45897,13 @@
           "name": "Apparatus of the Crab",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "Legendary",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Legendary",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45763,11 +45912,13 @@
           "name": "Armor of Invulnerability",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "Legendary",
-          "requiresAttunement": true,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Legendary",
+            "requiresAttunement": true
+          },
           "localizedNames": null
         },
         {
@@ -45776,11 +45927,13 @@
           "name": "Armor of Resistance",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "Rare",
-          "requiresAttunement": true,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Rare",
+            "requiresAttunement": true
+          },
           "localizedNames": null
         },
         {
@@ -45789,11 +45942,13 @@
           "name": "Armor of Vulnerability",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "Rare",
-          "requiresAttunement": true,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Rare",
+            "requiresAttunement": true
+          },
           "localizedNames": null
         },
         {
@@ -45802,11 +45957,13 @@
           "name": "Armor, +1",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "Rare",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Rare",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45815,11 +45972,13 @@
           "name": "Armor, +1, +2, or +3",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "Varies",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Varies",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45828,11 +45987,13 @@
           "name": "Armor, +2",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "VeryRare",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "VeryRare",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45841,11 +46002,13 @@
           "name": "Armor, +3",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "Legendary",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Legendary",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45854,11 +46017,13 @@
           "name": "Arrow",
           "category": "Consumable",
           "subcategory": "Ammunition",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 100,
-          "weightLb": 1.0,
+          "cost": 100,
+          "weight": 1.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45867,11 +46032,13 @@
           "name": "Arrow of Slaying",
           "category": "Consumable",
           "subcategory": "Ammunition",
-          "rarity": "VeryRare",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "VeryRare",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45880,11 +46047,13 @@
           "name": "Arrow-Catching Shield",
           "category": "Armor",
           "subcategory": "Armor",
-          "rarity": "Rare",
-          "requiresAttunement": true,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Rare",
+            "requiresAttunement": true
+          },
           "localizedNames": null
         },
         {
@@ -45893,11 +46062,13 @@
           "name": "Backpack",
           "category": "AdventuringGear",
           "subcategory": "Standard Gear",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 200,
-          "weightLb": 5.0,
+          "cost": 200,
+          "weight": 5.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45906,11 +46077,13 @@
           "name": "Bag of Beans",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "Rare",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Rare",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45919,11 +46092,13 @@
           "name": "Bag of Devouring",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "VeryRare",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "VeryRare",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45932,11 +46107,13 @@
           "name": "Bag of Holding",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "Uncommon",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Uncommon",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45945,11 +46122,13 @@
           "name": "Bag of Tricks",
           "category": "MagicItem",
           "subcategory": "Wondrous Items",
-          "rarity": "Uncommon",
-          "requiresAttunement": false,
-          "costCp": null,
-          "weightLb": null,
+          "cost": null,
+          "weight": null,
           "source": "srd",
+          "system": {
+            "rarity": "Uncommon",
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45958,11 +46137,13 @@
           "name": "Bagpipes",
           "category": "Tool",
           "subcategory": "Musical Instrument",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 3000,
-          "weightLb": 6.0,
+          "cost": 3000,
+          "weight": 6.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45971,11 +46152,13 @@
           "name": "Ball bearings (bag of 1,000)",
           "category": "AdventuringGear",
           "subcategory": "Standard Gear",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 100,
-          "weightLb": 2.0,
+          "cost": 100,
+          "weight": 2.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45984,11 +46167,13 @@
           "name": "Barding: Breastplate",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 160000,
-          "weightLb": 40.0,
+          "cost": 160000,
+          "weight": 40.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -45997,11 +46182,13 @@
           "name": "Barding: Chain mail",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 30000,
-          "weightLb": 110.0,
+          "cost": 30000,
+          "weight": 110.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46010,11 +46197,13 @@
           "name": "Barding: Chain shirt",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 20000,
-          "weightLb": 40.0,
+          "cost": 20000,
+          "weight": 40.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46023,11 +46212,13 @@
           "name": "Barding: Half plate",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 300000,
-          "weightLb": 80.0,
+          "cost": 300000,
+          "weight": 80.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46036,11 +46227,13 @@
           "name": "Barding: Hide",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 4000,
-          "weightLb": 24.0,
+          "cost": 4000,
+          "weight": 24.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46049,11 +46242,13 @@
           "name": "Barding: Leather",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 4000,
-          "weightLb": 20.0,
+          "cost": 4000,
+          "weight": 20.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46062,11 +46257,13 @@
           "name": "Barding: Padded",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 2000,
-          "weightLb": 16.0,
+          "cost": 2000,
+          "weight": 16.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46075,11 +46272,13 @@
           "name": "Barding: Plate",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 600000,
-          "weightLb": 130.0,
+          "cost": 600000,
+          "weight": 130.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46088,11 +46287,13 @@
           "name": "Barding: Ring mail",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 1200,
-          "weightLb": 80.0,
+          "cost": 1200,
+          "weight": 80.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46101,11 +46302,13 @@
           "name": "Barding: Scale mail",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 20000,
-          "weightLb": 90.0,
+          "cost": 20000,
+          "weight": 90.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46114,11 +46317,13 @@
           "name": "Barding: Splint",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 80000,
-          "weightLb": 120.0,
+          "cost": 80000,
+          "weight": 120.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46127,11 +46332,13 @@
           "name": "Barding: Studded Leather",
           "category": "Mount",
           "subcategory": "Tack, Harness, and Drawn Vehicles",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 18000,
-          "weightLb": 26.0,
+          "cost": 18000,
+          "weight": 26.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         },
         {
@@ -46140,11 +46347,13 @@
           "name": "Barrel",
           "category": "AdventuringGear",
           "subcategory": "Standard Gear",
-          "rarity": null,
-          "requiresAttunement": false,
-          "costCp": 200,
-          "weightLb": 70.0,
+          "cost": 200,
+          "weight": 70.0,
           "source": "srd",
+          "system": {
+            "rarity": null,
+            "requiresAttunement": false
+          },
           "localizedNames": null
         }
       ],
@@ -46164,38 +46373,36 @@
       "name": "Espada de prueba",
       "category": "Weapon",
       "subcategory": "Martial Melee",
-      "rarity": "Uncommon",
-      "requiresAttunement": true,
-      "costCp": 1500,
-      "weightLb": 3.0,
-      "damageDice": "1d8",
-      "damageType": "slashing",
-      "versatileDice": "1d10",
-      "properties": [
-        "versatile"
-      ],
-      "rangeNormal": null,
-      "rangeLong": null,
-      "armorClassBase": null,
-      "addDexModifier": null,
-      "maxDexBonus": null,
-      "strengthMinimum": null,
-      "stealthDisadvantage": false,
+      "cost": 1500,
+      "weight": 3.0,
       "description": [
         "Una espada."
       ],
       "isSrd": false,
       "createdAt": "<time>",
-      "effects": [],
       "source": "homebrew",
-      "modifiers": [
-        {
-          "kind": "AttackBonus",
-          "target": null,
-          "value": 1
-        }
-      ],
-      "systemData": null,
+      "system": {
+        "rarity": "Uncommon",
+        "requiresAttunement": true,
+        "damage": {
+          "dice": "1d8",
+          "type": "slashing",
+          "versatile": "1d10"
+        },
+        "properties": [
+          "versatile"
+        ],
+        "range": null,
+        "armor": null,
+        "effects": [],
+        "modifiers": [
+          {
+            "kind": "AttackBonus",
+            "target": null,
+            "value": 1
+          }
+        ]
+      },
       "localizedNames": null
     }
   },
@@ -46210,38 +46417,36 @@
       "name": "Espada de prueba",
       "category": "Weapon",
       "subcategory": "Martial Melee",
-      "rarity": "Uncommon",
-      "requiresAttunement": true,
-      "costCp": 2000,
-      "weightLb": 3.0,
-      "damageDice": "1d8",
-      "damageType": "slashing",
-      "versatileDice": "1d10",
-      "properties": [
-        "versatile"
-      ],
-      "rangeNormal": null,
-      "rangeLong": null,
-      "armorClassBase": null,
-      "addDexModifier": null,
-      "maxDexBonus": null,
-      "strengthMinimum": null,
-      "stealthDisadvantage": false,
+      "cost": 2000,
+      "weight": 3.0,
       "description": [
         "Una espada mejor."
       ],
       "isSrd": false,
       "createdAt": "<time>",
-      "effects": [],
       "source": "homebrew",
-      "modifiers": [
-        {
-          "kind": "AttackBonus",
-          "target": null,
-          "value": 1
-        }
-      ],
-      "systemData": null,
+      "system": {
+        "rarity": "Uncommon",
+        "requiresAttunement": true,
+        "damage": {
+          "dice": "1d8",
+          "type": "slashing",
+          "versatile": "1d10"
+        },
+        "properties": [
+          "versatile"
+        ],
+        "range": null,
+        "armor": null,
+        "effects": [],
+        "modifiers": [
+          {
+            "kind": "AttackBonus",
+            "target": null,
+            "value": 1
+          }
+        ]
+      },
       "localizedNames": null
     }
   },
@@ -46256,38 +46461,36 @@
       "name": "Espada de prueba",
       "category": "Weapon",
       "subcategory": "Martial Melee",
-      "rarity": "Uncommon",
-      "requiresAttunement": true,
-      "costCp": 2000,
-      "weightLb": 3.0,
-      "damageDice": "1d8",
-      "damageType": "slashing",
-      "versatileDice": "1d10",
-      "properties": [
-        "versatile"
-      ],
-      "rangeNormal": null,
-      "rangeLong": null,
-      "armorClassBase": null,
-      "addDexModifier": null,
-      "maxDexBonus": null,
-      "strengthMinimum": null,
-      "stealthDisadvantage": false,
+      "cost": 2000,
+      "weight": 3.0,
       "description": [
         "Una espada mejor."
       ],
       "isSrd": false,
       "createdAt": "<time>",
-      "effects": [],
       "source": "homebrew",
-      "modifiers": [
-        {
-          "kind": "AttackBonus",
-          "target": null,
-          "value": 1
-        }
-      ],
-      "systemData": null,
+      "system": {
+        "rarity": "Uncommon",
+        "requiresAttunement": true,
+        "damage": {
+          "dice": "1d8",
+          "type": "slashing",
+          "versatile": "1d10"
+        },
+        "properties": [
+          "versatile"
+        ],
+        "range": null,
+        "armor": null,
+        "effects": [],
+        "modifiers": [
+          {
+            "kind": "AttackBonus",
+            "target": null,
+            "value": 1
+          }
+        ]
+      },
       "localizedNames": null
     }
   },
@@ -46326,7 +46529,7 @@
     "body": {
       "id": "<id121>",
       "templateId": "<id70>",
-      "priceCp": 2000,
+      "price": 2000,
       "stock": 2,
       "sortOrder": 0,
       "overrides": {},
@@ -46334,32 +46537,34 @@
         "name": "Espada de prueba",
         "category": "Weapon",
         "subcategory": "Martial Melee",
-        "rarity": "Uncommon",
-        "requiresAttunement": true,
-        "weightLb": 3.0,
-        "damage": {
-          "dice": "1d8",
-          "type": "slashing",
-          "versatile": "1d10"
-        },
-        "properties": [
-          "versatile"
-        ],
-        "range": null,
-        "armor": null,
-        "attackBonus": 1,
-        "damageBonus": 0,
-        "effects": [],
+        "weight": 3.0,
         "description": [
           "Una espada mejor."
         ],
-        "modifiers": [
-          {
-            "kind": "AttackBonus",
-            "target": null,
-            "value": 1
-          }
-        ]
+        "system": {
+          "rarity": "Uncommon",
+          "requiresAttunement": true,
+          "damage": {
+            "dice": "1d8",
+            "type": "slashing",
+            "versatile": "1d10"
+          },
+          "properties": [
+            "versatile"
+          ],
+          "range": null,
+          "armor": null,
+          "attackBonus": 1,
+          "damageBonus": 0,
+          "effects": [],
+          "modifiers": [
+            {
+              "kind": "AttackBonus",
+              "target": null,
+              "value": 1
+            }
+          ]
+        }
       }
     }
   },
@@ -46378,7 +46583,7 @@
         {
           "id": "<id121>",
           "templateId": "<id70>",
-          "priceCp": 2000,
+          "price": 2000,
           "stock": 2,
           "sortOrder": 0,
           "overrides": {},
@@ -46386,38 +46591,40 @@
             "name": "Espada de prueba",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": "Uncommon",
-            "requiresAttunement": true,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 1,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [
               "Una espada mejor."
             ],
-            "modifiers": [
-              {
-                "kind": "AttackBonus",
-                "target": null,
-                "value": 1
-              }
-            ]
+            "system": {
+              "rarity": "Uncommon",
+              "requiresAttunement": true,
+              "damage": {
+                "dice": "1d8",
+                "type": "slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 1,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": [
+                {
+                  "kind": "AttackBonus",
+                  "target": null,
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
           "id": "<id122>",
           "templateId": "<id26>",
-          "priceCp": 1500,
+          "price": 1500,
           "stock": null,
           "sortOrder": 1,
           "overrides": {},
@@ -46425,24 +46632,26 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           }
         }
       ]
@@ -46455,7 +46664,7 @@
     "body": {
       "id": "<id121>",
       "templateId": "<id70>",
-      "priceCp": 1800,
+      "price": 1800,
       "stock": 2,
       "sortOrder": 0,
       "overrides": {},
@@ -46463,32 +46672,34 @@
         "name": "Espada de prueba",
         "category": "Weapon",
         "subcategory": "Martial Melee",
-        "rarity": "Uncommon",
-        "requiresAttunement": true,
-        "weightLb": 3.0,
-        "damage": {
-          "dice": "1d8",
-          "type": "slashing",
-          "versatile": "1d10"
-        },
-        "properties": [
-          "versatile"
-        ],
-        "range": null,
-        "armor": null,
-        "attackBonus": 1,
-        "damageBonus": 0,
-        "effects": [],
+        "weight": 3.0,
         "description": [
           "Una espada mejor."
         ],
-        "modifiers": [
-          {
-            "kind": "AttackBonus",
-            "target": null,
-            "value": 1
-          }
-        ]
+        "system": {
+          "rarity": "Uncommon",
+          "requiresAttunement": true,
+          "damage": {
+            "dice": "1d8",
+            "type": "slashing",
+            "versatile": "1d10"
+          },
+          "properties": [
+            "versatile"
+          ],
+          "range": null,
+          "armor": null,
+          "attackBonus": 1,
+          "damageBonus": 0,
+          "effects": [],
+          "modifiers": [
+            {
+              "kind": "AttackBonus",
+              "target": null,
+              "value": 1
+            }
+          ]
+        }
       }
     }
   },
@@ -46507,7 +46718,7 @@
         {
           "id": "<id121>",
           "templateId": "<id70>",
-          "priceCp": 1800,
+          "price": 1800,
           "stock": 2,
           "sortOrder": 0,
           "overrides": {},
@@ -46515,38 +46726,40 @@
             "name": "Espada de prueba",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": "Uncommon",
-            "requiresAttunement": true,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 1,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [
               "Una espada mejor."
             ],
-            "modifiers": [
-              {
-                "kind": "AttackBonus",
-                "target": null,
-                "value": 1
-              }
-            ]
+            "system": {
+              "rarity": "Uncommon",
+              "requiresAttunement": true,
+              "damage": {
+                "dice": "1d8",
+                "type": "slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 1,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": [
+                {
+                  "kind": "AttackBonus",
+                  "target": null,
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
           "id": "<id122>",
           "templateId": "<id26>",
-          "priceCp": 1500,
+          "price": 1500,
           "stock": null,
           "sortOrder": 1,
           "overrides": {},
@@ -46554,24 +46767,26 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           }
         }
       ]
@@ -46606,7 +46821,6 @@
             "templateName": "Longsword",
             "quantity": 1,
             "equipped": true,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": "Heredada",
@@ -46616,27 +46830,32 @@
               "name": "Longsword",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": null,
-              "requiresAttunement": false,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "Slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [],
-              "modifiers": []
+              "system": {
+                "rarity": null,
+                "requiresAttunement": false,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "Slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "longsword"
+            "templateIndex": "longsword",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id63>",
@@ -46644,7 +46863,6 @@
             "templateName": "Potion of Healing",
             "quantity": 1,
             "equipped": false,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -46654,16 +46872,7 @@
               "name": "Potion of Healing",
               "category": "Consumable",
               "subcategory": "Potion",
-              "rarity": "Varies",
-              "requiresAttunement": false,
-              "weightLb": null,
-              "damage": null,
-              "properties": [],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": null,
               "description": [
                 "Potion, varies",
                 "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -46675,10 +46884,24 @@
                 "| Superior healing | Rare | 8d4 + 8 |",
                 "| Supreme healing | Very rare | 10d4 + 20 |"
               ],
-              "modifiers": []
+              "system": {
+                "rarity": "Varies",
+                "requiresAttunement": false,
+                "damage": null,
+                "properties": [],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "potion-of-healing"
+            "templateIndex": "potion-of-healing",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id123>",
@@ -46686,7 +46909,6 @@
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": false,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -46696,41 +46918,48 @@
               "name": "Espada de prueba",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": "Uncommon",
-              "requiresAttunement": true,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 1,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [
                 "Una espada mejor."
               ],
-              "modifiers": [
-                {
-                  "kind": "AttackBonus",
-                  "target": null,
-                  "value": 1
-                }
-              ]
+              "system": {
+                "rarity": "Uncommon",
+                "requiresAttunement": true,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 1,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": [
+                  {
+                    "kind": "AttackBonus",
+                    "target": null,
+                    "value": 1
+                  }
+                ]
+              }
             },
             "isCustom": false,
-            "templateIndex": null
+            "templateIndex": null,
+            "system": {
+              "attuned": false
+            }
           }
         ],
-        "copperPieces": 3100,
-        "totalWeightLb": 6.0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
+        "money": 3100,
+        "totalWeight": 6.0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 0
+        }
       },
       "transaction": {
         "id": "<id124>",
@@ -46743,7 +46972,7 @@
         "type": "Purchase",
         "itemName": "Espada de prueba",
         "quantity": 1,
-        "totalCp": 1800,
+        "total": 1800,
         "at": "<time>"
       }
     }
@@ -46758,7 +46987,6 @@
       "templateName": "Espada de prueba",
       "quantity": 1,
       "equipped": true,
-      "attuned": true,
       "charges": null,
       "chargesMax": null,
       "notes": null,
@@ -46768,35 +46996,40 @@
         "name": "Espada de prueba",
         "category": "Weapon",
         "subcategory": "Martial Melee",
-        "rarity": "Uncommon",
-        "requiresAttunement": true,
-        "weightLb": 3.0,
-        "damage": {
-          "dice": "1d8",
-          "type": "slashing",
-          "versatile": "1d10"
-        },
-        "properties": [
-          "versatile"
-        ],
-        "range": null,
-        "armor": null,
-        "attackBonus": 1,
-        "damageBonus": 0,
-        "effects": [],
+        "weight": 3.0,
         "description": [
           "Una espada mejor."
         ],
-        "modifiers": [
-          {
-            "kind": "AttackBonus",
-            "target": null,
-            "value": 1
-          }
-        ]
+        "system": {
+          "rarity": "Uncommon",
+          "requiresAttunement": true,
+          "damage": {
+            "dice": "1d8",
+            "type": "slashing",
+            "versatile": "1d10"
+          },
+          "properties": [
+            "versatile"
+          ],
+          "range": null,
+          "armor": null,
+          "attackBonus": 1,
+          "damageBonus": 0,
+          "effects": [],
+          "modifiers": [
+            {
+              "kind": "AttackBonus",
+              "target": null,
+              "value": 1
+            }
+          ]
+        }
       },
       "isCustom": false,
-      "templateIndex": null
+      "templateIndex": null,
+      "system": {
+        "attuned": true
+      }
     }
   },
   {
@@ -46810,15 +47043,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 3100,
+      "money": 3100,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -46880,6 +47111,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -47897,7 +48130,6 @@
             "templateName": "Longsword",
             "quantity": 1,
             "equipped": true,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": "Heredada",
@@ -47907,27 +48139,32 @@
               "name": "Longsword",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": null,
-              "requiresAttunement": false,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "Slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [],
-              "modifiers": []
+              "system": {
+                "rarity": null,
+                "requiresAttunement": false,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "Slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "longsword"
+            "templateIndex": "longsword",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id63>",
@@ -47935,7 +48172,6 @@
             "templateName": "Potion of Healing",
             "quantity": 1,
             "equipped": false,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -47945,16 +48181,7 @@
               "name": "Potion of Healing",
               "category": "Consumable",
               "subcategory": "Potion",
-              "rarity": "Varies",
-              "requiresAttunement": false,
-              "weightLb": null,
-              "damage": null,
-              "properties": [],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": null,
               "description": [
                 "Potion, varies",
                 "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -47966,10 +48193,24 @@
                 "| Superior healing | Rare | 8d4 + 8 |",
                 "| Supreme healing | Very rare | 10d4 + 20 |"
               ],
-              "modifiers": []
+              "system": {
+                "rarity": "Varies",
+                "requiresAttunement": false,
+                "damage": null,
+                "properties": [],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "potion-of-healing"
+            "templateIndex": "potion-of-healing",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id123>",
@@ -47977,7 +48218,6 @@
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
-            "attuned": true,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -47987,41 +48227,48 @@
               "name": "Espada de prueba",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": "Uncommon",
-              "requiresAttunement": true,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 1,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [
                 "Una espada mejor."
               ],
-              "modifiers": [
-                {
-                  "kind": "AttackBonus",
-                  "target": null,
-                  "value": 1
-                }
-              ]
+              "system": {
+                "rarity": "Uncommon",
+                "requiresAttunement": true,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 1,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": [
+                  {
+                    "kind": "AttackBonus",
+                    "target": null,
+                    "value": 1
+                  }
+                ]
+              }
             },
             "isCustom": false,
-            "templateIndex": null
+            "templateIndex": null,
+            "system": {
+              "attuned": true
+            }
           }
         ],
-        "copperPieces": 3100,
-        "totalWeightLb": 6.0,
-        "carryCapacityLb": 120,
-        "attunedCount": 1
+        "money": 3100,
+        "totalWeight": 6.0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 1
+        }
       },
       "combat": {
         "attacks": [
@@ -48836,7 +49083,7 @@
           "type": "Purchase",
           "itemName": "Espada de prueba",
           "quantity": 1,
-          "totalCp": 1800,
+          "total": 1800,
           "at": "<time>"
         }
       ],
@@ -48873,7 +49120,7 @@
     "request": "GET /api/v1/campaigns/<campaign>/stash",
     "status": 200,
     "body": {
-      "copperPieces": 0,
+      "money": 0,
       "playersCanTakeFromStash": true,
       "items": []
     }
@@ -48889,24 +49136,26 @@
         "name": "Longsword",
         "category": "Weapon",
         "subcategory": "Martial Melee",
-        "rarity": null,
-        "requiresAttunement": false,
-        "weightLb": 3.0,
-        "damage": {
-          "dice": "1d8",
-          "type": "Slashing",
-          "versatile": "1d10"
-        },
-        "properties": [
-          "versatile"
-        ],
-        "range": null,
-        "armor": null,
-        "attackBonus": 0,
-        "damageBonus": 0,
-        "effects": [],
+        "weight": 3.0,
         "description": [],
-        "modifiers": []
+        "system": {
+          "rarity": null,
+          "requiresAttunement": false,
+          "damage": {
+            "dice": "1d8",
+            "type": "Slashing",
+            "versatile": "1d10"
+          },
+          "properties": [
+            "versatile"
+          ],
+          "range": null,
+          "armor": null,
+          "attackBonus": 0,
+          "damageBonus": 0,
+          "effects": [],
+          "modifiers": []
+        }
       },
       "quantity": 2,
       "charges": null,
@@ -48927,24 +49176,26 @@
         "name": "Longsword",
         "category": "Weapon",
         "subcategory": "Martial Melee",
-        "rarity": null,
-        "requiresAttunement": false,
-        "weightLb": 3.0,
-        "damage": {
-          "dice": "1d8",
-          "type": "Slashing",
-          "versatile": "1d10"
-        },
-        "properties": [
-          "versatile"
-        ],
-        "range": null,
-        "armor": null,
-        "attackBonus": 0,
-        "damageBonus": 0,
-        "effects": [],
+        "weight": 3.0,
         "description": [],
-        "modifiers": []
+        "system": {
+          "rarity": null,
+          "requiresAttunement": false,
+          "damage": {
+            "dice": "1d8",
+            "type": "Slashing",
+            "versatile": "1d10"
+          },
+          "properties": [
+            "versatile"
+          ],
+          "range": null,
+          "armor": null,
+          "attackBonus": 0,
+          "damageBonus": 0,
+          "effects": [],
+          "modifiers": []
+        }
       },
       "quantity": 3,
       "charges": null,
@@ -48959,7 +49210,7 @@
     "request": "POST /api/v1/campaigns/<campaign>/stash/items/<id125>/take",
     "status": 200,
     "body": {
-      "copperPieces": 0,
+      "money": 0,
       "playersCanTakeFromStash": true,
       "items": [
         {
@@ -48969,24 +49220,26 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "quantity": 2,
           "charges": null,
@@ -49010,7 +49263,6 @@
           "templateName": "Longsword",
           "quantity": 1,
           "equipped": true,
-          "attuned": false,
           "charges": null,
           "chargesMax": null,
           "notes": "Heredada",
@@ -49020,27 +49272,32 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "isCustom": false,
-          "templateIndex": "longsword"
+          "templateIndex": "longsword",
+          "system": {
+            "attuned": false
+          }
         },
         {
           "id": "<id63>",
@@ -49048,7 +49305,6 @@
           "templateName": "Potion of Healing",
           "quantity": 1,
           "equipped": false,
-          "attuned": false,
           "charges": null,
           "chargesMax": null,
           "notes": null,
@@ -49058,16 +49314,7 @@
             "name": "Potion of Healing",
             "category": "Consumable",
             "subcategory": "Potion",
-            "rarity": "Varies",
-            "requiresAttunement": false,
-            "weightLb": null,
-            "damage": null,
-            "properties": [],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": null,
             "description": [
               "Potion, varies",
               "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -49079,10 +49326,24 @@
               "| Superior healing | Rare | 8d4 + 8 |",
               "| Supreme healing | Very rare | 10d4 + 20 |"
             ],
-            "modifiers": []
+            "system": {
+              "rarity": "Varies",
+              "requiresAttunement": false,
+              "damage": null,
+              "properties": [],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "isCustom": false,
-          "templateIndex": "potion-of-healing"
+          "templateIndex": "potion-of-healing",
+          "system": {
+            "attuned": false
+          }
         },
         {
           "id": "<id123>",
@@ -49090,7 +49351,6 @@
           "templateName": "Espada de prueba",
           "quantity": 1,
           "equipped": true,
-          "attuned": true,
           "charges": null,
           "chargesMax": null,
           "notes": null,
@@ -49100,35 +49360,40 @@
             "name": "Espada de prueba",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": "Uncommon",
-            "requiresAttunement": true,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 1,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [
               "Una espada mejor."
             ],
-            "modifiers": [
-              {
-                "kind": "AttackBonus",
-                "target": null,
-                "value": 1
-              }
-            ]
+            "system": {
+              "rarity": "Uncommon",
+              "requiresAttunement": true,
+              "damage": {
+                "dice": "1d8",
+                "type": "slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 1,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": [
+                {
+                  "kind": "AttackBonus",
+                  "target": null,
+                  "value": 1
+                }
+              ]
+            }
           },
           "isCustom": false,
-          "templateIndex": null
+          "templateIndex": null,
+          "system": {
+            "attuned": true
+          }
         },
         {
           "id": "<id126>",
@@ -49136,7 +49401,6 @@
           "templateName": "Longsword",
           "quantity": 1,
           "equipped": false,
-          "attuned": false,
           "charges": null,
           "chargesMax": null,
           "notes": null,
@@ -49146,33 +49410,40 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "isCustom": false,
-          "templateIndex": "longsword"
+          "templateIndex": "longsword",
+          "system": {
+            "attuned": false
+          }
         }
       ],
-      "copperPieces": 3100,
-      "totalWeightLb": 9.0,
-      "carryCapacityLb": 120,
-      "attunedCount": 1
+      "money": 3100,
+      "totalWeight": 9.0,
+      "system": {
+        "carryCapacity": 120,
+        "attunedCount": 1
+      }
     }
   },
   {
@@ -49180,7 +49451,7 @@
     "request": "POST /api/v1/campaigns/<campaign>/stash/items/return",
     "status": 200,
     "body": {
-      "copperPieces": 0,
+      "money": 0,
       "playersCanTakeFromStash": true,
       "items": [
         {
@@ -49190,24 +49461,26 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "quantity": 2,
           "charges": null,
@@ -49223,24 +49496,26 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "quantity": 1,
           "charges": null,
@@ -49257,7 +49532,7 @@
     "request": "POST /api/v1/campaigns/<campaign>/stash/gold",
     "status": 200,
     "body": {
-      "copperPieces": 1000,
+      "money": 1000,
       "playersCanTakeFromStash": true,
       "items": [
         {
@@ -49267,24 +49542,26 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "quantity": 2,
           "charges": null,
@@ -49300,24 +49577,26 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "quantity": 1,
           "charges": null,
@@ -49334,7 +49613,7 @@
     "request": "POST /api/v1/campaigns/<campaign>/stash/gold/split",
     "status": 200,
     "body": {
-      "copperPieces": 0,
+      "money": 0,
       "playersCanTakeFromStash": true,
       "items": [
         {
@@ -49344,24 +49623,26 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "quantity": 2,
           "charges": null,
@@ -49377,24 +49658,26 @@
             "name": "Longsword",
             "category": "Weapon",
             "subcategory": "Martial Melee",
-            "rarity": null,
-            "requiresAttunement": false,
-            "weightLb": 3.0,
-            "damage": {
-              "dice": "1d8",
-              "type": "Slashing",
-              "versatile": "1d10"
-            },
-            "properties": [
-              "versatile"
-            ],
-            "range": null,
-            "armor": null,
-            "attackBonus": 0,
-            "damageBonus": 0,
-            "effects": [],
+            "weight": 3.0,
             "description": [],
-            "modifiers": []
+            "system": {
+              "rarity": null,
+              "requiresAttunement": false,
+              "damage": {
+                "dice": "1d8",
+                "type": "Slashing",
+                "versatile": "1d10"
+              },
+              "properties": [
+                "versatile"
+              ],
+              "range": null,
+              "armor": null,
+              "attackBonus": 0,
+              "damageBonus": 0,
+              "effects": [],
+              "modifiers": []
+            }
           },
           "quantity": 1,
           "charges": null,
@@ -49486,15 +49769,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 4100,
+      "money": 4100,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -49556,6 +49837,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -50573,7 +50856,6 @@
             "templateName": "Longsword",
             "quantity": 1,
             "equipped": true,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": "Heredada",
@@ -50583,27 +50865,32 @@
               "name": "Longsword",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": null,
-              "requiresAttunement": false,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "Slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [],
-              "modifiers": []
+              "system": {
+                "rarity": null,
+                "requiresAttunement": false,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "Slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "longsword"
+            "templateIndex": "longsword",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id63>",
@@ -50611,7 +50898,6 @@
             "templateName": "Potion of Healing",
             "quantity": 1,
             "equipped": false,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -50621,16 +50907,7 @@
               "name": "Potion of Healing",
               "category": "Consumable",
               "subcategory": "Potion",
-              "rarity": "Varies",
-              "requiresAttunement": false,
-              "weightLb": null,
-              "damage": null,
-              "properties": [],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": null,
               "description": [
                 "Potion, varies",
                 "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -50642,10 +50919,24 @@
                 "| Superior healing | Rare | 8d4 + 8 |",
                 "| Supreme healing | Very rare | 10d4 + 20 |"
               ],
-              "modifiers": []
+              "system": {
+                "rarity": "Varies",
+                "requiresAttunement": false,
+                "damage": null,
+                "properties": [],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "potion-of-healing"
+            "templateIndex": "potion-of-healing",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id123>",
@@ -50653,7 +50944,6 @@
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
-            "attuned": true,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -50663,41 +50953,48 @@
               "name": "Espada de prueba",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": "Uncommon",
-              "requiresAttunement": true,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 1,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [
                 "Una espada mejor."
               ],
-              "modifiers": [
-                {
-                  "kind": "AttackBonus",
-                  "target": null,
-                  "value": 1
-                }
-              ]
+              "system": {
+                "rarity": "Uncommon",
+                "requiresAttunement": true,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 1,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": [
+                  {
+                    "kind": "AttackBonus",
+                    "target": null,
+                    "value": 1
+                  }
+                ]
+              }
             },
             "isCustom": false,
-            "templateIndex": null
+            "templateIndex": null,
+            "system": {
+              "attuned": true
+            }
           }
         ],
-        "copperPieces": 4100,
-        "totalWeightLb": 6.0,
-        "carryCapacityLb": 120,
-        "attunedCount": 1
+        "money": 4100,
+        "totalWeight": 6.0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 1
+        }
       },
       "combat": {
         "attacks": [
@@ -51490,15 +51787,13 @@
       "ownerDisplayName": null,
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 4100,
+      "money": 4100,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -51560,6 +51855,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -52577,7 +52874,6 @@
             "templateName": "Longsword",
             "quantity": 1,
             "equipped": true,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": "Heredada",
@@ -52587,27 +52883,32 @@
               "name": "Longsword",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": null,
-              "requiresAttunement": false,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "Slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [],
-              "modifiers": []
+              "system": {
+                "rarity": null,
+                "requiresAttunement": false,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "Slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "longsword"
+            "templateIndex": "longsword",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id63>",
@@ -52615,7 +52916,6 @@
             "templateName": "Potion of Healing",
             "quantity": 1,
             "equipped": false,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -52625,16 +52925,7 @@
               "name": "Potion of Healing",
               "category": "Consumable",
               "subcategory": "Potion",
-              "rarity": "Varies",
-              "requiresAttunement": false,
-              "weightLb": null,
-              "damage": null,
-              "properties": [],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": null,
               "description": [
                 "Potion, varies",
                 "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -52646,10 +52937,24 @@
                 "| Superior healing | Rare | 8d4 + 8 |",
                 "| Supreme healing | Very rare | 10d4 + 20 |"
               ],
-              "modifiers": []
+              "system": {
+                "rarity": "Varies",
+                "requiresAttunement": false,
+                "damage": null,
+                "properties": [],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "potion-of-healing"
+            "templateIndex": "potion-of-healing",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id123>",
@@ -52657,7 +52962,6 @@
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
-            "attuned": true,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -52667,41 +52971,48 @@
               "name": "Espada de prueba",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": "Uncommon",
-              "requiresAttunement": true,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 1,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [
                 "Una espada mejor."
               ],
-              "modifiers": [
-                {
-                  "kind": "AttackBonus",
-                  "target": null,
-                  "value": 1
-                }
-              ]
+              "system": {
+                "rarity": "Uncommon",
+                "requiresAttunement": true,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 1,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": [
+                  {
+                    "kind": "AttackBonus",
+                    "target": null,
+                    "value": 1
+                  }
+                ]
+              }
             },
             "isCustom": false,
-            "templateIndex": null
+            "templateIndex": null,
+            "system": {
+              "attuned": true
+            }
           }
         ],
-        "copperPieces": 4100,
-        "totalWeightLb": 6.0,
-        "carryCapacityLb": 120,
-        "attunedCount": 1
+        "money": 4100,
+        "totalWeight": 6.0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 1
+        }
       },
       "combat": {
         "attacks": [
@@ -53494,15 +53805,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 4100,
+      "money": 4100,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -53564,6 +53873,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -54581,7 +54892,6 @@
             "templateName": "Longsword",
             "quantity": 1,
             "equipped": true,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": "Heredada",
@@ -54591,27 +54901,32 @@
               "name": "Longsword",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": null,
-              "requiresAttunement": false,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "Slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [],
-              "modifiers": []
+              "system": {
+                "rarity": null,
+                "requiresAttunement": false,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "Slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "longsword"
+            "templateIndex": "longsword",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id63>",
@@ -54619,7 +54934,6 @@
             "templateName": "Potion of Healing",
             "quantity": 1,
             "equipped": false,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -54629,16 +54943,7 @@
               "name": "Potion of Healing",
               "category": "Consumable",
               "subcategory": "Potion",
-              "rarity": "Varies",
-              "requiresAttunement": false,
-              "weightLb": null,
-              "damage": null,
-              "properties": [],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": null,
               "description": [
                 "Potion, varies",
                 "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -54650,10 +54955,24 @@
                 "| Superior healing | Rare | 8d4 + 8 |",
                 "| Supreme healing | Very rare | 10d4 + 20 |"
               ],
-              "modifiers": []
+              "system": {
+                "rarity": "Varies",
+                "requiresAttunement": false,
+                "damage": null,
+                "properties": [],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "potion-of-healing"
+            "templateIndex": "potion-of-healing",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id123>",
@@ -54661,7 +54980,6 @@
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
-            "attuned": true,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -54671,41 +54989,48 @@
               "name": "Espada de prueba",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": "Uncommon",
-              "requiresAttunement": true,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 1,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [
                 "Una espada mejor."
               ],
-              "modifiers": [
-                {
-                  "kind": "AttackBonus",
-                  "target": null,
-                  "value": 1
-                }
-              ]
+              "system": {
+                "rarity": "Uncommon",
+                "requiresAttunement": true,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 1,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": [
+                  {
+                    "kind": "AttackBonus",
+                    "target": null,
+                    "value": 1
+                  }
+                ]
+              }
             },
             "isCustom": false,
-            "templateIndex": null
+            "templateIndex": null,
+            "system": {
+              "attuned": true
+            }
           }
         ],
-        "copperPieces": 4100,
-        "totalWeightLb": 6.0,
-        "carryCapacityLb": 120,
-        "attunedCount": 1
+        "money": 4100,
+        "totalWeight": 6.0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 1
+        }
       },
       "combat": {
         "attacks": [
@@ -55526,15 +55851,13 @@
       "ownerDisplayName": "Player User",
       "name": "Regresión II",
       "status": "Active",
-      "copperPieces": 4100,
+      "money": 4100,
       "notes": "Notas del DM",
       "backstory": "Historia",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -55596,6 +55919,8 @@
       "inspiration": true,
       "inspirationPoints": 1,
       "inspirationMax": 1,
+      "heightInches": 52,
+      "weightPounds": 150,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -56613,7 +56938,6 @@
             "templateName": "Longsword",
             "quantity": 1,
             "equipped": true,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": "Heredada",
@@ -56623,27 +56947,32 @@
               "name": "Longsword",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": null,
-              "requiresAttunement": false,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "Slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [],
-              "modifiers": []
+              "system": {
+                "rarity": null,
+                "requiresAttunement": false,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "Slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "longsword"
+            "templateIndex": "longsword",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id63>",
@@ -56651,7 +56980,6 @@
             "templateName": "Potion of Healing",
             "quantity": 1,
             "equipped": false,
-            "attuned": false,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -56661,16 +56989,7 @@
               "name": "Potion of Healing",
               "category": "Consumable",
               "subcategory": "Potion",
-              "rarity": "Varies",
-              "requiresAttunement": false,
-              "weightLb": null,
-              "damage": null,
-              "properties": [],
-              "range": null,
-              "armor": null,
-              "attackBonus": 0,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": null,
               "description": [
                 "Potion, varies",
                 "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
@@ -56682,10 +57001,24 @@
                 "| Superior healing | Rare | 8d4 + 8 |",
                 "| Supreme healing | Very rare | 10d4 + 20 |"
               ],
-              "modifiers": []
+              "system": {
+                "rarity": "Varies",
+                "requiresAttunement": false,
+                "damage": null,
+                "properties": [],
+                "range": null,
+                "armor": null,
+                "attackBonus": 0,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": []
+              }
             },
             "isCustom": false,
-            "templateIndex": "potion-of-healing"
+            "templateIndex": "potion-of-healing",
+            "system": {
+              "attuned": false
+            }
           },
           {
             "id": "<id123>",
@@ -56693,7 +57026,6 @@
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
-            "attuned": true,
             "charges": null,
             "chargesMax": null,
             "notes": null,
@@ -56703,41 +57035,48 @@
               "name": "Espada de prueba",
               "category": "Weapon",
               "subcategory": "Martial Melee",
-              "rarity": "Uncommon",
-              "requiresAttunement": true,
-              "weightLb": 3.0,
-              "damage": {
-                "dice": "1d8",
-                "type": "slashing",
-                "versatile": "1d10"
-              },
-              "properties": [
-                "versatile"
-              ],
-              "range": null,
-              "armor": null,
-              "attackBonus": 1,
-              "damageBonus": 0,
-              "effects": [],
+              "weight": 3.0,
               "description": [
                 "Una espada mejor."
               ],
-              "modifiers": [
-                {
-                  "kind": "AttackBonus",
-                  "target": null,
-                  "value": 1
-                }
-              ]
+              "system": {
+                "rarity": "Uncommon",
+                "requiresAttunement": true,
+                "damage": {
+                  "dice": "1d8",
+                  "type": "slashing",
+                  "versatile": "1d10"
+                },
+                "properties": [
+                  "versatile"
+                ],
+                "range": null,
+                "armor": null,
+                "attackBonus": 1,
+                "damageBonus": 0,
+                "effects": [],
+                "modifiers": [
+                  {
+                    "kind": "AttackBonus",
+                    "target": null,
+                    "value": 1
+                  }
+                ]
+              }
             },
             "isCustom": false,
-            "templateIndex": null
+            "templateIndex": null,
+            "system": {
+              "attuned": true
+            }
           }
         ],
-        "copperPieces": 4100,
-        "totalWeightLb": 6.0,
-        "carryCapacityLb": 120,
-        "attunedCount": 1
+        "money": 4100,
+        "totalWeight": 6.0,
+        "system": {
+          "carryCapacity": 120,
+          "attunedCount": 1
+        }
       },
       "combat": {
         "attacks": [
@@ -57530,15 +57869,13 @@
       "ownerDisplayName": null,
       "name": "PNJ",
       "status": "Draft",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "",
       "backstory": "",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": null,
-      "weightPounds": null,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -57572,6 +57909,8 @@
       "inspiration": false,
       "inspirationPoints": 0,
       "inspirationMax": 1,
+      "heightInches": null,
+      "weightPounds": null,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -58244,10 +58583,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 150,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 150,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -58330,15 +58671,13 @@
       "ownerDisplayName": null,
       "name": "PNJ",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "",
       "backstory": "",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": null,
-      "weightPounds": null,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -58372,6 +58711,8 @@
       "inspiration": false,
       "inspirationPoints": 0,
       "inspirationMax": 1,
+      "heightInches": null,
+      "weightPounds": null,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -59058,10 +59399,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 150,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 150,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [
@@ -59144,15 +59487,13 @@
       "ownerDisplayName": null,
       "name": "PNJ",
       "status": "Active",
-      "copperPieces": 0,
+      "money": 0,
       "notes": "",
       "backstory": "",
       "personalityTraits": "",
       "ideals": "",
       "bonds": "",
       "flaws": "",
-      "heightInches": null,
-      "weightPounds": null,
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -59186,6 +59527,8 @@
       "inspiration": false,
       "inspirationPoints": 0,
       "inspirationMax": 1,
+      "heightInches": null,
+      "weightPounds": null,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -59872,10 +60215,12 @@
       },
       "inventory": {
         "items": [],
-        "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 150,
-        "attunedCount": 0
+        "money": 0,
+        "totalWeight": 0,
+        "system": {
+          "carryCapacity": 150,
+          "attunedCount": 0
+        }
       },
       "combat": {
         "attacks": [

@@ -18,7 +18,7 @@ public partial class ItemModifierEndpointsTests(CatalogApiFactory factory)
     {
         name = "Guantes ágiles",
         category = "MagicItem",
-        modifiers = new[] { new { kind = "AbilityBonus", target = "dex", value = 3 } },
+        system = new { modifiers = new[] { new { kind = "AbilityBonus", target = "dex", value = 3 } } },
     };
 
     [Fact]
@@ -70,8 +70,7 @@ public partial class ItemModifierEndpointsTests(CatalogApiFactory factory)
         {
             name = "Cinturón de fuerza",
             category = "MagicItem",
-            requiresAttunement = true,
-            modifiers = new[] { new { kind = "AbilitySet", target = "str", value = 21 } },
+            system = new { requiresAttunement = true, modifiers = new[] { new { kind = "AbilitySet", target = "str", value = 21 } } },
         });
         var belt = await s.Player.AddItemAsync(character.Id, new { templateId = template.Id, quantity = 1 });
 
@@ -93,7 +92,7 @@ public partial class ItemModifierEndpointsTests(CatalogApiFactory factory)
         {
             name = "Amuleto vital",
             category = "MagicItem",
-            modifiers = new[] { new { kind = "HitPointsMaxBonus", target = (string?)null, value = 10 } },
+            system = new { modifiers = new[] { new { kind = "HitPointsMaxBonus", target = (string?)null, value = 10 } } },
         });
         var amulet = await s.Player.AddItemAsync(character.Id, new { templateId = template.Id, quantity = 1 });
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, amulet.Id, new { equipped = true })).StatusCode);

@@ -37,7 +37,7 @@ public partial class ShopEndpointsTests(CatalogApiFactory factory)
         Assert.False(shop.IsOpen);
         Assert.Equal(Shop.DefaultBuybackPercent, shop.BuybackPercent);
         Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/shops", new { name = "Mía" })).StatusCode);
-        Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.ShopUrl(shop.Id)}/items", new { overrides = new { name = "x" }, priceCp = 1 })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.ShopUrl(shop.Id)}/items", new { overrides = new { name = "x" }, price = 1 })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/shops", new { name = "x", buybackPercent = 150 })).StatusCode);
     }
 
@@ -46,13 +46,13 @@ public partial class ShopEndpointsTests(CatalogApiFactory factory)
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var sword = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Longsword"), priceCp = 1500, stock = 2 });
-        var custom = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Mapa del tesoro", category = "Other" }, priceCp = 300 });
+        var sword = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Longsword"), price = 1500, stock = 2 });
+        var custom = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Mapa del tesoro", category = "Other" }, price = 300 });
 
         Assert.Equal(("Longsword", 2), (sword.Effective.Name, sword.Stock));
         Assert.Null(custom.Stock);
 
-        var patch = await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.ShopUrl(shop.Id)}/items/{sword.Id}", new { priceCp = 1400, stock = (int?)null, overrides = new { name = "Espada larga" } });
+        var patch = await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.ShopUrl(shop.Id)}/items/{sword.Id}", new { price = 1400, stock = (int?)null, overrides = new { name = "Espada larga" } });
         Assert.Equal(HttpStatusCode.OK, patch.StatusCode);
         var updated = (await patch.Content.ReadFromJsonAsync<ShopItemDto>())!;
         Assert.Equal((1400, (int?)null, "Espada larga"), (updated.PriceCp, updated.Stock, updated.Effective.Name));
@@ -79,7 +79,7 @@ public partial class ShopEndpointsTests(CatalogApiFactory factory)
             items = new object[]
             {
                 new { templateId = longsword },
-                new { templateId = shield, priceCp = 900, stock = 3 },
+                new { templateId = shield, price = 900, stock = 3 },
                 new { templateId = homebrew.Id },
             },
         });
@@ -104,7 +104,7 @@ public partial class ShopEndpointsTests(CatalogApiFactory factory)
 
         var unknown = await s.Dm.Client.PostAsJsonAsync(url, new { items = new[] { new { templateId = longsword }, new { templateId = foreign.Id } } });
         var empty = await s.Dm.Client.PostAsJsonAsync(url, new { items = Array.Empty<object>() });
-        var badPrice = await s.Dm.Client.PostAsJsonAsync(url, new { items = new[] { new { templateId = longsword, priceCp = -1 } } });
+        var badPrice = await s.Dm.Client.PostAsJsonAsync(url, new { items = new[] { new { templateId = longsword, price = -1 } } });
         var asPlayer = await s.Player.Client.PostAsJsonAsync(url, new { items = new[] { new { templateId = longsword } } });
 
         Assert.Equal(HttpStatusCode.BadRequest, unknown.StatusCode);

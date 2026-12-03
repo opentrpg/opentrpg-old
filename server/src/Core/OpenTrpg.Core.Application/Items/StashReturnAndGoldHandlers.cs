@@ -77,15 +77,15 @@ public sealed class StashGoldHandler(
         var campaign = await campaigns.GetWithMembersAsync(campaignId, cancellationToken) ?? throw CampaignErrors.CampaignNotFound();
         var now = clock.UtcNow;
 
-        campaign.AdjustStashGold(request.DeltaCp, now);
+        campaign.AdjustStashGold(request.Delta, now);
         support.Record(
             campaignId,
             null,
             currentUserId,
             TransactionType.StashGoldAdd,
-            request.DeltaCp > 0 ? StashSupport.GoldAddedName : StashSupport.GoldWithdrawnName,
+            request.Delta > 0 ? StashSupport.GoldAddedName : StashSupport.GoldWithdrawnName,
             1,
-            Math.Abs((long)request.DeltaCp),
+            Math.Abs((long)request.Delta),
             now);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);

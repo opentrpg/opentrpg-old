@@ -68,7 +68,7 @@ public sealed class AddShopItemHandler(ShopLoader loader, IUnitOfWork unitOfWork
     {
         var shop = await loader.LoadForDmAsync(shopId, currentUserId, cancellationToken);
         var template = await loader.VisibleTemplateAsync(shop.CampaignId, request.TemplateId, cancellationToken);
-        var item = shop.AddItem(template?.Id, request.Overrides?.ToDomain() ?? ItemOverrides.None(), request.PriceCp, request.Stock, clock.UtcNow);
+        var item = shop.AddItem(template?.Id, request.Overrides?.ToDomain() ?? ItemOverrides.None(), request.Price, request.Stock, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return ShopItemDto.From(item, template);
     }
@@ -91,7 +91,7 @@ public sealed class AddShopItemsBulkHandler(ShopLoader loader, IItemTemplateRepo
         foreach (var entry in request.Items)
         {
             var template = loaded[entry.TemplateId];
-            shop.AddItem(template.Id, ItemOverrides.None(), entry.PriceCp ?? template.Cost ?? 0, entry.Stock, now);
+            shop.AddItem(template.Id, ItemOverrides.None(), entry.Price ?? template.Cost ?? 0, entry.Stock, now);
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -105,7 +105,7 @@ public sealed class UpdateShopItemHandler(ShopLoader loader, IUnitOfWork unitOfW
     {
         var shop = await loader.LoadForDmAsync(shopId, currentUserId, cancellationToken);
         var item = shop.FindItem(shopItemId);
-        item.Update(request.PriceCp, request.Stock.IsSet, request.Stock.Value, request.Overrides?.ToDomain(), request.SortOrder);
+        item.Update(request.Price, request.Stock.IsSet, request.Stock.Value, request.Overrides?.ToDomain(), request.SortOrder);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return await loader.ToDtoAsync(item, cancellationToken);
     }

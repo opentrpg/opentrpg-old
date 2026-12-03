@@ -25,15 +25,15 @@ public partial class ItemModifierEndpointsTests
         {
             templateId = template.Id,
             quantity = 1,
-            overrides = new { modifiers = Array.Empty<object>() },
+            overrides = new { system = new { modifiers = Array.Empty<object>() } },
         });
 
         Assert.Null(kept.Overrides.Modifiers);
         Assert.Single(kept.Effective.Modifiers);
         Assert.Equal(HttpStatusCode.Created, removed.StatusCode);
         using var json = JsonDocument.Parse(await removed.Content.ReadAsStringAsync());
-        Assert.Equal(0, json.RootElement.GetProperty("overrides").GetProperty("modifiers").GetArrayLength());
-        Assert.Equal(0, json.RootElement.GetProperty("effective").GetProperty("modifiers").GetArrayLength());
+        Assert.Equal(0, json.RootElement.GetProperty("overrides").GetProperty("system").GetProperty("modifiers").GetArrayLength());
+        Assert.Equal(0, json.RootElement.GetProperty("effective").GetProperty("system").GetProperty("modifiers").GetArrayLength());
         Assert.True(json.RootElement.GetProperty("isCustom").GetBoolean());
         var inventory = await s.Player.GetInventoryAsync(character.Id);
         Assert.Equal(2, inventory.Items.Count);
@@ -47,14 +47,14 @@ public partial class ItemModifierEndpointsTests
         var item = await s.Dm.CreateHomebrewAsync(s.CampaignId, AgileGloves);
         var url = $"{ItemTestHelpers.ItemsUrl(s.CampaignId)}/{item.Id}";
 
-        var replaced = await s.Dm.Client.PatchAsJsonAsync(url, new { modifiers = new[] { new { kind = "SpeedBonus", value = 10 } } });
+        var replaced = await s.Dm.Client.PatchAsJsonAsync(url, new { system = new { modifiers = new[] { new { kind = "SpeedBonus", value = 10 } } } });
         Assert.Equal(HttpStatusCode.OK, replaced.StatusCode);
         Assert.Equal("SpeedBonus", Assert.Single((await replaced.Content.ReadFromJsonAsync<ItemDetailDto>())!.Modifiers).Kind);
 
         var name = await s.Dm.Client.PatchAsJsonAsync(url, new { name = "Botas" });
         Assert.Single((await name.Content.ReadFromJsonAsync<ItemDetailDto>())!.Modifiers);
 
-        var cleared = await s.Dm.Client.PatchAsJsonAsync(url, new { modifiers = (object?)null });
+        var cleared = await s.Dm.Client.PatchAsJsonAsync(url, new { system = new { modifiers = (object?)null } });
         Assert.Empty((await cleared.Content.ReadFromJsonAsync<ItemDetailDto>())!.Modifiers);
     }
 
@@ -69,7 +69,7 @@ public partial class ItemModifierEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
-        var body = $"{{\"name\":\"Objeto\",\"category\":\"MagicItem\",\"modifiers\":[{modifier}]}}";
+        var body = $"{{\"name\":\"Objeto\",\"category\":\"MagicItem\",\"system\":{{\"modifiers\":[{modifier}]}}}}";
 
         var homebrew = await s.Dm.Client.PostAsync(ItemTestHelpers.ItemsUrl(s.CampaignId), new StringContent(body, System.Text.Encoding.UTF8, "application/json"));
         var custom = await s.Player.Client.PostAsync(
@@ -86,7 +86,7 @@ public partial class ItemModifierEndpointsTests
         var s = await factory.CreateCampaignScenarioAsync();
         var modifiers = Enumerable.Repeat(new { kind = "SpeedBonus", value = 5 }, 11).ToArray();
 
-        var response = await s.Dm.Client.PostAsJsonAsync(ItemTestHelpers.ItemsUrl(s.CampaignId), new { name = "Botas", category = "MagicItem", modifiers });
+        var response = await s.Dm.Client.PostAsJsonAsync(ItemTestHelpers.ItemsUrl(s.CampaignId), new { name = "Botas", category = "MagicItem", system = new { modifiers } });
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }

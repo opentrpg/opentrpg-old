@@ -789,9 +789,9 @@ deduced from them if missing (`Weapon`, `Armor` or `Shield`, `Tool`, `Consumable
 | `firearm` | `{ "reload": 1-100?, "misfire": 1-20?, "era": "renaissance"? }`: a firearm with its reload (shots between reloads), its misfire (d20 result equal or lower with which it jams; without `misfire`, the weapon does not jam) and its era (text ≤ 100, lowercase). They are informational: the app shows them in the weapon detail and does not roll them. It needs `weapon` and adds the `firearm` property. |
 
 `weapon` and the loose weapon fields (`damageDice`, `properties`...) cannot be combined, nor can
-`armor` with the loose armor fields, nor `weapon` with `armor`. What has no column of its own
-(`special`, `tool`, `ammunition`, `firearm`) reaches the app in `systemData` of the item detail
-(`GET /api/v1/systems/dnd5e/catalog/items/{id}`):
+`armor` with the loose armor fields, nor `weapon` with `armor`. Every D&D field of an item reaches the app in
+`system` of the item detail (`GET /api/v1/systems/dnd5e/catalog/items/{id}`), next to the generic `name`,
+`category`, `cost` (copper pieces) and `weight` (pounds); `special`, `tool`, `ammunition` and `firearm` too:
 `{ "special": "...", "firearm": { "reload": 1, "misfire": 2 } }`.
 
 **Weapon and armor proficiencies.** In addition to `simple-weapons`, `martial-weapons`, the armors
@@ -815,7 +815,7 @@ sheet proficiencies:
 The firearm type is the `weapon.category` itself (an `exotic` blunderbuss with `firearm` requires
 `exotic-firearms`).
 
-**Weapon rules** (in `weapon`, all optional; they travel in `systemData`):
+**Weapon rules** (in `weapon`, all optional; they travel in `system`):
 
 | Field | Effect on the sheet's attacks |
 | --- | --- |

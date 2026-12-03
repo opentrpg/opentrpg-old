@@ -88,7 +88,7 @@ public sealed record SheetPatch : CharacterProfilePatch
         Bonds = Bonds,
         Flaws = Flaws,
         BackgroundDetail = BackgroundDetail,
-        CopperPieces = CopperPieces,
+        CopperPieces = Money,
         HeightInches = ClearableNumber(HeightInches),
         WeightPounds = ClearableNumber(WeightPounds),
     };

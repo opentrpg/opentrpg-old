@@ -81,6 +81,9 @@ public static class Dnd5eReadModels
         public IReadOnlyList<CharacterCompanionDto> Companions => d.System().Companions;
         public CompanionFeatureDto? CompanionFeature => d.System().CompanionFeature;
         public bool CompanionPending => d.System().CompanionPending;
+        public int? HeightInches => d.System().HeightInches;
+        public int? WeightPounds => d.System().WeightPounds;
+        public int CopperPieces => d.Money;
     }
 
     extension(CharacterSummaryDto s)

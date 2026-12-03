@@ -100,7 +100,7 @@ public sealed partial class RealtimeTests
         Assert.Equal(HttpStatusCode.NoContent, (await s.Owner.Client.DeleteAsync($"/api/v1/campaigns/{s.CampaignId}/members/{s.Player.Id}")).StatusCode);
         Assert.Equal(s.CampaignId, (await removed.WaitAsync(EventTimeout)).CampaignId);
 
-        Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/gold", new { deltaCp = 5 })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/gold", new { delta = 5 })).StatusCode);
         await dmStash.WaitAsync(EventTimeout);
         await Task.Delay(TimeSpan.FromMilliseconds(500));
 

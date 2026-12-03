@@ -81,13 +81,13 @@ public sealed class ReturnStashItemRequestValidator : AbstractValidator<ReturnSt
     }
 }
 
-public sealed record StashGoldRequest(int DeltaCp);
+public sealed record StashGoldRequest(int Delta);
 
 public sealed class StashGoldRequestValidator : AbstractValidator<StashGoldRequest>
 {
     public StashGoldRequestValidator()
     {
-        RuleFor(x => x.DeltaCp)
+        RuleFor(x => x.Delta)
             .NotEqual(0).WithMessage(_ => Strings.ItemGoldAmountNonZero)
             .InclusiveBetween(-Character.MaxMoney, Character.MaxMoney)
             .WithMessage(_ => string.Format(Strings.ItemMoneyDeltaOutOfRange, Character.MaxMoney, Character.MaxMoney));
@@ -120,4 +120,4 @@ public sealed record PartyStashItemDto(
     DateTimeOffset AddedAt,
     string? AddedByDisplayName);
 
-public sealed record PartyStashDto(long CopperPieces, bool PlayersCanTakeFromStash, IReadOnlyList<PartyStashItemDto> Items);
+public sealed record PartyStashDto(long Money, bool PlayersCanTakeFromStash, IReadOnlyList<PartyStashItemDto> Items);

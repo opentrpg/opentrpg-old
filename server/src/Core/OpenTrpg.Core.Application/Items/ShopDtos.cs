@@ -7,7 +7,7 @@ namespace OpenTrpg.Core.Application.Items;
 public sealed record ShopItemDto(
     Guid Id,
     Guid? TemplateId,
-    int PriceCp,
+    int Price,
     int? Stock,
     int SortOrder,
     ItemOverridesDto Overrides,
@@ -45,7 +45,7 @@ public sealed record TransactionDto(
     string Type,
     string ItemName,
     int Quantity,
-    int TotalCp,
+    int Total,
     DateTimeOffset At)
 {
     public static TransactionDto From(TransactionView view)

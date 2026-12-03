@@ -17,7 +17,7 @@ public sealed class NotifierFailureTests(BrokenHubApiFactory factory) : IClassFi
     {
         var s = await factory.CreateCampaignScenarioAsync();
 
-        var response = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/gold", new { deltaCp = 25 });
+        var response = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/gold", new { delta = 25 });
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains(factory.Logs.Entries, e => e.Level == LogLevel.Warning && e.Message.Contains("party.stash.updated", StringComparison.Ordinal));

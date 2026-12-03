@@ -22,7 +22,7 @@ public record CharacterProfilePatch
 
     public string? Flaws { get; init; }
 
-    public int? CopperPieces { get; init; }
+    public int? Money { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public Optional<int?> HeightInches { get; init; }
@@ -44,7 +44,7 @@ public record CharacterProfilePatch
         Ideals = Ideals,
         Bonds = Bonds,
         Flaws = Flaws,
-        Money = CopperPieces,
+        Money = Money,
         HeightInches = ClearableNumber(HeightInches),
         WeightPounds = ClearableNumber(WeightPounds),
     };
@@ -72,9 +72,9 @@ public sealed class CharacterProfilePatchValidator : AbstractValidator<Character
             .WithMessage(_ => string.Format(Strings.CharacterBondsTooLong, Character.PersonalityMaxLength));
         RuleFor(x => x.Flaws).MaximumLength(Character.PersonalityMaxLength)
             .WithMessage(_ => string.Format(Strings.CharacterFlawsTooLong, Character.PersonalityMaxLength));
-        RuleFor(x => x.CopperPieces).InclusiveBetween(0, Character.MaxMoney)
+        RuleFor(x => x.Money).InclusiveBetween(0, Character.MaxMoney)
             .WithMessage(_ => string.Format(Strings.CharacterMoneyOutOfRange, Character.MaxMoney))
-            .When(x => x.CopperPieces is not null);
+            .When(x => x.Money is not null);
         RuleFor(x => x.HeightInches)
             .Must(v => !v.IsSet || v.Value is null || v.Value is >= Character.MinHeightInches and <= Character.MaxHeightInches)
             .WithMessage(_ => string.Format(Strings.CharacterHeightOutOfRange, Character.MinHeightInches, Character.MaxHeightInches))

@@ -9,7 +9,7 @@ namespace OpenTrpg.Core.Api.Tests.Items;
 [Collection(CatalogCollection.Name)]
 public partial class InventoryEndpointsTests(CatalogApiFactory factory)
 {
-    private static readonly object MagicRing = new { name = "Anillo", category = "MagicItem", requiresAttunement = true };
+    private static readonly object MagicRing = new { name = "Anillo", category = "MagicItem", system = new { requiresAttunement = true } };
 
     [Fact]
     public async Task Owner_of_a_draft_adds_items_directly()
@@ -44,16 +44,17 @@ public partial class InventoryEndpointsTests(CatalogApiFactory factory)
         {
             templateId = swordId,
             quantity = 1,
-            overrides = new { name = "Longsword +1", attackBonus = 1, damageBonus = 1, effects = new[] { "+1 a ataque y daño" } },
+            overrides = new { name = "Longsword +1", system = new { attackBonus = 1, damageBonus = 1, effects = new[] { "+1 a ataque y daño" } } },
         });
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         var overrides = json.RootElement.GetProperty("overrides");
-        Assert.Equal(["name", "attackBonus", "damageBonus", "effects"], overrides.EnumerateObject().Select(p => p.Name));
+        Assert.Equal(["name", "system"], overrides.EnumerateObject().Select(p => p.Name));
+        Assert.Equal(["attackBonus", "damageBonus", "effects"], overrides.GetProperty("system").EnumerateObject().Select(p => p.Name));
         Assert.True(json.RootElement.GetProperty("isCustom").GetBoolean());
-        Assert.Equal(1, json.RootElement.GetProperty("effective").GetProperty("attackBonus").GetInt32());
-        Assert.Equal("1d8", json.RootElement.GetProperty("effective").GetProperty("damage").GetProperty("dice").GetString());
+        Assert.Equal(1, json.RootElement.GetProperty("effective").GetProperty("system").GetProperty("attackBonus").GetInt32());
+        Assert.Equal("1d8", json.RootElement.GetProperty("effective").GetProperty("system").GetProperty("damage").GetProperty("dice").GetString());
     }
 
     [Fact]

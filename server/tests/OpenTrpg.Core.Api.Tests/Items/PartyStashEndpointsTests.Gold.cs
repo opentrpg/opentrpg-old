@@ -31,11 +31,11 @@ public partial class PartyStashEndpointsTests
 
         await GoldAsync(s.Dm, s.CampaignId, 500);
         var stash = await GoldAsync(s.Dm, s.CampaignId, -200);
-        var tooMuch = await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/gold", new { deltaCp = -301 });
+        var tooMuch = await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/gold", new { delta = -301 });
 
         Assert.Equal(300, stash.CopperPieces);
         Assert.Equal(HttpStatusCode.BadRequest, tooMuch.StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/gold", new { deltaCp = 0 })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/gold", new { delta = 0 })).StatusCode);
         var log = await TransactionsAsync(s.Dm, s.CampaignId);
         Assert.Equal([("StashGoldAdd", 200), ("StashGoldAdd", 500)], log.Items.Select(t => (t.Type, t.TotalCp)));
     }
@@ -107,7 +107,7 @@ public partial class PartyStashEndpointsTests
         var hero = await s.Player.CreateCharacterAsync(s.CampaignId, "Héroe");
         await s.Dm.GiveMoneyAsync(hero.Id, 100);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var bread = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, priceCp = 2 });
+        var bread = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, price = 2 });
 
         var trade = await (await s.Player.BuyAsync(shop.Id, hero.Id, bread.Id)).ReadTradeAsync();
 

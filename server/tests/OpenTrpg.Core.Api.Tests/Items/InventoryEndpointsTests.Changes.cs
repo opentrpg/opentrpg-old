@@ -81,18 +81,18 @@ public partial class InventoryEndpointsTests
         var draft = await s.Player.CreateCharacterAsync(s.CampaignId, "Borrador");
         var active = await s.Player.CreateActiveCharacterAsync(s.Dm, s.CampaignId);
 
-        var draftMoney = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(draft.Id)}/money", new { deltaCp = 1500, reason = "Equipo inicial" });
+        var draftMoney = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(draft.Id)}/money", new { delta = 1500, reason = "Equipo inicial" });
         Assert.Equal(HttpStatusCode.OK, draftMoney.StatusCode);
         Assert.Equal(1500, (await draftMoney.Content.ReadFromJsonAsync<InventoryDto>())!.CopperPieces);
-        Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(draft.Id)}/money", new { deltaCp = -1501, reason = "x" })).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(draft.Id)}/money", new { deltaCp = 0 })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(draft.Id)}/money", new { delta = -1501, reason = "x" })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(draft.Id)}/money", new { delta = 0 })).StatusCode);
 
         await s.Dm.GiveMoneyAsync(active.Id, 100);
-        var pending = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(active.Id)}/money", new { deltaCp = 250, reason = "Botín" });
+        var pending = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(active.Id)}/money", new { delta = 250, reason = "Botín" });
         Assert.Equal(HttpStatusCode.Accepted, pending.StatusCode);
         var request = (await pending.Content.ReadFromJsonAsync<ChangeRequestDto>())!;
-        Assert.Equal(("AdjustMoney", 250), (request.Type, request.Payload.GetProperty("deltaCp").GetInt32()));
-        Assert.Equal(100, request.Before!.Value.GetProperty("copperPieces").GetInt32());
+        Assert.Equal(("AdjustMoney", 250), (request.Type, request.Payload.GetProperty("delta").GetInt32()));
+        Assert.Equal(100, request.Before!.Value.GetProperty("money").GetInt32());
         Assert.Equal(100, (await s.Player.GetInventoryAsync(active.Id)).CopperPieces);
 
         await s.Dm.ApproveAsync(request.Id);

@@ -1,5 +1,11 @@
 # Items, inventory, stash and shops (Core.Application)
 
+- Wire shape: item DTOs carry only generic fields at the top (`name`, `category`, `subcategory`, `cost`,
+  `weight`, `description`); everything the game system owns travels in `system`, validated and described
+  by `IItemSystem` (5e: rarity, attunement, damage, armor, range, properties, effects, modifiers, item
+  bonuses). Money is one integer in the system's smallest unit (`money`, `price`, `total`, `delta`) and
+  weight a plain number in the system's unit (`weight`, `totalWeight`); the inventory's `system` holds the
+  carry capacity and attuned count, a character item's `system` its attunement.
 - Item search covers the SRD plus the campaign's homebrew. Sort is by name (default) or price
   (items without a price last). `alsoIndexes` adds catalog entries by dataset index to a text search:
   the app sends the glossary matches of a Spanish search (ADR 0013). Names are matched against the

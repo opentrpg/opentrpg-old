@@ -17,32 +17,36 @@ public sealed class ItemTemplateInputValidator : AbstractValidator<ItemTemplateI
         RuleFor(x => x.Category).Must(EnumNames.IsValid<ItemCategory>).WithMessage(_ => ItemRules.CategoryMessage);
         RuleFor(x => x.Subcategory).Must(s => s is null || s.Trim().Length <= ItemLimits.SubcategoryMaxLength)
             .WithMessage(_ => string.Format(Strings.ItemSubcategoryMaxLength, ItemLimits.SubcategoryMaxLength));
-        RuleFor(x => x.Rarity).Must(EnumNames.IsValid<ItemRarity>).When(x => x.Rarity is not null).WithMessage(_ => ItemRules.RarityMessage);
-        RuleFor(x => x.CostCp).InclusiveBetween(0, ItemLimits.MaxCostCp)
+        RuleFor(x => x.Cost).InclusiveBetween(0, ItemLimits.MaxCostCp)
             .WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
-        RuleFor(x => x.WeightLb).InclusiveBetween(0m, ItemLimits.MaxWeightLb)
+        RuleFor(x => x.Weight).InclusiveBetween(0m, ItemLimits.MaxWeightLb)
             .WithMessage(_ => string.Format(Strings.ItemWeightOutOfRange, ItemLimits.MaxWeightLb));
-        RuleFor(x => x.DamageDice).MaximumLength(ItemLimits.DiceMaxLength)
-            .WithMessage(_ => string.Format(Strings.ItemDamageDiceTooLong, ItemLimits.DiceMaxLength));
-        RuleFor(x => x.VersatileDice).MaximumLength(ItemLimits.DiceMaxLength)
-            .WithMessage(_ => string.Format(Strings.ItemVersatileDiceTooLong, ItemLimits.DiceMaxLength));
-        RuleFor(x => x.DamageType).MaximumLength(ItemLimits.DamageTypeMaxLength)
-            .WithMessage(_ => string.Format(Strings.ItemDamageTypeTooLong, ItemLimits.DamageTypeMaxLength));
-        RuleFor(x => x.Properties).Must(p => ItemRules.IsValidList(p, ItemLimits.PropertyMaxLength))
-            .WithMessage(_ => ItemRules.ListMessage(Strings.ItemPropertiesListTooLong, ItemLimits.PropertyMaxLength));
         RuleFor(x => x.Description).Must(d => ItemRules.IsValidList(d, ItemLimits.DescriptionEntryMaxLength))
             .WithMessage(_ => ItemRules.ListMessage(Strings.ItemDescriptionListTooLong, ItemLimits.DescriptionEntryMaxLength));
-        RuleFor(x => x.Effects).Must(e => ItemRules.IsValidList(e, ItemLimits.EffectMaxLength))
-            .WithMessage(_ => ItemRules.ListMessage(Strings.ItemEffectsListTooLong, ItemLimits.EffectMaxLength));
-        RuleFor(x => x.RangeNormal).InclusiveBetween(0, ItemLimits.MaxRange).WithMessage(_ => string.Format(Strings.ItemRangeOutOfRange, ItemLimits.MaxRange));
-        RuleFor(x => x.RangeLong).InclusiveBetween(0, ItemLimits.MaxRange).WithMessage(_ => string.Format(Strings.ItemRangeOutOfRange, ItemLimits.MaxRange));
-        RuleFor(x => x.ArmorClassBase).InclusiveBetween(0, ItemLimits.MaxArmorClass)
-            .WithMessage(_ => string.Format(Strings.ItemArmorClassOutOfRange, ItemLimits.MaxArmorClass));
-        RuleFor(x => x.MaxDexBonus).InclusiveBetween(0, ItemLimits.MaxDexBonus)
-            .WithMessage(_ => string.Format(Strings.ItemMaxDexOutOfRange, ItemLimits.MaxDexBonus));
-        RuleFor(x => x.StrengthMinimum).InclusiveBetween(0, ItemLimits.MaxStrengthMinimum)
-            .WithMessage(_ => string.Format(Strings.ItemStrengthMinimumOutOfRange, ItemLimits.MaxStrengthMinimum));
-        RuleFor(x => x.Modifiers).Must(ItemRules.IsValidModifierCount).WithMessage(_ => ItemModifier.TooManyMessage);
-        RuleForEach(x => x.Modifiers).NotNull().WithMessage(_ => ItemRules.NullModifierMessage).SetValidator(new ItemModifierDtoValidator());
+        RuleFor(x => x.System.Rarity).Must(EnumNames.IsValid<ItemRarity>).When(x => x.System.Rarity is not null).WithMessage(_ => ItemRules.RarityMessage)
+            .OverridePropertyName("system.rarity");
+        RuleFor(x => x.System.Damage!.Dice).MaximumLength(ItemLimits.DiceMaxLength).When(x => x.System.Damage is not null)
+            .WithMessage(_ => string.Format(Strings.ItemDamageDiceTooLong, ItemLimits.DiceMaxLength)).OverridePropertyName("system.damage.dice");
+        RuleFor(x => x.System.Damage!.Versatile).MaximumLength(ItemLimits.DiceMaxLength).When(x => x.System.Damage is not null)
+            .WithMessage(_ => string.Format(Strings.ItemVersatileDiceTooLong, ItemLimits.DiceMaxLength)).OverridePropertyName("system.damage.versatile");
+        RuleFor(x => x.System.Damage!.Type).MaximumLength(ItemLimits.DamageTypeMaxLength).When(x => x.System.Damage is not null)
+            .WithMessage(_ => string.Format(Strings.ItemDamageTypeTooLong, ItemLimits.DamageTypeMaxLength)).OverridePropertyName("system.damage.type");
+        RuleFor(x => x.System.Properties).Must(p => ItemRules.IsValidList(p, ItemLimits.PropertyMaxLength))
+            .WithMessage(_ => ItemRules.ListMessage(Strings.ItemPropertiesListTooLong, ItemLimits.PropertyMaxLength)).OverridePropertyName("system.properties");
+        RuleFor(x => x.System.Effects).Must(e => ItemRules.IsValidList(e, ItemLimits.EffectMaxLength))
+            .WithMessage(_ => ItemRules.ListMessage(Strings.ItemEffectsListTooLong, ItemLimits.EffectMaxLength)).OverridePropertyName("system.effects");
+        RuleFor(x => x.System.Range!.Normal).InclusiveBetween(0, ItemLimits.MaxRange).When(x => x.System.Range is not null)
+            .WithMessage(_ => string.Format(Strings.ItemRangeOutOfRange, ItemLimits.MaxRange)).OverridePropertyName("system.range.normal");
+        RuleFor(x => x.System.Range!.Long).InclusiveBetween(0, ItemLimits.MaxRange).When(x => x.System.Range is not null)
+            .WithMessage(_ => string.Format(Strings.ItemRangeOutOfRange, ItemLimits.MaxRange)).OverridePropertyName("system.range.long");
+        RuleFor(x => x.System.Armor!.Base).InclusiveBetween(0, ItemLimits.MaxArmorClass).When(x => x.System.Armor is not null)
+            .WithMessage(_ => string.Format(Strings.ItemArmorClassOutOfRange, ItemLimits.MaxArmorClass)).OverridePropertyName("system.armor.base");
+        RuleFor(x => x.System.Armor!.MaxDex).InclusiveBetween(0, ItemLimits.MaxDexBonus).When(x => x.System.Armor is not null)
+            .WithMessage(_ => string.Format(Strings.ItemMaxDexOutOfRange, ItemLimits.MaxDexBonus)).OverridePropertyName("system.armor.maxDex");
+        RuleFor(x => x.System.Armor!.StrengthMinimum).InclusiveBetween(0, ItemLimits.MaxStrengthMinimum).When(x => x.System.Armor is not null)
+            .WithMessage(_ => string.Format(Strings.ItemStrengthMinimumOutOfRange, ItemLimits.MaxStrengthMinimum)).OverridePropertyName("system.armor.strengthMinimum");
+        RuleFor(x => x.System.Modifiers).Must(ItemRules.IsValidModifierCount).WithMessage(_ => ItemModifier.TooManyMessage).OverridePropertyName("system.modifiers");
+        RuleForEach(x => x.System.Modifiers).NotNull().WithMessage(_ => ItemRules.NullModifierMessage).SetValidator(new ItemModifierDtoValidator())
+            .OverridePropertyName("system.modifiers");
     }
 }

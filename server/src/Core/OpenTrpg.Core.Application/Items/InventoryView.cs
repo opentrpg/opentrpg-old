@@ -33,9 +33,9 @@ public static class InventoryView
             .ThenBy(i => i.Effective.Name, StringComparer.InvariantCultureIgnoreCase)
             .ThenBy(i => i.Id)
             .ToList();
-        var totalWeight = items.Sum(i => (i.Effective.WeightLb ?? 0m) * i.Quantity);
+        var totalWeight = items.Sum(i => (i.Effective.Weight ?? 0m) * i.Quantity);
 
-        return new InventoryDto(items, character.Money, totalWeight, carryingCapacity, character.AttunedCount);
+        return new InventoryDto(items, character.Money, totalWeight, new InventorySystemDto(carryingCapacity, character.AttunedCount));
     }
 }
 

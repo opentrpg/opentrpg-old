@@ -39,7 +39,7 @@ public sealed class UpdateShopRequestValidator : AbstractValidator<UpdateShopReq
     }
 }
 
-public sealed record AddShopItemRequest(Guid? TemplateId, ItemOverridesDto? Overrides, int PriceCp, int? Stock = null);
+public sealed record AddShopItemRequest(Guid? TemplateId, ItemOverridesDto? Overrides, int Price, int? Stock = null);
 
 public sealed class AddShopItemRequestValidator : AbstractValidator<AddShopItemRequest>
 {
@@ -49,12 +49,12 @@ public sealed class AddShopItemRequestValidator : AbstractValidator<AddShopItemR
             .Must((request, overrides) => request.TemplateId is not null || !string.IsNullOrWhiteSpace(overrides?.Name))
             .WithMessage(_ => Strings.ItemTemplateOrNameRequired);
         RuleFor(x => x.Overrides!).SetValidator(new ItemOverridesDtoValidator()).When(x => x.Overrides is not null);
-        RuleFor(x => x.PriceCp).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
+        RuleFor(x => x.Price).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
         RuleFor(x => x.Stock).InclusiveBetween(0, ItemLimits.MaxStock).WithMessage(_ => string.Format(Strings.ItemStockOutOfRange, ItemLimits.MaxStock));
     }
 }
 
-public sealed record BulkShopItem(Guid TemplateId, int? PriceCp = null, int? Stock = null);
+public sealed record BulkShopItem(Guid TemplateId, int? Price = null, int? Stock = null);
 
 public sealed record AddShopItemsBulkRequest(IReadOnlyList<BulkShopItem> Items)
 {
@@ -72,7 +72,7 @@ public sealed class AddShopItemsBulkRequestValidator : AbstractValidator<AddShop
         RuleForEach(x => x.Items).ChildRules(item =>
         {
             item.RuleFor(i => i.TemplateId).NotEmpty().WithMessage(_ => Strings.ItemShopTemplateRequired);
-            item.RuleFor(i => i.PriceCp).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
+            item.RuleFor(i => i.Price).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
             item.RuleFor(i => i.Stock).InclusiveBetween(0, ItemLimits.MaxStock).WithMessage(_ => string.Format(Strings.ItemStockOutOfRange, ItemLimits.MaxStock));
         }).When(x => x.Items is not null);
     }
@@ -80,7 +80,7 @@ public sealed class AddShopItemsBulkRequestValidator : AbstractValidator<AddShop
 
 public sealed record UpdateShopItemRequest
 {
-    public int? PriceCp { get; init; }
+    public int? Price { get; init; }
 
     public Optional<int?> Stock { get; init; }
 
@@ -93,7 +93,7 @@ public sealed class UpdateShopItemRequestValidator : AbstractValidator<UpdateSho
 {
     public UpdateShopItemRequestValidator()
     {
-        RuleFor(x => x.PriceCp).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
+        RuleFor(x => x.Price).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
         RuleFor(x => x.Stock)
             .Must(s => !s.IsSet || s.Value is null || s.Value is >= 0 and <= ItemLimits.MaxStock)
             .WithMessage(_ => string.Format(Strings.ItemStockOutOfRange, ItemLimits.MaxStock));

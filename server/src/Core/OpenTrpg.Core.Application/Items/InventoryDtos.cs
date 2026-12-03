@@ -11,7 +11,6 @@ public sealed record CharacterItemDto(
     string? TemplateName,
     int Quantity,
     bool Equipped,
-    bool Attuned,
     int? Charges,
     int? ChargesMax,
     string? Notes,
@@ -21,6 +20,8 @@ public sealed record CharacterItemDto(
     bool IsCustom,
     string? TemplateIndex = null)
 {
+    public CharacterItemSystemDto System { get; init; } = new(false);
+
     public static CharacterItemDto From(CharacterItem item, ItemTemplate? template)
     {
         var effective = EffectiveItem.Resolve(template, item.Overrides);
@@ -30,7 +31,6 @@ public sealed record CharacterItemDto(
             template?.Name,
             item.Quantity,
             item.Equipped,
-            item.Attuned,
             item.Charges,
             item.ChargesMax,
             item.Notes,
@@ -38,13 +38,19 @@ public sealed record CharacterItemDto(
             ItemOverridesDto.From(item.Overrides),
             EffectiveItemDto.From(effective),
             effective.IsCustom,
-            template?.Index);
+            template?.Index)
+        {
+            System = new CharacterItemSystemDto(item.Attuned),
+        };
     }
 }
 
+public sealed record CharacterItemSystemDto(bool Attuned);
+
+public sealed record InventorySystemDto(int CarryCapacity, int AttunedCount);
+
 public sealed record InventoryDto(
     IReadOnlyList<CharacterItemDto> Items,
-    int CopperPieces,
-    decimal TotalWeightLb,
-    int CarryCapacityLb,
-    int AttunedCount);
+    int Money,
+    decimal TotalWeight,
+    InventorySystemDto System);

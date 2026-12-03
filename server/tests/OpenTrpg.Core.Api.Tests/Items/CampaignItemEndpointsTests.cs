@@ -14,16 +14,17 @@ public partial class CampaignItemEndpointsTests(CatalogApiFactory factory)
         name = "Espada de la Luna",
         category = "Weapon",
         subcategory = "Martial Melee",
-        rarity = "Rare",
-        requiresAttunement = true,
-        costCp = 50000,
-        weightLb = 3,
-        damageDice = "1d8",
-        damageType = "Radiant",
-        properties = new[] { "finesse" },
-        stealthDisadvantage = false,
+        cost = 50000,
+        weight = 3,
         description = new[] { "Brilla bajo la luna." },
-        effects = new[] { "Luz 20 ft" },
+        system = new
+        {
+            rarity = "Rare",
+            requiresAttunement = true,
+            damage = new { dice = "1d8", type = "Radiant" },
+            properties = new[] { "finesse" },
+            effects = new[] { "Luz 20 ft" },
+        },
     };
 
     [Fact]

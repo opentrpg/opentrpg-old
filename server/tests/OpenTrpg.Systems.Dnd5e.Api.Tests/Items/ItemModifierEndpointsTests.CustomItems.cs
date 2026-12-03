@@ -22,13 +22,13 @@ public partial class ItemModifierEndpointsTests
         {
             templateId = await s.Player.SrdItemIdAsync("Longsword"),
             quantity = 1,
-            overrides = new { name = "Espada bendita", modifiers = new[] { new { kind = "AttackBonus", value = 1 }, new { kind = "DamageBonus", value = 1 } } },
+            overrides = new { name = "Espada bendita", system = new { modifiers = new[] { new { kind = "AttackBonus", value = 1 }, new { kind = "DamageBonus", value = 1 } } } },
         });
         var ringTemplate = await s.Dm.CreateHomebrewAsync(s.CampaignId, new
         {
             name = "Anillo de puntería",
             category = "MagicItem",
-            modifiers = new[] { new { kind = "AttackBonus", value = 1 } },
+            system = new { modifiers = new[] { new { kind = "AttackBonus", value = 1 } } },
         });
         var ring = await s.Player.AddItemAsync(character.Id, new { templateId = ringTemplate.Id, quantity = 1 });
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, sword.Id, new { equipped = true })).StatusCode);
@@ -52,7 +52,7 @@ public partial class ItemModifierEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await SetupAsync(s.Player, s.CampaignId, str: 14);
-        var amulet = await s.Dm.AddItemAsync(character.Id, new { quantity = 1, overrides = new { name = "Amuleto del toro", modifiers = StrengthBonus } });
+        var amulet = await s.Dm.AddItemAsync(character.Id, new { quantity = 1, overrides = new { name = "Amuleto del toro", system = new { modifiers = StrengthBonus } } });
         Assert.Equal(("Other", "AbilityBonus"), (amulet.Effective.Category, Assert.Single(amulet.Effective.Modifiers).Kind));
 
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, amulet.Id, new { equipped = true })).StatusCode);
@@ -65,7 +65,7 @@ public partial class ItemModifierEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await SetupAsync(s.Player, s.CampaignId, str: 14);
-        var template = await s.Dm.CreateHomebrewAsync(s.CampaignId, new { name = "Cinto de cuero", category = "AdventuringGear", modifiers = StrengthBonus });
+        var template = await s.Dm.CreateHomebrewAsync(s.CampaignId, new { name = "Cinto de cuero", category = "AdventuringGear", system = new { modifiers = StrengthBonus } });
         var belt = await s.Dm.AddItemAsync(character.Id, new { templateId = template.Id, quantity = 1 });
 
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, belt.Id, new { equipped = true })).StatusCode);
@@ -81,7 +81,7 @@ public partial class ItemModifierEndpointsTests
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.ActivateAsync(draft.Id)).StatusCode);
         await s.Dm.GiveMoneyAsync(draft.Id, 1000);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var offer = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Brazal del oso", modifiers = StrengthBonus }, priceCp = 500 });
+        var offer = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Brazal del oso", system = new { modifiers = StrengthBonus } }, price = 500 });
 
         var bought = Assert.Single((await (await s.Player.BuyAsync(shop.Id, draft.Id, offer.Id)).ReadTradeAsync()).Inventory.Items);
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(draft.Id, bought.Id, new { equipped = true })).StatusCode);

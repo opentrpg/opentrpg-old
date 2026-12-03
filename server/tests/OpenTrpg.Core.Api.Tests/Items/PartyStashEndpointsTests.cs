@@ -20,7 +20,7 @@ public partial class PartyStashEndpointsTests(CatalogApiFactory factory)
         Assert.Equal((0L, true), (empty.CopperPieces, empty.PlayersCanTakeFromStash));
         Assert.Empty(empty.Items);
         Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PostAsJsonAsync($"{url}/items", new { overrides = new { name = "Gema" }, quantity = 1 })).StatusCode);
-        Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PostAsJsonAsync($"{url}/gold", new { deltaCp = 100 })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PostAsJsonAsync($"{url}/gold", new { delta = 100 })).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PostAsJsonAsync($"{url}/gold/split", new { })).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await s.Outsider.Client.GetAsync(url)).StatusCode);
     }
@@ -135,7 +135,7 @@ public partial class PartyStashEndpointsTests(CatalogApiFactory factory)
 
     private static async Task<PartyStashDto> GoldAsync(SignedInUser dm, Guid campaignId, int deltaCp)
     {
-        var response = await dm.Client.PostAsJsonAsync($"{StashUrl(campaignId)}/gold", new { deltaCp });
+        var response = await dm.Client.PostAsJsonAsync($"{StashUrl(campaignId)}/gold", new { delta = deltaCp });
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<PartyStashDto>())!;
     }

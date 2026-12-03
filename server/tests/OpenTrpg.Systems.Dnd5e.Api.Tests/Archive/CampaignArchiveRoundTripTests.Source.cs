@@ -76,13 +76,13 @@ public partial class CampaignArchiveRoundTripTests
 
         var shop = (await (await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/shops", new { name = "Herrería" })).Content.ReadFromJsonAsync<JsonObject>())!;
         var shopId = shop["id"]!.GetValue<Guid>();
-        var shopItem = (await (await s.Dm.Client.PostAsJsonAsync($"{ItemTestHelpers.ShopUrl(shopId)}/items", new { templateId = longsword, priceCp = 1500, stock = 3 })).Content.ReadFromJsonAsync<JsonObject>())!;
+        var shopItem = (await (await s.Dm.Client.PostAsJsonAsync($"{ItemTestHelpers.ShopUrl(shopId)}/items", new { templateId = longsword, price = 1500, stock = 3 })).Content.ReadFromJsonAsync<JsonObject>())!;
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PatchAsJsonAsync(ItemTestHelpers.ShopUrl(shopId), new { isOpen = true })).StatusCode);
         await s.Dm.GiveMoneyAsync(fighter.Id, 5000);
         var bought = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.ShopUrl(shopId)}/buy", new { characterId = fighter.Id, shopItemId = shopItem["id"]!.GetValue<Guid>() });
         Assert.True(bought.IsSuccessStatusCode, await bought.Content.ReadAsStringAsync());
         Assert.True((await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/items", new { overrides = new { name = "Gema" }, quantity = 2 })).IsSuccessStatusCode);
-        Assert.True((await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/gold", new { deltaCp = 300 })).IsSuccessStatusCode);
+        Assert.True((await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/gold", new { delta = 300 })).IsSuccessStatusCode);
 
         var cover = await s.Dm.UploadOkAsync(ContentTestHelpers.Png(200, 100), "LoreAttachment", s.CampaignId);
         var lore = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/lore", new { title = "El valle", category = "Place", contentMarkdown = "Texto", visibility = "Players", coverFileId = cover.Id });
@@ -120,10 +120,10 @@ public partial class CampaignArchiveRoundTripTests
         Assert.True((await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(weaver.Id)}/rest-requests", new { kind = "long" })).IsSuccessStatusCode);
         await source.WithDbAsync(async db =>
         {
-            var resolved = ChangeRequest.Create(s.CampaignId, fighter.Id, s.Player.Id, ChangeRequestTypes.AdjustMoney, "{\"deltaCp\":10}", DateTimeOffset.UtcNow);
+            var resolved = ChangeRequest.Create(s.CampaignId, fighter.Id, s.Player.Id, ChangeRequestTypes.AdjustMoney, "{\"delta\":10}", DateTimeOffset.UtcNow);
             resolved.Approve(s.Dm.Id, "Vale", DateTimeOffset.UtcNow);
             db.ChangeRequests.Add(resolved);
-            db.ChangeRequests.Add(ChangeRequest.Create(s.CampaignId, weaver.Id, s.Player.Id, ChangeRequestTypes.AdjustMoney, "{\"deltaCp\":20}", DateTimeOffset.UtcNow));
+            db.ChangeRequests.Add(ChangeRequest.Create(s.CampaignId, weaver.Id, s.Player.Id, ChangeRequestTypes.AdjustMoney, "{\"delta\":20}", DateTimeOffset.UtcNow));
             await db.SaveChangesAsync();
         });
 

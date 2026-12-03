@@ -21,7 +21,7 @@ public partial class CharacterEndpointsTests
             baseAbilities = new { str = 16, dex = 12, con = 14, @int = 8, wis = 10, cha = 10 },
             proficiencies = new[] { new { type = "SavingThrow", key = "str", expertise = false } },
             overrides = new[] { new { field = "speed", value = 35, note = "Botas" } },
-            copperPieces = 1500,
+            money = 1500,
         });
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -88,7 +88,7 @@ public partial class CharacterEndpointsTests
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Activo" });
         await ActivateAsync(s.Dm, character.Id);
 
-        var response = await s.Player.Client.PatchAsJsonAsync(SheetUrl(character.Id), new { name = "Renombrado", raceIndex = (string?)null, copperPieces = 50 });
+        var response = await s.Player.Client.PatchAsJsonAsync(SheetUrl(character.Id), new { name = "Renombrado", raceIndex = (string?)null, money = 50 });
 
         Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
         var request = (await response.Content.ReadFromJsonAsync<ChangeRequestDto>())!;
@@ -103,7 +103,7 @@ public partial class CharacterEndpointsTests
         var before = request.Before!.Value;
         Assert.Equal("Activo", before.GetProperty("name").GetString());
         Assert.Equal(System.Text.Json.JsonValueKind.Null, before.GetProperty("raceIndex").ValueKind);
-        Assert.Equal(0, before.GetProperty("copperPieces").GetInt32());
+        Assert.Equal(0, before.GetProperty("money").GetInt32());
         Assert.False(before.TryGetProperty("notes", out _));
         Assert.False(before.TryGetProperty("baseAbilities", out _));
 

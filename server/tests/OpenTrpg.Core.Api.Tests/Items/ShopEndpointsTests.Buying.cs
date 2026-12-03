@@ -16,7 +16,7 @@ public partial class ShopEndpointsTests
         var character = await s.Player.CreateActiveCharacterAsync(s.Dm, s.CampaignId);
         await s.Dm.GiveMoneyAsync(character.Id, 10000);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId, "Armería");
-        var chain = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Chain Mail"), priceCp = 7500, stock = 2 });
+        var chain = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Chain Mail"), price = 7500, stock = 2 });
 
         var result = await (await s.Player.BuyAsync(shop.Id, character.Id, chain.Id)).ReadTradeAsync();
 
@@ -35,7 +35,7 @@ public partial class ShopEndpointsTests
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
         await s.Dm.GiveMoneyAsync(character.Id, 1000);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var arrows = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Arrow"), priceCp = 5 });
+        var arrows = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Arrow"), price = 5 });
 
         await (await s.Player.BuyAsync(shop.Id, character.Id, arrows.Id, 20)).ReadTradeAsync();
         var result = await (await s.Player.BuyAsync(shop.Id, character.Id, arrows.Id, 10)).ReadTradeAsync();
@@ -51,7 +51,7 @@ public partial class ShopEndpointsTests
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
         await s.Dm.GiveMoneyAsync(character.Id, 100);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var chain = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Chain Mail"), priceCp = 7500, stock = 1 });
+        var chain = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Chain Mail"), price = 7500, stock = 1 });
 
         var response = await s.Player.BuyAsync(shop.Id, character.Id, chain.Id);
 
@@ -69,7 +69,7 @@ public partial class ShopEndpointsTests
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
         await s.Dm.GiveMoneyAsync(character.Id, 100000);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var chain = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Chain Mail"), priceCp = 7500, stock = 1 });
+        var chain = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Chain Mail"), price = 7500, stock = 1 });
 
         var tooMany = await s.Player.BuyAsync(shop.Id, character.Id, chain.Id, 2);
         await (await s.Player.BuyAsync(shop.Id, character.Id, chain.Id)).ReadTradeAsync();
@@ -87,7 +87,7 @@ public partial class ShopEndpointsTests
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
         await s.Dm.GiveMoneyAsync(character.Id, 1000);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId, open: false);
-        var item = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, priceCp = 2 });
+        var item = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, price = 2 });
 
         var response = await s.Player.BuyAsync(shop.Id, character.Id, item.Id);
 
@@ -103,7 +103,7 @@ public partial class ShopEndpointsTests
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
         await s.Dm.GiveMoneyAsync(character.Id, 1000);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var item = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, priceCp = 2 });
+        var item = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, price = 2 });
 
         var response = await other.BuyAsync(shop.Id, character.Id, item.Id);
 
@@ -120,7 +120,7 @@ public partial class ShopEndpointsTests
         await other.Owner.AddMemberAsync(other.CampaignId, s.Player, CampaignScenario.PlayerRole);
         var foreign = await s.Player.CreateCharacterAsync(other.CampaignId);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var item = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, priceCp = 0 });
+        var item = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, price = 0 });
 
         Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.BuyAsync(shop.Id, foreign.Id, item.Id)).StatusCode);
     }

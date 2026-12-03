@@ -26,46 +26,32 @@ public sealed class Dnd5eItemSystem(
     ICatalogRepository catalog,
     IValidator<ItemTemplateInput> templateValidator) : IItemSystem
 {
-    private static readonly HashSet<string> SystemFields = new(StringComparer.Ordinal)
-    {
-        "rarity", "requiresAttunement", "damage", "properties", "range", "armor", "attackBonus", "damageBonus", "effects", "modifiers",
-    };
-
     public void ValidateTemplate(JsonElement systemFields, IValidationSink errors)
     {
-        ItemTemplateInput? input;
+        ItemSystemDto? system;
         try
         {
-            input = systemFields.Deserialize<ItemTemplateInput>(JsonSerializerOptions.Web);
+            system = systemFields.Deserialize<ItemSystemDto>(JsonSerializerOptions.Web);
         }
         catch (JsonException)
         {
-            errors.Add("item", Strings.Dnd5eItemDataInvalid);
+            errors.Add("system", Strings.Dnd5eItemDataInvalid);
             return;
         }
 
-        if (input is null)
+        if (system is null)
         {
-            errors.Add("item", Strings.Dnd5eItemDataInvalid);
+            errors.Add("system", Strings.Dnd5eItemDataInvalid);
             return;
         }
 
-        foreach (var error in templateValidator.Validate(input).Errors)
+        foreach (var error in templateValidator.Validate(new ItemTemplateInput { Name = "-", Category = nameof(ItemCategory.Other), System = system }).Errors)
         {
-            errors.Add(JsonNamingPolicy.CamelCase.ConvertName(error.PropertyName), error.ErrorMessage);
+            errors.Add(error.PropertyName, error.ErrorMessage);
         }
     }
 
-    public JsonObject DescribeEffective(ItemRef item)
-    {
-        var all = Dnd5eCharacterParts.ToJsonObject(EffectiveItemDto.From(item.Item));
-        foreach (var key in all.Select(p => p.Key).Where(k => !SystemFields.Contains(k)).ToList())
-        {
-            all.Remove(key);
-        }
-
-        return all;
-    }
+    public JsonObject DescribeEffective(ItemRef item) => Dnd5eCharacterParts.ToJsonObject(EffectiveItemSystemDto.From(item.Item));
 
     public async Task OnInventoryChangedAsync(CharacterRef character, InventoryChange change, CancellationToken cancellationToken = default) =>
         await sheets.RecalculateAsync(await parts.LoadAsync(character, cancellationToken), cancellationToken);

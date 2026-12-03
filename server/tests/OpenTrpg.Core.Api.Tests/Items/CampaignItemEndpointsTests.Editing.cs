@@ -12,13 +12,13 @@ public partial class CampaignItemEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
 
-        var response = await s.Dm.Client.PostAsJsonAsync(ItemTestHelpers.ItemsUrl(s.CampaignId), new { name = " ", category = "Sword", armorClassBase = 99 });
+        var response = await s.Dm.Client.PostAsJsonAsync(ItemTestHelpers.ItemsUrl(s.CampaignId), new { name = " ", category = "Sword", system = new { armor = new { @base = 99, addDex = false, stealthDisadvantage = false } } });
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var problem = await response.ReadProblemAsync();
         Assert.True(problem.HasFieldError("name"));
         Assert.True(problem.HasFieldError("category"));
-        Assert.True(problem.HasFieldError("armorClassBase"));
+        Assert.True(problem.HasFieldError("system.armor.base"));
     }
 
     [Fact]
@@ -27,7 +27,7 @@ public partial class CampaignItemEndpointsTests
         var s = await factory.CreateCampaignScenarioAsync();
         var item = await s.Dm.CreateHomebrewAsync(s.CampaignId, Homebrew);
 
-        var response = await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}/{item.Id}", new { name = "Espada del Sol", rarity = (string?)null });
+        var response = await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}/{item.Id}", new { name = "Espada del Sol", system = new { rarity = (string?)null } });
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var updated = (await response.Content.ReadFromJsonAsync<ItemDetailDto>())!;
@@ -58,7 +58,7 @@ public partial class CampaignItemEndpointsTests
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
         await s.Player.AddItemAsync(character.Id, new { templateId = inInventory.Id, quantity = 1 });
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        await s.Dm.AddShopItemAsync(shop.Id, new { templateId = inShop.Id, priceCp = 100 });
+        await s.Dm.AddShopItemAsync(shop.Id, new { templateId = inShop.Id, price = 100 });
 
         var deleteUsed = await s.Dm.Client.DeleteAsync($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}/{inInventory.Id}");
         var deleteInShop = await s.Dm.Client.DeleteAsync($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}/{inShop.Id}");
@@ -78,7 +78,7 @@ public partial class CampaignItemEndpointsTests
         await s.Player.AddItemAsync(character.Id, new { templateId = item.Id, quantity = 1 });
         await s.Dm.GiveMoneyAsync(character.Id, 1000);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var shopItem = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = item.Id, priceCp = 100, stock = 3 });
+        var shopItem = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = item.Id, price = 100, stock = 3 });
         (await s.Player.BuyAsync(shop.Id, character.Id, shopItem.Id)).EnsureSuccessStatusCode();
 
         var response = await s.Owner.Client.DeleteAsync(s.Url);

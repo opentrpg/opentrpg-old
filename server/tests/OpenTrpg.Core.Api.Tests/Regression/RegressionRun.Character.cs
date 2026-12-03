@@ -174,8 +174,8 @@ internal sealed partial class RegressionRun
         var potion = FindItem(inventory, _ids["potion"], last: false);
         await Step("inventory.use", _player, HttpMethod.Post, $"{url}/inventory/{potion}/use");
         await Step("inventory.remove.player", _player, HttpMethod.Delete, $"{url}/inventory/{swordId}");
-        await Step("money.dm", _dm, HttpMethod.Post, $"{url}/money", new { deltaCp = 5000, reason = "Botín" });
-        var money = await Step("money.player", _player, HttpMethod.Post, $"{url}/money", new { deltaCp = -100, reason = "Gasto" });
+        await Step("money.dm", _dm, HttpMethod.Post, $"{url}/money", new { delta = 5000, reason = "Botín" });
+        var money = await Step("money.player", _player, HttpMethod.Post, $"{url}/money", new { delta = -100, reason = "Gasto" });
         await Step("change-request.approve.money", _dm, HttpMethod.Post, $"/api/v1/change-requests/{Id(money, "id")}/approve");
         await Step("change-requests.list.after", _dm, HttpMethod.Get, $"/api/v1/campaigns/{c}/change-requests");
         await Step("character.get.after-inventory", _player, HttpMethod.Get, url);

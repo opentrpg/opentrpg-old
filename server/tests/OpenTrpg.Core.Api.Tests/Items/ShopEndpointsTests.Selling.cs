@@ -17,7 +17,7 @@ public partial class ShopEndpointsTests
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
         await s.Dm.GiveMoneyAsync(character.Id, 3000);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId, buybackPercent: 40);
-        var sword = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Longsword"), priceCp = 1500, stock = 2 });
+        var sword = await s.Dm.AddShopItemAsync(shop.Id, new { templateId = await s.Dm.SrdItemIdAsync("Longsword"), price = 1500, stock = 2 });
         var bought = await (await s.Player.BuyAsync(shop.Id, character.Id, sword.Id)).ReadTradeAsync();
         var itemId = Assert.Single(bought.Inventory.Items).Id;
 
@@ -49,7 +49,7 @@ public partial class ShopEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
-        var ring = await s.Player.AddItemAsync(character.Id, new { templateId = await s.Player.SrdItemIdAsync("Arrow"), quantity = 2, overrides = new { requiresAttunement = true } });
+        var ring = await s.Player.AddItemAsync(character.Id, new { templateId = await s.Player.SrdItemIdAsync("Arrow"), quantity = 2, overrides = new { system = new { requiresAttunement = true } } });
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, ring.Id, new { attuned = true })).StatusCode);
         var arrows = await s.Player.AddItemAsync(character.Id, new { templateId = await s.Player.SrdItemIdAsync("Arrow"), quantity = 2 });
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
@@ -81,7 +81,7 @@ public partial class ShopEndpointsTests
         await s.Dm.GiveMoneyAsync(mine.Id, 100);
         await s.Dm.GiveMoneyAsync(theirs.Id, 100);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var bread = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, priceCp = 2 });
+        var bread = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Pan" }, price = 2 });
         await (await s.Player.BuyAsync(shop.Id, mine.Id, bread.Id)).ReadTradeAsync();
         await (await s.Player.BuyAsync(shop.Id, mine.Id, bread.Id, 2)).ReadTradeAsync();
         await (await other.BuyAsync(shop.Id, theirs.Id, bread.Id)).ReadTradeAsync();
@@ -107,7 +107,7 @@ public partial class ShopEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var last = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Última poción", category = "Consumable" }, priceCp = 50, stock = 1 });
+        var last = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Última poción", category = "Consumable" }, price = 50, stock = 1 });
 
         using var scopeA = factory.Services.CreateScope();
         using var scopeB = factory.Services.CreateScope();

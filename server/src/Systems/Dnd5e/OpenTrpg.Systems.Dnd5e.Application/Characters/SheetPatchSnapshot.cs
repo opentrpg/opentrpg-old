@@ -41,7 +41,7 @@ public static class SheetPatchSnapshot
         Bonds = patch.Bonds is null ? null : character.Character.Bonds,
         Flaws = patch.Flaws is null ? null : character.Character.Flaws,
         BackgroundDetail = patch.BackgroundDetail is null ? null : character.BackgroundDetail,
-        CopperPieces = patch.CopperPieces is null ? null : character.Character.Money,
+        Money = patch.Money is null ? null : character.Character.Money,
         HeightInches = patch.HeightInches.IsSet ? new Optional<int?>(character.Character.HeightInches) : default,
         WeightPounds = patch.WeightPounds.IsSet ? new Optional<int?>(character.Character.WeightPounds) : default,
     };

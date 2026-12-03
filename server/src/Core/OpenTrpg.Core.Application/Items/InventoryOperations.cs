@@ -97,7 +97,7 @@ public sealed class InventoryOperations(
             case ChangeRequestTypes.AdjustMoney:
                 var money = Deserialize<AdjustMoneyRequest>(request.PayloadJson);
                 await ValidateAsync(moneyValidator, money, cancellationToken);
-                character.AdjustMoney(money.DeltaCp, now);
+                character.AdjustMoney(money.Delta, now);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(request), request.Type, "Not an inventory change request.");

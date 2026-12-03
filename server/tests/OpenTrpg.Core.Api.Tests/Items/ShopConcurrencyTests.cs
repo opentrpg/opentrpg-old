@@ -52,7 +52,7 @@ public class ShopConcurrencyTests(ConcurrencyApiFactory factory) : IClassFixture
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
         await s.Dm.GiveMoneyAsync(character.Id, 1000);
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
-        var last = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Última poción", category = "Consumable" }, priceCp = 50, stock = 1 });
+        var last = await s.Dm.AddShopItemAsync(shop.Id, new { overrides = new { name = "Última poción", category = "Consumable" }, price = 50, stock = 1 });
 
         factory.Interceptor.Arm();
         var response = await s.Player.BuyAsync(shop.Id, character.Id, last.Id);

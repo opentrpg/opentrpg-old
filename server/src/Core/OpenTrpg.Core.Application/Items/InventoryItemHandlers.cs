@@ -85,19 +85,19 @@ public sealed class AdjustMoneyHandler(
 
         if (mode == SheetEditMode.Direct)
         {
-            character.AdjustMoney(request.DeltaCp, clock.UtcNow);
+            character.AdjustMoney(request.Delta, clock.UtcNow);
             await unitOfWork.SaveChangesAsync(cancellationToken);
             await notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);
             return new InventoryChangeResult(null, await reader.BuildAsync(character, cancellationToken), null);
         }
 
-        if (character.Money + (long)request.DeltaCp is < 0 or > Character.MaxMoney)
+        if (character.Money + (long)request.Delta is < 0 or > Character.MaxMoney)
         {
-            throw AppException.Validation("deltaCp", Strings.ItemMoneyResultOutOfRange);
+            throw AppException.Validation("delta", Strings.ItemMoneyResultOutOfRange);
         }
 
         var trimmed = request with { Reason = string.IsNullOrWhiteSpace(request.Reason) ? null : request.Reason.Trim() };
-        var changeRequest = await operations.RequestAsync(character, currentUserId, ChangeRequestTypes.AdjustMoney, trimmed, cancellationToken, new { copperPieces = character.Money });
+        var changeRequest = await operations.RequestAsync(character, currentUserId, ChangeRequestTypes.AdjustMoney, trimmed, cancellationToken, new { money = character.Money });
         return new InventoryChangeResult(null, null, changeRequest);
     }
 }

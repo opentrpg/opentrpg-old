@@ -72,6 +72,10 @@ public sealed record Dnd5eCharacterDetailDto
 
     public int InspirationMax { get; init; } = 1;
 
+    public int? HeightInches { get; init; }
+
+    public int? WeightPounds { get; init; }
+
     public required IReadOnlyDictionary<string, int> HitDiceUsed { get; init; }
 
     public required string BackgroundDetail { get; init; }

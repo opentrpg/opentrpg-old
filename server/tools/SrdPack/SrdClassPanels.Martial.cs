@@ -10,7 +10,7 @@ internal static partial class SrdClassPanels
         List("natural-explorer", "natural-explorer-1-terrain-type", "paw", "classFeatures", "natural-explorer-terrains",
             Values(("count", ByLevel((1, 1), (6, 2), (10, 3))))),
         From(2, Action("hunters-mark", "spellcasting-ranger", "Hunter's Mark", "bonus", "eye", null,
-            new JsonObject { ["kind"] = "concentrate", ["spell"] = "hunters-mark" })),
+            new JsonObject { ["kind"] = "concentrate", ["spell"] = "hunters-mark", ["dice"] = "1d6" })),
         From(5, Note("extra-attack", "ranger-extra-attack", "Attacks with each Attack action", Values(("attacks", (JsonNode)"2")))),
     ];
 

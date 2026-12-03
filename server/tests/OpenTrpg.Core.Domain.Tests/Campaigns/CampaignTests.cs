@@ -15,39 +15,38 @@ public partial class CampaignTests
     [Fact]
     public void Create_registers_the_creator_as_owner_member()
     {
-        var campaign = Campaign.Create("  Nombre  ", null, _owner, Now);
+        var campaign = Campaign.Create("  Nombre  ", null, _owner, "test-system", Now);
 
         Assert.Equal("Nombre", campaign.Name);
         Assert.Equal(string.Empty, campaign.Description);
         Assert.Equal(_owner, campaign.OwnerId);
-        Assert.Equal(Campaign.DefaultSystemId, campaign.SystemId);
+        Assert.Equal("test-system", campaign.SystemId);
         Assert.Equal(Now, campaign.UpdatedAt);
         var member = Assert.Single(campaign.Members);
         Assert.Equal((campaign.Id, _owner, CampaignRole.Owner, Now), (member.CampaignId, member.UserId, member.Role, member.JoinedAt));
     }
 
     [Theory]
-    [InlineData(null, "dnd5e")]
-    [InlineData("", "dnd5e")]
-    [InlineData("   ", "dnd5e")]
-    [InlineData("dnd5e", "dnd5e")]
-    [InlineData("  DnD5e ", "dnd5e")]
+    [InlineData("other", "other")]
+    [InlineData("  OtHer5 ", "other5")]
     [InlineData("my-system-2", "my-system-2")]
-    public void Create_normalizes_the_game_system(string? systemId, string expected)
+    public void Create_normalizes_the_game_system(string systemId, string expected)
     {
-        var campaign = Campaign.Create("Nombre", null, _owner, Now, systemId: systemId);
+        var campaign = Campaign.Create("Nombre", null, _owner, systemId, Now);
 
         Assert.Equal(expected, campaign.SystemId);
     }
 
     [Theory]
-    [InlineData("dnd 5e")]
-    [InlineData("dnd_5e")]
-    [InlineData("dñd5e")]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("sys 5")]
+    [InlineData("sys_5")]
+    [InlineData("sÿs5")]
     [InlineData("a234567890123456789012345678901234")]
     public void Create_rejects_malformed_game_systems(string systemId)
     {
-        var error = Assert.Throws<DomainException>(() => Campaign.Create("Nombre", null, _owner, Now, systemId: systemId));
+        var error = Assert.Throws<DomainException>(() => Campaign.Create("Nombre", null, _owner, systemId, Now));
         Assert.Equal(DomainErrorKind.RuleViolation, error.Kind);
     }
 
@@ -56,7 +55,7 @@ public partial class CampaignTests
     {
         var systemId = new string('a', Campaign.SystemIdMaxLength);
 
-        Assert.Equal(systemId, Campaign.Create("Nombre", null, _owner, Now, systemId: systemId).SystemId);
+        Assert.Equal(systemId, Campaign.Create("Nombre", null, _owner, systemId, Now).SystemId);
     }
 
     [Theory]
@@ -64,15 +63,15 @@ public partial class CampaignTests
     [InlineData("   ")]
     public void Create_rejects_empty_names(string name)
     {
-        var error = Assert.Throws<DomainException>(() => Campaign.Create(name, null, _owner, Now));
+        var error = Assert.Throws<DomainException>(() => Campaign.Create(name, null, _owner, "test-system", Now));
         Assert.Equal(DomainErrorKind.RuleViolation, error.Kind);
     }
 
     [Fact]
     public void Create_rejects_too_long_name_or_description()
     {
-        Assert.Throws<DomainException>(() => Campaign.Create(new string('n', Campaign.NameMaxLength + 1), null, _owner, Now));
-        Assert.Throws<DomainException>(() => Campaign.Create("ok", new string('d', Campaign.DescriptionMaxLength + 1), _owner, Now));
+        Assert.Throws<DomainException>(() => Campaign.Create(new string('n', Campaign.NameMaxLength + 1), null, _owner, "test-system", Now));
+        Assert.Throws<DomainException>(() => Campaign.Create("ok", new string('d', Campaign.DescriptionMaxLength + 1), _owner, "test-system", Now));
     }
 
     [Theory]
@@ -89,7 +88,7 @@ public partial class CampaignTests
     [Fact]
     public void UpdateDetails_requires_at_least_dm_and_keeps_null_fields()
     {
-        var campaign = Campaign.Create("Nombre", "Descripción", _owner, Now);
+        var campaign = Campaign.Create("Nombre", "Descripción", _owner, "test-system", Now);
         campaign.AddMember(_owner, _dm, CampaignRole.DM, Now);
         campaign.AddMember(_owner, _player, CampaignRole.Player, Now);
 
@@ -101,7 +100,7 @@ public partial class CampaignTests
 
     private Campaign NewCampaign()
     {
-        var campaign = Campaign.Create("Campaña", "", _owner, Now);
+        var campaign = Campaign.Create("Campaña", "", _owner, "test-system", Now);
         campaign.AddMember(_owner, _dm, CampaignRole.DM, Now);
         campaign.AddMember(_owner, _player, CampaignRole.Player, Now);
         return campaign;

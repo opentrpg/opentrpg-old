@@ -6,7 +6,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed class PanelEffectRunner(
+public sealed partial class PanelEffectRunner(
     Dnd5eCharacter character,
     CharacterSheet sheet,
     PanelExprContext context,
@@ -53,12 +53,7 @@ public sealed class PanelEffectRunner(
         var effects = row.Effects ?? [];
         if (parameters.End)
         {
-            foreach (var state in effects.Where(e => e.Kind == PanelEffectKinds.State && e.Key is not null))
-            {
-                character.EndState(state.Key!, now);
-            }
-
-            return [new PanelEffectResultDto(PanelEffectKinds.State) { Success = false }];
+            return End(effects);
         }
 
         if (row.Cost is { } cost)

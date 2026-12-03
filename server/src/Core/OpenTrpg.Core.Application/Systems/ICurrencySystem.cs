@@ -4,6 +4,8 @@ public interface ICurrencySystem
 {
     IReadOnlyList<Denomination> Denominations { get; }
 
+    string Noun { get; }
+
     string Format(long amount);
 }
 

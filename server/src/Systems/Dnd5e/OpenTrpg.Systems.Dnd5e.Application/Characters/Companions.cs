@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
+using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.ChangeRequests;
@@ -81,6 +82,7 @@ public sealed class SetCompanionHandler(
     ICharacterCompanionRepository companions,
     ICharacterSheetService sheets,
     IChangeRequestRepository changeRequests,
+    CampaignSystems systems,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -130,7 +132,7 @@ public sealed class SetCompanionHandler(
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, changeRequest.Id, now, cancellationToken);
 
         var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: changeRequest.Id), cancellationToken)).Single();
-        return new CompanionResult(null, ChangeRequestDto.From(view));
+        return new CompanionResult(null, ChangeRequestDto.From(view, await systems.ForCampaignAsync(view.Request.CampaignId, cancellationToken)));
     }
 }
 

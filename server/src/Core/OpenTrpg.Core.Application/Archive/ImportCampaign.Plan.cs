@@ -46,9 +46,9 @@ public sealed partial class ImportCampaignHandler
             ArchiveJson.String(details, "name", Campaign.NameMaxLength),
             ArchiveJson.OptionalString(details, "description", Campaign.DescriptionMaxLength),
             user.Id,
+            system.Id,
             now,
-            ArchiveJson.OptionalString(details, "timeZoneId", 64) is { } zone && CampaignSchedule.IsValidTimeZone(zone) ? zone : null,
-            system.Id);
+            ArchiveJson.OptionalString(details, "timeZoneId", 64) is { } zone && CampaignSchedule.IsValidTimeZone(zone) ? zone : null);
         var offsets = details["reminderOffsetsMinutes"] is JsonArray list
             ? list.Select(o => o is JsonValue v && v.TryGetValue<int>(out var minutes) ? minutes : throw CampaignArchiveErrors.Invalid(Strings.ArchiveRemindersInvalid)).ToList()
             : null;

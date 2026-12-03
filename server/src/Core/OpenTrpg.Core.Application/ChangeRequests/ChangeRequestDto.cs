@@ -1,5 +1,8 @@
 using System.Text.Json;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
+using OpenTrpg.Core.Application.Resources;
+using OpenTrpg.Core.Application.Systems;
+using OpenTrpg.Core.Domain.Characters;
 
 namespace OpenTrpg.Core.Application.ChangeRequests;
 
@@ -11,6 +14,7 @@ public sealed record ChangeRequestDto(
     Guid RequestedByUserId,
     string RequestedByDisplayName,
     string Type,
+    string TypeLabel,
     JsonElement Payload,
     string Status,
     Guid? ResolvedByUserId,
@@ -22,7 +26,7 @@ public sealed record ChangeRequestDto(
 {
     private static readonly JsonElement EmptyObject = JsonDocument.Parse("{}").RootElement.Clone();
 
-    public static ChangeRequestDto From(ChangeRequestView view)
+    public static ChangeRequestDto From(ChangeRequestView view, IGameSystem system)
     {
         var request = view.Request;
         return new ChangeRequestDto(
@@ -32,7 +36,8 @@ public sealed record ChangeRequestDto(
             view.CharacterName,
             request.RequestedByUserId,
             view.RequestedByDisplayName,
-            request.Type.ToString(),
+            request.Type,
+            LabelOf(system, request.Type),
             ParsePayload(request.PayloadJson),
             request.Status.ToString(),
             request.ResolvedByUserId,
@@ -42,6 +47,17 @@ public sealed record ChangeRequestDto(
             request.CreatedAt,
             request.BeforeJson is null ? null : ParsePayload(request.BeforeJson));
     }
+
+    public static string LabelOf(IGameSystem system, string type) => type switch
+    {
+        ChangeRequestTypes.Activate => Strings.ChangeRequestTypeActivate,
+        ChangeRequestTypes.AddItem => Strings.ChangeRequestTypeAddItem,
+        ChangeRequestTypes.RemoveItem => Strings.ChangeRequestTypeRemoveItem,
+        ChangeRequestTypes.CustomItem => Strings.ChangeRequestTypeCustomItem,
+        ChangeRequestTypes.AdjustMoney => Strings.ChangeRequestTypeAdjustMoney,
+        ChangeRequestTypes.Other => Strings.ChangeRequestTypeOther,
+        _ => system.ChangeRequests.TypeLabel(type) ?? type,
+    };
 
     private static JsonElement ParsePayload(string json)
     {

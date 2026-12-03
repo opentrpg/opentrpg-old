@@ -28,7 +28,7 @@
     <value>The new owner must be a member of the campaign.</value>
   </data>
   <data name="CampaignNoCharactersToShare" xml:space="preserve">
-    <value>There are no characters to share the gold among.</value>
+    <value>There are no characters to share the money among.</value>
   </data>
   <data name="CampaignNotMember" xml:space="preserve">
     <value>You are not a member of the campaign.</value>
@@ -73,10 +73,10 @@
     <value>The role must be DM or Player. Ownership can only be changed through a transfer.</value>
   </data>
   <data name="CampaignStashMoneyInsufficient" xml:space="preserve">
-    <value>There is not that much gold in the party stash.</value>
+    <value>There is not that much money in the party stash.</value>
   </data>
   <data name="CampaignStashMoneyNotEnoughToShare" xml:space="preserve">
-    <value>There is not enough gold in the stash to share.</value>
+    <value>There is not enough money in the stash to share.</value>
   </data>
   <data name="CampaignStashMoneyTooHigh" xml:space="preserve">
     <value>The stash money cannot exceed {0}.</value>

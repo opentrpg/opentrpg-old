@@ -48,7 +48,7 @@
   SQLite; enums by name. Optional lists store null as SQL NULL.
 - SQLite cannot order or compare `DateTimeOffset`, so repositories sort and filter by date in
   memory (campaigns have at most a few hundred sessions). Emails are stored lower-case.
-- Campaign gold uses value-based concurrency; characters use a version bumped by the domain.
+- Campaign stash money uses value-based concurrency; characters use a version bumped by the domain.
 - Token hashes are SHA-256 lower-case hex. Reminders are looked up by send time among unsent,
   not abandoned ones.
 

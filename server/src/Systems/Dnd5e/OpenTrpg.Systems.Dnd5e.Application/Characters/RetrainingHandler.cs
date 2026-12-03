@@ -1,4 +1,5 @@
 using System.Text.Json;
+using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
@@ -19,6 +20,7 @@ public sealed class RetrainingHandler(
     RetrainingPlanner planner,
     ICharacterSheetService sheets,
     IChangeRequestRepository changeRequests,
+    CampaignSystems systems,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -58,7 +60,7 @@ public sealed class RetrainingHandler(
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, changeRequest.Id, now, cancellationToken);
         var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: changeRequest.Id), cancellationToken)).Single();
-        return new RetrainResult(null, ChangeRequestDto.From(view));
+        return new RetrainResult(null, ChangeRequestDto.From(view, await systems.ForCampaignAsync(view.Request.CampaignId, cancellationToken)));
     }
 
     public Task ApplyApprovedAsync(Dnd5eCharacter character, string payloadJson, DateTimeOffset now, CancellationToken cancellationToken)

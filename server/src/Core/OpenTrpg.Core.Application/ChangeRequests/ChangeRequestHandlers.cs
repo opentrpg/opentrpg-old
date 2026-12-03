@@ -12,7 +12,7 @@ using FluentValidation;
 
 namespace OpenTrpg.Core.Application.ChangeRequests;
 
-public sealed class ListChangeRequestsHandler(ICampaignAccess access, IChangeRequestRepository changeRequests)
+public sealed class ListChangeRequestsHandler(ICampaignAccess access, IChangeRequestRepository changeRequests, CampaignSystems systems)
 {
     public async Task<IReadOnlyList<ChangeRequestDto>> HandleAsync(Guid currentUserId, Guid campaignId, string? status, CancellationToken cancellationToken = default)
     {
@@ -32,11 +32,12 @@ public sealed class ListChangeRequestsHandler(ICampaignAccess access, IChangeReq
                 RequestedByUserId: role.IsAtLeast(CampaignRole.DM) ? null : currentUserId,
                 Status: statusFilter),
             cancellationToken);
-        return views.Select(ChangeRequestDto.From).ToList();
+        var system = await systems.ForCampaignAsync(campaignId, cancellationToken);
+        return views.Select(v => ChangeRequestDto.From(v, system)).ToList();
     }
 }
 
-public sealed class ChangeRequestLoader(IChangeRequestRepository changeRequests, ICampaignAccess access)
+public sealed class ChangeRequestLoader(IChangeRequestRepository changeRequests, ICampaignAccess access, CampaignSystems systems)
 {
     public async Task<(ChangeRequestView View, CampaignRole Role)> LoadViewAsync(Guid requestId, Guid actorUserId, CancellationToken cancellationToken)
     {
@@ -56,7 +57,10 @@ public sealed class ChangeRequestLoader(IChangeRequestRepository changeRequests,
     }
 
     public async Task<ChangeRequestDto> ToDtoAsync(Guid requestId, CancellationToken cancellationToken) =>
-        ChangeRequestDto.From((await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: requestId), cancellationToken)).Single());
+        await ToDtoAsync((await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: requestId), cancellationToken)).Single(), cancellationToken);
+
+    public async Task<ChangeRequestDto> ToDtoAsync(ChangeRequestView view, CancellationToken cancellationToken) =>
+        ChangeRequestDto.From(view, await systems.ForCampaignAsync(view.Request.CampaignId, cancellationToken));
 }
 
 public sealed class GetChangeRequestHandler(ChangeRequestLoader loader)
@@ -69,7 +73,7 @@ public sealed class GetChangeRequestHandler(ChangeRequestLoader loader)
             throw AppException.Forbidden(Strings.ChangeRequestViewForbidden);
         }
 
-        return ChangeRequestDto.From(view);
+        return await loader.ToDtoAsync(view, cancellationToken);
     }
 }
 

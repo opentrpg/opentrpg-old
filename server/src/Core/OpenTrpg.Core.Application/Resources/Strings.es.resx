@@ -264,6 +264,24 @@
   <data name="ChangeRequestStatusInvalid" xml:space="preserve">
     <value>El estado debe ser {0}.</value>
   </data>
+  <data name="ChangeRequestTypeActivate" xml:space="preserve">
+    <value>Activación</value>
+  </data>
+  <data name="ChangeRequestTypeAddItem" xml:space="preserve">
+    <value>Añadir objeto</value>
+  </data>
+  <data name="ChangeRequestTypeAdjustMoney" xml:space="preserve">
+    <value>Ajuste de dinero</value>
+  </data>
+  <data name="ChangeRequestTypeCustomItem" xml:space="preserve">
+    <value>Objeto personalizado</value>
+  </data>
+  <data name="ChangeRequestTypeOther" xml:space="preserve">
+    <value>Otro</value>
+  </data>
+  <data name="ChangeRequestTypeRemoveItem" xml:space="preserve">
+    <value>Quitar objeto</value>
+  </data>
   <data name="ChangeRequestViewForbidden" xml:space="preserve">
     <value>No puedes ver esta solicitud.</value>
   </data>
@@ -495,9 +513,6 @@
   <data name="ItemDescriptionListTooLong" xml:space="preserve">
     <value>La descripción admiten como máximo {0} entradas de {1} caracteres.</value>
   </data>
-  <data name="ItemGoldAmountNonZero" xml:space="preserve">
-    <value>Indica una cantidad de oro distinta de 0.</value>
-  </data>
   <data name="ItemIndexesTooMany" xml:space="preserve">
     <value>Indica como máximo {0} índices.</value>
   </data>
@@ -511,7 +526,7 @@
     <value>Solo el dueño del personaje o un DM pueden ver su inventario.</value>
   </data>
   <data name="ItemMoneyAmountNonZero" xml:space="preserve">
-    <value>Indica una cantidad de dinero distinta de 0.</value>
+    <value>Indica una cantidad de {0} distinta de 0.</value>
   </data>
   <data name="ItemMoneyDeltaOutOfRange" xml:space="preserve">
     <value>La cantidad debe estar entre -{0} y {1}.</value>
@@ -591,17 +606,26 @@
   <data name="ItemStashCharacterNotInCampaign" xml:space="preserve">
     <value>El personaje no existe en la campaña.</value>
   </data>
-  <data name="ItemStashGoldAdded" xml:space="preserve">
-    <value>Oro añadido al alijo</value>
+  <data name="ItemStashMoneyAdded" xml:space="preserve">
+    <value>{0} añadido al alijo</value>
   </data>
-  <data name="ItemStashGoldShare" xml:space="preserve">
-    <value>Reparto del oro del grupo</value>
+  <data name="ItemStashMoneyInsufficient" xml:space="preserve">
+    <value>No hay tanto {0} en el alijo del grupo.</value>
   </data>
-  <data name="ItemStashGoldWithdrawn" xml:space="preserve">
-    <value>Oro retirado del alijo</value>
+  <data name="ItemStashMoneyNotEnoughToShare" xml:space="preserve">
+    <value>No hay {0} suficiente en el alijo para repartir.</value>
+  </data>
+  <data name="ItemStashMoneyShare" xml:space="preserve">
+    <value>Reparto del {0} del grupo</value>
   </data>
   <data name="ItemStashMoneyTooHigh" xml:space="preserve">
-    <value>El oro del alijo no puede superar {0}.</value>
+    <value>El {0} del alijo no puede superar {1}.</value>
+  </data>
+  <data name="ItemStashMoneyWithdrawn" xml:space="preserve">
+    <value>{0} retirado del alijo</value>
+  </data>
+  <data name="ItemStashNoCharactersToShare" xml:space="preserve">
+    <value>No hay personajes entre los que repartir el {0}.</value>
   </data>
   <data name="ItemStashNotFound" xml:space="preserve">
     <value>El objeto no está en el alijo del grupo.</value>

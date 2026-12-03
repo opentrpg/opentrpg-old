@@ -76,7 +76,8 @@ public sealed class InventoryOperations(
         changeRequests.Add(request);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, request.Id, clock.UtcNow, cancellationToken);
-        return ChangeRequestDto.From((await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: request.Id), cancellationToken)).Single());
+        var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: request.Id), cancellationToken)).Single();
+        return ChangeRequestDto.From(view, await systems.ForCampaignAsync(view.Request.CampaignId, cancellationToken));
     }
 
     public async Task ApplyApprovedAsync(Character character, ChangeRequest request, DateTimeOffset now, CancellationToken cancellationToken)

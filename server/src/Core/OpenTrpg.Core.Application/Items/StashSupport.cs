@@ -26,10 +26,6 @@ public sealed class StashSupport(
     ITransactionRepository transactions,
     CampaignSystems systems)
 {
-    public static string GoldAddedName => Strings.ItemStashGoldAdded;
-    public static string GoldWithdrawnName => Strings.ItemStashGoldWithdrawn;
-    public static string GoldShareName => Strings.ItemStashGoldShare;
-
     public async Task<PartyStashItem> LoadItemAsync(Guid campaignId, Guid itemId, CancellationToken cancellationToken)
     {
         var item = await stash.GetAsync(itemId, cancellationToken);

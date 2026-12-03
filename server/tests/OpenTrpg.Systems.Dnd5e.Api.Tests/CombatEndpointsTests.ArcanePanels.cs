@@ -82,12 +82,19 @@ public partial class CombatEndpointsTests
         var recovered = await RunAsync(s.Player, wizard.Id, new { classIndex = "wizard", row = "arcane-recovery", @params = new { slotLevels = new[] { 3 } } });
         var again = await s.Player.Client.PostAsJsonAsync(PanelUrl(wizard.Id), new { classIndex = "wizard", row = "arcane-recovery", @params = new { slotLevels = new[] { 1 } } });
         var marked = await RunAsync(s.Player, ranger.Id, new { classIndex = "ranger", row = "hunters-mark" });
+        var unmarked = await RunAsync(s.Player, ranger.Id, new { classIndex = "ranger", row = "hunters-mark", @params = new { end = true } });
 
         Assert.Equal([(1, 1), (2, 0), (3, 0)], recovered.Character.Combat.SpellSlots.Select(x => (x.Level, x.Used)));
         Assert.Equal(HttpStatusCode.BadRequest, again.StatusCode);
         Assert.True(Assert.Single(marked.Results).Success);
         Assert.True(Assert.Single(marked.Character.Combat.Panels).Rows.Single(r => r.Id == "hunters-mark").Active);
         Assert.False(Assert.Single(ranger.Combat.Panels).Rows.Single(r => r.Id == "hunters-mark").Active);
+        Assert.Equal("1d6", Assert.Single(Assert.Single(ranger.Combat.Panels).Rows.Single(r => r.Id == "hunters-mark").Effects!).Dice);
+        Assert.Equal("hunters-mark", marked.Character.ConcentratingOnSpellIndex);
+        var ended = Assert.Single(unmarked.Results);
+        Assert.Equal(("concentrate", (bool?)false), (ended.Kind, ended.Success));
+        Assert.False(Assert.Single(unmarked.Character.Combat.Panels).Rows.Single(r => r.Id == "hunters-mark").Active);
+        Assert.Null(unmarked.Character.ConcentratingOnSpellIndex);
         Assert.Equal("1", Assert.Single(marked.Character.Combat.Panels).Rows.Single(r => r.Id == "favored-enemy").Values!["count"]);
     }
 }

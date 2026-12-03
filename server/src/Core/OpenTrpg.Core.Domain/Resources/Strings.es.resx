@@ -28,7 +28,7 @@
     <value>El nuevo propietario debe ser miembro de la campaña.</value>
   </data>
   <data name="CampaignNoCharactersToShare" xml:space="preserve">
-    <value>No hay personajes entre los que repartir el oro.</value>
+    <value>No hay personajes entre los que repartir el dinero.</value>
   </data>
   <data name="CampaignNotMember" xml:space="preserve">
     <value>No eres miembro de la campaña.</value>
@@ -73,10 +73,10 @@
     <value>El rol debe ser DM o Player. La propiedad solo se cambia mediante una transferencia.</value>
   </data>
   <data name="CampaignStashMoneyInsufficient" xml:space="preserve">
-    <value>No hay tanto oro en el alijo del grupo.</value>
+    <value>No hay tanto dinero en el alijo del grupo.</value>
   </data>
   <data name="CampaignStashMoneyNotEnoughToShare" xml:space="preserve">
-    <value>No hay oro suficiente en el alijo para repartir.</value>
+    <value>No hay dinero suficiente en el alijo para repartir.</value>
   </data>
   <data name="CampaignStashMoneyTooHigh" xml:space="preserve">
     <value>El dinero del alijo no puede superar {0}.</value>

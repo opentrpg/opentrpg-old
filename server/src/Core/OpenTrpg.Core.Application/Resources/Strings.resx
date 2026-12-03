@@ -264,6 +264,24 @@
   <data name="ChangeRequestStatusInvalid" xml:space="preserve">
     <value>The status must be {0}.</value>
   </data>
+  <data name="ChangeRequestTypeActivate" xml:space="preserve">
+    <value>Activation</value>
+  </data>
+  <data name="ChangeRequestTypeAddItem" xml:space="preserve">
+    <value>Add item</value>
+  </data>
+  <data name="ChangeRequestTypeAdjustMoney" xml:space="preserve">
+    <value>Money adjustment</value>
+  </data>
+  <data name="ChangeRequestTypeCustomItem" xml:space="preserve">
+    <value>Custom item</value>
+  </data>
+  <data name="ChangeRequestTypeOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="ChangeRequestTypeRemoveItem" xml:space="preserve">
+    <value>Remove item</value>
+  </data>
   <data name="ChangeRequestViewForbidden" xml:space="preserve">
     <value>You cannot view this request.</value>
   </data>
@@ -495,9 +513,6 @@
   <data name="ItemDescriptionListTooLong" xml:space="preserve">
     <value>The description allows at most {0} entries of {1} characters.</value>
   </data>
-  <data name="ItemGoldAmountNonZero" xml:space="preserve">
-    <value>Provide a gold amount other than 0.</value>
-  </data>
   <data name="ItemIndexesTooMany" xml:space="preserve">
     <value>Provide at most {0} indexes.</value>
   </data>
@@ -511,7 +526,7 @@
     <value>Only the character owner or a DM can view their inventory.</value>
   </data>
   <data name="ItemMoneyAmountNonZero" xml:space="preserve">
-    <value>Provide a money amount other than 0.</value>
+    <value>Provide a {0} amount other than 0.</value>
   </data>
   <data name="ItemMoneyDeltaOutOfRange" xml:space="preserve">
     <value>The amount must be between -{0} and {1}.</value>
@@ -591,17 +606,26 @@
   <data name="ItemStashCharacterNotInCampaign" xml:space="preserve">
     <value>The character does not exist in the campaign.</value>
   </data>
-  <data name="ItemStashGoldAdded" xml:space="preserve">
-    <value>Gold added to the stash</value>
+  <data name="ItemStashMoneyAdded" xml:space="preserve">
+    <value>{0} added to the stash</value>
   </data>
-  <data name="ItemStashGoldShare" xml:space="preserve">
-    <value>Party gold split</value>
+  <data name="ItemStashMoneyInsufficient" xml:space="preserve">
+    <value>There is not that much {0} in the party stash.</value>
   </data>
-  <data name="ItemStashGoldWithdrawn" xml:space="preserve">
-    <value>Gold withdrawn from the stash</value>
+  <data name="ItemStashMoneyNotEnoughToShare" xml:space="preserve">
+    <value>There is not enough {0} in the stash to share.</value>
+  </data>
+  <data name="ItemStashMoneyShare" xml:space="preserve">
+    <value>Party {0} split</value>
   </data>
   <data name="ItemStashMoneyTooHigh" xml:space="preserve">
-    <value>The stash gold cannot exceed {0}.</value>
+    <value>The stash {0} cannot exceed {1}.</value>
+  </data>
+  <data name="ItemStashMoneyWithdrawn" xml:space="preserve">
+    <value>{0} withdrawn from the stash</value>
+  </data>
+  <data name="ItemStashNoCharactersToShare" xml:space="preserve">
+    <value>There are no characters to share the {0} among.</value>
   </data>
   <data name="ItemStashNotFound" xml:space="preserve">
     <value>The item is not in the party stash.</value>

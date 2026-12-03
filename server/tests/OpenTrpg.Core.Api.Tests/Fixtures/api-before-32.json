@@ -1428,6 +1428,7 @@
               "rounds": null,
               "clears": null,
               "spell": null,
+              "dice": null,
               "baseDice": null,
               "dicePerLevel": null,
               "cap": null,
@@ -4756,6 +4757,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -7393,6 +7395,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -7860,6 +7863,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "Activate",
+      "typeLabel": "Activación",
       "payload": {},
       "status": "Pending",
       "resolvedByUserId": null,
@@ -7883,6 +7887,7 @@
         "requestedByUserId": "<player>",
         "requestedByDisplayName": "Player User",
         "type": "Activate",
+        "typeLabel": "Activación",
         "payload": {},
         "status": "Pending",
         "resolvedByUserId": null,
@@ -7906,6 +7911,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "Activate",
+      "typeLabel": "Activación",
       "payload": {},
       "status": "Pending",
       "resolvedByUserId": null,
@@ -7928,6 +7934,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "Activate",
+      "typeLabel": "Activación",
       "payload": {},
       "status": "Approved",
       "resolvedByUserId": "<dm>",
@@ -9087,6 +9094,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -9498,6 +9506,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "EditSheet",
+      "typeLabel": "Edición de hoja",
       "payload": {
         "alignment": "Neutral",
         "notes": "Notas nuevas"
@@ -9526,6 +9535,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "EditSheet",
+      "typeLabel": "Edición de hoja",
       "payload": {
         "alignment": "Neutral",
         "notes": "Notas nuevas"
@@ -9554,6 +9564,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "EditSheet",
+      "typeLabel": "Edición de hoja",
       "payload": {
         "backstory": "Otra historia"
       },
@@ -9580,6 +9591,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "EditSheet",
+      "typeLabel": "Edición de hoja",
       "payload": {
         "backstory": "Otra historia"
       },
@@ -9606,6 +9618,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "EditSheet",
+      "typeLabel": "Edición de hoja",
       "payload": {
         "overrides": [
           {
@@ -9640,6 +9653,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "EditSheet",
+      "typeLabel": "Edición de hoja",
       "payload": {
         "overrides": [
           {
@@ -10824,6 +10838,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -12390,6 +12405,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -13956,6 +13972,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -15523,6 +15540,7 @@
                       "key": null,
                       "rounds": null,
                       "spell": null,
+                      "dice": null,
                       "baseDice": null,
                       "dicePerLevel": null,
                       "cap": null,
@@ -17098,6 +17116,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -18664,6 +18683,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -20230,6 +20250,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -21796,6 +21817,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -23363,6 +23385,7 @@
                       "key": null,
                       "rounds": null,
                       "spell": null,
+                      "dice": null,
                       "baseDice": null,
                       "dicePerLevel": null,
                       "cap": null,
@@ -25032,6 +25055,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -26638,6 +26662,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -28234,6 +28259,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -29800,6 +29826,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -31490,6 +31517,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -33056,6 +33084,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -34622,6 +34651,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -38382,6 +38412,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -40150,6 +40181,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -40825,6 +40857,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "AddItem",
+      "typeLabel": "Añadir objeto",
       "payload": {
         "templateId": "<id27>",
         "quantity": 2
@@ -40879,6 +40912,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "AddItem",
+      "typeLabel": "Añadir objeto",
       "payload": {
         "templateId": "<id27>",
         "quantity": 2
@@ -41139,6 +41173,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "RemoveItem",
+      "typeLabel": "Quitar objeto",
       "payload": {
         "itemId": "<id61>",
         "itemName": "Longsword"
@@ -41269,6 +41304,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "AdjustMoney",
+      "typeLabel": "Ajuste de dinero",
       "payload": {
         "delta": -100,
         "reason": "Gasto"
@@ -41296,6 +41332,7 @@
       "requestedByUserId": "<player>",
       "requestedByDisplayName": "Player User",
       "type": "AdjustMoney",
+      "typeLabel": "Ajuste de dinero",
       "payload": {
         "delta": -100,
         "reason": "Gasto"
@@ -41324,6 +41361,7 @@
         "requestedByUserId": "<player>",
         "requestedByDisplayName": "Player User",
         "type": "AdjustMoney",
+        "typeLabel": "Ajuste de dinero",
         "payload": {
           "delta": -100,
           "reason": "Gasto"
@@ -41346,6 +41384,7 @@
         "requestedByUserId": "<player>",
         "requestedByDisplayName": "Player User",
         "type": "RemoveItem",
+        "typeLabel": "Quitar objeto",
         "payload": {
           "itemId": "<id61>",
           "itemName": "Longsword"
@@ -41368,6 +41407,7 @@
         "requestedByUserId": "<player>",
         "requestedByDisplayName": "Player User",
         "type": "AddItem",
+        "typeLabel": "Añadir objeto",
         "payload": {
           "templateId": "<id27>",
           "quantity": 2
@@ -41417,6 +41457,7 @@
         "requestedByUserId": "<player>",
         "requestedByDisplayName": "Player User",
         "type": "EditSheet",
+        "typeLabel": "Edición de hoja",
         "payload": {
           "overrides": [
             {
@@ -41446,6 +41487,7 @@
         "requestedByUserId": "<player>",
         "requestedByDisplayName": "Player User",
         "type": "EditSheet",
+        "typeLabel": "Edición de hoja",
         "payload": {
           "backstory": "Otra historia"
         },
@@ -41467,6 +41509,7 @@
         "requestedByUserId": "<player>",
         "requestedByDisplayName": "Player User",
         "type": "EditSheet",
+        "typeLabel": "Edición de hoja",
         "payload": {
           "alignment": "Neutral",
           "notes": "Notas nuevas"
@@ -41490,6 +41533,7 @@
         "requestedByUserId": "<player>",
         "requestedByDisplayName": "Player User",
         "type": "Activate",
+        "typeLabel": "Activación",
         "payload": {},
         "status": "Approved",
         "resolvedByUserId": "<dm>",
@@ -41532,6 +41576,7 @@
           "requestedByUserId": "<player>",
           "requestedByDisplayName": "Player User",
           "type": "RemoveItem",
+          "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id61>",
             "itemName": "Longsword"
@@ -42871,6 +42916,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -43662,6 +43708,7 @@
           "requestedByUserId": "<player>",
           "requestedByDisplayName": "Player User",
           "type": "RemoveItem",
+          "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id61>",
             "itemName": "Longsword"
@@ -45001,6 +45048,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -47063,6 +47111,7 @@
           "requestedByUserId": "<player>",
           "requestedByDisplayName": "Player User",
           "type": "RemoveItem",
+          "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id61>",
             "itemName": "Longsword"
@@ -48495,6 +48544,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -49528,8 +49578,8 @@
     }
   },
   {
-    "step": "stash.gold",
-    "request": "POST /api/v1/campaigns/<campaign>/stash/gold",
+    "step": "stash.money",
+    "request": "POST /api/v1/campaigns/<campaign>/stash/money",
     "status": 200,
     "body": {
       "money": 1000,
@@ -49609,8 +49659,8 @@
     }
   },
   {
-    "step": "stash.gold.split",
-    "request": "POST /api/v1/campaigns/<campaign>/stash/gold/split",
+    "step": "stash.money.split",
+    "request": "POST /api/v1/campaigns/<campaign>/stash/money/split",
     "status": 200,
     "body": {
       "money": 0,
@@ -49789,6 +49839,7 @@
           "requestedByUserId": "<player>",
           "requestedByDisplayName": "Player User",
           "type": "RemoveItem",
+          "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id61>",
             "itemName": "Longsword"
@@ -51221,6 +51272,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -51807,6 +51859,7 @@
           "requestedByUserId": "<player>",
           "requestedByDisplayName": "Player User",
           "type": "RemoveItem",
+          "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id61>",
             "itemName": "Longsword"
@@ -53239,6 +53292,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -53825,6 +53879,7 @@
           "requestedByUserId": "<player>",
           "requestedByDisplayName": "Player User",
           "type": "RemoveItem",
+          "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id61>",
             "itemName": "Longsword"
@@ -55257,6 +55312,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
@@ -55871,6 +55927,7 @@
           "requestedByUserId": "<player>",
           "requestedByDisplayName": "Player User",
           "type": "RemoveItem",
+          "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id61>",
             "itemName": "Longsword"
@@ -57303,6 +57360,7 @@
                     "key": null,
                     "rounds": null,
                     "spell": null,
+                    "dice": null,
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,

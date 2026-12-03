@@ -48,7 +48,7 @@ public sealed class SubmitCharacterHandler(
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, request.Id, clock.UtcNow, cancellationToken);
 
         var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: request.Id), cancellationToken)).Single();
-        return ChangeRequestDto.From(view);
+        return ChangeRequestDto.From(view, system);
     }
 }
 

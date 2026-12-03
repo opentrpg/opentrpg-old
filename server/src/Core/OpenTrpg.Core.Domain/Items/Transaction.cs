@@ -17,9 +17,9 @@ public enum TransactionType
 
     StashReturn,
 
-    StashGoldAdd,
+    StashMoneyAdd,
 
-    StashGoldSplit,
+    StashMoneySplit,
 }
 
 public sealed class Transaction : EntityBase

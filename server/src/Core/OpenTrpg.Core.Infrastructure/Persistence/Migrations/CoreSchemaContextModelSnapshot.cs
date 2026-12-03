@@ -57,10 +57,8 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("SystemId")
                         .IsRequired()
-                        .ValueGeneratedOnAdd()
                         .HasMaxLength(32)
-                        .HasColumnType("character varying(32)")
-                        .HasDefaultValue("dnd5e");
+                        .HasColumnType("character varying(32)");
 
                     b.Property<string>("TimeZoneId")
                         .IsRequired()

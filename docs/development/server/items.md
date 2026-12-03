@@ -41,11 +41,13 @@
   character creates a change request (AddItem for a catalog item without overrides, CustomItem for
   anything else, RemoveItem, AdjustMoney). The same code applies a direct change and an approved
   request. Equipping or attuning recalculates the sheet and caps current hit points.
-- Party stash: shared loot and gold of a campaign. Every member sees it, the DM manages it, and
+- Party stash: shared loot and money of a campaign. Every member sees it, the DM manages it, and
   characters take items and give them back (players only when the campaign allows it, and only with
   their own characters). Every movement is recorded as a transaction. Taking is atomic and the
   versions of the entry and the character make concurrent takes fail with 409. Attuned items cannot
-  be given back; gold is never withdrawn below 0; splitting gold leaves the remainder in the stash.
+  be given back; money is never withdrawn below 0; splitting money leaves the remainder in the stash.
+  Money movements are `StashMoneyAdd` and `StashMoneySplit` transactions; their names and the stash money
+  messages quote the system's money noun (`ICurrencySystem.Noun`), checked before the unit-less domain guards.
 - Shops: players only see open shops (404 otherwise). Buying and selling are atomic (one
   `SaveChanges`); the versions of the character and the shop item make concurrent trades fail with
   409. Selling pays the shop's buyback percentage of the matching shop item's price or the template

@@ -74,6 +74,6 @@ public sealed class UpdateSheetHandler(
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, request.Id, clock.UtcNow, cancellationToken);
 
         var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: request.Id), cancellationToken)).Single();
-        return new SheetPatchResult(null, ChangeRequestDto.From(view));
+        return new SheetPatchResult(null, ChangeRequestDto.From(view, system));
     }
 }

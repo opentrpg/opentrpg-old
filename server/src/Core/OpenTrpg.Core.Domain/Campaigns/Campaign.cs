@@ -9,8 +9,6 @@ public sealed partial class Campaign : EntityBase
     public const int NameMaxLength = 100;
     public const int DescriptionMaxLength = 2000;
 
-    public const string DefaultSystemId = "dnd5e";
-
     public const int SystemIdMaxLength = 32;
 
     public const long MaxStashMoney = 1_000_000_000_000;
@@ -27,7 +25,7 @@ public sealed partial class Campaign : EntityBase
 
     public Guid OwnerId { get; private set; }
 
-    public string SystemId { get; private set; } = DefaultSystemId;
+    public string SystemId { get; private set; } = string.Empty;
 
     public DateTimeOffset UpdatedAt { get; private set; }
 
@@ -44,7 +42,7 @@ public sealed partial class Campaign : EntityBase
     public IReadOnlyCollection<CampaignMember> Members => _members;
 
     public static Campaign Create(
-        string name, string? description, Guid ownerId, DateTimeOffset now, string? timeZoneId = null, string? systemId = null)
+        string name, string? description, Guid ownerId, string systemId, DateTimeOffset now, string? timeZoneId = null)
     {
         var campaign = new Campaign
         {
@@ -60,15 +58,10 @@ public sealed partial class Campaign : EntityBase
         return campaign;
     }
 
-    public static string NormalizeSystemId(string? systemId)
+    public static string NormalizeSystemId(string systemId)
     {
-        if (string.IsNullOrWhiteSpace(systemId))
-        {
-            return DefaultSystemId;
-        }
-
-        var value = systemId.Trim().ToLowerInvariant();
-        if (value.Length > SystemIdMaxLength || !value.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9') or '-'))
+        var value = (systemId ?? string.Empty).Trim().ToLowerInvariant();
+        if (value.Length == 0 || value.Length > SystemIdMaxLength || !value.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9') or '-'))
         {
             throw DomainException.RuleViolation(
                 string.Format(Strings.CampaignSystemIdInvalid, SystemIdMaxLength));

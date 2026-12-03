@@ -1,5 +1,3 @@
-using OpenTrpg.Core.Domain.Campaigns;
-
 namespace OpenTrpg.Core.Application.Systems;
 
 public interface IGameSystemRegistry
@@ -32,7 +30,7 @@ public sealed class GameSystemRegistry : IGameSystemRegistry
         }
 
         All = all;
-        Default = all.FirstOrDefault(s => s.Id == Campaign.DefaultSystemId) ?? all[0];
+        Default = all[0];
     }
 
     public IReadOnlyList<IGameSystem> All { get; }

@@ -1080,6 +1080,18 @@
   <data name="Dnd5eAdjustmentsInvalid" xml:space="preserve">
     <value>The adjustments are not valid.</value>
   </data>
+  <data name="Dnd5eChangeRequestTypeCompanion" xml:space="preserve">
+    <value>Animal companion</value>
+  </data>
+  <data name="Dnd5eChangeRequestTypeEditSheet" xml:space="preserve">
+    <value>Sheet edit</value>
+  </data>
+  <data name="Dnd5eChangeRequestTypeItemEnhancement" xml:space="preserve">
+    <value>Item enhancement</value>
+  </data>
+  <data name="Dnd5eChangeRequestTypeRetrainChoice" xml:space="preserve">
+    <value>Enhancement or feat change</value>
+  </data>
   <data name="Dnd5eChangeRequestUnsupported" xml:space="preserve">
     <value>This request type is not supported yet.</value>
   </data>
@@ -1097,6 +1109,9 @@
   </data>
   <data name="Dnd5eCurrencyGold" xml:space="preserve">
     <value>Gold pieces</value>
+  </data>
+  <data name="Dnd5eCurrencyNoun" xml:space="preserve">
+    <value>gold</value>
   </data>
   <data name="Dnd5eCurrencyPlatinum" xml:space="preserve">
     <value>Platinum pieces</value>

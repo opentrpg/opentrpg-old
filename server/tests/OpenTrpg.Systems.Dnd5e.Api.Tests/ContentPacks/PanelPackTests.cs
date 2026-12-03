@@ -29,7 +29,8 @@ public partial class PanelPackTests(ContentPackApiFactory factory) : IClassFixtu
               { "id": "j", "kind": "die", "byLevel": { "1": "2d6", "3": "21d6" } },
               { "id": "k", "kind": "note", "text": "x", "values": { "v": "1" } },
               { "id": "l", "kind": "note", "text": "x", "values": { "v": "1" }, "labels": { "v": "V", "w": "W" }, "localizedLabels": { "1x": { "v": "V" }, "es": { "w": "W" } } },
-              { "id": "m", "kind": "action", "label": "M", "effects": [{ "kind": "state", "key": "s", "modifiers": [{ "kind": "speed", "value": "1" }, { "kind": "damageBonus" }] }] }
+              { "id": "m", "kind": "action", "label": "M", "effects": [{ "kind": "state", "key": "s", "modifiers": [{ "kind": "speed", "value": "1" }, { "kind": "damageBonus" }] }] },
+              { "id": "n", "kind": "action", "label": "N", "effects": [{ "kind": "concentrate", "spell": "s", "dice": "1d7" }] }
             ]
             """);
         var pack = CreationPack.Build();
@@ -62,6 +63,7 @@ public partial class PanelPackTests(ContentPackApiFactory factory) : IClassFixtu
                      "classes[0].panel[12].localizedLabels.es.w:",
                      "classes[0].panel[13].effects[0].modifiers[0].kind:",
                      "classes[0].panel[13].effects[0].modifiers[1].value:",
+                     "classes[0].panel[14].effects[0].dice:",
                  })
         {
             Assert.Contains(errors, e => e.StartsWith(path, StringComparison.Ordinal));

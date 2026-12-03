@@ -35,7 +35,7 @@ Campaigns.OwnerId uuid NO
 Campaigns.PlayersCanTakeFromStash boolean NO
 Campaigns.ReminderOffsetsMinutesJson character varying(256) NO
 Campaigns.StashMoney bigint NO
-Campaigns.SystemId character varying(32) NO default 'dnd5e'::character varying
+Campaigns.SystemId character varying(32) NO
 Campaigns.TimeZoneId character varying(64) NO
 Campaigns.UpdatedAt timestamp with time zone NO
 CatalogAbilityScoreMethods.DataJson text NO

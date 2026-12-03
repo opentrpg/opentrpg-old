@@ -12,7 +12,7 @@ public class CampaignStashTests
     [Fact]
     public void New_campaigns_let_players_take_from_an_empty_stash()
     {
-        var campaign = Campaign.Create("Campaña", null, _owner, Now);
+        var campaign = Campaign.Create("Campaña", null, _owner, "test-system", Now);
 
         Assert.True(campaign.PlayersCanTakeFromStash);
         Assert.Equal(0, campaign.StashMoney);
@@ -21,7 +21,7 @@ public class CampaignStashTests
     [Fact]
     public void Settings_change_whether_players_take_from_the_stash()
     {
-        var campaign = Campaign.Create("Campaña", null, _owner, Now);
+        var campaign = Campaign.Create("Campaña", null, _owner, "test-system", Now);
 
         campaign.UpdateSettings(_owner, null, null, Now, playersCanTakeFromStash: false);
         Assert.False(campaign.PlayersCanTakeFromStash);
@@ -31,9 +31,9 @@ public class CampaignStashTests
     }
 
     [Fact]
-    public void Stash_gold_is_added_and_withdrawn_but_never_below_zero()
+    public void Stash_money_is_added_and_withdrawn_but_never_below_zero()
     {
-        var campaign = Campaign.Create("Campaña", null, _owner, Now);
+        var campaign = Campaign.Create("Campaña", null, _owner, "test-system", Now);
 
         campaign.AdjustStashMoney(500, Now);
         campaign.AdjustStashMoney(-200, Now);
@@ -47,7 +47,7 @@ public class CampaignStashTests
     [Fact]
     public void Splitting_gives_equal_shares_and_keeps_the_remainder()
     {
-        var campaign = Campaign.Create("Campaña", null, _owner, Now);
+        var campaign = Campaign.Create("Campaña", null, _owner, "test-system", Now);
         campaign.AdjustStashMoney(1000, Now);
 
         var share = campaign.SplitStashMoney(3, Now);
@@ -56,9 +56,9 @@ public class CampaignStashTests
     }
 
     [Fact]
-    public void Splitting_needs_recipients_and_enough_gold()
+    public void Splitting_needs_recipients_and_enough_money()
     {
-        var campaign = Campaign.Create("Campaña", null, _owner, Now);
+        var campaign = Campaign.Create("Campaña", null, _owner, "test-system", Now);
         campaign.AdjustStashMoney(2, Now);
 
         Assert.Throws<DomainException>(() => campaign.SplitStashMoney(0, Now));

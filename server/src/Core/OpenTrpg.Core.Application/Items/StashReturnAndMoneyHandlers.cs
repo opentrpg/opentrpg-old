@@ -69,20 +69,21 @@ public sealed class StashMoneyHandler(
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
 {
-    public async Task<PartyStashDto> HandleAsync(Guid currentUserId, Guid campaignId, StashGoldRequest request, CancellationToken cancellationToken = default)
+    public async Task<PartyStashDto> HandleAsync(Guid currentUserId, Guid campaignId, StashMoneyRequest request, CancellationToken cancellationToken = default)
     {
         await access.RequireAsync(campaignId, currentUserId, CampaignRole.DM, cancellationToken);
         var campaign = await campaigns.GetWithMembersAsync(campaignId, cancellationToken) ?? throw CampaignErrors.CampaignNotFound();
         var now = clock.UtcNow;
 
-        MoneyLimits.EnsureStashCanReceive(campaign, request.Delta, (await systems.ForCampaignAsync(campaignId, cancellationToken)).Currency);
+        var currency = (await systems.ForCampaignAsync(campaignId, cancellationToken)).Currency;
+        MoneyLimits.EnsureStashCanReceive(campaign, request.Delta, currency);
         campaign.AdjustStashMoney(request.Delta, now);
         support.Record(
             campaignId,
             null,
             currentUserId,
-            TransactionType.StashGoldAdd,
-            request.Delta > 0 ? StashSupport.GoldAddedName : StashSupport.GoldWithdrawnName,
+            TransactionType.StashMoneyAdd,
+            request.Delta > 0 ? MoneyLimits.StashAddedName(currency) : MoneyLimits.StashWithdrawnName(currency),
             1,
             Math.Abs((long)request.Delta),
             now);
@@ -102,19 +103,20 @@ public sealed class SplitStashMoneyHandler(
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
 {
-    public async Task<PartyStashDto> HandleAsync(Guid currentUserId, Guid campaignId, SplitStashGoldRequest request, CancellationToken cancellationToken = default)
+    public async Task<PartyStashDto> HandleAsync(Guid currentUserId, Guid campaignId, SplitStashMoneyRequest request, CancellationToken cancellationToken = default)
     {
         var targets = PartyLoader.Select(await party.LoadAsync(campaignId, currentUserId, cancellationToken), request.CharacterIds);
         var campaign = await campaigns.GetWithMembersAsync(campaignId, cancellationToken) ?? throw CampaignErrors.CampaignNotFound();
         var now = clock.UtcNow;
 
-        var share = campaign.SplitStashMoney(targets.Count, now);
         var currency = (await systems.ForCampaignAsync(campaignId, cancellationToken)).Currency;
+        MoneyLimits.EnsureStashCanSplit(campaign, targets.Count, currency);
+        var share = campaign.SplitStashMoney(targets.Count, now);
         foreach (var character in targets)
         {
             MoneyLimits.EnsureCharacterCanReceive(character, share, currency);
             character.AdjustMoney(share, now);
-            support.Record(campaignId, character.Id, currentUserId, TransactionType.StashGoldSplit, StashSupport.GoldShareName, 1, share, now);
+            support.Record(campaignId, character.Id, currentUserId, TransactionType.StashMoneySplit, MoneyLimits.StashShareName(currency), 1, share, now);
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);

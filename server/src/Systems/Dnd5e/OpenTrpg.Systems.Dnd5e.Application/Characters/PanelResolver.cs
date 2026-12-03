@@ -133,6 +133,7 @@ public static class PanelResolver
             Key = effect.Key,
             Rounds = effect.Rounds,
             Spell = effect.Spell,
+            Dice = effect.Dice,
             BaseDice = effect.BaseDice,
             DicePerLevel = effect.DicePerLevel,
             Cap = effect.Cap,

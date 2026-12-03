@@ -12,6 +12,7 @@
 - Change requests: DMs see all of a campaign's requests, players only their own. Approval applies the payload
   in the same transaction with the same logic as a direct edit; removing an equipped item makes the system
   recalculate the sheet. `Other` requests carry nothing to apply (409). `Before` holds the previous values
-  of what the payload changes (null when there is nothing to compare).
+  of what the payload changes (null when there is nothing to compare). `TypeLabel` is the localized name of
+  `Type`: the core labels its own types, the campaign's system labels its types, any other type is shown as is.
 - The activity feed is an in-memory ring buffer per campaign (200 entries), visible to DMs.
 - Realtime notifications default to no-op; the API host replaces them with the SignalR notifier.

@@ -31,13 +31,13 @@ public partial class PartyStashEndpointsTests
 
         await GoldAsync(s.Dm, s.CampaignId, 500);
         var stash = await GoldAsync(s.Dm, s.CampaignId, -200);
-        var tooMuch = await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/gold", new { delta = -301 });
+        var tooMuch = await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/money", new { delta = -301 });
 
         Assert.Equal(300, stash.CopperPieces);
         Assert.Equal(HttpStatusCode.BadRequest, tooMuch.StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/gold", new { delta = 0 })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/money", new { delta = 0 })).StatusCode);
         var log = await TransactionsAsync(s.Dm, s.CampaignId);
-        Assert.Equal([("StashGoldAdd", 200), ("StashGoldAdd", 500)], log.Items.Select(t => (t.Type, t.TotalCp)));
+        Assert.Equal([("StashMoneyAdd", 200), ("StashMoneyAdd", 500)], log.Items.Select(t => (t.Type, t.TotalCp)));
     }
 
     [Fact]
@@ -53,7 +53,7 @@ public partial class PartyStashEndpointsTests
         await s.Player.CreateCharacterAsync(s.CampaignId, "Borrador sin parte");
         await GoldAsync(s.Dm, s.CampaignId, 1000);
 
-        var response = await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/gold/split", new { });
+        var response = await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/money/split", new { });
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal(1, (await response.Content.ReadFromJsonAsync<PartyStashDto>())!.CopperPieces);
@@ -62,7 +62,7 @@ public partial class PartyStashEndpointsTests
             Assert.Equal(333, (await s.Player.GetInventoryAsync(character.Id)).CopperPieces);
         }
 
-        var splits = (await TransactionsAsync(s.Dm, s.CampaignId)).Items.Where(t => t.Type == "StashGoldSplit").ToList();
+        var splits = (await TransactionsAsync(s.Dm, s.CampaignId)).Items.Where(t => t.Type == "StashMoneySplit").ToList();
         Assert.Equal(3, splits.Count);
         Assert.All(splits, t => Assert.Equal(333, t.TotalCp));
     }
@@ -75,7 +75,7 @@ public partial class PartyStashEndpointsTests
         var b = await ItemTestHelpers.ActiveFighterAsync(s.Player, s.Dm, s.CampaignId, "B");
         await GoldAsync(s.Dm, s.CampaignId, 101);
 
-        var response = await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/gold/split", new { characterIds = new[] { a.Id } });
+        var response = await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/money/split", new { characterIds = new[] { a.Id } });
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal(0, (await response.Content.ReadFromJsonAsync<PartyStashDto>())!.CopperPieces);

@@ -21,6 +21,15 @@ public sealed class Dnd5eChangeRequestSystem(
 {
     public IReadOnlyList<string> Types => Dnd5eChangeRequestTypes.All;
 
+    public string? TypeLabel(string type) => type switch
+    {
+        Dnd5eChangeRequestTypes.EditSheet => Strings.Dnd5eChangeRequestTypeEditSheet,
+        Dnd5eChangeRequestTypes.Companion => Strings.Dnd5eChangeRequestTypeCompanion,
+        Dnd5eChangeRequestTypes.ItemEnhancement => Strings.Dnd5eChangeRequestTypeItemEnhancement,
+        Dnd5eChangeRequestTypes.RetrainChoice => Strings.Dnd5eChangeRequestTypeRetrainChoice,
+        _ => null,
+    };
+
     public async Task<JsonObject?> SnapshotAsync(CharacterRef character, string type, JsonElement payload, CancellationToken cancellationToken = default) =>
         type == Dnd5eChangeRequestTypes.EditSheet ? await sheet.SnapshotAsync(character, payload, cancellationToken) : null;
 

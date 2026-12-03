@@ -77,7 +77,11 @@ internal sealed partial class ContentPackValidator
                 Clears = effect.Clears is null ? null : TextList($"{path}.clears", effect.Clears, 10, IndexMaxLength),
                 Modifiers = StateModifiers($"{path}.modifiers", effect.Modifiers),
             },
-            PanelEffectKinds.Concentrate => parsed with { Spell = RequiredReference($"{path}.spell", effect.Spell) },
+            PanelEffectKinds.Concentrate => parsed with
+            {
+                Spell = RequiredReference($"{path}.spell", effect.Spell),
+                Dice = DiceOnly($"{path}.dice", effect.Dice, required: false),
+            },
             _ => parsed with
             {
                 BaseDice = DiceOnly($"{path}.baseDice", effect.BaseDice, required: true),

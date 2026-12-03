@@ -98,6 +98,8 @@ internal sealed class PackPanelEffectJson
 
     public string? Spell { get; set; }
 
+    public string? Dice { get; set; }
+
     public string? BaseDice { get; set; }
 
     public string? DicePerLevel { get; set; }

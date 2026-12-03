@@ -51,13 +51,13 @@ public class CampaignScheduleTests
     [Fact]
     public void A_new_campaign_has_the_given_or_fallback_time_zone_and_default_reminders()
     {
-        var withZone = Campaign.Create("Campaña", null, Guid.NewGuid(), Now, "America/New_York");
-        var fallback = Campaign.Create("Campaña", null, Guid.NewGuid(), Now);
+        var withZone = Campaign.Create("Campaña", null, Guid.NewGuid(), "test-system", Now, "America/New_York");
+        var fallback = Campaign.Create("Campaña", null, Guid.NewGuid(), "test-system", Now);
 
         Assert.Equal("America/New_York", withZone.TimeZoneId);
         Assert.Equal(CampaignSchedule.FallbackTimeZoneId, fallback.TimeZoneId);
         Assert.Equal([1440, 120], fallback.ReminderOffsetsMinutes);
-        Assert.Throws<DomainException>(() => Campaign.Create("Campaña", null, Guid.NewGuid(), Now, "Mars/Olympus"));
+        Assert.Throws<DomainException>(() => Campaign.Create("Campaña", null, Guid.NewGuid(), "test-system", Now, "Mars/Olympus"));
     }
 
     [Fact]
@@ -65,7 +65,7 @@ public class CampaignScheduleTests
     {
         var owner = Guid.NewGuid();
         var player = Guid.NewGuid();
-        var campaign = Campaign.Create("Campaña", null, owner, Now);
+        var campaign = Campaign.Create("Campaña", null, owner, "test-system", Now);
         campaign.AddMember(owner, player, CampaignRole.Player, Now);
 
         Assert.Equal(DomainErrorKind.Forbidden, Assert.Throws<DomainException>(() => campaign.UpdateSettings(player, "UTC", null, Now)).Kind);

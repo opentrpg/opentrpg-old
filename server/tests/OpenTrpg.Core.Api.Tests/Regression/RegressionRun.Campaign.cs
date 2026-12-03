@@ -89,8 +89,8 @@ internal sealed partial class RegressionRun
         var inventory = await Step("inventory.get.after-stash", _player, HttpMethod.Get, $"/api/v1/characters/{id}/inventory");
         var characterItem = FindItem(inventory, _ids["longsword"], last: true);
         await Step("stash.item.return", _player, HttpMethod.Post, $"{stash}/items/return", new { characterId = id, characterItemId = characterItem, quantity = 1 });
-        await Step("stash.gold", _dm, HttpMethod.Post, $"{stash}/gold", new { delta = 1000 });
-        await Step("stash.gold.split", _dm, HttpMethod.Post, $"{stash}/gold/split");
+        await Step("stash.money", _dm, HttpMethod.Post, $"{stash}/money", new { delta = 1000 });
+        await Step("stash.money.split", _dm, HttpMethod.Post, $"{stash}/money/split");
         await Step("stash.item.delete", _dm, HttpMethod.Delete, $"{stash}/items/{stashItem}");
 
         var messages = $"/api/v1/campaigns/{c}/messages";

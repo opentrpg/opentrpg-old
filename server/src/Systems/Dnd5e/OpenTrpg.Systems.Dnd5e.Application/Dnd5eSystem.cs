@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Core.Application.Systems;
@@ -11,7 +10,7 @@ namespace OpenTrpg.Systems.Dnd5e.Application;
 
 public sealed class Dnd5eSystem(IServiceProvider services) : IGameSystem
 {
-    public const string SystemId = Campaign.DefaultSystemId;
+    public const string SystemId = "dnd5e";
 
     public const string Name = "Dungeons & Dragons 5e (SRD 5.1)";
 
@@ -85,6 +84,8 @@ public sealed class Dnd5eCurrencySystem : ICurrencySystem
         new("po", Strings.Dnd5eCurrencyGold, 100),
         new("ppt", Strings.Dnd5eCurrencyPlatinum, 1000),
     ];
+
+    public string Noun => Strings.Dnd5eCurrencyNoun;
 
     public string Format(long amount) => string.Format(Strings.Dnd5eCurrencyAmount, amount);
 }

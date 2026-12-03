@@ -82,7 +82,7 @@ public partial class CampaignArchiveRoundTripTests
         var bought = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.ShopUrl(shopId)}/buy", new { characterId = fighter.Id, shopItemId = shopItem["id"]!.GetValue<Guid>() });
         Assert.True(bought.IsSuccessStatusCode, await bought.Content.ReadAsStringAsync());
         Assert.True((await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/items", new { overrides = new { name = "Gema" }, quantity = 2 })).IsSuccessStatusCode);
-        Assert.True((await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/gold", new { delta = 300 })).IsSuccessStatusCode);
+        Assert.True((await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/money", new { delta = 300 })).IsSuccessStatusCode);
 
         var cover = await s.Dm.UploadOkAsync(ContentTestHelpers.Png(200, 100), "LoreAttachment", s.CampaignId);
         var lore = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/lore", new { title = "El valle", category = "Place", contentMarkdown = "Texto", visibility = "Players", coverFileId = cover.Id });

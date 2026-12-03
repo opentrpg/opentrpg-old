@@ -73,7 +73,7 @@ public static class DependencyInjection
 
         services.AddOptions<AppOptions>()
             .Bind(configuration.GetSection(AppOptions.SectionName))
-            .Validate(o => IsValidPublicUrl(o.PublicUrl), "App:PublicUrl is required and must be an absolute http(s) URL without path, for example https://dnd.example.com.")
+            .Validate(o => IsValidPublicUrl(o.PublicUrl), "App:PublicUrl is required and must be an absolute http(s) URL without path, for example https://trpg.example.com.")
             .Validate(o => CampaignSchedule.IsValidTimeZone(o.DefaultTimeZone), "App:DefaultTimeZone must be a valid IANA time zone id, for example Europe/Madrid.")
             .ValidateOnStart();
 

@@ -1080,6 +1080,18 @@
   <data name="Dnd5eAdjustmentsInvalid" xml:space="preserve">
     <value>Los ajustes no son válidos.</value>
   </data>
+  <data name="Dnd5eChangeRequestTypeCompanion" xml:space="preserve">
+    <value>Compañero animal</value>
+  </data>
+  <data name="Dnd5eChangeRequestTypeEditSheet" xml:space="preserve">
+    <value>Edición de hoja</value>
+  </data>
+  <data name="Dnd5eChangeRequestTypeItemEnhancement" xml:space="preserve">
+    <value>Mejora de objeto</value>
+  </data>
+  <data name="Dnd5eChangeRequestTypeRetrainChoice" xml:space="preserve">
+    <value>Cambio de mejora o dote</value>
+  </data>
   <data name="Dnd5eChangeRequestUnsupported" xml:space="preserve">
     <value>Este tipo de solicitud todavía no está soportado.</value>
   </data>
@@ -1097,6 +1109,9 @@
   </data>
   <data name="Dnd5eCurrencyGold" xml:space="preserve">
     <value>Piezas de oro</value>
+  </data>
+  <data name="Dnd5eCurrencyNoun" xml:space="preserve">
+    <value>oro</value>
   </data>
   <data name="Dnd5eCurrencyPlatinum" xml:space="preserve">
     <value>Piezas de platino</value>

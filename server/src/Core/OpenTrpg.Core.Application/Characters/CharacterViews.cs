@@ -44,7 +44,7 @@ public sealed class CharacterViews(CampaignSystems systems, IUserRepository user
             PortraitUrl = FileUrls.For(character.PortraitFileId),
             CreatedAt = character.CreatedAt,
             UpdatedAt = character.UpdatedAt,
-            PendingChangeRequests = pending.Select(ChangeRequestDto.From).ToList(),
+            PendingChangeRequests = pending.Select(v => ChangeRequestDto.From(v, system)).ToList(),
             SystemFields = JsonFields.From(WithoutCoreFields(systemFields, DetailCoreFields)),
         };
     }

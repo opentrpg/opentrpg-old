@@ -21,7 +21,7 @@ public sealed partial class RealtimeTests
         await connection.InvokeAsync("JoinCampaign", s.CampaignId);
 
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/combat", new { inspiration = true })).StatusCode);
-        Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/gold", new { delta = 10 })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/money", new { delta = 10 })).StatusCode);
 
         Assert.Equal((Guid?)hero.Id, (await updated.WaitAsync(EventTimeout)).CharacterId);
         Assert.Equal(s.CampaignId, (await stash.WaitAsync(EventTimeout)).CampaignId);

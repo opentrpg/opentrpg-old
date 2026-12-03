@@ -633,7 +633,7 @@ rating of a wild shape list only gives that value).
 | `recoverSlots` | `budget` (`Expr`), `maxSlotLevel` (1–9) | Recovers the spent slots of `params.slotLevels` (sum ≤ budget, each ≤ maxSlotLevel). |
 | `roll` | `expr` (**required**), `label`, `crit`, `compare` (`{ "op": "<=", "value": Expr }`) | Nothing changes; returns the expression and, with `compare` and `params.value`, whether the roll succeeds. |
 | `state` | `key` (**required**), `rounds` (1–100), `clears` (keys), `modifiers` | Starts a state of the character (server-side, every client sees it) and ends the `clears`. `params.end: true` ends the row's states instead. Rests end all states. While the state is on, its `modifiers` (up to 5: `{ "kind": "attackBonus" \| "damageBonus", "value": Expr or { "byLevel" }, "condition"?: "melee" \| "meleeStrength" \| "ranged" }`) apply to the character's attacks, each with a breakdown line labelled with the row's `label`. |
-| `concentrate` | `spell` (**required**) | Sets the character's concentration. |
+| `concentrate` | `spell` (**required**), `dice` (dice `NdM`, such as `1d6`) | Sets the character's concentration. `dice` is the extra damage the spell adds, shown on the row. `params.end: true` ends the concentration when it is on this spell. |
 | `spendSlotForDice` | `baseDice`, `dicePerLevel` (dice `NdM`, **required**), `cap` (1–20 dice), `bonusVs` | Spends a slot of `params.slotLevel` and returns the dice: base + one step per slot level above 1, at most `cap`. |
 
 ```json
@@ -663,7 +663,7 @@ remaining = `max - used`) of the row's resource, `costUses` (the same for the re
 evaluated, `available` (the cost can be paid) and `active` (one of its states is on). A `state` keeps its
 declared `rounds` in the effect; the server has no round clock, so it sends no rounds left and a state
 ends with `params.end`, another state's `clears` or a rest. An action with a `concentrate` effect is also `active`
-while the character concentrates on that spell. `list` rows carry `items`
+while the character concentrates on that spell, and `params.end` ends that concentration. `list` rows carry `items`
 (`[{ id, name, detail, prepared?, description? }]`, resolved by the server; the app does not query):
 `classFeatures` the options (`detail` empty, `description` the option's paragraphs), `spellbook` the spells
 (`detail` the spell level, `prepared`; the maximum is `sheet.spellcasting[].preparedMax`), `beasts` the catalog
@@ -675,7 +675,9 @@ dice; `filter` narrows to one key).
 runs a `pool`, `action` or `die` (with `resource`) row: its cost, then its effects. It returns
 `{ character, results }`, one result per effect (a `pool` or `die` row gives one): `kind`, `value`,
 `dice` (dice notation: `roll`, `spendSlotForDice`, `die`), `target` (`self` or `other`: `pool`, `heal`),
-`success` (`roll` with `compare`; `state`, `concentrate`), `targetCharacterId`. Messages are the app's. With `target: "other"`, `targetCharacterId`
+`success` (`roll` with `compare`; `state`, `concentrate`), `targetCharacterId`. With `params.end` the results are
+`{ kind: "state", success: false }` when the row has states (or nothing else ended) and
+`{ kind: "concentrate", success: false }` when the row's concentration ended. Messages are the app's. With `target: "other"`, `targetCharacterId`
 (optional) names a character of the same campaign (400 otherwise); the server only reports it, since a player
 changes only their own characters. 400 if the row does not exist at the class level, cannot run, or a
 resource, slot or rolled value is missing or out of range.

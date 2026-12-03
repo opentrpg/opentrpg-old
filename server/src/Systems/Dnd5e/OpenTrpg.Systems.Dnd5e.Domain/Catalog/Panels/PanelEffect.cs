@@ -38,6 +38,8 @@ public sealed record PanelEffect
 
     public string? Spell { get; init; }
 
+    public string? Dice { get; init; }
+
     public string? BaseDice { get; init; }
 
     public string? DicePerLevel { get; init; }

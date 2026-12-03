@@ -48,7 +48,7 @@ public sealed class CreateCampaignHandler(
             ? systems.Default
             : systems.Find(request.SystemId) ?? throw UnknownSystem(request.SystemId);
 
-        var campaign = Campaign.Create(request.Name, request.Description, user.Id, clock.UtcNow, defaults.TimeZoneId, system.Id);
+        var campaign = Campaign.Create(request.Name, request.Description, user.Id, system.Id, clock.UtcNow, defaults.TimeZoneId);
         campaigns.Add(campaign);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 

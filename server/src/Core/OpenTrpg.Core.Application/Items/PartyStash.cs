@@ -82,25 +82,25 @@ public sealed class ReturnStashItemRequestValidator : AbstractValidator<ReturnSt
     }
 }
 
-public sealed record StashGoldRequest(int Delta);
+public sealed record StashMoneyRequest(int Delta);
 
-public sealed class StashGoldRequestValidator : AbstractValidator<StashGoldRequest>
+public sealed class StashMoneyRequestValidator : AbstractValidator<StashMoneyRequest>
 {
-    public StashGoldRequestValidator(IGameSystemRegistry systems)
+    public StashMoneyRequestValidator(IGameSystemRegistry systems)
     {
         ArgumentNullException.ThrowIfNull(systems);
         RuleFor(x => x.Delta)
-            .NotEqual(0).WithMessage(_ => Strings.ItemGoldAmountNonZero)
+            .NotEqual(0).WithMessage(_ => MoneyLimits.AmountNonZeroMessage(systems.Default.Currency))
             .InclusiveBetween(-Character.MaxMoney, Character.MaxMoney)
             .WithMessage(_ => MoneyLimits.DeltaRangeMessage(systems.Default.Currency));
     }
 }
 
-public sealed record SplitStashGoldRequest(IReadOnlyList<Guid>? CharacterIds = null);
+public sealed record SplitStashMoneyRequest(IReadOnlyList<Guid>? CharacterIds = null);
 
-public sealed class SplitStashGoldRequestValidator : AbstractValidator<SplitStashGoldRequest>
+public sealed class SplitStashMoneyRequestValidator : AbstractValidator<SplitStashMoneyRequest>
 {
-    public SplitStashGoldRequestValidator()
+    public SplitStashMoneyRequestValidator()
     {
         RuleFor(x => x.CharacterIds!)
             .Must(ids => ids.Count <= PartyLoader.MaxCharacters)

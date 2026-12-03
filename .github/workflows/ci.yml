@@ -1,25 +1,31 @@
 name: CI
 
 on:
-  push:
-    branches: ["**"]
   pull_request:
+  push:
+    branches: [master]
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  VALIDATE: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   rules:
     name: Code rules
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash scripts/check-rules.sh
-      - run: bash scripts/version.sh check
+      - name: Check the code rules
+        run: bash scripts/check-rules.sh
+      - name: Check the host versions
+        run: bash scripts/version.sh check
 
   server:
-    name: Servidor .NET
+    name: Server (.NET)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -29,110 +35,17 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-      - run: dotnet restore
-      - run: dotnet build --no-restore --configuration Release
-      - run: dotnet test --no-build --configuration Release --logger "trx;LogFileName=results.trx"
+      - name: Restore
+        run: dotnet restore
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+      - name: Test
+        if: env.VALIDATE == 'true'
+        run: dotnet test --no-build --configuration Release --logger "trx;LogFileName=results.trx"
 
   app:
-    name: Cliente Flutter
+    name: App (Flutter)
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: app
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      # The pub workspace root is the repository root (ADR 0014): one pub get from app/ resolves
-      # both hosts and packages/core and packages/dnd5e, and flutter analyze run here walks both
-      # packages.
-      - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos
-      - run: flutter test
-
-  desktop:
-    # The desktop host (desktop/, Linux first): its tests (with the fakes and pumpRealApp of
-    # app/test) and a release build of the Linux bundle, kept as an artifact.
-    name: Escritorio Flutter (Linux)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: desktop
-    steps:
-      - uses: actions/checkout@v4
-      - name: Linux build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libsecret-1-dev
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos
-      - run: flutter test
-      - run: flutter build linux --release --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
-      # The AppImage, with appimagetool and the runtime pinned by version and checksum: download it,
-      # make it executable and open it. Built before Package moves the bundle.
-      - name: AppImage
-        env:
-          APPIMAGETOOL_URL: https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
-          APPIMAGETOOL_SHA256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
-          RUNTIME_URL: https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64
-          RUNTIME_SHA256: 2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
-        run: |
-          tools="$RUNNER_TEMP/appimage"
-          mkdir -p "$tools"
-          curl -fsSL -o "$tools/appimagetool" "$APPIMAGETOOL_URL"
-          curl -fsSL -o "$tools/runtime" "$RUNTIME_URL"
-          echo "$APPIMAGETOOL_SHA256  $tools/appimagetool" | sha256sum -c -
-          echo "$RUNTIME_SHA256  $tools/runtime" | sha256sum -c -
-          chmod +x "$tools/appimagetool"
-          SEMVER=$(../scripts/version.sh name)
-          name="opentrpg-desktop-$SEMVER-x86_64.AppImage"
-          packaging/build-appimage.sh "$SEMVER" "$PWD/$name" "$tools/appimagetool" "$tools/runtime"
-          echo "APPIMAGE_FILE=$name" >> "$GITHUB_ENV"
-      # A tar.gz keeps the executable bit (a zipped artifact loses it): unpack and run
-      # ./opentrpg_desktop. The APK job attaches it to the release of master.
-      - name: Package
-        run: |
-          SEMVER=$(../scripts/version.sh name)
-          name="opentrpg-desktop-$SEMVER-linux-x64"
-          mv build/linux/x64/release/bundle "$name"
-          tar -czf "$name.tar.gz" "$name"
-          echo "DESKTOP_FILE=$name.tar.gz" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: opentrpg-desktop-linux-x64
-          path: |
-            desktop/${{ env.DESKTOP_FILE }}
-            desktop/${{ env.APPIMAGE_FILE }}
-          if-no-files-found: error
-
-  docker:
-    name: API Docker image
-    runs-on: ubuntu-latest
-    needs: [server]
-    steps:
-      - uses: actions/checkout@v4
-      - id: version
-        run: echo "name=$(scripts/version.sh name)" >> "$GITHUB_OUTPUT"
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v6
-        with:
-          context: server
-          push: false
-          build-args: |
-            VERSION=${{ steps.version.outputs.name }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-  apk:
-    name: APK
-    runs-on: ubuntu-latest
-    needs: [app]
     defaults:
       run:
         working-directory: app
@@ -146,11 +59,66 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: flutter pub get
-      - run: flutter build apk --debug --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
-      - uses: actions/upload-artifact@v4
+      - name: Get packages
+        run: flutter pub get
+      - name: Analyze
+        if: env.VALIDATE == 'true'
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        if: env.VALIDATE == 'true'
+        run: flutter test
+      - name: Build the debug APK
+        run: flutter build apk --debug --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@v4
         with:
           name: opentrpg-apk-debug
           path: app/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 14
+
+  desktop:
+    name: Desktop (Flutter, Linux)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libsecret-1-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Analyze
+        if: env.VALIDATE == 'true'
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        if: env.VALIDATE == 'true'
+        run: flutter test
+      - name: Build the Linux bundle
+        run: flutter build linux --release --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
+
+  image:
+    name: API Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version
+        id: version
+        run: echo "name=$(scripts/version.sh name)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the image
+        uses: docker/build-push-action@v6
+        with:
+          context: server
+          push: false
+          build-args: |
+            VERSION=${{ steps.version.outputs.name }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

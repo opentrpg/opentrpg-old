@@ -10,16 +10,18 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public partial class PrivatePhbPackTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
+public partial class PrivateCorePackTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
-    private const string PackId = "phb-2014";
+    private const string PackFileName = "private-core.json";
+
+    private static readonly string PackId = ReadPackId();
 
     private static readonly string[] Classes =
         ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"];
 
     [Fact]
-    public async Task The_private_phb_pack_imports_with_every_content_kind_and_its_choices_reach_the_wizard()
+    public async Task The_private_core_pack_imports_with_every_content_kind_and_its_choices_reach_the_wizard()
     {
         if (FindPack() is not { } path)
         {

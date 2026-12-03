@@ -28,7 +28,7 @@
   slot level (`damage.atSlotLevel`), by character level for cantrips and healing by slot level
   are maps from level to dice; `MOD` in a heal expression stands for the spellcasting modifier.
   JSON keys are strings, so they are converted to ints.
-- `HeightWeightTable` (PHB chapter 4): height = base + height roll (inches); weight = base +
+- `HeightWeightTable` (a race's height and weight table): height = base + height roll (inches); weight = base +
   height roll x weight roll (pounds). Modifiers are dice expressions or whole numbers. No
   mechanical effect. A subrace table replaces the race one (`RaceDetail.heightWeightFor`).
 - Starting equipment is structured: items, "any martial weapon" picks by equipment category

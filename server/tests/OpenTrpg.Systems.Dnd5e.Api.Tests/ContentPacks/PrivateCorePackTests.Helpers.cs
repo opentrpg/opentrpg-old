@@ -10,7 +10,7 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public partial class PrivatePhbPackTests
+public partial class PrivateCorePackTests
 {
     private static async Task<T> GetAsync<T>(HttpClient client, string url)
     {
@@ -55,11 +55,22 @@ public partial class PrivatePhbPackTests
         return (await response.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
     }
 
+    private static string ReadPackId()
+    {
+        if (FindPack() is not { } path)
+        {
+            return string.Empty;
+        }
+
+        using var document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
+        return document.RootElement.GetProperty("id").GetString() ?? string.Empty;
+    }
+
     private static string? FindPack()
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
         {
-            var candidate = Path.Combine(directory.FullName, "content-packs", "phb-2014.json");
+            var candidate = Path.Combine(directory.FullName, "content-packs", PackFileName);
             if (File.Exists(candidate))
             {
                 return candidate;

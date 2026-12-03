@@ -5,8 +5,8 @@ and built from JSON in a `*Pack` helper; each test imports it into its own datab
 
 ## Real packs
 
-- `PrivatePhbPackTests` validates the operator's private PHB pack (`content-packs/phb-2014.json` at the repository
-  root, never committed, see `docs/content-packs.md`). Without the file the test passes without checking anything.
+- `PrivateCorePackTests` validates the operator's private core rules pack (`content-packs/private-core.json` at the
+  repository root, never committed, see `docs/content-packs.md`); the pack id is read from the file. Without the file the test passes without checking anything.
   When present it must import without errors and every content kind (subclasses, level choices, subraces,
   backgrounds, spells, feats, trinket table) must reach the catalog and the level-up wizard.
 - `PrivateThirdPartyPackTests` does the same for `content-packs/private-third-party.json`: it imports the pack,

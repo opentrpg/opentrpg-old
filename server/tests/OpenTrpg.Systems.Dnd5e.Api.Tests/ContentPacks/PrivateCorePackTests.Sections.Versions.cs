@@ -10,7 +10,7 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public partial class PrivatePhbPackTests
+public partial class PrivateCorePackTests
 {
     private async Task ClericAsync(CampaignScenario s)
     {

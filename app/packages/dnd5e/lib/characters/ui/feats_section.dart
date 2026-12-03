@@ -67,6 +67,7 @@ class FeatsSection extends StatelessWidget {
               subtitle: _subtitle(l, feat),
               trigger: feat.trigger,
               requirements: feat.requirements,
+              gm: context.l5e.gameMasterShort,
               uses: feat.uses,
               rechargeLabel: (recharge) => rechargeLabelOf(l, recharge),
               description: feat.description.isEmpty

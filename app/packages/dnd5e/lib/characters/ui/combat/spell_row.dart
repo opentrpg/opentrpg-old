@@ -96,7 +96,11 @@ class _SpellRowState extends ConsumerState<SpellRow>
         if (missing.isNotEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 2),
-            child: RequirementChips(missing, keyPrefix: 'spell-requirement-$spellIndex'),
+            child: RequirementChips(
+              missing,
+              keyPrefix: 'spell-requirement-$spellIndex',
+              gm: context.l5e.gameMasterShort,
+            ),
           ),
         if (about.isNotEmpty) Text(about, key: Key('spell-about-$spellIndex'), style: small),
         if (facts.isNotEmpty)

@@ -108,6 +108,7 @@ class ClassFeatureList extends ConsumerWidget {
             subtitle: f.subclassName,
             trigger: f.trigger,
             requirements: f.requirements,
+            gm: context.l5e.gameMasterShort,
             uses: f.uses,
             rechargeLabel: (recharge) => rechargeLabelOf(l, recharge),
             description: switch (descriptions[f.index]) {

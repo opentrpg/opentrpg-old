@@ -100,6 +100,7 @@ class LevelUpOptionCard extends StatelessWidget {
                 option.requirements,
                 key: Key('levelup-requirements-${option.index}'),
                 keyPrefix: 'levelup-requirement-${option.index}',
+                gm: context.l5e.gameMasterShort,
               ),
             ] else if (option.prerequisitesText != null) ...[
               const SizedBox(height: 4),

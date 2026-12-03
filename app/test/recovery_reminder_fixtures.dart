@@ -37,9 +37,10 @@ Map<String, dynamic> wizardJsonRecovery({
 
 Future<FakeCharactersRepository> pumpRecovery(
   WidgetTester tester,
-  Map<String, dynamic> json,
-) async {
-  final repo = FakeCharactersRepository(characters: [json]);
+  Map<String, dynamic> json, {
+  FakeCharactersRepository? repository,
+}) async {
+  final repo = repository ?? FakeCharactersRepository(characters: [json]);
   final character = CharacterDetail.fromJson(json);
   await tester.pumpWidget(
     ProviderScope(

@@ -124,7 +124,7 @@ mixin CharacterCombatApi on Dnd5eRepositoryBase {
     await jsonRequest('POST', '$dnd5eRoot/characters/$id/class-actions/$action', data: body),
   );
 
-  Future<CharacterDetail> runClassAction(
+  Future<PanelRunResult> runClassAction(
     String id,
     String classIndex,
     String rowId,
@@ -132,11 +132,21 @@ mixin CharacterCombatApi on Dnd5eRepositoryBase {
   ) async {
     final json = await jsonRequest(
       'POST',
-      '$dnd5eRoot/characters/$id/class-actions/run',
+      '$dnd5eRoot/characters/$id/class-actions',
       data: {'classIndex': classIndex, 'row': rowId, 'params': params},
     );
     final character = json['character'];
-    return CharacterDetail.fromJson(character is Map ? Map<String, dynamic>.from(character) : json);
+    final results = json['results'];
+    return PanelRunResult(
+      character: CharacterDetail.fromJson(
+        character is Map ? Map<String, dynamic>.from(character) : json,
+      ),
+      results: [
+        if (results is List)
+          for (final r in results)
+            if (r is Map) PanelEffectResult.fromJson(Map<String, dynamic>.from(r)),
+      ],
+    );
   }
 
   Future<DivineSmiteResult> divineSmite(String id, int slotLevel) async {

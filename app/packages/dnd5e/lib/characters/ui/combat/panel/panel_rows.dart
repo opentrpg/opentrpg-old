@@ -112,6 +112,7 @@ class ActionRow extends PanelRow {
 
   bool get endable => effects.any((e) => e.kind == PanelEffectKind.state);
   bool get needsChoice => effects.any((e) => e.needsChoice);
+  bool get canChoose => effects.where((e) => e.needsChoice).every((e) => e.choiceSupported);
   bool get needsRolledValue => effects.any((e) => e.needsRolledValue);
 }
 
@@ -131,10 +132,17 @@ class PanelItem {
 }
 
 class ListRow extends PanelRow {
-  const ListRow(super.header, {required this.source, this.filter, this.items = const []});
+  const ListRow(
+    super.header, {
+    required this.source,
+    this.filter,
+    this.values,
+    this.items = const [],
+  });
 
   final PanelListSource source;
   final String? filter;
+  final Map<String, String>? values;
   final List<PanelItem> items;
 }
 

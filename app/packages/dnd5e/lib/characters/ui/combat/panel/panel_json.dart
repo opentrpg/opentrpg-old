@@ -123,26 +123,25 @@ PanelRow _action(JsonObj o) {
   );
 }
 
-PanelRow _note(JsonObj o) {
+Map<String, String>? _values(JsonObj o) {
   final values = o.optObj('values');
-  return NoteRow(
-    _header(o),
-    text: o.str('text'),
-    values: values == null
-        ? null
-        : {
-            for (final e in values.map.entries)
-              '${e.key}': e.value is String
-                  ? e.value as String
-                  : throw PanelParseException('${values.path}.${e.key} must be a String'),
-          },
-  );
+  return values == null
+      ? null
+      : {
+          for (final e in values.map.entries)
+            '${e.key}': e.value is String
+                ? e.value as String
+                : throw PanelParseException('${values.path}.${e.key} must be a String'),
+        };
 }
+
+PanelRow _note(JsonObj o) => NoteRow(_header(o), text: o.str('text'), values: _values(o));
 
 PanelRow _list(JsonObj o) => ListRow(
   _header(o),
   source: o.named('source', _sources),
   filter: o.optStr('filter'),
+  values: _values(o),
   items: [
     for (final (i, item) in (o.optList('items') ?? const []).indexed)
       _item(JsonObj.of(item, '${o.path}.items[$i]')),

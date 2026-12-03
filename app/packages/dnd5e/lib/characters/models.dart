@@ -14,6 +14,7 @@ export 'models/level_up_option.dart';
 export 'models/level_up_plan.dart';
 export 'models/level_up_plan_parts.dart';
 export 'models/origin_choice.dart';
+export 'models/panel_run_result.dart';
 export 'models/sheet_enums.dart';
 export 'models/sheet_patch.dart';
 export 'models/sheet_stats.dart';

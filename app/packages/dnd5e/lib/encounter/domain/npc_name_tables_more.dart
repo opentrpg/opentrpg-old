@@ -27,14 +27,7 @@ const npcHalfOrcNames = NpcNameTable(
   starts: ['dra', 'gro', 'kra', 'mok', 'ruk', 'sha', 'thok', 'ur', 'vrag', 'zug', 'bur', 'hag'],
   middles: ['', '', 'a', 'u', 'o'],
   ends: ['ash', 'gar', 'gul', 'ka', 'mak', 'nag', 'rok', 'tha', 'uk', 'ga'],
-  families: [
-    'Puñohierro',
-    'Colmillorroto',
-    'Sangreviva',
-    'Rugidosordo',
-    'Huesoduro',
-    'Lunarroja',
-  ],
+  families: ['Puñohierro', 'Colmillorroto', 'Sangreviva', 'Rugidosordo', 'Huesoduro', 'Lunarroja'],
 );
 
 const npcDragonbornNames = NpcNameTable(

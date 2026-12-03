@@ -63,14 +63,16 @@ mixin SpellActions on CharacterControllerBase, CharacterActivityLog, SheetAction
     );
   }
 
-  Future<void> runClassAction(
+  Future<List<PanelEffectResult>> runClassAction(
     String classIndex,
     String rowId,
     Map<String, Object?> params, {
     required String title,
   }) async {
-    core.apply(await repository.runClassAction(id, classIndex, rowId, params));
+    final run = await repository.runClassAction(id, classIndex, rowId, params);
+    core.apply(run.character);
     report(title);
+    return run.results;
   }
 
   Future<void> rage() => classAction('rage');

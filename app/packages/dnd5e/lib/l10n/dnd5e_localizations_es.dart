@@ -2879,134 +2879,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get clericDivineInterventionLabel => 'Intervención divina';
-
-  @override
-  String clericDivineInterventionAnswers(int total) {
-    return '$total: tu deidad interviene. No podrás pedirlo de nuevo en 7 días.';
-  }
-
-  @override
-  String clericDivineInterventionSilent(int total) {
-    return '$total: tu deidad no interviene. Puedes volver a pedirlo tras un descanso largo.';
-  }
-
-  @override
-  String get clericChannel => 'Canalizar';
-
-  @override
-  String get clericChannelSpent => 'Canalizar divinidad gastado.';
-
-  @override
-  String get clericTurnUndead => 'Expulsar muertos vivientes';
-
-  @override
-  String get clericTurnUndeadSave => 'salvación de Sabiduría';
-
-  @override
-  String clericTurnUndeadSaveDc(int dc) {
-    return 'salvación de Sabiduría CD $dc';
-  }
-
-  @override
-  String get clericTurnUndeadDetail =>
-      'Los muertos vivientes a 30 pies que fallen huyen durante 1 minuto.';
-
-  @override
-  String get clericDestroyUndead => 'Destruir muertos vivientes';
-
-  @override
-  String clericDestroyUndeadValue(String cr) {
-    return 'VD $cr o inferior';
-  }
-
-  @override
-  String get clericDestroyUndeadDetail =>
-      'Los que fallen la salvación contra Expulsar quedan destruidos.';
-
-  @override
-  String get clericDivineInterventionAuto =>
-      'Tu deidad interviene sin necesidad de tirada. Una vez cada 7 días.';
-
-  @override
-  String clericDivineInterventionDescription(int level) {
-    return 'Tira 1d100: tu deidad interviene con $level o menos. Si lo hace, espera 7 días; si no, hasta tu próximo descanso largo.';
-  }
-
-  @override
-  String get clericDivineInterventionButton => 'Tirar 1d100';
-
-  @override
-  String get wildShapeAssumed => 'Adoptas tu forma salvaje.';
-
-  @override
-  String get wildShapeButton => 'Transformarse';
-
-  @override
-  String get wildShapeMaxCr => 'VD máximo';
-
-  @override
-  String wildShapeDetail(String movement, int hours) {
-    String _temp0 = intl.Intl.selectLogic(movement, {
-      'free': 'Sin limitaciones de movimiento.',
-      'noFly': 'Sin velocidad de vuelo.',
-      'other': 'Sin velocidad de vuelo ni de nado.',
-    });
-    return '$_temp0 Duración: hasta $hours h.';
-  }
-
-  @override
-  String get wildShapeActive => 'En forma salvaje';
-
-  @override
-  String get wildShapeActiveHint => 'Usas los PG de la bestia; al llegar a 0 vuelves a tu forma.';
-
-  @override
-  String get wildShapeLocalHint => 'Solo en este dispositivo.';
-
-  @override
-  String get wildShapeArchdruid => 'Archidruida: usos ilimitados de forma salvaje.';
-
-  @override
-  String get wildShapeFormsTitle => 'Formas disponibles';
-
-  @override
-  String wildShapeFormsTitleCount(int count) {
-    return 'Formas disponibles ($count)';
-  }
-
-  @override
-  String wildShapeFormsSubtitle(String cr) {
-    return 'Bestias de VD $cr o menos';
-  }
-
-  @override
-  String get wildShapeFormsRetry => 'Reintentar';
-
-  @override
-  String get wildShapeFormsEmpty => 'No hay bestias que cumplan los límites.';
-
-  @override
-  String get naturalRecoveryApplied => 'Recuperación natural aplicada.';
-
-  @override
-  String get naturalRecoveryUsed => 'Usada';
-
-  @override
-  String get naturalRecoveryPerDay => '1/día';
-
-  @override
-  String naturalRecoveryDescription(int budget) {
-    return 'Tras un descanso corto, recupera espacios de conjuro cuyo nivel sumado sea $budget como máximo (ninguno de nivel 6 o superior).';
-  }
-
-  @override
-  String get naturalRecoveryButtonUsed => 'Recuperación natural (usada)';
-
-  @override
-  String get naturalRecoveryButton => 'Recuperar';
-
-  @override
   String criticalDamageRollCriticalLabel(String label) {
     return '$label (crítico)';
   }
@@ -3089,40 +2961,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get paladinDivineSense =>
-      'Hasta el final de tu próximo turno conoces la ubicación de celestiales, infernales y muertos vivientes a 60 pies que no estén tras cobertura total. Usos: 1 + tu modificador de Carisma por descanso largo.';
-
-  @override
-  String paladinAura(int range) {
-    return 'Aura de protección: $range pies';
-  }
-
-  @override
-  String layOnHandsHealedSelf(int amount) {
-    return 'Te curas $amount PG.';
-  }
-
-  @override
-  String layOnHandsHealedOther(int amount, String target) {
-    return 'Has curado $amount PG a $target.';
-  }
-
-  @override
-  String get layOnHandsDescription => 'Cura PG de tu reserva, o 5 por enfermedad o veneno.';
-
-  @override
-  String get layOnHandsDepleted => 'Reserva agotada.';
-
-  @override
-  String get layOnHandsAmountOne => 'Cantidad: 1';
-
-  @override
-  String get layOnHandsHealSelf => 'Curarme';
-
-  @override
-  String get layOnHandsHealOther => 'Curar a otro';
-
-  @override
   String get layOnHandsTargetTitle => '¿A quién curas?';
 
   @override
@@ -3133,82 +2971,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get layOnHandsTargetConfirm => 'Curar';
-
-  @override
-  String get divineSmiteRollLabel => 'Castigo divino';
-
-  @override
-  String get divineSmiteRollLabelCritical => 'Castigo divino (crítico)';
-
-  @override
-  String divineSmiteSlot(int level) {
-    return 'Espacio de nivel $level';
-  }
-
-  @override
-  String get divineSmiteNoSlots => 'No tienes espacios de conjuro disponibles.';
-
-  @override
-  String get divineSmiteDescription =>
-      'Al impactar cuerpo a cuerpo, gasta un espacio: +1d8 contra no-muertos e infernales.';
-
-  @override
-  String get divineSmiteConfirm => 'Castigar';
-
-  @override
-  String divineSmiteLevelChip(int level, int available) {
-    return 'Nivel $level ($available)';
-  }
-
-  @override
-  String divineSmiteExtraDice(String dice) {
-    return 'Dados extra: $dice';
-  }
-
-  @override
-  String get smiteDialogTitle => 'Castigo divino';
-
-  @override
-  String smiteDialogDamage(String damage) {
-    return 'Daño radiante adicional: $damage';
-  }
-
-  @override
-  String get smiteDialogCritical => 'Crítico';
-
-  @override
-  String get smiteDialogCriticalHint => 'Se duplican los dados.';
-
-  @override
-  String get smiteDialogUndead => 'Contra no muerto o infernal';
-
-  @override
-  String get smiteDialogUndeadHint => '+1d8, hasta un máximo de 6d8.';
-
-  @override
-  String get smiteDialogClose => 'Cerrar';
-
-  @override
-  String smiteDialogRoll(String damage) {
-    return 'Tirar $damage';
-  }
-
-  @override
-  String get paladinChannelMissing => 'No se encontró el recurso Canalizar divinidad.';
-
-  @override
-  String get paladinChannelSpent => 'Canalizar divinidad gastado.';
-
-  @override
-  String paladinChannelUses(int left, int max) {
-    return 'Usos: $left / $max';
-  }
-
-  @override
-  String get paladinChannelDescription => 'Las opciones de tu juramento.';
-
-  @override
-  String get paladinChannelButton => 'Canalizar';
 
   @override
   String get sorcererPoints => 'Puntos de hechicería';
@@ -3345,7 +3107,9 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get arcaneRecoveryDialogNoSlots => 'No tienes espacios de nivel 5 o inferior.';
+  String arcaneRecoveryDialogNoSlots(int max) {
+    return 'No tienes espacios de nivel $max o inferior.';
+  }
 
   @override
   String arcaneRecoveryDialogSlot(int level, int used) {
@@ -7466,4 +7230,45 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String panelItemSpellLevel(String value) {
     return 'Nivel $value';
   }
+
+  @override
+  String get panelSlotNone => 'No tienes espacios de conjuro disponibles.';
+
+  @override
+  String panelSlotLevelChip(int level, int available) {
+    return 'Nivel $level ($available)';
+  }
+
+  @override
+  String panelSlotDamage(String damage) {
+    return 'Daño: $damage';
+  }
+
+  @override
+  String get panelSlotCritical => 'Crítico';
+
+  @override
+  String get panelSlotCriticalHint => 'Se duplican los dados.';
+
+  @override
+  String panelSlotBonus(String dice) {
+    return 'Daño adicional ($dice)';
+  }
+
+  @override
+  String panelSlotConfirm(String damage) {
+    return 'Gastar espacio y tirar $damage';
+  }
+
+  @override
+  String get panelCancel => 'Cancelar';
+
+  @override
+  String get panelAmountLabel => 'Cantidad';
+
+  @override
+  String get panelResultSuccess => 'Éxito.';
+
+  @override
+  String get panelResultFailure => 'Fallo.';
 }

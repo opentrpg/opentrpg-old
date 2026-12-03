@@ -35,10 +35,10 @@ motionPumpPlayer(
   Map<String, dynamic>? character,
   FakeMessagesRepository? messages,
   String location = '/campaigns/c1/player',
+  FakeCharactersRepository Function(Map<String, dynamic> character)? repository,
 }) async {
-  final characters = FakeCharactersRepository(
-    characters: [character ?? makeCharacterJson(status: 'Active', combat: makeCombatJson())],
-  );
+  final json = character ?? makeCharacterJson(status: 'Active', combat: makeCombatJson());
+  final characters = repository?.call(json) ?? FakeCharactersRepository(characters: [json]);
   final fakes = AppFakes(
     campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
     characters: characters,

@@ -123,6 +123,8 @@ class PanelEffect {
     PanelEffectKind.spend => amount == null,
     _ => false,
   };
+
+  bool get choiceSupported => needsChoice && kind != PanelEffectKind.convert;
 }
 
 List<PanelEffect> parseEffects(JsonObj o) => [

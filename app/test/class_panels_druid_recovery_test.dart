@@ -1,76 +1,52 @@
 import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'helpers/character_fakes.dart';
-import 'helpers/combat_tabs.dart';
+import 'class_panel_renderer_fixtures.dart' show druidJson, panelJson;
 import 'class_panels_fixtures.dart';
+import 'combat_server_panels_fixtures.dart';
+
+const _slots = [
+  {'level': 1, 'max': 4, 'used': 3},
+  {'level': 2, 'max': 3, 'used': 1},
+];
 
 void main() {
-  group('druid: Natural Recovery', () {
-    FakeCharactersRepository druid({Map<String, dynamic>? natural, bool used = false}) =>
-        FakeCharactersRepository(
-          characters: [
-            makeCharacterJson(
-              status: 'Active',
-              classes: [
-                {'classIndex': 'druid', 'className': 'Druid', 'level': 4},
-              ],
-              combat: makeCombatJson(
-                spellSlots: [
-                  {'level': 1, 'max': 4, 'used': 3},
-                  {'level': 2, 'max': 3, 'used': 1},
-                ],
-                resources: [resourceClassPanels('d1', 'wild-shape', 'Wild Shape', 2)],
-                classPanels: [
-                  {
-                    'classIndex': 'druid',
-                    'level': 4,
-                    'data': {
-                      'naturalRecovery': natural ?? {'used': used, 'slotLevelsRecoverable': 2},
-                    },
-                  },
-                ],
-              ),
-            ),
-          ],
-        );
-    testWidgets('the panel uses the new endpoint with the chosen levels', (tester) async {
-      final repo = druid();
+  group('druid: Natural Recovery from the server panel', () {
+    testWidgets('the dialog follows the server budget and posts the chosen levels', (tester) async {
+      final repo = panelsRepo(druidClasses, [druidJson()], spellSlots: _slots);
       await pumpClassPanels(tester, characters: repo);
-      await openCombatSection(tester, 'more');
-      expect(find.byKey(const Key('druid-natural-recovery-card')), findsOneWidget);
-      expect(enabledClassPanels(tester, 'natural-recovery'), isTrue);
-
-      await tapClassPanels(tester, 'natural-recovery');
       expect(find.text('Natural Recovery'), findsWidgets);
+
+      await tapClassPanels(tester, 'natural-recovery-use');
       expect(find.text('Levels selected: 0 / 2'), findsOneWidget);
       await tapClassPanels(tester, 'arcane-level-1-plus');
       await tapClassPanels(tester, 'arcane-level-1-plus');
       await tapClassPanels(tester, 'arcane-confirm');
 
-      expect(repo.classActions.single.action, 'natural-recovery');
-      expect(repo.classActions.single.body, {
+      expect(repo.runs.single.classIndex, 'druid');
+      expect(repo.runs.single.row, 'natural-recovery');
+      expect(repo.runs.single.params, {
         'slotLevels': [1, 1],
       });
     });
-    testWidgets('used stays disabled', (tester) async {
-      await pumpClassPanels(tester, characters: druid(used: true));
-      await openCombatSection(tester, 'more');
-      expect(enabledClassPanels(tester, 'natural-recovery'), isFalse);
-      expect(find.text('Natural Recovery (used)'), findsOneWidget);
-    });
-    testWidgets('a druid without the feature (the server sends no data) does not see the card', (
-      tester,
-    ) async {
-      final repo = repoClassPanels(
-        'druid',
-        4,
-        resources: [resourceClassPanels('d1', 'wild-shape', 'Wild Shape', 2)],
-      );
+
+    testWidgets('an unavailable recovery stays disabled', (tester) async {
+      final repo = panelsRepo(druidClasses, [druidJson(recovery: false)], spellSlots: _slots);
       await pumpClassPanels(tester, characters: repo);
-      await openCombatSection(tester, 'more');
-      expect(find.byKey(const Key('druid-natural-recovery-card')), findsNothing);
-      expect(find.byKey(const Key('natural-recovery')), findsNothing);
+      expect(enabledClassPanels(tester, 'natural-recovery-use'), isFalse);
+    });
+
+    testWidgets('a druid of another circle has no recovery row', (tester) async {
+      final panel = panelJson('druid', 4, druidRowsWithoutRecovery());
+      final repo = panelsRepo(druidClasses, [panel], spellSlots: _slots);
+      await pumpClassPanels(tester, characters: repo);
+      expect(find.byKey(const Key('natural-recovery-use')), findsNothing);
+      expect(find.byKey(const Key('wild-shape-use')), findsOneWidget);
     });
   });
 }
+
+List<Map<String, Object?>> druidRowsWithoutRecovery() => [
+  for (final row in (druidJson()['rows'] as List).cast<Map<String, Object?>>())
+    if (row['id'] != 'natural-recovery') row,
+];

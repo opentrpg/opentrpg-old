@@ -7,6 +7,7 @@ import '../../../../i18n/glossary.dart';
 import '../../../../l10n/dnd5e_l10n.dart';
 import '../combat_rows.dart';
 import '../combat_support.dart';
+import '../resources_section.dart' show regularSlots;
 import 'arcane_recovery_dialog.dart';
 import 'panel_support.dart';
 
@@ -19,7 +20,7 @@ class ArcaneRecoveryRow extends ConsumerWidget {
     final l = context.l5e;
     final levels = await showDialog<List<int>>(
       context: context,
-      builder: (_) => ArcaneRecoveryDialog(character: panel.character, budget: budget),
+      builder: (_) => ArcaneRecoveryDialog(slots: regularSlots(panel.character), budget: budget),
     );
     if (levels == null || levels.isEmpty || !context.mounted) return;
     await runCombat(

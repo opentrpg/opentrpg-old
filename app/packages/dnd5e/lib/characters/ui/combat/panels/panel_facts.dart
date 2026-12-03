@@ -5,43 +5,6 @@ import '../../../../ui/action_type.dart';
 import '../combat_rows.dart';
 import '../combat_support.dart';
 
-class PanelFact extends StatelessWidget {
-  const PanelFact({super.key, required this.label, required this.value, this.detail});
-
-  final String label;
-  final String value;
-  final String? detail;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: '$label: ',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-                TextSpan(text: value),
-              ],
-            ),
-          ),
-          if (detail != null)
-            Text(
-              detail!,
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
 class FeatureReminder extends StatelessWidget {
   const FeatureReminder({
     super.key,

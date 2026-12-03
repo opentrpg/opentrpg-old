@@ -2870,133 +2870,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String get clericDivineInterventionLabel => 'Divine Intervention';
-
-  @override
-  String clericDivineInterventionAnswers(int total) {
-    return '$total: your deity intervenes. You cannot ask again for 7 days.';
-  }
-
-  @override
-  String clericDivineInterventionSilent(int total) {
-    return '$total: your deity does not intervene. You can ask again after a long rest.';
-  }
-
-  @override
-  String get clericChannel => 'Channel';
-
-  @override
-  String get clericChannelSpent => 'Channel Divinity spent.';
-
-  @override
-  String get clericTurnUndead => 'Turn Undead';
-
-  @override
-  String get clericTurnUndeadSave => 'Wisdom saving throw';
-
-  @override
-  String clericTurnUndeadSaveDc(int dc) {
-    return 'Wisdom saving throw DC $dc';
-  }
-
-  @override
-  String get clericTurnUndeadDetail => 'Undead within 30 feet that fail flee for 1 minute.';
-
-  @override
-  String get clericDestroyUndead => 'Destroy Undead';
-
-  @override
-  String clericDestroyUndeadValue(String cr) {
-    return 'CR $cr or lower';
-  }
-
-  @override
-  String get clericDestroyUndeadDetail =>
-      'Those that fail the saving throw against Turn Undead are destroyed.';
-
-  @override
-  String get clericDivineInterventionAuto =>
-      'Your deity intervenes without a roll. Once every 7 days.';
-
-  @override
-  String clericDivineInterventionDescription(int level) {
-    return 'Roll 1d100: your deity intervenes on $level or less. If it does, wait 7 days; if not, until your next long rest.';
-  }
-
-  @override
-  String get clericDivineInterventionButton => 'Roll 1d100';
-
-  @override
-  String get wildShapeAssumed => 'You assume your wild shape.';
-
-  @override
-  String get wildShapeButton => 'Transform';
-
-  @override
-  String get wildShapeMaxCr => 'Max CR';
-
-  @override
-  String wildShapeDetail(String movement, int hours) {
-    String _temp0 = intl.Intl.selectLogic(movement, {
-      'free': 'No movement limits.',
-      'noFly': 'No flying speed.',
-      'other': 'No flying or swimming speed.',
-    });
-    return '$_temp0 Duration: up to $hours h.';
-  }
-
-  @override
-  String get wildShapeActive => 'In Wild Shape';
-
-  @override
-  String get wildShapeActiveHint => 'You use the beast\'s HP; at 0 you return to your form.';
-
-  @override
-  String get wildShapeLocalHint => 'Only on this device.';
-
-  @override
-  String get wildShapeArchdruid => 'Archdruid: unlimited uses of Wild Shape.';
-
-  @override
-  String get wildShapeFormsTitle => 'Available forms';
-
-  @override
-  String wildShapeFormsTitleCount(int count) {
-    return 'Available forms ($count)';
-  }
-
-  @override
-  String wildShapeFormsSubtitle(String cr) {
-    return 'Beasts of CR $cr or lower';
-  }
-
-  @override
-  String get wildShapeFormsRetry => 'Retry';
-
-  @override
-  String get wildShapeFormsEmpty => 'No beasts meet the limits.';
-
-  @override
-  String get naturalRecoveryApplied => 'Natural Recovery applied.';
-
-  @override
-  String get naturalRecoveryUsed => 'Used';
-
-  @override
-  String get naturalRecoveryPerDay => '1/day';
-
-  @override
-  String naturalRecoveryDescription(int budget) {
-    return 'After a short rest, recover spell slots whose combined level is at most $budget (none of 6th level or higher).';
-  }
-
-  @override
-  String get naturalRecoveryButtonUsed => 'Natural Recovery (used)';
-
-  @override
-  String get naturalRecoveryButton => 'Recover';
-
-  @override
   String criticalDamageRollCriticalLabel(String label) {
     return '$label (critical)';
   }
@@ -3077,40 +2950,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String get paladinDivineSense =>
-      'Until the end of your next turn you know the location of any celestial, fiend or undead within 60 feet that is not behind total cover. Uses: 1 + your Charisma modifier per long rest.';
-
-  @override
-  String paladinAura(int range) {
-    return 'Aura of Protection: $range feet';
-  }
-
-  @override
-  String layOnHandsHealedSelf(int amount) {
-    return 'You heal $amount HP.';
-  }
-
-  @override
-  String layOnHandsHealedOther(int amount, String target) {
-    return 'You healed $target for $amount HP.';
-  }
-
-  @override
-  String get layOnHandsDescription => 'Heals HP from your pool, or 5 to cure a disease or poison.';
-
-  @override
-  String get layOnHandsDepleted => 'Pool depleted.';
-
-  @override
-  String get layOnHandsAmountOne => 'Amount: 1';
-
-  @override
-  String get layOnHandsHealSelf => 'Heal myself';
-
-  @override
-  String get layOnHandsHealOther => 'Heal another';
-
-  @override
   String get layOnHandsTargetTitle => 'Whom do you heal?';
 
   @override
@@ -3121,82 +2960,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get layOnHandsTargetConfirm => 'Heal';
-
-  @override
-  String get divineSmiteRollLabel => 'Divine Smite';
-
-  @override
-  String get divineSmiteRollLabelCritical => 'Divine Smite (critical)';
-
-  @override
-  String divineSmiteSlot(int level) {
-    return 'Level $level slot';
-  }
-
-  @override
-  String get divineSmiteNoSlots => 'You have no spell slots available.';
-
-  @override
-  String get divineSmiteDescription =>
-      'On a melee hit, spend a slot: +1d8 against undead and fiends.';
-
-  @override
-  String get divineSmiteConfirm => 'Smite';
-
-  @override
-  String divineSmiteLevelChip(int level, int available) {
-    return 'Level $level ($available)';
-  }
-
-  @override
-  String divineSmiteExtraDice(String dice) {
-    return 'Extra dice: $dice';
-  }
-
-  @override
-  String get smiteDialogTitle => 'Divine Smite';
-
-  @override
-  String smiteDialogDamage(String damage) {
-    return 'Extra radiant damage: $damage';
-  }
-
-  @override
-  String get smiteDialogCritical => 'Critical';
-
-  @override
-  String get smiteDialogCriticalHint => 'The dice are doubled.';
-
-  @override
-  String get smiteDialogUndead => 'Against undead or fiend';
-
-  @override
-  String get smiteDialogUndeadHint => '+1d8, up to a maximum of 6d8.';
-
-  @override
-  String get smiteDialogClose => 'Close';
-
-  @override
-  String smiteDialogRoll(String damage) {
-    return 'Roll $damage';
-  }
-
-  @override
-  String get paladinChannelMissing => 'The Channel Divinity resource was not found.';
-
-  @override
-  String get paladinChannelSpent => 'Channel Divinity spent.';
-
-  @override
-  String paladinChannelUses(int left, int max) {
-    return 'Uses: $left / $max';
-  }
-
-  @override
-  String get paladinChannelDescription => 'The options of your oath.';
-
-  @override
-  String get paladinChannelButton => 'Channel';
 
   @override
   String get sorcererPoints => 'Sorcery Points';
@@ -3333,7 +3096,9 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String get arcaneRecoveryDialogNoSlots => 'You have no slots of level 5 or lower.';
+  String arcaneRecoveryDialogNoSlots(int max) {
+    return 'You have no slots of level $max or lower.';
+  }
 
   @override
   String arcaneRecoveryDialogSlot(int level, int used) {
@@ -7451,4 +7216,45 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String panelItemSpellLevel(String value) {
     return 'Level $value';
   }
+
+  @override
+  String get panelSlotNone => 'You have no spell slots available.';
+
+  @override
+  String panelSlotLevelChip(int level, int available) {
+    return 'Level $level ($available)';
+  }
+
+  @override
+  String panelSlotDamage(String damage) {
+    return 'Damage: $damage';
+  }
+
+  @override
+  String get panelSlotCritical => 'Critical';
+
+  @override
+  String get panelSlotCriticalHint => 'The dice are doubled.';
+
+  @override
+  String panelSlotBonus(String dice) {
+    return 'Bonus damage ($dice)';
+  }
+
+  @override
+  String panelSlotConfirm(String damage) {
+    return 'Spend slot and roll $damage';
+  }
+
+  @override
+  String get panelCancel => 'Cancel';
+
+  @override
+  String get panelAmountLabel => 'Amount';
+
+  @override
+  String get panelResultSuccess => 'Success.';
+
+  @override
+  String get panelResultFailure => 'Failure.';
 }

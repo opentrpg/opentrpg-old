@@ -7,6 +7,8 @@ import 'package:opentrpg_core/core/motion/vignette.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/combat_support.dart';
 
+import 'class_panel_renderer_fixtures.dart' show paladinFullJson;
+import 'combat_server_panels_fixtures.dart';
 import 'helpers/character_fakes.dart';
 
 import 'game_motion_fixtures.dart';
@@ -66,33 +68,24 @@ void main() {
         tester,
         character: makeCharacterJson(
           status: 'Active',
-          classes: const [
-            {'classIndex': 'paladin', 'className': 'Paladin', 'level': 5},
-          ],
-          combat: makeCombatJson(
-            classPanels: [
-              {
-                'classIndex': 'paladin',
-                'level': 5,
-                'data': {
-                  'layOnHands': {'pool': 25, 'used': 0},
-                  'divineSmite': {
-                    'slotsByLevel': [
-                      {'level': 1, 'available': 2, 'extraDice': 2},
-                    ],
-                  },
-                  'channelDivinity': {'max': 1, 'used': 0},
-                },
-              },
-            ],
-          ),
+          classes: paladinOnlyClasses,
+          combat: {
+            ...makeCombatJson(
+              spellSlots: [
+                {'level': 1, 'max': 2, 'used': 0},
+              ],
+            ),
+            'panels': [paladinFullJson()],
+          },
         ),
+        repository: (json) => RunPanelsRepository(characters: [json]),
       );
-      final flash = find.byKey(const Key('smite-flash'));
+      final flash = find.byKey(const Key('divine-smite-flash'));
       expect(tester.widget<RadialFlash>(flash).trigger, isNull);
 
-      await motionTapKey(tester, 'smite-confirm');
-      expect(characters.smites, [1]);
+      await motionTapKey(tester, 'divine-smite-use');
+      await motionTapKey(tester, 'divine-smite-confirm');
+      expect((characters as RunPanelsRepository).runs.single.params, {'slotLevel': 1});
       expect(tester.widget<RadialFlash>(flash).trigger, 1);
     });
 

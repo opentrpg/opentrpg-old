@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/dnd5e_l10n.dart';
 import '../../../models.dart';
-import '../resources_section.dart' show regularSlots;
 
 class ArcaneRecoveryDialog extends StatefulWidget {
   const ArcaneRecoveryDialog({
     super.key,
-    required this.character,
+    required this.slots,
     required this.budget,
+    this.maxLevel = 5,
     this.title,
   });
 
-  final CharacterDetail character;
+  final List<SpellSlot> slots;
   final int budget;
+  final int maxLevel;
   final String? title;
 
   @override
@@ -29,8 +30,8 @@ class _ArcaneRecoveryDialogState extends State<ArcaneRecoveryDialog> {
   Widget build(BuildContext context) {
     final l = context.l5e;
     final slots = [
-      for (final s in regularSlots(widget.character))
-        if (s.level <= 5) s,
+      for (final s in widget.slots)
+        if (s.level <= widget.maxLevel) s,
     ];
     final left = widget.budget - _sum;
     return AlertDialog(
@@ -42,7 +43,7 @@ class _ArcaneRecoveryDialogState extends State<ArcaneRecoveryDialog> {
           children: [
             Text(l.arcaneRecoveryDialogSelected(_sum, widget.budget), key: const Key('arcane-sum')),
             const SizedBox(height: 8),
-            if (slots.isEmpty) Text(l.arcaneRecoveryDialogNoSlots),
+            if (slots.isEmpty) Text(l.arcaneRecoveryDialogNoSlots(widget.maxLevel)),
             for (final slot in slots)
               Row(
                 key: Key('arcane-level-${slot.level}'),

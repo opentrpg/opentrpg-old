@@ -10,11 +10,6 @@ int? panelInt(Object? value) =>
 Map<String, dynamic> panelMap(Object? value) =>
     value is Map ? Map<String, dynamic>.from(value) : const {};
 
-({int max, int used}) panelUses(Object? value) {
-  final map = panelMap(value);
-  return (max: panelInt(map['max']) ?? 0, used: panelInt(map['used']) ?? 0);
-}
-
 List<String> panelStrings(Object? value) =>
     value is List ? [for (final e in value) '$e'] : const [];
 

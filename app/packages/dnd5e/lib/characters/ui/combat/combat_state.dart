@@ -1,5 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../models.dart';
 import 'panel/panel_rows.dart';
 
@@ -12,18 +10,3 @@ int rageDamageBonusOf(CharacterDetail character) {
   }
   return 0;
 }
-
-class WildShapeController extends Notifier<bool> {
-  WildShapeController(this.characterId);
-
-  final String characterId;
-
-  @override
-  bool build() => false;
-
-  void set(bool value) => state = value;
-}
-
-final wildShapeControllerProvider = NotifierProvider.family<WildShapeController, bool, String>(
-  WildShapeController.new,
-);

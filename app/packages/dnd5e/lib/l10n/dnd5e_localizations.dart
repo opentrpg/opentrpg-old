@@ -4731,210 +4731,6 @@ abstract class Dnd5eLocalizations {
   /// **'Extra healing: 1{die}. During a short rest, those who spend Hit Dice regain 1{die} more HP.'**
   String bardSongOfRest(String die);
 
-  /// No description provided for @clericDivineInterventionLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Divine Intervention'**
-  String get clericDivineInterventionLabel;
-
-  /// No description provided for @clericDivineInterventionAnswers.
-  ///
-  /// In en, this message translates to:
-  /// **'{total}: your deity intervenes. You cannot ask again for 7 days.'**
-  String clericDivineInterventionAnswers(int total);
-
-  /// No description provided for @clericDivineInterventionSilent.
-  ///
-  /// In en, this message translates to:
-  /// **'{total}: your deity does not intervene. You can ask again after a long rest.'**
-  String clericDivineInterventionSilent(int total);
-
-  /// No description provided for @clericChannel.
-  ///
-  /// In en, this message translates to:
-  /// **'Channel'**
-  String get clericChannel;
-
-  /// No description provided for @clericChannelSpent.
-  ///
-  /// In en, this message translates to:
-  /// **'Channel Divinity spent.'**
-  String get clericChannelSpent;
-
-  /// No description provided for @clericTurnUndead.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn Undead'**
-  String get clericTurnUndead;
-
-  /// No description provided for @clericTurnUndeadSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Wisdom saving throw'**
-  String get clericTurnUndeadSave;
-
-  /// No description provided for @clericTurnUndeadSaveDc.
-  ///
-  /// In en, this message translates to:
-  /// **'Wisdom saving throw DC {dc}'**
-  String clericTurnUndeadSaveDc(int dc);
-
-  /// No description provided for @clericTurnUndeadDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Undead within 30 feet that fail flee for 1 minute.'**
-  String get clericTurnUndeadDetail;
-
-  /// No description provided for @clericDestroyUndead.
-  ///
-  /// In en, this message translates to:
-  /// **'Destroy Undead'**
-  String get clericDestroyUndead;
-
-  /// No description provided for @clericDestroyUndeadValue.
-  ///
-  /// In en, this message translates to:
-  /// **'CR {cr} or lower'**
-  String clericDestroyUndeadValue(String cr);
-
-  /// No description provided for @clericDestroyUndeadDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Those that fail the saving throw against Turn Undead are destroyed.'**
-  String get clericDestroyUndeadDetail;
-
-  /// No description provided for @clericDivineInterventionAuto.
-  ///
-  /// In en, this message translates to:
-  /// **'Your deity intervenes without a roll. Once every 7 days.'**
-  String get clericDivineInterventionAuto;
-
-  /// No description provided for @clericDivineInterventionDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Roll 1d100: your deity intervenes on {level} or less. If it does, wait 7 days; if not, until your next long rest.'**
-  String clericDivineInterventionDescription(int level);
-
-  /// No description provided for @clericDivineInterventionButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Roll 1d100'**
-  String get clericDivineInterventionButton;
-
-  /// No description provided for @wildShapeAssumed.
-  ///
-  /// In en, this message translates to:
-  /// **'You assume your wild shape.'**
-  String get wildShapeAssumed;
-
-  /// No description provided for @wildShapeButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Transform'**
-  String get wildShapeButton;
-
-  /// No description provided for @wildShapeMaxCr.
-  ///
-  /// In en, this message translates to:
-  /// **'Max CR'**
-  String get wildShapeMaxCr;
-
-  /// No description provided for @wildShapeDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'{movement, select, free{No movement limits.} noFly{No flying speed.} other{No flying or swimming speed.}} Duration: up to {hours} h.'**
-  String wildShapeDetail(String movement, int hours);
-
-  /// No description provided for @wildShapeActive.
-  ///
-  /// In en, this message translates to:
-  /// **'In Wild Shape'**
-  String get wildShapeActive;
-
-  /// No description provided for @wildShapeActiveHint.
-  ///
-  /// In en, this message translates to:
-  /// **'You use the beast\'s HP; at 0 you return to your form.'**
-  String get wildShapeActiveHint;
-
-  /// No description provided for @wildShapeLocalHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Only on this device.'**
-  String get wildShapeLocalHint;
-
-  /// No description provided for @wildShapeArchdruid.
-  ///
-  /// In en, this message translates to:
-  /// **'Archdruid: unlimited uses of Wild Shape.'**
-  String get wildShapeArchdruid;
-
-  /// No description provided for @wildShapeFormsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Available forms'**
-  String get wildShapeFormsTitle;
-
-  /// No description provided for @wildShapeFormsTitleCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Available forms ({count})'**
-  String wildShapeFormsTitleCount(int count);
-
-  /// No description provided for @wildShapeFormsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Beasts of CR {cr} or lower'**
-  String wildShapeFormsSubtitle(String cr);
-
-  /// No description provided for @wildShapeFormsRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get wildShapeFormsRetry;
-
-  /// No description provided for @wildShapeFormsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No beasts meet the limits.'**
-  String get wildShapeFormsEmpty;
-
-  /// No description provided for @naturalRecoveryApplied.
-  ///
-  /// In en, this message translates to:
-  /// **'Natural Recovery applied.'**
-  String get naturalRecoveryApplied;
-
-  /// No description provided for @naturalRecoveryUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Used'**
-  String get naturalRecoveryUsed;
-
-  /// No description provided for @naturalRecoveryPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'1/day'**
-  String get naturalRecoveryPerDay;
-
-  /// No description provided for @naturalRecoveryDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'After a short rest, recover spell slots whose combined level is at most {budget} (none of 6th level or higher).'**
-  String naturalRecoveryDescription(int budget);
-
-  /// No description provided for @naturalRecoveryButtonUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Natural Recovery (used)'**
-  String get naturalRecoveryButtonUsed;
-
-  /// No description provided for @naturalRecoveryButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Recover'**
-  String get naturalRecoveryButton;
-
   /// No description provided for @criticalDamageRollCriticalLabel.
   ///
   /// In en, this message translates to:
@@ -5067,60 +4863,6 @@ abstract class Dnd5eLocalizations {
   /// **'A level {levels} spell once per long rest each.'**
   String warlockMysticArcanum(String levels);
 
-  /// No description provided for @paladinDivineSense.
-  ///
-  /// In en, this message translates to:
-  /// **'Until the end of your next turn you know the location of any celestial, fiend or undead within 60 feet that is not behind total cover. Uses: 1 + your Charisma modifier per long rest.'**
-  String get paladinDivineSense;
-
-  /// No description provided for @paladinAura.
-  ///
-  /// In en, this message translates to:
-  /// **'Aura of Protection: {range} feet'**
-  String paladinAura(int range);
-
-  /// No description provided for @layOnHandsHealedSelf.
-  ///
-  /// In en, this message translates to:
-  /// **'You heal {amount} HP.'**
-  String layOnHandsHealedSelf(int amount);
-
-  /// No description provided for @layOnHandsHealedOther.
-  ///
-  /// In en, this message translates to:
-  /// **'You healed {target} for {amount} HP.'**
-  String layOnHandsHealedOther(int amount, String target);
-
-  /// No description provided for @layOnHandsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Heals HP from your pool, or 5 to cure a disease or poison.'**
-  String get layOnHandsDescription;
-
-  /// No description provided for @layOnHandsDepleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Pool depleted.'**
-  String get layOnHandsDepleted;
-
-  /// No description provided for @layOnHandsAmountOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount: 1'**
-  String get layOnHandsAmountOne;
-
-  /// No description provided for @layOnHandsHealSelf.
-  ///
-  /// In en, this message translates to:
-  /// **'Heal myself'**
-  String get layOnHandsHealSelf;
-
-  /// No description provided for @layOnHandsHealOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Heal another'**
-  String get layOnHandsHealOther;
-
   /// No description provided for @layOnHandsTargetTitle.
   ///
   /// In en, this message translates to:
@@ -5144,132 +4886,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Heal'**
   String get layOnHandsTargetConfirm;
-
-  /// No description provided for @divineSmiteRollLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Divine Smite'**
-  String get divineSmiteRollLabel;
-
-  /// No description provided for @divineSmiteRollLabelCritical.
-  ///
-  /// In en, this message translates to:
-  /// **'Divine Smite (critical)'**
-  String get divineSmiteRollLabelCritical;
-
-  /// No description provided for @divineSmiteSlot.
-  ///
-  /// In en, this message translates to:
-  /// **'Level {level} slot'**
-  String divineSmiteSlot(int level);
-
-  /// No description provided for @divineSmiteNoSlots.
-  ///
-  /// In en, this message translates to:
-  /// **'You have no spell slots available.'**
-  String get divineSmiteNoSlots;
-
-  /// No description provided for @divineSmiteDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'On a melee hit, spend a slot: +1d8 against undead and fiends.'**
-  String get divineSmiteDescription;
-
-  /// No description provided for @divineSmiteConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Smite'**
-  String get divineSmiteConfirm;
-
-  /// No description provided for @divineSmiteLevelChip.
-  ///
-  /// In en, this message translates to:
-  /// **'Level {level} ({available})'**
-  String divineSmiteLevelChip(int level, int available);
-
-  /// No description provided for @divineSmiteExtraDice.
-  ///
-  /// In en, this message translates to:
-  /// **'Extra dice: {dice}'**
-  String divineSmiteExtraDice(String dice);
-
-  /// No description provided for @smiteDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Divine Smite'**
-  String get smiteDialogTitle;
-
-  /// No description provided for @smiteDialogDamage.
-  ///
-  /// In en, this message translates to:
-  /// **'Extra radiant damage: {damage}'**
-  String smiteDialogDamage(String damage);
-
-  /// No description provided for @smiteDialogCritical.
-  ///
-  /// In en, this message translates to:
-  /// **'Critical'**
-  String get smiteDialogCritical;
-
-  /// No description provided for @smiteDialogCriticalHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The dice are doubled.'**
-  String get smiteDialogCriticalHint;
-
-  /// No description provided for @smiteDialogUndead.
-  ///
-  /// In en, this message translates to:
-  /// **'Against undead or fiend'**
-  String get smiteDialogUndead;
-
-  /// No description provided for @smiteDialogUndeadHint.
-  ///
-  /// In en, this message translates to:
-  /// **'+1d8, up to a maximum of 6d8.'**
-  String get smiteDialogUndeadHint;
-
-  /// No description provided for @smiteDialogClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get smiteDialogClose;
-
-  /// No description provided for @smiteDialogRoll.
-  ///
-  /// In en, this message translates to:
-  /// **'Roll {damage}'**
-  String smiteDialogRoll(String damage);
-
-  /// No description provided for @paladinChannelMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'The Channel Divinity resource was not found.'**
-  String get paladinChannelMissing;
-
-  /// No description provided for @paladinChannelSpent.
-  ///
-  /// In en, this message translates to:
-  /// **'Channel Divinity spent.'**
-  String get paladinChannelSpent;
-
-  /// No description provided for @paladinChannelUses.
-  ///
-  /// In en, this message translates to:
-  /// **'Uses: {left} / {max}'**
-  String paladinChannelUses(int left, int max);
-
-  /// No description provided for @paladinChannelDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'The options of your oath.'**
-  String get paladinChannelDescription;
-
-  /// No description provided for @paladinChannelButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Channel'**
-  String get paladinChannelButton;
 
   /// No description provided for @sorcererPoints.
   ///
@@ -5478,8 +5094,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @arcaneRecoveryDialogNoSlots.
   ///
   /// In en, this message translates to:
-  /// **'You have no slots of level 5 or lower.'**
-  String get arcaneRecoveryDialogNoSlots;
+  /// **'You have no slots of level {max} or lower.'**
+  String arcaneRecoveryDialogNoSlots(int max);
 
   /// No description provided for @arcaneRecoveryDialogSlot.
   ///
@@ -12063,6 +11679,72 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Level {value}'**
   String panelItemSpellLevel(String value);
+
+  /// No description provided for @panelSlotNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no spell slots available.'**
+  String get panelSlotNone;
+
+  /// No description provided for @panelSlotLevelChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} ({available})'**
+  String panelSlotLevelChip(int level, int available);
+
+  /// No description provided for @panelSlotDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage: {damage}'**
+  String panelSlotDamage(String damage);
+
+  /// No description provided for @panelSlotCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get panelSlotCritical;
+
+  /// No description provided for @panelSlotCriticalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The dice are doubled.'**
+  String get panelSlotCriticalHint;
+
+  /// No description provided for @panelSlotBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus damage ({dice})'**
+  String panelSlotBonus(String dice);
+
+  /// No description provided for @panelSlotConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend slot and roll {damage}'**
+  String panelSlotConfirm(String damage);
+
+  /// No description provided for @panelCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get panelCancel;
+
+  /// No description provided for @panelAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get panelAmountLabel;
+
+  /// No description provided for @panelResultSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success.'**
+  String get panelResultSuccess;
+
+  /// No description provided for @panelResultFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Failure.'**
+  String get panelResultFailure;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

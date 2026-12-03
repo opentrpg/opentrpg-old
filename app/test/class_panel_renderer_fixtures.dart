@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
+import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/class_action_runner.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_context.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_json.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_rows.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_view.dart';
 
+import 'dice_test.dart' show SequenceRandom;
+
 export 'class_panel_renderer_rows.dart';
+export 'class_panel_renderer_slot_rows.dart';
 
 class RunCall {
   const RunCall(this.classIndex, this.row, this.params);
@@ -20,34 +26,50 @@ class FakeRunner implements ClassActionRunner {
   final calls = <RunCall>[];
 
   @override
-  Future<void> runClassAction(String classIndex, PanelRow row, Map<String, Object?> params) async {
+  Future<bool> runClassAction(String classIndex, PanelRow row, Map<String, Object?> params) async {
     calls.add(RunCall(classIndex, row, params));
+    return true;
   }
 }
 
-PanelContext makeContext(FakeRunner runner, String classIndex, {bool canEdit = true}) =>
-    PanelContext(
-      classIndex: classIndex,
-      canEdit: canEdit,
-      runner: runner,
-      featureTitle: (feature) => 'Feature $feature',
-      listBuilder: (context, row) => Text('list ${row.id}', key: Key('${row.id}-list')),
-    );
+const slotsFixture = [
+  SpellSlot(level: 1, max: 4, used: 2),
+  SpellSlot(level: 2, max: 3, used: 2),
+  SpellSlot(level: 3, max: 3, used: 3),
+];
+
+PanelContext makeContext(
+  FakeRunner runner,
+  String classIndex, {
+  bool canEdit = true,
+  List<SpellSlot> slots = slotsFixture,
+}) => PanelContext(
+  classIndex: classIndex,
+  canEdit: canEdit,
+  runner: runner,
+  slots: slots,
+  featureTitle: (feature) => 'Feature $feature',
+  listBuilder: (context, row) => Text('list ${row.id}', key: Key('${row.id}-list')),
+);
 
 Future<void> pumpPanel(
   WidgetTester tester,
   Map<String, Object?> json,
   FakeRunner runner, {
   bool canEdit = true,
+  List<SpellSlot> slots = slotsFixture,
 }) async {
   final data = parsePanels([json]).single;
   await tester.pumpWidget(
-    MaterialApp(
-      home: Scaffold(
-        body: SingleChildScrollView(
-          child: PanelView(
-            rows: data.rows,
-            panel: makeContext(runner, data.classIndex, canEdit: canEdit),
+    ProviderScope(
+      overrides: [diceRandomProvider.overrideWithValue(SequenceRandom.always(4))],
+      child: MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: PanelView(
+              rows: data.rows,
+              panel: makeContext(runner, data.classIndex, canEdit: canEdit, slots: slots),
+            ),
           ),
         ),
       ),

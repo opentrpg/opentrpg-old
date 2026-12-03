@@ -7,15 +7,6 @@ import 'helpers/catalog_fakes.dart';
 import 'class_panels_fixtures.dart';
 
 void main() {
-  testWidgets('cleric: Divine Intervention rolls 1d100 and answers by level', (tester) async {
-    final repo = repoClassPanels('cleric', 10);
-    await pumpClassPanels(tester, characters: repo, face: 7);
-    await tapClassPanels(tester, 'cleric-divine-intervention-roll');
-    expect(find.text('Divine Intervention'), findsWidgets);
-    await tester.tapAt(const Offset(10, 10));
-    await tester.pumpAndSettle();
-    expect(find.text('7: your deity intervenes. You cannot ask again for 7 days.'), findsOneWidget);
-  });
   testWidgets('rogue: Sneak Attack by level rolls and there are reminders', (tester) async {
     final repo = repoClassPanels('rogue', 5);
     await pumpClassPanels(tester, characters: repo, face: 4);

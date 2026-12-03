@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/domain/class_theme.dart';
 
 import 'helpers/combat_tabs.dart';
+import 'class_panel_renderer_fixtures.dart' show druidJson;
 import 'class_panels_fixtures.dart';
+import 'combat_server_panels_fixtures.dart';
 
 void main() {
   group('permissions and accent', () {
@@ -25,11 +27,7 @@ void main() {
     testWidgets('header and panel carry the class accent; the life band, the resin', (
       tester,
     ) async {
-      final repo = repoClassPanels(
-        'druid',
-        4,
-        resources: [resourceClassPanels('d1', 'wild-shape', 'Wild Shape', 2)],
-      );
+      final repo = panelsRepo(druidClasses, [druidJson()]);
       await pumpClassPanels(tester, characters: repo);
       Color primaryAt(String key) =>
           Theme.of(tester.element(find.byKey(Key(key)))).colorScheme.primary;

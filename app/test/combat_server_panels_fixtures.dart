@@ -33,9 +33,10 @@ class RunPanelsRepository extends FakeCharactersRepository {
   RunPanelsRepository({super.characters});
 
   final runs = <RunCallRecord>[];
+  List<PanelEffectResult> results = const [];
 
   @override
-  Future<CharacterDetail> runClassAction(
+  Future<PanelRunResult> runClassAction(
     String id,
     String classIndex,
     String rowId,
@@ -48,7 +49,7 @@ class RunPanelsRepository extends FakeCharactersRepository {
       final row = (panel['rows'] as List).firstWhere((r) => (r as Map)['id'] == rowId) as Map;
       row['active'] = true;
     });
-    return get(id);
+    return PanelRunResult(character: await get(id), results: results);
   }
 }
 
@@ -85,3 +86,36 @@ RunPanelsRepository fighterRepo() => RunPanelsRepository(
     ),
   ],
 );
+
+RunPanelsRepository panelsRepo(
+  List<Map<String, dynamic>> classes,
+  List<Object?> panels, {
+  List<Map<String, dynamic>>? spellSlots,
+  bool ally = false,
+}) => RunPanelsRepository(
+  characters: [
+    makeCharacterJson(
+      status: 'Active',
+      ownerUserId: 'u1',
+      classes: classes,
+      combat: {
+        ...makeCombatJson(spellSlots: spellSlots),
+        'panels': panels,
+      },
+    ),
+    if (ally) makeCharacterJson(id: 'ch2', name: 'Elara', status: 'Active', ownerUserId: 'u2'),
+  ],
+);
+
+const druidClasses = [
+  {'classIndex': 'druid', 'className': 'Druid', 'level': 4},
+];
+
+const clericClasses = [
+  {'classIndex': 'cleric', 'className': 'Cleric', 'level': 10},
+];
+
+const smiteSlots = [
+  {'level': 1, 'max': 2, 'used': 0},
+  {'level': 2, 'max': 1, 'used': 0},
+];

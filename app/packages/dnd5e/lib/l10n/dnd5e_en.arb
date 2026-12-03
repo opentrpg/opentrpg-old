@@ -2452,106 +2452,6 @@
       }
     }
   },
-  "clericDivineInterventionLabel": "Divine Intervention",
-  "clericDivineInterventionAnswers": "{total}: your deity intervenes. You cannot ask again for 7 days.",
-  "@clericDivineInterventionAnswers": {
-    "placeholders": {
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "clericDivineInterventionSilent": "{total}: your deity does not intervene. You can ask again after a long rest.",
-  "@clericDivineInterventionSilent": {
-    "placeholders": {
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "clericChannel": "Channel",
-  "clericChannelSpent": "Channel Divinity spent.",
-  "clericTurnUndead": "Turn Undead",
-  "clericTurnUndeadSave": "Wisdom saving throw",
-  "clericTurnUndeadSaveDc": "Wisdom saving throw DC {dc}",
-  "@clericTurnUndeadSaveDc": {
-    "placeholders": {
-      "dc": {
-        "type": "int"
-      }
-    }
-  },
-  "clericTurnUndeadDetail": "Undead within 30 feet that fail flee for 1 minute.",
-  "clericDestroyUndead": "Destroy Undead",
-  "clericDestroyUndeadValue": "CR {cr} or lower",
-  "@clericDestroyUndeadValue": {
-    "placeholders": {
-      "cr": {
-        "type": "String"
-      }
-    }
-  },
-  "clericDestroyUndeadDetail": "Those that fail the saving throw against Turn Undead are destroyed.",
-  "clericDivineInterventionAuto": "Your deity intervenes without a roll. Once every 7 days.",
-  "clericDivineInterventionDescription": "Roll 1d100: your deity intervenes on {level} or less. If it does, wait 7 days; if not, until your next long rest.",
-  "@clericDivineInterventionDescription": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "clericDivineInterventionButton": "Roll 1d100",
-  "wildShapeAssumed": "You assume your wild shape.",
-  "wildShapeButton": "Transform",
-  "wildShapeMaxCr": "Max CR",
-  "wildShapeDetail": "{movement, select, free{No movement limits.} noFly{No flying speed.} other{No flying or swimming speed.}} Duration: up to {hours} h.",
-  "@wildShapeDetail": {
-    "placeholders": {
-      "movement": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
-  "wildShapeActive": "In Wild Shape",
-  "wildShapeActiveHint": "You use the beast's HP; at 0 you return to your form.",
-  "wildShapeLocalHint": "Only on this device.",
-  "wildShapeArchdruid": "Archdruid: unlimited uses of Wild Shape.",
-  "wildShapeFormsTitle": "Available forms",
-  "wildShapeFormsTitleCount": "Available forms ({count})",
-  "@wildShapeFormsTitleCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "wildShapeFormsSubtitle": "Beasts of CR {cr} or lower",
-  "@wildShapeFormsSubtitle": {
-    "placeholders": {
-      "cr": {
-        "type": "String"
-      }
-    }
-  },
-  "wildShapeFormsRetry": "Retry",
-  "wildShapeFormsEmpty": "No beasts meet the limits.",
-  "naturalRecoveryApplied": "Natural Recovery applied.",
-  "naturalRecoveryUsed": "Used",
-  "naturalRecoveryPerDay": "1/day",
-  "naturalRecoveryDescription": "After a short rest, recover spell slots whose combined level is at most {budget} (none of 6th level or higher).",
-  "@naturalRecoveryDescription": {
-    "placeholders": {
-      "budget": {
-        "type": "int"
-      }
-    }
-  },
-  "naturalRecoveryButtonUsed": "Natural Recovery (used)",
-  "naturalRecoveryButton": "Recover",
   "criticalDamageRollCriticalLabel": "{label} (critical)",
   "@criticalDamageRollCriticalLabel": {
     "placeholders": {
@@ -2612,112 +2512,10 @@
       }
     }
   },
-  "paladinDivineSense": "Until the end of your next turn you know the location of any celestial, fiend or undead within 60 feet that is not behind total cover. Uses: 1 + your Charisma modifier per long rest.",
-  "paladinAura": "Aura of Protection: {range} feet",
-  "@paladinAura": {
-    "placeholders": {
-      "range": {
-        "type": "int"
-      }
-    }
-  },
-  "layOnHandsHealedSelf": "You heal {amount} HP.",
-  "@layOnHandsHealedSelf": {
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
-  "layOnHandsHealedOther": "You healed {target} for {amount} HP.",
-  "@layOnHandsHealedOther": {
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      },
-      "target": {
-        "type": "String"
-      }
-    }
-  },
-  "layOnHandsDescription": "Heals HP from your pool, or 5 to cure a disease or poison.",
-  "layOnHandsDepleted": "Pool depleted.",
-  "layOnHandsAmountOne": "Amount: 1",
-  "layOnHandsHealSelf": "Heal myself",
-  "layOnHandsHealOther": "Heal another",
   "layOnHandsTargetTitle": "Whom do you heal?",
   "layOnHandsTargetError": "Could not load the party. Type the name below.",
   "layOnHandsTargetOther": "Another creature",
   "layOnHandsTargetConfirm": "Heal",
-  "divineSmiteRollLabel": "Divine Smite",
-  "divineSmiteRollLabelCritical": "Divine Smite (critical)",
-  "divineSmiteSlot": "Level {level} slot",
-  "@divineSmiteSlot": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "divineSmiteNoSlots": "You have no spell slots available.",
-  "divineSmiteDescription": "On a melee hit, spend a slot: +1d8 against undead and fiends.",
-  "divineSmiteConfirm": "Smite",
-  "divineSmiteLevelChip": "Level {level} ({available})",
-  "@divineSmiteLevelChip": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      },
-      "available": {
-        "type": "int"
-      }
-    }
-  },
-  "divineSmiteExtraDice": "Extra dice: {dice}",
-  "@divineSmiteExtraDice": {
-    "placeholders": {
-      "dice": {
-        "type": "String"
-      }
-    }
-  },
-  "smiteDialogTitle": "Divine Smite",
-  "smiteDialogDamage": "Extra radiant damage: {damage}",
-  "@smiteDialogDamage": {
-    "placeholders": {
-      "damage": {
-        "type": "String"
-      }
-    }
-  },
-  "smiteDialogCritical": "Critical",
-  "smiteDialogCriticalHint": "The dice are doubled.",
-  "smiteDialogUndead": "Against undead or fiend",
-  "smiteDialogUndeadHint": "+1d8, up to a maximum of 6d8.",
-  "smiteDialogClose": "Close",
-  "smiteDialogRoll": "Roll {damage}",
-  "@smiteDialogRoll": {
-    "placeholders": {
-      "damage": {
-        "type": "String"
-      }
-    }
-  },
-  "paladinChannelMissing": "The Channel Divinity resource was not found.",
-  "paladinChannelSpent": "Channel Divinity spent.",
-  "paladinChannelUses": "Uses: {left} / {max}",
-  "@paladinChannelUses": {
-    "placeholders": {
-      "left": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "paladinChannelDescription": "The options of your oath.",
-  "paladinChannelButton": "Channel",
   "sorcererPoints": "Sorcery Points",
   "sorcererPointsLabel": "Points",
   "sorcererPointsMetamagic": "For Metamagic and Flexible Casting; spent and recovered in \"Resources\".",
@@ -2851,7 +2649,14 @@
       }
     }
   },
-  "arcaneRecoveryDialogNoSlots": "You have no slots of level 5 or lower.",
+  "arcaneRecoveryDialogNoSlots": "You have no slots of level {max} or lower.",
+  "@arcaneRecoveryDialogNoSlots": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "arcaneRecoveryDialogSlot": "Level {level} (spent {used})",
   "@arcaneRecoveryDialogSlot": {
     "placeholders": {
@@ -6306,5 +6111,47 @@
         "type": "String"
       }
     }
-  }
+  },
+  "panelSlotNone": "You have no spell slots available.",
+  "panelSlotLevelChip": "Level {level} ({available})",
+  "@panelSlotLevelChip": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "available": {
+        "type": "int"
+      }
+    }
+  },
+  "panelSlotDamage": "Damage: {damage}",
+  "@panelSlotDamage": {
+    "placeholders": {
+      "damage": {
+        "type": "String"
+      }
+    }
+  },
+  "panelSlotCritical": "Critical",
+  "panelSlotCriticalHint": "The dice are doubled.",
+  "panelSlotBonus": "Bonus damage ({dice})",
+  "@panelSlotBonus": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "panelSlotConfirm": "Spend slot and roll {damage}",
+  "@panelSlotConfirm": {
+    "placeholders": {
+      "damage": {
+        "type": "String"
+      }
+    }
+  },
+  "panelCancel": "Cancel",
+  "panelAmountLabel": "Amount",
+  "panelResultSuccess": "Success.",
+  "panelResultFailure": "Failure."
 }

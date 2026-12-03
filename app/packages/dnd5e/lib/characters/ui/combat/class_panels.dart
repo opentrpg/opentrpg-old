@@ -9,9 +9,6 @@ import '../../models.dart';
 import '../character_tabs.dart' show titleFromSpellIndex;
 import 'combat_rows.dart';
 import 'panels/bard.dart';
-import 'panels/cleric.dart';
-import 'panels/druid.dart';
-import 'panels/paladin.dart';
 import 'panel_host/panel_host.dart';
 import 'panels/panel_support.dart';
 import 'panels/ranger.dart';
@@ -21,9 +18,6 @@ import 'panels/warlock.dart';
 import 'panels/wizard.dart';
 
 export 'panels/bard.dart';
-export 'panels/cleric.dart';
-export 'panels/druid.dart';
-export 'panels/paladin.dart';
 export 'panels/panel_support.dart';
 export 'panels/ranger.dart';
 export 'panels/rogue.dart';
@@ -33,9 +27,6 @@ export 'panels/wizard.dart';
 
 final Map<String, ClassPanelSpec> classPanelSpecs = {
   'bard': bardPanel,
-  'cleric': clericPanel,
-  'druid': druidPanel,
-  'paladin': paladinPanel,
   'ranger': rangerPanel,
   'rogue': roguePanel,
   'sorcerer': sorcererPanel,
@@ -43,7 +34,7 @@ final Map<String, ClassPanelSpec> classPanelSpecs = {
   'wizard': wizardPanel,
 };
 
-const serverPanelClasses = {'wizard', 'paladin'};
+const serverPanelClasses = {'wizard'};
 
 List<ClassPanel> classPanelsOf(CharacterDetail character) {
   final classes = {for (final c in character.classes) c.classIndex};

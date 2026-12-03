@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../models.dart';
 import 'class_action_runner.dart';
 import 'panel_rows.dart';
 
@@ -11,6 +12,8 @@ class PanelContext {
     required this.featureTitle,
     required this.listBuilder,
     this.featureInfo,
+    this.slots = const [],
+    this.openItem,
   });
 
   final String classIndex;
@@ -19,8 +22,10 @@ class PanelContext {
   final String Function(String feature) featureTitle;
   final Widget Function(BuildContext context, ListRow row) listBuilder;
   final Widget? Function(String feature)? featureInfo;
+  final List<SpellSlot> slots;
+  final void Function(BuildContext context, ListRow row, PanelItem item)? openItem;
 
-  Future<void> run(PanelRow row, Map<String, Object?> params) =>
+  Future<bool> run(PanelRow row, Map<String, Object?> params) =>
       runner.runClassAction(classIndex, row, params);
 
   String titleOf(PanelRow row) => switch (row.feature) {

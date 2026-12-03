@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
+import '../../../../dnd5e_routes.dart';
 import '../../../../i18n/glossary.dart';
 import '../../../../l10n/dnd5e_l10n.dart';
 import '../../../domain/class_theme.dart';
 import '../../../models.dart';
 import '../combat_rows.dart';
 import '../combat_support.dart';
+import '../resources_section.dart' show regularSlots;
 import '../panel/panel_context.dart';
 import '../panel/panel_rows.dart';
 import '../panel/panel_view.dart';
@@ -73,6 +76,10 @@ class ServerPanelGroup extends ConsumerWidget {
     runner: ControllerClassActionRunner(context: context, ref: ref, character: character),
     featureTitle: featureLabel,
     featureInfo: (feature) => FeatureInfoButton(index: feature),
+    slots: regularSlots(character),
+    openItem: (context, row, item) {
+      if (row.source == PanelListSource.beasts) context.push(Dnd5eRoutes.beast(item.id));
+    },
     listBuilder: (context, row) =>
         PanelRollTables(row: row, subclassIndex: data.subclassIndex ?? _subclassIndex()),
   );

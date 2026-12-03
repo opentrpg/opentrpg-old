@@ -9,7 +9,6 @@ import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
 import 'package:opentrpg_dnd5e/catalog/data/beast_models.dart';
 import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/beast_page.dart';
-import 'package:opentrpg_dnd5e/characters/ui/combat/panels/druid.dart';
 import 'package:opentrpg_dnd5e/dnd5e_routes.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -108,26 +107,6 @@ Future<void> _pump(WidgetTester tester, Widget home, FakeCatalogRepository catal
 }
 
 void main() {
-  group('wild shape rules', () {
-    test('maximum CR and movement by level', () {
-      final l2 = wildShapeRules(2);
-      expect((l2.maxCr, l2.crText, l2.fly, l2.swim), (0.25, '1/4', false, false));
-      final l4 = wildShapeRules(4);
-      expect((l4.maxCr, l4.crText, l4.fly, l4.swim), (0.5, '1/2', false, true));
-      final l8 = wildShapeRules(8);
-      expect((l8.maxCr, l8.crText, l8.fly, l8.swim), (1.0, '1', true, true));
-    });
-
-    test('Circle of the Moon: CR 1 from level 2 and level / 3 from 6', () {
-      expect(wildShapeRules(2, moon: true).crText, '1');
-      expect(wildShapeRules(2, moon: true).fly, isFalse);
-      expect(wildShapeRules(5, moon: true).crText, '1');
-      expect(wildShapeRules(6, moon: true).crText, '2');
-      expect(wildShapeRules(9, moon: true).crText, '3');
-      expect(wildShapeRules(20, moon: true).crText, '6');
-    });
-  });
-
   group('beasts', () {
     testWidgets('the compendium lists the beasts and opens their sheet', (tester) async {
       await _pump(tester, const CompendiumPage(), _catalog());
@@ -160,32 +139,6 @@ void main() {
       await tester.tap(find.byKey(const Key('beast-damage-0')));
       await tester.pumpAndSettle();
       expect(find.text('Bite: damage · Piercing'), findsOneWidget);
-    });
-
-    testWidgets('the druid only sees the forms their level allows', (tester) async {
-      final catalog = _catalog();
-      await _pump(tester, const Scaffold(body: WildShapeForms(level: 4)), catalog);
-
-      expect(catalog.beastCalls.single, (maxCr: 0.5, fly: false, swim: null));
-      expect(find.text('Available forms (2)'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('druid-wild-shape-forms')));
-      await tester.pumpAndSettle();
-      expect(find.text('Wolf'), findsOneWidget);
-      expect(find.text('Crocodile'), findsOneWidget);
-      expect(find.text('Brown Bear'), findsNothing);
-
-      await tester.tap(find.text('Crocodile'));
-      await tester.pumpAndSettle();
-      expect(find.byType(BeastPage), findsOneWidget);
-    });
-
-    testWidgets('Circle of the Moon raises the CR without allowing flight', (tester) async {
-      final catalog = _catalog();
-      await _pump(tester, const Scaffold(body: WildShapeForms(level: 4, moon: true)), catalog);
-
-      expect(catalog.beastCalls.single, (maxCr: 1.0, fly: false, swim: null));
-      expect(find.text('Available forms (3)'), findsOneWidget);
-      expect(find.text('Beasts of CR 1 or lower'), findsOneWidget);
     });
   });
 }

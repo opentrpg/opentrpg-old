@@ -105,7 +105,6 @@ class CombatPatch {
     this.inspiration,
     this.concentratingOnSpellIndex,
     this.inspirationPoints,
-    this.desperationPoints,
   });
   final int? hitPointsCurrent;
   final int? temporaryHitPoints;
@@ -115,7 +114,6 @@ class CombatPatch {
   final List<CharacterCondition>? conditions;
   final bool? inspiration;
   final int? inspirationPoints;
-  final int? desperationPoints;
   final String? concentratingOnSpellIndex;
   bool get isEmpty => toJson().isEmpty;
   Map<String, dynamic> toJson() => {
@@ -128,6 +126,5 @@ class CombatPatch {
     'inspiration': ?inspiration,
     'concentratingOnSpellIndex': ?concentratingOnSpellIndex,
     'inspirationPoints': ?inspirationPoints,
-    'desperationPoints': ?desperationPoints,
   };
 }

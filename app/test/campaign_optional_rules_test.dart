@@ -25,10 +25,10 @@ CampaignRules _rules() => CampaignRules.fromJson({
       'values': <String, int>{},
     },
     {
-      'index': 'desperation',
-      'kind': 'desperation',
-      'name': 'Desperation',
-      'description': 'The DM hands out desperation points.',
+      'index': 'test-luck',
+      'kind': 'test-luck',
+      'name': 'Invented luck',
+      'description': 'An invented rule that is already on.',
       'source': 'srd',
       'parameters': <Object>[],
       'enabled': true,
@@ -48,7 +48,7 @@ void main() {
     await tapByKey(tester, 'optional-rule-heroic-inspiration-switch');
     expect(characters.optionalRulesSaves.single, const [
       OptionalRuleChange(index: 'heroic-inspiration', enabled: true, values: {'max': 3}),
-      OptionalRuleChange(index: 'desperation', enabled: true),
+      OptionalRuleChange(index: 'test-luck', enabled: true),
     ]);
     expect(characters.rulesSaves.single, 'c1');
 
@@ -69,15 +69,15 @@ void main() {
     await pumpPackApp(tester, location: _settings, characters: characters);
     characters.error = dioError(403);
 
-    await tapByKey(tester, 'optional-rule-desperation-switch');
+    await tapByKey(tester, 'optional-rule-test-luck-switch');
     expect(find.text('Only the owner or a DM can change the campaign rules.'), findsOneWidget);
-    final toggle = find.byKey(const Key('optional-rule-desperation-switch'));
+    final toggle = find.byKey(const Key('optional-rule-test-luck-switch'));
     expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
   });
 
   testWidgets('without optional rules nothing is shown', (tester) async {
     await pumpPackApp(tester, location: _settings, characters: FakeCharactersRepository());
-    expect(find.byKey(const Key('optional-rule-desperation')), findsNothing);
+    expect(find.byKey(const Key('optional-rule-test-luck')), findsNothing);
     expect(find.byKey(const Key('campaign-rules-hp-modes')), findsNothing);
   });
 }

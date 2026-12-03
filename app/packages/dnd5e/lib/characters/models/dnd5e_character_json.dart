@@ -39,8 +39,6 @@ Dnd5eCharacter dnd5eCharacterFromJson(Map<String, dynamic> json) {
         jsonInt(json['inspirationPoints']) ?? (jsonBool(json['inspiration']) ? 1 : 0),
     inspirationMax:
         jsonInt(json['inspirationMax']) ?? (throw const FormatException('inspirationMax')),
-    desperationPoints: jsonInt(json['desperationPoints']),
-    desperationMax: jsonInt(json['desperationMax']),
     hitDiceUsed: {for (final e in used.entries) e.key: jsonInt(e.value) ?? 0},
     classes: jsonObjects(json['classes'], CharacterClass.fromJson),
     proficiencies: jsonObjects(json['proficiencies'], CharacterProficiency.fromJson),

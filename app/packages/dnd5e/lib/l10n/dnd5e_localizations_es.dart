@@ -3475,22 +3475,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'Inspiración gastada: tu próxima tirada va con ventaja.';
 
   @override
-  String get combatStatusDesperation => 'Desesperación';
-
-  @override
-  String get combatStatusDesperationRemove => 'Quitar un punto de desesperación';
-
-  @override
-  String get combatStatusDesperationGive => 'Dar un punto de desesperación';
-
-  @override
-  String get combatStatusDesperationSpend => 'Aplicar: desventaja';
-
-  @override
-  String get combatStatusDesperationSpent =>
-      'Desesperación aplicada: la próxima tirada va con desventaja.';
-
-  @override
   String get attacksTitle => 'Ataques';
 
   @override

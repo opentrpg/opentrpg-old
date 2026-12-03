@@ -21,8 +21,6 @@ PartyMember makePartyMember({
   int? pendingLevelUpTo,
   bool inspiration = false,
   int inspirationMax = 1,
-  int? desperationPoints,
-  int? desperationMax,
 }) => PartyMember(
   id: id,
   name: name,
@@ -49,8 +47,6 @@ PartyMember makePartyMember({
   pendingLevelUpTo: pendingLevelUpTo,
   inspiration: inspiration,
   inspirationMax: inspirationMax,
-  desperationPoints: desperationPoints,
-  desperationMax: desperationMax,
 );
 
 PartyMember _copy(
@@ -80,8 +76,6 @@ PartyMember _copy(
   pendingLevelUpTo: pendingLevelUpTo ?? m.pendingLevelUpTo,
   inspiration: m.inspiration,
   inspirationMax: m.inspirationMax,
-  desperationPoints: m.desperationPoints,
-  desperationMax: m.desperationMax,
 );
 
 class FakePartyRepository implements PartyRepository {

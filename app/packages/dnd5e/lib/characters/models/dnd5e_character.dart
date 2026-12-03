@@ -60,8 +60,6 @@ class Dnd5eCharacter {
     this.inspiration = false,
     this.inspirationPoints = 0,
     required this.inspirationMax,
-    this.desperationPoints,
-    this.desperationMax,
     this.hitDiceUsed = const {},
     this.classes = const [],
     this.proficiencies = const [],
@@ -115,8 +113,6 @@ class Dnd5eCharacter {
   final bool inspiration;
   final int inspirationPoints;
   final int inspirationMax;
-  final int? desperationPoints;
-  final int? desperationMax;
   final Map<String, int> hitDiceUsed;
   final List<CharacterClass> classes;
   final List<CharacterProficiency> proficiencies;

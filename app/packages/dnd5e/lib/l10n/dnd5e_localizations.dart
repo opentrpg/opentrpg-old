@@ -5697,36 +5697,6 @@ abstract class Dnd5eLocalizations {
   /// **'Inspiration spent: your next roll has advantage.'**
   String get combatStatusInspirationSpent;
 
-  /// No description provided for @combatStatusDesperation.
-  ///
-  /// In en, this message translates to:
-  /// **'Desperation'**
-  String get combatStatusDesperation;
-
-  /// No description provided for @combatStatusDesperationRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove a desperation point'**
-  String get combatStatusDesperationRemove;
-
-  /// No description provided for @combatStatusDesperationGive.
-  ///
-  /// In en, this message translates to:
-  /// **'Give a desperation point'**
-  String get combatStatusDesperationGive;
-
-  /// No description provided for @combatStatusDesperationSpend.
-  ///
-  /// In en, this message translates to:
-  /// **'Apply: disadvantage'**
-  String get combatStatusDesperationSpend;
-
-  /// No description provided for @combatStatusDesperationSpent.
-  ///
-  /// In en, this message translates to:
-  /// **'Desperation applied: the next roll has disadvantage.'**
-  String get combatStatusDesperationSpent;
-
   /// No description provided for @attacksTitle.
   ///
   /// In en, this message translates to:

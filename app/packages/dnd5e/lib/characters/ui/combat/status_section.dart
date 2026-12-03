@@ -147,25 +147,6 @@ class _StatsGroup extends ConsumerWidget {
             ),
           ),
         ),
-        if (c.desperationPoints case final int desperation)
-          PointsRow(
-            key: const Key('combat-desperation'),
-            id: 'desperation',
-            label: l.combatStatusDesperation,
-            removeTooltip: l.combatStatusDesperationRemove,
-            giveTooltip: l.combatStatusDesperationGive,
-            points: desperation,
-            max: c.desperationMax ?? desperation,
-            color: desperation > 0 ? tokens.blood : null,
-            canGive: isDm,
-            canSpend: isDm,
-            spendLabel: l.combatStatusDesperationSpend,
-            spentMessage: l.combatStatusDesperationSpent,
-            onChanged: (n) => runCombat(
-              context,
-              () => _controller(ref, c).patchCombat(CombatPatch(desperationPoints: n)),
-            ),
-          ),
       ],
     );
   }

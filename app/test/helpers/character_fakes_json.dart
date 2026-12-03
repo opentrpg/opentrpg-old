@@ -31,8 +31,6 @@ Map<String, dynamic> makeCharacterJson({
   List<Map<String, dynamic>> spellcasting = const [],
   Map<String, dynamic> sheetExtra = const {},
   int inspirationMax = 1,
-  int? desperationPoints,
-  int? desperationMax,
 }) => {
   'id': id,
   'campaignId': campaignId,
@@ -58,8 +56,6 @@ Map<String, dynamic> makeCharacterJson({
   'conditions': <Object>[],
   'inspiration': true,
   'inspirationMax': inspirationMax,
-  'desperationPoints': desperationPoints,
-  'desperationMax': desperationMax,
   'copperPieces': 1550,
   'notes': notes,
   'backstory': '',

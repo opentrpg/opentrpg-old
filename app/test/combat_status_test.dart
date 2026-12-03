@@ -75,32 +75,26 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('the player spends their inspiration but neither gives it nor touches despair', (
-      tester,
-    ) async {
-      final repo = repoCombat(inspirationMax: 3, desperationPoints: 0, desperationMax: 5);
+    testWidgets('the player spends their inspiration but does not give it', (tester) async {
+      final repo = repoCombat(inspirationMax: 3);
       await pumpCombat(tester, characters: repo);
       await openCombatSection(tester, 'status');
       String value(String id) => tester.widget<Text>(find.byKey(Key('$id-value'))).data!;
       expect(value('inspiration'), '1');
-      expect(value('desperation'), '0');
       expect(find.byKey(const Key('inspiration-plus')), findsNothing);
-      expect(find.byKey(const Key('desperation-plus')), findsNothing);
 
       await tapCombat(tester, 'inspiration-spend');
       expect(repo.combatPatches.last.inspirationPoints, 0);
       expect(find.byKey(const Key('inspiration-spent')), findsOneWidget);
     });
 
-    testWidgets('the DM gives inspiration and applies despair', (tester) async {
-      final repo = repoCombat(inspirationMax: 3, desperationPoints: 0, desperationMax: 5);
+    testWidgets('the DM gives inspiration', (tester) async {
+      final repo = repoCombat(inspirationMax: 3);
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
       await openCombatSection(tester, 'status');
 
       await tapCombat(tester, 'inspiration-plus');
       expect(repo.combatPatches.last.inspirationPoints, 2);
-      await tapCombat(tester, 'desperation-plus');
-      expect(repo.combatPatches.last.desperationPoints, 1);
     });
 
     testWidgets('the "Pacto (niv. 5)" label fits without overflowing', (tester) async {

@@ -3464,21 +3464,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get combatStatusInspirationSpent => 'Inspiration spent: your next roll has advantage.';
 
   @override
-  String get combatStatusDesperation => 'Desperation';
-
-  @override
-  String get combatStatusDesperationRemove => 'Remove a desperation point';
-
-  @override
-  String get combatStatusDesperationGive => 'Give a desperation point';
-
-  @override
-  String get combatStatusDesperationSpend => 'Apply: disadvantage';
-
-  @override
-  String get combatStatusDesperationSpent => 'Desperation applied: the next roll has disadvantage.';
-
-  @override
   String get attacksTitle => 'Attacks';
 
   @override

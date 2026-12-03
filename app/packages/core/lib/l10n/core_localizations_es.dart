@@ -525,6 +525,11 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
+  String updateDownloadIncomplete(int received, int expected) {
+    return 'Descarga incompleta: $received de $expected bytes.';
+  }
+
+  @override
   String get updateFailed => 'No se pudo instalar. Probá de nuevo o descargala desde GitHub.';
 
   @override

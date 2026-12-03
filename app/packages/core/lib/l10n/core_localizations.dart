@@ -993,6 +993,12 @@ abstract class CoreLocalizations {
   /// **'Downloading… {percent} %'**
   String updateDownloading(int percent);
 
+  /// No description provided for @updateDownloadIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete download: {received} of {expected} bytes.'**
+  String updateDownloadIncomplete(int received, int expected);
+
   /// No description provided for @updateFailed.
   ///
   /// In en, this message translates to:

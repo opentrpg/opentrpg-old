@@ -150,6 +150,7 @@
   "updateTitleAvailable": "Nueva versión disponible",
   "updateReady": "La versión nueva ya reemplazó a esta. Reiniciá para usarla.",
   "updateDownloading": "Descargando… {percent} %",
+  "updateDownloadIncomplete": "Descarga incompleta: {received} de {expected} bytes.",
   "updateFailed": "No se pudo instalar. Probá de nuevo o descargala desde GitHub.",
   "updateKeepInBackground": "Seguir en segundo plano",
   "updateLater": "Más tarde",

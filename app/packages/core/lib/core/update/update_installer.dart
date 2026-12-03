@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../l10n/core_l10n.dart';
+import '../../l10n/device_locale.dart';
 import 'app_release.dart';
 
 enum UpdateInstallOutcome { readyToRestart, installerOpened, failed }
@@ -34,7 +36,8 @@ class NoUpdateInstaller implements UpdateInstaller {
   Future<void> restart() async {}
 }
 
-Future<void> _download(
+@visibleForTesting
+Future<void> downloadUpdate(
   Dio dio,
   String url,
   String path,
@@ -51,7 +54,9 @@ Future<void> _download(
   );
   final length = await File(path).length();
   if (size > 0 && length != size) {
-    throw StateError('Descarga incompleta: $length de $size bytes.');
+    throw StateError(
+      lookupCoreLocalizations(deviceLocale()).updateDownloadIncomplete(length, size),
+    );
   }
 }
 
@@ -73,7 +78,7 @@ class AppImageUpdateInstaller implements UpdateInstaller {
     if (url == null) return UpdateInstallOutcome.failed;
     final partial = '$appImagePath.update';
     try {
-      await _download(_dio, url, partial, release.sizeBytes, onProgress);
+      await downloadUpdate(_dio, url, partial, release.sizeBytes, onProgress);
       final chmod = await Process.run('chmod', ['755', partial]);
       if (chmod.exitCode != 0) throw StateError('chmod: ${chmod.stderr}');
       await File(partial).rename(appImagePath);
@@ -110,7 +115,7 @@ class ApkUpdateInstaller implements UpdateInstaller {
     if (url == null) return UpdateInstallOutcome.failed;
     try {
       final path = '${(await getTemporaryDirectory()).path}/opentrpg-update.apk';
-      await _download(_dio, url, path, release.sizeBytes, onProgress);
+      await downloadUpdate(_dio, url, path, release.sizeBytes, onProgress);
       final result = await OpenFilex.open(path, type: 'application/vnd.android.package-archive');
       return result.type == ResultType.done
           ? UpdateInstallOutcome.installerOpened

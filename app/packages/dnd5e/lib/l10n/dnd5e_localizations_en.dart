@@ -3977,15 +3977,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get resourceAllowsAllyAction => 'Ally\'s action';
 
   @override
-  String get resourcesOnceUsed => 'Used';
-
-  @override
-  String get resourcesOncePerLongRest => '1/long rest';
-
-  @override
-  String get resourcesOnceSubtitle => 'Once per long rest';
-
-  @override
   String get resourcesNoDescription => 'No description.';
 
   @override

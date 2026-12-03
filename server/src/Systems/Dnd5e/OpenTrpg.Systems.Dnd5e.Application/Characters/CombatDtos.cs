@@ -64,15 +64,12 @@ public sealed record QuickConsumableDto(Guid ItemId, string Name, int Quantity, 
     public ElementUsesDto? Uses { get; init; }
 }
 
-public sealed record OnceSinceLongRestDto(string? Key, string Name, bool Used);
-
 public sealed record CombatSummaryDto(
     IReadOnlyList<AttackDto> Attacks,
     IReadOnlyList<SpellSlotDto> SpellSlots,
     SpellSlotDto? PactSlots,
     IReadOnlyList<CharacterResourceDto> Resources,
-    IReadOnlyList<QuickConsumableDto> QuickConsumables,
-    IReadOnlyList<OnceSinceLongRestDto> OnceSinceLongRest)
+    IReadOnlyList<QuickConsumableDto> QuickConsumables)
 {
     public IReadOnlyList<PanelDto> Panels { get; init; } = [];
 

@@ -3458,9 +3458,6 @@
   "resourceTimingReaction": "Reaction",
   "resourceAllowsOwnAction": "Own action",
   "resourceAllowsAllyAction": "Ally's action",
-  "resourcesOnceUsed": "Used",
-  "resourcesOncePerLongRest": "1/long rest",
-  "resourcesOnceSubtitle": "Once per long rest",
   "resourcesNoDescription": "No description.",
   "resourcesNoUses": "No uses of {name} left.",
   "@resourcesNoUses": {

@@ -20,7 +20,6 @@ class CombatSummary {
     this.quickConsumables = const [],
     this.panels = const [],
     this.panelErrors = const [],
-    this.onceSinceLongRest = const [],
     this.entity,
     this.counters = const [],
     this.counterActions = const [],
@@ -38,7 +37,6 @@ class CombatSummary {
       quickConsumables: jsonObjects(json['quickConsumables'], QuickConsumable.fromJson),
       panels: parsed.panels,
       panelErrors: parsed.errors,
-      onceSinceLongRest: jsonObjects(json['onceSinceLongRest'], OnceSinceLongRest.fromJson),
       entity: EntityCombatInfo.maybeFromJson(json['entity']),
       counters: jsonObjects(json['counters'], CharacterCounter.fromJson),
       counterActions: jsonObjects(json['counterActions'], CounterAction.fromJson),
@@ -51,7 +49,6 @@ class CombatSummary {
   final List<QuickConsumable> quickConsumables;
   final List<PanelData> panels;
   final List<PanelLoadError> panelErrors;
-  final List<OnceSinceLongRest> onceSinceLongRest;
   final EntityCombatInfo? entity;
   final List<CharacterCounter> counters;
   final List<CounterAction> counterActions;

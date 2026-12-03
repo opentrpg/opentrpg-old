@@ -4768,7 +4768,6 @@
         "pactSlots": null,
         "resources": [],
         "quickConsumables": [],
-        "onceSinceLongRest": [],
         "panels": [],
         "counters": [],
         "counterActions": []
@@ -5941,13 +5940,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -8809,13 +8801,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -10640,13 +10625,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -12460,13 +12438,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -14103,13 +14074,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -15746,13 +15710,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -17390,13 +17347,6 @@
             }
           ],
           "quickConsumables": [],
-          "onceSinceLongRest": [
-            {
-              "key": "arcane-recovery",
-              "name": "Arcane Recovery",
-              "used": false
-            }
-          ],
           "panels": [
             {
               "classIndex": "wizard",
@@ -19042,13 +18992,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -20685,13 +20628,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -22328,13 +22264,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -23971,13 +23900,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -25615,13 +25537,6 @@
             }
           ],
           "quickConsumables": [],
-          "onceSinceLongRest": [
-            {
-              "key": "arcane-recovery",
-              "name": "Arcane Recovery",
-              "used": true
-            }
-          ],
           "panels": [
             {
               "classIndex": "wizard",
@@ -27390,13 +27305,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": true
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -29091,13 +28999,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": true
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -30764,13 +30665,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": true
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -32407,13 +32301,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -34174,13 +34061,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -35817,13 +35697,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -37460,13 +37333,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -41424,13 +41290,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -43274,13 +43133,6 @@
           }
         ],
         "quickConsumables": [],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -46118,13 +45970,6 @@
             "uses": null
           }
         ],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -48337,13 +48182,6 @@
             "quantity": 1,
             "charges": null,
             "uses": null
-          }
-        ],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
           }
         ],
         "panels": [
@@ -52242,13 +52080,6 @@
             "uses": null
           }
         ],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -55069,13 +54900,6 @@
             "uses": null
           }
         ],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -57184,13 +57008,6 @@
             "uses": null
           }
         ],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -59297,13 +59114,6 @@
             "quantity": 1,
             "charges": null,
             "uses": null
-          }
-        ],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
           }
         ],
         "panels": [
@@ -61443,13 +61253,6 @@
             "uses": null
           }
         ],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": false
-          }
-        ],
         "panels": [
           {
             "classIndex": "wizard",
@@ -62864,7 +62667,6 @@
         "pactSlots": null,
         "resources": [],
         "quickConsumables": [],
-        "onceSinceLongRest": [],
         "panels": [],
         "counters": [],
         "counterActions": []
@@ -63693,7 +63495,6 @@
         "pactSlots": null,
         "resources": [],
         "quickConsumables": [],
-        "onceSinceLongRest": [],
         "panels": [],
         "counters": [],
         "counterActions": []
@@ -64522,7 +64323,6 @@
         "pactSlots": null,
         "resources": [],
         "quickConsumables": [],
-        "onceSinceLongRest": [],
         "panels": [],
         "counters": [],
         "counterActions": []

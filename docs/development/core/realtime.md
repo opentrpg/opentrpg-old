@@ -77,8 +77,7 @@
   falls back to the refetch above for that view. The encounter reloads on every delta. The JSON patch is the system's
   (`Dnd5eDeltaPatch`): hit points, temporary hit points, `updatedAt`, `version`, and for each resource its `used` in
   `resources` and `combat.resources`, the `uses.current` of the feature, feat or counter action it backs, the panel
-  rows that show or cost it (`uses`, `costUses`, `available`) and `combat.onceSinceLongRest`; it mirrors the server's
-  rule, so the patched sheet is the one the server would send.
+  rows that show or cost it (`uses`, `costUses`, `available`); it mirrors the server's rule, so the patched sheet is the one the server would send.
 - Apart from deltas, events only carry ids; the app fetches again over HTTP whatever changed. `CampaignEvent.fromJson`
   matches keys ignoring case and gives `UnknownCampaignEvent` for a type the core does not know.
 

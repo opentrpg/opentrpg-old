@@ -127,15 +127,3 @@ class QuickConsumable {
   final int? charges;
   final ElementUses? uses;
 }
-
-class OnceSinceLongRest {
-  const OnceSinceLongRest({required this.key, required this.name, this.used = false});
-  factory OnceSinceLongRest.fromJson(Map<String, dynamic> json) => OnceSinceLongRest(
-    key: jsonStr(json['key']),
-    name: jsonStr(json['name'], jsonStr(json['key'])),
-    used: jsonBool(json['used']),
-  );
-  final String key;
-  final String name;
-  final bool used;
-}

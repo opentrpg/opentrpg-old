@@ -6483,24 +6483,6 @@ abstract class Dnd5eLocalizations {
   /// **'Ally\'s action'**
   String get resourceAllowsAllyAction;
 
-  /// No description provided for @resourcesOnceUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Used'**
-  String get resourcesOnceUsed;
-
-  /// No description provided for @resourcesOncePerLongRest.
-  ///
-  /// In en, this message translates to:
-  /// **'1/long rest'**
-  String get resourcesOncePerLongRest;
-
-  /// No description provided for @resourcesOnceSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Once per long rest'**
-  String get resourcesOnceSubtitle;
-
   /// No description provided for @resourcesNoDescription.
   ///
   /// In en, this message translates to:

@@ -26,4 +26,4 @@ List<CharacterResource> resourcesOf(CharacterDetail character) =>
     character.combat.resources.isNotEmpty ? character.combat.resources : character.resources;
 
 bool hasResources(CharacterDetail character) =>
-    resourcesOf(character).any((r) => r.max > 0) || character.combat.onceSinceLongRest.isNotEmpty;
+    resourcesOf(character).any((r) => r.max > 0);

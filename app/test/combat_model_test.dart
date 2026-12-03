@@ -13,9 +13,6 @@ void main() {
             quickConsumables: [
               {'itemId': 'p1', 'name': 'Potion of Healing', 'quantity': 2, 'charges': null},
             ],
-            onceSinceLongRest: [
-              {'key': 'second-wind', 'name': 'Second Wind', 'used': true},
-            ],
           ),
         ),
       );
@@ -30,7 +27,6 @@ void main() {
       expect(combat.pactSlots?.level, 2);
       expect(combat.resources.single.name, 'Second Wind');
       expect(combat.quickConsumables.single.quantity, 2);
-      expect(combat.onceSinceLongRest.single.used, isTrue);
 
       final bare = CharacterDetail.fromJson(makeCharacterJson()).combat;
       expect(bare.attacks, isEmpty);

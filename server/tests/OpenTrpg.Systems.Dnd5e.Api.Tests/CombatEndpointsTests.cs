@@ -59,7 +59,7 @@ public partial class CombatEndpointsTests(CatalogApiFactory factory)
     }
 
     [Fact]
-    public async Task Wizard_summary_has_slots_panel_and_arcane_recovery_once_per_long_rest()
+    public async Task Wizard_summary_lists_arcane_recovery_once_with_slots_and_panel()
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await SetupAsync(s.Player, s.CampaignId, "wizard", 5, new { str = 8, dex = 14, con = 12, @int = 18, wis = 10, cha = 10 });
@@ -76,8 +76,7 @@ public partial class CombatEndpointsTests(CatalogApiFactory factory)
         var combat = (await s.Player.GetCharacterAsync(character.Id)).Combat;
 
         Assert.Equal([(1, 4), (2, 3), (3, 2)], combat.SpellSlots.Select(x => (x.Level, x.Max)));
-        var once = Assert.Single(combat.OnceSinceLongRest);
-        Assert.Equal(("arcane-recovery", false), (once.Key, once.Used));
+        Assert.Single(combat.Resources, r => r.Key == "arcane-recovery");
         var rows = Assert.Single(combat.Panels).Rows;
         Assert.Equal(["fire-bolt", "magic-missile", "shield"], rows.Single(r => r.Id == "spellbook").Items!.Select(i => i.Id).Order());
         Assert.Equal((true, 3), (rows.Single(r => r.Id == "arcane-recovery").Available, rows.Single(r => r.Id == "arcane-recovery").Effects![0].Budget!.Value));

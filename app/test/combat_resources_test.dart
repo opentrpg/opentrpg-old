@@ -14,9 +14,7 @@ void main() {
           resources: [
             {'id': 'r1', 'name': 'Second Wind', 'max': 1, 'used': 0, 'recharge': 'ShortRest'},
             {'id': 'r2', 'name': 'Lay on Hands', 'max': 25, 'used': 5, 'recharge': 'LongRest'},
-          ],
-          onceSinceLongRest: [
-            {'key': 'relentless', 'name': 'Relentless Endurance', 'used': false},
+            {'id': 'r3', 'name': 'Relentless Endurance', 'max': 1, 'used': 0, 'recharge': 'LongRest'},
           ],
         ),
       );
@@ -25,7 +23,7 @@ void main() {
       expect(find.byKey(const Key('resource-r1-pips')), findsOneWidget);
       expect(find.byKey(const Key('resource-r2-pool')), findsOneWidget);
       expect(find.text('20 / 25'), findsOneWidget);
-      expect(find.byKey(const Key('once-relentless')), findsOneWidget);
+      expect(find.text('Relentless Endurance'), findsOneWidget);
 
       await tapCombat(tester, 'resource-r1-pips');
       expect(repo.resourceSpends, [(id: 'r1', amount: 1)]);

@@ -40,9 +40,8 @@ class ResourcesSection extends ConsumerWidget {
     final l = context.l5e;
     final resources = resourcesOf(character).where((r) => r.max > 0).toList();
     final betweenTurns = resources.where((r) => r.timing.betweenTurns).toList();
-    final once = character.combat.onceSinceLongRest;
     final counters = character.combat.counters;
-    if (resources.isEmpty && once.isEmpty && counters.isEmpty) return const SizedBox.shrink();
+    if (resources.isEmpty && counters.isEmpty) return const SizedBox.shrink();
     Widget row(CharacterResource resource) => ResourceRow(
       key: Key('resource-${resource.id}'),
       character: character,
@@ -92,19 +91,6 @@ class ResourcesSection extends ConsumerWidget {
           children: [
             for (final resource in resources)
               if (!resource.timing.betweenTurns) row(resource),
-            for (final item in once)
-              CombatActionRow(
-                key: Key('once-${item.key}'),
-                icon: AppIcons.blockUses,
-                title: item.name,
-                cost: item.used ? l.resourcesOnceUsed : l.resourcesOncePerLongRest,
-                subtitle: l.resourcesOnceSubtitle,
-                action: Pip(
-                  filled: !item.used,
-                  color: Theme.of(context).colorScheme.primary,
-                  size: 20,
-                ),
-              ),
           ],
         ),
       ],

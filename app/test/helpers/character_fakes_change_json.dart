@@ -6,7 +6,6 @@ Map<String, dynamic> makeCombatJson({
   Map<String, dynamic>? pactSlots,
   List<Map<String, dynamic>>? resources,
   List<Map<String, dynamic>> quickConsumables = const [],
-  List<Map<String, dynamic>> onceSinceLongRest = const [],
 }) => {
   'attacks':
       attacks ??
@@ -41,7 +40,6 @@ Map<String, dynamic> makeCombatJson({
         },
       ],
   'quickConsumables': quickConsumables,
-  'onceSinceLongRest': onceSinceLongRest,
 };
 
 const changeRequestTypeLabels = {

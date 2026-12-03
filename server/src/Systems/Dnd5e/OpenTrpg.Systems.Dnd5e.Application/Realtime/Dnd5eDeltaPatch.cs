@@ -60,7 +60,6 @@ public static class Dnd5eDeltaPatch
         Uses(detail["feats"], "index", ResourceSourceKinds.Feat, resources, resource);
         Uses(combat?["counterActions"], "key", ResourceSourceKinds.CounterAction, resources, resource);
         Panels(combat?["panels"], resources, resource);
-        OnceSinceLongRest(combat?["onceSinceLongRest"], resource);
     }
 
     private static void Uses(JsonNode? elements, string idKey, string kind, List<JsonObject> resources, JsonObject resource)
@@ -91,19 +90,6 @@ public static class Dnd5eDeltaPatch
                 costUses[Used] = Number(resource[Used]);
                 row["available"] = Number(resource["max"]) - Number(resource[Used]) >= Number(cost["amount"]);
             }
-        }
-    }
-
-    private static void OnceSinceLongRest(JsonNode? entries, JsonObject resource)
-    {
-        if (Text(resource["key"]) is not { } key || Text(resource["recharge"]) != nameof(RechargeKind.LongRest) || Number(resource["max"]) != 1)
-        {
-            return;
-        }
-
-        foreach (var entry in Objects(entries).Where(e => Text(e["key"]) == key))
-        {
-            entry[Used] = Number(resource[Used]) >= 1;
         }
     }
 

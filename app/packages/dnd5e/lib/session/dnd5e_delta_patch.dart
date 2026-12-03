@@ -49,7 +49,6 @@ class Dnd5eDeltaPatch implements CharacterDeltaPatch {
     _uses(detail['feats'], 'index', 'feat', resources, resource);
     _uses(combat['counterActions'], 'key', 'counterAction', resources, resource);
     _panels(combat['panels'], resources, resource);
-    _onceSinceLongRest(combat['onceSinceLongRest'], resource);
   }
 
   void _uses(Object? elements, String idKey, String kind, List<Map> resources, Map resource) {
@@ -86,16 +85,6 @@ class Dnd5eDeltaPatch implements CharacterDeltaPatch {
         row['available'] =
             _number(resource['max']) - _number(resource[_used]) >= _number(cost['amount']);
       }
-    }
-  }
-
-  void _onceSinceLongRest(Object? entries, Map resource) {
-    final key = resource['key'];
-    if (key is! String || resource['recharge'] != 'LongRest' || _number(resource['max']) != 1) {
-      return;
-    }
-    for (final entry in _objects(entries).where((e) => e['key'] == key)) {
-      entry[_used] = _number(resource[_used]) >= 1;
     }
   }
 

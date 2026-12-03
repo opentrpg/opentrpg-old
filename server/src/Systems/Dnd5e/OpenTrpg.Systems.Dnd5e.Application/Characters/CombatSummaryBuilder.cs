@@ -91,14 +91,7 @@ public static class CombatSummaryBuilder
             .Select(i => new QuickConsumableDto(i.Entry.Id, i.Effective.Name, i.Entry.Quantity, i.Entry.Charges) { Uses = i.Uses })
             .ToList();
 
-        var onceSinceLongRest = character.Resources
-            .Where(r => r.Recharge == RechargeKind.LongRest && r.Max == 1)
-            .OrderBy(r => r.IsAuto ? 0 : 1)
-            .ThenBy(r => r.Name, StringComparer.Ordinal)
-            .Select(r => new OnceSinceLongRestDto(r.Key, resources.FirstOrDefault(d => d.Id == r.Id)?.Name ?? r.Name, r.Used >= r.Max))
-            .ToList();
-
-        return new CombatSummaryDto(attacks, spellSlots, pactSlots, resources, quickConsumables, onceSinceLongRest)
+        return new CombatSummaryDto(attacks, spellSlots, pactSlots, resources, quickConsumables)
         {
             Panels = PanelResolver.Resolve(character, sheet, catalog, resources, lists),
             Counters = [.. sheet.Counters.Select(c => CounterDto.From(c, catalog.Texts))],

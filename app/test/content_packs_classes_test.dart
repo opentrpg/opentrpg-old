@@ -55,12 +55,12 @@ void main() {
       router.go('/compendium/classes/${veil.index}');
       await tester.pumpAndSettle();
       expect(
-        find.text('Tipo: Nivel auxiliar (se toma una sola vez, después del nivel 1)'),
+        find.text('Type: Auxiliary level (taken only once, after level 1)'),
         findsOneWidget,
       );
-      expect(find.text('Requisitos: Nivel de personaje 3.'), findsOneWidget);
+      expect(find.text('Requirements: Nivel de personaje 3.'), findsOneWidget);
       expect(
-        find.text('Lanzamiento: Cuenta como un nivel más de tu clase lanzadora'),
+        find.text('Casting: Counts as one more level of your spellcasting class'),
         findsOneWidget,
       );
     });
@@ -107,16 +107,16 @@ void main() {
         fakes: AppFakes(catalog: catalog),
       );
 
-      expect(find.text('Progresión: Sin espacios: cuesta puntos de golpe'), findsOneWidget);
+      expect(find.text('Progression: Sin espacios: cuesta puntos de golpe'), findsOneWidget);
       expect(
-        find.text('Nivel máximo de conjuro: nivel 1 desde el nivel 1, nivel 2 desde el nivel 5'),
+        find.text('Maximum spell level: level 1 from level 1, level 2 from level 5'),
         findsOneWidget,
       );
-      expect(find.text('Coste en PG: 1.º: 2, 2.º: 4'), findsOneWidget);
+      expect(find.text('HP cost: Level 1: 2, Level 2: 4'), findsOneWidget);
 
       router.go('/compendium/spells/alarm');
       await tester.pumpAndSettle();
-      expect(find.text('Ritual: Solo para Escriba de ejemplo'), findsOneWidget);
+      expect(find.text('Ritual: Only for Escriba de ejemplo'), findsOneWidget);
     });
 
     test('ClassSpellcasting and Spellcasting read the slotless fields', () {

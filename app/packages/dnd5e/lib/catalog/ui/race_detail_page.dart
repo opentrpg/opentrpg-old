@@ -6,6 +6,7 @@ import 'package:opentrpg_core/core/ui/source_chip.dart';
 import '../../characters/domain/height_weight.dart' show describeHeightWeightTable;
 import '../../characters/domain/character_format.dart' show sizeLabel;
 import '../../i18n/glossary.dart';
+import '../../l10n/dnd5e_l10n.dart';
 import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
@@ -15,7 +16,6 @@ String _bonuses(List<AbilityBonus> bonuses) => bonuses
     .map((b) => '${abilityLabel(b.ability)} ${b.bonus >= 0 ? '+' : ''}${b.bonus}')
     .join(', ');
 
-/// A race with its bonuses, traits and subraces.
 class RaceDetailPage extends ConsumerWidget {
   const RaceDetailPage({super.key, required this.index});
 
@@ -23,9 +23,10 @@ class RaceDetailPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l5e;
     final detail = ref.watch(raceDetailProvider(index));
     return Scaffold(
-      appBar: AppBar(title: Text(detail.value?.displayName ?? 'Raza')),
+      appBar: AppBar(title: Text(detail.value?.displayName ?? l.catalogRaceTitle)),
       body: CatalogAsyncBody<RaceDetail>(
         value: detail,
         onRetry: () => ref.invalidate(raceDetailProvider(index)),
@@ -33,25 +34,25 @@ class RaceDetailPage extends ConsumerWidget {
           children: [
             OriginalName(shown: r.displayName, original: r.name),
             Align(alignment: Alignment.centerLeft, child: SourceChip(r.source)),
-            FactRow('Velocidad', r.speed == null ? null : '${r.speed} pies'),
-            FactRow('Tamaño', r.size == null ? null : sizeLabel(r.size!)),
-            FactRow('Bonos de característica', _bonuses(r.abilityBonuses)),
-            FactRow('Idiomas', r.languages.map(languageLabel).join(', ')),
-            FactRow('Edad', r.age),
-            FactRow('Alineamiento', r.alignment),
-            FactRow('Descripción del tamaño', r.sizeDescription),
+            FactRow(l.catalogSpeed, r.speed == null ? null : l.catalogFeet('${r.speed}')),
+            FactRow(l.catalogRaceSize, r.size == null ? null : sizeLabel(r.size!)),
+            FactRow(l.catalogAbilityBonuses, _bonuses(r.abilityBonuses)),
+            FactRow(l.catalogLanguages, r.languages.map(languageLabel).join(', ')),
+            FactRow(l.catalogRaceAge, r.age),
+            FactRow(l.catalogRaceAlignment, r.alignment),
+            FactRow(l.catalogRaceSizeDescription, r.sizeDescription),
             if (r.heightWeight != null)
               FactRow(
-                'Altura y peso',
+                l.catalogRaceHeightWeight,
                 describeHeightWeightTable(r.heightWeight!),
                 key: const Key('race-height-weight'),
               ),
             if (r.traits.isNotEmpty) ...[
-              const SectionTitle('Rasgos'),
+              SectionTitle(l.catalogTraits),
               for (final t in r.traits) ExpandableEntry(title: t.name, description: t.description),
             ],
             if (r.subraces.isNotEmpty) ...[
-              const SectionTitle('Subrazas'),
+              SectionTitle(l.catalogRaceSubraces),
               for (final sub in r.subraces) SubraceCard(subrace: sub),
             ],
           ],
@@ -61,8 +62,6 @@ class RaceDetailPage extends ConsumerWidget {
   }
 }
 
-/// A subrace inside the detail of its race: name, bonuses, height and weight,
-/// description and traits.
 class SubraceCard extends StatelessWidget {
   const SubraceCard({super.key, required this.subrace});
 
@@ -80,7 +79,7 @@ class SubraceCard extends StatelessWidget {
           children: [
             Text(subrace.displayName, style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 6),
-            ...subraceDetails(subrace),
+            ...subraceDetails(context.l5e, subrace),
           ],
         ),
       ),
@@ -88,14 +87,13 @@ class SubraceCard extends StatelessWidget {
   }
 }
 
-/// Bonuses, height and weight table, description and traits of [subrace].
-List<Widget> subraceDetails(Subrace subrace) => [
-  FactRow('Bonos de característica', _bonuses(subrace.abilityBonuses)),
+List<Widget> subraceDetails(Dnd5eLocalizations l, Subrace subrace) => [
+  FactRow(l.catalogAbilityBonuses, _bonuses(subrace.abilityBonuses)),
   if (subrace.languages.isNotEmpty)
-    FactRow('Idiomas', subrace.languages.map(languageLabel).join(', ')),
+    FactRow(l.catalogLanguages, subrace.languages.map(languageLabel).join(', ')),
   if (subrace.heightWeight != null)
     FactRow(
-      'Altura y peso',
+      l.catalogRaceHeightWeight,
       describeHeightWeightTable(subrace.heightWeight!),
       key: Key('subrace-height-weight-${subrace.index}'),
     ),
@@ -103,8 +101,6 @@ List<Widget> subraceDetails(Subrace subrace) => [
   for (final t in subrace.traits) ExpandableEntry(title: t.name, description: t.description),
 ];
 
-/// Detail of a subrace from the data its race already brought (no request):
-/// what the subrace adds on top of [raceName].
 class SubraceDetailPage extends StatelessWidget {
   const SubraceDetailPage({super.key, required this.subrace, this.raceName});
 
@@ -113,16 +109,16 @@ class SubraceDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     return Scaffold(
       appBar: AppBar(title: Text(subrace.displayName)),
       body: DetailList(
         key: Key('subrace-detail-${subrace.index}'),
         children: [
           OriginalName(shown: subrace.displayName, original: subrace.name),
-          if (raceName != null) FactRow('Subraza de', raceName),
-          ...subraceDetails(subrace),
-          if (subrace.traits.isEmpty && subrace.description.isEmpty)
-            const Text('Sin rasgos propios.'),
+          if (raceName != null) FactRow(l.catalogRaceSubraceOf, raceName),
+          ...subraceDetails(l, subrace),
+          if (subrace.traits.isEmpty && subrace.description.isEmpty) Text(l.catalogRaceNoOwnTraits),
         ],
       ),
     );

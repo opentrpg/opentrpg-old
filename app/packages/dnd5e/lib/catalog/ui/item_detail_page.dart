@@ -4,12 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
 import '../../i18n/glossary.dart';
+import '../../l10n/dnd5e_l10n.dart';
 import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
 import 'detail_widgets.dart';
 
-/// One equipment or magic item.
 class ItemDetailPage extends ConsumerWidget {
   const ItemDetailPage({super.key, required this.id});
 
@@ -17,9 +17,10 @@ class ItemDetailPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l5e;
     final item = ref.watch(itemDetailProvider(id));
     return Scaffold(
-      appBar: AppBar(title: Text(item.value?.displayName ?? 'Objeto')),
+      appBar: AppBar(title: Text(item.value?.displayName ?? l.catalogItemTitle)),
       body: CatalogAsyncBody<ItemDetail>(
         value: item,
         onRetry: () => ref.invalidate(itemDetailProvider(id)),
@@ -34,49 +35,45 @@ class ItemDetailPage extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             FactGrid([
-              ('Rareza', i.rarity == null ? null : rarityLabel(i.rarity)),
-              if (i.requiresAttunement) ('Sintonización', 'Requerida'),
-              ('Coste', i.costCp == null ? null : formatCostCp(i.costCp)),
-              ('Peso', formatWeightLb(i.weightLb)),
-              ('Daño', _damage(i.damage)),
+              (l.catalogItemRarity, i.rarity == null ? null : rarityLabel(i.rarity)),
+              if (i.requiresAttunement) (l.catalogItemAttunement, l.catalogItemAttunementRequired),
+              (l.catalogItemCost, i.costCp == null ? null : formatCostCp(i.costCp)),
+              (l.catalogItemWeight, formatWeightLb(i.weightLb)),
+              (l.catalogDamage, _damage(i.damage)),
               (
-                'Versátil',
+                l.catalogItemVersatile,
                 i.damage?.versatileDice == null ? null : spacedDice(i.damage!.versatileDice!),
               ),
-              ('Alcance', _range(i)),
-              ('Clase de armadura', _armorClass(i.armor)),
-              ('Fuerza mínima', i.armor?.strengthMinimum?.toString()),
-              if (i.armor?.stealthDisadvantage ?? false) ('Sigilo', 'Desventaja'),
+              (l.catalogRange, _range(l, i)),
+              (l.catalogArmorClass, _armorClass(l, i.armor)),
+              (l.catalogItemMinimumStrength, i.armor?.strengthMinimum?.toString()),
+              if (i.armor?.stealthDisadvantage ?? false)
+                (l.catalogItemStealth, l.catalogItemDisadvantage),
             ]),
             FactRow(
-              'Propiedades',
+              l.catalogItemProperties,
               i.properties
                   .map((p) => localizedTerm(GlossaryGroup.weaponProperties, p, capitalize: true))
                   .join(', '),
             ),
-            if (i.isTool) const FactRow('Tipo', 'Herramienta'),
-            if (i.isAmmunition) const FactRow('Tipo', 'Munición'),
+            if (i.isTool) FactRow(l.catalogType, l.catalogItemTool),
+            if (i.isAmmunition) FactRow(l.catalogType, l.catalogItemAmmunition),
             if (i.firearmMisfire != null) ...[
               FactRow(
-                'Recarga',
-                i.firearmReload == null
-                    ? null
-                    : '${i.firearmReload} ${i.firearmReload == 1 ? 'disparo' : 'disparos'}',
+                l.catalogItemReload,
+                i.firearmReload == null ? null : l.catalogItemReloadShots(i.firearmReload!),
               ),
-              FactRow(
-                'Fallo',
-                i.firearmMisfire == 1 ? '1 en el d20' : '1–${i.firearmMisfire} en el d20',
-              ),
+              FactRow(l.catalogItemMisfire, l.catalogItemMisfireRange(i.firearmMisfire!)),
             ],
-            FactRow('Especial', i.special),
+            FactRow(l.catalogItemSpecial, i.special),
             if (i.properties.isNotEmpty) _PropertyTexts(properties: i.properties),
             if (i.modifiers.isNotEmpty || i.effects.isNotEmpty) ...[
-              const SectionTitle('Efectos'),
+              SectionTitle(l.catalogItemEffects),
               ModifierLines(i.modifiers),
               Paragraphs(i.effects),
             ],
             if (i.description.isNotEmpty) ...[
-              const SectionTitle('Descripción'),
+              SectionTitle(l.catalogDescription),
               Paragraphs(i.description),
             ],
           ],
@@ -85,8 +82,6 @@ class ItemDetailPage extends ConsumerWidget {
     );
   }
 
-  /// "Arma · Cuerpo a cuerpo marcial"; a subcategory that already says what
-  /// the item is ("Objeto maravilloso") goes alone, not after "Objeto mágico".
   static String _kind(ItemDetail i) {
     final category = itemCategoryLabel(i.category);
     final sub = i.subcategory == null
@@ -101,25 +96,22 @@ class ItemDetailPage extends ConsumerWidget {
     return damageWithTypeLabel(damage.dice, damage.type);
   }
 
-  static String? _range(ItemDetail i) {
+  static String? _range(Dnd5eLocalizations l, ItemDetail i) {
     final normal = i.rangeNormal;
     if (normal == null) return null;
     final long = i.rangeLong;
-    return long == null ? '$normal pies' : '$normal/$long pies';
+    return l.catalogFeet(long == null ? '$normal' : '$normal/$long');
   }
 
-  static String? _armorClass(ItemArmor? armor) {
+  static String? _armorClass(Dnd5eLocalizations l, ItemArmor? armor) {
     final base = armor?.baseAc;
     if (armor == null || base == null) return null;
     if (armor.addDexModifier != true) return '$base';
     final max = armor.maxDexBonus;
-    return max == null ? '$base + mod. Des' : '$base + mod. Des (máx. $max)';
+    return max == null ? l.catalogItemArmorDex(base) : l.catalogItemArmorDexMax(base, max);
   }
 }
 
-/// The rules text of the weapon properties of an item that have one in the
-/// vocabulary of the catalog (the new properties of the content packs, such as
-/// "misfire", arrive with their text).
 class _PropertyTexts extends ConsumerWidget {
   const _PropertyTexts({required this.properties});
 

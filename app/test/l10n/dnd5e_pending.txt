@@ -1,19 +1,6 @@
 packages/dnd5e/lib/catalog/data/models.dart
 packages/dnd5e/lib/catalog/domain/catalog_format.dart
 packages/dnd5e/lib/catalog/domain/item_modifier_format.dart
-packages/dnd5e/lib/catalog/ui/background_detail_page.dart
-packages/dnd5e/lib/catalog/ui/beast_page.dart
-packages/dnd5e/lib/catalog/ui/class_detail_page.dart
-packages/dnd5e/lib/catalog/ui/compendium_tabs.dart
-packages/dnd5e/lib/catalog/ui/condition_sheet.dart
-packages/dnd5e/lib/catalog/ui/detail_widgets.dart
-packages/dnd5e/lib/catalog/ui/feature_detail_page.dart
-packages/dnd5e/lib/catalog/ui/item_detail_page.dart
-packages/dnd5e/lib/catalog/ui/race_detail_page.dart
-packages/dnd5e/lib/catalog/ui/reference_sheet.dart
-packages/dnd5e/lib/catalog/ui/roll_table_widgets.dart
-packages/dnd5e/lib/catalog/ui/rule_page.dart
-packages/dnd5e/lib/catalog/ui/spell_detail_page.dart
 packages/dnd5e/lib/characters/character_header.dart
 packages/dnd5e/lib/characters/data/character_wizard_controller.dart
 packages/dnd5e/lib/characters/data/companion_models.dart
@@ -92,7 +79,5 @@ packages/dnd5e/lib/i18n/spanish_phrases.dart
 packages/dnd5e/lib/items/dnd5e_item.dart
 packages/dnd5e/lib/items/item_extras.dart
 packages/dnd5e/lib/items/item_facts.dart
-packages/dnd5e/lib/items/ui/attunement_dialog.dart
-packages/dnd5e/lib/items/ui/item_fields_form.dart
 packages/dnd5e/lib/ui/action_type.dart
 packages/dnd5e/lib/ui/spell_category.dart

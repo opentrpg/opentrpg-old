@@ -11,7 +11,7 @@ void main() {
 
       expect(find.text('Una erudita que mezcla reactivos en plena batalla.'), findsOneWidget);
       expect(find.byKey(const Key('source-chip-$examplePackId')), findsOneWidget);
-      expect(find.textContaining('Se elige a nivel 3', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Chosen at level 3', findRichText: true), findsOneWidget);
       expect(find.byKey(const Key('class-level-table')), findsOneWidget);
       expect(find.byKey(const Key('resource-1-bombs')), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('resource-2-bombs'))).data, '3');
@@ -26,17 +26,17 @@ void main() {
       final resources = find.byKey(const Key('class-resource-tonic'));
       await tester.ensureVisible(resources);
       expect(
-        find.text('Máximo: Mod. de Inteligencia · Se recupera: Descanso corto'),
+        find.text('Maximum: Mod. de Inteligencia · Recovers: Descanso corto'),
         findsOneWidget,
       );
       expect(
-        find.text('Máximo según la tabla de niveles · Se recupera: Descanso largo'),
+        find.text('Maximum according to the level table · Recovers: Descanso largo'),
         findsOneWidget,
       );
 
       await tester.ensureVisible(find.byKey(const Key('class-multiclassing')));
       expect(find.textContaining('Inteligencia 13', findRichText: true), findsOneWidget);
-      expect(find.textContaining('1 habilidad', findRichText: true), findsOneWidget);
+      expect(find.textContaining('1 skill', findRichText: true), findsOneWidget);
     });
 
     testWidgets('pack creatures appear in Beasts with their full sheet', (tester) async {
@@ -45,25 +45,25 @@ void main() {
 
       expect(find.byKey(const Key('beast-wolf')), findsOneWidget);
       expect(find.byKey(Key('beast-${golemBeast.index}')), findsOneWidget);
-      expect(find.textContaining('constructo · VD 5'), findsOneWidget);
+      expect(find.textContaining('constructo · CR 5'), findsOneWidget);
 
       await tapByKey(tester, 'beast-${golemBeast.index}');
       expect(
         tester.widget<Text>(find.byKey(const Key('beast-type'))).data,
         'Grande · constructo (ejemplo)',
       );
-      expect(find.text('Reacciones'), findsOneWidget);
-      expect(find.text('Acciones legendarias'), findsOneWidget);
+      expect(find.text('Reactions'), findsOneWidget);
+      expect(find.text('Legendary actions'), findsOneWidget);
       expect(find.byKey(const Key('beast-action-1')), findsOneWidget);
       expect(find.byKey(const Key('beast-action-2')), findsOneWidget);
-      expect(find.textContaining('Contenido del SRD 5.1'), findsNothing);
+      expect(find.textContaining('SRD 5.1 content'), findsNothing);
     });
 
     testWidgets('a firearm detail shows reload, misfire and its properties', (tester) async {
       await pumpPackApp(tester, location: '/compendium/items/pistol');
 
-      expect(find.textContaining('4 disparos', findRichText: true), findsOneWidget);
-      expect(find.textContaining('1–2 en el d20', findRichText: true), findsOneWidget);
+      expect(find.textContaining('4 shots', findRichText: true), findsOneWidget);
+      expect(find.textContaining('1–2 on the d20', findRichText: true), findsOneWidget);
       expect(find.textContaining('Hace mucho ruido.', findRichText: true), findsOneWidget);
       expect(find.byKey(const Key('item-property-reinos-ejemplo-misfire')), findsOneWidget);
     });

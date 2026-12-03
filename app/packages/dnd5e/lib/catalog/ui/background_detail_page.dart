@@ -4,25 +4,27 @@ import 'package:opentrpg_core/core/ui/source_chip.dart';
 import 'package:opentrpg_core/core/ui/text_format.dart';
 
 import '../../characters/domain/character_format.dart' show skillLabel;
+import '../../l10n/dnd5e_l10n.dart';
 import '../data/models.dart' hide Page;
 import 'detail_widgets.dart';
 
-/// Spanish name of each part of the decisions a background asks for.
-const _choiceLabels = <String, String>{
-  'abilityBonuses': 'Bonos de característica',
-  'skills': 'Habilidades',
-  'languages': 'Idiomas',
-  'tools': 'Herramientas',
-  'cantrip': 'Truco',
-  'feats': 'Dote',
-  'traitOptions': 'Rasgos a elegir',
+String _choiceLabel(Dnd5eLocalizations l, String kind, int? languagesToChoose) => switch (kind) {
+  'abilityBonuses' => l.catalogAbilityBonuses,
+  'skills' => l.catalogSkills,
+  'languages' =>
+    languagesToChoose != null && languagesToChoose > 0
+        ? l.catalogBackgroundLanguagesChoose(languagesToChoose)
+        : l.catalogLanguages,
+  'tools' => l.catalogBackgroundChoiceTools,
+  'cantrip' => l.catalogBackgroundChoiceCantrip,
+  'feats' => l.catalogBackgroundChoiceFeats,
+  'traitOptions' => l.catalogBackgroundChoiceTraitOptions,
+  _ => kind,
 };
 
 String _skillOf(String name) =>
     skillLabel(name.trim().toLowerCase().replaceAll(RegExp(r'\s+'), '-'), name);
 
-/// A background from the data of the catalog list (no request): feature,
-/// skills, equipment, decisions and personality tables.
 class BackgroundDetailPage extends StatelessWidget {
   const BackgroundDetailPage({super.key, required this.background});
 
@@ -30,14 +32,11 @@ class BackgroundDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     final b = background;
     final personality = b.personality;
-    final languages = b.choices.languages;
     final choices = [
-      for (final kind in b.choices.kinds)
-        kind == 'languages' && languages != null && languages.choose > 0
-            ? '${_choiceLabels[kind]} (${languages.choose})'
-            : _choiceLabels[kind] ?? kind,
+      for (final kind in b.choices.kinds) _choiceLabel(l, kind, b.choices.languages?.choose),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(b.name)),
@@ -46,14 +45,16 @@ class BackgroundDetailPage extends StatelessWidget {
         children: [
           if (b.source != null) Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
           if (b.skillProficiencies.isNotEmpty)
-            FactRow('Habilidades', b.skillProficiencies.map(_skillOf).join(', ')),
+            FactRow(l.catalogSkills, b.skillProficiencies.map(_skillOf).join(', ')),
           if (b.startingEquipmentText != null)
-            FactRow('Equipo', cleanText(b.startingEquipmentText!)),
-          if (choices.isNotEmpty) FactRow('Elecciones', choices.join(', ')),
+            FactRow(l.catalogBackgroundEquipment, cleanText(b.startingEquipmentText!)),
+          if (choices.isNotEmpty) FactRow(l.catalogBackgroundChoices, choices.join(', ')),
           if ((b.featureName ?? '').isNotEmpty || b.featureDescription.isNotEmpty) ...[
-            const SectionTitle('Rasgo'),
+            SectionTitle(l.catalogBackgroundFeature),
             ExpandableEntry(
-              title: (b.featureName ?? '').isEmpty ? 'Rasgo del trasfondo' : b.featureName!,
+              title: (b.featureName ?? '').isEmpty
+                  ? l.catalogBackgroundFeatureFallback
+                  : b.featureName!,
               description: b.featureDescription,
             ),
           ],
@@ -61,22 +62,22 @@ class BackgroundDetailPage extends StatelessWidget {
             if (table.entries.isNotEmpty) ...[SectionTitle(table.name), _Numbered(table.entries)],
           if (personality != null) ...[
             if (personality.traits.isNotEmpty) ...[
-              const SectionTitle('Rasgos de personalidad'),
+              SectionTitle(l.catalogBackgroundPersonalityTraits),
               _Numbered(personality.traits),
             ],
             if (personality.ideals.isNotEmpty) ...[
-              const SectionTitle('Ideales'),
+              SectionTitle(l.catalogBackgroundIdeals),
               _Numbered([
                 for (final i in personality.ideals)
                   i.alignment == null ? i.text : '${i.text} (${i.alignment})',
               ]),
             ],
             if (personality.bonds.isNotEmpty) ...[
-              const SectionTitle('Vínculos'),
+              SectionTitle(l.catalogBackgroundBonds),
               _Numbered(personality.bonds),
             ],
             if (personality.flaws.isNotEmpty) ...[
-              const SectionTitle('Defectos'),
+              SectionTitle(l.catalogBackgroundFlaws),
               _Numbered(personality.flaws),
             ],
           ],
@@ -86,7 +87,6 @@ class BackgroundDetailPage extends StatelessWidget {
   }
 }
 
-/// A die table: "1. …", "2. …".
 class _Numbered extends StatelessWidget {
   const _Numbered(this.entries);
 

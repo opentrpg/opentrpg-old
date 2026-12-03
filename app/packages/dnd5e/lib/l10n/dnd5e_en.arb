@@ -945,5 +945,542 @@
   "projectorImagesHide": "Hide",
   "projectorImagesShow": "Show",
   "projectorImagesRemoveFromList": "Remove from the list",
-  "encounterRetry": "Retry"
+  "encounterRetry": "Retry",
+  "catalogAllMasculine": "All",
+  "catalogAllFeminine": "All",
+  "catalogYes": "Yes",
+  "catalogNo": "No",
+  "catalogRetry": "Retry",
+  "catalogNotFound": "This compendium entry was not found.",
+  "catalogDetailTooltip": "View details",
+  "catalogNoDescription": "No description.",
+  "catalogDescription": "Description",
+  "catalogReferenceEmpty": "No description in the catalog.",
+  "catalogAbilityBonuses": "Ability bonuses",
+  "catalogSkills": "Skills",
+  "catalogLanguages": "Languages",
+  "catalogTraits": "Traits",
+  "catalogLevel": "Level",
+  "catalogLevelNumber": "Level {level}",
+  "@catalogLevelNumber": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogClass": "Class",
+  "catalogSubclass": "Subclass",
+  "catalogType": "Type",
+  "catalogSpeed": "Speed",
+  "catalogRange": "Range",
+  "catalogDamage": "Damage",
+  "catalogArmorClass": "Armor class",
+  "catalogSavingThrows": "Saving throws",
+  "catalogSpells": "Spells",
+  "catalogFeet": "{feet} ft",
+  "@catalogFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogBackgroundLanguagesChoose": "Languages ({count})",
+  "@catalogBackgroundLanguagesChoose": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBackgroundChoiceTools": "Tools",
+  "catalogBackgroundChoiceCantrip": "Cantrip",
+  "catalogBackgroundChoiceFeats": "Feat",
+  "catalogBackgroundChoiceTraitOptions": "Traits to choose",
+  "catalogBackgroundEquipment": "Equipment",
+  "catalogBackgroundChoices": "Choices",
+  "catalogBackgroundFeature": "Feature",
+  "catalogBackgroundFeatureFallback": "Background feature",
+  "catalogBackgroundPersonalityTraits": "Personality traits",
+  "catalogBackgroundIdeals": "Ideals",
+  "catalogBackgroundBonds": "Bonds",
+  "catalogBackgroundFlaws": "Flaws",
+  "catalogBeastAbilityStr": "STR",
+  "catalogBeastAbilityDex": "DEX",
+  "catalogBeastAbilityCon": "CON",
+  "catalogBeastAbilityInt": "INT",
+  "catalogBeastAbilityWis": "WIS",
+  "catalogBeastAbilityCha": "CHA",
+  "catalogBeastSenseDarkvision": "Darkvision",
+  "catalogBeastSenseBlindsight": "Blindsight",
+  "catalogBeastSenseTremorsense": "Tremorsense",
+  "catalogBeastSenseTruesight": "Truesight",
+  "catalogBeastTitle": "Creature",
+  "catalogBeastChallengeShort": "CR {value}",
+  "@catalogBeastChallengeShort": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogBeastArmorClassShort": "AC {value}",
+  "@catalogBeastArmorClassShort": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastHitPointsShort": "{value} HP",
+  "@catalogBeastHitPointsShort": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastChallenge": "Challenge",
+  "catalogBeastChallengeValue": "CR {rating} ({xp} XP)",
+  "@catalogBeastChallengeValue": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastNaturalArmor": "{ac} (natural armor)",
+  "@catalogBeastNaturalArmor": {
+    "placeholders": {
+      "ac": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastHitPoints": "Hit points",
+  "catalogBeastVulnerabilities": "Vulnerabilities",
+  "catalogBeastResistances": "Resistances",
+  "catalogBeastDamageImmunities": "Damage immunities",
+  "catalogBeastConditionImmunities": "Condition immunities",
+  "catalogBeastSenses": "Senses",
+  "catalogBeastPassivePerception": "Passive Perception {value}",
+  "@catalogBeastPassivePerception": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastSaveDc": "DC {dc} {ability}",
+  "@catalogBeastSaveDc": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogBeastActions": "Actions",
+  "catalogBeastReactions": "Reactions",
+  "catalogBeastLegendaryActions": "Legendary actions",
+  "catalogBeastSrdNotice": "SRD 5.1 content (CC-BY 4.0). Beast texts are in English.",
+  "catalogBeastAttack": "Attack {bonus}",
+  "@catalogBeastAttack": {
+    "placeholders": {
+      "bonus": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogBeastAttackRoll": "{name}: attack",
+  "@catalogBeastAttackRoll": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogBeastDamage": "Damage {dice}",
+  "@catalogBeastDamage": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogBeastDamageRoll": "{name}: damage",
+  "@catalogBeastDamageRoll": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogClassAuxiliaryLevel": "Auxiliary level (taken only once, after level 1)",
+  "catalogClassRequirements": "Requirements",
+  "catalogClassCasting": "Casting",
+  "catalogClassCountsAsCaster": "Counts as one more level of your spellcasting class",
+  "catalogClassHitDie": "Hit die",
+  "catalogClassSpellcastingAbility": "Spellcasting ability",
+  "catalogClassNoSpells": "Does not cast spells",
+  "catalogClassChosenAtLevel": "Chosen at level {level}",
+  "@catalogClassChosenAtLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogClassProficiencies": "Proficiencies",
+  "catalogClassStartingEquipment": "Starting equipment",
+  "catalogClassSpellcasting": "Spellcasting",
+  "catalogClassResources": "Resources",
+  "catalogClassMulticlassing": "Multiclassing",
+  "catalogClassSubclasses": "Subclasses",
+  "catalogClassSubclassesFlavored": "Subclasses ({flavor})",
+  "@catalogClassSubclassesFlavored": {
+    "placeholders": {
+      "flavor": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogClassLevelTable": "Level table",
+  "catalogClassTrigger": "Activates: {trigger}",
+  "@catalogClassTrigger": {
+    "placeholders": {
+      "trigger": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogClassLevelTrigger": "Level {level} · Activates: {trigger}",
+  "@catalogClassLevelTrigger": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "trigger": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogClassProgression": "Progression",
+  "catalogClassRituals": "Rituals",
+  "catalogClassMaxSpellLevel": "Maximum spell level",
+  "catalogClassSpellLevelFrom": "level {spellLevel} from level {classLevel}",
+  "@catalogClassSpellLevelFrom": {
+    "placeholders": {
+      "spellLevel": {
+        "type": "int"
+      },
+      "classLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogClassHitPointCost": "HP cost",
+  "catalogClassHitPointCostEntry": "Level {level}: {cost}",
+  "@catalogClassHitPointCostEntry": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogClassFocus": "Focus",
+  "catalogClassNone": "None",
+  "catalogClassSkillCount": "{count, plural, =1{{count} skill} other{{count} skills}}",
+  "@catalogClassSkillCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogClassMaxByTable": "Maximum according to the level table",
+  "catalogClassMax": "Maximum: {value}",
+  "@catalogClassMax": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogClassRecharge": "Recovers: {value}",
+  "@catalogClassRecharge": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogClassProficiencyBonusShort": "PB",
+  "catalogClassCantrips": "Cantrips",
+  "catalogClassSlotLevel": "L{level}",
+  "@catalogClassSlotLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogFeatureTitle": "Feature",
+  "catalogItemTitle": "Item",
+  "catalogItemRarity": "Rarity",
+  "catalogItemAttunement": "Attunement",
+  "catalogItemAttunementRequired": "Required",
+  "catalogItemCost": "Cost",
+  "catalogItemWeight": "Weight",
+  "catalogItemVersatile": "Versatile",
+  "catalogItemMinimumStrength": "Minimum Strength",
+  "catalogItemStealth": "Stealth",
+  "catalogItemDisadvantage": "Disadvantage",
+  "catalogItemProperties": "Properties",
+  "catalogItemTool": "Tool",
+  "catalogItemAmmunition": "Ammunition",
+  "catalogItemReload": "Reload",
+  "catalogItemReloadShots": "{count, plural, =1{{count} shot} other{{count} shots}}",
+  "@catalogItemReloadShots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogItemMisfire": "Misfire",
+  "catalogItemMisfireRange": "{max, plural, =1{1 on the d20} other{1–{max} on the d20}}",
+  "@catalogItemMisfireRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogItemSpecial": "Special",
+  "catalogItemEffects": "Effects",
+  "catalogItemArmorDex": "{base} + Dex mod.",
+  "@catalogItemArmorDex": {
+    "placeholders": {
+      "base": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogItemArmorDexMax": "{base} + Dex mod. (max. {max})",
+  "@catalogItemArmorDexMax": {
+    "placeholders": {
+      "base": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogRaceTitle": "Race",
+  "catalogRaceSize": "Size",
+  "catalogRaceAge": "Age",
+  "catalogRaceAlignment": "Alignment",
+  "catalogRaceSizeDescription": "Size description",
+  "catalogRaceHeightWeight": "Height and weight",
+  "catalogRaceSubraces": "Subraces",
+  "catalogRaceSubraceOf": "Subrace of",
+  "catalogRaceNoOwnTraits": "No traits of its own.",
+  "catalogRuleTitle": "Rule",
+  "catalogSpellTitle": "Spell",
+  "catalogSpellReaction": "Reaction: {note}",
+  "@catalogSpellReaction": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSpellCastingTime": "Casting time",
+  "catalogSpellDuration": "Duration",
+  "catalogSpellSave": "Saving throw",
+  "catalogSpellAttackType": "Attack type",
+  "catalogSpellConcentration": "Concentration",
+  "catalogSpellRitual": "Ritual",
+  "catalogSpellComponents": "Components",
+  "catalogSpellRitualOnlyFor": "Only for {classes}",
+  "@catalogSpellRitualOnlyFor": {
+    "placeholders": {
+      "classes": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSpellClasses": "Classes",
+  "catalogSpellTags": "Tags",
+  "catalogSpellHigherLevel": "At higher levels",
+  "catalogRollTableRoll": "Roll 1{dice}",
+  "@catalogRollTableRoll": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogRollTableZeroIsHundred": "00 counts as 100",
+  "catalogRollTableTypeResult": "Type a result from 1 to {faces}.",
+  "@catalogRollTableTypeResult": {
+    "placeholders": {
+      "faces": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogRollTableResult": "Result {roll}",
+  "@catalogRollTableResult": {
+    "placeholders": {
+      "roll": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogRollTableResultRange": "Result {roll} ({range})",
+  "@catalogRollTableResultRange": {
+    "placeholders": {
+      "roll": {
+        "type": "int"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogRollTableNoEntry": "The table has no entry for this result.",
+  "catalogRollTableSearch": "Search the table",
+  "catalogRollTableNoMatch": "No entry matches.",
+  "catalogCompendiumTag": "Tag",
+  "catalogCompendiumCategory": "Category",
+  "catalogCompendiumGroup": "Group",
+  "catalogCompendiumGroupSimple": "Simple",
+  "catalogCompendiumGroupMartial": "Martial",
+  "catalogCompendiumGroupExotic": "Exotic",
+  "catalogCompendiumGroupFirearm": "Firearms",
+  "catalogCompendiumGroupBomb": "Bombs",
+  "catalogCompendiumNoSpells": "No spells found.",
+  "catalogCompendiumNoItems": "No items found.",
+  "catalogCompendiumNoClasses": "No classes found.",
+  "catalogCompendiumNoRaces": "No races found.",
+  "catalogCompendiumNoBeasts": "No creatures found.",
+  "catalogCompendiumNoConditions": "No conditions found.",
+  "catalogCompendiumNoTables": "There are no roll tables. They arrive with content packs.",
+  "catalogCompendiumNoRules": "There are no rules. They arrive with content packs.",
+  "catalogCompendiumHitDie": "Hit die d{die}",
+  "@catalogCompendiumHitDie": {
+    "placeholders": {
+      "die": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogCompendiumSpellcaster": "Spellcaster",
+  "catalogCompendiumSpeed": "Speed {speed} ft",
+  "@catalogCompendiumSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogCompendiumEntryCount": "{count, plural, =1{{count} entry} other{{count} entries}}",
+  "@catalogCompendiumEntryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemFormName": "Name",
+  "itemFormNameRequired": "Enter a name",
+  "itemFormCategory": "Category",
+  "itemFormSubcategory": "Subcategory (optional)",
+  "itemFormRarity": "Rarity",
+  "itemFormNoRarity": "No rarity",
+  "itemFormRequiresAttunement": "Requires attunement",
+  "itemFormWeight": "Weight (lb)",
+  "itemFormCombat": "Combat",
+  "itemFormDamage": "Damage",
+  "itemFormDamageType": "Type",
+  "itemFormVersatile": "Versatile damage",
+  "itemFormProperties": "Properties (comma-separated)",
+  "itemFormRange": "Range (ft)",
+  "itemFormLongRange": "Long range",
+  "itemFormArmor": "Armor",
+  "itemFormBaseAc": "Base AC",
+  "itemFormMaxDex": "Max. Dex",
+  "itemFormMinStrength": "Min. Str",
+  "itemFormAddsDexterity": "Adds the Dexterity modifier",
+  "itemFormStealthDisadvantage": "Disadvantage on Stealth",
+  "itemFormModifiers": "Modifiers",
+  "itemFormModifiersHelp": "They apply to the character while the item is equipped (and attuned, if it requires it).",
+  "itemFormAddModifier": "Add modifier",
+  "itemFormText": "Text",
+  "itemFormEffects": "Effects (one per line)",
+  "itemFormEffectsHint": "+1 to attack and damage",
+  "itemFormDescription": "Description (one paragraph per line)",
+  "itemFormInvalidNumber": "Not a valid number",
+  "itemFormModifierType": "Type",
+  "itemFormRemoveModifier": "Remove modifier",
+  "itemFormAllSkills": "All skills",
+  "itemFormAll": "All",
+  "itemFormTargetSkill": "Skill",
+  "itemFormTargetSave": "Saving throw",
+  "itemFormTargetAbility": "Ability",
+  "itemFormScore": "Score",
+  "itemFormValue": "Value",
+  "itemFormCost": "Cost ({coin})",
+  "@itemFormCost": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      }
+    }
+  },
+  "itemFormValueRange": "Between {min} and 30",
+  "@itemFormValueRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "attunementTitle": "Choose which to drop",
+  "attunementBody": "You can only be attuned to {max} items at a time. Drop one to attune \"{name}\".",
+  "@attunementBody": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attunementCancel": "Cancel",
+  "attunementAttuned": "Item attuned.",
+  "attunementReplaced": "{name} attuned; you dropped {dropped}.",
+  "@attunementReplaced": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dropped": {
+        "type": "String"
+      }
+    }
+  }
 }

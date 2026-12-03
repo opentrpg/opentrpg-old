@@ -5,15 +5,13 @@ import 'package:opentrpg_core/core/cache/stale_data.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 
+import '../../l10n/dnd5e_l10n.dart';
 import '../data/catalog_repository.dart';
 import '../data/models.dart' show ItemModifier;
 import '../domain/item_modifier_format.dart';
 
 export 'package:opentrpg_core/core/ui/detail_widgets.dart';
 
-const _notFoundMessage = 'No se encontró este elemento del compendio.';
-
-/// Shows [value] with the standard loading and error (retry) states.
 class CatalogAsyncBody<T> extends StatelessWidget {
   const CatalogAsyncBody({
     super.key,
@@ -54,14 +52,14 @@ class CatalogErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              describeApiError(error, byStatus: const {404: _notFoundMessage}),
+              describeApiError(error, byStatus: {404: context.l5e.catalogNotFound}),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Reintentar'),
+              label: Text(context.l5e.catalogRetry),
             ),
           ],
         ),
@@ -70,7 +68,6 @@ class CatalogErrorView extends StatelessWidget {
   }
 }
 
-/// One readable line per item modifier ("+3 Destreza", "Fuerza 19", "+1 CA").
 class ModifierLines extends StatelessWidget {
   const ModifierLines(this.modifiers, {super.key});
 
@@ -96,9 +93,6 @@ class ModifierLines extends StatelessWidget {
   }
 }
 
-/// The name the content gives ("Longsword"), attenuated and in italics, under
-/// a title shown in Spanish ("Espada larga"): players look it up in their
-/// books. Nothing when both are the same (ADR 0013).
 class OriginalName extends StatelessWidget {
   const OriginalName({super.key, required this.shown, required this.original});
 
@@ -123,8 +117,6 @@ class OriginalName extends StatelessWidget {
   }
 }
 
-/// The subtitle of a compendium line: the original name in italics when the
-/// title shows the Spanish one ([OriginalName]), then [facts] joined by " · ".
 Widget compendiumSubtitle({
   required String shown,
   required String original,

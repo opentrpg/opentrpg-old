@@ -1,51 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
-import 'package:opentrpg_core/core/ui/source_chip.dart';
-import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/core/ui/source_chip.dart' show NameWithSource;
 
-import '../../characters/domain/character_format.dart' show sizeLabel, skillLabel;
 import '../../dnd5e_routes.dart';
-import '../../i18n/glossary.dart';
+import '../../l10n/dnd5e_l10n.dart';
 import '../data/beast_models.dart';
 import '../data/catalog_controllers.dart';
 import '../domain/catalog_format.dart';
+import 'beast_labels.dart';
+import 'beast_statblock.dart';
 import 'detail_widgets.dart';
 
-const _abilityOrder = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+export 'beast_actions.dart' show BeastRollChips;
+export 'beast_labels.dart' show creatureKindLabel, creatureTypeLabel;
+export 'beast_statblock.dart' show BeastStatblock;
 
-const _abilityShort = {
-  'str': 'FUE',
-  'dex': 'DES',
-  'con': 'CON',
-  'int': 'INT',
-  'wis': 'SAB',
-  'cha': 'CAR',
-};
-
-const _senseLabels = {
-  'darkvision': 'Visión en la oscuridad',
-  'blindsight': 'Vista ciega',
-  'tremorsense': 'Sentido sísmico',
-  'truesight': 'Visión verdadera',
-};
-
-/// The creature type in Spanish ("bestia", "monstruosidad"...); an unknown
-/// type is shown as it comes.
-String creatureTypeLabel(String type) => localizedTerm(GlossaryGroup.creatureTypes, type);
-
-/// The type with its subtype in Spanish ("humanoide (goblinoide)").
-String creatureKindLabel(Beast beast) => beast.subtype == null
-    ? creatureTypeLabel(beast.type)
-    : '${creatureTypeLabel(beast.type)} (${localizedTerm(GlossaryGroup.creatureSubtypes, beast.subtype!)})';
-
-String _signed(int value) => value >= 0 ? '+$value' : '$value';
-
-int _modifier(int score) => ((score - 10) / 2).floor();
-
-/// One row of a beast list: name, size, CR, AC, HP and speeds; opens the
-/// statblock.
 class BeastTile extends StatelessWidget {
   const BeastTile({super.key, required this.beast});
 
@@ -53,15 +23,16 @@ class BeastTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     return ListTile(
       key: Key('beast-${beast.index}'),
       title: NameWithSource(beast.name, beast.source),
       subtitle: Text(
         [
           if (!beast.isBeast) creatureTypeLabel(beast.type),
-          'VD ${beast.challengeRatingText}',
-          'CA ${beast.armorClass}',
-          '${beast.hitPoints} PG',
+          l.catalogBeastChallengeShort(beast.challengeRatingText),
+          l.catalogBeastArmorClassShort(beast.armorClass),
+          l.catalogBeastHitPointsShort(beast.hitPoints),
           formatBeastSpeeds(beast.speeds),
         ].where((e) => e.isNotEmpty).join(' · '),
       ),
@@ -71,9 +42,6 @@ class BeastTile extends StatelessWidget {
   }
 }
 
-/// Statblock of a creature (an SRD beast or a creature of a content pack):
-/// characteristics, AC, HP, speeds, senses, traits, actions whose attack and
-/// damage can be rolled, reactions and legendary actions.
 class BeastPage extends ConsumerWidget {
   const BeastPage({super.key, required this.index});
 
@@ -83,267 +51,12 @@ class BeastPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final detail = ref.watch(beastDetailProvider(index));
     return Scaffold(
-      appBar: AppBar(title: Text(detail.value?.name ?? 'Criatura')),
+      appBar: AppBar(title: Text(detail.value?.name ?? context.l5e.catalogBeastTitle)),
       body: CatalogAsyncBody<Beast>(
         value: detail,
         onRetry: () => ref.invalidate(beastDetailProvider(index)),
         builder: (b) => BeastStatblock(beast: b),
       ),
-    );
-  }
-}
-
-/// The statblock of a creature (the body of [BeastPage]): type, challenge,
-/// defenses, abilities, traits and actions. The fight panel shows it too.
-class BeastStatblock extends StatelessWidget {
-  const BeastStatblock({super.key, required this.beast, this.shrinkWrap = false, this.inSheet = false});
-
-  final Beast beast;
-
-  /// Inside another scrollable (a sheet that scrolls as a whole).
-  final bool shrinkWrap;
-
-  /// Under the sheet of a combatant, which already shows what it is, its
-  /// armor class, its hit points and its walking speed: those lines go (the
-  /// speed stays when the creature also swims, climbs or flies).
-  final bool inSheet;
-
-  @override
-  Widget build(BuildContext context) {
-    final b = beast;
-    final children = <Widget>[
-      Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
-      if (!inSheet)
-        Text(
-          [
-            if (b.size.isNotEmpty) sizeLabel(b.size),
-            creatureKindLabel(b),
-            if (b.alignment.isNotEmpty) b.alignment,
-          ].join(' · '),
-          key: const Key('beast-type'),
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      FactRow('Desafío', 'VD ${b.challengeRatingText} (${b.xp} PX)'),
-      if (!inSheet) ...[
-        FactRow(
-          'Clase de armadura',
-          b.armorClassType == 'natural'
-              ? '${b.armorClass} (armadura natural)'
-              : '${b.armorClass}',
-        ),
-        FactRow(
-          'Puntos de golpe',
-          b.hitPointsRoll == null ? '${b.hitPoints}' : '${b.hitPoints} (${b.hitPointsRoll})',
-        ),
-      ],
-      if (!inSheet || b.speeds.keys.any((mode) => mode != 'walk'))
-        FactRow('Velocidad', formatBeastSpeeds(b.speeds)),
-      const SizedBox(height: 8),
-      _AbilityRow(abilities: b.abilities),
-      const SizedBox(height: 8),
-      if (b.savingThrows.isNotEmpty)
-        FactRow(
-          'Salvaciones',
-          [
-            for (final e in b.savingThrows.entries)
-              '${abilityLabel(e.key)} ${_signed(e.value)}',
-          ].join(', '),
-        ),
-      if (b.skills.isNotEmpty)
-        FactRow(
-          'Habilidades',
-          [for (final e in b.skills.entries) '${skillLabel(e.key)} ${_signed(e.value)}']
-              .join(', '),
-        ),
-      if (b.damageVulnerabilities.isNotEmpty)
-        FactRow('Vulnerabilidades', b.damageVulnerabilities.join(', ')),
-      if (b.damageResistances.isNotEmpty)
-        FactRow('Resistencias', b.damageResistances.join(', ')),
-      if (b.damageImmunities.isNotEmpty)
-        FactRow('Inmunidades al daño', b.damageImmunities.join(', ')),
-      if (b.conditionImmunities.isNotEmpty)
-        FactRow('Inmunidades a condiciones', b.conditionImmunities.join(', ')),
-      FactRow(
-        'Sentidos',
-        [
-          for (final e in b.senses.entries) '${_senseLabels[e.key] ?? e.key} ${e.value}',
-          'Percepción pasiva ${b.passivePerception}',
-        ].join(', '),
-      ),
-      if (b.traits.isNotEmpty) ...[
-        const SectionTitle('Rasgos'),
-        for (final t in b.traits)
-          ExpandableEntry(
-            key: Key('beast-trait-${t.name}'),
-            title: t.name,
-            subtitle: t.save == null
-                ? null
-                : 'CD ${t.save!.dc} de ${abilityLabel(t.save!.ability)}',
-            description: [t.description],
-          ),
-      ],
-      if (b.actions.isNotEmpty) ...[
-        const SectionTitle('Acciones'),
-        for (final (i, a) in b.actions.indexed) _ActionCard(action: a, position: i),
-      ],
-      // Reactions and legendary actions number after the actions, so
-      // every roll chip keeps a key of its own.
-      if (b.reactions.isNotEmpty) ...[
-        const SectionTitle('Reacciones'),
-        for (final (i, a) in b.reactions.indexed)
-          _ActionCard(action: a, position: b.actions.length + i),
-      ],
-      if (b.legendaryActions.isNotEmpty) ...[
-        const SectionTitle('Acciones legendarias'),
-        for (final (i, a) in b.legendaryActions.indexed)
-          _ActionCard(action: a, position: b.actions.length + b.reactions.length + i),
-      ],
-      if (b.description != null) ...[const SectionTitle('Descripción'), Text(b.description!)],
-      const SizedBox(height: 12),
-      if (b.source == null || b.source == 'srd')
-        Text(
-          'Contenido del SRD 5.1 (CC-BY 4.0). Los textos de las bestias están en inglés.',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-    ];
-    return shrinkWrap
-        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children)
-        : DetailList(children: children);
-  }
-}
-
-class _AbilityRow extends StatelessWidget {
-  const _AbilityRow({required this.abilities});
-
-  final Map<String, int> abilities;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      key: const Key('beast-abilities'),
-      children: [
-        for (final a in _abilityOrder)
-          Expanded(
-            child: Column(
-              children: [
-                Text(_abilityShort[a]!, style: theme.textTheme.labelSmall),
-                Text('${abilities[a] ?? 10}', style: theme.textTheme.titleMedium),
-                Text(_signed(_modifier(abilities[a] ?? 10)), style: theme.textTheme.bodySmall),
-              ],
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _ActionCard extends StatelessWidget {
-  const _ActionCard({required this.action, required this.position});
-
-  final BeastAction action;
-  final int position;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final bonus = action.attackBonus;
-    final damage = action.damageExpression;
-    final save = action.save;
-    return Card(
-      key: Key('beast-action-$position'),
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(action.name, style: theme.textTheme.titleSmall),
-            const SizedBox(height: 4),
-            Text(action.description, style: theme.textTheme.bodySmall),
-            if (bonus != null || damage != null || save != null) ...[
-              const SizedBox(height: 6),
-              BeastRollChips(
-                name: action.name,
-                attackBonus: bonus,
-                damage: damage,
-                damageTypes: action.damage.map((d) => d.type).whereType<String>().toList(),
-                keyPrefix: 'beast',
-                position: position,
-                extra: [
-                  if (save != null)
-                    Chip(
-                      key: Key('beast-save-$position'),
-                      label: Text('CD ${save.dc} de ${abilityLabel(save.ability)}'),
-                    ),
-                ],
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Attack and damage roll chips of a beast action ("Ataque +4", "Daño 2d4+2"),
-/// shared by the beast statblock and the animal companion of the Combat tab.
-/// Keys are `<keyPrefix>-attack-<position>` and `<keyPrefix>-damage-<position>`.
-class BeastRollChips extends StatelessWidget {
-  const BeastRollChips({
-    super.key,
-    required this.name,
-    required this.attackBonus,
-    required this.damage,
-    this.damageTypes = const [],
-    required this.keyPrefix,
-    required this.position,
-    this.extra = const [],
-  });
-
-  final String name;
-  final int? attackBonus;
-
-  /// Damage expression ("2d4+2"), or null.
-  final String? damage;
-  final List<String> damageTypes;
-  final String keyPrefix;
-  final int position;
-
-  /// More chips after the rolls (a saving throw...).
-  final List<Widget> extra;
-
-  @override
-  Widget build(BuildContext context) {
-    final bonus = attackBonus;
-    final dice = damage;
-    return Wrap(
-      spacing: 8,
-      runSpacing: 4,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        if (bonus != null)
-          ActionChip(
-            key: Key('$keyPrefix-attack-$position'),
-            avatar: const Icon(Icons.casino_outlined, size: 18),
-            label: Text('Ataque ${_signed(bonus)}'),
-            onPressed: () => rollAndShow(
-              context,
-              '1d20${_signed(bonus)}',
-              label: '$name: ataque',
-              kind: RollKind.attack,
-            ),
-          ),
-        if (dice != null)
-          ActionChip(
-            key: Key('$keyPrefix-damage-$position'),
-            avatar: const Icon(Icons.casino_outlined, size: 18),
-            label: Text('Daño $dice'),
-            onPressed: () =>
-                rollAndShow(context, dice, label: ['$name: daño', ...damageTypes].join(' · ')),
-          ),
-        ...extra,
-      ],
     );
   }
 }

@@ -3,13 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/markdown_view.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
+import '../../l10n/dnd5e_l10n.dart';
 import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
 import 'detail_widgets.dart';
 
-/// A rules document of a content pack: its category, tags and body (light
-/// Markdown). It has no mechanical effect.
 class RulePage extends ConsumerWidget {
   const RulePage({super.key, required this.index});
 
@@ -19,7 +18,7 @@ class RulePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final rule = ref.watch(ruleDetailProvider(index));
     return Scaffold(
-      appBar: AppBar(title: Text(rule.value?.title ?? 'Regla')),
+      appBar: AppBar(title: Text(rule.value?.title ?? context.l5e.catalogRuleTitle)),
       body: CatalogAsyncBody<Rule>(
         value: rule,
         onRetry: () => ref.invalidate(ruleDetailProvider(index)),

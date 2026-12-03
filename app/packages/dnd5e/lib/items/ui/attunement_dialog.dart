@@ -5,18 +5,11 @@ import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/features/campaigns/ui/feedback.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
 
+import '../../l10n/dnd5e_l10n.dart';
 import '../dnd5e_item.dart';
 
-/// Code the server sends (409) when the character is already attuned to three
-/// items.
 const attunementLimitCode = 'attunement-limit';
-
-/// True when [error] is the server's "already attuned to three items" conflict.
 bool isAttunementLimit(Object error) => problemCode(error) == attunementLimitCode;
-
-/// "Elige cuál dejar": the attuned items of the character, one of which has to
-/// stop being attuned for [newItemName] to take its place. Resolves to the
-/// chosen item, or null when cancelled.
 Future<CharacterItem?> showAttunementReplaceDialog(
   BuildContext context, {
   required List<CharacterItem> attuned,
@@ -25,16 +18,13 @@ Future<CharacterItem?> showAttunementReplaceDialog(
   context: context,
   builder: (dialogContext) => AlertDialog(
     key: const Key('attunement-dialog'),
-    title: const Text('Elige cuál dejar'),
+    title: Text(dialogContext.l5e.attunementTitle),
     content: SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Solo puedes estar sintonizado con $maxAttunedItems objetos a la vez. '
-            'Deja uno para sintonizar "$newItemName".',
-          ),
+          Text(dialogContext.l5e.attunementBody(maxAttunedItems, newItemName)),
           const SizedBox(height: 8),
           for (final item in attuned)
             ListTile(
@@ -51,27 +41,24 @@ Future<CharacterItem?> showAttunementReplaceDialog(
       TextButton(
         key: const Key('attunement-cancel'),
         onPressed: () => Navigator.of(dialogContext).pop(),
-        child: const Text('Cancelar'),
+        child: Text(dialogContext.l5e.attunementCancel),
       ),
     ],
   ),
 );
-
-/// Attunes to [item]. When the limit is reached it opens [showAttunementReplaceDialog]
-/// with [attunedItems] and retries the request dropping the chosen one.
-/// [write] sends the patch; returns true once the item is attuned.
 Future<bool> attuneWithReplacement(
   BuildContext context, {
   required CharacterItem item,
   required List<CharacterItem> attunedItems,
   required Future<void> Function(InventoryPatch patch) write,
-  String success = 'Objeto sintonizado.',
+  String? success,
 }) async {
+  final l = context.l5e;
   final messenger = ScaffoldMessenger.of(context);
   void show(String message) => showAppMessageWith(messenger, message);
   try {
     await write(const InventoryPatch(attuned: true));
-    show(success);
+    show(success ?? l.attunementAttuned);
     return true;
   } catch (error) {
     if (!isAttunementLimit(error)) {
@@ -92,7 +79,7 @@ Future<bool> attuneWithReplacement(
   return runAction(
     context,
     () => write(InventoryPatch(attuned: true, replaceAttunedItemId: dropped.id)),
-    success: '${item.effective.name} sintonizado; has dejado ${dropped.effective.name}.',
+    success: l.attunementReplaced(item.effective.name, dropped.effective.name),
     describe: describeItemError,
   );
 }

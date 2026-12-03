@@ -1,0 +1,108 @@
+import 'package:flutter/material.dart' hide Page;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/features/items/data/models.dart';
+
+import 'helpers/item_fakes.dart';
+import 'items_fixtures.dart';
+
+void main() {
+  group('shops', () {
+    FakeShopsRepository shopsOf(
+      FakeInventoryRepository inventory, {
+      bool isDm = false,
+      List<Shop>? shops,
+    }) => FakeShopsRepository(
+      inventory: inventory,
+      isDm: isDm,
+      costByTemplate: const {'t-sword': 1500},
+      shops:
+          shops ??
+          [
+            shopItems(items: [shopItemItems()]),
+          ],
+    );
+    testWidgets('buying deducts the shown money and the stock', (tester) async {
+      final inventory = FakeInventoryRepository(money: {'ch1': 1550});
+      await pumpAppItems(
+        tester,
+        location: '/campaigns/c1/shops/s1',
+        inventory: inventory,
+        shops: shopsOf(inventory),
+      );
+
+      expect(find.text('Rope'), findsOneWidget);
+      expect(find.byKey(const Key('shop-item-info-si1')), findsOneWidget);
+      expect(find.text('5 po · Stock 3'), findsOneWidget);
+      expect(find.text('Tienes 1 ppt 5 po 5 pp'), findsOneWidget);
+
+      await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
+      expect(find.text('Dinero disponible: 1 ppt 5 po 5 pp'), findsOneWidget);
+      expect(find.text('Total: 5 po'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'\b(gp|sp|cp|ep)\b')), findsNothing);
+      await tapItems(tester, find.byKey(const Key('buy-plus')));
+      expect(find.text('Total: 10 po'), findsOneWidget);
+      await tapItems(tester, find.byKey(const Key('buy-minus')));
+      await tapItems(tester, find.byKey(const Key('buy-confirm')));
+
+      expect(find.textContaining('Compra realizada: Rope ×1 por 5 po'), findsOneWidget);
+      expect(find.text('Tienes 1 ppt 5 pp'), findsOneWidget);
+      expect(find.text('5 po · Stock 2'), findsOneWidget);
+      expect(inventory.money['ch1'], 1050);
+    });
+    testWidgets('an unlimited shop shows ∞', (tester) async {
+      final inventory = FakeInventoryRepository(money: {'ch1': 1550});
+      await pumpAppItems(
+        tester,
+        location: '/campaigns/c1/shops/s1',
+        inventory: inventory,
+        shops: shopsOf(
+          inventory,
+          shops: [
+            shopItems(items: [shopItemItems(stock: null)]),
+          ],
+        ),
+      );
+      expect(find.text('5 po · Stock ∞'), findsOneWidget);
+    });
+    testWidgets('without money, "Comprar" is disabled and a tap explains why', (tester) async {
+      final inventory = FakeInventoryRepository(money: {'ch1': 100});
+      final shops = shopsOf(inventory);
+      await pumpAppItems(
+        tester,
+        location: '/campaigns/c1/shops/s1',
+        inventory: inventory,
+        shops: shops,
+      );
+      final buy = tester.widget<FilledButton>(find.byKey(const Key('shop-buy-si1')));
+      expect(buy.onPressed, isNull);
+      expect(find.text('Te faltan 4\u00A0po'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('shop-buy-si1')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('buy-quantity')), findsNothing);
+      expect(find.text('Thorin tiene 1 po y esto cuesta 5 po: le faltan 4 po.'), findsOneWidget);
+      expect(inventory.money['ch1'], 100);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+    });
+    testWidgets('the dialog does not allow buying more than affordable', (tester) async {
+      final inventory = FakeInventoryRepository(money: {'ch1': 700});
+      await pumpAppItems(
+        tester,
+        location: '/campaigns/c1/shops/s1',
+        inventory: inventory,
+        shops: shopsOf(inventory),
+      );
+      await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
+      expect(find.text('Compra Thorin'), findsOneWidget);
+      await tapItems(tester, find.byKey(const Key('buy-plus')));
+      expect(find.byKey(const Key('buy-insufficient')), findsOneWidget);
+      expect(tester.widget<FilledButton>(find.byKey(const Key('buy-confirm'))).onPressed, isNull);
+      await tapItems(tester, find.byKey(const Key('buy-minus')));
+      expect(
+        tester.widget<FilledButton>(find.byKey(const Key('buy-confirm'))).onPressed,
+        isNotNull,
+      );
+    });
+  });
+}

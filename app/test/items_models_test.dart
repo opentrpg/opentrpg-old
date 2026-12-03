@@ -1,0 +1,139 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/features/items/data/models.dart';
+import 'package:opentrpg_core/features/items/domain/items_format.dart';
+import 'package:opentrpg_dnd5e/catalog/data/models.dart' hide Page;
+import 'package:opentrpg_dnd5e/catalog/domain/item_modifier_format.dart';
+import 'package:opentrpg_dnd5e/items/dnd5e_item.dart';
+import 'package:opentrpg_dnd5e/items/money_format.dart';
+
+void main() {
+  group('format and models', () {
+    test('formatMoney breaks down pp, gp, sp and cp', () {
+      expect(formatMoney(0), '0 pc');
+      expect(formatMoney(1550), '1 ppt 5 po 5 pp');
+      expect(formatMoney(1234), '1 ppt 2 po 3 pp 4 pc');
+      expect(formatMoney(-250), '-2 po 5 pp');
+    });
+    test('parseGoldToCp accepts comma and sign only when allowed', () {
+      expect(parseGoldToCp('15,5'), 1550);
+      expect(parseGoldToCp('-2'), isNull);
+      expect(parseGoldToCp('-2', allowNegative: true), -200);
+      expect(parseGoldToCp('abc'), isNull);
+    });
+    test('canEquip admits items without an equipment category that do something', () {
+      const bonus = ItemModifier(kind: 'AbilityBonus', target: 'str', value: 2);
+      expect(canEquip(dnd5eEffectiveItem(name: 'Espada', category: 'Weapon')), isTrue);
+      expect(
+        canEquip(dnd5eEffectiveItem(name: 'Amuleto', category: 'Other', modifiers: [bonus])),
+        isTrue,
+      );
+      expect(
+        canEquip(dnd5eEffectiveItem(name: 'Broche', category: 'AdventuringGear', effects: ['Luz'])),
+        isTrue,
+      );
+      expect(canEquip(dnd5eEffectiveItem(name: 'Cuerda', category: 'AdventuringGear')), isFalse);
+      expect(
+        canEquip(dnd5eEffectiveItem(name: 'Elixir', category: 'Consumable', modifiers: [bonus])),
+        isFalse,
+      );
+    });
+    test('sellPayoutCp applies the buyback percentage', () {
+      expect(sellPayoutCp(unitCp: 1500, quantity: 1, buybackPercent: 50), 750);
+      expect(sellPayoutCp(unitCp: 1500, quantity: 3, buybackPercent: 25), 1125);
+    });
+    test('ItemOverrides.toJson only sends the defined fields', () {
+      expect(const ItemOverrides().toJson(), isEmpty);
+      final overrides = dnd5eItemOverrides(damageDice: '1d10', stealthDisadvantage: false);
+      expect(overrides.toJson(), {'damageDice': '1d10', 'stealthDisadvantage': false});
+      expect(overrides.definedFields, {'damageDice', 'stealthDisadvantage'});
+      expect(ItemOverrides.fromJson({'name': 'X', 'effects': <String>[]}).toJson(), {
+        'name': 'X',
+        'effects': <String>[],
+      });
+    });
+    test('CharacterItem.fromJson reads overrides and the effective item', () {
+      final item = CharacterItem.fromJson({
+        'id': 'i1',
+        'templateId': 't1',
+        'quantity': 2,
+        'equipped': true,
+        'overrides': {'damageDice': '1d10'},
+        'effective': {
+          'name': 'Longsword',
+          'category': 'Weapon',
+          'rarity': 'VeryRare',
+          'damage': {'dice': '1d10', 'type': 'Slashing', 'versatile': '1d12'},
+          'armor': {'base': 16, 'addDex': false, 'stealthDisadvantage': true},
+          'range': {'normal': 5},
+          'attackBonus': 1,
+          'effects': ['+1 a ataque y daño'],
+        },
+        'isCustom': true,
+      });
+      expect(item.hasOverrides, isTrue);
+      expect(item.isMarked, isTrue);
+      expect(item.overrides.damageDice, '1d10');
+      expect(item.effective.damage!.versatileDice, '1d12');
+      expect(item.effective.armor!.baseAc, 16);
+      expect(item.effective.armor!.stealthDisadvantage, isTrue);
+      expect(item.effective.rangeNormal, 5);
+      expect(item.effective.attackBonus, 1);
+    });
+    test('modifiers are read from ItemDetail, EffectiveItem and ItemOverrides', () {
+      final modifiersJson = [
+        {'kind': 'AbilityBonus', 'target': 'dex', 'value': 3},
+        {'kind': 'SaveBonus', 'target': null, 'value': 1},
+        {'kind': 'ArmorClassBonus', 'value': 1},
+      ];
+      final expected = [
+        const ItemModifier(kind: 'AbilityBonus', target: 'dex', value: 3),
+        const ItemModifier(kind: 'SaveBonus', value: 1),
+        const ItemModifier(kind: 'ArmorClassBonus', value: 1),
+      ];
+      expect(
+        ItemDetail.fromJson({'id': 'i', 'name': 'Guantes', 'modifiers': modifiersJson}).modifiers,
+        expected,
+      );
+      expect(
+        EffectiveItem.fromJson({'name': 'Guantes', 'modifiers': modifiersJson}).modifiers,
+        expected,
+      );
+      expect(EffectiveItem.fromJson({'name': 'Guantes'}).modifiers, isEmpty);
+      expect(ItemOverrides.fromJson({'modifiers': modifiersJson}).modifiers, expected);
+    });
+    test('ItemOverrides tells absent modifiers (null) from empty ones ([])', () {
+      final keep = ItemOverrides.fromJson({'name': 'X'});
+      expect(keep.modifiers, isNull);
+      expect(keep.toJson().containsKey('modifiers'), isFalse);
+
+      final remove = ItemOverrides.fromJson({'modifiers': <Object>[]});
+      expect(remove.modifiers, isEmpty);
+      expect(remove.isEmpty, isFalse);
+      expect(remove.toJson(), {'modifiers': <Object>[]});
+      expect(remove.definedFields, {'modifiers'});
+
+      final some = dnd5eItemOverrides(
+        modifiers: const [ItemModifier(kind: 'AbilitySet', target: 'str', value: 19)],
+      );
+      expect(some.toJson(), {
+        'modifiers': [
+          {'kind': 'AbilitySet', 'target': 'str', 'value': 19},
+        ],
+      });
+    });
+    test('describeItemModifier gives readable lines in Spanish', () {
+      String d(String kind, int value, [String? target]) =>
+          describeItemModifier(ItemModifier(kind: kind, target: target, value: value));
+      expect(d('AbilityBonus', 3, 'dex'), '+3 Destreza');
+      expect(d('AbilitySet', 19, 'str'), 'Fuerza 19');
+      expect(d('ArmorClassBonus', 1), '+1 CA');
+      expect(d('SaveBonus', 1), '+1 a todas las salvaciones');
+      expect(d('SaveBonus', 2, 'wis'), '+2 a la salvación de Sabiduría');
+      expect(d('SkillBonus', 2, 'stealth'), '+2 Sigilo');
+      expect(d('SkillBonus', 1), '+1 a todas las habilidades');
+      expect(d('SpeedBonus', 10), '+10 pies de velocidad');
+      expect(d('HitPointsMaxBonus', -2), '-2 PG máximos');
+      expect(d('ResourceMaxBonus', 1, 'ki'), '+1 a los usos máximos de Ki');
+    });
+  });
+}

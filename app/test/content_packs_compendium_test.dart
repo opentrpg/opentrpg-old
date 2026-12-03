@@ -81,7 +81,7 @@ void main() {
       expect(find.byKey(Key('rule-${firearmsRule.index}')), findsNothing);
       expect(find.byKey(Key('rule-${variantRule.index}')), findsOneWidget);
       await tapByKey(tester, 'filter-rule-category');
-      await tester.tap(find.text('Todas').last);
+      await tester.tap(find.text('All').last);
       await tester.pumpAndSettle();
 
       await tester.enterText(find.byKey(const Key('compendium-search')), 'fuego');
@@ -104,7 +104,7 @@ void main() {
       );
       await openCompendiumTab(tester, 'rules');
 
-      expect(find.text('No hay reglas. Llegan con los paquetes de contenido.'), findsOneWidget);
+      expect(find.text('There are no rules. They arrive with content packs.'), findsOneWidget);
     });
   });
 }

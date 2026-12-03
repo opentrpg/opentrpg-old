@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
+import 'package:opentrpg_core/l10n/core_localizations.dart';
 import 'package:opentrpg_core/features/compendium/ui/compendium_page.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
 import 'package:opentrpg_dnd5e/catalog/data/beast_models.dart';
@@ -96,15 +97,19 @@ Future<void> _pump(WidgetTester tester, Widget home, FakeCatalogRepository catal
         localPreferencesProvider.overrideWithValue(prefs),
         dnd5eSystemsOverride(),
       ],
-      child: MaterialApp.router(routerConfig: router, builder: reducedMotionBuilder),
+      child: MaterialApp.router(
+        routerConfig: router,
+        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        builder: reducedMotionBuilder,
+      ),
     ),
   );
   await tester.pumpAndSettle();
 }
 
 void main() {
-  group('reglas de forma salvaje', () {
-    test('VD máximo y movimiento por nivel', () {
+  group('wild shape rules', () {
+    test('maximum CR and movement by level', () {
       final l2 = wildShapeRules(2);
       expect((l2.maxCr, l2.crText, l2.fly, l2.swim), (0.25, '1/4', false, false));
       final l4 = wildShapeRules(4);
@@ -113,7 +118,7 @@ void main() {
       expect((l8.maxCr, l8.crText, l8.fly, l8.swim), (1.0, '1', true, true));
     });
 
-    test('Círculo de la Luna: VD 1 desde nivel 2 y nivel / 3 desde el 6', () {
+    test('Circle of the Moon: CR 1 from level 2 and level / 3 from 6', () {
       expect(wildShapeRules(2, moon: true).crText, '1');
       expect(wildShapeRules(2, moon: true).fly, isFalse);
       expect(wildShapeRules(5, moon: true).crText, '1');
@@ -123,49 +128,41 @@ void main() {
     });
   });
 
-  group('bestias', () {
-    testWidgets('el compendio lista las bestias y abre su hoja', (tester) async {
+  group('beasts', () {
+    testWidgets('the compendium lists the beasts and opens their sheet', (tester) async {
       await _pump(tester, const CompendiumPage(), _catalog());
       await tester.tap(find.byKey(const Key('tab-beasts')));
       await tester.pumpAndSettle();
 
       expect(find.text('Wolf'), findsOneWidget);
-      expect(find.text('VD 1/4 · CA 13 · 11 PG · 40 pies'), findsOneWidget);
+      expect(find.text('CR 1/4 · AC 13 · 11 HP · 40 pies'), findsOneWidget);
       expect(find.text('Giant Eagle'), findsOneWidget);
 
       await tester.tap(find.text('Wolf'));
       await tester.pumpAndSettle();
-      expect(
-        find.text('Clase de armadura: 13 (armadura natural)', findRichText: true),
-        findsOneWidget,
-      );
-      expect(find.text('Puntos de golpe: 11 (2d8+2)', findRichText: true), findsOneWidget);
-      expect(
-        find.text('Habilidades: Percepción +3, Sigilo +4', findRichText: true),
-        findsOneWidget,
-      );
+      expect(find.text('Armor class: 13 (natural armor)', findRichText: true), findsOneWidget);
+      expect(find.text('Hit points: 11 (2d8+2)', findRichText: true), findsOneWidget);
+      expect(find.text('Skills: Percepción +3, Sigilo +4', findRichText: true), findsOneWidget);
       expect(find.text('Pack Tactics'), findsOneWidget);
-      expect(find.text('CD 11 de Fuerza'), findsOneWidget);
+      expect(find.text('DC 11 Fuerza'), findsOneWidget);
     });
 
-    testWidgets('las acciones tiran el ataque y el daño', (tester) async {
+    testWidgets('the actions roll the attack and the damage', (tester) async {
       await _pump(tester, const BeastPage(index: 'wolf'), _catalog());
 
       await tester.tap(find.byKey(const Key('beast-attack-0')));
       await tester.pumpAndSettle();
-      // d20 showing 5 + 4.
       expect(find.text('9'), findsOneWidget);
-      expect(find.text('Bite: ataque'), findsOneWidget);
+      expect(find.text('Bite: attack'), findsOneWidget);
       await tester.tapAt(const Offset(400, 10));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('beast-damage-0')));
       await tester.pumpAndSettle();
-      // 2d4 (each die at most 4) + 2.
-      expect(find.text('Bite: daño · Piercing'), findsOneWidget);
+      expect(find.text('Bite: damage · Piercing'), findsOneWidget);
     });
 
-    testWidgets('el druida ve solo las formas que permite su nivel', (tester) async {
+    testWidgets('the druid only sees the forms their level allows', (tester) async {
       final catalog = _catalog();
       await _pump(tester, const Scaffold(body: WildShapeForms(level: 4)), catalog);
 
@@ -182,7 +179,7 @@ void main() {
       expect(find.byType(BeastPage), findsOneWidget);
     });
 
-    testWidgets('Círculo de la Luna amplía el VD sin permitir volar', (tester) async {
+    testWidgets('Circle of the Moon raises the CR without allowing flight', (tester) async {
       final catalog = _catalog();
       await _pump(tester, const Scaffold(body: WildShapeForms(level: 4, moon: true)), catalog);
 

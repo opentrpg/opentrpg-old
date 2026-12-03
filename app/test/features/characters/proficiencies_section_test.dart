@@ -78,18 +78,16 @@ void main() {
     {'type': 'Language', 'key': 'secret-cant', 'source': 'Manual'},
   ]);
 
-  testWidgets('las competencias van en filas con nombre, origen e inventario', (tester) async {
+  testWidgets('proficiencies go in rows with name, origin and inventory', (tester) async {
     final inventory = FakeInventoryRepository(
       items: {
         'ch1': [
-          // Cruce por índice del catálogo.
           makeCharacterItem(
             id: 'i1',
             templateId: 't-thieves',
             templateIndex: 'thieves-tools',
             effective: makeEffective(name: "Thieves' Tools", category: 'Tool', damageDice: null),
           ),
-          // Sin índice (hecho a mano): cruce por nombre.
           makeCharacterItem(
             id: 'i2',
             templateId: null,
@@ -107,7 +105,6 @@ void main() {
     expect(find.text('Hand crossbows'), findsOneWidget);
     expect(find.text('thieves-tools'), findsNothing);
 
-    // Herramientas: nombre del catálogo, orígenes juntos, pericia e inventario.
     expect(find.text("Thieves' Tools"), findsOneWidget);
     expect(
       _detail(tester, 'tool-thieves-tools'),
@@ -123,23 +120,19 @@ void main() {
       findsOneWidget,
     );
 
-    // Idiomas y armas también dicen de dónde vienen.
     expect(find.text('Dwarvish'), findsOneWidget);
     expect(_detail(tester, 'language-dwarvish'), 'Origen: raza');
     expect(find.text('Secret cant'), findsOneWidget);
     expect(_detail(tester, 'weapon-hand-crossbows'), 'Origen: raza');
     expect(find.byKey(const Key('proficiency-info-weapon-simple-weapons')), findsNothing);
 
-    // Orden alfabético dentro del grupo.
     final brewer = tester.getTopLeft(find.text("Brewer's Supplies")).dy;
     final lute = tester.getTopLeft(find.text('Lute')).dy;
     final thieves = tester.getTopLeft(find.text("Thieves' Tools")).dy;
     expect(brewer < lute && lute < thieves, isTrue);
   });
 
-  testWidgets('el botón de información muestra la herramienta o el idioma del catálogo', (
-    tester,
-  ) async {
+  testWidgets('the info button shows the tool or the language from the catalog', (tester) async {
     await _pump(tester, character, FakeInventoryRepository());
 
     await tester.tap(find.byKey(const Key('proficiency-info-tool-thieves-tools')));
@@ -150,10 +143,9 @@ void main() {
     Navigator.of(tester.element(find.byKey(const Key('reference-sheet')))).pop();
     await tester.pumpAndSettle();
 
-    // Sin descripción en el catálogo, se dice.
     await tester.tap(find.byKey(const Key('proficiency-info-tool-brewers-supplies')));
     await tester.pumpAndSettle();
-    expect(find.text('Sin descripción en el catálogo.'), findsOneWidget);
+    expect(find.text('No description in the catalog.'), findsOneWidget);
     Navigator.of(tester.element(find.byKey(const Key('reference-sheet')))).pop();
     await tester.pumpAndSettle();
 

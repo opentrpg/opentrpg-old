@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
 import '../../i18n/glossary.dart';
+import '../../l10n/dnd5e_l10n.dart';
 import '../../ui/action_type.dart';
 import '../../ui/spell_category.dart';
 import '../data/catalog_controllers.dart';
@@ -10,7 +11,6 @@ import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
 import 'detail_widgets.dart';
 
-/// Every field of one spell.
 class SpellDetailPage extends ConsumerWidget {
   const SpellDetailPage({super.key, required this.index});
 
@@ -18,20 +18,19 @@ class SpellDetailPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l5e;
     final spell = ref.watch(spellDetailProvider(index));
-    // Names of the classes that cast it as a ritual (only when it says so).
     final classNames = spell.value?.ritualForClasses.isNotEmpty ?? false
         ? {
             for (final c in ref.watch(classesProvider(null)).value ?? const <ClassSummary>[])
               c.index: c.name,
           }
         : const <String, String>{};
-    // Names of its tags (content packs), only when it has some.
     final tagNames = spell.value?.tags.isNotEmpty ?? false
         ? ref.watch(referenceProvider(ReferenceKinds.spellTags)).value
         : null;
     return Scaffold(
-      appBar: AppBar(title: Text(spell.value?.name ?? 'Hechizo')),
+      appBar: AppBar(title: Text(spell.value?.name ?? l.catalogSpellTitle)),
       body: CatalogAsyncBody<SpellDetail>(
         value: spell,
         onRetry: () => ref.invalidate(spellDetailProvider(index)),
@@ -59,7 +58,7 @@ class SpellDetailPage extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  'Reacción: $note',
+                  l.catalogSpellReaction(note),
                   key: const Key('spell-reaction-note'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -67,14 +66,14 @@ class SpellDetailPage extends ConsumerWidget {
             const SizedBox(height: 8),
             FactGrid([
               (
-                'Tiempo de lanzamiento',
+                l.catalogSpellCastingTime,
                 s.castingTime == null ? null : spellMeasureLabel(s.castingTime!),
               ),
-              ('Alcance', s.range == null ? null : spellMeasureLabel(s.range!)),
-              ('Duración', s.duration == null ? null : spellMeasureLabel(s.duration!)),
-              ('Salvación', s.dcAbility == null ? null : abilityLabel(s.dcAbility!)),
+              (l.catalogRange, s.range == null ? null : spellMeasureLabel(s.range!)),
+              (l.catalogSpellDuration, s.duration == null ? null : spellMeasureLabel(s.duration!)),
+              (l.catalogSpellSave, s.dcAbility == null ? null : abilityLabel(s.dcAbility!)),
               (
-                'Tipo de ataque',
+                l.catalogSpellAttackType,
                 s.attackType == null
                     ? null
                     : localizedTerm(
@@ -83,25 +82,27 @@ class SpellDetailPage extends ConsumerWidget {
                         capitalize: true,
                       ),
               ),
-              ('Daño', s.damage),
-              if (s.concentration) ('Concentración', 'Sí'),
-              if (s.ritual) ('Ritual', 'Sí'),
-              ('Componentes', _components(s)),
+              (l.catalogDamage, s.damage),
+              if (s.concentration) (l.catalogSpellConcentration, l.catalogYes),
+              if (s.ritual) (l.catalogSpellRitual, l.catalogYes),
+              (l.catalogSpellComponents, _components(s)),
             ]),
             if (!s.ritual && s.ritualForClasses.isNotEmpty)
               FactRow(
-                'Ritual',
-                'Solo para ${s.ritualForClasses.map((c) => classNames[c] ?? titleFromIndex(c)).join(', ')}',
+                l.catalogSpellRitual,
+                l.catalogSpellRitualOnlyFor(
+                  s.ritualForClasses.map((c) => classNames[c] ?? titleFromIndex(c)).join(', '),
+                ),
               ),
             FactRow(
-              'Clases',
+              l.catalogSpellClasses,
               s.classes
                   .map((c) => localizedTerm(GlossaryGroup.classes, c, capitalize: true))
                   .join(', '),
             ),
             if (s.tags.isNotEmpty)
               FactRow(
-                'Etiquetas',
+                l.catalogSpellTags,
                 s.tags.map((t) => tagNames?[t]?.name ?? titleFromIndex(t)).join(', '),
                 key: const Key('spell-tags'),
               ),
@@ -115,10 +116,10 @@ class SpellDetailPage extends ConsumerWidget {
                       ?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
-            const SectionTitle('Descripción'),
-            s.description.isEmpty ? const Text('Sin descripción.') : Paragraphs(s.description),
+            SectionTitle(l.catalogDescription),
+            s.description.isEmpty ? Text(l.catalogNoDescription) : Paragraphs(s.description),
             if (s.higherLevel.isNotEmpty) ...[
-              const SectionTitle('A niveles superiores'),
+              SectionTitle(l.catalogSpellHigherLevel),
               Paragraphs(s.higherLevel),
             ],
           ],

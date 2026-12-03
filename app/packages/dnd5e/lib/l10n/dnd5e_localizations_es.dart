@@ -13,7 +13,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatItemsTitle => 'Objetos de combate';
 
   @override
-  String get combatItemsLoadError => 'No se pudo cargar el inventario. Reintentar';
+  String get combatItemsLoadError =>
+      'No se pudo cargar el inventario. Reintentar';
 
   @override
   String get combatItemsEmpty => 'Sin objetos de combate.';
@@ -363,7 +364,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Faltan las iniciativas de $count jugadores: escribe sus tiradas en sus filas.',
+      other:
+          'Faltan las iniciativas de $count jugadores: escribe sus tiradas en sus filas.',
       one: 'Falta la iniciativa de un jugador: escribe su tirada en su fila.',
       zero: 'Todos tienen iniciativa.',
     );
@@ -482,7 +484,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterNobodyTitle => 'Nadie en combate';
 
   @override
-  String get encounterNobodyMessage => 'Empieza con el grupo y después suma los monstruos.';
+  String get encounterNobodyMessage =>
+      'Empieza con el grupo y después suma los monstruos.';
 
   @override
   String get encounterAddParty => 'Sumar al grupo';
@@ -509,16 +512,19 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterHintGroupWindows => 'Ventanas de la mesa';
 
   @override
-  String get encounterHintNext => 'Siguiente turno (el primero, si aún no empezó)';
+  String get encounterHintNext =>
+      'Siguiente turno (el primero, si aún no empezó)';
 
   @override
   String get encounterHintPrevious => 'Turno anterior';
 
   @override
-  String get encounterHintRoll => 'Tirar la iniciativa de los monstruos y los PNJ';
+  String get encounterHintRoll =>
+      'Tirar la iniciativa de los monstruos y los PNJ';
 
   @override
-  String get encounterHintEscWide => 'Cerrar la hoja abierta o la ventana en primer plano';
+  String get encounterHintEscWide =>
+      'Cerrar la hoja abierta o la ventana en primer plano';
 
   @override
   String get encounterHintEscNarrow => 'Cerrar la hoja abierta';
@@ -539,7 +545,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterHintDividersKey => 'Divisores';
 
   @override
-  String get encounterHintDividers => 'Cambiar el ancho del panel y el alto de cada ventana fijada';
+  String get encounterHintDividers =>
+      'Cambiar el ancho del panel y el alto de cada ventana fijada';
 
   @override
   String get encounterHintMemoryKey => 'Memoria';
@@ -608,7 +615,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'El orden del combate: quién juega y cuándo, con la vida de cada uno.';
 
   @override
-  String get toolRailHelpInitiativeNextDoes => 'pasa al que sigue; el primero, si aún no empezó.';
+  String get toolRailHelpInitiativeNextDoes =>
+      'pasa al que sigue; el primero, si aún no empezó.';
 
   @override
   String get toolRailHelpInitiativeRollDoes =>
@@ -622,7 +630,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpFilter => 'Filtro';
 
   @override
-  String get toolRailHelpFilterDoes => 'muestra solo a los aliados, los neutrales o los enemigos.';
+  String get toolRailHelpFilterDoes =>
+      'muestra solo a los aliados, los neutrales o los enemigos.';
 
   @override
   String get toolRailHelpRow => 'Una fila';
@@ -660,7 +669,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpInCombat => 'En combate';
 
   @override
-  String get toolRailHelpInCombatDoes => 'ya está peleando: no se suma dos veces.';
+  String get toolRailHelpInCombatDoes =>
+      'ya está peleando: no se suma dos veces.';
 
   @override
   String get toolRailHelpDocumentsPurpose =>
@@ -703,13 +713,15 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpAnother => 'Otro';
 
   @override
-  String get toolRailHelpAnotherDoes => 'inventa otro nombre (y otra raza, si no está fija).';
+  String get toolRailHelpAnotherDoes =>
+      'inventa otro nombre (y otra raza, si no está fija).';
 
   @override
   String get toolRailHelpPadlock => 'Candado';
 
   @override
-  String get toolRailHelpPadlockDoes => 'fija la raza: \"Otro\" solo cambia el nombre.';
+  String get toolRailHelpPadlockDoes =>
+      'fija la raza: \"Otro\" solo cambia el nombre.';
 
   @override
   String get toolRailHelpSave => 'Guardar';
@@ -726,7 +738,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpImagesAdd => 'Agregar imagen de la compu';
 
   @override
-  String get toolRailHelpImagesAddDoes => 'elige un archivo y lo suma a la lista.';
+  String get toolRailHelpImagesAddDoes =>
+      'elige un archivo y lo suma a la lista.';
 
   @override
   String get toolRailHelpImage => 'Una imagen';
@@ -743,13 +756,15 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'otro toque la quita: vuelve el mapa que había, o la pantalla de espera.';
 
   @override
-  String get toolRailHelpImageRemoveDoes => 'la quita de la lista (el archivo no se toca).';
+  String get toolRailHelpImageRemoveDoes =>
+      'la quita de la lista (el archivo no se toca).';
 
   @override
   String get toolRailHelpBring => 'Llevar a la mesa';
 
   @override
-  String get toolRailHelpBringDoes => 'en el mapa, vuelve a poner el mapa en el proyector.';
+  String get toolRailHelpBringDoes =>
+      'en el mapa, vuelve a poner el mapa en el proyector.';
 
   @override
   String get toolRailHelpRollsPurpose =>
@@ -759,13 +774,15 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpRollsTotal => 'Número a la derecha';
 
   @override
-  String get toolRailHelpRollsTotalDoes => 'el total; dorado si fue crítico, rojo si fue pifia.';
+  String get toolRailHelpRollsTotalDoes =>
+      'el total; dorado si fue crítico, rojo si fue pifia.';
 
   @override
   String get toolRailHelpRollsDetail => 'Debajo del nombre';
 
   @override
-  String get toolRailHelpRollsDetailDoes => 'la hora, la expresión y los dados que salieron.';
+  String get toolRailHelpRollsDetailDoes =>
+      'la hora, la expresión y los dados que salieron.';
 
   @override
   String get attitudeAlly => 'Aliado';
@@ -789,7 +806,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get attitudeAll => 'Todos';
 
   @override
-  String get attitudeLocked => 'Los personajes de los jugadores siempre son aliados';
+  String get attitudeLocked =>
+      'Los personajes de los jugadores siempre son aliados';
 
   @override
   String attitudeFilterCount(String label, int count) {
@@ -882,7 +900,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatantSheetInitiative => 'Iniciativa';
 
   @override
-  String get combatantSheetLoadError => 'No se pudo cargar la ficha de la criatura.';
+  String get combatantSheetLoadError =>
+      'No se pudo cargar la ficha de la criatura.';
 
   @override
   String get combatantSheetOpenFull => 'Ver hoja completa';
@@ -955,13 +974,19 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get addCreatureSearch => 'Buscar por nombre o tipo';
 
   @override
-  String get addCreatureLoadError => 'No se pudo cargar el compendio. Reintentar';
+  String get addCreatureLoadError =>
+      'No se pudo cargar el compendio. Reintentar';
 
   @override
   String get addCreatureNone => 'Ninguna criatura coincide.';
 
   @override
-  String addCreatureSubtitle(String type, String rating, int armorClass, int hitPoints) {
+  String addCreatureSubtitle(
+    String type,
+    String rating,
+    int armorClass,
+    int hitPoints,
+  ) {
     return '$type · VD $rating · CA $armorClass · $hitPoints PG';
   }
 
@@ -984,7 +1009,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String addCharacterTitle(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {'npc': 'Añadir PNJ', 'other': 'Añadir personaje'});
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'npc': 'Añadir PNJ',
+      'other': 'Añadir personaje',
+    });
     return '$_temp0';
   }
 
@@ -1039,7 +1067,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get charactersWindowEmptyTitle => 'Sin personajes';
 
   @override
-  String get charactersWindowEmptyMessage => 'La campaña no tiene personajes activos.';
+  String get charactersWindowEmptyMessage =>
+      'La campaña no tiene personajes activos.';
 
   @override
   String get charactersWindowPlayers => 'Jugadores';
@@ -1083,7 +1112,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get npcGeneratorOpenSheet => 'Abrir hoja';
 
   @override
-  String get npcGeneratorRacesError => 'No se pudieron cargar las razas. Reintentar';
+  String get npcGeneratorRacesError =>
+      'No se pudieron cargar las razas. Reintentar';
 
   @override
   String get npcGeneratorNoRaces => 'La campaña no tiene razas disponibles.';
@@ -1107,7 +1137,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get npcGeneratorLock => 'Fijar la raza';
 
   @override
-  String get npcGeneratorLater => 'La clase, el lugar y el resto se completan después, en su hoja.';
+  String get npcGeneratorLater =>
+      'La clase, el lugar y el resto se completan después, en su hoja.';
 
   @override
   String get npcGeneratorSave => 'Guardar';
@@ -1116,7 +1147,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get npcGeneratorSaveJoin => 'Guardar y sumar al combate';
 
   @override
-  String get projectorImagesDesktopOnly => 'El proyector solo está en la app de escritorio.';
+  String get projectorImagesDesktopOnly =>
+      'El proyector solo está en la app de escritorio.';
 
   @override
   String get projectorImagesOff =>
@@ -1175,4 +1207,786 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get encounterRetry => 'Reintentar';
+
+  @override
+  String get catalogAllMasculine => 'Todos';
+
+  @override
+  String get catalogAllFeminine => 'Todas';
+
+  @override
+  String get catalogYes => 'Sí';
+
+  @override
+  String get catalogNo => 'No';
+
+  @override
+  String get catalogRetry => 'Reintentar';
+
+  @override
+  String get catalogNotFound => 'No se encontró este elemento del compendio.';
+
+  @override
+  String get catalogDetailTooltip => 'Ver detalle';
+
+  @override
+  String get catalogNoDescription => 'Sin descripción.';
+
+  @override
+  String get catalogDescription => 'Descripción';
+
+  @override
+  String get catalogReferenceEmpty => 'Sin descripción en el catálogo.';
+
+  @override
+  String get catalogAbilityBonuses => 'Bonos de característica';
+
+  @override
+  String get catalogSkills => 'Habilidades';
+
+  @override
+  String get catalogLanguages => 'Idiomas';
+
+  @override
+  String get catalogTraits => 'Rasgos';
+
+  @override
+  String get catalogLevel => 'Nivel';
+
+  @override
+  String catalogLevelNumber(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String get catalogClass => 'Clase';
+
+  @override
+  String get catalogSubclass => 'Subclase';
+
+  @override
+  String get catalogType => 'Tipo';
+
+  @override
+  String get catalogSpeed => 'Velocidad';
+
+  @override
+  String get catalogRange => 'Alcance';
+
+  @override
+  String get catalogDamage => 'Daño';
+
+  @override
+  String get catalogArmorClass => 'Clase de armadura';
+
+  @override
+  String get catalogSavingThrows => 'Salvaciones';
+
+  @override
+  String get catalogSpells => 'Conjuros';
+
+  @override
+  String catalogFeet(String feet) {
+    return '$feet pies';
+  }
+
+  @override
+  String catalogBackgroundLanguagesChoose(int count) {
+    return 'Idiomas ($count)';
+  }
+
+  @override
+  String get catalogBackgroundChoiceTools => 'Herramientas';
+
+  @override
+  String get catalogBackgroundChoiceCantrip => 'Truco';
+
+  @override
+  String get catalogBackgroundChoiceFeats => 'Dote';
+
+  @override
+  String get catalogBackgroundChoiceTraitOptions => 'Rasgos a elegir';
+
+  @override
+  String get catalogBackgroundEquipment => 'Equipo';
+
+  @override
+  String get catalogBackgroundChoices => 'Elecciones';
+
+  @override
+  String get catalogBackgroundFeature => 'Rasgo';
+
+  @override
+  String get catalogBackgroundFeatureFallback => 'Rasgo del trasfondo';
+
+  @override
+  String get catalogBackgroundPersonalityTraits => 'Rasgos de personalidad';
+
+  @override
+  String get catalogBackgroundIdeals => 'Ideales';
+
+  @override
+  String get catalogBackgroundBonds => 'Vínculos';
+
+  @override
+  String get catalogBackgroundFlaws => 'Defectos';
+
+  @override
+  String get catalogBeastAbilityStr => 'FUE';
+
+  @override
+  String get catalogBeastAbilityDex => 'DES';
+
+  @override
+  String get catalogBeastAbilityCon => 'CON';
+
+  @override
+  String get catalogBeastAbilityInt => 'INT';
+
+  @override
+  String get catalogBeastAbilityWis => 'SAB';
+
+  @override
+  String get catalogBeastAbilityCha => 'CAR';
+
+  @override
+  String get catalogBeastSenseDarkvision => 'Visión en la oscuridad';
+
+  @override
+  String get catalogBeastSenseBlindsight => 'Vista ciega';
+
+  @override
+  String get catalogBeastSenseTremorsense => 'Sentido sísmico';
+
+  @override
+  String get catalogBeastSenseTruesight => 'Visión verdadera';
+
+  @override
+  String get catalogBeastTitle => 'Criatura';
+
+  @override
+  String catalogBeastChallengeShort(String value) {
+    return 'VD $value';
+  }
+
+  @override
+  String catalogBeastArmorClassShort(int value) {
+    return 'CA $value';
+  }
+
+  @override
+  String catalogBeastHitPointsShort(int value) {
+    return '$value PG';
+  }
+
+  @override
+  String get catalogBeastChallenge => 'Desafío';
+
+  @override
+  String catalogBeastChallengeValue(String rating, int xp) {
+    return 'VD $rating ($xp PX)';
+  }
+
+  @override
+  String catalogBeastNaturalArmor(int ac) {
+    return '$ac (armadura natural)';
+  }
+
+  @override
+  String get catalogBeastHitPoints => 'Puntos de golpe';
+
+  @override
+  String get catalogBeastVulnerabilities => 'Vulnerabilidades';
+
+  @override
+  String get catalogBeastResistances => 'Resistencias';
+
+  @override
+  String get catalogBeastDamageImmunities => 'Inmunidades al daño';
+
+  @override
+  String get catalogBeastConditionImmunities => 'Inmunidades a condiciones';
+
+  @override
+  String get catalogBeastSenses => 'Sentidos';
+
+  @override
+  String catalogBeastPassivePerception(int value) {
+    return 'Percepción pasiva $value';
+  }
+
+  @override
+  String catalogBeastSaveDc(int dc, String ability) {
+    return 'CD $dc de $ability';
+  }
+
+  @override
+  String get catalogBeastActions => 'Acciones';
+
+  @override
+  String get catalogBeastReactions => 'Reacciones';
+
+  @override
+  String get catalogBeastLegendaryActions => 'Acciones legendarias';
+
+  @override
+  String get catalogBeastSrdNotice =>
+      'Contenido del SRD 5.1 (CC-BY 4.0). Los textos de las bestias están en inglés.';
+
+  @override
+  String catalogBeastAttack(String bonus) {
+    return 'Ataque $bonus';
+  }
+
+  @override
+  String catalogBeastAttackRoll(String name) {
+    return '$name: ataque';
+  }
+
+  @override
+  String catalogBeastDamage(String dice) {
+    return 'Daño $dice';
+  }
+
+  @override
+  String catalogBeastDamageRoll(String name) {
+    return '$name: daño';
+  }
+
+  @override
+  String get catalogClassAuxiliaryLevel =>
+      'Nivel auxiliar (se toma una sola vez, después del nivel 1)';
+
+  @override
+  String get catalogClassRequirements => 'Requisitos';
+
+  @override
+  String get catalogClassCasting => 'Lanzamiento';
+
+  @override
+  String get catalogClassCountsAsCaster =>
+      'Cuenta como un nivel más de tu clase lanzadora';
+
+  @override
+  String get catalogClassHitDie => 'Dado de golpe';
+
+  @override
+  String get catalogClassSpellcastingAbility => 'Habilidad de conjuro';
+
+  @override
+  String get catalogClassNoSpells => 'No lanza conjuros';
+
+  @override
+  String catalogClassChosenAtLevel(int level) {
+    return 'Se elige a nivel $level';
+  }
+
+  @override
+  String get catalogClassProficiencies => 'Competencias';
+
+  @override
+  String get catalogClassStartingEquipment => 'Equipo inicial';
+
+  @override
+  String get catalogClassSpellcasting => 'Lanzamiento de conjuros';
+
+  @override
+  String get catalogClassResources => 'Recursos';
+
+  @override
+  String get catalogClassMulticlassing => 'Multiclase';
+
+  @override
+  String get catalogClassSubclasses => 'Subclases';
+
+  @override
+  String catalogClassSubclassesFlavored(String flavor) {
+    return 'Subclases ($flavor)';
+  }
+
+  @override
+  String get catalogClassLevelTable => 'Tabla de niveles';
+
+  @override
+  String catalogClassTrigger(String trigger) {
+    return 'Se activa: $trigger';
+  }
+
+  @override
+  String catalogClassLevelTrigger(int level, String trigger) {
+    return 'Nivel $level · Se activa: $trigger';
+  }
+
+  @override
+  String get catalogClassProgression => 'Progresión';
+
+  @override
+  String get catalogClassRituals => 'Rituales';
+
+  @override
+  String get catalogClassMaxSpellLevel => 'Nivel máximo de conjuro';
+
+  @override
+  String catalogClassSpellLevelFrom(int spellLevel, int classLevel) {
+    return 'nivel $spellLevel desde el nivel $classLevel';
+  }
+
+  @override
+  String get catalogClassHitPointCost => 'Coste en PG';
+
+  @override
+  String catalogClassHitPointCostEntry(int level, int cost) {
+    return '$level.º: $cost';
+  }
+
+  @override
+  String get catalogClassFocus => 'Foco';
+
+  @override
+  String get catalogClassNone => 'Ninguno';
+
+  @override
+  String catalogClassSkillCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habilidades',
+      one: '$count habilidad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catalogClassMaxByTable => 'Máximo según la tabla de niveles';
+
+  @override
+  String catalogClassMax(String value) {
+    return 'Máximo: $value';
+  }
+
+  @override
+  String catalogClassRecharge(String value) {
+    return 'Se recupera: $value';
+  }
+
+  @override
+  String get catalogClassProficiencyBonusShort => 'PB';
+
+  @override
+  String get catalogClassCantrips => 'Trucos';
+
+  @override
+  String catalogClassSlotLevel(int level) {
+    return '$levelº';
+  }
+
+  @override
+  String get catalogFeatureTitle => 'Rasgo';
+
+  @override
+  String get catalogItemTitle => 'Objeto';
+
+  @override
+  String get catalogItemRarity => 'Rareza';
+
+  @override
+  String get catalogItemAttunement => 'Sintonización';
+
+  @override
+  String get catalogItemAttunementRequired => 'Requerida';
+
+  @override
+  String get catalogItemCost => 'Coste';
+
+  @override
+  String get catalogItemWeight => 'Peso';
+
+  @override
+  String get catalogItemVersatile => 'Versátil';
+
+  @override
+  String get catalogItemMinimumStrength => 'Fuerza mínima';
+
+  @override
+  String get catalogItemStealth => 'Sigilo';
+
+  @override
+  String get catalogItemDisadvantage => 'Desventaja';
+
+  @override
+  String get catalogItemProperties => 'Propiedades';
+
+  @override
+  String get catalogItemTool => 'Herramienta';
+
+  @override
+  String get catalogItemAmmunition => 'Munición';
+
+  @override
+  String get catalogItemReload => 'Recarga';
+
+  @override
+  String catalogItemReloadShots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count disparos',
+      one: '$count disparo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catalogItemMisfire => 'Fallo';
+
+  @override
+  String catalogItemMisfireRange(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '1–$max en el d20',
+      one: '1 en el d20',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catalogItemSpecial => 'Especial';
+
+  @override
+  String get catalogItemEffects => 'Efectos';
+
+  @override
+  String catalogItemArmorDex(int base) {
+    return '$base + mod. Des';
+  }
+
+  @override
+  String catalogItemArmorDexMax(int base, int max) {
+    return '$base + mod. Des (máx. $max)';
+  }
+
+  @override
+  String get catalogRaceTitle => 'Raza';
+
+  @override
+  String get catalogRaceSize => 'Tamaño';
+
+  @override
+  String get catalogRaceAge => 'Edad';
+
+  @override
+  String get catalogRaceAlignment => 'Alineamiento';
+
+  @override
+  String get catalogRaceSizeDescription => 'Descripción del tamaño';
+
+  @override
+  String get catalogRaceHeightWeight => 'Altura y peso';
+
+  @override
+  String get catalogRaceSubraces => 'Subrazas';
+
+  @override
+  String get catalogRaceSubraceOf => 'Subraza de';
+
+  @override
+  String get catalogRaceNoOwnTraits => 'Sin rasgos propios.';
+
+  @override
+  String get catalogRuleTitle => 'Regla';
+
+  @override
+  String get catalogSpellTitle => 'Hechizo';
+
+  @override
+  String catalogSpellReaction(String note) {
+    return 'Reacción: $note';
+  }
+
+  @override
+  String get catalogSpellCastingTime => 'Tiempo de lanzamiento';
+
+  @override
+  String get catalogSpellDuration => 'Duración';
+
+  @override
+  String get catalogSpellSave => 'Salvación';
+
+  @override
+  String get catalogSpellAttackType => 'Tipo de ataque';
+
+  @override
+  String get catalogSpellConcentration => 'Concentración';
+
+  @override
+  String get catalogSpellRitual => 'Ritual';
+
+  @override
+  String get catalogSpellComponents => 'Componentes';
+
+  @override
+  String catalogSpellRitualOnlyFor(String classes) {
+    return 'Solo para $classes';
+  }
+
+  @override
+  String get catalogSpellClasses => 'Clases';
+
+  @override
+  String get catalogSpellTags => 'Etiquetas';
+
+  @override
+  String get catalogSpellHigherLevel => 'A niveles superiores';
+
+  @override
+  String catalogRollTableRoll(String dice) {
+    return 'Tira 1$dice';
+  }
+
+  @override
+  String get catalogRollTableZeroIsHundred => '00 cuenta como 100';
+
+  @override
+  String catalogRollTableTypeResult(int faces) {
+    return 'Escribe un resultado de 1 a $faces.';
+  }
+
+  @override
+  String catalogRollTableResult(int roll) {
+    return 'Resultado $roll';
+  }
+
+  @override
+  String catalogRollTableResultRange(int roll, String range) {
+    return 'Resultado $roll ($range)';
+  }
+
+  @override
+  String get catalogRollTableNoEntry =>
+      'La tabla no tiene entrada para este resultado.';
+
+  @override
+  String get catalogRollTableSearch => 'Buscar en la tabla';
+
+  @override
+  String get catalogRollTableNoMatch => 'Ninguna entrada coincide.';
+
+  @override
+  String get catalogCompendiumTag => 'Etiqueta';
+
+  @override
+  String get catalogCompendiumCategory => 'Categoría';
+
+  @override
+  String get catalogCompendiumGroup => 'Grupo';
+
+  @override
+  String get catalogCompendiumGroupSimple => 'Simples';
+
+  @override
+  String get catalogCompendiumGroupMartial => 'Marciales';
+
+  @override
+  String get catalogCompendiumGroupExotic => 'Exóticas';
+
+  @override
+  String get catalogCompendiumGroupFirearm => 'Armas de fuego';
+
+  @override
+  String get catalogCompendiumGroupBomb => 'Bombas';
+
+  @override
+  String get catalogCompendiumNoSpells => 'No se encontraron hechizos.';
+
+  @override
+  String get catalogCompendiumNoItems => 'No se encontraron objetos.';
+
+  @override
+  String get catalogCompendiumNoClasses => 'No se encontraron clases.';
+
+  @override
+  String get catalogCompendiumNoRaces => 'No se encontraron razas.';
+
+  @override
+  String get catalogCompendiumNoBeasts => 'No se encontraron criaturas.';
+
+  @override
+  String get catalogCompendiumNoConditions => 'No se encontraron condiciones.';
+
+  @override
+  String get catalogCompendiumNoTables =>
+      'No hay tablas de tirada. Llegan con los paquetes de contenido.';
+
+  @override
+  String get catalogCompendiumNoRules =>
+      'No hay reglas. Llegan con los paquetes de contenido.';
+
+  @override
+  String catalogCompendiumHitDie(int die) {
+    return 'Dado de golpe d$die';
+  }
+
+  @override
+  String get catalogCompendiumSpellcaster => 'Lanzador de conjuros';
+
+  @override
+  String catalogCompendiumSpeed(int speed) {
+    return 'Velocidad $speed pies';
+  }
+
+  @override
+  String catalogCompendiumEntryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entradas',
+      one: '$count entrada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemFormName => 'Nombre';
+
+  @override
+  String get itemFormNameRequired => 'Escribe un nombre';
+
+  @override
+  String get itemFormCategory => 'Categoría';
+
+  @override
+  String get itemFormSubcategory => 'Subcategoría (opcional)';
+
+  @override
+  String get itemFormRarity => 'Rareza';
+
+  @override
+  String get itemFormNoRarity => 'Sin rareza';
+
+  @override
+  String get itemFormRequiresAttunement => 'Requiere sintonización';
+
+  @override
+  String get itemFormWeight => 'Peso (lb)';
+
+  @override
+  String get itemFormCombat => 'Combate';
+
+  @override
+  String get itemFormDamage => 'Daño';
+
+  @override
+  String get itemFormDamageType => 'Tipo';
+
+  @override
+  String get itemFormVersatile => 'Daño versátil';
+
+  @override
+  String get itemFormProperties => 'Propiedades (separadas por comas)';
+
+  @override
+  String get itemFormRange => 'Alcance (pies)';
+
+  @override
+  String get itemFormLongRange => 'Alcance largo';
+
+  @override
+  String get itemFormArmor => 'Armadura';
+
+  @override
+  String get itemFormBaseAc => 'CA base';
+
+  @override
+  String get itemFormMaxDex => 'Máx. Des';
+
+  @override
+  String get itemFormMinStrength => 'Fuerza mín.';
+
+  @override
+  String get itemFormAddsDexterity => 'Suma el modificador de Destreza';
+
+  @override
+  String get itemFormStealthDisadvantage => 'Desventaja en Sigilo';
+
+  @override
+  String get itemFormModifiers => 'Modificadores';
+
+  @override
+  String get itemFormModifiersHelp =>
+      'Se aplican al personaje mientras el objeto está equipado (y sintonizado, si lo requiere).';
+
+  @override
+  String get itemFormAddModifier => 'Añadir modificador';
+
+  @override
+  String get itemFormText => 'Texto';
+
+  @override
+  String get itemFormEffects => 'Efectos (uno por línea)';
+
+  @override
+  String get itemFormEffectsHint => '+1 a ataque y daño';
+
+  @override
+  String get itemFormDescription => 'Descripción (un párrafo por línea)';
+
+  @override
+  String get itemFormInvalidNumber => 'Número no válido';
+
+  @override
+  String get itemFormModifierType => 'Tipo';
+
+  @override
+  String get itemFormRemoveModifier => 'Quitar modificador';
+
+  @override
+  String get itemFormAllSkills => 'Todas las habilidades';
+
+  @override
+  String get itemFormAll => 'Todas';
+
+  @override
+  String get itemFormTargetSkill => 'Habilidad';
+
+  @override
+  String get itemFormTargetSave => 'Salvación';
+
+  @override
+  String get itemFormTargetAbility => 'Característica';
+
+  @override
+  String get itemFormScore => 'Puntuación';
+
+  @override
+  String get itemFormValue => 'Valor';
+
+  @override
+  String itemFormCost(String coin) {
+    return 'Coste ($coin)';
+  }
+
+  @override
+  String itemFormValueRange(int min) {
+    return 'Entre $min y 30';
+  }
+
+  @override
+  String get attunementTitle => 'Elige cuál dejar';
+
+  @override
+  String attunementBody(int max, String name) {
+    return 'Solo puedes estar sintonizado con $max objetos a la vez. Deja uno para sintonizar \"$name\".';
+  }
+
+  @override
+  String get attunementCancel => 'Cancelar';
+
+  @override
+  String get attunementAttuned => 'Objeto sintonizado.';
+
+  @override
+  String attunementReplaced(String name, String dropped) {
+    return '$name sintonizado; has dejado $dropped.';
+  }
 }

@@ -47,7 +47,7 @@ public sealed partial class SheetCatalog
     public SheetInput InputFor(Dnd5eCharacter character, EquippedGear gear)
     {
         var classes = character.Classes
-            .Select(c => (_classInfos.GetValueOrDefault(c.ClassIndex) ?? new ClassInfo { Index = c.ClassIndex, HitDie = FallbackHitDie })
+            .Select(c => (_classInfos.GetValueOrDefault(c.ClassIndex) is { } info ? info with { Name = ClassName(c.ClassIndex) } : new ClassInfo { Index = c.ClassIndex, HitDie = FallbackHitDie })
                 .WithSubclassSpellcasting(Subclass(c.SubclassIndex)?.Spellcasting))
             .ToList();
         var race = Race(character.RaceIndex);

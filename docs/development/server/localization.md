@@ -101,3 +101,5 @@
   also for the DM), the counter range error and the counter action "no uses" error resolve the counter
   or action name through `CharacterTracker.TextsAsync`, and spell casting and preparation errors name the
   spell through the request texts.
+- The hit point parts of the sheet ("<class> 2 (d10…)") name a pack class in the request language:
+  `SheetCatalog.InputFor` hands the domain each `ClassInfo` renamed with `SheetCatalog.ClassName`.

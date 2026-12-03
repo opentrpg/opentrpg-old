@@ -49,6 +49,22 @@ void main() {
       expect(find.text('5 gp · Stock 2'), findsOneWidget);
       expect(inventory.money['ch1'], 1050);
     });
+    testWidgets('the dialog says what money is left after the purchase', (tester) async {
+      final inventory = FakeInventoryRepository(money: {'ch1': 1050});
+      await pumpAppItems(
+        tester,
+        location: '/campaigns/c1/shops/s1',
+        inventory: inventory,
+        shops: shopsOf(inventory),
+      );
+      await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
+      expect(find.text('Left after: 5 gp 5 sp'), findsOneWidget);
+      await tapItems(tester, find.byKey(const Key('buy-plus')));
+      expect(find.text('Left after: 5 sp'), findsOneWidget);
+      await tapItems(tester, find.byKey(const Key('buy-plus')));
+      expect(find.byKey(const Key('buy-left-after')), findsNothing);
+      expect(find.byKey(const Key('buy-insufficient')), findsOneWidget);
+    });
     testWidgets('an unlimited shop shows ∞', (tester) async {
       final inventory = FakeInventoryRepository(money: {'ch1': 1550});
       await pumpAppItems(

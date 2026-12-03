@@ -3378,7 +3378,6 @@
       }
     }
   },
-  "buyCharacter": "Character",
   "buyTotal": "Total: {price}",
   "@buyTotal": {
     "placeholders": {
@@ -3389,6 +3388,14 @@
   },
   "buyMoney": "Available money: {amount}",
   "@buyMoney": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "buyLeftAfter": "Left after: {amount}",
+  "@buyLeftAfter": {
     "placeholders": {
       "amount": {
         "type": "String"

@@ -8703,12 +8703,6 @@ abstract class CoreLocalizations {
   /// **'{name} is buying'**
   String buyBy(String name);
 
-  /// No description provided for @buyCharacter.
-  ///
-  /// In en, this message translates to:
-  /// **'Character'**
-  String get buyCharacter;
-
   /// No description provided for @buyTotal.
   ///
   /// In en, this message translates to:
@@ -8720,6 +8714,12 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Available money: {amount}'**
   String buyMoney(String amount);
+
+  /// No description provided for @buyLeftAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Left after: {amount}'**
+  String buyLeftAfter(String amount);
 
   /// No description provided for @buyInsufficient.
   ///

@@ -4997,9 +4997,6 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
-  String get buyCharacter => 'Character';
-
-  @override
   String buyTotal(String price) {
     return 'Total: $price';
   }
@@ -5007,6 +5004,11 @@ class CoreLocalizationsEn extends CoreLocalizations {
   @override
   String buyMoney(String amount) {
     return 'Available money: $amount';
+  }
+
+  @override
+  String buyLeftAfter(String amount) {
+    return 'Left after: $amount';
   }
 
   @override

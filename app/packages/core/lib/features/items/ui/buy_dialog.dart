@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart' show CharacterSummary;
 import '../../../core/systems/system_registry.dart';
-import '../../../core/theme/components.dart' show controlTextStyle;
 import '../data/items_controllers.dart';
 import '../data/models.dart';
 import '../../../l10n/core_l10n.dart';
@@ -11,35 +10,26 @@ import '../../../l10n/core_l10n.dart';
 typedef BuyChoice = ({String characterId, int quantity});
 
 class BuyDialog extends ConsumerStatefulWidget {
-  const BuyDialog({
-    super.key,
-    required this.item,
-    required this.characters,
-    this.initialCharacterId,
-  });
+  const BuyDialog({super.key, required this.item, required this.buyer});
 
   final ShopItem item;
-
-  final List<CharacterSummary> characters;
-  final String? initialCharacterId;
+  final CharacterSummary buyer;
 
   @override
   ConsumerState<BuyDialog> createState() => _BuyDialogState();
 }
 
 class _BuyDialogState extends ConsumerState<BuyDialog> {
-  late String _characterId = widget.characters.any((c) => c.id == widget.initialCharacterId)
-      ? widget.initialCharacterId!
-      : widget.characters.first.id;
   int _quantity = 1;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final item = widget.item;
+    final buyer = widget.buyer;
     final theme = Theme.of(context);
-    final money = ref.watch(inventoryControllerProvider(_characterId)).value?.money;
-    final system = ref.watch(campaignSystemUiProvider(widget.characters.first.campaignId));
+    final money = ref.watch(inventoryControllerProvider(buyer.id)).value?.money;
+    final system = ref.watch(campaignSystemUiProvider(buyer.campaignId));
     final total = item.price * _quantity;
     final maxQuantity = item.stock;
     return AlertDialog(
@@ -49,28 +39,11 @@ class _BuyDialogState extends ConsumerState<BuyDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (widget.characters.length == 1)
-              Text(
-                l.buyBy(widget.characters.single.name),
-                key: const Key('buy-character-name'),
-                style: theme.textTheme.bodyLarge,
-              )
-            else
-              DropdownButtonFormField<String>(
-                style: controlTextStyle(context),
-                key: const Key('buy-character'),
-                initialValue: _characterId,
-                isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: l.buyCharacter,
-                  border: const OutlineInputBorder(),
-                ),
-                items: [
-                  for (final c in widget.characters)
-                    DropdownMenuItem(value: c.id, child: Text(c.name)),
-                ],
-                onChanged: (id) => setState(() => _characterId = id ?? _characterId),
-              ),
+            Text(
+              l.buyBy(buyer.name),
+              key: const Key('buy-character-name'),
+              style: theme.textTheme.bodyLarge,
+            ),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -104,6 +77,11 @@ class _BuyDialogState extends ConsumerState<BuyDialog> {
                   l.buyInsufficient,
                   key: const Key('buy-insufficient'),
                   style: TextStyle(color: theme.colorScheme.error),
+                )
+              else
+                Text(
+                  l.buyLeftAfter(system.formatMoney(money - total)),
+                  key: const Key('buy-left-after'),
                 ),
             ],
           ],
@@ -117,7 +95,7 @@ class _BuyDialogState extends ConsumerState<BuyDialog> {
               ? null
               : () =>
                     Navigator.of(context)
-                        .pop<BuyChoice>((characterId: _characterId, quantity: _quantity)),
+                        .pop<BuyChoice>((characterId: buyer.id, quantity: _quantity)),
           child: Text(l.buyConfirm),
         ),
       ],

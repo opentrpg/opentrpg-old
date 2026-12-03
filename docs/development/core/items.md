@@ -45,9 +45,10 @@
   My session or the last own sheet opened), else the first active one of the user's. The header
   always names the buyer; with several characters it is a picker whose options show the roster line
   (class and level). Switching there only changes the buyer of that shop visit. The buy dialog only
-  asks for the quantity and disables "Buy" when the money is known and does not
-  reach the total. An item the buyer cannot pay stays in the list, dimmed, with what is missing; a
-  tap on its disabled button explains why.
+  asks for the quantity; with the money known it shows what is left after the total (formatted by
+  the game system's `formatMoney`), or disables "Buy" when the money does not reach it. An item the
+  buyer cannot pay stays in the list, dimmed, with what is missing; a tap on its disabled button
+  explains why.
 - Selling: payout is `unit * quantity * buyback / 100`, rounded down. The unit value is the price
   the server sent, else the template cost, else what the shop itself asks.
 - Shop presets are SRD items by dataset index, price in copper (null: list price). The SRD potions

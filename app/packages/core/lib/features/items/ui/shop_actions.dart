@@ -27,7 +27,7 @@ Future<String?> buyFromShop(
   }
   final choice = await showDialog<BuyChoice>(
     context: context,
-    builder: (_) => BuyDialog(item: item, characters: [buyer]),
+    builder: (_) => BuyDialog(item: item, buyer: buyer),
   );
   if (choice == null || !context.mounted) return null;
   final messenger = ScaffoldMessenger.of(context);

@@ -39,8 +39,13 @@
   DMs always and for players when the campaign allows it, never for an attuned item. The stash
   controller is auto-disposed, so it is kept alive while the request runs (the stash card may not be
   on screen).
-- Shop buying: the buyer is the character picked in the header (or the first of the user's); the
-  buy dialog only asks for the quantity and disables "Buy" when the money is known and does not
+- Shop buying: the buyer is the character the player was looking at, never silently another one.
+  The open-shops card of My session links with `?character=<id>`; without it the shop takes the
+  campaign's last character (`lastCharacterProvider`, kept in local preferences: the one picked in
+  My session or the last own sheet opened), else the first active one of the user's. The header
+  always names the buyer; with several characters it is a picker whose options show the roster line
+  (class and level). Switching there only changes the buyer of that shop visit. The buy dialog only
+  asks for the quantity and disables "Buy" when the money is known and does not
   reach the total. An item the buyer cannot pay stays in the list, dimmed, with what is missing; a
   tap on its disabled button explains why.
 - Selling: payout is `unit * quantity * buyback / 100`, rounded down. The unit value is the price

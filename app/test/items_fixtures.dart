@@ -103,6 +103,7 @@ Future<void> pumpAppItems(
         builder: (_, state) => ShopPage(
           campaignId: state.pathParameters['id']!,
           shopId: state.pathParameters['shopId']!,
+          characterId: state.uri.queryParameters['character'],
         ),
       ),
       GoRoute(

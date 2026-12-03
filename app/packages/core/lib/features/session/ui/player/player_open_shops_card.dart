@@ -11,9 +11,10 @@ import '../../../../l10n/core_l10n.dart';
 import '../../../items/data/items_controllers.dart';
 
 class PlayerOpenShopsCard extends ConsumerWidget {
-  const PlayerOpenShopsCard({super.key, required this.campaignId});
+  const PlayerOpenShopsCard({super.key, required this.campaignId, required this.characterId});
 
   final String campaignId;
+  final String characterId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -64,7 +65,8 @@ class PlayerOpenShopsCard extends ConsumerWidget {
                     ? null
                     : Text(shop.description!, maxLines: 1, overflow: TextOverflow.ellipsis),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(AppRoutes.shop(campaignId, shop.id)),
+                onTap: () =>
+                    context.push(AppRoutes.shop(campaignId, shop.id, characterId: characterId)),
               ),
         ],
       ),

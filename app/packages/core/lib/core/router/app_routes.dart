@@ -62,7 +62,8 @@ abstract final class AppRoutes {
 
   static String changeRequests(String id) => '/campaigns/$id/change-requests';
 
-  static String shop(String campaignId, String shopId) => '/campaigns/$campaignId/shops/$shopId';
+  static String shop(String campaignId, String shopId, {String? characterId}) =>
+      '/campaigns/$campaignId/shops/$shopId${characterId == null ? '' : '?character=$characterId'}';
 
   static String transactions(String campaignId) => '/campaigns/$campaignId/transactions';
 

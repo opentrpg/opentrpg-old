@@ -17,6 +17,7 @@ import '../../campaigns/ui/feedback.dart';
 import '../../dice/ui/dice_sheet.dart';
 import '../data/characters_controller.dart';
 import '../data/characters_repository.dart';
+import '../data/last_character_controller.dart';
 import '../data/view_mode_controller.dart';
 import '../domain/character_permissions.dart';
 import 'character_detail_tabs.dart';
@@ -47,6 +48,14 @@ class CharacterPageBodyState extends ConsumerState<CharacterPageBody>
         TabController(length: CharacterView.values.length, initialIndex: initial.index, vsync: this)
           ..addListener(_rememberView)
           ..addListener(_onTabChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _rememberCharacter());
+  }
+
+  void _rememberCharacter() {
+    if (!mounted) return;
+    final auth = ref.read(authControllerProvider);
+    if (auth is! AuthSignedIn || character.ownerUserId != auth.user.id) return;
+    ref.read(lastCharacterProvider(character.campaignId).notifier).select(character.id);
   }
 
   @override

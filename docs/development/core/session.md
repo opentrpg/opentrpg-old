@@ -26,7 +26,8 @@
   party on the left, the party actions and the rest on the right. The pending card is the only surface
   with a golden frame and title on the DM table: the gold marks what waits for a decision (as do
   unread messages and the player's "To do" tray).
-- Player view: finds the active character (a selector when there are several) next to the switch
+- Player view: finds the active character (a selector when there are several, which remembers the
+  campaign's last character) next to the switch
   between combat and detail; it never links to the sheets of other players. Nothing opens by itself:
   what waits for the player is listed in "To do" (below). A character that is down darkens the edges of the view. "Detail" is the sheet tabs with a first
   session tab holding the system cards, the open shops, the stash and the messages inbox.

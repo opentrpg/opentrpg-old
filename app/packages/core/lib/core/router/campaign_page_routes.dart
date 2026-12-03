@@ -26,8 +26,11 @@ final List<RouteBase> campaignPageRoutes = [
   ),
   GoRoute(
     path: AppRoutes.campaignShop,
-    builder: (context, state) =>
-        ShopPage(campaignId: state.pathParameters['id']!, shopId: state.pathParameters['shopId']!),
+    builder: (context, state) => ShopPage(
+      campaignId: state.pathParameters['id']!,
+      shopId: state.pathParameters['shopId']!,
+      characterId: state.uri.queryParameters['character'],
+    ),
   ),
   GoRoute(
     path: AppRoutes.campaignTransactions,

@@ -13,6 +13,7 @@ import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../characters/data/characters_controller.dart';
+import '../../characters/data/last_character_controller.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
 import '../data/shops_repository.dart';
@@ -27,17 +28,19 @@ export 'shop_body.dart' show buyerOf;
 export 'shop_item_add_page.dart';
 
 class ShopPage extends ConsumerStatefulWidget {
-  const ShopPage({super.key, required this.campaignId, required this.shopId});
+  const ShopPage({super.key, required this.campaignId, required this.shopId, this.characterId});
 
   final String campaignId;
   final String shopId;
+  final String? characterId;
 
   @override
   ConsumerState<ShopPage> createState() => _ShopPageState();
 }
 
 class _ShopPageState extends ConsumerState<ShopPage> {
-  String? _characterId;
+  late String? _characterId =
+      widget.characterId ?? ref.read(lastCharacterProvider(widget.campaignId));
 
   ShopController get _shop => ref.read(shopControllerProvider(widget.shopId).notifier);
 

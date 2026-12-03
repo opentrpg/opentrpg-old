@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/characters/models.dart' show CharacterSummary;
+import '../../../core/characters/models.dart' show CharacterStatus, CharacterSummary;
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
@@ -126,6 +126,7 @@ class ShopBody extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                BuyerPicker(system: system, mine: mine, buyer: buyer, onChanged: onBuyer),
                 Text.rich(
                   TextSpan(
                     children: [
@@ -139,7 +140,6 @@ class ShopBody extends ConsumerWidget {
                   key: const Key('shop-money'),
                   style: theme.textTheme.bodyLarge?.copyWith(color: tokens.bone),
                 ),
-                if (mine.length > 1) BuyerPicker(mine: mine, buyer: buyer, onChanged: onBuyer),
               ],
             ),
           ),
@@ -151,4 +151,6 @@ class ShopBody extends ConsumerWidget {
 }
 
 CharacterSummary? buyerOf(List<CharacterSummary> mine, String? characterId) =>
-    mine.where((c) => c.id == characterId).firstOrNull ?? mine.firstOrNull;
+    mine.where((c) => c.id == characterId).firstOrNull ??
+    mine.where((c) => c.status == CharacterStatus.active).firstOrNull ??
+    mine.firstOrNull;

@@ -9,6 +9,7 @@ import '../../../../core/theme/components.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../campaigns/data/campaigns_controller.dart';
 import '../../../characters/data/characters_controller.dart';
+import '../../../characters/data/last_character_controller.dart';
 import 'player_character_session.dart';
 import 'player_error_view.dart';
 import 'player_no_character.dart';
@@ -29,7 +30,6 @@ class PlayerSessionPage extends ConsumerStatefulWidget {
 }
 
 class _PlayerSessionPageState extends ConsumerState<PlayerSessionPage> {
-  String? _selectedId;
   PlayerSubview _subview = PlayerSubview.combat;
 
   @override
@@ -40,6 +40,7 @@ class _PlayerSessionPageState extends ConsumerState<PlayerSessionPage> {
     final auth = ref.watch(authControllerProvider);
     final myUserId = auth is AuthSignedIn ? auth.user.id : '';
     final characters = ref.watch(campaignCharactersControllerProvider(widget.campaignId));
+    final lastId = ref.watch(lastCharacterProvider(widget.campaignId));
 
     return characters.when(
       skipLoadingOnReload: true,
@@ -60,7 +61,7 @@ class _PlayerSessionPageState extends ConsumerState<PlayerSessionPage> {
         if (active.isEmpty) {
           return PlayerNoCharacter(campaign: campaign, drafts: mine);
         }
-        final selected = active.firstWhere((c) => c.id == _selectedId, orElse: () => active.first);
+        final selected = active.firstWhere((c) => c.id == lastId, orElse: () => active.first);
         final theme = Theme.of(context);
         return Column(
           children: [
@@ -88,7 +89,12 @@ class _PlayerSessionPageState extends ConsumerState<PlayerSessionPage> {
                                     child: Text(c.name, overflow: TextOverflow.ellipsis),
                                   ),
                               ],
-                              onChanged: (id) => setState(() => _selectedId = id),
+                              onChanged: (id) {
+                                if (id == null) return;
+                                ref
+                                    .read(lastCharacterProvider(widget.campaignId).notifier)
+                                    .select(id);
+                              },
                             )
                           : Text(
                               selected.name,

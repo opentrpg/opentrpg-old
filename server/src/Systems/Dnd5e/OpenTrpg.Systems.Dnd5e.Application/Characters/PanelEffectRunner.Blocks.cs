@@ -43,7 +43,7 @@ public sealed partial class PanelEffectRunner
         }
 
         var resource = character.AutoResource(casting.UsesResource!);
-        var lost = character.CastWithHitPoints(casting.UsesResource!, resource.Name, casting.HitPointCost[level - 1], now);
+        var lost = character.CastWithHitPoints(casting.UsesResource!, character.LabelOf(resource), casting.HitPointCost[level - 1], now);
         return [new PanelEffectResultDto(PanelKinds.HitPointCast) { Value = lost }];
     }
 }

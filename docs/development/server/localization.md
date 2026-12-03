@@ -31,3 +31,7 @@
   resend, import) and session emails (reminders, DM notices) fall back to English. The password
   reset email is the only one the recipient asks for, so it falls back to the request language and
   then English. `EmailCulture` switches `CurrentUICulture` only while the message is built.
+- Messages that name pack content use its name in the request language, never the stored
+  original: `CharacterTracker.SheetAsync` (and `LabelResourcesAsync`) fills the transient
+  `Dnd5eCharacter.ResourceLabels` from the resource templates, and the "no uses left" errors read
+  `LabelOf(resource)`.

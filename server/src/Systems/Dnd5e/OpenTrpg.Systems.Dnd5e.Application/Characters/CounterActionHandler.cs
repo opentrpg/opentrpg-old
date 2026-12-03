@@ -10,6 +10,7 @@ public sealed class CounterActionHandler(CharacterTracker tracker, ICharacterShe
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
         var sheet = await sheets.RecalculateAsync(character, cancellationToken);
+        await tracker.LabelResourcesAsync(character, sheet, cancellationToken);
         var action = sheet.CounterActions.FirstOrDefault(a => a.Key == key)
             ?? throw AppException.NotFound(string.Format(Strings.CharCounterActionNotFound, key));
         var counter = sheet.Counters.First(c => c.Key == action.Counter);

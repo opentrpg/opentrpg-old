@@ -27,6 +27,7 @@ internal sealed class Dnd5eCharacterConfiguration : IEntityTypeConfiguration<Dnd
         builder.Ignore(x => x.States);
         builder.Property(x => x.CountersJson).IsRequired().HasDefaultValue("[]");
         builder.Ignore(x => x.Counters);
+        builder.Ignore(x => x.ResourceLabels);
         builder.Property(x => x.ConcentratingOnSpellIndex).HasMaxLength(Dnd5eCharacter.IndexMaxLength);
         builder.Property(x => x.HitDiceUsedJson).IsRequired();
         builder.Property(x => x.ItemEnhancementsJson).IsRequired().HasDefaultValue("{}");

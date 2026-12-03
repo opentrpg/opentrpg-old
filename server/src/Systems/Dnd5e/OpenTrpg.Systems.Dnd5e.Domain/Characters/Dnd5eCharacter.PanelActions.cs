@@ -12,7 +12,7 @@ public sealed partial class Dnd5eCharacter
         var resource = FindAutoResource(key, key);
         if (amount > resource.Remaining)
         {
-            throw DomainException.RuleViolation(string.Format(Strings.SheetResourceNameExhausted, resource.Name));
+            throw DomainException.RuleViolation(string.Format(Strings.SheetResourceNameExhausted, LabelOf(resource)));
         }
 
         return SpendResource(resource.Id, amount, now);

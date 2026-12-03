@@ -59,12 +59,12 @@ public sealed partial class Dnd5eCharacter
         var resource = FindResource(resourceId);
         if (cap is { } limit && amount > limit)
         {
-            throw DomainException.RuleViolation(string.Format(Strings.SheetResourceSpendCap, resource.Name, limit));
+            throw DomainException.RuleViolation(string.Format(Strings.SheetResourceSpendCap, LabelOf(resource), limit));
         }
 
         if (resource.Used + amount > resource.Max)
         {
-            throw DomainException.RuleViolation(string.Format(Strings.SheetResourceExhausted, resource.Name));
+            throw DomainException.RuleViolation(string.Format(Strings.SheetResourceExhausted, LabelOf(resource)));
         }
 
         resource.SetUsed(resource.Used + amount);

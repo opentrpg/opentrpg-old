@@ -42,7 +42,7 @@ public sealed class ClassActionHandler(CharacterTracker tracker, IDateTimeProvid
         }
 
         var resource = character.Resources.FirstOrDefault(r => r.IsAuto && r.Key == casting.UsesResource);
-        var lost = character.CastWithHitPoints(casting.UsesResource!, resource?.Name ?? casting.UsesResource!, casting.HitPointCost[request.SpellLevel - 1], clock.UtcNow);
+        var lost = character.CastWithHitPoints(casting.UsesResource!, (resource is null ? casting.UsesResource! : character.LabelOf(resource)), casting.HitPointCost[request.SpellLevel - 1], clock.UtcNow);
         return new HitPointCastResultDto(await tracker.SaveAsync(character, cancellationToken), lost);
     }
 

@@ -49,7 +49,7 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
                                         index = "chispas-ejemplo-mareas",
                                         name = "Mareas de ejemplo",
                                         description = new[] { "Texto de ejemplo: ventaja una vez." },
-                                        resource = new { key = "sample-spark-tides", name = "Mareas de ejemplo", max = 1, recharge = "LongRest", playerRestore = true },
+                                        resource = new { key = "sample-spark-tides", name = "Mareas de ejemplo", max = 1, recharge = "LongRest", playerRestore = true, localized = new { es = new { name = "Mareas vivas" } } },
                                     },
                                 },
                             },
@@ -116,6 +116,10 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
         Assert.True(tides.IsAuto && tides.PlayerRestore);
         var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/resources/{tides.Id}";
         Assert.Equal(HttpStatusCode.OK, (await s.Player.Client.PostAsJsonAsync($"{url}/spend", new { amount = 1 })).StatusCode);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("es");
+        var exhausted = await s.Player.Client.PostAsJsonAsync($"{url}/spend", new { amount = 1 });
+        Assert.Contains("No quedan usos de Mareas vivas.", await exhausted.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.Clear();
 
         var restore = await s.Player.Client.PostAsJsonAsync($"{url}/restore", new { amount = 1 });
 

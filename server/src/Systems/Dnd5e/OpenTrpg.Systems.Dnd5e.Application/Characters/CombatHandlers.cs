@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
@@ -21,7 +22,8 @@ public sealed class CharacterTracker(
     ICharacterSheetService sheets,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
-    IDateTimeProvider clock)
+    IDateTimeProvider clock,
+    IContentTextSource texts)
 {
     public async Task<Dnd5eCharacter> LoadAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken) =>
         (await LoadWithRoleAsync(currentUserId, characterId, cancellationToken)).Character;
@@ -33,8 +35,21 @@ public sealed class CharacterTracker(
         return loaded;
     }
 
-    public Task<CharacterSheet> SheetAsync(Dnd5eCharacter character, CancellationToken cancellationToken) =>
-        sheets.CalculateAsync(character, cancellationToken);
+    public async Task<CharacterSheet> SheetAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
+    {
+        var sheet = await sheets.CalculateAsync(character, cancellationToken);
+        await LabelResourcesAsync(character, sheet, cancellationToken);
+        return sheet;
+    }
+
+    public async Task LabelResourcesAsync(Dnd5eCharacter character, CharacterSheet sheet, CancellationToken cancellationToken)
+    {
+        var resolved = await texts.GetAsync(cancellationToken);
+        character.ResourceLabels = CharacterSheetService.AutoResourceTemplates(character, sheet)
+            .Where(t => t.Localized is not null)
+            .GroupBy(t => t.Key, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => resolved.For(g.First().TextSource, g.First().Localized).Text("name", g.First().Name), StringComparer.Ordinal);
+    }
 
     public async Task<CharacterDetailDto> SaveAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
     {

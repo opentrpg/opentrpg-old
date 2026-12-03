@@ -19,14 +19,17 @@ public sealed record SheetVariables : IFormulaVariables
 
     public Func<string, int> Resource { get; init; } = _ => 0;
 
+    public int WalkingSpeed { get; init; }
+
     public SheetVariables ForClass(string? classIndex) =>
         this with { OwnerLevel = classIndex is null ? CharacterLevel : ClassLevels.GetValueOrDefault(classIndex) };
 
     public int Value(FormulaScope scope, string name) => name switch
     {
-        FormulaVocabulary.Proficiency or ScaleVariables.ProficiencyBonus => ProficiencyBonus,
-        "level" or ScaleVariables.CharacterLevel => CharacterLevel,
+        FormulaVocabulary.Proficiency => ProficiencyBonus,
+        ScaleVariables.CharacterLevel => CharacterLevel,
         FormulaVocabulary.ClassLevel => OwnerLevel,
+        ModifierFormulas.WalkingSpeedName => WalkingSpeed,
         _ when name.StartsWith(ScaleVariables.ClassLevelPrefix, StringComparison.Ordinal) => ClassLevels.GetValueOrDefault(name[ScaleVariables.ClassLevelPrefix.Length..]),
         _ when name.StartsWith("mod:", StringComparison.Ordinal) => Modifier(name[4..]),
         _ when name.StartsWith("score:", StringComparison.Ordinal) => Score(name[6..]),

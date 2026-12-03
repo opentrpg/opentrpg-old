@@ -29,10 +29,10 @@ public sealed record ScaledTable<T>(IReadOnlyDictionary<int, T> Entries, string?
 public static partial class ScaleVariables
 {
     public const string ClassLevel = "classLevel";
-    public const string CharacterLevel = "characterLevel";
-    public const string ProficiencyBonus = "proficiencyBonus";
+    public const string CharacterLevel = "level";
+    public const string ProficiencyBonus = FormulaVocabulary.Proficiency;
     public const string ClassLevelPrefix = "classLevel:";
-    public const string AbilityPrefix = "ability:";
+    public const string ScorePrefix = "score:";
     public const string ResourcePrefix = "resource:";
     public const int MaxLevelKey = 20;
     public const int MaxKey = 999;
@@ -41,7 +41,7 @@ public static partial class ScaleVariables
     {
         ClassLevel or CharacterLevel or ProficiencyBonus => true,
         { } s when s.StartsWith(ClassLevelPrefix, StringComparison.Ordinal) => KeyPattern().IsMatch(s[ClassLevelPrefix.Length..]),
-        { } s when s.StartsWith(AbilityPrefix, StringComparison.Ordinal) => Abilities.IsValid(s[AbilityPrefix.Length..]),
+        { } s when s.StartsWith(ScorePrefix, StringComparison.Ordinal) => Abilities.IsValid(s[ScorePrefix.Length..]),
         { } s when s.StartsWith(ResourcePrefix, StringComparison.Ordinal) => KeyPattern().IsMatch(s[ResourcePrefix.Length..]),
         _ => false,
     };
@@ -51,18 +51,10 @@ public static partial class ScaleVariables
 
     public static (int Min, int Max) KeyRange(string? scale) => IsLevel(scale) ? (1, MaxLevelKey) : (0, MaxKey);
 
-    public static string FormulaName(string scale) => scale switch
-    {
-        CharacterLevel => "level",
-        ProficiencyBonus => FormulaVocabulary.Proficiency,
-        _ when scale.StartsWith(AbilityPrefix, StringComparison.Ordinal) => $"{FormulaVocabulary.Score}:{scale[AbilityPrefix.Length..]}",
-        _ => scale,
-    };
-
     public static int Value(string scale, IFormulaVariables variables)
     {
         ArgumentNullException.ThrowIfNull(variables);
-        return variables.Value(FormulaScope.Unscoped, FormulaName(scale));
+        return variables.Value(FormulaScope.Unscoped, scale);
     }
 
     [GeneratedRegex("^[a-z0-9-]{1,100}$")]

@@ -333,12 +333,6 @@
   <data name="PackFormulaInvalidMustBe" xml:space="preserve">
     <value>Invalid formula: must be {0}.</value>
   </data>
-  <data name="PackFormulaInvalidSpeed" xml:space="preserve">
-    <value>Invalid formula: use "walk" (equal to the walking speed), a number or terms such as "characterLevel", "classLevel", "proficiencyBonus" or "mod:dex" joined with +.</value>
-  </data>
-  <data name="PackFormulaInvalidTerms" xml:space="preserve">
-    <value>Invalid formula: use terms such as "characterLevel", "halfCharacterLevel", "classLevel", "halfClassLevel", "proficiencyBonus", "mod:wis" or numbers joined with + ("2*classLevel").</value>
-  </data>
   <data name="PackFormulaMinMaxArguments" xml:space="preserve">
     <value>'{0}' needs two or more values.</value>
   </data>
@@ -826,7 +820,7 @@
     <value>A pack cannot require itself.</value>
   </data>
   <data name="PackResourceMaxHelp" xml:space="preserve">
-    <value>an integer between 1 and 999, a formula without dice (numbers, + - * /, min, max, ceil, prof or proficiencyBonus, classLevel, halfClassLevel, halfClassLevelUp, level or characterLevel, mod:&lt;ability&gt;, score:&lt;ability&gt;, resource:&lt;key&gt;), { "formula": "...", "min": 0 }, { "byLevel": { "3": 4 }, "scale": "..." } or both ({ "formula": "mod:int", "byLevel": { "3": 1 } }, which are added together)</value>
+    <value>an integer between 1 and 999, a formula without dice (numbers, + - * /, min, max, ceil, prof, classLevel, halfClassLevel, halfClassLevelUp, level, mod:&lt;ability&gt;, score:&lt;ability&gt;, resource:&lt;key&gt;), { "formula": "...", "min": 0 }, { "byLevel": { "3": 4 }, "scale": "..." } or both ({ "formula": "mod:int", "byLevel": { "3": 1 } }, which are added together)</value>
   </data>
   <data name="PackResourceOwnedByFeature" xml:space="preserve">
     <value>The resource '{0}' belongs to a feature of {1}, not to the class of the choice{2}.</value>
@@ -850,7 +844,7 @@
     <value>"scale" needs a level table next to it.</value>
   </data>
   <data name="PackScaleUnknown" xml:space="preserve">
-    <value>Unknown scale: use classLevel, classLevel:&lt;class&gt;, characterLevel, proficiencyBonus, ability:&lt;ability&gt; or resource:&lt;key&gt;.</value>
+    <value>Unknown scale: use level, classLevel, classLevel:&lt;class&gt;, prof, score:&lt;ability&gt; or resource:&lt;key&gt;.</value>
   </data>
   <data name="PackSchoolUnknown" xml:space="preserve">
     <value>Unknown school. Allowed values: {0}.</value>

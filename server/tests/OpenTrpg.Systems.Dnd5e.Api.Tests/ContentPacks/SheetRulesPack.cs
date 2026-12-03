@@ -72,9 +72,9 @@ public static partial class SheetRulesPack
                 ["level"] = 1,
                 ["features"] = new JsonArray(
                     Feature("piel", "Piel de corteza", new JsonArray(bark)),
-                    Feature("aguante", "Aguante", new JsonArray(Modifier("HitPointsMaxBonus", "characterLevel"))),
+                    Feature("aguante", "Aguante", new JsonArray(Modifier("HitPointsMaxBonus", "level"))),
                     Feature("ojo", "Ojo certero", new JsonArray(Modifier("CriticalRange", 19, "weapon"), Modifier("PassiveBonus", 5, "investigation"))),
-                    Feature("forma", "Forma anfibia", new JsonArray(Modifier("AbilityMax", 22, "con"), Modifier("Speed", "walk", "swim"), Modifier("Speed", 20, "fly", tags: new JsonArray("hover", "only-in-water")))),
+                    Feature("forma", "Forma anfibia", new JsonArray(Modifier("AbilityMax", 22, "con"), Modifier("Speed", "speed:walk", "swim"), Modifier("Speed", 20, "fly", tags: new JsonArray("hover", "only-in-water")))),
                     Feature("terquedad", "Terquedad", new JsonArray(Modifier("DeathSaveFailures", 4), Modifier("HitDiceRecovery", null, "all")))),
             }, .. Enumerable.Range(2, 19).Select(level => new JsonObject { ["level"] = level })]),
         };

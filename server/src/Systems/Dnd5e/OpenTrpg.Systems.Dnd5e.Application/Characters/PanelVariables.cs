@@ -21,8 +21,8 @@ public sealed class PanelVariables(CharacterSheet sheet, string classIndex, int 
         var spellcasting = sheet.Spellcasting.FirstOrDefault(s => s.ClassIndex == classIndex);
         return name switch
         {
-            FormulaVocabulary.Proficiency or ScaleVariables.ProficiencyBonus => sheet.ProficiencyBonus,
-            "level" or ScaleVariables.CharacterLevel => sheet.TotalLevel,
+            FormulaVocabulary.Proficiency => sheet.ProficiencyBonus,
+            ScaleVariables.CharacterLevel => sheet.TotalLevel,
             _ when name.StartsWith(ScaleVariables.ClassLevelPrefix, StringComparison.Ordinal) =>
                 sheet.HitDice.FirstOrDefault(h => h.ClassIndex == name[ScaleVariables.ClassLevelPrefix.Length..])?.Total ?? 0,
             _ when name.StartsWith(ScaleVariables.ResourcePrefix, StringComparison.Ordinal) => resource?.Invoke(name[ScaleVariables.ResourcePrefix.Length..]) ?? 0,

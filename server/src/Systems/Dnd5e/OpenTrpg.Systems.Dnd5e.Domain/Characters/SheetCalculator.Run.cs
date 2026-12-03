@@ -148,8 +148,7 @@ public static partial class SheetCalculator
                 return m;
             }
 
-            var classLevel = m.ClassIndex is null ? _level : _classes.FirstOrDefault(c => c.Level.ClassIndex == m.ClassIndex)?.Level.Level ?? _level;
-            var parts = ModifierFormula.Parts(formula, m.Label, new ModifierFormula.Context(_proficiencyBonus, classLevel, _level, Mod, walkingSpeed));
+            var parts = ModifierFormulas.Parts(formula, m.Kind, m.Label, Variables(m.ClassIndex) with { WalkingSpeed = walkingSpeed });
             return parts is null ? m with { Formula = null, Value = 0 } : m with { Value = parts.Sum(p => p.Value), Parts = parts };
         }
     }

@@ -134,7 +134,7 @@ public static partial class ResourcesPack
             ["index"] = I("tenacidad"),
             ["name"] = "Tenacidad",
             ["description"] = new JsonArray("Rasgo ficticio."),
-            ["resource"] = new JsonObject { ["key"] = I("tenacidad"), ["name"] = "Tenacidad", ["max"] = "proficiencyBonus" },
+            ["resource"] = new JsonObject { ["key"] = I("tenacidad"), ["name"] = "Tenacidad", ["max"] = "prof" },
         }),
         ["grants"] = new JsonObject
         {

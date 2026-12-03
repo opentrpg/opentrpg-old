@@ -18,11 +18,14 @@ public class ScaledValueTests
     [Theory]
     [InlineData("classLevel", true)]
     [InlineData("classLevel:ranger", true)]
-    [InlineData("characterLevel", true)]
-    [InlineData("proficiencyBonus", true)]
-    [InlineData("ability:str", true)]
+    [InlineData("level", true)]
+    [InlineData("prof", true)]
+    [InlineData("score:str", true)]
     [InlineData("resource:furia-ejemplo", true)]
-    [InlineData("ability:luck", false)]
+    [InlineData("score:luck", false)]
+    [InlineData("characterLevel", false)]
+    [InlineData("proficiencyBonus", false)]
+    [InlineData("ability:str", false)]
     [InlineData("classLevel:", false)]
     [InlineData("rank", false)]
     [InlineData("counter:golpes", false)]
@@ -30,9 +33,9 @@ public class ScaledValueTests
 
     [Theory]
     [InlineData("classLevel:ranger", 12)]
-    [InlineData("characterLevel", 13)]
-    [InlineData("proficiencyBonus", 12)]
-    [InlineData("ability:str", 14)]
+    [InlineData("level", 13)]
+    [InlineData("prof", 12)]
+    [InlineData("score:str", 14)]
     [InlineData("resource:furia-ejemplo", 11)]
     public void A_table_reads_its_variable(string scale, int expected)
     {
@@ -40,7 +43,7 @@ public class ScaledValueTests
 
         Assert.Equal(expected, table.At(Hero, ScaleVariables.ClassLevel)!.Value.Value);
         Assert.Equal((1, 20), ScaleVariables.KeyRange("classLevel:ranger"));
-        Assert.Equal((0, 999), ScaleVariables.KeyRange(scale.StartsWith("ability", StringComparison.Ordinal) ? scale : "proficiencyBonus"));
+        Assert.Equal((0, 999), ScaleVariables.KeyRange(scale.StartsWith("score", StringComparison.Ordinal) ? scale : "prof"));
     }
 
     [Fact]
@@ -62,11 +65,11 @@ public class ScaledValueTests
         var companion = CompanionRule.Parse(new CompanionRule(1, [], null, false, false)
         {
             ChallengeBudgetByLevel = new Dictionary<int, double> { [1] = 0.25, [12] = 1 },
-            ChallengeBudgetScale = "proficiencyBonus",
+            ChallengeBudgetScale = "prof",
         }.ToJson())!;
 
         Assert.Equal(("classLevel:ranger", 2), (rule.Scale, rule.MaxPerItemAt(Hero)));
-        Assert.Equal(("proficiencyBonus", 0.25), (companion.ChallengeBudgetScale, companion.ChallengeBudgetAt(Hero)));
+        Assert.Equal(("prof", 0.25), (companion.ChallengeBudgetScale, companion.ChallengeBudgetAt(Hero)));
     }
 
     [Theory]

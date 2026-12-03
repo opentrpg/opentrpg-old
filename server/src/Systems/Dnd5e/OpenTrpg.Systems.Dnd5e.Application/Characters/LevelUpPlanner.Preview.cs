@@ -62,7 +62,7 @@ public sealed partial class LevelUpPlanner
         var value = modifier.ValueTable is { } table
             ? table.At(SheetVariables.OfSheet(sheet), ScaleVariables.ClassLevel)?.Value ?? 0
             : modifier.Formula is { } formula
-            ? ModifierFormula.Parts(formula, string.Empty, new ModifierFormula.Context(sheet.ProficiencyBonus, sheet.TotalLevel, sheet.TotalLevel, sheet.Modifier, sheet.Speed))?.Sum(p => p.Value) ?? 0
+            ? ModifierFormulas.Parts(formula, modifier.Kind, string.Empty, SheetVariables.OfSheet(sheet) with { WalkingSpeed = sheet.Speed })?.Sum(p => p.Value) ?? 0
             : modifier.Value;
         var additive = modifier.Kind is not (ItemModifierKind.ArmorClassFormula or ItemModifierKind.CriticalRange or ItemModifierKind.AbilityMax
             or ItemModifierKind.Speed or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery

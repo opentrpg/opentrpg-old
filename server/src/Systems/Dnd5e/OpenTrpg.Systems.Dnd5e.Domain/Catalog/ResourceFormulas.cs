@@ -15,9 +15,7 @@ public static class ResourceFormulas
             "level",
             FormulaVocabulary.ClassLevel,
             FormulaVocabulary.HalfClassLevel,
-            FormulaVocabulary.HalfClassLevelUp,
-            ScaleVariables.ProficiencyBonus,
-            ScaleVariables.CharacterLevel)
+            FormulaVocabulary.HalfClassLevelUp)
         .WithKeyed(FormulaScope.Unscoped, ResourcePrefix);
 
     public static FormulaVocabulary DiceOnly => FormulaVocabulary.Empty;
@@ -40,7 +38,7 @@ public static class ResourceFormulas
         var value = formula.Evaluate(variables);
         for (var i = 0; i < formula.Terms.Count; i++)
         {
-            var (source, label) = Label(formula.Terms[i], constantLabel);
+            var (source, label) = TermLabel(formula.Terms[i], constantLabel);
             builder.Add(source, label, int.TryParse(value.Terms[i].Value, out var number) ? number : 0);
         }
     }
@@ -49,10 +47,10 @@ public static class ResourceFormulas
     {
         ArgumentNullException.ThrowIfNull(formula);
         ArgumentNullException.ThrowIfNull(value);
-        return [.. formula.Terms.Select((t, i) => new DicePart(t.Node is FormulaDice ? constantLabel : Label(t, constantLabel).Label, value.Terms[i].Value))];
+        return [.. formula.Terms.Select((t, i) => new DicePart(t.Node is FormulaDice ? constantLabel : TermLabel(t, constantLabel).Label, value.Terms[i].Value))];
     }
 
-    private static (string Source, string Label) Label(FormulaTerm term, string constantLabel) => term.Node switch
+    internal static (string Source, string Label) TermLabel(FormulaTerm term, string constantLabel) => term.Node switch
     {
         FormulaNumber => (BreakdownSources.Feature, constantLabel),
         FormulaName name => NameLabel(name.Name, term.Source),
@@ -63,10 +61,11 @@ public static class ResourceFormulas
 
     private static (string Source, string Label) NameLabel(string name, string text) => name switch
     {
-        FormulaVocabulary.Proficiency or ScaleVariables.ProficiencyBonus => (BreakdownSources.Proficiency, BreakdownLabels.Proficiency),
+        FormulaVocabulary.Proficiency => (BreakdownSources.Proficiency, BreakdownLabels.Proficiency),
         FormulaVocabulary.ClassLevel => (BreakdownSources.Class, BreakdownLabels.ClassLevel),
         FormulaVocabulary.HalfClassLevel => (BreakdownSources.Class, BreakdownLabels.HalfClassLevel),
-        "level" or ScaleVariables.CharacterLevel => (BreakdownSources.Feature, BreakdownLabels.CharacterLevel),
+        ModifierFormulas.WalkingSpeedName => (BreakdownSources.Feature, BreakdownLabels.WalkingSpeed),
+        ScaleVariables.CharacterLevel => (BreakdownSources.Feature, BreakdownLabels.CharacterLevel),
         _ when name.StartsWith("mod:", StringComparison.Ordinal) && Abilities.IsValid(name[4..]) => (BreakdownSources.Ability, BreakdownLabels.Ability(name[4..])),
         _ => (BreakdownSources.Feature, text),
     };

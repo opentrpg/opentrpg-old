@@ -9,29 +9,33 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
 public class SheetRulesTests
 {
-    private static readonly ModifierFormula.Context Context = new(ProficiencyBonus: 3, ClassLevel: 5, CharacterLevel: 7, AbilityModifier: a => a == "wis" ? 2 : 0, WalkingSpeed: 25);
+    private static readonly SheetVariables Context = TestVariables.Level(7, 3, a => a == "wis" ? 2 : 0) with { OwnerLevel = 5, WalkingSpeed = 25 };
 
     [Fact]
     public void Formula_parts_say_where_each_point_comes_from()
     {
-        var parts = ModifierFormula.Parts("characterLevel + 2*mod:wis + 1", "Robusto (level 4)", Context)!;
+        var parts = ModifierFormulas.Parts("level + 2*mod:wis + 1", ItemModifierKind.HitPointsMaxBonus, "Robusto (level 4)", Context)!;
 
         Assert.Equal(
             [("Robusto (level 4): character level", 7), ("Robusto (level 4): 2 × Wisdom", 4), ("Robusto (level 4)", 1)],
             parts.Select(p => (p.Label, p.Value)).ToList());
         Assert.All(parts, p => Assert.Equal(BreakdownSources.Feature, p.Source));
-        Assert.Equal(25, ModifierFormula.Parts("walk", "Aletas", Context)!.Sum(p => p.Value));
+        Assert.Equal(25, ModifierFormulas.Parts("speed:walk", ItemModifierKind.Speed, "Aletas", Context)!.Sum(p => p.Value));
+        Assert.Equal(6, ModifierFormulas.Parts("level/2 + prof", ItemModifierKind.HitPointsMaxBonus, "Aletas", Context)!.Sum(p => p.Value));
     }
 
     [Theory]
-    [InlineData("characterLevel", false, true)]
-    [InlineData("halfCharacterLevel + proficiencyBonus", false, true)]
-    [InlineData("walk", false, false)]
-    [InlineData("walk", true, true)]
-    [InlineData("level + 2", false, false)]
-    [InlineData("", false, false)]
-    public void Formulas_follow_the_grammar(string formula, bool allowWalk, bool valid) =>
-        Assert.Equal(valid, ModifierFormula.Parse(formula, allowWalk) is not null);
+    [InlineData("level", ItemModifierKind.HitPointsMaxBonus, true)]
+    [InlineData("level/2 + prof + classLevel", ItemModifierKind.HitPointsMaxBonus, true)]
+    [InlineData("characterLevel", ItemModifierKind.HitPointsMaxBonus, false)]
+    [InlineData("halfCharacterLevel + proficiencyBonus", ItemModifierKind.HitPointsMaxBonus, false)]
+    [InlineData("speed:walk", ItemModifierKind.HitPointsMaxBonus, false)]
+    [InlineData("speed:walk", ItemModifierKind.Speed, true)]
+    [InlineData("walk", ItemModifierKind.Speed, false)]
+    [InlineData("1d6", ItemModifierKind.DamageBonus, false)]
+    [InlineData("spellDc", ItemModifierKind.HitPointsMaxBonus, false)]
+    public void Formulas_follow_the_grammar(string formula, ItemModifierKind kind, bool valid) =>
+        Assert.Equal(valid, ModifierFormulas.Parse(formula, kind) is not null);
 
     [Fact]
     public void A_long_rest_can_recover_every_hit_die()

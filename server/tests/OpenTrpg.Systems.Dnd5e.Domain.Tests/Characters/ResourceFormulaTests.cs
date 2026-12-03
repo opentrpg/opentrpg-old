@@ -24,11 +24,11 @@ public class ResourceFormulaTests
     [Theory]
     [InlineData("2*classLevel+mod:int", 5, 13)]
     [InlineData("classLevel+mod:wis", 5, 4)]
-    [InlineData("proficiencyBonus", 5, 3)]
+    [InlineData("prof", 5, 3)]
     [InlineData("halfClassLevel", 5, 2)]
     [InlineData("mod:int", 5, 3)]
     [InlineData("3", 5, 3)]
-    [InlineData("proficiencyBonus + 2 + 3*halfClassLevel", 9, 18)]
+    [InlineData("prof + 2 + 3*halfClassLevel", 9, 18)]
     public void Compound_formulas_add_their_terms(string formula, int classLevel, int expected)
     {
         var resource = Parse($$"""{"key":"k","name":"Ward","max":"{{formula}}"}""");

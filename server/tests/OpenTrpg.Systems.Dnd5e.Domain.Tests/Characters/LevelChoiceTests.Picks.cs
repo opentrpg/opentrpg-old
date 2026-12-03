@@ -114,7 +114,7 @@ public partial class LevelChoiceTests
             PrerequisitesJson = """{"minLevel":5,"pactBoon":"pact-of-the-blade","cantrip":null,"abilities":{"STR":13}}""",
             ModifiersJson = """[{"kind":"Nope","value":1},{"kind":"SpeedBonus","value":10}]""",
             GrantsJson = """{"skills":["deception"],"spells":[{"index":"hold-person","minLevel":3},"bane"]}""",
-            ResourceJson = """{"key":"k","name":"K","max":"proficiencyBonus","recharge":"ShortRest"}""",
+            ResourceJson = """{"key":"k","name":"K","max":"prof","recharge":"ShortRest"}""",
         };
 
         Assert.Equal((5, "pact-of-the-blade", (string?)null, 13), (option.Prerequisites.MinLevel, option.Prerequisites.PactBoon, option.Prerequisites.Cantrip, option.Prerequisites.Abilities["str"]));

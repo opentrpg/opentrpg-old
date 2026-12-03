@@ -75,15 +75,15 @@ public partial class ResourceFormulaPackTests(FeatureResourcePackApiFactory fact
         var body = await RejectedAsync(Pack(
         [
             Feature("formula-ejemplo-mal-1", Resource("mal-uno", "Mal", """ "max": "1d6", "dice": "d6", "regain": "Mitad", "spend": { "max": "2d4", "onMiss": "Nunca" } """)),
-            Feature("formula-ejemplo-mal-2", Resource("mal-dos", "Mal", """ "max": { "byLevel": { "0": 1 }, "scale": "ability:str" }, "diceByLevel": { "1000": "1d4" }, "scale": "rank" """)),
-            Feature("formula-ejemplo-mal-3", null, JsonNode.Parse("""[{ "kind": "AbilityBonus", "target": "str", "value": { "byLevel": { "3": 1 } } }, { "kind": "CriticalRange", "value": { "byLevel": { "3": 1 } } }, { "kind": "SpellSaveAutoFail", "value": 6 }]""")!.AsArray()),
+            Feature("formula-ejemplo-mal-2", Resource("mal-dos", "Mal", """ "max": { "byLevel": { "0": 1 }, "scale": "proficiencyBonus" }, "diceByLevel": { "1000": "1d4" }, "scale": "rank", "spend": { "max": "proficiencyBonus" } """)),
+            Feature("formula-ejemplo-mal-3", null, JsonNode.Parse("""[{ "kind": "AbilityBonus", "target": "str", "value": { "byLevel": { "3": 1 } } }, { "kind": "CriticalRange", "value": { "byLevel": { "3": 1 } } }, { "kind": "SpellSaveAutoFail", "value": 6 }, { "kind": "HitPointsMaxBonus", "value": "characterLevel" }]""")!.AsArray()),
         ]));
 
         foreach (var path in new[]
         {
             "features[0].resource.max", "features[0].resource.dice", "features[0].resource.regain", "features[0].resource.spend.max",
-            "features[0].resource.spend.onMiss", "features[1].resource.diceByLevel.1000", "features[1].resource.scale",
-            "features[2].modifiers[0].value", "features[2].modifiers[1]", "features[2].modifiers[2]",
+            "features[0].resource.spend.onMiss", "features[1].resource.diceByLevel.1000", "features[1].resource.scale", "features[1].resource.max.scale", "features[1].resource.spend.max",
+            "features[2].modifiers[0].value", "features[2].modifiers[1]", "features[2].modifiers[2]", "features[2].modifiers[3].value",
         })
         {
             Assert.Contains(path, body);

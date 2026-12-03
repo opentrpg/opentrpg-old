@@ -142,16 +142,18 @@ internal sealed partial class ContentPackValidator
                     return false;
                 }
 
-                if (string.IsNullOrEmpty(trimmed) || trimmed.Length > ShortTextMaxLength
-                    || ModifierFormula.Parse(trimmed, allowWalk: kind == ItemModifierKind.Speed) is null)
+                if (FormulaText(path, trimmed ?? string.Empty, ModifierFormulas.For(kind)) is not { } parsed)
                 {
-                    AddError(path, kind == ItemModifierKind.Speed
-                        ? Strings.PackFormulaInvalidSpeed
-                        : Strings.PackFormulaInvalidTerms);
                     return false;
                 }
 
-                formula = trimmed;
+                if (ResourceFormulas.HasDice(parsed))
+                {
+                    AddError(path, Strings.PackFormulaNoDice);
+                    return false;
+                }
+
+                formula = parsed.Text;
                 return true;
             default:
                 AddError(path, Strings.PackIntegerOrFormula);

@@ -107,7 +107,7 @@ String rechargeLabel(
 
 String resourceMaxLabel(Dnd5eLocalizations l, String max) {
   final formula = max.trim();
-  if (formula == 'proficiencyBonus') return l.catalogFormatMaxProficiency;
+  if (formula == 'prof') return l.catalogFormatMaxProficiency;
   if (formula.startsWith('mod:')) {
     return l.catalogFormatMaxAbilityMod(abilityLabel(l, formula.substring(4)));
   }

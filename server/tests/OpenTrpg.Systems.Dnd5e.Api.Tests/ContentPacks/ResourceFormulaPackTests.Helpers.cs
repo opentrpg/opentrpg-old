@@ -23,7 +23,7 @@ public partial class ResourceFormulaPackTests
 
     private static JsonObject Pack() => Pack(
         [
-            Feature("formula-ejemplo-f-reserva", Resource(Pool, "Reserva", """ "max": "5*classLevel", "recharge": "ShortRest", "regain": "Half", "spend": { "max": "5*proficiencyBonus", "onMiss": "Keep" } """)),
+            Feature("formula-ejemplo-f-reserva", Resource(Pool, "Reserva", """ "max": "5*classLevel", "recharge": "ShortRest", "regain": "Half", "spend": { "max": "5*prof", "onMiss": "Keep" } """)),
             Feature("formula-ejemplo-f-golpe", Resource(Strike, "Golpe", """ "max": 1, "recharge": "Initiative", "dice": "2d6" """)),
             Feature("formula-ejemplo-f-dado", Resource(Die, "Dado", """ "max": 3, "recharge": "ShortRest", "regain": "1", "dice": "1d6", "diceByLevel": { "5": "1d8+mod:str" }, "scale": "classLevel:fighter" """)),
             Feature("formula-ejemplo-f-reglas", null, JsonNode.Parse("""

@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../../catalog/data/models.dart' show SpellDetail;
+import '../../../i18n/glossary.dart' show spellMeasureLabel;
+import '../../../ui/measure_format.dart' show convertMeasures;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/character_format.dart';
 import '../../domain/spell_combat.dart';
@@ -106,3 +108,11 @@ mixin SpellRowData on ConsumerState<SpellRow> {
       spellDetail.level > 0 &&
       (spellDetail.ritual || spellDetail.ritualForClasses.contains(widget.spell.classIndex));
 }
+
+List<String> spellRowMeasures(SpellDetail d) => [
+  if (d.range case final range?) convertMeasures(spellMeasureLabel(range)),
+  if (d.duration case final duration?) spellMeasureLabel(duration),
+];
+
+bool spellDurationNamesConcentration(SpellDetail d) =>
+    d.duration?.trim().toLowerCase().startsWith('concentration') ?? false;

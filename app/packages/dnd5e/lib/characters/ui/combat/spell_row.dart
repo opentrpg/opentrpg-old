@@ -65,9 +65,9 @@ class _SpellRowState extends ConsumerState<SpellRow>
     final trigger = d.trigger ?? widget.spell.trigger;
     final about = [
       if (!widget.castable && missing.isEmpty) l.spellsNotPrepared,
-      ?d.range,
-      ?d.duration,
-      if (d.concentration || widget.spell.concentration) l.spellsConcentration,
+      ...spellRowMeasures(d),
+      if ((d.concentration || widget.spell.concentration) && !spellDurationNamesConcentration(d))
+        l.spellsConcentration,
       if (d.ritual || widget.spell.ritual || d.ritualForClasses.contains(widget.spell.classIndex))
         l.spellsRitual,
     ].where((e) => e.isNotEmpty).join(' · ');

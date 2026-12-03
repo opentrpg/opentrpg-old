@@ -42,20 +42,8 @@ extension NullableLet<T> on T? {
   }
 }
 
-String jsonName(Object? value) {
-  if (value is Map) return jsonStr(value['name'] ?? value['index']);
-  return jsonStr(value);
-}
-
 String titleFromIndex(String index) =>
     index.isEmpty ? index : '${index[0].toUpperCase()}${index.substring(1)}';
-
-List<String> jsonNameList(Object? value) => value is List
-    ? [
-        for (final e in value)
-          if (e != null) jsonName(e),
-      ]
-    : const [];
 
 bool? jsonBoolOrNull(Object? value) => value == null ? null : jsonBool(value);
 

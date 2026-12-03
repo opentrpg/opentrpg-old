@@ -130,7 +130,7 @@ class RaceDetail extends RaceSummary {
       abilityBonuses: jsonObjects(json['abilityBonuses'], AbilityBonus.fromJson),
       source: summary.source,
       traits: jsonObjects(json['traits'], Trait.fromJson),
-      languages: jsonNameList(json['languages']),
+      languages: jsonStrList(json['languages']),
       age: jsonStrOrNull(json['age']),
       alignment: jsonStrOrNull(json['alignment']),
       sizeDescription: jsonStrOrNull(json['sizeDescription']),

@@ -23,7 +23,7 @@ class RaceSummary {
     speed: jsonInt(json['speed']),
     size: jsonStrOrNull(json['size']),
     abilityBonuses: jsonObjects(json['abilityBonuses'], AbilityBonus.fromJson),
-    subraceIndexes: jsonNameList(json['subraceIndexes']),
+    subraceIndexes: jsonStrList(json['subraceIndexes']),
     source: jsonStrOrNull(json['source']),
   );
 
@@ -119,7 +119,7 @@ class Subrace {
     traits: jsonObjects(json['traits'], Trait.fromJson),
     choices: OriginChoiceSpec.fromJson(json['choices']),
     resistances: jsonStrList(json['resistances']),
-    languages: jsonNameList(json['languages']),
+    languages: jsonStrList(json['languages']),
     heightWeight: HeightWeightTable.fromJson(json['heightWeight']),
   );
 

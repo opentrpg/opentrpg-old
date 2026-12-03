@@ -80,7 +80,7 @@ class ItemDetail extends ItemSummary {
         ? null
         : ItemDamage(
             dice: dice,
-            type: jsonStrOrNull(jsonName(damageJson?['type'])),
+            type: jsonStrOrNull(damageJson?['type']),
             versatileDice: jsonStrOrNull(damageJson?['versatile']),
           );
 
@@ -115,7 +115,7 @@ class ItemDetail extends ItemSummary {
       armor: armor,
       rangeNormal: jsonInt(rangeJson?['normal']),
       rangeLong: jsonInt(rangeJson?['long']),
-      properties: jsonNameList(system['properties']),
+      properties: jsonStrList(system['properties']),
       description: jsonStrList(json['description']),
       effects: jsonStrList(system['effects']),
       modifiers: ItemModifier.listFromJson(system['modifiers']),

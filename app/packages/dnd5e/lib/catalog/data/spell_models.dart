@@ -24,7 +24,7 @@ class SpellSummary {
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
     level: jsonInt(json['level']) ?? 0,
-    school: jsonStrOrNull(jsonName(json['school'])),
+    school: jsonStrOrNull(json['school']),
     castingTime: jsonStrOrNull(json['castingTime']),
     concentration: jsonBool(json['concentration']),
     ritual: jsonBool(json['ritual']),
@@ -79,16 +79,14 @@ class SpellExpansion {
   String label(Dnd5eLocalizations l) => l.catalogFormatExpandedList(subclassName);
 }
 
-List<String> spellClassNames(Map<String, dynamic> json) {
-  final named = jsonNameList(json['classes']);
-  if (named.isNotEmpty) return named;
-  return [for (final index in jsonStrList(json['classIndexes'])) titleFromIndex(index)];
-}
+List<String> spellClassNames(Map<String, dynamic> json) => [
+  for (final index in jsonStrList(json['classIndexes'])) titleFromIndex(index),
+];
 
 String? damageText(Object? value) {
   if (value is Map) {
     final dice = jsonStr(value['dice']);
-    final type = jsonName(value['type']);
+    final type = jsonStr(value['type']);
     final text = [dice, type].where((e) => e.isNotEmpty).join(' ');
     return text.isEmpty ? null : text;
   }

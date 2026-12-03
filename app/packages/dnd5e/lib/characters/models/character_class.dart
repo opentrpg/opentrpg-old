@@ -96,8 +96,8 @@ class CharacterSpell {
     classIndex: jsonStr(json['classIndex']),
     isPrepared: jsonBool(json['isPrepared']),
     alwaysPrepared: jsonBool(json['alwaysPrepared']),
-    name: jsonStrOrNull(json['spellName'] ?? json['name']),
-    level: jsonInt(json['spellLevel'] ?? json['level']),
+    name: jsonStrOrNull(json['spellName']),
+    level: jsonInt(json['spellLevel']),
     catalogMissing: jsonBool(json['catalogMissing']),
     category: jsonStrOrNull(json['category']),
   );

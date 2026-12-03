@@ -90,16 +90,13 @@ void main() {
           'damage': {'dice': '1d4', 'type': 'piercing'},
           'armor': {'base': 16, 'addDex': false},
           'range': {'normal': 20, 'long': 60},
-          'properties': [
-            {'index': 'light', 'name': 'Light'},
-            'Finesse',
-          ],
+          'properties': ['light', 'finesse'],
         },
       });
       expect(item.damage?.type, 'piercing');
       expect(item.armor?.baseAc, 16);
       expect(item.rangeLong, 60);
-      expect(item.properties, ['Light', 'Finesse']);
+      expect(item.properties, ['light', 'finesse']);
     });
     test('Page knows whether more elements remain', () {
       final page = Page<int>.fromJson({

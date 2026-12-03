@@ -41,11 +41,16 @@ void main() {
               {
                 'spellIndex': 'magic-missile',
                 'classIndex': 'brio-ejemplo-chispa',
-                'name': 'Magic Missile',
-                'level': 1,
+                'spellName': 'Magic Missile',
+                'spellLevel': 1,
                 'alwaysPrepared': true,
               },
-              {'spellIndex': 'fire-bolt', 'classIndex': 'wizard', 'name': 'Fire Bolt', 'level': 0},
+              {
+                'spellIndex': 'fire-bolt',
+                'classIndex': 'wizard',
+                'spellName': 'Fire Bolt',
+                'spellLevel': 0,
+              },
             ],
             resources: [
               {

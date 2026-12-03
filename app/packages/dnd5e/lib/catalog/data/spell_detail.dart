@@ -60,11 +60,11 @@ class SpellDetail extends SpellSummary {
       higherLevel: jsonStrList(json['higherLevel']),
       attackType: jsonStrOrNull(json['attackType']),
       damage: damageText(json['damage']),
-      damageType: json['damage'] is Map ? jsonStrOrNull(jsonName(json['damage']['type'])) : null,
+      damageType: json['damage'] is Map ? jsonStrOrNull(json['damage']['type']) : null,
       damageAtSlotLevel: damageLevelMap(jsonMap(json['damage'])?['atSlotLevel']),
       damageAtCharacterLevel: damageLevelMap(jsonMap(json['damage'])?['atCharacterLevel']),
       healAtSlotLevel: damageLevelMap(json['healAtSlotLevel']),
-      dcAbility: jsonStrOrNull(jsonName(json['dcAbility'])),
+      dcAbility: jsonStrOrNull(json['dcAbility']),
       ritualForClasses: jsonStrList(json['ritualForClasses']),
     );
   }

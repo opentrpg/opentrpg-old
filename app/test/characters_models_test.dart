@@ -129,10 +129,7 @@ void main() {
               'category': 'Weapon',
               'cost': 1500,
               'system': {
-                'damage': {
-                  'dice': '1d8',
-                  'type': {'name': 'Slashing'},
-                },
+                'damage': {'dice': '1d8', 'type': 'Slashing'},
               },
             },
           },

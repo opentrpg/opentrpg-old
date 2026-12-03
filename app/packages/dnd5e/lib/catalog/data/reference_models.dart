@@ -136,7 +136,7 @@ class Skill {
   factory Skill.fromJson(Map<String, dynamic> json) => Skill(
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
-    ability: jsonStrOrNull(jsonName(json['abilityIndex'] ?? json['ability'])),
+    ability: jsonStrOrNull(json['abilityIndex']),
     description: jsonStrList(json['description']),
   );
 

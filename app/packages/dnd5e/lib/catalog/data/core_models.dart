@@ -18,7 +18,7 @@ class AbilityBonus {
   const AbilityBonus({required this.ability, required this.bonus});
 
   factory AbilityBonus.fromJson(Map<String, dynamic> json) =>
-      AbilityBonus(ability: jsonName(json['ability']), bonus: jsonInt(json['bonus']) ?? 0);
+      AbilityBonus(ability: jsonStr(json['ability']), bonus: jsonInt(json['bonus']) ?? 0);
 
   final String ability;
   final int bonus;

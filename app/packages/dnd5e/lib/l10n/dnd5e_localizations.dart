@@ -62,8 +62,7 @@ import 'dnd5e_localizations_es.dart';
 /// be consistent with the languages listed in the Dnd5eLocalizations.supportedLocales
 /// property.
 abstract class Dnd5eLocalizations {
-  Dnd5eLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  Dnd5eLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class Dnd5eLocalizations {
     return Localizations.of<Dnd5eLocalizations>(context, Dnd5eLocalizations);
   }
 
-  static const LocalizationsDelegate<Dnd5eLocalizations> delegate =
-      _Dnd5eLocalizationsDelegate();
+  static const LocalizationsDelegate<Dnd5eLocalizations> delegate = _Dnd5eLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -93,10 +91,7 @@ abstract class Dnd5eLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('es'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('es')];
 
   /// No description provided for @combatItemsTitle.
   ///
@@ -1626,12 +1621,7 @@ abstract class Dnd5eLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{type} · CR {rating} · AC {armorClass} · {hitPoints} HP'**
-  String addCreatureSubtitle(
-    String type,
-    String rating,
-    int armorClass,
-    int hitPoints,
-  );
+  String addCreatureSubtitle(String type, String rating, int armorClass, int hitPoints);
 
   /// No description provided for @addCreatureCount.
   ///
@@ -3306,22 +3296,1422 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'{name} attuned; you dropped {dropped}.'**
   String attunementReplaced(String name, String dropped);
+
+  /// No description provided for @levelUpChoicesReplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces {replaced}'**
+  String levelUpChoicesReplaces(String replaced);
+
+  /// No description provided for @levelUpChoicesNamesReplacing.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} (replaces {replaced})'**
+  String levelUpChoicesNamesReplacing(String names, String replaced);
+
+  /// No description provided for @levelUpChoicesRaceBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Race and background'**
+  String get levelUpChoicesRaceBackground;
+
+  /// No description provided for @levelUpChoicesClassLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{className} · level {level}'**
+  String levelUpChoicesClassLevel(String className, int level);
+
+  /// No description provided for @levelUpChoicesLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String levelUpChoicesLevel(int level);
+
+  /// No description provided for @levelUpChoicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices'**
+  String get levelUpChoicesTitle;
+
+  /// No description provided for @levelUpChoicesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not made any choices when levelling up yet.'**
+  String get levelUpChoicesEmpty;
+
+  /// No description provided for @levelUpViewMore.
+  ///
+  /// In en, this message translates to:
+  /// **'View more'**
+  String get levelUpViewMore;
+
+  /// No description provided for @levelUpViewLess.
+  ///
+  /// In en, this message translates to:
+  /// **'View less'**
+  String get levelUpViewLess;
+
+  /// No description provided for @levelUpCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost: {cost}'**
+  String levelUpCost(String cost);
+
+  /// No description provided for @levelUpPrerequisite.
+  ///
+  /// In en, this message translates to:
+  /// **'Requirement: {text}'**
+  String levelUpPrerequisite(String text);
+
+  /// No description provided for @levelUpRequirementsUnmet.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not meet the requirements.'**
+  String get levelUpRequirementsUnmet;
+
+  /// No description provided for @levelUpStepClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get levelUpStepClass;
+
+  /// No description provided for @levelUpStepHitPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit points'**
+  String get levelUpStepHitPoints;
+
+  /// No description provided for @levelUpStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get levelUpStepReview;
+
+  /// No description provided for @levelUpStepChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice'**
+  String get levelUpStepChoice;
+
+  /// No description provided for @levelUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get levelUpTitle;
+
+  /// No description provided for @levelUpTitleNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up · {name}'**
+  String levelUpTitleNamed(String name);
+
+  /// No description provided for @levelUpStepCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total} · {title}'**
+  String levelUpStepCounter(int step, int total, String title);
+
+  /// No description provided for @levelUpBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get levelUpBack;
+
+  /// No description provided for @levelUpConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get levelUpConfirm;
+
+  /// No description provided for @levelUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get levelUpNext;
+
+  /// No description provided for @levelUpHpConPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Con {value}'**
+  String levelUpHpConPlus(int value);
+
+  /// No description provided for @levelUpHpConMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'− Con {value}'**
+  String levelUpHpConMinus(int value);
+
+  /// No description provided for @levelUpHpTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{con} = +{total} HP'**
+  String levelUpHpTotal(String con, int total);
+
+  /// No description provided for @levelUpHpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit points'**
+  String get levelUpHpTitle;
+
+  /// No description provided for @levelUpHpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll 1d{die} and write the result'**
+  String levelUpHpSubtitle(int die);
+
+  /// No description provided for @levelUpHpRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 1 and {die}'**
+  String levelUpHpRange(int die);
+
+  /// No description provided for @levelUpHpRollLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit points'**
+  String get levelUpHpRollLabel;
+
+  /// No description provided for @levelUpHpRollLabelLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit points (level {level})'**
+  String levelUpHpRollLabelLevel(int level);
+
+  /// No description provided for @levelUpHpUseFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the fixed value ({value})'**
+  String levelUpHpUseFixed(int value);
+
+  /// No description provided for @levelUpHpFixedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The Player’s Handbook allows taking the fixed value (half the die + 1) instead of rolling.'**
+  String get levelUpHpFixedHint;
+
+  /// No description provided for @levelUpHpMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum 1 hit point per level.'**
+  String get levelUpHpMinimum;
+
+  /// No description provided for @levelUpRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get levelUpRetry;
+
+  /// No description provided for @levelUpClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You level up to level {level}'**
+  String levelUpClassTitle(int level);
+
+  /// No description provided for @levelUpClassPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the class you gain the level in.'**
+  String get levelUpClassPick;
+
+  /// No description provided for @levelUpClassGain.
+  ///
+  /// In en, this message translates to:
+  /// **'You gain a level of {name}.'**
+  String levelUpClassGain(String name);
+
+  /// No description provided for @levelUpClassAuxiliary.
+  ///
+  /// In en, this message translates to:
+  /// **'Auxiliary level'**
+  String get levelUpClassAuxiliary;
+
+  /// No description provided for @levelUpClassAuxiliaryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A single level taken only once that counts towards your character level.'**
+  String get levelUpClassAuxiliaryNote;
+
+  /// No description provided for @levelUpClassFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features you gain'**
+  String get levelUpClassFeatures;
+
+  /// No description provided for @levelUpClassNoFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'You gain no automatic features at this level.'**
+  String get levelUpClassNoFeatures;
+
+  /// No description provided for @levelUpFeatureLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String levelUpFeatureLevel(int level);
+
+  /// No description provided for @levelUpFeatureSubclassLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclass · level {level}'**
+  String levelUpFeatureSubclassLevel(int level);
+
+  /// No description provided for @levelUpFeatureNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description.'**
+  String get levelUpFeatureNoDescription;
+
+  /// No description provided for @levelUpClassNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New class · level 1'**
+  String get levelUpClassNew;
+
+  /// No description provided for @levelUpClassLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {from} → {to}'**
+  String levelUpClassLevels(int from, int to);
+
+  /// No description provided for @levelUpClassPrerequisites.
+  ///
+  /// In en, this message translates to:
+  /// **'Requirements: {text}'**
+  String levelUpClassPrerequisites(String text);
+
+  /// No description provided for @levelUpChoiceReplaceOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'You can replace a previous choice (optional).'**
+  String get levelUpChoiceReplaceOptional;
+
+  /// No description provided for @levelUpChoiceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {needed}'**
+  String levelUpChoiceCount(int count, int needed);
+
+  /// No description provided for @levelUpChoiceLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language {number}'**
+  String levelUpChoiceLanguage(int number);
+
+  /// No description provided for @levelUpChoiceTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool {number}'**
+  String levelUpChoiceTool(int number);
+
+  /// No description provided for @levelUpChoiceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice {number}'**
+  String levelUpChoiceOther(int number);
+
+  /// No description provided for @levelUpChoiceReplaceKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace a known one'**
+  String get levelUpChoiceReplaceKnown;
+
+  /// No description provided for @levelUpChoiceReplaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: swap a previous choice for a new one (you pick one more).'**
+  String get levelUpChoiceReplaceHint;
+
+  /// No description provided for @levelUpChoiceNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing new to choose at this level.'**
+  String get levelUpChoiceNothingNew;
+
+  /// No description provided for @levelUpChoiceNoOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no options available.'**
+  String get levelUpChoiceNoOptions;
+
+  /// No description provided for @levelUpChoiceSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get levelUpChoiceSearch;
+
+  /// No description provided for @levelUpChoiceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get levelUpChoiceAll;
+
+  /// No description provided for @levelUpChoiceNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No option matches.'**
+  String get levelUpChoiceNoMatch;
+
+  /// No description provided for @levelUpImprovementTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvement'**
+  String get levelUpImprovementTab;
+
+  /// No description provided for @levelUpFeatTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Feat'**
+  String get levelUpFeatTab;
+
+  /// No description provided for @levelUpFeatOrOptionTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Feat or option'**
+  String get levelUpFeatOrOptionTab;
+
+  /// No description provided for @levelUpAsiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 to one ability or +1 to two (maximum {max}).'**
+  String levelUpAsiHint(int max);
+
+  /// No description provided for @levelUpAsiTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Points spent: {total} of {points}'**
+  String levelUpAsiTotal(int total, int points);
+
+  /// No description provided for @levelUpAsiCap.
+  ///
+  /// In en, this message translates to:
+  /// **'max. {max}'**
+  String levelUpAsiCap(int max);
+
+  /// No description provided for @levelUpAsiRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a point'**
+  String get levelUpAsiRemove;
+
+  /// No description provided for @levelUpAsiAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a point'**
+  String get levelUpAsiAdd;
+
+  /// No description provided for @levelUpFeatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no feats available in this campaign.'**
+  String get levelUpFeatNone;
+
+  /// No description provided for @levelUpFeatGroupFeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Feats'**
+  String get levelUpFeatGroupFeats;
+
+  /// No description provided for @levelUpFeatGroupClassOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Class options'**
+  String get levelUpFeatGroupClassOptions;
+
+  /// No description provided for @levelUpFeatGroupClassOptionsNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Class options · {name}'**
+  String levelUpFeatGroupClassOptionsNamed(String name);
+
+  /// No description provided for @levelUpFeatRaises.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} raises +{amount} to:'**
+  String levelUpFeatRaises(String name, int amount);
+
+  /// No description provided for @levelUpFeatLosesSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'With {name} you lose proficiency in {count, plural, =1{1 saving throw} other{{count} saving throws}}:'**
+  String levelUpFeatLosesSaves(String name, int count);
+
+  /// No description provided for @levelUpReviewReplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'replaces {replaced}'**
+  String levelUpReviewReplaces(String replaced);
+
+  /// No description provided for @levelUpReviewUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen'**
+  String get levelUpReviewUnset;
+
+  /// No description provided for @levelUpReviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your choices before levelling up to level {level}.'**
+  String levelUpReviewSubtitle(int level);
+
+  /// No description provided for @levelUpReviewNothingOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing (optional)'**
+  String get levelUpReviewNothingOptional;
+
+  /// No description provided for @levelUpReviewPrepareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On confirming, \"Prepare spells\" opens so you can review the spells prepared with your new level.'**
+  String get levelUpReviewPrepareNote;
+
+  /// No description provided for @levelUpReviewNewFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'New features'**
+  String get levelUpReviewNewFeatures;
+
+  /// No description provided for @levelUpReviewEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get levelUpReviewEdit;
+
+  /// No description provided for @wizardStepName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get wizardStepName;
+
+  /// No description provided for @wizardStepRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race'**
+  String get wizardStepRace;
+
+  /// No description provided for @wizardStepClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get wizardStepClass;
+
+  /// No description provided for @wizardStepAbilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Abilities'**
+  String get wizardStepAbilities;
+
+  /// No description provided for @wizardStepBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background and proficiencies'**
+  String get wizardStepBackground;
+
+  /// No description provided for @wizardStepPersonality.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality'**
+  String get wizardStepPersonality;
+
+  /// No description provided for @wizardStepOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Race and background choices'**
+  String get wizardStepOrigin;
+
+  /// No description provided for @wizardStepStarterFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter feat'**
+  String get wizardStepStarterFeat;
+
+  /// No description provided for @wizardStepEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get wizardStepEquipment;
+
+  /// No description provided for @wizardStepSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get wizardStepSpells;
+
+  /// No description provided for @wizardStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get wizardStepReview;
+
+  /// No description provided for @wizardStepError.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}: {error}'**
+  String wizardStepError(String step, String error);
+
+  /// No description provided for @wizardStepNotApplicable.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}: not applicable'**
+  String wizardStepNotApplicable(String step);
+
+  /// No description provided for @wizardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New character'**
+  String get wizardTitle;
+
+  /// No description provided for @wizardDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the character?'**
+  String get wizardDiscardTitle;
+
+  /// No description provided for @wizardDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The data you entered will be lost.'**
+  String get wizardDiscardBody;
+
+  /// No description provided for @wizardDiscardKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get wizardDiscardKeep;
+
+  /// No description provided for @wizardDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get wizardDiscardConfirm;
+
+  /// No description provided for @wizardStepCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total} · {title}'**
+  String wizardStepCounter(int step, int total, String title);
+
+  /// No description provided for @wizardBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get wizardBack;
+
+  /// No description provided for @wizardCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create character'**
+  String get wizardCreate;
+
+  /// No description provided for @wizardNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get wizardNext;
+
+  /// No description provided for @wizardAbilitiesPointsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Points left: {left} / {budget}'**
+  String wizardAbilitiesPointsLeft(int left, int budget);
+
+  /// No description provided for @wizardAbilitiesAssignArray.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign {values}, using each value only once.'**
+  String wizardAbilitiesAssignArray(String values);
+
+  /// No description provided for @wizardAbilitiesRollHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll 4d6 six times, drop the lowest die of each roll and write the totals, or use the virtual dice.'**
+  String get wizardAbilitiesRollHelp;
+
+  /// No description provided for @wizardAbilitiesSorted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted values: {values}. Assign each one only once.'**
+  String wizardAbilitiesSorted(String values);
+
+  /// No description provided for @wizardAbilitiesRacialApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Racial bonuses applied: {bonuses}'**
+  String wizardAbilitiesRacialApplied(String bonuses);
+
+  /// No description provided for @wizardAbilitiesSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract'**
+  String get wizardAbilitiesSubtract;
+
+  /// No description provided for @wizardAbilitiesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get wizardAbilitiesAdd;
+
+  /// No description provided for @wizardAbilitiesRaceBonus.
+  ///
+  /// In en, this message translates to:
+  /// **' · race {bonus}'**
+  String wizardAbilitiesRaceBonus(String bonus);
+
+  /// No description provided for @wizardAbilitiesRollLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability: roll {number}'**
+  String wizardAbilitiesRollLabel(int number);
+
+  /// No description provided for @wizardAbilitiesRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {number}'**
+  String wizardAbilitiesRoll(int number);
+
+  /// No description provided for @wizardAbilitiesRollRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max}'**
+  String wizardAbilitiesRollRange(int min, int max);
+
+  /// No description provided for @wizardAbilitiesRollAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll all six'**
+  String get wizardAbilitiesRollAll;
+
+  /// No description provided for @wizardRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get wizardRetry;
+
+  /// No description provided for @wizardNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Character name'**
+  String get wizardNameLabel;
+
+  /// No description provided for @wizardAlignmentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment (optional)'**
+  String get wizardAlignmentLabel;
+
+  /// No description provided for @wizardAlignmentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undefined'**
+  String get wizardAlignmentNone;
+
+  /// No description provided for @wizardOwnerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get wizardOwnerLabel;
+
+  /// No description provided for @wizardOwnerNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'NPC (no player)'**
+  String get wizardOwnerNpc;
+
+  /// No description provided for @wizardRaceSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed {feet} ft'**
+  String wizardRaceSpeed(int feet);
+
+  /// No description provided for @wizardSubrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Subrace'**
+  String get wizardSubrace;
+
+  /// No description provided for @wizardRacialBonuses.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply racial bonuses'**
+  String get wizardRacialBonuses;
+
+  /// No description provided for @wizardRacialBonusesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They are added to the base scores.'**
+  String get wizardRacialBonusesHint;
+
+  /// No description provided for @wizardClassStartLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting level: 1'**
+  String get wizardClassStartLevel;
+
+  /// No description provided for @wizardClassHitDie.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit die d{die}'**
+  String wizardClassHitDie(int die);
+
+  /// No description provided for @wizardClassCasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Casts spells'**
+  String get wizardClassCasts;
+
+  /// No description provided for @wizardClassCastsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Casts spells ({ability})'**
+  String wizardClassCastsWith(String ability);
+
+  /// No description provided for @wizardClassNoCast.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not cast spells'**
+  String get wizardClassNoCast;
+
+  /// No description provided for @wizardClassSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throws: {saves}'**
+  String wizardClassSaves(String saves);
+
+  /// No description provided for @wizardClassSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills to choose: {count}'**
+  String wizardClassSkills(int count);
+
+  /// No description provided for @wizardSubclass.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclass'**
+  String get wizardSubclass;
+
+  /// No description provided for @wizardOriginNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to choose.'**
+  String get wizardOriginNothing;
+
+  /// No description provided for @wizardStarterFeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter feat'**
+  String get wizardStarterFeatTitle;
+
+  /// No description provided for @wizardStarterFeatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The campaign allows starting with a starter feat. It is optional: you can continue without choosing one.'**
+  String get wizardStarterFeatSubtitle;
+
+  /// No description provided for @wizardStarterFeatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no starter feats available for this character.'**
+  String get wizardStarterFeatNone;
+
+  /// No description provided for @wizardSpellsPickCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose cantrips'**
+  String get wizardSpellsPickCantrips;
+
+  /// No description provided for @wizardSpellsPickBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose spellbook spells'**
+  String get wizardSpellsPickBook;
+
+  /// No description provided for @wizardSpellsPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose spells'**
+  String get wizardSpellsPick;
+
+  /// No description provided for @wizardSpellsCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} {count}/{max}'**
+  String wizardSpellsCounter(String title, int count, int max);
+
+  /// No description provided for @wizardSpellsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'View detail'**
+  String get wizardSpellsDetail;
+
+  /// No description provided for @wizardSpellsCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrips'**
+  String get wizardSpellsCantrips;
+
+  /// No description provided for @wizardSpellsBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Spellbook'**
+  String get wizardSpellsBook;
+
+  /// No description provided for @wizardSpellsSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get wizardSpellsSpells;
+
+  /// No description provided for @wizardSpellsBookHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You copy these spells into your book; you prepare only some of them.'**
+  String get wizardSpellsBookHint;
+
+  /// No description provided for @wizardSpellsPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared {count}/{max}'**
+  String wizardSpellsPrepared(int count, int max);
+
+  /// No description provided for @wizardSpellsPreparedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wizard level + Intelligence modifier (minimum 1).'**
+  String get wizardSpellsPreparedHint;
+
+  /// No description provided for @wizardSpellsPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the spellbook spells first.'**
+  String get wizardSpellsPickFirst;
+
+  /// No description provided for @wizardPersonalityWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write two personality traits, an ideal, a bond and a flaw.'**
+  String get wizardPersonalityWrite;
+
+  /// No description provided for @wizardPersonalityRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll or choose from the tables of {name}, or write your own text.'**
+  String wizardPersonalityRoll(String name);
+
+  /// No description provided for @wizardPersonalityDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Background detail'**
+  String get wizardPersonalityDetail;
+
+  /// No description provided for @wizardPersonalityRollDie.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll d{sides}'**
+  String wizardPersonalityRollDie(int sides);
+
+  /// No description provided for @wizardPersonalityTrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Trait {number}'**
+  String wizardPersonalityTrait(int number);
+
+  /// No description provided for @wizardBackgroundLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get wizardBackgroundLabel;
+
+  /// No description provided for @wizardBackgroundNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No background'**
+  String get wizardBackgroundNone;
+
+  /// No description provided for @wizardBackgroundSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Background skills: {skills}'**
+  String wizardBackgroundSkills(String skills);
+
+  /// No description provided for @wizardBackgroundEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment: {text}'**
+  String wizardBackgroundEquipment(String text);
+
+  /// No description provided for @wizardClassSkillsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class skills'**
+  String get wizardClassSkillsTitle;
+
+  /// No description provided for @wizardClassSkillsCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Class skills {count}/{max}'**
+  String wizardClassSkillsCounter(int count, int max);
+
+  /// No description provided for @wizardClassSkillsDeltaMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your starter feat takes {count} away from the class skills'**
+  String wizardClassSkillsDeltaMinus(int count);
+
+  /// No description provided for @wizardClassSkillsDeltaPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your starter feat adds {count} to the class skills'**
+  String wizardClassSkillsDeltaPlus(int count);
+
+  /// No description provided for @wizardSkillFromBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'From the background'**
+  String get wizardSkillFromBackground;
+
+  /// No description provided for @wizardSkillAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability: {ability}'**
+  String wizardSkillAbility(String ability);
+
+  /// No description provided for @wizardLanguagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get wizardLanguagesTitle;
+
+  /// No description provided for @wizardLanguagesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your race and background give you no additional languages'**
+  String get wizardLanguagesNone;
+
+  /// No description provided for @wizardLanguagesCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages to choose {count}/{max}'**
+  String wizardLanguagesCounter(int count, int max);
+
+  /// No description provided for @wizardLanguagesRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You have 1 language left to choose} other{You have {count} languages left to choose}}'**
+  String wizardLanguagesRemaining(int count);
+
+  /// No description provided for @wizardLanguagesStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get wizardLanguagesStandard;
+
+  /// No description provided for @wizardLanguagesExotic.
+  ///
+  /// In en, this message translates to:
+  /// **'Exotic'**
+  String get wizardLanguagesExotic;
+
+  /// No description provided for @wizardLanguageFromRace.
+  ///
+  /// In en, this message translates to:
+  /// **'From the race'**
+  String get wizardLanguageFromRace;
+
+  /// No description provided for @wizardReviewPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get wizardReviewPlayer;
+
+  /// No description provided for @wizardReviewNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'NPC'**
+  String get wizardReviewNpc;
+
+  /// No description provided for @wizardReviewOtherPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Another player'**
+  String get wizardReviewOtherPlayer;
+
+  /// No description provided for @wizardReviewFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For: {owner}'**
+  String wizardReviewFor(String owner);
+
+  /// No description provided for @wizardReviewNoRacial.
+  ///
+  /// In en, this message translates to:
+  /// **'No racial bonuses'**
+  String get wizardReviewNoRacial;
+
+  /// No description provided for @wizardReviewLevelOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 1'**
+  String get wizardReviewLevelOne;
+
+  /// No description provided for @wizardReviewBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background: {name}'**
+  String wizardReviewBackground(String name);
+
+  /// No description provided for @wizardReviewBackgroundNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get wizardReviewBackgroundNone;
+
+  /// No description provided for @wizardReviewSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills: {skills}'**
+  String wizardReviewSkills(String skills);
+
+  /// No description provided for @wizardReviewLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages: {languages}'**
+  String wizardReviewLanguages(String languages);
+
+  /// No description provided for @wizardReviewPersonalityIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete (you can complete it on the sheet)'**
+  String get wizardReviewPersonalityIncomplete;
+
+  /// No description provided for @wizardReviewNoStarterFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'No starter feat'**
+  String get wizardReviewNoStarterFeat;
+
+  /// No description provided for @wizardReviewNoEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'No starting equipment'**
+  String get wizardReviewNoEquipment;
+
+  /// No description provided for @wizardReviewTrinket.
+  ///
+  /// In en, this message translates to:
+  /// **'Trinket: {name}'**
+  String wizardReviewTrinket(String name);
+
+  /// No description provided for @wizardReviewGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting gold: {amount} gp'**
+  String wizardReviewGold(String amount);
+
+  /// No description provided for @wizardReviewNoSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'No spells chosen'**
+  String get wizardReviewNoSpells;
+
+  /// No description provided for @wizardReviewInBook.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (in the book)'**
+  String wizardReviewInBook(String name);
+
+  /// No description provided for @wizardReviewOriginLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {picks}'**
+  String wizardReviewOriginLine(String name, String picks);
+
+  /// No description provided for @wizardReviewNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get wizardReviewNotes;
+
+  /// No description provided for @wizardReviewEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get wizardReviewEdit;
+
+  /// No description provided for @wizardEquipmentIfProficient.
+  ///
+  /// In en, this message translates to:
+  /// **'{text} (if proficient)'**
+  String wizardEquipmentIfProficient(String text);
+
+  /// No description provided for @wizardEquipmentOr.
+  ///
+  /// In en, this message translates to:
+  /// **'{list} or {last}'**
+  String wizardEquipmentOr(String list, String last);
+
+  /// No description provided for @wizardEquipmentQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity: {quantity}'**
+  String wizardEquipmentQuantity(int quantity);
+
+  /// No description provided for @wizardEquipmentInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting equipment'**
+  String get wizardEquipmentInitial;
+
+  /// No description provided for @wizardEquipmentInitialHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What your class and background give you with the choices above.'**
+  String get wizardEquipmentInitialHint;
+
+  /// No description provided for @wizardEquipmentComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the choices to see your equipment.'**
+  String get wizardEquipmentComplete;
+
+  /// No description provided for @wizardEquipmentFromClass.
+  ///
+  /// In en, this message translates to:
+  /// **'From the class'**
+  String get wizardEquipmentFromClass;
+
+  /// No description provided for @wizardEquipmentFromBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'From the background'**
+  String get wizardEquipmentFromBackground;
+
+  /// No description provided for @wizardEquipmentGoldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} gp'**
+  String wizardEquipmentGoldAmount(String amount);
+
+  /// No description provided for @wizardEquipmentGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting gold'**
+  String get wizardEquipmentGold;
+
+  /// No description provided for @wizardEquipmentChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices'**
+  String get wizardEquipmentChoices;
+
+  /// No description provided for @wizardEquipmentChoicesCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices {done} of {total}'**
+  String wizardEquipmentChoicesCounter(int done, int total);
+
+  /// No description provided for @wizardEquipmentPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {count}: {category}'**
+  String wizardEquipmentPick(int count, String category);
+
+  /// No description provided for @wizardEquipmentPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} ({count}/{max})'**
+  String wizardEquipmentPicked(String names, int count, int max);
+
+  /// No description provided for @wizardEquipmentDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get wizardEquipmentDone;
+
+  /// No description provided for @wizardEquipmentDoneCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ({count})'**
+  String wizardEquipmentDoneCount(int count);
+
+  /// No description provided for @wizardEquipmentNoKit.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not proficient with any kit yet.'**
+  String get wizardEquipmentNoKit;
+
+  /// No description provided for @wizardEquipmentCategoryCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {choose}: {picked} of {choose}'**
+  String wizardEquipmentCategoryCounter(int choose, int picked);
+
+  /// No description provided for @wizardEquipmentGoldRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {dice} and write the result'**
+  String wizardEquipmentGoldRoll(String dice);
+
+  /// No description provided for @wizardEquipmentGoldBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {min} and {max}'**
+  String wizardEquipmentGoldBetween(int min, int max);
+
+  /// No description provided for @wizardEquipmentGoldRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The roll goes from {min} to {max}'**
+  String wizardEquipmentGoldRange(int min, int max);
+
+  /// No description provided for @wizardEquipmentGoldPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'× {multiplier} = {total} gp'**
+  String wizardEquipmentGoldPreview(int multiplier, int total);
+
+  /// No description provided for @wizardEquipmentKeepBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the background equipment'**
+  String get wizardEquipmentKeepBackground;
+
+  /// No description provided for @wizardEquipmentTrinket.
+  ///
+  /// In en, this message translates to:
+  /// **'Trinket'**
+  String get wizardEquipmentTrinket;
+
+  /// No description provided for @wizardEquipmentTrinketHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: a curious object your character starts with.'**
+  String get wizardEquipmentTrinketHint;
+
+  /// No description provided for @wizardEquipmentTrinketRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll 1d100 and write the result'**
+  String get wizardEquipmentTrinketRoll;
+
+  /// No description provided for @wizardEquipmentTrinketBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {min} and {max}'**
+  String wizardEquipmentTrinketBetween(int min, int max);
+
+  /// No description provided for @wizardEquipmentTrinketDescribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your trinket'**
+  String get wizardEquipmentTrinketDescribe;
+
+  /// No description provided for @wizardEquipmentTrinketHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'It is added to the inventory as \"{name}\".'**
+  String wizardEquipmentTrinketHelper(String name);
+
+  /// No description provided for @wizardEquipmentTrinketNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No trinket'**
+  String get wizardEquipmentTrinketNone;
+
+  /// No description provided for @wizardEquipmentAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get wizardEquipmentAddItem;
+
+  /// No description provided for @wizardEquipmentAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {name}'**
+  String wizardEquipmentAdded(String name);
+
+  /// No description provided for @wizardEquipmentIntroStructured.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the starting equipment or roll the starting gold. You can add more items below.'**
+  String get wizardEquipmentIntroStructured;
+
+  /// No description provided for @wizardEquipmentIntroFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: add the starting equipment now or do it later from the inventory.'**
+  String get wizardEquipmentIntroFree;
+
+  /// No description provided for @wizardEquipmentModeKit.
+  ///
+  /// In en, this message translates to:
+  /// **'Class and background equipment'**
+  String get wizardEquipmentModeKit;
+
+  /// No description provided for @wizardEquipmentClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class equipment'**
+  String get wizardEquipmentClass;
+
+  /// No description provided for @wizardEquipmentBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background equipment'**
+  String get wizardEquipmentBackground;
+
+  /// No description provided for @wizardEquipmentOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Other items'**
+  String get wizardEquipmentOthers;
+
+  /// No description provided for @wizardEquipmentOthersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Items you add yourself, besides the starting equipment.'**
+  String get wizardEquipmentOthersHint;
+
+  /// No description provided for @wizardEquipmentNoOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'No items added.'**
+  String get wizardEquipmentNoOthers;
+
+  /// No description provided for @wizardEquipmentSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract'**
+  String get wizardEquipmentSubtract;
+
+  /// No description provided for @wizardEquipmentAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get wizardEquipmentAdd;
+
+  /// No description provided for @wizardEquipmentRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get wizardEquipmentRemove;
+
+  /// No description provided for @wizardEquipmentAddAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another item'**
+  String get wizardEquipmentAddAnother;
 }
 
-class _Dnd5eLocalizationsDelegate
-    extends LocalizationsDelegate<Dnd5eLocalizations> {
+class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {
   const _Dnd5eLocalizationsDelegate();
 
   @override
   Future<Dnd5eLocalizations> load(Locale locale) {
-    return SynchronousFuture<Dnd5eLocalizations>(
-      lookupDnd5eLocalizations(locale),
-    );
+    return SynchronousFuture<Dnd5eLocalizations>(lookupDnd5eLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'es'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_Dnd5eLocalizationsDelegate old) => false;

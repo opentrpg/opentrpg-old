@@ -31,7 +31,7 @@ void main() {
     }
 
     for (final scale in scalesRemainingScreens) {
-      testWidgets('at ${scale}x "Subir de nivel · <name>" goes to two lines', (tester) async {
+      testWidgets('at ${scale}x "Level up · <name>" goes to two lines', (tester) async {
         scaleRemainingScreens(tester, scale);
         final characters = FakeCharactersRepository(
           characters: [
@@ -81,7 +81,7 @@ void main() {
             characters: characters,
           ),
         );
-        expect(find.text('Subir de nivel · Brenna Alzafuego'), findsOneWidget);
+        expect(find.text('Level up · Brenna Alzafuego'), findsOneWidget);
         expectWholeTitle(tester, const Key('levelup-title'));
         expect(tester.takeException(), isNull);
       });

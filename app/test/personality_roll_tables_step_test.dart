@@ -8,8 +8,8 @@ void main() {
   group('personality step', () {
     testWidgets('rolling, choosing and writing travel in the sheet patch', (tester) async {
       final characters = await toPersonalityPersonalityRollTables(tester, 'Cartógrafo de ejemplo');
-      expect(find.text('Tirar d3'), findsOneWidget);
-      expect(find.text('Tirar d2'), findsNWidgets(4));
+      expect(find.text('Roll d3'), findsOneWidget);
+      expect(find.text('Roll d2'), findsNWidgets(4));
       expect(find.text('Legal'), findsOneWidget);
       expect(find.text('Cualquiera'), findsOneWidget);
 
@@ -71,7 +71,7 @@ void main() {
       tester,
     ) async {
       final characters = await toPersonalityPersonalityRollTables(tester, 'Trasfondo sin tablas');
-      expect(find.textContaining('Tirar d'), findsNothing);
+      expect(find.textContaining('Roll d'), findsNothing);
       expect(find.byType(SelectionTile), findsNothing);
       expect(find.byKey(const Key('personality-text-detail')), findsNothing);
 

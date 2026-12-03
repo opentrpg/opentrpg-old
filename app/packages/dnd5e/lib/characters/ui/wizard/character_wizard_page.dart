@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
-import 'package:opentrpg_core/core/theme/app_icon.dart';
-import 'package:opentrpg_core/core/theme/icons.dart';
-import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
-import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 
+import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import 'step_abilities.dart';
 import 'step_basics.dart';
@@ -20,77 +16,15 @@ import 'step_proficiencies.dart';
 import 'step_review.dart';
 import 'step_spells.dart';
 import 'step_starter_feat.dart';
-import '../step_rail.dart';
+import 'wizard_bottom_bar.dart';
+import 'wizard_discard_dialog.dart';
+import 'wizard_progress_rail.dart';
+import 'wizard_step_info.dart';
 
-/// Title and icon of each wizard step.
-extension WizardStepInfo on WizardStep {
-  String get title => switch (this) {
-    WizardStep.name => 'Nombre',
-    WizardStep.race => 'Raza',
-    WizardStep.classChoice => 'Clase',
-    WizardStep.abilities => 'Características',
-    WizardStep.background => 'Trasfondo y competencias',
-    WizardStep.personality => 'Personalidad',
-    WizardStep.origin => 'Elecciones de raza y trasfondo',
-    WizardStep.starterFeat => 'Dote inicial',
-    WizardStep.equipment => 'Equipo',
-    WizardStep.spells => 'Hechizos',
-    WizardStep.review => 'Revisión',
-  };
+export 'wizard_bottom_bar.dart';
+export 'wizard_progress_rail.dart';
+export 'wizard_step_info.dart';
 
-  /// [title] for the wizard in [state]: the origin step names what it asks
-  /// (the race and background, the class, or both).
-  String titleIn(WizardState state) => this == WizardStep.origin ? state.originStepLabel : title;
-
-  /// Error of this step as the review names it: "Trasfondo y competencias:
-  /// elige 2 habilidades".
-  String reviewError(WizardState state, String error) => '${titleIn(state)}: ${_lowerFirst(error)}';
-
-  AppIcons get icon => switch (this) {
-    WizardStep.name => AppIcons.quill,
-    WizardStep.race => AppIcons.hood,
-    WizardStep.classChoice => AppIcons.sword,
-    WizardStep.abilities => AppIcons.d20,
-    WizardStep.background => AppIcons.book,
-    WizardStep.personality => AppIcons.heart,
-    WizardStep.origin => AppIcons.compass,
-    WizardStep.starterFeat => AppIcons.sparkles,
-    WizardStep.equipment => AppIcons.backpack,
-    WizardStep.spells => AppIcons.spellbook,
-    WizardStep.review => AppIcons.scroll,
-  };
-}
-
-/// [text] with its first letter in lower case, to follow a step name. A text
-/// that starts with a name ("Estilo de combate: elige…") or an acronym is kept.
-String _lowerFirst(String text) {
-  if (text.length < 2 || text.contains(': ')) return text;
-  final second = text[1];
-  if (second.toUpperCase() == second && second.toLowerCase() != second) return text;
-  return text[0].toLowerCase() + text.substring(1);
-}
-
-/// Error shown at the bottom of [state]'s current step, or null: the review
-/// names the first invalid step; any other step shows its own error once the
-/// user tried to leave it (not while the origin choices are still loading).
-String? wizardStepError(WizardState state) {
-  final current = state.currentStep;
-  if (current == WizardStep.review) {
-    if (state.firstInvalidStep case (:final step, :final error)) {
-      return step.reviewError(state, error);
-    }
-    return null;
-  }
-  if (!state.showsErrorsOf(current)) return null;
-  if ((current == WizardStep.origin || current == WizardStep.starterFeat) && state.originLoading) {
-    return null;
-  }
-  return state.validate(state.step);
-}
-
-/// Step-by-step creation of a character: name, race, class, abilities,
-/// background, equipment, spells and a final review. [ownerUserId] (DMs only)
-/// preselects the owner.
 class CharacterWizardPage extends ConsumerStatefulWidget {
   const CharacterWizardPage({super.key, required this.campaignId, this.ownerUserId});
 
@@ -106,6 +40,8 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
   int? _attemptedStep;
   bool _submitting = false;
   String? _submitError;
+  bool _advancing = false;
+  String? _advanceError;
 
   WizardArgs get _args => (campaignId: widget.campaignId, ownerUserId: widget.ownerUserId);
 
@@ -118,14 +54,11 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
     super.dispose();
   }
 
-  bool _advancing = false;
-
   Future<void> _next() async {
     if (_advancing) return;
     final before = ref.read(characterWizardControllerProvider(_args));
     final step = before.step;
     final validation = before.validate(step);
-    // The personality is optional: leaving it incomplete only warns.
     final warning = before.currentStep == WizardStep.personality ? before.personalityWarning : null;
     setState(() => _advancing = true);
     final error = await _controller.advance();
@@ -136,17 +69,11 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
     setState(() {
       _advancing = false;
       _attemptedStep = error == null ? null : step;
-      // Only a failed save is kept; validation errors are recomputed live.
       _advanceError = error != null && error != validation ? error : null;
     });
   }
 
-  /// Error of the last "Siguiente" that the state cannot recompute (a failed
-  /// save of the origin choices).
-  String? _advanceError;
-
   Future<void> _submit() async {
-    // The review already shows the first invalid step: nothing is created.
     final step = ref.read(characterWizardControllerProvider(_args)).step;
     if (_controller.validate(step) != null) return;
     setState(() {
@@ -161,37 +88,14 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
       if (!mounted) return;
       setState(() {
         _submitting = false;
-        // The server's own explanation (detail and validation errors) comes
-        // first; the generic text only when it gave none.
         _submitError = problemMessage(error) ?? describeCharacterError(error);
       });
     }
   }
 
-  Future<bool> _confirmDiscard() async {
-    final discard = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('¿Descartar el personaje?'),
-        content: const Text('Se perderán los datos que has introducido.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Seguir editando'),
-          ),
-          FilledButton(
-            key: const Key('wizard-discard'),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Descartar'),
-          ),
-        ],
-      ),
-    );
-    return discard ?? false;
-  }
-
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     final state = ref.watch(characterWizardControllerProvider(_args));
     ref.listen(characterWizardControllerProvider(_args).select((s) => s.step), (_, step) {
       if (_pages.hasClients) {
@@ -205,43 +109,42 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
     final steps = state.steps;
     final step = state.step.clamp(0, steps.length - 1);
     final current = steps[step];
-    final isLast = step == steps.length - 1;
-    final error = (_attemptedStep == step ? _advanceError : null) ?? wizardStepError(state);
-    final scheme = Theme.of(context).colorScheme;
+    final error = (_attemptedStep == step ? _advanceError : null) ?? wizardStepError(l, state);
 
     return PopScope(
       canPop: !_controller.isDirty || _submitting,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         final navigator = Navigator.of(context);
-        if (await _confirmDiscard()) {
+        if (await confirmWizardDiscard(context)) {
           await _controller.discardDraft();
           navigator.pop();
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Nuevo personaje')),
+        appBar: AppBar(title: Text(l.wizardTitle)),
         body: Column(
           children: [
-            _ProgressRail(
+            WizardProgressRail(
               steps: state.railSteps,
               current: state.railIndex,
-              label: (s) => s.titleIn(state),
+              label: (s) => s.titleIn(l, state),
               notApplicable: state.notApplicable,
               onTap: (s) {
                 final i = steps.indexOf(s);
                 if (i >= 0 && i < step) _controller.goTo(i);
               },
             ),
-            // 12 dp above the step title and 8 below it, then the pages,
-            // clipped at their top edge so that no card slides under the title.
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Paso ${state.railIndex + 1} de ${state.railSteps.length} · '
-                  '${current.titleIn(state)}',
+                  l.wizardStepCounter(
+                    state.railIndex + 1,
+                    state.railSteps.length,
+                    current.titleIn(l, state),
+                  ),
                   key: const Key('wizard-step-title'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
@@ -260,72 +163,16 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
             ),
           ],
         ),
-        bottomNavigationBar: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (error != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    error,
-                    key: const Key('wizard-error'),
-                    style: TextStyle(color: scheme.error),
-                  ),
-                ),
-              ),
-            if (_submitError != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    _submitError!,
-                    key: const Key('wizard-submit-error'),
-                    style: TextStyle(color: scheme.error),
-                  ),
-                ),
-              ),
-            SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(
-                  children: [
-                    OutlinedButton.icon(
-                      key: const Key('wizard-back'),
-                      onPressed: step == 0 || _submitting ? null : _controller.back,
-                      icon: const Icon(Icons.arrow_back),
-                      label: const Text('Atrás'),
-                    ),
-                    const Spacer(),
-                    if (isLast)
-                      OfflineAware(
-                        builder: (context, canWrite) => FilledButton.icon(
-                          key: const Key('wizard-submit'),
-                          onPressed: canWrite && !_submitting ? _submit : null,
-                          icon: _submitting
-                              ? const SizedBox.square(
-                                  dimension: 18,
-                                  child: CircularProgressIndicator(strokeWidth: 2),
-                                )
-                              : const Icon(Icons.check),
-                          label: const Text('Crear personaje'),
-                        ),
-                      )
-                    else
-                      FilledButton.icon(
-                        key: const Key('wizard-next'),
-                        onPressed: _advancing ? null : _next,
-                        icon: const Icon(Icons.arrow_forward),
-                        label: const Text('Siguiente'),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ],
+        bottomNavigationBar: WizardBottomBar(
+          error: error,
+          submitError: _submitError,
+          isFirst: step == 0,
+          isLast: step == steps.length - 1,
+          submitting: _submitting,
+          advancing: _advancing,
+          onBack: _controller.back,
+          onNext: _next,
+          onSubmit: _submit,
         ),
       ),
     );
@@ -344,75 +191,4 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
     WizardStep.spells => SpellsStep(args: _args),
     WizardStep.review => ReviewStep(args: _args),
   };
-}
-
-/// Row of dots, one icon of its own per step; completed and current ones are
-/// highlighted and earlier ones can be tapped to go back. A step that does not
-/// apply to this character keeps its place (the total never changes), hollow
-/// and with its icon faded, and says "no aplica".
-class _ProgressRail extends StatelessWidget {
-  const _ProgressRail({
-    required this.steps,
-    required this.current,
-    required this.label,
-    required this.notApplicable,
-    required this.onTap,
-  });
-
-  final List<WizardStep> steps;
-  final int current;
-
-  /// Name of a step (the origin step names what it asks).
-  final String Function(WizardStep step) label;
-  final bool Function(WizardStep step) notApplicable;
-  final ValueChanged<WizardStep> onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final tokens = context.tokens;
-    return StepRail(
-      count: steps.length,
-      current: current,
-      cellKey: (i) => Key('wizard-dot-${steps[i].name}'),
-      enabled: (i) => !notApplicable(steps[i]),
-      onTap: (i) => onTap(steps[i]),
-      dot: (context, i) => notApplicable(steps[i])
-          ? Tooltip(
-              message: '${label(steps[i])}: no aplica',
-              child: Container(
-                key: Key('wizard-dot-${steps[i].name}-na'),
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: tokens.rune),
-                ),
-                alignment: Alignment.center,
-                child: AppIcon(
-                  steps[i].icon,
-                  size: 18,
-                  color: tokens.boneMuted.withValues(alpha: 0.38),
-                ),
-              ),
-            )
-          : Semantics(
-              label: label(steps[i]),
-              selected: i == current,
-              child: CircleAvatar(
-                radius: 16,
-                backgroundColor: i == current
-                    ? scheme.primary
-                    : i < current
-                    ? scheme.primaryContainer
-                    : scheme.surfaceContainerHighest,
-                child: AppIcon(
-                  steps[i].icon,
-                  size: 18,
-                  color: i == current ? scheme.onPrimary : scheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-    );
-  }
 }

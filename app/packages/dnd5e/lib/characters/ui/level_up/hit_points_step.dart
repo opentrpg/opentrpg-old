@@ -8,25 +8,21 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/features/dice/ui/roll_input_button.dart';
 
+import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import 'level_up_widgets.dart';
 
-/// "+ Con 2 = +7 PG" (or "− Con 1 = …" with a negative modifier); without a
-/// valid roll only the Constitution part.
-String hitPointsPreview({required int? rolled, required int conModifier}) {
-  final con = conModifier >= 0 ? '+ Con $conModifier' : '− Con ${conModifier.abs()}';
+String hitPointsPreview(Dnd5eLocalizations l, {required int? rolled, required int conModifier}) {
+  final con = conModifier >= 0
+      ? l.levelUpHpConPlus(conModifier)
+      : l.levelUpHpConMinus(conModifier.abs());
   if (rolled == null) return con;
   final total = rolled + conModifier < 1 ? 1 : rolled + conModifier;
-  return '$con = +$total PG';
+  return l.levelUpHpTotal(con, total);
 }
 
-/// The fixed hit points the PHB offers instead of rolling: half the die plus
-/// one (4, 5, 6 and 7 for d6, d8, d10 and d12).
 int fixedHitPoints(int die) => die ~/ 2 + 1;
 
-/// Page 2: the player rolls the hit die at the table and writes the result
-/// (1..die), rolls it with the virtual dice or takes the fixed value; the
-/// preview adds the Constitution modifier.
 class LevelUpHitPointsStep extends ConsumerStatefulWidget {
   const LevelUpHitPointsStep({super.key, required this.characterId});
 
@@ -55,6 +51,7 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     final state = ref.watch(levelUpControllerProvider(widget.characterId));
     final controller = ref.read(levelUpControllerProvider(widget.characterId).notifier);
     final tokens = context.tokens;
@@ -65,7 +62,7 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
     final outOfRange = _text.text.trim().isNotEmpty && rolled == null;
     return LevelUpStepList(
       children: [
-        LevelUpHeading('Puntos de golpe', subtitle: 'Tira 1d$die y escribe el resultado'),
+        LevelUpHeading(l.levelUpHpTitle, subtitle: l.levelUpHpSubtitle(die)),
         Center(
           child: SizedBox.square(
             dimension: 120,
@@ -104,7 +101,7 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
                 style: theme.textTheme.displaySmall?.merge(AppTypography.numeric),
                 decoration: InputDecoration(
                   hintText: '1-$die',
-                  errorText: outOfRange ? 'Entre 1 y $die' : null,
+                  errorText: outOfRange ? l.levelUpHpRange(die) : null,
                 ),
                 onChanged: (value) {
                   controller.setHitPoints(value);
@@ -116,8 +113,8 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
               key: const Key('levelup-hp-roll'),
               expression: '1d$die',
               label: state.plan == null
-                  ? 'Puntos de golpe'
-                  : 'Puntos de golpe (nivel ${state.plan!.targetLevel})',
+                  ? l.levelUpHpRollLabel
+                  : l.levelUpHpRollLabelLevel(state.plan!.targetLevel),
               onRolled: (total, _) => _fill(total),
             ),
           ],
@@ -127,12 +124,12 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
           child: OutlinedButton(
             key: const Key('levelup-hp-fixed'),
             onPressed: () => _fill(fixedHitPoints(die)),
-            child: Text('Usar el valor fijo (${fixedHitPoints(die)})'),
+            child: Text(l.levelUpHpUseFixed(fixedHitPoints(die))),
           ),
         ),
         Center(
           child: Text(
-            'El Manual del jugador permite tomar el valor fijo (mitad del dado + 1) en lugar de tirar.',
+            l.levelUpHpFixedHint,
             key: const Key('levelup-hp-fixed-hint'),
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
@@ -141,7 +138,7 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
         const SizedBox(height: 16),
         Center(
           child: Text(
-            hitPointsPreview(rolled: rolled, conModifier: con),
+            hitPointsPreview(l, rolled: rolled, conModifier: con),
             key: const Key('levelup-hp-preview'),
             style: theme.textTheme.titleLarge?.copyWith(color: tokens.moss),
           ),
@@ -149,7 +146,7 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
         const SizedBox(height: 8),
         Center(
           child: Text(
-            'Mínimo 1 punto de golpe por nivel.',
+            l.levelUpHpMinimum,
             style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
           ),
         ),

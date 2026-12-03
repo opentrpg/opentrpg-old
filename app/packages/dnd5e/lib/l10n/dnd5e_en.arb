@@ -1482,5 +1482,934 @@
         "type": "String"
       }
     }
-  }
+  },
+  "levelUpChoicesReplaces": "Replaces {replaced}",
+  "@levelUpChoicesReplaces": {
+    "placeholders": {
+      "replaced": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpChoicesNamesReplacing": "{names} (replaces {replaced})",
+  "@levelUpChoicesNamesReplacing": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "replaced": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpChoicesRaceBackground": "Race and background",
+  "levelUpChoicesClassLevel": "{className} · level {level}",
+  "@levelUpChoicesClassLevel": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpChoicesLevel": "Level {level}",
+  "@levelUpChoicesLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpChoicesTitle": "Choices",
+  "levelUpChoicesEmpty": "You have not made any choices when levelling up yet.",
+  "levelUpViewMore": "View more",
+  "levelUpViewLess": "View less",
+  "levelUpCost": "Cost: {cost}",
+  "@levelUpCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpPrerequisite": "Requirement: {text}",
+  "@levelUpPrerequisite": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpRequirementsUnmet": "You do not meet the requirements.",
+  "levelUpStepClass": "Class",
+  "levelUpStepHitPoints": "Hit points",
+  "levelUpStepReview": "Summary",
+  "levelUpStepChoice": "Choice",
+  "levelUpTitle": "Level up",
+  "levelUpTitleNamed": "Level up · {name}",
+  "@levelUpTitleNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpStepCounter": "Step {step} of {total} · {title}",
+  "@levelUpStepCounter": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpBack": "Back",
+  "levelUpConfirm": "Confirm",
+  "levelUpNext": "Next",
+  "levelUpHpConPlus": "+ Con {value}",
+  "@levelUpHpConPlus": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpHpConMinus": "− Con {value}",
+  "@levelUpHpConMinus": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpHpTotal": "{con} = +{total} HP",
+  "@levelUpHpTotal": {
+    "placeholders": {
+      "con": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpHpTitle": "Hit points",
+  "levelUpHpSubtitle": "Roll 1d{die} and write the result",
+  "@levelUpHpSubtitle": {
+    "placeholders": {
+      "die": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpHpRange": "Between 1 and {die}",
+  "@levelUpHpRange": {
+    "placeholders": {
+      "die": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpHpRollLabel": "Hit points",
+  "levelUpHpRollLabelLevel": "Hit points (level {level})",
+  "@levelUpHpRollLabelLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpHpUseFixed": "Use the fixed value ({value})",
+  "@levelUpHpUseFixed": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpHpFixedHint": "The Player’s Handbook allows taking the fixed value (half the die + 1) instead of rolling.",
+  "levelUpHpMinimum": "Minimum 1 hit point per level.",
+  "levelUpRetry": "Retry",
+  "levelUpClassTitle": "You level up to level {level}",
+  "@levelUpClassTitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpClassPick": "Choose the class you gain the level in.",
+  "levelUpClassGain": "You gain a level of {name}.",
+  "@levelUpClassGain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpClassAuxiliary": "Auxiliary level",
+  "levelUpClassAuxiliaryNote": "A single level taken only once that counts towards your character level.",
+  "levelUpClassFeatures": "Features you gain",
+  "levelUpClassNoFeatures": "You gain no automatic features at this level.",
+  "levelUpFeatureLevel": "Level {level}",
+  "@levelUpFeatureLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpFeatureSubclassLevel": "Subclass · level {level}",
+  "@levelUpFeatureSubclassLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpFeatureNoDescription": "No description.",
+  "levelUpClassNew": "New class · level 1",
+  "levelUpClassLevels": "Level {from} → {to}",
+  "@levelUpClassLevels": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpClassPrerequisites": "Requirements: {text}",
+  "@levelUpClassPrerequisites": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpChoiceReplaceOptional": "You can replace a previous choice (optional).",
+  "levelUpChoiceCount": "{count} of {needed}",
+  "@levelUpChoiceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpChoiceLanguage": "Language {number}",
+  "@levelUpChoiceLanguage": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpChoiceTool": "Tool {number}",
+  "@levelUpChoiceTool": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpChoiceOther": "Choice {number}",
+  "@levelUpChoiceOther": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpChoiceReplaceKnown": "Replace a known one",
+  "levelUpChoiceReplaceHint": "Optional: swap a previous choice for a new one (you pick one more).",
+  "levelUpChoiceNothingNew": "There is nothing new to choose at this level.",
+  "levelUpChoiceNoOptions": "There are no options available.",
+  "levelUpChoiceSearch": "Search",
+  "levelUpChoiceAll": "All",
+  "levelUpChoiceNoMatch": "No option matches.",
+  "levelUpImprovementTab": "Improvement",
+  "levelUpFeatTab": "Feat",
+  "levelUpFeatOrOptionTab": "Feat or option",
+  "levelUpAsiHint": "+2 to one ability or +1 to two (maximum {max}).",
+  "@levelUpAsiHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpAsiTotal": "Points spent: {total} of {points}",
+  "@levelUpAsiTotal": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpAsiCap": "max. {max}",
+  "@levelUpAsiCap": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpAsiRemove": "Remove a point",
+  "levelUpAsiAdd": "Add a point",
+  "levelUpFeatNone": "There are no feats available in this campaign.",
+  "levelUpFeatGroupFeats": "Feats",
+  "levelUpFeatGroupClassOptions": "Class options",
+  "levelUpFeatGroupClassOptionsNamed": "Class options · {name}",
+  "@levelUpFeatGroupClassOptionsNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpFeatRaises": "{name} raises +{amount} to:",
+  "@levelUpFeatRaises": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpFeatLosesSaves": "With {name} you lose proficiency in {count, plural, =1{1 saving throw} other{{count} saving throws}}:",
+  "@levelUpFeatLosesSaves": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpReviewReplaces": "replaces {replaced}",
+  "@levelUpReviewReplaces": {
+    "placeholders": {
+      "replaced": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpReviewUnset": "Not chosen",
+  "levelUpReviewSubtitle": "Review your choices before levelling up to level {level}.",
+  "@levelUpReviewSubtitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpReviewNothingOptional": "Nothing (optional)",
+  "levelUpReviewPrepareNote": "On confirming, \"Prepare spells\" opens so you can review the spells prepared with your new level.",
+  "levelUpReviewNewFeatures": "New features",
+  "levelUpReviewEdit": "Edit",
+  "wizardStepName": "Name",
+  "wizardStepRace": "Race",
+  "wizardStepClass": "Class",
+  "wizardStepAbilities": "Abilities",
+  "wizardStepBackground": "Background and proficiencies",
+  "wizardStepPersonality": "Personality",
+  "wizardStepOrigin": "Race and background choices",
+  "wizardStepStarterFeat": "Starter feat",
+  "wizardStepEquipment": "Equipment",
+  "wizardStepSpells": "Spells",
+  "wizardStepReview": "Review",
+  "wizardStepError": "{step}: {error}",
+  "@wizardStepError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepNotApplicable": "{step}: not applicable",
+  "@wizardStepNotApplicable": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardTitle": "New character",
+  "wizardDiscardTitle": "Discard the character?",
+  "wizardDiscardBody": "The data you entered will be lost.",
+  "wizardDiscardKeep": "Keep editing",
+  "wizardDiscardConfirm": "Discard",
+  "wizardStepCounter": "Step {step} of {total} · {title}",
+  "@wizardStepCounter": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardBack": "Back",
+  "wizardCreate": "Create character",
+  "wizardNext": "Next",
+  "wizardAbilitiesPointsLeft": "Points left: {left} / {budget}",
+  "@wizardAbilitiesPointsLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardAbilitiesAssignArray": "Assign {values}, using each value only once.",
+  "@wizardAbilitiesAssignArray": {
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardAbilitiesRollHelp": "Roll 4d6 six times, drop the lowest die of each roll and write the totals, or use the virtual dice.",
+  "wizardAbilitiesSorted": "Sorted values: {values}. Assign each one only once.",
+  "@wizardAbilitiesSorted": {
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardAbilitiesRacialApplied": "Racial bonuses applied: {bonuses}",
+  "@wizardAbilitiesRacialApplied": {
+    "placeholders": {
+      "bonuses": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardAbilitiesSubtract": "Subtract",
+  "wizardAbilitiesAdd": "Add",
+  "wizardAbilitiesRaceBonus": " · race {bonus}",
+  "@wizardAbilitiesRaceBonus": {
+    "placeholders": {
+      "bonus": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardAbilitiesRollLabel": "Ability: roll {number}",
+  "@wizardAbilitiesRollLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardAbilitiesRoll": "Roll {number}",
+  "@wizardAbilitiesRoll": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardAbilitiesRollRange": "{min} to {max}",
+  "@wizardAbilitiesRollRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardAbilitiesRollAll": "Roll all six",
+  "wizardRetry": "Retry",
+  "wizardNameLabel": "Character name",
+  "wizardAlignmentLabel": "Alignment (optional)",
+  "wizardAlignmentNone": "Undefined",
+  "wizardOwnerLabel": "For",
+  "wizardOwnerNpc": "NPC (no player)",
+  "wizardRaceSpeed": "Speed {feet} ft",
+  "@wizardRaceSpeed": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSubrace": "Subrace",
+  "wizardRacialBonuses": "Apply racial bonuses",
+  "wizardRacialBonusesHint": "They are added to the base scores.",
+  "wizardClassStartLevel": "Starting level: 1",
+  "wizardClassHitDie": "Hit die d{die}",
+  "@wizardClassHitDie": {
+    "placeholders": {
+      "die": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardClassCasts": "Casts spells",
+  "wizardClassCastsWith": "Casts spells ({ability})",
+  "@wizardClassCastsWith": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardClassNoCast": "Does not cast spells",
+  "wizardClassSaves": "Saving throws: {saves}",
+  "@wizardClassSaves": {
+    "placeholders": {
+      "saves": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardClassSkills": "Skills to choose: {count}",
+  "@wizardClassSkills": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSubclass": "Subclass",
+  "wizardOriginNothing": "There is nothing to choose.",
+  "wizardStarterFeatTitle": "Starter feat",
+  "wizardStarterFeatSubtitle": "The campaign allows starting with a starter feat. It is optional: you can continue without choosing one.",
+  "wizardStarterFeatNone": "There are no starter feats available for this character.",
+  "wizardSpellsPickCantrips": "Choose cantrips",
+  "wizardSpellsPickBook": "Choose spellbook spells",
+  "wizardSpellsPick": "Choose spells",
+  "wizardSpellsCounter": "{title} {count}/{max}",
+  "@wizardSpellsCounter": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSpellsDetail": "View detail",
+  "wizardSpellsCantrips": "Cantrips",
+  "wizardSpellsBook": "Spellbook",
+  "wizardSpellsSpells": "Spells",
+  "wizardSpellsBookHint": "You copy these spells into your book; you prepare only some of them.",
+  "wizardSpellsPrepared": "Prepared {count}/{max}",
+  "@wizardSpellsPrepared": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSpellsPreparedHint": "Wizard level + Intelligence modifier (minimum 1).",
+  "wizardSpellsPickFirst": "Choose the spellbook spells first.",
+  "wizardPersonalityWrite": "Write two personality traits, an ideal, a bond and a flaw.",
+  "wizardPersonalityRoll": "Roll or choose from the tables of {name}, or write your own text.",
+  "@wizardPersonalityRoll": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardPersonalityDetail": "Background detail",
+  "wizardPersonalityRollDie": "Roll d{sides}",
+  "@wizardPersonalityRollDie": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardPersonalityTrait": "Trait {number}",
+  "@wizardPersonalityTrait": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardBackgroundLabel": "Background",
+  "wizardBackgroundNone": "No background",
+  "wizardBackgroundSkills": "Background skills: {skills}",
+  "@wizardBackgroundSkills": {
+    "placeholders": {
+      "skills": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardBackgroundEquipment": "Equipment: {text}",
+  "@wizardBackgroundEquipment": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardClassSkillsTitle": "Class skills",
+  "wizardClassSkillsCounter": "Class skills {count}/{max}",
+  "@wizardClassSkillsCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardClassSkillsDeltaMinus": "Your starter feat takes {count} away from the class skills",
+  "@wizardClassSkillsDeltaMinus": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardClassSkillsDeltaPlus": "Your starter feat adds {count} to the class skills",
+  "@wizardClassSkillsDeltaPlus": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSkillFromBackground": "From the background",
+  "wizardSkillAbility": "Ability: {ability}",
+  "@wizardSkillAbility": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardLanguagesTitle": "Languages",
+  "wizardLanguagesNone": "Your race and background give you no additional languages",
+  "wizardLanguagesCounter": "Languages to choose {count}/{max}",
+  "@wizardLanguagesCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardLanguagesRemaining": "{count, plural, =1{You have 1 language left to choose} other{You have {count} languages left to choose}}",
+  "@wizardLanguagesRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardLanguagesStandard": "Standard",
+  "wizardLanguagesExotic": "Exotic",
+  "wizardLanguageFromRace": "From the race",
+  "wizardReviewPlayer": "Player",
+  "wizardReviewNpc": "NPC",
+  "wizardReviewOtherPlayer": "Another player",
+  "wizardReviewFor": "For: {owner}",
+  "@wizardReviewFor": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardReviewNoRacial": "No racial bonuses",
+  "wizardReviewLevelOne": "Level 1",
+  "wizardReviewBackground": "Background: {name}",
+  "@wizardReviewBackground": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardReviewBackgroundNone": "none",
+  "wizardReviewSkills": "Skills: {skills}",
+  "@wizardReviewSkills": {
+    "placeholders": {
+      "skills": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardReviewLanguages": "Languages: {languages}",
+  "@wizardReviewLanguages": {
+    "placeholders": {
+      "languages": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardReviewPersonalityIncomplete": "Incomplete (you can complete it on the sheet)",
+  "wizardReviewNoStarterFeat": "No starter feat",
+  "wizardReviewNoEquipment": "No starting equipment",
+  "wizardReviewTrinket": "Trinket: {name}",
+  "@wizardReviewTrinket": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardReviewGold": "Starting gold: {amount} gp",
+  "@wizardReviewGold": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardReviewNoSpells": "No spells chosen",
+  "wizardReviewInBook": "{name} (in the book)",
+  "@wizardReviewInBook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardReviewOriginLine": "{name}: {picks}",
+  "@wizardReviewOriginLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "picks": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardReviewNotes": "Notes (optional)",
+  "wizardReviewEdit": "Edit",
+  "wizardEquipmentIfProficient": "{text} (if proficient)",
+  "@wizardEquipmentIfProficient": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardEquipmentOr": "{list} or {last}",
+  "@wizardEquipmentOr": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardEquipmentQuantity": "Quantity: {quantity}",
+  "@wizardEquipmentQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEquipmentInitial": "Starting equipment",
+  "wizardEquipmentInitialHint": "What your class and background give you with the choices above.",
+  "wizardEquipmentComplete": "Complete the choices to see your equipment.",
+  "wizardEquipmentFromClass": "From the class",
+  "wizardEquipmentFromBackground": "From the background",
+  "wizardEquipmentGoldAmount": "{amount} gp",
+  "@wizardEquipmentGoldAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardEquipmentGold": "Starting gold",
+  "wizardEquipmentChoices": "Choices",
+  "wizardEquipmentChoicesCounter": "Choices {done} of {total}",
+  "@wizardEquipmentChoicesCounter": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEquipmentPick": "Choose {count}: {category}",
+  "@wizardEquipmentPick": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardEquipmentPicked": "{names} ({count}/{max})",
+  "@wizardEquipmentPicked": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEquipmentDone": "Done",
+  "wizardEquipmentDoneCount": "Done ({count})",
+  "@wizardEquipmentDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEquipmentNoKit": "You are not proficient with any kit yet.",
+  "wizardEquipmentCategoryCounter": "Choose {choose}: {picked} of {choose}",
+  "@wizardEquipmentCategoryCounter": {
+    "placeholders": {
+      "choose": {
+        "type": "int"
+      },
+      "picked": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEquipmentGoldRoll": "Roll {dice} and write the result",
+  "@wizardEquipmentGoldRoll": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardEquipmentGoldBetween": "Between {min} and {max}",
+  "@wizardEquipmentGoldBetween": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEquipmentGoldRange": "The roll goes from {min} to {max}",
+  "@wizardEquipmentGoldRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEquipmentGoldPreview": "× {multiplier} = {total} gp",
+  "@wizardEquipmentGoldPreview": {
+    "placeholders": {
+      "multiplier": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEquipmentKeepBackground": "Keep the background equipment",
+  "wizardEquipmentTrinket": "Trinket",
+  "wizardEquipmentTrinketHint": "Optional: a curious object your character starts with.",
+  "wizardEquipmentTrinketRoll": "Roll 1d100 and write the result",
+  "wizardEquipmentTrinketBetween": "Between {min} and {max}",
+  "@wizardEquipmentTrinketBetween": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEquipmentTrinketDescribe": "Describe your trinket",
+  "wizardEquipmentTrinketHelper": "It is added to the inventory as \"{name}\".",
+  "@wizardEquipmentTrinketHelper": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardEquipmentTrinketNone": "No trinket",
+  "wizardEquipmentAddItem": "Add item",
+  "wizardEquipmentAdded": "Added: {name}",
+  "@wizardEquipmentAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardEquipmentIntroStructured": "Choose the starting equipment or roll the starting gold. You can add more items below.",
+  "wizardEquipmentIntroFree": "Optional: add the starting equipment now or do it later from the inventory.",
+  "wizardEquipmentModeKit": "Class and background equipment",
+  "wizardEquipmentClass": "Class equipment",
+  "wizardEquipmentBackground": "Background equipment",
+  "wizardEquipmentOthers": "Other items",
+  "wizardEquipmentOthersHint": "Items you add yourself, besides the starting equipment.",
+  "wizardEquipmentNoOthers": "No items added.",
+  "wizardEquipmentSubtract": "Subtract",
+  "wizardEquipmentAdd": "Add",
+  "wizardEquipmentRemove": "Remove",
+  "wizardEquipmentAddAnother": "Add another item"
 }

@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import '../level_up/level_up_widgets.dart' show LevelUpHeading;
 import '../origin_choices_widgets.dart';
 import 'step_basics.dart' show stepPadding;
 
-/// "Dote inicial": the optional feat the campaign offers at creation (its
-/// rules enable starter feats and an enabled content pack brings them). It
-/// never blocks "Siguiente".
 class StarterFeatStep extends ConsumerWidget {
   const StarterFeatStep({super.key, required this.args});
 
@@ -16,6 +14,7 @@ class StarterFeatStep extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l5e;
     final state = ref.watch(characterWizardControllerProvider(args));
     final controller = ref.read(characterWizardControllerProvider(args).notifier);
 
@@ -36,7 +35,7 @@ class StarterFeatStep extends ConsumerWidget {
                 key: const Key('starter-feat-retry'),
                 onPressed: controller.loadOrigin,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Reintentar'),
+                label: Text(l.wizardRetry),
               ),
             ],
           ),
@@ -51,17 +50,9 @@ class StarterFeatStep extends ConsumerWidget {
       key: const Key('step-starter-feat'),
       padding: stepPadding,
       children: [
-        const LevelUpHeading(
-          'Dote inicial',
-          subtitle:
-              'La campaña permite empezar con una dote inicial. Es opcional: '
-              'puedes seguir sin elegir ninguna.',
-        ),
+        LevelUpHeading(l.wizardStarterFeatTitle, subtitle: l.wizardStarterFeatSubtitle),
         if (choice == null)
-          const Text(
-            'No hay dotes iniciales disponibles para este personaje.',
-            key: Key('starter-feat-none'),
-          )
+          Text(l.wizardStarterFeatNone, key: const Key('starter-feat-none'))
         else
           OriginChoiceView(
             choice: choice,

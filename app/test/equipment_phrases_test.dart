@@ -1,12 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/wizard/step_equipment.dart';
 import 'package:opentrpg_dnd5e/i18n/spanish_phrases.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
-/// The SRD content pack of the server in this repository.
 Map<String, dynamic> _srdPack() {
   var dir = Directory.current.absolute;
   while (true) {
@@ -25,8 +27,14 @@ StartingEquipment _kitOf(String classIndex) {
 }
 
 void main() {
-  group('gramática', () {
-    test('plural, artículo y número', () {
+  late Dnd5eLocalizations l;
+
+  setUpAll(() async {
+    l = await Dnd5eLocalizations.delegate.load(const Locale('en'));
+  });
+
+  group('grammar', () {
+    test('plural, article and number', () {
       expect(spanishPlural('espada larga'), 'espadas largas');
       expect(spanishPlural('hacha de mano'), 'hachas de mano');
       expect(spanishPlural('bastón'), 'bastones');
@@ -43,30 +51,29 @@ void main() {
     });
   });
 
-  group('equipo inicial del SRD', () {
-    test('el guerrero', () {
+  group('SRD starting equipment', () {
+    test('the fighter', () {
       final choices = _kitOf('fighter').choices;
       final weapons = choices[1];
-      expect(equipmentOptionTitle(weapons.options[0]), 'Un arma marcial y un escudo');
-      expect(equipmentOptionTitle(weapons.options[1]), 'Dos armas marciales');
+      expect(equipmentOptionTitle(l, weapons.options[0]), 'Un arma marcial y un escudo');
+      expect(equipmentOptionTitle(l, weapons.options[1]), 'Dos armas marciales');
       expect(
-        equipmentChoiceHeading(weapons),
-        '(a) un arma marcial y un escudo o (b) dos armas marciales',
+        equipmentChoiceHeading(l, weapons),
+        '(a) un arma marcial y un escudo or (b) dos armas marciales',
       );
-      // A label the glossary knows is the item's name.
-      expect(equipmentOptionTitle(choices[0].options[0]), 'Cota de malla');
-      expect(equipmentOptionTitle(choices[2].options[1]), 'Dos hachas de mano');
+      expect(equipmentOptionTitle(l, choices[0].options[0]), 'Cota de malla');
+      expect(equipmentOptionTitle(l, choices[2].options[1]), 'Dos hachas de mano');
     });
 
-    test('el clérigo conserva "si eres competente"', () {
+    test('the cleric keeps "if proficient"', () {
       final choices = _kitOf('cleric').choices;
       final warhammer = choices
           .expand((c) => c.options)
           .firstWhere((o) => o.label.startsWith('Warhammer'));
-      expect(equipmentOptionTitle(warhammer), 'Un martillo de guerra (si eres competente)');
+      expect(equipmentOptionTitle(l, warhammer), 'Un martillo de guerra (if proficient)');
     });
 
-    test('lo que el glosario no conoce se queda como viene', () {
+    test('what the glossary does not know stays as it comes', () {
       const option = StartingEquipmentOption(
         label: 'A vorpal teacup and a shield',
         items: [
@@ -74,22 +81,23 @@ void main() {
           StartingItem(item: 'shield', name: 'Shield'),
         ],
       );
-      expect(composedEquipmentOption(option), isNull);
-      expect(equipmentOptionTitle(option), 'A vorpal teacup and a shield');
+      expect(composedEquipmentOption(l, option), isNull);
+      expect(equipmentOptionTitle(l, option), 'A vorpal teacup and a shield');
       const choice = StartingEquipmentChoice(
         description: '(a) a vorpal teacup and a shield or (b) two martial weapons',
         options: [
           option,
           StartingEquipmentOption(
             label: 'Two martial weapons',
-            categories: [StartingCategoryPick(category: 'martial-weapons', name: 'Martial', choose: 2)],
+            categories: [
+              StartingCategoryPick(category: 'martial-weapons', name: 'Martial', choose: 2),
+            ],
           ),
         ],
       );
-      expect(equipmentChoiceHeading(choice), choice.description);
-      // Without structured data, the label as given.
+      expect(equipmentChoiceHeading(l, choice), choice.description);
       expect(
-        equipmentOptionTitle(const StartingEquipmentOption(label: 'Anything you like')),
+        equipmentOptionTitle(l, const StartingEquipmentOption(label: 'Anything you like')),
         'Anything you like',
       );
     });

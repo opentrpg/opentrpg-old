@@ -13,8 +13,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatItemsTitle => 'Objetos de combate';
 
   @override
-  String get combatItemsLoadError =>
-      'No se pudo cargar el inventario. Reintentar';
+  String get combatItemsLoadError => 'No se pudo cargar el inventario. Reintentar';
 
   @override
   String get combatItemsEmpty => 'Sin objetos de combate.';
@@ -364,8 +363,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Faltan las iniciativas de $count jugadores: escribe sus tiradas en sus filas.',
+      other: 'Faltan las iniciativas de $count jugadores: escribe sus tiradas en sus filas.',
       one: 'Falta la iniciativa de un jugador: escribe su tirada en su fila.',
       zero: 'Todos tienen iniciativa.',
     );
@@ -484,8 +482,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterNobodyTitle => 'Nadie en combate';
 
   @override
-  String get encounterNobodyMessage =>
-      'Empieza con el grupo y después suma los monstruos.';
+  String get encounterNobodyMessage => 'Empieza con el grupo y después suma los monstruos.';
 
   @override
   String get encounterAddParty => 'Sumar al grupo';
@@ -512,19 +509,16 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterHintGroupWindows => 'Ventanas de la mesa';
 
   @override
-  String get encounterHintNext =>
-      'Siguiente turno (el primero, si aún no empezó)';
+  String get encounterHintNext => 'Siguiente turno (el primero, si aún no empezó)';
 
   @override
   String get encounterHintPrevious => 'Turno anterior';
 
   @override
-  String get encounterHintRoll =>
-      'Tirar la iniciativa de los monstruos y los PNJ';
+  String get encounterHintRoll => 'Tirar la iniciativa de los monstruos y los PNJ';
 
   @override
-  String get encounterHintEscWide =>
-      'Cerrar la hoja abierta o la ventana en primer plano';
+  String get encounterHintEscWide => 'Cerrar la hoja abierta o la ventana en primer plano';
 
   @override
   String get encounterHintEscNarrow => 'Cerrar la hoja abierta';
@@ -545,8 +539,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterHintDividersKey => 'Divisores';
 
   @override
-  String get encounterHintDividers =>
-      'Cambiar el ancho del panel y el alto de cada ventana fijada';
+  String get encounterHintDividers => 'Cambiar el ancho del panel y el alto de cada ventana fijada';
 
   @override
   String get encounterHintMemoryKey => 'Memoria';
@@ -615,8 +608,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'El orden del combate: quién juega y cuándo, con la vida de cada uno.';
 
   @override
-  String get toolRailHelpInitiativeNextDoes =>
-      'pasa al que sigue; el primero, si aún no empezó.';
+  String get toolRailHelpInitiativeNextDoes => 'pasa al que sigue; el primero, si aún no empezó.';
 
   @override
   String get toolRailHelpInitiativeRollDoes =>
@@ -630,8 +622,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpFilter => 'Filtro';
 
   @override
-  String get toolRailHelpFilterDoes =>
-      'muestra solo a los aliados, los neutrales o los enemigos.';
+  String get toolRailHelpFilterDoes => 'muestra solo a los aliados, los neutrales o los enemigos.';
 
   @override
   String get toolRailHelpRow => 'Una fila';
@@ -669,8 +660,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpInCombat => 'En combate';
 
   @override
-  String get toolRailHelpInCombatDoes =>
-      'ya está peleando: no se suma dos veces.';
+  String get toolRailHelpInCombatDoes => 'ya está peleando: no se suma dos veces.';
 
   @override
   String get toolRailHelpDocumentsPurpose =>
@@ -713,15 +703,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpAnother => 'Otro';
 
   @override
-  String get toolRailHelpAnotherDoes =>
-      'inventa otro nombre (y otra raza, si no está fija).';
+  String get toolRailHelpAnotherDoes => 'inventa otro nombre (y otra raza, si no está fija).';
 
   @override
   String get toolRailHelpPadlock => 'Candado';
 
   @override
-  String get toolRailHelpPadlockDoes =>
-      'fija la raza: \"Otro\" solo cambia el nombre.';
+  String get toolRailHelpPadlockDoes => 'fija la raza: \"Otro\" solo cambia el nombre.';
 
   @override
   String get toolRailHelpSave => 'Guardar';
@@ -738,8 +726,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpImagesAdd => 'Agregar imagen de la compu';
 
   @override
-  String get toolRailHelpImagesAddDoes =>
-      'elige un archivo y lo suma a la lista.';
+  String get toolRailHelpImagesAddDoes => 'elige un archivo y lo suma a la lista.';
 
   @override
   String get toolRailHelpImage => 'Una imagen';
@@ -756,15 +743,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'otro toque la quita: vuelve el mapa que había, o la pantalla de espera.';
 
   @override
-  String get toolRailHelpImageRemoveDoes =>
-      'la quita de la lista (el archivo no se toca).';
+  String get toolRailHelpImageRemoveDoes => 'la quita de la lista (el archivo no se toca).';
 
   @override
   String get toolRailHelpBring => 'Llevar a la mesa';
 
   @override
-  String get toolRailHelpBringDoes =>
-      'en el mapa, vuelve a poner el mapa en el proyector.';
+  String get toolRailHelpBringDoes => 'en el mapa, vuelve a poner el mapa en el proyector.';
 
   @override
   String get toolRailHelpRollsPurpose =>
@@ -774,15 +759,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpRollsTotal => 'Número a la derecha';
 
   @override
-  String get toolRailHelpRollsTotalDoes =>
-      'el total; dorado si fue crítico, rojo si fue pifia.';
+  String get toolRailHelpRollsTotalDoes => 'el total; dorado si fue crítico, rojo si fue pifia.';
 
   @override
   String get toolRailHelpRollsDetail => 'Debajo del nombre';
 
   @override
-  String get toolRailHelpRollsDetailDoes =>
-      'la hora, la expresión y los dados que salieron.';
+  String get toolRailHelpRollsDetailDoes => 'la hora, la expresión y los dados que salieron.';
 
   @override
   String get attitudeAlly => 'Aliado';
@@ -806,8 +789,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get attitudeAll => 'Todos';
 
   @override
-  String get attitudeLocked =>
-      'Los personajes de los jugadores siempre son aliados';
+  String get attitudeLocked => 'Los personajes de los jugadores siempre son aliados';
 
   @override
   String attitudeFilterCount(String label, int count) {
@@ -900,8 +882,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatantSheetInitiative => 'Iniciativa';
 
   @override
-  String get combatantSheetLoadError =>
-      'No se pudo cargar la ficha de la criatura.';
+  String get combatantSheetLoadError => 'No se pudo cargar la ficha de la criatura.';
 
   @override
   String get combatantSheetOpenFull => 'Ver hoja completa';
@@ -974,19 +955,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get addCreatureSearch => 'Buscar por nombre o tipo';
 
   @override
-  String get addCreatureLoadError =>
-      'No se pudo cargar el compendio. Reintentar';
+  String get addCreatureLoadError => 'No se pudo cargar el compendio. Reintentar';
 
   @override
   String get addCreatureNone => 'Ninguna criatura coincide.';
 
   @override
-  String addCreatureSubtitle(
-    String type,
-    String rating,
-    int armorClass,
-    int hitPoints,
-  ) {
+  String addCreatureSubtitle(String type, String rating, int armorClass, int hitPoints) {
     return '$type · VD $rating · CA $armorClass · $hitPoints PG';
   }
 
@@ -1009,10 +984,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String addCharacterTitle(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'npc': 'Añadir PNJ',
-      'other': 'Añadir personaje',
-    });
+    String _temp0 = intl.Intl.selectLogic(kind, {'npc': 'Añadir PNJ', 'other': 'Añadir personaje'});
     return '$_temp0';
   }
 
@@ -1067,8 +1039,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get charactersWindowEmptyTitle => 'Sin personajes';
 
   @override
-  String get charactersWindowEmptyMessage =>
-      'La campaña no tiene personajes activos.';
+  String get charactersWindowEmptyMessage => 'La campaña no tiene personajes activos.';
 
   @override
   String get charactersWindowPlayers => 'Jugadores';
@@ -1112,8 +1083,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get npcGeneratorOpenSheet => 'Abrir hoja';
 
   @override
-  String get npcGeneratorRacesError =>
-      'No se pudieron cargar las razas. Reintentar';
+  String get npcGeneratorRacesError => 'No se pudieron cargar las razas. Reintentar';
 
   @override
   String get npcGeneratorNoRaces => 'La campaña no tiene razas disponibles.';
@@ -1137,8 +1107,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get npcGeneratorLock => 'Fijar la raza';
 
   @override
-  String get npcGeneratorLater =>
-      'La clase, el lugar y el resto se completan después, en su hoja.';
+  String get npcGeneratorLater => 'La clase, el lugar y el resto se completan después, en su hoja.';
 
   @override
   String get npcGeneratorSave => 'Guardar';
@@ -1147,8 +1116,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get npcGeneratorSaveJoin => 'Guardar y sumar al combate';
 
   @override
-  String get projectorImagesDesktopOnly =>
-      'El proyector solo está en la app de escritorio.';
+  String get projectorImagesDesktopOnly => 'El proyector solo está en la app de escritorio.';
 
   @override
   String get projectorImagesOff =>
@@ -1464,8 +1432,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get catalogClassCasting => 'Lanzamiento';
 
   @override
-  String get catalogClassCountsAsCaster =>
-      'Cuenta como un nivel más de tu clase lanzadora';
+  String get catalogClassCountsAsCaster => 'Cuenta como un nivel más de tu clase lanzadora';
 
   @override
   String get catalogClassHitDie => 'Dado de golpe';
@@ -1763,8 +1730,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get catalogRollTableNoEntry =>
-      'La tabla no tiene entrada para este resultado.';
+  String get catalogRollTableNoEntry => 'La tabla no tiene entrada para este resultado.';
 
   @override
   String get catalogRollTableSearch => 'Buscar en la tabla';
@@ -1819,8 +1785,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'No hay tablas de tirada. Llegan con los paquetes de contenido.';
 
   @override
-  String get catalogCompendiumNoRules =>
-      'No hay reglas. Llegan con los paquetes de contenido.';
+  String get catalogCompendiumNoRules => 'No hay reglas. Llegan con los paquetes de contenido.';
 
   @override
   String catalogCompendiumHitDie(int die) {
@@ -1989,4 +1954,902 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String attunementReplaced(String name, String dropped) {
     return '$name sintonizado; has dejado $dropped.';
   }
+
+  @override
+  String levelUpChoicesReplaces(String replaced) {
+    return 'Sustituye a $replaced';
+  }
+
+  @override
+  String levelUpChoicesNamesReplacing(String names, String replaced) {
+    return '$names (sustituye a $replaced)';
+  }
+
+  @override
+  String get levelUpChoicesRaceBackground => 'Raza y trasfondo';
+
+  @override
+  String levelUpChoicesClassLevel(String className, int level) {
+    return '$className · nivel $level';
+  }
+
+  @override
+  String levelUpChoicesLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String get levelUpChoicesTitle => 'Elecciones';
+
+  @override
+  String get levelUpChoicesEmpty => 'Aún no has hecho elecciones al subir de nivel.';
+
+  @override
+  String get levelUpViewMore => 'Ver más';
+
+  @override
+  String get levelUpViewLess => 'Ver menos';
+
+  @override
+  String levelUpCost(String cost) {
+    return 'Coste: $cost';
+  }
+
+  @override
+  String levelUpPrerequisite(String text) {
+    return 'Requisito: $text';
+  }
+
+  @override
+  String get levelUpRequirementsUnmet => 'No cumples los requisitos.';
+
+  @override
+  String get levelUpStepClass => 'Clase';
+
+  @override
+  String get levelUpStepHitPoints => 'Puntos de golpe';
+
+  @override
+  String get levelUpStepReview => 'Resumen';
+
+  @override
+  String get levelUpStepChoice => 'Elección';
+
+  @override
+  String get levelUpTitle => 'Subir de nivel';
+
+  @override
+  String levelUpTitleNamed(String name) {
+    return 'Subir de nivel · $name';
+  }
+
+  @override
+  String levelUpStepCounter(int step, int total, String title) {
+    return 'Paso $step de $total · $title';
+  }
+
+  @override
+  String get levelUpBack => 'Atrás';
+
+  @override
+  String get levelUpConfirm => 'Confirmar';
+
+  @override
+  String get levelUpNext => 'Siguiente';
+
+  @override
+  String levelUpHpConPlus(int value) {
+    return '+ Con $value';
+  }
+
+  @override
+  String levelUpHpConMinus(int value) {
+    return '− Con $value';
+  }
+
+  @override
+  String levelUpHpTotal(String con, int total) {
+    return '$con = +$total PG';
+  }
+
+  @override
+  String get levelUpHpTitle => 'Puntos de golpe';
+
+  @override
+  String levelUpHpSubtitle(int die) {
+    return 'Tira 1d$die y escribe el resultado';
+  }
+
+  @override
+  String levelUpHpRange(int die) {
+    return 'Entre 1 y $die';
+  }
+
+  @override
+  String get levelUpHpRollLabel => 'Puntos de golpe';
+
+  @override
+  String levelUpHpRollLabelLevel(int level) {
+    return 'Puntos de golpe (nivel $level)';
+  }
+
+  @override
+  String levelUpHpUseFixed(int value) {
+    return 'Usar el valor fijo ($value)';
+  }
+
+  @override
+  String get levelUpHpFixedHint =>
+      'El Manual del jugador permite tomar el valor fijo (mitad del dado + 1) en lugar de tirar.';
+
+  @override
+  String get levelUpHpMinimum => 'Mínimo 1 punto de golpe por nivel.';
+
+  @override
+  String get levelUpRetry => 'Reintentar';
+
+  @override
+  String levelUpClassTitle(int level) {
+    return 'Subes a nivel $level';
+  }
+
+  @override
+  String get levelUpClassPick => 'Elige la clase en la que ganas el nivel.';
+
+  @override
+  String levelUpClassGain(String name) {
+    return 'Ganas un nivel de $name.';
+  }
+
+  @override
+  String get levelUpClassAuxiliary => 'Nivel auxiliar';
+
+  @override
+  String get levelUpClassAuxiliaryNote =>
+      'Un nivel único que se toma una sola vez y cuenta para tu nivel de personaje.';
+
+  @override
+  String get levelUpClassFeatures => 'Rasgos que ganas';
+
+  @override
+  String get levelUpClassNoFeatures => 'No ganas rasgos automáticos en este nivel.';
+
+  @override
+  String levelUpFeatureLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String levelUpFeatureSubclassLevel(int level) {
+    return 'Subclase · nivel $level';
+  }
+
+  @override
+  String get levelUpFeatureNoDescription => 'Sin descripción.';
+
+  @override
+  String get levelUpClassNew => 'Nueva clase · nivel 1';
+
+  @override
+  String levelUpClassLevels(int from, int to) {
+    return 'Nivel $from → $to';
+  }
+
+  @override
+  String levelUpClassPrerequisites(String text) {
+    return 'Requisitos: $text';
+  }
+
+  @override
+  String get levelUpChoiceReplaceOptional => 'Puedes sustituir una elección anterior (opcional).';
+
+  @override
+  String levelUpChoiceCount(int count, int needed) {
+    return '$count de $needed';
+  }
+
+  @override
+  String levelUpChoiceLanguage(int number) {
+    return 'Idioma $number';
+  }
+
+  @override
+  String levelUpChoiceTool(int number) {
+    return 'Herramienta $number';
+  }
+
+  @override
+  String levelUpChoiceOther(int number) {
+    return 'Elección $number';
+  }
+
+  @override
+  String get levelUpChoiceReplaceKnown => 'Sustituir uno conocido';
+
+  @override
+  String get levelUpChoiceReplaceHint =>
+      'Opcional: cambia una elección anterior por otra nueva (eliges una más).';
+
+  @override
+  String get levelUpChoiceNothingNew => 'No hay nada nuevo que elegir en este nivel.';
+
+  @override
+  String get levelUpChoiceNoOptions => 'No hay opciones disponibles.';
+
+  @override
+  String get levelUpChoiceSearch => 'Buscar';
+
+  @override
+  String get levelUpChoiceAll => 'Todos';
+
+  @override
+  String get levelUpChoiceNoMatch => 'Ninguna opción coincide.';
+
+  @override
+  String get levelUpImprovementTab => 'Mejora';
+
+  @override
+  String get levelUpFeatTab => 'Dote';
+
+  @override
+  String get levelUpFeatOrOptionTab => 'Dote u opción';
+
+  @override
+  String levelUpAsiHint(int max) {
+    return '+2 a una característica o +1 a dos (máximo $max).';
+  }
+
+  @override
+  String levelUpAsiTotal(int total, int points) {
+    return 'Puntos repartidos: $total de $points';
+  }
+
+  @override
+  String levelUpAsiCap(int max) {
+    return 'máx. $max';
+  }
+
+  @override
+  String get levelUpAsiRemove => 'Quitar un punto';
+
+  @override
+  String get levelUpAsiAdd => 'Añadir un punto';
+
+  @override
+  String get levelUpFeatNone => 'No hay dotes disponibles en esta partida.';
+
+  @override
+  String get levelUpFeatGroupFeats => 'Dotes';
+
+  @override
+  String get levelUpFeatGroupClassOptions => 'Opciones de clase';
+
+  @override
+  String levelUpFeatGroupClassOptionsNamed(String name) {
+    return 'Opciones de clase · $name';
+  }
+
+  @override
+  String levelUpFeatRaises(String name, int amount) {
+    return '$name sube +$amount a:';
+  }
+
+  @override
+  String levelUpFeatLosesSaves(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salvaciones',
+      one: '1 salvación',
+    );
+    return 'Con $name pierdes la competencia en $_temp0:';
+  }
+
+  @override
+  String levelUpReviewReplaces(String replaced) {
+    return 'sustituye a $replaced';
+  }
+
+  @override
+  String get levelUpReviewUnset => 'Sin elegir';
+
+  @override
+  String levelUpReviewSubtitle(int level) {
+    return 'Revisa tus elecciones antes de subir a nivel $level.';
+  }
+
+  @override
+  String get levelUpReviewNothingOptional => 'Nada (opcional)';
+
+  @override
+  String get levelUpReviewPrepareNote =>
+      'Al confirmar se abre \"Preparar conjuros\" para revisar los conjuros preparados con tu nuevo nivel.';
+
+  @override
+  String get levelUpReviewNewFeatures => 'Rasgos nuevos';
+
+  @override
+  String get levelUpReviewEdit => 'Editar';
+
+  @override
+  String get wizardStepName => 'Nombre';
+
+  @override
+  String get wizardStepRace => 'Raza';
+
+  @override
+  String get wizardStepClass => 'Clase';
+
+  @override
+  String get wizardStepAbilities => 'Características';
+
+  @override
+  String get wizardStepBackground => 'Trasfondo y competencias';
+
+  @override
+  String get wizardStepPersonality => 'Personalidad';
+
+  @override
+  String get wizardStepOrigin => 'Elecciones de raza y trasfondo';
+
+  @override
+  String get wizardStepStarterFeat => 'Dote inicial';
+
+  @override
+  String get wizardStepEquipment => 'Equipo';
+
+  @override
+  String get wizardStepSpells => 'Hechizos';
+
+  @override
+  String get wizardStepReview => 'Revisión';
+
+  @override
+  String wizardStepError(String step, String error) {
+    return '$step: $error';
+  }
+
+  @override
+  String wizardStepNotApplicable(String step) {
+    return '$step: no aplica';
+  }
+
+  @override
+  String get wizardTitle => 'Nuevo personaje';
+
+  @override
+  String get wizardDiscardTitle => '¿Descartar el personaje?';
+
+  @override
+  String get wizardDiscardBody => 'Se perderán los datos que has introducido.';
+
+  @override
+  String get wizardDiscardKeep => 'Seguir editando';
+
+  @override
+  String get wizardDiscardConfirm => 'Descartar';
+
+  @override
+  String wizardStepCounter(int step, int total, String title) {
+    return 'Paso $step de $total · $title';
+  }
+
+  @override
+  String get wizardBack => 'Atrás';
+
+  @override
+  String get wizardCreate => 'Crear personaje';
+
+  @override
+  String get wizardNext => 'Siguiente';
+
+  @override
+  String wizardAbilitiesPointsLeft(int left, int budget) {
+    return 'Puntos restantes: $left / $budget';
+  }
+
+  @override
+  String wizardAbilitiesAssignArray(String values) {
+    return 'Asigna $values una sola vez cada valor.';
+  }
+
+  @override
+  String get wizardAbilitiesRollHelp =>
+      'Tira 4d6 seis veces, descarta el dado menor de cada tirada y escribe los totales, o usa el dado virtual.';
+
+  @override
+  String wizardAbilitiesSorted(String values) {
+    return 'Valores ordenados: $values. Asigna cada uno una sola vez.';
+  }
+
+  @override
+  String wizardAbilitiesRacialApplied(String bonuses) {
+    return 'Bonos raciales aplicados: $bonuses';
+  }
+
+  @override
+  String get wizardAbilitiesSubtract => 'Restar';
+
+  @override
+  String get wizardAbilitiesAdd => 'Sumar';
+
+  @override
+  String wizardAbilitiesRaceBonus(String bonus) {
+    return ' · raza $bonus';
+  }
+
+  @override
+  String wizardAbilitiesRollLabel(int number) {
+    return 'Característica: tirada $number';
+  }
+
+  @override
+  String wizardAbilitiesRoll(int number) {
+    return 'Tirada $number';
+  }
+
+  @override
+  String wizardAbilitiesRollRange(int min, int max) {
+    return '$min a $max';
+  }
+
+  @override
+  String get wizardAbilitiesRollAll => 'Tirar las seis';
+
+  @override
+  String get wizardRetry => 'Reintentar';
+
+  @override
+  String get wizardNameLabel => 'Nombre del personaje';
+
+  @override
+  String get wizardAlignmentLabel => 'Alineamiento (opcional)';
+
+  @override
+  String get wizardAlignmentNone => 'Sin definir';
+
+  @override
+  String get wizardOwnerLabel => 'Para';
+
+  @override
+  String get wizardOwnerNpc => 'PNJ (sin jugador)';
+
+  @override
+  String wizardRaceSpeed(int feet) {
+    return 'Velocidad $feet pies';
+  }
+
+  @override
+  String get wizardSubrace => 'Subraza';
+
+  @override
+  String get wizardRacialBonuses => 'Aplicar bonos raciales';
+
+  @override
+  String get wizardRacialBonusesHint => 'Se suman a las puntuaciones base.';
+
+  @override
+  String get wizardClassStartLevel => 'Nivel inicial: 1';
+
+  @override
+  String wizardClassHitDie(int die) {
+    return 'Dado de golpe d$die';
+  }
+
+  @override
+  String get wizardClassCasts => 'Lanza conjuros';
+
+  @override
+  String wizardClassCastsWith(String ability) {
+    return 'Lanza conjuros ($ability)';
+  }
+
+  @override
+  String get wizardClassNoCast => 'No lanza conjuros';
+
+  @override
+  String wizardClassSaves(String saves) {
+    return 'Salvaciones: $saves';
+  }
+
+  @override
+  String wizardClassSkills(int count) {
+    return 'Habilidades a elegir: $count';
+  }
+
+  @override
+  String get wizardSubclass => 'Subclase';
+
+  @override
+  String get wizardOriginNothing => 'No hay nada que elegir.';
+
+  @override
+  String get wizardStarterFeatTitle => 'Dote inicial';
+
+  @override
+  String get wizardStarterFeatSubtitle =>
+      'La campaña permite empezar con una dote inicial. Es opcional: puedes seguir sin elegir ninguna.';
+
+  @override
+  String get wizardStarterFeatNone => 'No hay dotes iniciales disponibles para este personaje.';
+
+  @override
+  String get wizardSpellsPickCantrips => 'Elegir trucos';
+
+  @override
+  String get wizardSpellsPickBook => 'Elegir hechizos del libro';
+
+  @override
+  String get wizardSpellsPick => 'Elegir hechizos';
+
+  @override
+  String wizardSpellsCounter(String title, int count, int max) {
+    return '$title $count/$max';
+  }
+
+  @override
+  String get wizardSpellsDetail => 'Ver detalle';
+
+  @override
+  String get wizardSpellsCantrips => 'Trucos';
+
+  @override
+  String get wizardSpellsBook => 'Libro de hechizos';
+
+  @override
+  String get wizardSpellsSpells => 'Hechizos';
+
+  @override
+  String get wizardSpellsBookHint =>
+      'Copias estos hechizos a tu libro; de ellos preparas solo algunos.';
+
+  @override
+  String wizardSpellsPrepared(int count, int max) {
+    return 'Preparados $count/$max';
+  }
+
+  @override
+  String get wizardSpellsPreparedHint => 'Nivel de mago + modificador de Inteligencia (mínimo 1).';
+
+  @override
+  String get wizardSpellsPickFirst => 'Elige primero los hechizos del libro.';
+
+  @override
+  String get wizardPersonalityWrite =>
+      'Escribe dos rasgos de personalidad, un ideal, un vínculo y un defecto.';
+
+  @override
+  String wizardPersonalityRoll(String name) {
+    return 'Tira o elige en las tablas de $name, o escribe tu propio texto.';
+  }
+
+  @override
+  String get wizardPersonalityDetail => 'Detalle del trasfondo';
+
+  @override
+  String wizardPersonalityRollDie(int sides) {
+    return 'Tirar d$sides';
+  }
+
+  @override
+  String wizardPersonalityTrait(int number) {
+    return 'Rasgo $number';
+  }
+
+  @override
+  String get wizardBackgroundLabel => 'Trasfondo';
+
+  @override
+  String get wizardBackgroundNone => 'Sin trasfondo';
+
+  @override
+  String wizardBackgroundSkills(String skills) {
+    return 'Habilidades del trasfondo: $skills';
+  }
+
+  @override
+  String wizardBackgroundEquipment(String text) {
+    return 'Equipo: $text';
+  }
+
+  @override
+  String get wizardClassSkillsTitle => 'Habilidades de clase';
+
+  @override
+  String wizardClassSkillsCounter(int count, int max) {
+    return 'Habilidades de clase $count/$max';
+  }
+
+  @override
+  String wizardClassSkillsDeltaMinus(int count) {
+    return 'Tu dote inicial resta $count a las habilidades de clase';
+  }
+
+  @override
+  String wizardClassSkillsDeltaPlus(int count) {
+    return 'Tu dote inicial suma $count a las habilidades de clase';
+  }
+
+  @override
+  String get wizardSkillFromBackground => 'Del trasfondo';
+
+  @override
+  String wizardSkillAbility(String ability) {
+    return 'Característica: $ability';
+  }
+
+  @override
+  String get wizardLanguagesTitle => 'Idiomas';
+
+  @override
+  String get wizardLanguagesNone => 'Tu raza y trasfondo no te dan idiomas adicionales';
+
+  @override
+  String wizardLanguagesCounter(int count, int max) {
+    return 'Idiomas a elegir $count/$max';
+  }
+
+  @override
+  String wizardLanguagesRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Te quedan $count idiomas por elegir',
+      one: 'Te queda 1 idioma por elegir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wizardLanguagesStandard => 'Estándar';
+
+  @override
+  String get wizardLanguagesExotic => 'Exóticos';
+
+  @override
+  String get wizardLanguageFromRace => 'De la raza';
+
+  @override
+  String get wizardReviewPlayer => 'Jugador';
+
+  @override
+  String get wizardReviewNpc => 'PNJ';
+
+  @override
+  String get wizardReviewOtherPlayer => 'Otro jugador';
+
+  @override
+  String wizardReviewFor(String owner) {
+    return 'Para: $owner';
+  }
+
+  @override
+  String get wizardReviewNoRacial => 'Sin bonos raciales';
+
+  @override
+  String get wizardReviewLevelOne => 'Nivel 1';
+
+  @override
+  String wizardReviewBackground(String name) {
+    return 'Trasfondo: $name';
+  }
+
+  @override
+  String get wizardReviewBackgroundNone => 'ninguno';
+
+  @override
+  String wizardReviewSkills(String skills) {
+    return 'Habilidades: $skills';
+  }
+
+  @override
+  String wizardReviewLanguages(String languages) {
+    return 'Idiomas: $languages';
+  }
+
+  @override
+  String get wizardReviewPersonalityIncomplete => 'Incompleta (puedes completarla en la hoja)';
+
+  @override
+  String get wizardReviewNoStarterFeat => 'Sin dote inicial';
+
+  @override
+  String get wizardReviewNoEquipment => 'Sin equipo inicial';
+
+  @override
+  String wizardReviewTrinket(String name) {
+    return 'Baratija: $name';
+  }
+
+  @override
+  String wizardReviewGold(String amount) {
+    return 'Oro inicial: $amount po';
+  }
+
+  @override
+  String get wizardReviewNoSpells => 'Sin hechizos elegidos';
+
+  @override
+  String wizardReviewInBook(String name) {
+    return '$name (en el libro)';
+  }
+
+  @override
+  String wizardReviewOriginLine(String name, String picks) {
+    return '$name: $picks';
+  }
+
+  @override
+  String get wizardReviewNotes => 'Notas (opcional)';
+
+  @override
+  String get wizardReviewEdit => 'Editar';
+
+  @override
+  String wizardEquipmentIfProficient(String text) {
+    return '$text (si eres competente)';
+  }
+
+  @override
+  String wizardEquipmentOr(String list, String last) {
+    return '$list o $last';
+  }
+
+  @override
+  String wizardEquipmentQuantity(int quantity) {
+    return 'Cantidad: $quantity';
+  }
+
+  @override
+  String get wizardEquipmentInitial => 'Equipo inicial';
+
+  @override
+  String get wizardEquipmentInitialHint =>
+      'Lo que te dan tu clase y tu trasfondo con las elecciones de arriba.';
+
+  @override
+  String get wizardEquipmentComplete => 'Completa las elecciones para ver tu equipo.';
+
+  @override
+  String get wizardEquipmentFromClass => 'De la clase';
+
+  @override
+  String get wizardEquipmentFromBackground => 'Del trasfondo';
+
+  @override
+  String wizardEquipmentGoldAmount(String amount) {
+    return '$amount po';
+  }
+
+  @override
+  String get wizardEquipmentGold => 'Oro inicial';
+
+  @override
+  String get wizardEquipmentChoices => 'Elecciones';
+
+  @override
+  String wizardEquipmentChoicesCounter(int done, int total) {
+    return 'Elecciones $done de $total';
+  }
+
+  @override
+  String wizardEquipmentPick(int count, String category) {
+    return 'Elegir $count: $category';
+  }
+
+  @override
+  String wizardEquipmentPicked(String names, int count, int max) {
+    return '$names ($count/$max)';
+  }
+
+  @override
+  String get wizardEquipmentDone => 'Listo';
+
+  @override
+  String wizardEquipmentDoneCount(int count) {
+    return 'Listo ($count)';
+  }
+
+  @override
+  String get wizardEquipmentNoKit => 'No tienes competencia con ningún kit todavía.';
+
+  @override
+  String wizardEquipmentCategoryCounter(int choose, int picked) {
+    return 'Elige $choose: $picked de $choose';
+  }
+
+  @override
+  String wizardEquipmentGoldRoll(String dice) {
+    return 'Tira $dice y escribe el resultado';
+  }
+
+  @override
+  String wizardEquipmentGoldBetween(int min, int max) {
+    return 'Entre $min y $max';
+  }
+
+  @override
+  String wizardEquipmentGoldRange(int min, int max) {
+    return 'La tirada va de $min a $max';
+  }
+
+  @override
+  String wizardEquipmentGoldPreview(int multiplier, int total) {
+    return '× $multiplier = $total po';
+  }
+
+  @override
+  String get wizardEquipmentKeepBackground => 'Conservar el equipo del trasfondo';
+
+  @override
+  String get wizardEquipmentTrinket => 'Baratija';
+
+  @override
+  String get wizardEquipmentTrinketHint =>
+      'Opcional: un objeto curioso con el que empieza tu personaje.';
+
+  @override
+  String get wizardEquipmentTrinketRoll => 'Tira 1d100 y escribe el resultado';
+
+  @override
+  String wizardEquipmentTrinketBetween(int min, int max) {
+    return 'Entre $min y $max';
+  }
+
+  @override
+  String get wizardEquipmentTrinketDescribe => 'Describe tu baratija';
+
+  @override
+  String wizardEquipmentTrinketHelper(String name) {
+    return 'Se añade al inventario como \"$name\".';
+  }
+
+  @override
+  String get wizardEquipmentTrinketNone => 'Sin baratija';
+
+  @override
+  String get wizardEquipmentAddItem => 'Añadir objeto';
+
+  @override
+  String wizardEquipmentAdded(String name) {
+    return 'Añadido: $name';
+  }
+
+  @override
+  String get wizardEquipmentIntroStructured =>
+      'Elige el equipo inicial o tira el oro inicial. Puedes añadir más objetos abajo.';
+
+  @override
+  String get wizardEquipmentIntroFree =>
+      'Opcional: añade ahora el equipo inicial o hazlo más tarde desde el inventario.';
+
+  @override
+  String get wizardEquipmentModeKit => 'Equipo de clase y trasfondo';
+
+  @override
+  String get wizardEquipmentClass => 'Equipo de clase';
+
+  @override
+  String get wizardEquipmentBackground => 'Equipo de trasfondo';
+
+  @override
+  String get wizardEquipmentOthers => 'Otros objetos';
+
+  @override
+  String get wizardEquipmentOthersHint => 'Objetos que añades tú, además del equipo inicial.';
+
+  @override
+  String get wizardEquipmentNoOthers => 'Ningún objeto añadido.';
+
+  @override
+  String get wizardEquipmentSubtract => 'Restar';
+
+  @override
+  String get wizardEquipmentAdd => 'Sumar';
+
+  @override
+  String get wizardEquipmentRemove => 'Quitar';
+
+  @override
+  String get wizardEquipmentAddAnother => 'Añadir otro objeto';
 }

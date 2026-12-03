@@ -1,0 +1,50 @@
+# D&D 5e module: character creation wizard
+
+Folder: `characters/ui/wizard/`. `CharacterWizardPage` creates a character step by step
+(name, race, class, abilities, background, personality, origin choices, starter feat,
+equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
+
+## Frame
+- `WizardStepInfo` gives each step its title (`titleOf(l)`), icon and review error. The origin
+  step is named by the controller (`originStepLabel`: race and background, the class, or
+  both); `titleIn(l, state)` resolves it.
+- Review errors read "<step>: <error>" with the first letter of the error in lower case,
+  unless it starts with a name ("Fighting style: ...") or an acronym.
+- `wizardStepError`: the review shows the first invalid step; any other step shows its own
+  error once the user tried to leave it (not while the origin choices load).
+- A step that does not apply to the character keeps its place in the rail (the total never
+  changes), hollow and faded, and says "not applicable".
+- The personality step is optional: leaving it incomplete only warns on "Next".
+- A failed save of the origin choices is kept as the page error; validation errors are
+  recomputed live. A failed creation shows the server's own explanation first and the generic
+  text only when it gave none.
+- Pages sit in a `ClipRect` so no card slides under the step title (12 dp above, 8 below).
+
+## Steps
+- Race and class: cards (`WizardChoiceCard`) with the info button next to the selection mark.
+  Auxiliary classes are never offered at creation. No icon on races: the same hood on every
+  race said nothing.
+- Abilities: method selector plus one row per ability. The standard array and rolled values
+  are assigned through a dropdown that offers only the free slots (so equal rolls stay
+  distinguishable). Rolled values are typed (4d6 drop lowest) or rolled with the virtual
+  dice, one by one or all six.
+- Background: the background, the class skills (counter turns red after a failed "Next") and
+  the languages (fixed ones are locked and come from the race).
+- Personality: each block can be rolled, picked from the table of the background or written;
+  an optional table of the background becomes the background detail.
+- Origin and starter feat: the same option cards as the level up; required choices block
+  "Next".
+- Spells: cantrips and level 1 spells with `n/max` counters; a spellbook class also picks the
+  prepared spells (level + Intelligence modifier, minimum 1).
+
+## Equipment
+- With structured starting equipment the player picks the kit (class and background choices)
+  or rolls the starting gold; free items are always available below.
+- The texts of an option come from `equipment_phrases.dart`: the label translated when the
+  glossary knows it, otherwise the option composed from its categories and items
+  ("a martial weapon and a shield"), otherwise the label as the content gives it. The
+  composed title keeps the original label under it.
+- Gold: the player rolls the class wealth dice and types the result; the preview multiplies it.
+  The background kit can be kept with the gold.
+- Trinket: roll 1d100 and type the result; with a trinket table the item is shown like the
+  other lines, without an entry the player describes it. Optional.

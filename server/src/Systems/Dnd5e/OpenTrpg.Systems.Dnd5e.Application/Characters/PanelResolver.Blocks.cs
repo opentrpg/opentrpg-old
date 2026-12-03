@@ -17,6 +17,19 @@ public static partial class PanelResolver
         return states.Any(character.HasState) || concentrates;
     }
 
+    private static bool Resolved(PanelRowDto row)
+    {
+        var resourceHeld = row.Resource is null || row.Uses is not null;
+        var costHeld = row.Cost is null || row.CostUses is not null;
+        return row.Kind switch
+        {
+            PanelKinds.Counter or PanelKinds.Boxes or PanelKinds.Pool or PanelKinds.StoredRolls => row.Uses is not null && costHeld,
+            PanelKinds.Die => row.Die is not null && resourceHeld,
+            PanelKinds.HitPointCast => true,
+            _ => resourceHeld && costHeld,
+        };
+    }
+
     private static PanelRowDto WithCastLevels(PanelRowDto row, ClassSpellcastingInfo? casting, int classLevel, IReadOnlyList<CharacterResourceDto> resources)
     {
         if (casting is not { Progression: ClassSpellcastingInfo.HitPoints, HitPointCost: { } cost })

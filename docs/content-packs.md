@@ -843,7 +843,10 @@ Expressions in panels (`bonus`, `values`, `expr`, `budget`, `compare.value` and 
 
 **Server.** The class detail (`/catalog/classes/{index}`) returns the raw `panel` (also per subclass).
 The character's combat summary returns `panels`: one per class, with the class rows and then the
-subclass's, only those whose `minLevel`–`maxLevel` range holds the class level, resolved for the character:
+subclass's, only those whose `minLevel`–`maxLevel` range holds the class level and that resolve for the character:
+a row whose `resource` or `cost.resource` the character does not hold (the resource of an option they did not
+pick, of a feature not reached yet) is left out, and so is a `die` row without a die at this level (a `byLevel`
+table that starts later). The rows sent are resolved for the character:
 `label`/`text` and `valueLabels` (`{ <value name>: label }`) in the request language, `uses` (`{ max, used }`;
 remaining = `max - used`) of the row's resource, `costUses` (the same for the resource of the `cost`), `spend` (`"slider"` or the fixed amount per use, a number), `cost` (`{ resource, amount }`), `die`,
 `bonus` and `values` evaluated, effects with `expr` as text plus `min`/`max`, `budget` and `compareValue`

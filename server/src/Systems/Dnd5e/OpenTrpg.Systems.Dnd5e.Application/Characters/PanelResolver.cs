@@ -25,6 +25,7 @@ public static partial class PanelResolver
                 .OrderBy(r => PanelKinds.Group(r.Kind))
                 .Select(r => Row(r, character, context, resources, new PanelListContext(entry.ClassIndex, catalog, lists) { SubclassIndex = entry.SubclassIndex }))
                 .Select(r => r.Kind == PanelKinds.HitPointCast ? WithCastLevels(r, catalog.Class(entry.ClassIndex)?.Spellcasting, entry.Level, resources) : r)
+                .Where(Resolved)
                 .ToList();
             if (rows.Count > 0)
             {

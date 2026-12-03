@@ -55,7 +55,8 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   subclasses. `PanelTexts` resolves each row's `localized` texts with the request's `ContentTexts` (class rows with the
   class source, subclass rows with the subclass source) before `PanelRow.Merge` folds a subclass row into the class
   row with the same id. `PanelResolver` resolves
-  them for the combat summary (`panels`, rows sorted by `PanelKinds.Group`; list items in `PanelLists`,
+  them for the combat summary (`panels`, rows sorted by `PanelKinds.Group`, without the rows `Resolved` rejects: a
+  `resource` or `cost.resource` the character lacks, or a `die` row without a die; list items in `PanelLists`,
   hit point casting levels in `PanelResolver.Blocks`); `PanelActionHandler` + `PanelEffectRunner` run every row but
   `note` and `list` for `POST …/class-actions`. The validator stores a `state` or `target` row as a row whose
   effects are its `state` effect (and the `concentrate` effect of a target's `spell`). States started by `state`

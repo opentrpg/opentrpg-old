@@ -33,7 +33,7 @@ public static class DependencyInjection
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(connectionString, npgsql => npgsql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
-        services.AddSchemaContext<CoreSchemaContext>(0, CoreSchemaContext.HistoryTable, CoreSchemaContext.BaselineMigrationId, CorePreReleaseCatchUp.Steps);
+        services.AddSchemaContext<CoreSchemaContext>(0, CoreSchemaContext.HistoryTable);
         services.AddScoped<SchemaInitializer>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();

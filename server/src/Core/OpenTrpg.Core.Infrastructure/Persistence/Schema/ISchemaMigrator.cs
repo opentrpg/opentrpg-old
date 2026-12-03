@@ -6,9 +6,7 @@ public interface ISchemaMigrator
 
     string HistoryTable { get; }
 
-    string BaselineMigrationId { get; }
-
-    IReadOnlyList<string> PreReleaseCatchUp { get; }
+    Task<IReadOnlyList<string>> UnknownAppliedMigrationsAsync(CancellationToken cancellationToken = default);
 
     Task MigrateAsync(CancellationToken cancellationToken = default);
 }

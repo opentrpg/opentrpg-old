@@ -23,56 +23,18 @@ public sealed class SchemaBootstrapTests
     }
 
     [PostgresFact]
-    public async Task A_database_of_the_last_public_release_is_brought_to_the_current_schema()
-    {
-        var connection = await PublicReleaseDatabaseAsync();
-
-        await MigrateAsync(connection);
-        await MigrateAsync(connection);
-
-        await AssertCurrentAsync(connection);
-    }
-
-    [PostgresFact]
-    public async Task A_database_with_a_later_unreleased_migration_is_brought_to_the_current_schema()
-    {
-        var connection = await PublicReleaseDatabaseAsync();
-        await PostgresDatabase.ExecuteAsync(connection,
-            "ALTER TABLE \"Users\" ADD COLUMN \"PreferredLanguage\" character varying(8); " +
-            $"INSERT INTO \"{CoreSchemaContext.HistoryTable}\" VALUES ('20261203000000_AddUserPreferredLanguage', '10.0.12');");
-
-        await MigrateAsync(connection);
-
-        await AssertCurrentAsync(connection);
-    }
-
-    [PostgresFact]
-    public async Task A_database_behind_the_last_public_release_is_refused_untouched()
+    public async Task A_database_created_before_1_0_0_is_refused_untouched()
     {
         var connection = await PostgresDatabase.CreateAsync();
         await PostgresDatabase.ExecuteAsync(connection,
             $"CREATE TABLE \"{CoreSchemaContext.HistoryTable}\" (\"MigrationId\" varchar(150) PRIMARY KEY, \"ProductVersion\" varchar(32) NOT NULL); " +
-            $"INSERT INTO \"{CoreSchemaContext.HistoryTable}\" VALUES ('20261005000000_Old', '10.0.0');");
+            $"INSERT INTO \"{CoreSchemaContext.HistoryTable}\" VALUES ('20261202123752_AddInspirationAndDesperationPoints', '10.0.12');");
 
         var error = await Assert.ThrowsAsync<InvalidOperationException>(() => MigrateAsync(connection));
 
-        Assert.Contains(LegacyHistoryBootstrap.PublicReleaseLastMigrationId, error.Message);
-        Assert.Equal(["20261005000000_Old"], await PostgresDatabase.HistoryAsync(connection, CoreSchemaContext.HistoryTable));
-    }
-
-    private static async Task<string> PublicReleaseDatabaseAsync()
-    {
-        var connection = await PostgresDatabase.CreateAsync();
-        await PostgresDatabase.ExecuteAsync(connection, await File.ReadAllTextAsync(PostgresDatabase.SchemaFile("public-release-schema.sql")));
-        return connection;
-    }
-
-    private static async Task AssertCurrentAsync(string connection)
-    {
-        Assert.Equal([CoreSchemaContext.BaselineMigrationId], await PostgresDatabase.HistoryAsync(connection, CoreSchemaContext.HistoryTable));
-        Assert.Equal([Dnd5eSchemaContext.BaselineMigrationId], await PostgresDatabase.HistoryAsync(connection, Dnd5eSchemaContext.HistoryTable));
-        var expected = (await File.ReadAllLinesAsync(PostgresDatabase.SchemaFile("expected-schema.txt"))).ToList();
-        Assert.Equal(expected, await PostgresDatabase.DescribeAsync(connection));
+        Assert.Contains("new database", error.Message, StringComparison.Ordinal);
+        Assert.Equal(["20261202123752_AddInspirationAndDesperationPoints"], await PostgresDatabase.HistoryAsync(connection, CoreSchemaContext.HistoryTable));
+        Assert.Empty(await PostgresDatabase.QueryAsync(connection, $"SELECT to_regclass('\"{Dnd5eSchemaContext.HistoryTable}\"')::text WHERE to_regclass('\"{Dnd5eSchemaContext.HistoryTable}\"') IS NOT NULL"));
     }
 
     private static async Task MigrateAsync(string connection)
@@ -84,8 +46,8 @@ public sealed class SchemaBootstrapTests
             .AddSingleton<IConfiguration>(configuration)
             .AddSingleton<IModelConfigurator, Dnd5eModelConfigurator>()
             .AddDbContext<AppDbContext>(options => options.UseNpgsql(connection))
-            .AddSchemaContext<CoreSchemaContext>(0, CoreSchemaContext.HistoryTable, CoreSchemaContext.BaselineMigrationId, CorePreReleaseCatchUp.Steps)
-            .AddSchemaContext<Dnd5eSchemaContext>(10, Dnd5eSchemaContext.HistoryTable, Dnd5eSchemaContext.BaselineMigrationId, Dnd5ePreReleaseCatchUp.Steps)
+            .AddSchemaContext<CoreSchemaContext>(0, CoreSchemaContext.HistoryTable)
+            .AddSchemaContext<Dnd5eSchemaContext>(10, Dnd5eSchemaContext.HistoryTable)
             .AddScoped<SchemaInitializer>();
         await using var provider = services.BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();

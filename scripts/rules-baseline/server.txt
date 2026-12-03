@@ -398,7 +398,6 @@ comments server/tests/OpenTrpg.Core.Api.Tests/Items/ShopEndpointsTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/PublicUrlTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Realtime/NotifierFailureTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Realtime/RealtimeTests.cs
-comments server/tests/OpenTrpg.Core.Api.Tests/Regression/ApiRegressionTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Releases/LoggingSetupTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Releases/ReleaseEndpointsTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Sessions/JournalTests.cs
@@ -565,7 +564,6 @@ length server/tests/OpenTrpg.Core.Api.Tests/Items/ItemTestHelpers.cs
 length server/tests/OpenTrpg.Core.Api.Tests/Items/PartyStashEndpointsTests.cs
 length server/tests/OpenTrpg.Core.Api.Tests/Items/ShopEndpointsTests.cs
 length server/tests/OpenTrpg.Core.Api.Tests/Realtime/RealtimeTests.cs
-length server/tests/OpenTrpg.Core.Api.Tests/Regression/ApiRegressionTests.cs
 length server/tests/OpenTrpg.Core.Api.Tests/Releases/ReleaseEndpointsTests.cs
 length server/tests/OpenTrpg.Core.Api.Tests/Sessions/ReminderTests.cs
 length server/tests/OpenTrpg.Core.Api.Tests/Sessions/SessionEndpointsTests.cs

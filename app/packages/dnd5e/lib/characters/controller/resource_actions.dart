@@ -1,3 +1,4 @@
+import 'package:opentrpg_core/core/alerts/alert_cue.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
 import '../models.dart';
@@ -19,16 +20,19 @@ mixin ResourceActions on CharacterControllerBase, CharacterActivityLog {
 
   Future<void> spendSpellSlot(int level, {int amount = 1}) async {
     await repository.spendSpellSlot(id, level, amount: amount);
+    cue(AlertCue.spend);
     await core.reload();
   }
 
   Future<void> restoreSpellSlot(int level, {int amount = 1}) async {
     await repository.restoreSpellSlot(id, level, amount: amount);
+    cue(AlertCue.recover);
     await core.reload();
   }
 
   Future<void> spendResource(String resourceId, {int amount = 1}) async {
     await repository.spendResource(id, resourceId, amount: amount);
+    cue(AlertCue.spend);
     await core.reload();
     final resource = ref
         .read(characterControllerProvider(id))
@@ -50,6 +54,7 @@ mixin ResourceActions on CharacterControllerBase, CharacterActivityLog {
 
   Future<void> restoreResource(String resourceId, {int amount = 1}) async {
     await repository.restoreResource(id, resourceId, amount: amount);
+    cue(AlertCue.recover);
     await core.reload();
   }
 

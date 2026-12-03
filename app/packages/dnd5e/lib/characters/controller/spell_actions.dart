@@ -1,3 +1,4 @@
+import 'package:opentrpg_core/core/alerts/alert_cue.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
 import '../models.dart';
@@ -76,6 +77,7 @@ mixin SpellActions on CharacterControllerBase, CharacterActivityLog, SheetAction
       ritual: ritual,
     );
     core.apply(result.character);
+    if (result.slotLevel != null) cue(AlertCue.spend);
     final name = result.character.dnd5e.spells
         .where((s) => s.spellIndex == spellIndex)
         .firstOrNull

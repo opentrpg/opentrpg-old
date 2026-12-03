@@ -67,7 +67,8 @@ enum AppIcons {
   hand('hand', Icons.pan_tool_outlined),
   pin('pin', Icons.add_location_alt_outlined),
   fog('fog', Icons.cloud_outlined),
-  undo('undo', Icons.undo);
+  undo('undo', Icons.undo),
+  bell('bell', Icons.notifications_none);
 
   const AppIcons(this.file, this.fallback);
 

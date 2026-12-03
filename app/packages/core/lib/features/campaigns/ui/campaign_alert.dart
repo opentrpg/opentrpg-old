@@ -3,34 +3,39 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/alerts/session_alerts.dart';
+
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
 import '../../../core/characters/models.dart';
 import '../../characters/data/characters_controller.dart';
-import '../data/campaigns_controller.dart';
 
-void raiseCampaignAlert(
-  WidgetRef ref, {
-  required String campaignId,
-  required String fallbackTitle,
-  required AlertKind kind,
-  required String key,
-  required String body,
-  AlertCue? cue,
+bool freshEvent(DateTime? happened, DateTime? at) =>
+    happened == null || at == null || happened.difference(at).abs() < const Duration(seconds: 10);
+
+void raiseShellAlert(
+  WidgetRef ref,
+  String campaignId,
+  AlertKind kind,
+  String key,
+  String body, {
   bool secret = false,
-}) {
-  final title = ref.read(campaignDetailControllerProvider(campaignId)).value?.name ?? fallbackTitle;
-  final alert = SessionAlert(
-    kind: kind,
-    key: key,
-    campaignId: campaignId,
-    title: title,
-    body: body,
-    cue: cue,
-    secret: secret,
-  );
-  unawaited(ref.read(sessionAlertsProvider).deliver(alert));
-}
+  bool once = false,
+  String? screen,
+}) => unawaited(
+  ref
+      .read(sessionAlertsProvider)
+      .deliver(
+        SessionAlert(
+          kind: kind,
+          key: key,
+          campaignId: campaignId,
+          body: body,
+          secret: secret,
+          once: once,
+          screen: screen,
+        ),
+      ),
+);
 
 Future<CharacterDetail?> ownCampaignCharacter(
   WidgetRef ref,

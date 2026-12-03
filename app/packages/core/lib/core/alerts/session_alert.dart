@@ -8,22 +8,26 @@ class SessionAlert {
   const SessionAlert({
     required this.kind,
     required this.key,
-    required this.title,
+    this.title,
     this.campaignId,
     this.body = '',
-    this.cue,
     this.secret = false,
-    this.quiet = false,
+    this.screen,
+    this.once = false,
   });
 
   final AlertKind kind;
   final String key;
-  final String title;
+  final String? title;
   final String? campaignId;
   final String body;
-  final AlertCue? cue;
   final bool secret;
-  final bool quiet;
+  final String? screen;
+  final bool once;
+
+  AlertCue? get cue => kind.cue;
+
+  bool get quiet => kind.quiet;
 
   int get notificationId => key.hashCode & 0x7fffffff;
 }

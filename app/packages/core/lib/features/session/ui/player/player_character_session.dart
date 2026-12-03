@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/alerts/alert_screens.dart';
 import '../../../../core/auth/auth_controller.dart';
 import '../../../../core/auth/auth_state.dart';
 import '../../../../core/characters/models.dart';
@@ -50,11 +51,9 @@ class PlayerCharacterSessionState extends ConsumerState<PlayerCharacterSession> 
         key: const Key('player-vignette'),
         active: system.isDown(character),
         child: switch (widget.subview) {
-          PlayerSubview.combat => system.combatView(
-            context,
-            character,
-            canEdit: true,
-            inSession: true,
+          PlayerSubview.combat => AlertScreenMarker(
+            screen: AlertScreens.combat(widget.campaign.id),
+            child: system.combatView(context, character, canEdit: true, inSession: true),
           ),
           PlayerSubview.detail => _DetailSubview(
             system: system,

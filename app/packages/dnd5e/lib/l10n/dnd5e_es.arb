@@ -2138,5 +2138,7 @@
   "catalogOptionCategory": "Categoría",
   "catalogOptionPrerequisites": "Requisitos",
   "catalogOptionTrigger": "Se activa",
-  "catalogOptionRepeatable": "Se puede elegir más de una vez."
+  "catalogOptionRepeatable": "Se puede elegir más de una vez.",
+  "dnd5eNoticeNewDay": "Amanece un nuevo día",
+  "dnd5eNoticeTurn": "Turno de {name}"
 }

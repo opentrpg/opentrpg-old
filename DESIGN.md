@@ -329,3 +329,11 @@ others, so they can repeat during a fight without tiring the table.
   cracks and fades.
 
 Don't use a sound as the only sign of an event; the screen always says it too.
+
+Game cues play at the game volume (40% of the app volume by default); pack sounds are off until
+the user turns them on in "Alerts and sounds".
+
+The alerts permission screen (Android, once at start after signing in) is a plain full screen: the
+`bell` icon in an `ember` ring on `stone`, the title in the title font, one sentence of body text,
+a filled "Turn on alerts" button at the bottom and a text "Not now" under it. No illustration, no
+gold.

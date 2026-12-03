@@ -67,7 +67,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('campaign-title')), findsNothing);
-      expect(find.text('You are no longer part of this campaign'), findsOneWidget);
+      expect(find.text('You are no longer part of La Mina Perdida'), findsOneWidget);
     });
   });
 }

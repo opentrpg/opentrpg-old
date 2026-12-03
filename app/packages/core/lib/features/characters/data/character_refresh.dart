@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/realtime/character_delta.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../items/data/items_controllers.dart';
+import 'character_cues.dart';
 import 'characters_controller.dart';
 
 final campaignCharactersChangedProvider = Provider.autoDispose.family<Object, String>(
@@ -46,9 +47,14 @@ void applyCharacterDelta(Ref ref, String campaignId, String characterId, Charact
     ref.read(list.notifier).refreshEntry(characterId);
   }
   final sheet = characterControllerProvider(characterId);
-  if (ref.exists(sheet) && !ref.read(sheet.notifier).applyDelta(delta, patch)) {
-    ref.invalidate(sheet);
-    ref.invalidate(inventoryControllerProvider(characterId));
+  if (ref.exists(sheet)) {
+    final before = ref.read(sheet).value;
+    if (ref.read(sheet.notifier).applyDelta(delta, patch)) {
+      cueCharacterChange(ref, campaignId, before, ref.read(sheet).value, delta);
+    } else {
+      ref.invalidate(sheet);
+      ref.invalidate(inventoryControllerProvider(characterId));
+    }
   }
   final feed = characterDeltaFeedProvider(campaignId);
   if (ref.exists(feed)) ref.read(feed.notifier).publish((characterId: characterId, delta: delta));

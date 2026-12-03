@@ -17,6 +17,8 @@ import '../domain/campaign_models.dart';
 import 'assign_characters_page.dart';
 import 'campaign_app_bar.dart';
 import 'campaign_mode_scaffold.dart';
+import 'campaign_event_alerts.dart';
+import 'campaign_request_alerts.dart';
 import 'campaign_shell_realtime.dart';
 
 export 'campaign_shell_buttons.dart';
@@ -39,7 +41,8 @@ class CampaignShell extends ConsumerStatefulWidget {
   ConsumerState<CampaignShell> createState() => _CampaignShellState();
 }
 
-class _CampaignShellState extends ConsumerState<CampaignShell> with CampaignShellRealtime {
+class _CampaignShellState extends ConsumerState<CampaignShell>
+    with CampaignRequestAlerts, CampaignEventAlerts, CampaignShellRealtime {
   @override
   void initState() {
     super.initState();

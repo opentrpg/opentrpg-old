@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:opentrpg_core/core/alerts/session_alerts.dart';
 import 'package:opentrpg_core/features/activity/activity_repository.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
@@ -27,5 +28,10 @@ mixin CharacterActivityLog on CharacterControllerBase {
             .catchError((Object _) {}),
       );
     } catch (_) {}
+  }
+
+  void cue(AlertCue cue) {
+    final campaignId = ref.read(characterControllerProvider(id)).value?.campaignId;
+    unawaited(ref.read(sessionAlertsProvider).playCue(cue, campaignId: campaignId));
   }
 }

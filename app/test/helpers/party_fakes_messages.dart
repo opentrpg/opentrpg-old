@@ -89,6 +89,7 @@ RestRequest makeRestRequest({
   String kind = 'short',
   Map<String, int> hitDice = const {'fighter': 2},
   DateTime? requestedAt,
+  String status = 'Pending',
 }) => RestRequest(
   id: id,
   campaignId: 'c1',
@@ -98,6 +99,7 @@ RestRequest makeRestRequest({
   kind: kind,
   payload: {'hitDice': hitDice},
   requestedAt: requestedAt,
+  status: status,
 );
 
 class FakeRestRequestsRepository implements RestRequestsRepository {
@@ -115,6 +117,16 @@ class FakeRestRequestsRepository implements RestRequestsRepository {
       for (final r in requests)
         if (r.isPending) r,
     ];
+  }
+
+  final Map<String, RestRequest> resolved = {};
+
+  @override
+  Future<RestRequest> get(String requestId) async {
+    for (final r in requests) {
+      if (r.id == requestId) return r;
+    }
+    return resolved[requestId] ?? (throw dioError(404));
   }
 
   RestRequest _take(String id) {

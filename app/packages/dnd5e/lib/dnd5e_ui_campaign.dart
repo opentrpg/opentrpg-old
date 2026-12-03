@@ -15,6 +15,7 @@ import 'session/data/party_repository.dart';
 import 'session/party_controller.dart';
 import 'session/party_models.dart';
 import 'session/party_panel.dart';
+import 'sounds/change_cue.dart';
 import 'sounds/pack_sounds.dart';
 
 mixin Dnd5eCampaignUi on GameSystemUi {
@@ -94,4 +95,8 @@ mixin Dnd5eCampaignUi on GameSystemUi {
     AlertCue? cue,
     String? elementSound,
   }) => ref.read(packSoundsProvider).resolve(campaignId, cue: cue, elementSound: elementSound);
+
+  @override
+  AlertCue? changeCue(CharacterDetail before, CharacterDetail after) =>
+      dnd5eChangeCue(before, after);
 }

@@ -27,7 +27,10 @@ Rules for anyone changing this repository. How a change reaches `master` is in
 - **Offline is read-only**: the app caches the last state; writes are disabled without network.
 - **Never open a screen the user did not ask for**, and never block back. An event is told (sound,
   system notification) and what it leaves to do goes to the "To do" tray of My session, which the
-  player opens when they want; wizards can be paused and resumed.
+  player opens when they want; wizards can be paused and resumed. The single exception is the
+  Android alerts permission screen at start after signing in, offered twice at most. A sound is
+  silent while its related screen is open, several events within 3 s give one sound, and what a
+  reconnection recovers sounds once ([alerts](development/core/alerts.md)).
 - Short and long rests are **requested** by the player and approved by the DM; levels are
   **granted** by the DM and the player completes the level-up wizard (HP by physical roll; feats
   always available).

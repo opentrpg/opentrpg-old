@@ -3997,7 +3997,9 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get campaignSettingsLeave => 'Salir de la campaña';
 
   @override
-  String get campaignShellRemoved => 'Ya no formas parte de esta campaña';
+  String campaignShellRemoved(String campaign) {
+    return 'Ya no eres parte de $campaign';
+  }
 
   @override
   String get campaignShellView => 'Ver';
@@ -5351,7 +5353,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get originalTextHide => 'Ocultar original';
 
   @override
-  String get alertsSecretBody => 'Mensaje secreto';
+  String get alertsSecretBody => 'Mensaje secreto del DM';
 
   @override
   String get alertsOpenAction => 'Abrir';
@@ -5476,4 +5478,154 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get shopFilterAffordable => 'Te alcanza';
+
+  @override
+  String get campaignShellSessionStarted => 'La sesión ha empezado';
+
+  @override
+  String campaignShellShopOpened(String shop) {
+    return '$shop está abierta';
+  }
+
+  @override
+  String campaignShellRestApproved(String character, String gm) {
+    return 'El $gm aprobó el descanso de $character';
+  }
+
+  @override
+  String campaignShellRestRejected(String character, String gm) {
+    return 'El $gm rechazó el descanso de $character';
+  }
+
+  @override
+  String campaignShellNewRequest(String character) {
+    return '$character espera tu aprobación';
+  }
+
+  @override
+  String get alertSettingsTitle => 'Avisos y sonidos';
+
+  @override
+  String get alertSettingsSubtitle => 'Qué te avisa la mesa y cómo suena';
+
+  @override
+  String get alertSettingsSectionNotifications => 'Notificaciones';
+
+  @override
+  String get alertSettingsPermissionOn => 'Las notificaciones del sistema están permitidas';
+
+  @override
+  String get alertSettingsPermissionOff => 'Las notificaciones del sistema están desactivadas';
+
+  @override
+  String get alertSettingsTurnOn => 'Activar';
+
+  @override
+  String get alertSettingsEnabled => 'Avisos de la mesa';
+
+  @override
+  String get alertSettingsSectionSound => 'Sonido';
+
+  @override
+  String get alertSettingsSound => 'Sonidos';
+
+  @override
+  String get alertSettingsVolume => 'Volumen de la app';
+
+  @override
+  String get alertSettingsVibration => 'Vibración';
+
+  @override
+  String get alertSettingsSectionAlerts => 'Avisos';
+
+  @override
+  String get alertSettingsAlertSounds => 'Sonidos de avisos';
+
+  @override
+  String get alertSettingsSectionDm => 'En la mesa, como DM';
+
+  @override
+  String get alertSettingsSectionGame => 'Juego';
+
+  @override
+  String get alertSettingsGameSounds => 'Sonidos de juego';
+
+  @override
+  String get alertSettingsGameVolume => 'Volumen de juego';
+
+  @override
+  String get alertSettingsSectionPack => 'Sonidos de paquetes';
+
+  @override
+  String get alertSettingsPackSounds => 'Sonidos de los paquetes de la campaña';
+
+  @override
+  String get alertKindLevelGranted => 'Nivel concedido';
+
+  @override
+  String get alertKindSecretMessage => 'Mensaje secreto';
+
+  @override
+  String get alertKindRequestApproved => 'Solicitud aprobada';
+
+  @override
+  String get alertKindRequestRejected => 'Solicitud rechazada';
+
+  @override
+  String get alertKindRest => 'Descanso del grupo';
+
+  @override
+  String get alertKindNewDay => 'Nuevo día';
+
+  @override
+  String get alertKindShopOpened => 'Tienda abierta';
+
+  @override
+  String get alertKindYourTurn => 'Tu turno';
+
+  @override
+  String get alertKindSessionStarted => 'Sesión iniciada';
+
+  @override
+  String get alertKindRemoved => 'Expulsión de una campaña';
+
+  @override
+  String get alertKindDmRequest => 'Solicitud de un jugador';
+
+  @override
+  String get alertCueSpend => 'Gastar un recurso o espacio';
+
+  @override
+  String get alertCueRecover => 'Recursos recuperados';
+
+  @override
+  String get alertCueDamage => 'Daño';
+
+  @override
+  String get alertCueHeal => 'Curación';
+
+  @override
+  String get alertCueDown => 'Personaje caído';
+
+  @override
+  String get alertCueConcentration => 'Concentración rota';
+
+  @override
+  String get alertCueDice => 'Dados virtuales';
+
+  @override
+  String get alertCueActivation => 'Activación';
+
+  @override
+  String get alertPermissionTitle => 'Avisos de la mesa';
+
+  @override
+  String get alertPermissionBody =>
+      'Te avisamos cuando el DM te sube de nivel, te escribe o aprueba lo que pediste.';
+
+  @override
+  String get alertPermissionTurnOn => 'Activar avisos';
+
+  @override
+  String get alertPermissionNotNow => 'Ahora no';
 }

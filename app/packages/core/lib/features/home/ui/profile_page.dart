@@ -8,6 +8,8 @@ import '../../../core/cache/cache_maintenance.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/server/server_config_controller.dart';
+import '../../../core/theme/app_icon.dart';
+import '../../../core/theme/icons.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/update/update_settings_tiles.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
@@ -101,6 +103,13 @@ class ProfilePage extends ConsumerWidget {
                   title: Text(l.profileAppearance),
                   subtitle: Text(l.profileAppearanceSubtitle),
                   onTap: () => context.push(AppRoutes.appearance),
+                ),
+                ListTile(
+                  key: const Key('home-alerts'),
+                  leading: const AppIcon(AppIcons.bell),
+                  title: Text(l.alertSettingsTitle),
+                  subtitle: Text(l.alertSettingsSubtitle),
+                  onTap: () => context.push(AppRoutes.alertSettings),
                 ),
                 const DiceSettingsTiles(),
                 const UpdateSettingsTiles(),

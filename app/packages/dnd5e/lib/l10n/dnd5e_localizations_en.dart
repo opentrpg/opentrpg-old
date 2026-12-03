@@ -8172,4 +8172,12 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get catalogOptionRepeatable => 'Can be chosen more than once.';
+
+  @override
+  String get dnd5eNoticeNewDay => 'A new day dawns';
+
+  @override
+  String dnd5eNoticeTurn(String name) {
+    return '$name\'s turn';
+  }
 }

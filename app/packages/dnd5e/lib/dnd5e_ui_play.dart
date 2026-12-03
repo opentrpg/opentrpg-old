@@ -1,12 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/core/alerts/alert_cue.dart';
-import 'package:opentrpg_core/core/alerts/alert_kind.dart';
 import 'package:opentrpg_core/core/realtime/character_delta.dart';
 import 'package:opentrpg_core/core/realtime/realtime_events.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/characters/data/character_refresh.dart';
-import 'package:opentrpg_core/l10n/device_locale.dart';
 
 import 'catalog/domain/catalog_format.dart' show formatCostCp, formatShortfallCp;
 import 'characters/domain/character_format.dart' show copperToGoldText;
@@ -17,8 +14,8 @@ import 'encounter/encounter_controller.dart' show encounterControllerProvider;
 import 'encounter/own_encounter.dart' show ownEncounterProvider;
 import 'items/money_format.dart' as money;
 import 'i18n/glossary.dart';
-import 'l10n/dnd5e_l10n.dart';
 import 'session/dnd5e_delta_patch.dart';
+import 'session/player_notices.dart';
 
 mixin Dnd5ePlayUi on GameSystemUi {
   @override
@@ -89,29 +86,6 @@ mixin Dnd5ePlayUi on GameSystemUi {
   Future<CampaignEventNotice?> playerNotice(
     UnknownCampaignEvent event, {
     required Future<CharacterDetail?> Function(String characterId) ownCharacter,
-  }) async {
-    final l = lookupDnd5eLocalizations(deviceLocale());
-    switch (dnd5eEventOf(event)) {
-      case LevelUpGranted(:final characterId?):
-        final level = (await ownCharacter(characterId))?.pendingLevelUpTo;
-        if (level == null) return null;
-        return CampaignEventNotice(
-          id: 'level-up',
-          text: l.levelUpCardTitle('$level'),
-          openSession: true,
-          alert: AlertKind.levelGranted,
-          cue: AlertCue.levelUp,
-        );
-      case PartyRest():
-        return CampaignEventNotice(
-          id: 'rest',
-          text: l.dnd5eNoticeRest,
-          icon: AppIcons.campfire,
-          alert: AlertKind.rest,
-          cue: AlertCue.rest,
-        );
-      default:
-        return null;
-    }
-  }
+    required ProviderReader read,
+  }) => dnd5ePlayerNotice(event, ownCharacter: ownCharacter, read: read);
 }

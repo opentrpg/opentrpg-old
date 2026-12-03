@@ -10,6 +10,7 @@ import '../data/items_controllers.dart';
 import '../data/models.dart';
 import 'item_feedback.dart';
 import 'shop_dialogs.dart';
+import '../../../core/alerts/alert_screens.dart';
 
 class ShopsTab extends ConsumerWidget {
   const ShopsTab({super.key, required this.campaign});
@@ -50,50 +51,53 @@ class ShopsTab extends ConsumerWidget {
     final isDm = campaign.myRole.isAtLeastDm;
     final shops = ref.watch(shopsControllerProvider(campaign.id));
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      floatingActionButton: isDm
-          ? OfflineAwareFab(
-              fabKey: const Key('shops-new'),
-              onPressed: () => _create(context, ref),
-              icon: const Icon(Icons.add_business_outlined),
-              label: Text(l.shopsNew),
-            )
-          : null,
-      body: shops.when(
-        skipLoadingOnReload: true,
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => ItemsErrorView(
-          error: error,
-          onRetry: () => ref.invalidate(shopsControllerProvider(campaign.id)),
-        ),
-        data: (list) => RefreshIndicator(
-          onRefresh: () => ref.read(shopsControllerProvider(campaign.id).notifier).reload(),
-          child: list.isEmpty
-              ? ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: [
-                    const SizedBox(height: 96),
-                    Center(
-                      child: Text(
-                        isDm ? l.shopsEmptyDm : l.shopsEmptyPlayer,
-                        key: const Key('shops-empty'),
+    return AlertScreenMarker(
+      screen: AlertScreens.shops(campaign.id),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        floatingActionButton: isDm
+            ? OfflineAwareFab(
+                fabKey: const Key('shops-new'),
+                onPressed: () => _create(context, ref),
+                icon: const Icon(Icons.add_business_outlined),
+                label: Text(l.shopsNew),
+              )
+            : null,
+        body: shops.when(
+          skipLoadingOnReload: true,
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, _) => ItemsErrorView(
+            error: error,
+            onRetry: () => ref.invalidate(shopsControllerProvider(campaign.id)),
+          ),
+          data: (list) => RefreshIndicator(
+            onRefresh: () => ref.read(shopsControllerProvider(campaign.id).notifier).reload(),
+            child: list.isEmpty
+                ? ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    children: [
+                      const SizedBox(height: 96),
+                      Center(
+                        child: Text(
+                          isDm ? l.shopsEmptyDm : l.shopsEmptyPlayer,
+                          key: const Key('shops-empty'),
+                        ),
                       ),
-                    ),
-                  ],
-                )
-              : ListView(
-                  padding: const EdgeInsets.only(top: 8, bottom: 96),
-                  children: [
-                    for (final shop in list)
-                      _ShopCard(
-                        shop: shop,
-                        isDm: isDm,
-                        onOpen: () => context.push(AppRoutes.shop(campaign.id, shop.id)),
-                        onToggle: (open) => _toggle(context, ref, shop, open),
-                      ),
-                  ],
-                ),
+                    ],
+                  )
+                : ListView(
+                    padding: const EdgeInsets.only(top: 8, bottom: 96),
+                    children: [
+                      for (final shop in list)
+                        _ShopCard(
+                          shop: shop,
+                          isDm: isDm,
+                          onOpen: () => context.push(AppRoutes.shop(campaign.id, shop.id)),
+                          onToggle: (open) => _toggle(context, ref, shop, open),
+                        ),
+                    ],
+                  ),
+          ),
         ),
       ),
     );

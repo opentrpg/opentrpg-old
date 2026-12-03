@@ -12939,6 +12939,18 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Can be chosen more than once.'**
   String get catalogOptionRepeatable;
+
+  /// No description provided for @dnd5eNoticeNewDay.
+  ///
+  /// In en, this message translates to:
+  /// **'A new day dawns'**
+  String get dnd5eNoticeNewDay;
+
+  /// No description provided for @dnd5eNoticeTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s turn'**
+  String dnd5eNoticeTurn(String name);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

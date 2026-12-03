@@ -2732,7 +2732,7 @@
   "campaignSettingsTransfer": "Transfer ownership",
   "campaignSettingsDelete": "Delete campaign",
   "campaignSettingsLeave": "Leave the campaign",
-  "campaignShellRemoved": "You are no longer part of this campaign",
+  "campaignShellRemoved": "You are no longer part of {campaign}",
   "campaignShellView": "View",
   "campaignShellDmMessage": "Message from the {gm}",
   "@campaignShellDmMessage": {
@@ -3733,7 +3733,7 @@
   "sessionsStarted": "Session started.",
   "originalTextShow": "Show original",
   "originalTextHide": "Hide original",
-  "alertsSecretBody": "Secret message",
+  "alertsSecretBody": "Secret message from the DM",
   "alertsOpenAction": "Open",
   "alertsChannelAlerts": "Session alerts",
   "alertsChannelStill": "Session alerts without vibration",
@@ -3827,5 +3827,93 @@
       }
     }
   },
-  "shopFilterAffordable": "Affordable"
+  "shopFilterAffordable": "Affordable",
+  "@campaignShellRemoved": {
+    "placeholders": {
+      "campaign": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellSessionStarted": "The session has started",
+  "campaignShellShopOpened": "{shop} is open",
+  "@campaignShellShopOpened": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellRestApproved": "The {gm} approved the rest for {character}",
+  "@campaignShellRestApproved": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellRestRejected": "The {gm} rejected the rest for {character}",
+  "@campaignShellRestRejected": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellNewRequest": "{character} is waiting for your approval",
+  "@campaignShellNewRequest": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "alertSettingsTitle": "Alerts and sounds",
+  "alertSettingsSubtitle": "What the table tells you and how it sounds",
+  "alertSettingsSectionNotifications": "Notifications",
+  "alertSettingsPermissionOn": "System notifications are allowed",
+  "alertSettingsPermissionOff": "System notifications are off",
+  "alertSettingsTurnOn": "Turn on",
+  "alertSettingsEnabled": "Table alerts",
+  "alertSettingsSectionSound": "Sound",
+  "alertSettingsSound": "Sounds",
+  "alertSettingsVolume": "App volume",
+  "alertSettingsVibration": "Vibration",
+  "alertSettingsSectionAlerts": "Alerts",
+  "alertSettingsAlertSounds": "Alert sounds",
+  "alertSettingsSectionDm": "At the table, as DM",
+  "alertSettingsSectionGame": "Game",
+  "alertSettingsGameSounds": "Game sounds",
+  "alertSettingsGameVolume": "Game volume",
+  "alertSettingsSectionPack": "Pack sounds",
+  "alertSettingsPackSounds": "Sounds from the campaign's packs",
+  "alertKindLevelGranted": "Level granted",
+  "alertKindSecretMessage": "Secret message",
+  "alertKindRequestApproved": "Request approved",
+  "alertKindRequestRejected": "Request rejected",
+  "alertKindRest": "Party rest",
+  "alertKindNewDay": "New day",
+  "alertKindShopOpened": "Shop opened",
+  "alertKindYourTurn": "Your turn",
+  "alertKindSessionStarted": "Session started",
+  "alertKindRemoved": "Removed from a campaign",
+  "alertKindDmRequest": "Player request",
+  "alertCueSpend": "Spend a resource or slot",
+  "alertCueRecover": "Resources recovered",
+  "alertCueDamage": "Damage",
+  "alertCueHeal": "Healing",
+  "alertCueDown": "Character down",
+  "alertCueConcentration": "Concentration broken",
+  "alertCueDice": "Virtual dice",
+  "alertCueActivation": "Activation",
+  "alertPermissionTitle": "Table alerts",
+  "alertPermissionBody": "We let you know when the DM levels you up, writes to you or approves what you asked for.",
+  "alertPermissionTurnOn": "Turn on alerts",
+  "alertPermissionNotNow": "Not now"
 }

@@ -3,10 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../../features/items/data/models.dart';
-import '../alerts/alert_cue.dart';
 import '../alerts/alert_kind.dart';
 import '../characters/models.dart';
 import '../theme/icons.dart';
+
+typedef ProviderReader = T Function<T>(ProviderListenable<T> provider);
 
 @immutable
 class SheetTab {
@@ -108,7 +109,8 @@ class CampaignEventNotice {
     this.icon,
     this.openSession = false,
     this.alert,
-    this.cue,
+    this.key,
+    this.inApp = true,
   });
 
   final String id;
@@ -116,7 +118,8 @@ class CampaignEventNotice {
   final AppIcons? icon;
   final bool openSession;
   final AlertKind? alert;
-  final AlertCue? cue;
+  final String? key;
+  final bool inApp;
 }
 
 typedef PartyColumnsBuilder = Widget Function(Widget roster, Widget actions);

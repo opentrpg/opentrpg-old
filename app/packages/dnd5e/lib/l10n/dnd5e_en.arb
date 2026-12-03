@@ -7084,5 +7084,8 @@
   "catalogOptionCategory": "Category",
   "catalogOptionPrerequisites": "Prerequisites",
   "catalogOptionTrigger": "Activates",
-  "catalogOptionRepeatable": "Can be chosen more than once."
+  "catalogOptionRepeatable": "Can be chosen more than once.",
+  "dnd5eNoticeNewDay": "A new day dawns",
+  "dnd5eNoticeTurn": "{name}'s turn",
+  "@dnd5eNoticeTurn": {"placeholders": {"name": {"type": "String"}}}
 }

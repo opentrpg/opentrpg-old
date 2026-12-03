@@ -50,20 +50,31 @@ void main() {
     expect(find.byKey(const Key('realtime-notice-message')), findsOneWidget);
     final shown = probe.sink.shown.single;
     expect(shown.title, 'La Mina Perdida');
-    expect(shown.body, 'Secret message');
+    expect(shown.body, 'Secret message from the DM');
     expect(shown.secret, isTrue);
     expect(probe.sounds.cues, [AlertCue.message]);
   });
 
-  testWidgets('in the foreground the notices stay exactly as today', (tester) async {
+  testWidgets('in the foreground a party rest sounds and notifies with its notice', (tester) async {
     final (characters: _, :hub, :probe) = await _pump(tester, foreground: true);
 
     hub.emit(const PartyRest(campaignId: 'c1'));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('realtime-notice-rest')), findsOneWidget);
-    expect(probe.sounds.played, isEmpty);
-    expect(probe.sink.shown, isEmpty);
+    expect(probe.sounds.cues, [AlertCue.rest]);
+    expect(probe.sink.shown.single.body, 'The DM has declared a rest');
+  });
+
+  testWidgets('a new day plays the soft rest on the quiet channel', (tester) async {
+    final (characters: _, :hub, :probe) = await _pump(tester);
+
+    hub.emit(const PartyNewDay(campaignId: 'c1'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('realtime-notice-new-day')), findsOneWidget);
+    expect(probe.sink.shown.single.body, 'A new day dawns');
+    expect(probe.sounds.cues, [AlertCue.rest]);
   });
 
   testWidgets('levelUp.granted sent twice to the owner notifies once', (tester) async {
@@ -96,7 +107,7 @@ void main() {
     expect(probe.sounds.cues, [AlertCue.approved]);
   });
 
-  testWidgets('events without a notice today raise nothing, also for the DM', (tester) async {
+  testWidgets('events the DM causes raise nothing on the DM device', (tester) async {
     final (characters: _, :hub, :probe) = await _pump(tester, role: CampaignRole.dm);
 
     hub.emit(const PartyRest(campaignId: 'c1'));

@@ -11,14 +11,13 @@ const _level = SessionAlert(
   key: 'level-up:ch1',
   title: 'Lost Mine',
   campaignId: 'c1',
-  cue: AlertCue.levelUp,
 );
 
 Future<(SessionAlerts, AlertProbe)> _alerts({
   bool foreground = false,
   Map<String, Object> prefs = const {},
 }) async {
-  SharedPreferences.setMockInitialValues(prefs);
+  SharedPreferences.setMockInitialValues({AlertPrefs.packSounds: true, ...prefs});
   final stored = await SharedPreferences.getInstance();
   final probe = AlertProbe(foreground: foreground);
   final container = ProviderContainer(
@@ -40,15 +39,16 @@ void main() {
     expect(probe.sounds.played, isEmpty);
   });
 
-  test('in the foreground nothing is resolved or played', () async {
-    final (alerts, probe) = await _alerts(foreground: true);
+  test('with pack sounds off nothing is resolved and the built-in cue plays', () async {
+    final (alerts, probe) = await _alerts(prefs: {AlertPrefs.packSounds: false});
     probe.packSound = '/cache/pack_sounds/abc';
 
     await alerts.deliver(_level);
+    await alerts.playElementSound('c1', 'echo-bell', cue: AlertCue.activation);
 
     expect(probe.resolved, isEmpty);
     expect(probe.sounds.files, isEmpty);
-    expect(probe.sounds.played, isEmpty);
+    expect(probe.sounds.cues, [AlertCue.levelUp]);
   });
 
   test('without a pack sound the built-in cue plays', () async {
@@ -88,9 +88,7 @@ void main() {
   test('an alert without a campaign keeps the built-in cue', () async {
     final (alerts, probe) = await _alerts();
 
-    await alerts.deliver(
-      const SessionAlert(kind: AlertKind.rest, key: 'rest:1', title: 'T', cue: AlertCue.rest),
-    );
+    await alerts.deliver(const SessionAlert(kind: AlertKind.rest, key: 'rest:1', title: 'T'));
 
     expect(probe.resolved, isEmpty);
     expect(probe.sounds.cues, [AlertCue.rest]);

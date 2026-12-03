@@ -16,17 +16,18 @@ import '../../../core/theme/icons.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
-import '../../characters/data/characters_repository.dart';
 import '../data/campaign_background.dart';
 import '../data/campaigns_controller.dart';
 import 'campaign_alert.dart';
+import 'campaign_event_alerts.dart';
+import 'campaign_request_alerts.dart';
 import 'campaign_shell.dart';
 
-mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
+mixin CampaignShellRealtime
+    on ConsumerState<CampaignShell>, CampaignRequestAlerts, CampaignEventAlerts {
   final List<ProviderSubscription<Object?>> _listened = [];
   StreamSubscription<CampaignEvent>? _notices;
 
-  String get campaignId => widget.campaignId;
   StatefulNavigationShell get navigationShell => widget.navigationShell;
 
   void listenRealtime() {
@@ -34,6 +35,7 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
       ..add(ref.listenManual(campaignRealtimeProvider(campaignId), (_, _) {}))
       ..add(ref.listenManual(campaignBackgroundProvider(campaignId), (_, _) {}));
     _notices = ref.read(realtimeHubProvider).events.listen(_onRealtimeEvent);
+    seedEventAlerts();
   }
 
   void stopRealtime() {
@@ -45,30 +47,28 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
     _notices = null;
   }
 
-  void _alert(AlertKind kind, String key, String body, {AlertCue? cue, bool secret = false}) =>
-      raiseCampaignAlert(
-        ref,
-        campaignId: campaignId,
-        fallbackTitle: context.l10n.campaignShellDefaultName,
-        kind: kind,
-        key: key,
-        body: body,
-        cue: cue,
-        secret: secret,
-      );
+  void _alert(
+    AlertKind kind,
+    String key,
+    String body, {
+    bool secret = false,
+    bool once = false,
+    String? screen,
+  }) =>
+      raiseShellAlert(ref, campaignId, kind, key, body, secret: secret, once: once, screen: screen);
 
   void _onMembershipRemoved() {
     ref.invalidate(campaignsControllerProvider);
-    _alert(AlertKind.removed, 'removed:$campaignId', context.l10n.campaignShellRemoved);
+    final name =
+        ref.read(campaignDetailControllerProvider(campaignId)).value?.name ??
+        context.l10n.campaignShellDefaultName;
+    final text = context.l10n.campaignShellRemoved(name);
+    _alert(AlertKind.removed, 'removed:$campaignId', text, once: true);
     final messenger = ScaffoldMessenger.maybeOf(context);
     final router = GoRouter.of(context);
     router.go(AppRoutes.home);
     if (messenger != null) {
-      showAppMessageWith(
-        messenger,
-        context.l10n.campaignShellRemoved,
-        key: const Key('realtime-notice-removed'),
-      );
+      showAppMessageWith(messenger, text, key: const Key('realtime-notice-removed'));
     }
   }
 
@@ -78,12 +78,19 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
   Future<void> _announceSystemEvent(UnknownCampaignEvent event) async {
     final notice = await ref
         .read(campaignSystemUiProvider(campaignId))
-        .playerNotice(event, ownCharacter: _ownCharacter);
+        .playerNotice(event, ownCharacter: _ownCharacter, read: ref.read);
     if (notice == null || !mounted) return;
     if (notice.alert case final kind?) {
       final target = event.characterId ?? event.entityId ?? '';
-      _alert(kind, '${notice.id}:$target', notice.text, cue: notice.cue);
+      _alert(
+        kind,
+        notice.key ?? '${notice.id}:$target',
+        notice.text,
+        once: notice.key != null,
+        screen: kind == AlertKind.yourTurn ? AlertScreens.combat(campaignId) : null,
+      );
     }
+    if (!notice.inApp) return;
     final key = 'realtime-notice-${notice.id}';
     final icon = notice.icon;
     final tokens = context.tokens;
@@ -104,68 +111,35 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
     );
   }
 
-  Future<void> _announceResolvedRequest(String? requestId) async {
-    if (requestId == null) return;
-    try {
-      final request = await ref.read(charactersRepositoryProvider).changeRequest(requestId);
-      if (!mounted) return;
-      final accepted = switch (request.status) {
-        ChangeRequestStatus.approved => true,
-        ChangeRequestStatus.rejected => false,
-        _ => null,
-      };
-      if (accepted == null) return;
-      final l10n = context.l10n;
-      final name = request.characterName;
-      final type = request.typeLabel.toLowerCase();
-      final suffix = request.comment == null ? '' : ': ${request.comment}';
-      final gm = ref.readGm(context, campaignId);
-      final text = switch ((request.type == ChangeRequestType.activate, accepted)) {
-        (true, true) => l10n.campaignShellActivateAccepted(name, suffix, gm),
-        (true, false) => l10n.campaignShellActivateRejected(name, suffix, gm),
-        (false, true) => l10n.campaignShellRequestAccepted(type, name, suffix, gm),
-        (false, false) => l10n.campaignShellRequestRejected(type, name, suffix, gm),
-      };
-      _alert(
-        AlertKind.requestResolved,
-        'request:$requestId',
-        text,
-        cue: accepted ? AlertCue.approved : AlertCue.rejected,
-      );
-      showAppMessage(
-        context,
-        text,
-        persist: false,
-        action: SnackBarAction(
-          label: l10n.campaignShellView,
-          onPressed: () => context.push(AppRoutes.character(request.characterId)),
-        ),
-        key: const Key('realtime-notice-request-resolved'),
-      );
-    } catch (_) {
-      return;
-    }
-  }
-
-  void _onRealtimeEvent(CampaignEvent event) {
-    if (!mounted || !event.isFor(campaignId)) return;
+  void _onRealtimeEvent(CampaignEvent received) {
+    if (!mounted || !received.isFor(campaignId)) return;
+    final event = received;
     if (event is MembershipRemoved) {
       _onMembershipRemoved();
       return;
     }
     if (event is ChangeRequestResolved) {
-      unawaited(_announceResolvedRequest(event.entityId));
+      unawaited(announceResolvedRequest(event.entityId));
       return;
     }
     final role = ref.read(campaignDetailControllerProvider(campaignId)).value?.myRole;
-    if (role == null || role.isAtLeastDm) return;
+    if (role == null) return;
+    unawaited(announceEvent(event, isDm: role.isAtLeastDm));
+    if (role.isAtLeastDm) return;
     if (event is UnknownCampaignEvent) {
       unawaited(_announceSystemEvent(event));
       return;
     }
     if (event is! MessageReceived) return;
     final id = event.entityId ?? '${event.at}';
-    _alert(AlertKind.secretMessage, 'message:$id', '', cue: AlertCue.message, secret: true);
+    _alert(
+      AlertKind.secretMessage,
+      'message:$id',
+      '',
+      secret: true,
+      once: true,
+      screen: AlertScreens.messages(campaignId),
+    );
     const key = 'realtime-notice-message';
     final tokens = context.tokens;
     showAppMessage(

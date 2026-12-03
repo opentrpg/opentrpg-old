@@ -10,6 +10,8 @@ abstract final class AppRoutes {
   static const adminContent = '/admin/content';
   static const attributions = '/attributions';
   static const appearance = '/settings/appearance';
+  static const alertSettings = '/settings/alerts';
+  static const alertPermission = '/alerts/permission';
   static const campaignDetail = '/campaigns/:id';
   static const campaignGeneral = '/campaigns/:id/general';
   static const campaignDm = '/campaigns/:id/dm';

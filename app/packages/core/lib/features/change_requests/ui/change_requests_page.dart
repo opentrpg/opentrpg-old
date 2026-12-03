@@ -12,6 +12,7 @@ import '../../campaigns/data/campaigns_controller.dart';
 import '../../campaigns/data/campaigns_repository.dart';
 import '../../characters/data/characters_controller.dart';
 import 'change_request_card.dart';
+import '../../../core/alerts/alert_screens.dart';
 
 export 'change_detail_view.dart';
 
@@ -46,82 +47,85 @@ class _ChangeRequestsPageState extends ConsumerState<ChangeRequestsPage> {
       (strings.changeRequestsFilterAll, null),
     ];
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(isDm ? strings.changeRequestsTitleToApprove : strings.changeRequestsTitle),
-      ),
-      body: OfflineBannerLayout(
-        scopes: [
-          staleTree('${CampaignsRepository.campaignPath(widget.campaignId)}/change-requests'),
-        ],
-        child: Column(
-          children: [
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
-                children: [
-                  for (final (label, status) in filters)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        key: Key('filter-${status?.apiValue ?? 'all'}'),
-                        label: Text(label),
-                        selected: _status == status,
-                        onSelected: (_) => setState(() => _status = status),
+    return AlertScreenMarker(
+      screen: AlertScreens.approvals(widget.campaignId),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(isDm ? strings.changeRequestsTitleToApprove : strings.changeRequestsTitle),
+        ),
+        body: OfflineBannerLayout(
+          scopes: [
+            staleTree('${CampaignsRepository.campaignPath(widget.campaignId)}/change-requests'),
+          ],
+          child: Column(
+            children: [
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Row(
+                  children: [
+                    for (final (label, status) in filters)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          key: Key('filter-${status?.apiValue ?? 'all'}'),
+                          label: Text(label),
+                          selected: _status == status,
+                          onSelected: (_) => setState(() => _status = status),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: requests.when(
+                  skipLoadingOnReload: true,
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (error, _) => Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(describeCharacterError(error), textAlign: TextAlign.center),
+                          const SizedBox(height: 12),
+                          FilledButton.icon(
+                            onPressed: () => ref.invalidate(changeRequestsControllerProvider(_key)),
+                            icon: const Icon(Icons.refresh),
+                            label: Text(strings.changeRequestsRetry),
+                          ),
+                        ],
                       ),
                     ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: requests.when(
-                skipLoadingOnReload: true,
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, _) => Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(describeCharacterError(error), textAlign: TextAlign.center),
-                        const SizedBox(height: 12),
-                        FilledButton.icon(
-                          onPressed: () => ref.invalidate(changeRequestsControllerProvider(_key)),
-                          icon: const Icon(Icons.refresh),
-                          label: Text(strings.changeRequestsRetry),
-                        ),
-                      ],
-                    ),
+                  ),
+                  data: (list) => RefreshIndicator(
+                    onRefresh: () async => ref.invalidate(changeRequestsControllerProvider(_key)),
+                    child: list.isEmpty
+                        ? ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            children: [
+                              const SizedBox(height: 96),
+                              Center(child: Text(strings.changeRequestsEmpty)),
+                            ],
+                          )
+                        : ListView(
+                            padding: const EdgeInsets.only(bottom: 24),
+                            children: [
+                              for (final request in list)
+                                ChangeRequestCard(
+                                  key: Key('change-request-${request.id}'),
+                                  request: request,
+                                  listKey: _key,
+                                  isDm: isDm,
+                                  myUserId: myUserId,
+                                ),
+                            ],
+                          ),
                   ),
                 ),
-                data: (list) => RefreshIndicator(
-                  onRefresh: () async => ref.invalidate(changeRequestsControllerProvider(_key)),
-                  child: list.isEmpty
-                      ? ListView(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          children: [
-                            const SizedBox(height: 96),
-                            Center(child: Text(strings.changeRequestsEmpty)),
-                          ],
-                        )
-                      : ListView(
-                          padding: const EdgeInsets.only(bottom: 24),
-                          children: [
-                            for (final request in list)
-                              ChangeRequestCard(
-                                key: Key('change-request-${request.id}'),
-                                request: request,
-                                listKey: _key,
-                                isDm: isDm,
-                                myUserId: myUserId,
-                              ),
-                          ],
-                        ),
-                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

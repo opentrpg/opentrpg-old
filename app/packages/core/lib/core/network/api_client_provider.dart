@@ -12,6 +12,7 @@ import '../server/server_url.dart';
 import 'api_client.dart';
 import 'connectivity.dart';
 import 'connectivity_interceptor.dart';
+import 'local_writes.dart';
 
 final Provider<(ApiClient, SessionRenewal)> _authenticatedClientProvider =
     Provider<(ApiClient, SessionRenewal)>((ref) {
@@ -40,7 +41,10 @@ final Provider<(ApiClient, SessionRenewal)> _authenticatedClientProvider =
           if (ref.mounted) ref.read(authControllerProvider.notifier).onSessionExpired();
         },
       );
-      client.dio.interceptors.add(AuthInterceptor(dio: client.dio, renewal: renewal));
+      client.dio.interceptors.addAll([
+        LocalWriteInterceptor(ref.read(localWritesProvider)),
+        AuthInterceptor(dio: client.dio, renewal: renewal),
+      ]);
       ref.listen(
         connectivityProvider.select((status) => status.networkGeneration),
         (_, _) => client.resetConnections(),

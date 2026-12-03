@@ -23,6 +23,7 @@ import 'shop_actions.dart';
 import 'shop_body.dart';
 import 'shop_catalog_page.dart';
 import 'shop_item_add_page.dart';
+import '../../../core/alerts/alert_screens.dart';
 
 export 'shop_body.dart' show buyerOf;
 export 'shop_item_add_page.dart';
@@ -90,71 +91,74 @@ class _ShopPageState extends ConsumerState<ShopPage> {
         if (c.ownerUserId == myUserId) c,
     ];
 
-    return Scaffold(
-      appBar: fittingTitleAppBar(
-        context,
-        title: shop.value?.name ?? l.shopDefaultTitle,
-        titleKey: const Key('shop-title'),
-        actionCount: isDm && shop.hasValue ? 3 : 1,
-        actions: [
-          IconButton(
-            key: const Key('shop-transactions'),
-            tooltip: l.transactionsTitle,
-            onPressed: () => context.push(AppRoutes.transactions(widget.campaignId)),
-            icon: const Icon(Icons.receipt_long_outlined),
-          ),
-          if (isDm && shop.hasValue)
-            OfflineAware(
-              builder: (context, canWrite) => IconButton(
-                key: const Key('shop-add-catalog'),
-                tooltip: l.shopAddFromCatalog,
-                onPressed: canWrite ? _addFromCatalog : null,
-                icon: const Icon(Icons.playlist_add),
+    return AlertScreenMarker(
+      screen: AlertScreens.shops(widget.campaignId),
+      child: Scaffold(
+        appBar: fittingTitleAppBar(
+          context,
+          title: shop.value?.name ?? l.shopDefaultTitle,
+          titleKey: const Key('shop-title'),
+          actionCount: isDm && shop.hasValue ? 3 : 1,
+          actions: [
+            IconButton(
+              key: const Key('shop-transactions'),
+              tooltip: l.transactionsTitle,
+              onPressed: () => context.push(AppRoutes.transactions(widget.campaignId)),
+              icon: const Icon(Icons.receipt_long_outlined),
+            ),
+            if (isDm && shop.hasValue)
+              OfflineAware(
+                builder: (context, canWrite) => IconButton(
+                  key: const Key('shop-add-catalog'),
+                  tooltip: l.shopAddFromCatalog,
+                  onPressed: canWrite ? _addFromCatalog : null,
+                  icon: const Icon(Icons.playlist_add),
+                ),
               ),
+            if (isDm && shop.hasValue)
+              PopupMenuButton<String>(
+                key: const Key('shop-menu'),
+                onSelected: (value) => value == 'edit'
+                    ? editShop(context, _shop, shop.requireValue)
+                    : deleteShop(context, _shop, shop.requireValue),
+                itemBuilder: (_) => [
+                  PopupMenuItem(value: 'edit', child: Text(l.shopEditTitle)),
+                  PopupMenuItem(value: 'delete', child: Text(l.shopDeleteTitle)),
+                ],
+              ),
+          ],
+        ),
+        floatingActionButton: isDm && shop.hasValue
+            ? OfflineAwareFab(
+                fabKey: const Key('shop-add-item'),
+                onPressed: _addItem,
+                icon: const Icon(Icons.add),
+                label: Text(l.shopAddItem),
+              )
+            : null,
+        body: OfflineBannerLayout(
+          scopes: [staleTree(ShopsRepository.shopPath(widget.shopId))],
+          child: shop.when(
+            skipLoadingOnReload: true,
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, _) => ItemsErrorView(
+              error: error,
+              byStatus: {404: l.shopMissing},
+              onRetry: () => ref.invalidate(shopControllerProvider(widget.shopId)),
             ),
-          if (isDm && shop.hasValue)
-            PopupMenuButton<String>(
-              key: const Key('shop-menu'),
-              onSelected: (value) => value == 'edit'
-                  ? editShop(context, _shop, shop.requireValue)
-                  : deleteShop(context, _shop, shop.requireValue),
-              itemBuilder: (_) => [
-                PopupMenuItem(value: 'edit', child: Text(l.shopEditTitle)),
-                PopupMenuItem(value: 'delete', child: Text(l.shopDeleteTitle)),
-              ],
+            data: (data) => ShopBody(
+              system: system,
+              shop: data,
+              isDm: isDm,
+              mine: mine,
+              characterId: _characterId,
+              onBuyer: (id) => setState(() => _characterId = id),
+              onBuy: (item) => _buy(item, mine),
+              onSetOpen: (open) => setShopOpen(context, _shop, open),
+              onEditItem: (item) => editShopItem(context, _shop, widget.campaignId, item),
+              onRemoveItem: (item) => removeShopItem(context, _shop, item),
+              onOpenDetail: _openDetail,
             ),
-        ],
-      ),
-      floatingActionButton: isDm && shop.hasValue
-          ? OfflineAwareFab(
-              fabKey: const Key('shop-add-item'),
-              onPressed: _addItem,
-              icon: const Icon(Icons.add),
-              label: Text(l.shopAddItem),
-            )
-          : null,
-      body: OfflineBannerLayout(
-        scopes: [staleTree(ShopsRepository.shopPath(widget.shopId))],
-        child: shop.when(
-          skipLoadingOnReload: true,
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => ItemsErrorView(
-            error: error,
-            byStatus: {404: l.shopMissing},
-            onRetry: () => ref.invalidate(shopControllerProvider(widget.shopId)),
-          ),
-          data: (data) => ShopBody(
-            system: system,
-            shop: data,
-            isDm: isDm,
-            mine: mine,
-            characterId: _characterId,
-            onBuyer: (id) => setState(() => _characterId = id),
-            onBuy: (item) => _buy(item, mine),
-            onSetOpen: (open) => setShopOpen(context, _shop, open),
-            onEditItem: (item) => editShopItem(context, _shop, widget.campaignId, item),
-            onRemoveItem: (item) => removeShopItem(context, _shop, item),
-            onOpenDetail: _openDetail,
           ),
         ),
       ),

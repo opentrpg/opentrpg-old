@@ -6918,8 +6918,8 @@ abstract class CoreLocalizations {
   /// No description provided for @campaignShellRemoved.
   ///
   /// In en, this message translates to:
-  /// **'You are no longer part of this campaign'**
-  String get campaignShellRemoved;
+  /// **'You are no longer part of {campaign}'**
+  String campaignShellRemoved(String campaign);
 
   /// No description provided for @campaignShellView.
   ///
@@ -9300,7 +9300,7 @@ abstract class CoreLocalizations {
   /// No description provided for @alertsSecretBody.
   ///
   /// In en, this message translates to:
-  /// **'Secret message'**
+  /// **'Secret message from the DM'**
   String get alertsSecretBody;
 
   /// No description provided for @alertsOpenAction.
@@ -9494,6 +9494,288 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Affordable'**
   String get shopFilterAffordable;
+
+  /// No description provided for @campaignShellSessionStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The session has started'**
+  String get campaignShellSessionStarted;
+
+  /// No description provided for @campaignShellShopOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} is open'**
+  String campaignShellShopOpened(String shop);
+
+  /// No description provided for @campaignShellRestApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'The {gm} approved the rest for {character}'**
+  String campaignShellRestApproved(String character, String gm);
+
+  /// No description provided for @campaignShellRestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The {gm} rejected the rest for {character}'**
+  String campaignShellRestRejected(String character, String gm);
+
+  /// No description provided for @campaignShellNewRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'{character} is waiting for your approval'**
+  String campaignShellNewRequest(String character);
+
+  /// No description provided for @alertSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts and sounds'**
+  String get alertSettingsTitle;
+
+  /// No description provided for @alertSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What the table tells you and how it sounds'**
+  String get alertSettingsSubtitle;
+
+  /// No description provided for @alertSettingsSectionNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get alertSettingsSectionNotifications;
+
+  /// No description provided for @alertSettingsPermissionOn.
+  ///
+  /// In en, this message translates to:
+  /// **'System notifications are allowed'**
+  String get alertSettingsPermissionOn;
+
+  /// No description provided for @alertSettingsPermissionOff.
+  ///
+  /// In en, this message translates to:
+  /// **'System notifications are off'**
+  String get alertSettingsPermissionOff;
+
+  /// No description provided for @alertSettingsTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get alertSettingsTurnOn;
+
+  /// No description provided for @alertSettingsEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Table alerts'**
+  String get alertSettingsEnabled;
+
+  /// No description provided for @alertSettingsSectionSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get alertSettingsSectionSound;
+
+  /// No description provided for @alertSettingsSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get alertSettingsSound;
+
+  /// No description provided for @alertSettingsVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'App volume'**
+  String get alertSettingsVolume;
+
+  /// No description provided for @alertSettingsVibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get alertSettingsVibration;
+
+  /// No description provided for @alertSettingsSectionAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get alertSettingsSectionAlerts;
+
+  /// No description provided for @alertSettingsAlertSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert sounds'**
+  String get alertSettingsAlertSounds;
+
+  /// No description provided for @alertSettingsSectionDm.
+  ///
+  /// In en, this message translates to:
+  /// **'At the table, as DM'**
+  String get alertSettingsSectionDm;
+
+  /// No description provided for @alertSettingsSectionGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Game'**
+  String get alertSettingsSectionGame;
+
+  /// No description provided for @alertSettingsGameSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Game sounds'**
+  String get alertSettingsGameSounds;
+
+  /// No description provided for @alertSettingsGameVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Game volume'**
+  String get alertSettingsGameVolume;
+
+  /// No description provided for @alertSettingsSectionPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack sounds'**
+  String get alertSettingsSectionPack;
+
+  /// No description provided for @alertSettingsPackSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds from the campaign\'s packs'**
+  String get alertSettingsPackSounds;
+
+  /// No description provided for @alertKindLevelGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Level granted'**
+  String get alertKindLevelGranted;
+
+  /// No description provided for @alertKindSecretMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret message'**
+  String get alertKindSecretMessage;
+
+  /// No description provided for @alertKindRequestApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Request approved'**
+  String get alertKindRequestApproved;
+
+  /// No description provided for @alertKindRequestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rejected'**
+  String get alertKindRequestRejected;
+
+  /// No description provided for @alertKindRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Party rest'**
+  String get alertKindRest;
+
+  /// No description provided for @alertKindNewDay.
+  ///
+  /// In en, this message translates to:
+  /// **'New day'**
+  String get alertKindNewDay;
+
+  /// No description provided for @alertKindShopOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop opened'**
+  String get alertKindShopOpened;
+
+  /// No description provided for @alertKindYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get alertKindYourTurn;
+
+  /// No description provided for @alertKindSessionStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Session started'**
+  String get alertKindSessionStarted;
+
+  /// No description provided for @alertKindRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from a campaign'**
+  String get alertKindRemoved;
+
+  /// No description provided for @alertKindDmRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Player request'**
+  String get alertKindDmRequest;
+
+  /// No description provided for @alertCueSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend a resource or slot'**
+  String get alertCueSpend;
+
+  /// No description provided for @alertCueRecover.
+  ///
+  /// In en, this message translates to:
+  /// **'Resources recovered'**
+  String get alertCueRecover;
+
+  /// No description provided for @alertCueDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get alertCueDamage;
+
+  /// No description provided for @alertCueHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing'**
+  String get alertCueHeal;
+
+  /// No description provided for @alertCueDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Character down'**
+  String get alertCueDown;
+
+  /// No description provided for @alertCueConcentration.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration broken'**
+  String get alertCueConcentration;
+
+  /// No description provided for @alertCueDice.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual dice'**
+  String get alertCueDice;
+
+  /// No description provided for @alertCueActivation.
+  ///
+  /// In en, this message translates to:
+  /// **'Activation'**
+  String get alertCueActivation;
+
+  /// No description provided for @alertPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Table alerts'**
+  String get alertPermissionTitle;
+
+  /// No description provided for @alertPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We let you know when the DM levels you up, writes to you or approves what you asked for.'**
+  String get alertPermissionBody;
+
+  /// No description provided for @alertPermissionTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on alerts'**
+  String get alertPermissionTurnOn;
+
+  /// No description provided for @alertPermissionNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get alertPermissionNotNow;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

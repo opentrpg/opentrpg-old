@@ -17,6 +17,13 @@ class RestRequestsRepository {
     parse: parseList(RestRequest.fromJson),
   )).data;
 
+  Future<RestRequest> get(String requestId) async {
+    final response = await _client.dio.get<Map<String, dynamic>>(
+      '/api/v1/rest-requests/$requestId',
+    );
+    return RestRequest.fromJson(response.data!);
+  }
+
   Future<RestRequest> approve(String requestId) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
       '/api/v1/rest-requests/$requestId/approve',

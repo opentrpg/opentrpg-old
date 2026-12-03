@@ -165,5 +165,6 @@ abstract class GameSystemUi with GameSystemCapabilities, GameSystemSounds {
   Future<CampaignEventNotice?> playerNotice(
     UnknownCampaignEvent event, {
     required Future<CharacterDetail?> Function(String characterId) ownCharacter,
+    required ProviderReader read,
   });
 }

@@ -11,6 +11,8 @@ import '../../features/compendium/ui/compendium_page.dart';
 import '../../features/dice/ui/dice_page.dart';
 import '../../features/library/ui/library_page.dart';
 import '../../features/server/ui/server_page.dart';
+import '../../features/settings/ui/alert_permission_page.dart';
+import '../../features/settings/ui/alert_settings_page.dart';
 import '../../features/settings/ui/appearance_page.dart';
 import '../systems/game_system_ui.dart';
 import 'app_routes.dart';
@@ -55,6 +57,11 @@ List<RouteBase> appRouteTable(
   GoRoute(path: AppRoutes.adminContent, builder: (context, state) => const AdminContentPage()),
   GoRoute(path: AppRoutes.attributions, builder: (context, state) => const AttributionPage()),
   GoRoute(path: AppRoutes.appearance, builder: (context, state) => const AppearancePage()),
+  GoRoute(path: AppRoutes.alertSettings, builder: (context, state) => const AlertSettingsPage()),
+  GoRoute(
+    path: AppRoutes.alertPermission,
+    builder: (context, state) => const AlertPermissionPage(),
+  ),
   ...campaignShellRoutes(rootNavigatorKey),
   ...campaignPageRoutes,
   for (final system in systems) ...system.routes(rootNavigatorKey),

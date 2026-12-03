@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/alerts/session_alerts.dart';
 import '../../../core/storage/local_preferences.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
@@ -170,6 +172,7 @@ class DiceController extends Notifier<DiceState> {
     );
     _persist();
     ref.read(diceThrowsProvider.notifier).add(result, label: label);
+    unawaited(ref.read(sessionAlertsProvider).playCue(AlertCue.dice, campaignId: campaignId));
   }
 
   void clearHistory() {

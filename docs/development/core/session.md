@@ -58,6 +58,9 @@
 - Badges: the "My session" tab and the campaign card on the home list count items not opened yet.
   "Open" marks an item seen in a device preference per campaign (`todoSeen:<campaignId>`); seen keys of
   items that are gone are dropped once the list is complete, so an item that comes back counts again.
+- The alert rows that leave something to do use these kinds: a party rest or an approved rest with
+  hit dice to roll is the 5e rest rolls item, a new day with spells to prepare is the prepare spells
+  item ([alerts](alerts.md)).
 - Realtime notices with an action ("View") are not persistent snack bars: they leave after the usual
   duration (a persistent one stayed on screen after its matter was resolved).
 

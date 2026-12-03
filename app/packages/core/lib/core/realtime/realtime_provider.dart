@@ -35,6 +35,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
 
   _Connection? _link;
   bool _mapsStale = false;
+  bool _joined = false;
 
   CampaignRefresher get _refresher => CampaignRefresher(ref, campaignId);
 
@@ -134,6 +135,8 @@ class CampaignRealtime extends Notifier<RealtimeState> {
         link.retry?.cancel();
         link.retry = null;
         link.attempt = 0;
+        if (_joined) ref.read(sessionAlertsProvider).catchUp();
+        _joined = true;
         next = next.copyWith(nextRetryAt: () => null, lastConnectedAt: DateTime.now());
       case RealtimeStatus.disconnected:
         state = next;

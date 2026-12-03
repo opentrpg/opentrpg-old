@@ -33,3 +33,14 @@ and caches the sounds; what plays and when stays in core alerts
   serves any imported pack) and revalidated with their last ETag; offline the cached copy is used.
 - `Dnd5eCampaignUi` implements `campaignSounds` and `resolveSound` with these providers.
 - Every network or disk error resolves to null (built-in cue), silently.
+
+## Game cues (`sounds/change_cue.dart`, `session/player_notices.dart`)
+- `dnd5eChangeCue(before, after)` (the module's `changeCue`): HP dropping to 0 -> `down`; HP plus
+  temporary HP lower -> `damage`; HP higher -> `heal`; else a resource with fewer uses spent ->
+  `recover`. Core calls it only for realtime deltas on an own character that this device did not
+  cause ([alerts](../core/alerts.md), "Game cues").
+- The character controller plays `spend` (slot, resource, a cast with a slot), `recover` (restore
+  of a slot or resource), `concentration` (lost concentration) and `activation` (a concentration
+  spell or one with a duration) through `cue(AlertCue)`.
+- `dnd5ePlayerNotice` builds the level, rest, new day and turn rows; the turn reads the encounter
+  (`GET .../encounter`) and only names an own active combatant.

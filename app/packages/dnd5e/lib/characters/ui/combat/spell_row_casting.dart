@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/alerts/alert_cue.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../dnd5e_characters_controller.dart';
@@ -53,6 +54,10 @@ mixin SpellRowCasting on ConsumerState<SpellRow>, SpellRowData {
     if (done.cost == SpellCastCost.ritual) {
       final marked = await runCombat(context, () => controller.markRitual(spellIndex, name));
       if (!marked || !mounted) return;
+    }
+    final duration = spellDetail.duration?.toLowerCase();
+    if (concentration || (duration != null && !duration.startsWith('instantaneous'))) {
+      controller.cue(AlertCue.activation);
     }
     final slotLevel = done.slotLevel ?? level;
     final message = switch (done.cost) {

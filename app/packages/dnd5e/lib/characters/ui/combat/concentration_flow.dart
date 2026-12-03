@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/alerts/alert_cue.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
@@ -37,7 +38,9 @@ Future<void> resolveDamageOutcome(
   final l = context.l5e;
   final who = characterName == null ? '' : l.concentrationWho(characterName);
 
+  final controller = ref.read(dnd5eCharacterControllerProvider(characterId).notifier);
   if (outcome.concentrationEnded) {
+    controller.cue(AlertCue.concentration);
     tell('$who${l.concentrationLost(spell)}');
     return;
   }
@@ -93,11 +96,10 @@ Future<void> resolveDamageOutcome(
   if (passed) return;
   final keepAlive = ref.listenManual(characterControllerProvider(characterId), (_, _) {});
   try {
-    final done = await runCombat(
-      context,
-      () => ref.read(dnd5eCharacterControllerProvider(characterId).notifier).setConcentration(null),
-    );
-    if (done) tell('$who${l.concentrationLost(spell)}');
+    final done = await runCombat(context, () => controller.setConcentration(null));
+    if (!done) return;
+    controller.cue(AlertCue.concentration);
+    tell('$who${l.concentrationLost(spell)}');
   } finally {
     keepAlive.close();
   }

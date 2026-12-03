@@ -193,5 +193,6 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   Future<CampaignEventNotice?> playerNotice(
     UnknownCampaignEvent event, {
     required Future<CharacterDetail?> Function(String characterId) ownCharacter,
+    required ProviderReader read,
   }) async => null;
 }

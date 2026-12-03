@@ -1,8 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:opentrpg_core/core/alerts/session_alerts.dart';
 import 'package:opentrpg_core/core/realtime/background_connection.dart';
+import 'package:opentrpg_core/core/storage/local_preferences.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 typedef ShownNotification = ({
   int id,
@@ -75,12 +80,14 @@ class AlertProbe {
   final RecordingSoundPlayer sounds = RecordingSoundPlayer();
   final List<ResolvedSound> resolved = [];
   String? packSound;
+  int vibrations = 0;
 
   List<Override> get overrides => [
     notificationSinkProvider.overrideWithValue(sink),
     soundPlayerProvider.overrideWithValue(sounds),
     appInForegroundProvider.overrideWithValue(() => foreground),
     alertClockProvider.overrideWithValue(() => now),
+    alertHapticsProvider.overrideWithValue(() async => vibrations++),
     soundResolverProvider.overrideWithValue((campaignId, {cue, elementSound}) async {
       resolved.add((campaignId: campaignId, cue: cue, elementSound: elementSound));
       return packSound;
@@ -109,4 +116,18 @@ class RecordingBackgroundConnection implements BackgroundConnection {
   Stream<void> get disconnectRequests => _requests.stream;
 
   void pressDisconnect() => _requests.add(null);
+}
+
+Future<(ProviderContainer, AlertProbe)> alertsContainer({
+  bool foreground = true,
+  Map<String, Object> prefs = const {},
+}) async {
+  SharedPreferences.setMockInitialValues(prefs);
+  final stored = await SharedPreferences.getInstance();
+  final probe = AlertProbe(foreground: foreground);
+  final container = ProviderContainer(
+    overrides: [...probe.overrides, localPreferencesProvider.overrideWithValue(stored)],
+  );
+  addTearDown(container.dispose);
+  return (container, probe);
 }

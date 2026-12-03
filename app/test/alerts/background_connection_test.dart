@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/alerts/session_alerts.dart';
 import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
+import 'package:opentrpg_core/core/auth/session_end.dart';
 import 'package:opentrpg_core/core/network/connectivity.dart';
 import 'package:opentrpg_core/core/realtime/foreground_service_connection.dart';
 import 'package:opentrpg_core/core/realtime/realtime_hub.dart';
@@ -125,6 +126,32 @@ void main() {
     expect(hub.connects, ['c1', 'c1']);
     expect(connection.started, ['La Mina Perdida', 'La Mina Perdida']);
     expect(connection.isRunning, isTrue);
+  });
+
+  testWidgets('a closed game session keeps the connection 30 minutes more', (tester) async {
+    final (:container, :connection, :hub) = await _setUp(tester);
+    final table = container.read(campaignTableOpenProvider('c1').notifier)..sessionClosed();
+
+    await tester.pump(const Duration(minutes: 29));
+    expect(connection.isRunning, isTrue);
+    await tester.pump(const Duration(minutes: 2));
+    container.read(campaignBackgroundProvider('c1'));
+    expect(connection.isRunning, isFalse);
+
+    table.sessionStarted();
+    container.read(campaignBackgroundProvider('c1'));
+    await tester.pump();
+    expect(connection.started, hasLength(2));
+  });
+
+  testWidgets('an ended sign-in stops the connection', (tester) async {
+    final (:container, :connection, :hub) = await _setUp(tester);
+
+    container.read(sessionEndProvider.notifier).end(makeUser());
+    container.read(campaignBackgroundProvider('c1'));
+    await tester.pump();
+
+    expect(connection.isRunning, isFalse);
   });
 
   test('the default connection does nothing', () async {

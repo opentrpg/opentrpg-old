@@ -32,7 +32,6 @@ void main() {
         expect(name[0], name[0].toUpperCase(), reason: name);
       }
     }
-    // The dwarves carry a clan name; the generic ones do not.
     expect(names.name('dwarf'), contains(' '));
     expect(names.name('una-raza-de-paquete'), isNot(contains(' ')));
   });

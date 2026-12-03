@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/features/campaigns/ui/feedback.dart';
 
-/// A page with a button that runs [onPressed] from a context under a Scaffold.
 Widget _host(void Function(BuildContext context) onPressed) => MaterialApp(
   home: Scaffold(
     body: Builder(
@@ -16,7 +15,6 @@ Widget _host(void Function(BuildContext context) onPressed) => MaterialApp(
   ),
 );
 
-/// Pumps the time a message stays on screen plus its exit animation.
 Future<void> _waitForDismiss(WidgetTester tester) async {
   await tester.pump(appMessageDuration);
   await tester.pumpAndSettle();

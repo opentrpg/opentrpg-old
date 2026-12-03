@@ -3,8 +3,6 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Every `featureIndex` of the class panels names a real entry of the SRD
-/// features dataset of the server (never an invented index).
 void main() {
   test('los índices de rasgo de los paneles existen en el SRD', () {
     final dataset = File('../server/src/Systems/Dnd5e/seed/srd/5e-SRD-Features.json');

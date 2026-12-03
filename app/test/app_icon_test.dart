@@ -9,7 +9,6 @@ Widget _host(Widget child) => MaterialApp(
   home: Scaffold(body: Center(child: child)),
 );
 
-/// Bounding box of the absolute M/L/H/V commands of every path of an icon.
 Rect _pathBounds(String svg) {
   final xs = <double>[];
   final ys = <double>[];
@@ -105,7 +104,6 @@ void main() {
     final material = tester.getRect(find.byKey(const Key('row-material')));
     expect(app.size, material.size);
     expect(app.center.dy, material.center.dy);
-    // Buttons give their icons an 18 px IconTheme: the AppIcon follows it.
     expect(tester.getSize(find.byKey(const Key('button-app'))), const Size.square(18));
   });
 

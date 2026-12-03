@@ -9,8 +9,6 @@ import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/content_fakes.dart';
 
-/// Loads the bundled faces instead of the square test font, so the text
-/// takes its real room inside the tiles.
 Future<void> _loadFonts() async {
   for (final (family, file) in [
     ('AtkinsonHyperlegibleNext', 'AtkinsonHyperlegibleNext.ttf'),
@@ -22,8 +20,6 @@ Future<void> _loadFonts() async {
   }
 }
 
-/// Phase 42 review: the stat tiles keep a small fixed size. Three columns on
-/// the phone; on the desktop detail pane the six abilities share one row.
 void main() {
   setUpAll(_loadFonts);
 
@@ -46,7 +42,6 @@ void main() {
     expect(StatTileGrid.columnsFor(9, 1368), 5);
     expect(StatTileGrid.columnsFor(8, 867), 4); // 4 + 4, never 6 + 2
     expect(StatTileGrid.columnsFor(11, 867), 6); // 6 + 5
-    // No last row of 1 or 2 under fuller ones, even with fewer columns.
     expect(StatTileGrid.columnsFor(10, 368), 2);
     expect(StatTileGrid.columnsFor(7, 568), 4); // 4 + 3
     for (final width in [368.0, 568.0, 867.0, 1368.0]) {
@@ -97,8 +92,6 @@ void main() {
       expect(r.width, lessThanOrEqualTo(StatTileGrid.maxTileWidth));
       expect(r.height, StatTileGrid.tileHeight);
     }
-    // Combat and the state of the moment, nine tiles, in 5 + 4 as wide as
-    // the abilities: no short row of 3 under 6.
     const combat = [
       'tile-armor-class',
       'tile-initiative',

@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/network/trust_store.dart';
 
-// Throwaway self-signed CA generated only for this test.
 const _validPem = '''
 -----BEGIN CERTIFICATE-----
 MIIDBTCCAe2gAwIBAgIUFZK7uQ6Rv7Xt8ZWO52CGibOYFcEwDQYJKoZIhvcNAQEL

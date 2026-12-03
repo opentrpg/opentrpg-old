@@ -3,8 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/core/ui/arrow_text.dart';
 
-/// The "from → to" texts draw their arrow as the project's icon, in the
-/// colour and size of the text, instead of a glyph the bundled faces lack.
 void main() {
   Future<void> pump(WidgetTester tester, Widget child) => tester.pumpWidget(
     MaterialApp(

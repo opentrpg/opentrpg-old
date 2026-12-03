@@ -9,7 +9,6 @@ import 'package:opentrpg_core/core/auth/auth_response.dart';
 
 import 'helpers/fakes.dart';
 
-/// Answers 200 only when the bearer token is `access-new`; 401 otherwise.
 class _FakeAdapter implements HttpClientAdapter {
   final List<RequestOptions> requests = [];
 
@@ -85,7 +84,6 @@ void main() {
     expect(responses.map((r) => r.statusCode), everyElement(200));
     expect(refreshCalls, 1);
     expect(expiredCalls, 0);
-    // 3 initial attempts + 3 retries.
     expect(adapter.requests, hasLength(6));
   });
 
@@ -127,7 +125,6 @@ void main() {
   test('no reintenta más de una vez', () async {
     refreshImpl = () async {
       refreshCalls++;
-      // Pretend the refresh succeeded but the new token is still rejected.
       final auth = makeAuthResponse(makeUser(), suffix: 'bad');
       await storage.save(auth);
       return auth;

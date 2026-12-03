@@ -37,7 +37,6 @@ class FakeReleasesRepository implements GitHubReleasesRepository {
   }
 }
 
-/// Installs at once with [outcome], recording what it was asked.
 class FakeUpdateInstaller implements UpdateInstaller {
   FakeUpdateInstaller([this.outcome = UpdateInstallOutcome.readyToRestart]);
 
@@ -49,7 +48,10 @@ class FakeUpdateInstaller implements UpdateInstaller {
   bool get canInstall => true;
 
   @override
-  Future<UpdateInstallOutcome> install(AppRelease release, {void Function(double)? onProgress}) async {
+  Future<UpdateInstallOutcome> install(
+    AppRelease release, {
+    void Function(double)? onProgress,
+  }) async {
     onProgress?.call(0.5);
     installed.add(release.version);
     return outcome;
@@ -72,7 +74,6 @@ List<Override> updateOverrides(
   installedVersionProvider.overrideWithValue(installed),
   if (prefs != null) localPreferencesProvider.overrideWithValue(prefs),
   if (clock != null) updateClockProvider.overrideWithValue(clock),
-  // Tests run as Android: without a fake the real APK installer would download.
   updateInstallerProvider.overrideWithValue(installer ?? const NoUpdateInstaller()),
   if (opened != null)
     urlOpenerProvider.overrideWithValue((url) async {

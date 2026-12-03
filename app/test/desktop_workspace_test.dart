@@ -7,8 +7,6 @@ import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The tabs of the desktop (fase 46): what each action leaves and what is
-/// kept for the next start.
 void main() {
   late SharedPreferences prefs;
   setUp(() async {
@@ -17,9 +15,7 @@ void main() {
   });
 
   ProviderContainer container() {
-    final c = ProviderContainer(
-      overrides: [localPreferencesProvider.overrideWithValue(prefs)],
-    );
+    final c = ProviderContainer(overrides: [localPreferencesProvider.overrideWithValue(prefs)]);
     addTearDown(c.dispose);
     return c;
   }
@@ -43,12 +39,10 @@ void main() {
     expect(s.active, 2);
     expect(s.campaignId, 'c1');
 
-    // Closing the one in front brings the one on its left (it was the last).
     w.close(s.current.id);
     s = c.read(desktopWorkspaceProvider('u1'));
     expect(locations(s), ['/', '/dice']);
     expect(s.active, 1);
-    // The sidebar keeps the last campaign.
     expect(s.campaignId, 'c1');
 
     w.activate(0);

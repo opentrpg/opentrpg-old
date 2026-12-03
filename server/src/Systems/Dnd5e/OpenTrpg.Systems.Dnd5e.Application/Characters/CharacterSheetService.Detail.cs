@@ -157,7 +157,7 @@ public sealed partial class CharacterSheetService
             SpellPreparationPending = character.SpellPreparationPending,
             SpellPreparationReason = character.SpellPreparationReason?.ToString(),
             RestRollsPending = character.RestRollsPending,
-            InvalidChoices = ChoiceValidity.Find(character, sheet, sheetCatalog.Option, scope.Allows, sheetCatalog.ShownOptionName).Concat(notices).Select(InvalidChoicesPlanner.ToDto).ToList(),
+            InvalidChoices = ChoiceValidity.Find(character, sheet, sheetCatalog.Option, scope.Allows, sheetCatalog.PrerequisiteName).Concat(notices).Select(InvalidChoicesPlanner.ToDto).ToList(),
             Choices = character.Choices
                 .Where(c => c.Key != CharacterChoice.HitPointsKey && !(c.IsOrigin && OriginChoiceKeys.IsGrant(c.Key)))
                 .OrderBy(c => c.CreatedAt)

@@ -58,14 +58,10 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
         }
 
         var options = (await catalog.ListOptionsByIndexAsync(indexes, cancellationToken)).ToDictionary(o => o.Index, StringComparer.Ordinal);
-        var required = options.Values.SelectMany(o => o.Prerequisites.ReferencedOptions).Where(i => !options.ContainsKey(i)).Distinct(StringComparer.Ordinal).ToList();
-        var named = required.Count == 0 ? options : options.Values.Concat(await catalog.ListOptionsByIndexAsync(required, cancellationToken)).ToDictionary(o => o.Index, StringComparer.Ordinal);
+        var names = await PrerequisiteNames.LoadAsync(catalog, options.Values.Select(o => o.Prerequisites), options.Values, cancellationToken, character.Classes.Select(c => c.ClassIndex));
         var resolved = await texts.GetAsync(cancellationToken);
-        return ChoiceValidity.Find(character, sheet, options.GetValueOrDefault, scope.Current is null ? null : scope.Allows, i => OptionName(named, resolved, i));
+        return ChoiceValidity.Find(character, sheet, options.GetValueOrDefault, scope.Current is null ? null : scope.Allows, names.In(resolved));
     }
-
-    private static string? OptionName(Dictionary<string, OptionDefinition> options, ContentTexts texts, string index) =>
-        options.GetValueOrDefault(index) is { } o ? texts.Name(o.Source, o.LocalizedJson, o.Name) : null;
 
     public async Task<IReadOnlyList<PlannedReplacement>> PlanAsync(Dnd5eCharacter character, CharacterSheet sheet, CancellationToken cancellationToken = default)
     {
@@ -81,6 +77,7 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
         var invalidIndexes = invalid.Select(i => i.Item.Index).ToHashSet(StringComparer.Ordinal);
         var picks = character.ActivePicks().Select(p => p.Item.Index).Where(i => !invalidIndexes.Contains(i)).ToHashSet(StringComparer.Ordinal);
         var resolved = await texts.GetAsync(cancellationToken);
+        var names = (await PrerequisiteNames.LoadAsync(catalog, all.Select(o => o.Prerequisites), all, cancellationToken, character.Classes.Select(c => c.ClassIndex))).In(resolved);
 
         return invalid.Select(i =>
             {
@@ -90,7 +87,7 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
                     .OrderBy(o => o.Name, StringComparer.Ordinal)
                     .Select(o =>
                     {
-                        var reason = ChoiceValidity.WhyNot(o, character, sheet, i.ClassIndex, picks, byIndex.GetValueOrDefault, optionName: index => OptionName(byIndex, resolved, index));
+                        var reason = ChoiceValidity.WhyNot(o, character, sheet, i.ClassIndex, picks, byIndex.GetValueOrDefault, optionName: names);
                         return new PlannedOption(o.Index, o.Name, o.Description, o.PrerequisitesText, reason is null, reason, null, o, []);
                     })
                     .ToList();

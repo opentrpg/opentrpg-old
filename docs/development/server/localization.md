@@ -62,11 +62,12 @@
   grants and of lost proficiencies) use the race or subrace name in the request language:
   `SheetCatalog.InputFor` renames the `RaceInfo` and `SubraceInfo` it hands the domain
   (`SheetCatalog.RaceName`, `SheetCatalog.SubraceName`).
-- Prerequisite reasons and checks that name an option ("Requires <option>", a pact boon) use its name
-  in the request language: `ChoiceValidity` takes an option name resolver (`SheetCatalog.ShownOptionName`
-  in the sheet, the request texts in the invalid choices and retraining planners). The sheet catalog and
-  the invalid choices planner also load the options that the picked ones require, so a missing
-  required option is named, never shown as its index.
+- Prerequisite reasons and checks name what they require (an option, a pact boon, a race or subrace,
+  a cantrip, a subclass, a class) in the request language, never by its index: `PrerequisiteNames`
+  loads every option, race, subrace, spell, subclass and class the prerequisites reference and resolves
+  their names through the request texts. `ChoiceValidity` takes that resolver (`SheetCatalog.PrerequisiteName`
+  in the sheet, `PrerequisiteNames.In` in the invalid choices and retraining planners), so a missing
+  required option is named too.
 - Item enhancement resources (an enhancement option with `itemEffects.uses`) take the option's
   `localized` as their texts and its name in the request language as their source, so the resource
   name and its "no uses left" message follow the request language; the stored name stays the original.

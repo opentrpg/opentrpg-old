@@ -57,7 +57,7 @@ public class LocalizedPrerequisiteReasonsTests(CatalogApiFactory factory) : ICla
         detail.GetProperty(property).EnumerateArray()
             .Single(i => i.GetProperty("item").GetProperty("index").GetString() == "example-keen-branch").GetProperty("reason").GetString();
 
-    private static async Task<JsonElement> GetAsync(SignedInUser actor, string url, string? acceptLanguage)
+    internal static async Task<JsonElement> GetAsync(SignedInUser actor, string url, string? acceptLanguage)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
         if (acceptLanguage is not null)

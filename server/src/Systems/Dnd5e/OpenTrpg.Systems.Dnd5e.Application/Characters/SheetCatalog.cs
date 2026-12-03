@@ -28,7 +28,7 @@ public sealed partial class SheetCatalog
     private readonly Dictionary<string, BackgroundDefinition> _backgrounds;
     private readonly Dictionary<string, SpellDefinition> _spells;
     private readonly Dictionary<string, OptionDefinition> _options;
-    private readonly Dictionary<string, OptionDefinition> _prerequisiteOptions;
+    private readonly PrerequisiteNames _prerequisiteNames;
     private readonly IReadOnlyList<SkillInfo> _skills;
     private readonly IReadOnlyList<FeatureDefinition> _featureResources;
     private readonly IReadOnlyList<SubclassLevel> _subclassLevels;
@@ -51,7 +51,7 @@ public sealed partial class SheetCatalog
         IReadOnlyList<FeatureDefinition> featureResources,
         IReadOnlyList<SubclassLevel> subclassLevels,
         IReadOnlyList<TraitDefinition> traitResources,
-        IEnumerable<OptionDefinition> prerequisiteOptions)
+        PrerequisiteNames prerequisiteNames)
     {
         _classes = classes.ToDictionary(c => c.Index, StringComparer.Ordinal);
         _classInfos = _classes.Values.ToDictionary(c => c.Index, c => ClassInfo.From(c, levels), StringComparer.Ordinal);
@@ -61,7 +61,7 @@ public sealed partial class SheetCatalog
         _backgrounds = backgrounds.ToDictionary(b => b.Index, StringComparer.Ordinal);
         _spells = spells.ToDictionary(s => s.Index, StringComparer.Ordinal);
         _options = options.ToDictionary(o => o.Index, StringComparer.Ordinal);
-        _prerequisiteOptions = prerequisiteOptions.ToDictionary(o => o.Index, StringComparer.Ordinal);
+        _prerequisiteNames = prerequisiteNames;
         _skills = skills;
         _raceExtensions = raceExtensions.ToLookup(e => e.RaceIndex, StringComparer.Ordinal);
         _grantedSpellNames = grantedSpells.GroupBy(s => s.Index, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First().Name, StringComparer.Ordinal);
@@ -94,8 +94,7 @@ public sealed partial class SheetCatalog
         var options = await catalog.ListOptionsByIndexAsync(
             Distinct(characters.SelectMany(ChoiceEffects.OptionIndexes).Concat(characters.SelectMany(c => c.ItemEnhancements.Values.SelectMany(v => v)))),
             cancellationToken);
-        var required = Distinct(options.SelectMany(o => o.Prerequisites.ReferencedOptions).Except(options.Select(o => o.Index), StringComparer.Ordinal));
-        IReadOnlyList<OptionDefinition> prerequisiteOptions = required.Count == 0 ? [] : await catalog.ListOptionsByIndexAsync(required, cancellationToken);
+        var prerequisiteNames = await PrerequisiteNames.LoadAsync(catalog, options.Select(o => o.Prerequisites), options, cancellationToken);
 
         var grantedSpellIndexes = Distinct(races.Select(r => r.Grants)
             .Concat(subraces.Select(s => s.Grants))
@@ -114,7 +113,7 @@ public sealed partial class SheetCatalog
 
         var traitResources = raceIndexes.Count == 0 ? [] : await catalog.ListTraitResourcesAsync(cancellationToken);
 
-        return new SheetCatalog(classes, levels, subclasses, races, subraces, backgrounds, spells, options, skills, raceExtensions, grantedSpells, featureResources, subclassLevels, traitResources, prerequisiteOptions);
+        return new SheetCatalog(classes, levels, subclasses, races, subraces, backgrounds, spells, options, skills, raceExtensions, grantedSpells, featureResources, subclassLevels, traitResources, prerequisiteNames);
     }
 
     public ClassDefinition? Class(string index) => _classes.GetValueOrDefault(index);

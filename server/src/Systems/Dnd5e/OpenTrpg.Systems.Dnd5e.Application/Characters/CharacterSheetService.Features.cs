@@ -44,7 +44,7 @@ public sealed partial class CharacterSheetService
                 }
 
                 var ownKey = ChoiceEffects.PartKey(definition.Index, c.ClassIndex, c.Key, c.Level);
-                var facts = ChoiceValidity.Facts(character, sheet, c.ClassIndex, picks, sheetCatalog.Option, ownKey, sheetCatalog.ShownOptionName);
+                var facts = ChoiceValidity.Facts(character, sheet, c.ClassIndex, picks, sheetCatalog.Option, ownKey, sheetCatalog.PrerequisiteName);
                 return dto with
                 {
                     Requirements = Dnd5eRequirements.FromPrerequisites(definition.Prerequisites, definition.PrerequisitesText, facts),

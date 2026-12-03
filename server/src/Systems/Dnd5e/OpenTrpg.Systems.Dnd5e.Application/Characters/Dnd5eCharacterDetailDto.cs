@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using OpenTrpg.Core.Application.Requirements;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Application.ChangeRequests;
@@ -139,4 +140,13 @@ public sealed record Dnd5eCharacterDetailDto
     public CompanionFeatureDto? CompanionFeature { get; init; }
 
     public bool CompanionPending { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<Entities.CharacterEntityDto>? Entities { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<Entities.EntityGrantDto>? EntityGrants { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Entities.EntityOccupancyDto? Occupancy { get; init; }
 }

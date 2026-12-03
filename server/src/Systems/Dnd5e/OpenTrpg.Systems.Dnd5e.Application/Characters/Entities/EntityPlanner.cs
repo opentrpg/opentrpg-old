@@ -1,0 +1,68 @@
+using Microsoft.Extensions.DependencyInjection;
+using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+
+namespace OpenTrpg.Systems.Dnd5e.Application.Characters.Entities;
+
+public sealed record EntityView(CharacterEntity Entity, EntityRule? Rule, int HitPointsMax, int? ArmorClass, int OwnerLevel, EntityVariables Variables);
+
+public sealed class EntityPlanner(
+    ICatalogRepository catalog,
+    ICharacterEntityRepository entities,
+    IDnd5eCharacterRepository characters,
+    IServiceProvider services)
+{
+    public static AppException NoEntity() => AppException.NotFound(Strings.CharEntityNotFound);
+
+    public async Task<IReadOnlyList<EntityGrant>> GrantsAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
+    {
+        var classes = character.Classes.Select(c => c.ClassIndex).Distinct(StringComparer.Ordinal).ToList();
+        var subclasses = character.Classes.Select(c => c.SubclassIndex).OfType<string>().Distinct(StringComparer.Ordinal).ToList();
+        var features = await catalog.ListFeatureEffectsAsync(classes, subclasses, cancellationToken);
+        var optionIndexes = ChoiceEffects.OptionIndexes(character).Distinct(StringComparer.Ordinal).ToList();
+        var options = await catalog.ListOptionsByIndexAsync(optionIndexes, cancellationToken);
+        return EntityGrants.Find(character, features, options);
+    }
+
+    public async Task<EntityRule?> RuleAsync(CharacterEntity entity, CancellationToken cancellationToken)
+    {
+        var feature = (await catalog.ListFeaturesByIndexAsync([entity.SourceIndex], cancellationToken)).FirstOrDefault();
+        var rule = feature?.Entity ?? (await catalog.ListOptionsByIndexAsync([entity.SourceIndex], cancellationToken)).FirstOrDefault()?.Entity;
+        return rule is not null && rule.Key == entity.EntityKey ? rule : null;
+    }
+
+    public async Task<Dnd5eCharacter> OwnerAsync(CharacterEntity entity, CancellationToken cancellationToken) =>
+        await characters.GetWithDetailsAsync(entity.CharacterId, cancellationToken) ?? throw NoEntity();
+
+    public async Task<CharacterEntity> RequireOwnedAsync(Guid ownerId, Guid entityId, CancellationToken cancellationToken)
+    {
+        var entity = await entities.GetAsync(entityId, cancellationToken);
+        return entity is not null && entity.CharacterId == ownerId ? entity : throw NoEntity();
+    }
+
+    public async Task<EntityView> ViewAsync(CharacterEntity entity, Dnd5eCharacter owner, CancellationToken cancellationToken, CharacterSheet? sheet = null)
+    {
+        var rule = await RuleAsync(entity, cancellationToken);
+        var level = (await GrantsAsync(owner, cancellationToken)).FirstOrDefault(g => g.SourceIndex == entity.SourceIndex)?.OwnerLevel ?? owner.TotalLevel;
+        sheet ??= await services.GetRequiredService<ICharacterSheetService>().CalculateAsync(owner, cancellationToken);
+        var variables = Variables(owner, sheet, level, rule);
+        var max = entity.IsForm
+            ? entity.FormHitPointsMax ?? entity.HitPointsCurrent
+            : Math.Clamp(EntityFormulas.Evaluate(rule?.StatBlock.HitPoints, EntityFormulas.Vocabulary, variables) ?? entity.HitPointsCurrent, 0, CharacterEntity.MaxHitPoints);
+        return new EntityView(entity, rule, max, EntityFormulas.Evaluate(rule?.StatBlock.ArmorClass, EntityFormulas.Vocabulary, variables), level, variables);
+    }
+
+    public int MaxHitPoints(EntityRule rule, Dnd5eCharacter owner, CharacterSheet sheet, int level) =>
+        Math.Clamp(EntityFormulas.Evaluate(rule.StatBlock.HitPoints, EntityFormulas.Vocabulary, Variables(owner, sheet, level, rule)) ?? 0, 0, CharacterEntity.MaxHitPoints);
+
+    public static EntityVariables Variables(Dnd5eCharacter owner, CharacterSheet sheet, int level, EntityRule? rule) =>
+        new(sheet.ProficiencyBonus, level, owner.TotalLevel, sheet.AbilityModifiers, sheet.Abilities.ToDictionary(a => a.Key, a => a.Value.Score))
+        {
+            ArmorClass = sheet.ArmorClass,
+            HitPointsMax = sheet.HitPointsMax,
+            Speeds = rule?.StatBlock.Speed ?? new Dictionary<string, int>(),
+        };
+}

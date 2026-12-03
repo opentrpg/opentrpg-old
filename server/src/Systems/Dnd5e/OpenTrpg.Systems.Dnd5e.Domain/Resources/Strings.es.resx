@@ -459,6 +459,27 @@
   <data name="SheetDeathSavesRange" xml:space="preserve">
     <value>Las salvaciones contra muerte deben estar entre 0 y {0}.</value>
   </data>
+  <data name="SheetEntityFormCannotBeLost" xml:space="preserve">
+    <value>Una forma no se puede perder; hay que salir de ella.</value>
+  </data>
+  <data name="SheetEntityLost" xml:space="preserve">
+    <value>{0} está perdido; primero hay que reemplazarlo.</value>
+  </data>
+  <data name="SheetEntityNameRequired" xml:space="preserve">
+    <value>El nombre es obligatorio.</value>
+  </data>
+  <data name="SheetEntityNameTooLong" xml:space="preserve">
+    <value>El nombre no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="SheetEntityNoQuickRepair" xml:space="preserve">
+    <value>{0} no tiene reparación rápida.</value>
+  </data>
+  <data name="SheetEntityNotInactive" xml:space="preserve">
+    <value>{0} no está a 0 puntos de golpe.</value>
+  </data>
+  <data name="SheetEntityNotLost" xml:space="preserve">
+    <value>{0} no está perdido.</value>
+  </data>
   <data name="SheetExhaustionRange" xml:space="preserve">
     <value>El nivel de agotamiento debe estar entre 0 y {0}.</value>
   </data>

@@ -28,6 +28,7 @@ internal sealed class FeatureDefinitionConfiguration : IEntityTypeConfiguration<
         builder.Property(x => x.Trigger).HasMaxLength(SpellFlags.TriggerMaxLength);
         builder.Ignore(x => x.Resource);
         builder.Ignore(x => x.Companion);
+        builder.Ignore(x => x.Entity);
         builder.Ignore(x => x.ItemEnhancement);
         builder.Ignore(x => x.Modifiers);
     }

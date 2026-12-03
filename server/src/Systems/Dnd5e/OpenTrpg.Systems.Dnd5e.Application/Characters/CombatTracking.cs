@@ -94,8 +94,14 @@ public sealed record DamageOutcomeDto(
     int? ConcentrationCheckDc,
     bool ConcentrationEnded)
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public FormDamage? Form { get; init; }
+
     public static DamageOutcomeDto From(Guid characterId, DamageResult result) => new(
-        characterId, result.Damage, result.HitPointsCurrent, result.ConcentratingOn, result.ConcentrationCheckDc, result.ConcentrationEnded);
+        characterId, result.Damage, result.HitPointsCurrent, result.ConcentratingOn, result.ConcentrationCheckDc, result.ConcentrationEnded)
+    {
+        Form = result.Form,
+    };
 }
 
 public sealed record DamageResultDto(CharacterDetailDto Character, DamageOutcomeDto Outcome);

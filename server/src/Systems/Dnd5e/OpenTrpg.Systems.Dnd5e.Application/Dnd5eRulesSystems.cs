@@ -57,7 +57,7 @@ public sealed class Dnd5eProgressionSystem(
     }
 }
 
-public sealed class Dnd5eCombatSystem(Dnd5eCharacterParts parts, ICharacterSheetService sheets) : ICombatSystem
+public sealed class Dnd5eCombatSystem(Dnd5eCharacterParts parts, ICharacterSheetService sheets, Characters.Entities.EntityDamage entityDamage) : ICombatSystem
 {
     public async Task<JsonObject> BuildSummaryAsync(CharacterRef character, SystemSheet sheet, CancellationToken cancellationToken = default)
     {
@@ -68,7 +68,7 @@ public sealed class Dnd5eCombatSystem(Dnd5eCharacterParts parts, ICharacterSheet
     public async Task<JsonObject> ApplyDamageAsync(CharacterRef character, int amount, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
-        return Dnd5eCharacterParts.ToJsonObject(DamageOutcomeDto.From(loaded.Id, loaded.ApplyDamage(amount, now)));
+        return Dnd5eCharacterParts.ToJsonObject(DamageOutcomeDto.From(loaded.Id, await entityDamage.ApplyToCharacterAsync(loaded, amount, now, cancellationToken)));
     }
 
     public async Task HealAsync(CharacterRef character, int amount, DateTimeOffset now, CancellationToken cancellationToken = default)

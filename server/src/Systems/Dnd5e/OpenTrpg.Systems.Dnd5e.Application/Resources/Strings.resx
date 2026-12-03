@@ -294,6 +294,102 @@
   <data name="CharDefaultFeatName" xml:space="preserve">
     <value>Feat</value>
   </data>
+  <data name="CharEntityAlreadyCreated" xml:space="preserve">
+    <value>That vehicle already exists.</value>
+  </data>
+  <data name="CharEntityAlreadyInside" xml:space="preserve">
+    <value>The character is already inside a vehicle or form.</value>
+  </data>
+  <data name="CharEntityCostAction" xml:space="preserve">
+    <value>An action</value>
+  </data>
+  <data name="CharEntityCostBonus" xml:space="preserve">
+    <value>A bonus action</value>
+  </data>
+  <data name="CharEntityCostHalfMovement" xml:space="preserve">
+    <value>Half your movement</value>
+  </data>
+  <data name="CharEntityCostMovement" xml:space="preserve">
+    <value>All your movement</value>
+  </data>
+  <data name="CharEntityCostNone" xml:space="preserve">
+    <value>No cost</value>
+  </data>
+  <data name="CharEntityCostReaction" xml:space="preserve">
+    <value>A reaction</value>
+  </data>
+  <data name="CharEntityCoverText" xml:space="preserve">
+    <value>Not a valid target from outside.</value>
+  </data>
+  <data name="CharEntityDeltaRange" xml:space="preserve">
+    <value>The amount must be between 1 and {0}.</value>
+  </data>
+  <data name="CharEntityDmOnly" xml:space="preserve">
+    <value>Only the DM can do that.</value>
+  </data>
+  <data name="CharEntityFormUnknown" xml:space="preserve">
+    <value>That form is not available.</value>
+  </data>
+  <data name="CharEntityHealingExcluded" xml:space="preserve">
+    <value>{0} cannot be healed ({1}); repair it instead.</value>
+  </data>
+  <data name="CharEntityHitPointsKindInvalid" xml:space="preserve">
+    <value>kind must be one of: {0}.</value>
+  </data>
+  <data name="CharEntityInactiveText" xml:space="preserve">
+    <value>At 0 hit points: it cannot move or attack until repaired.</value>
+  </data>
+  <data name="CharEntityKeyRequired" xml:space="preserve">
+    <value>Choose which one (key).</value>
+  </data>
+  <data name="CharEntityLostCannotEnter" xml:space="preserve">
+    <value>{0} is lost; nobody can enter it.</value>
+  </data>
+  <data name="CharEntityLostText" xml:space="preserve">
+    <value>Lost: it can only be replaced.</value>
+  </data>
+  <data name="CharEntityNameTooLong" xml:space="preserve">
+    <value>The name cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharEntityNoGrant" xml:space="preserve">
+    <value>The character does not have {0} at its level.</value>
+  </data>
+  <data name="CharEntityNoHitDiceRepair" xml:space="preserve">
+    <value>{0} cannot be repaired with hit dice.</value>
+  </data>
+  <data name="CharEntityNoReplacement" xml:space="preserve">
+    <value>{0} cannot be replaced.</value>
+  </data>
+  <data name="CharEntityNotFound" xml:space="preserve">
+    <value>That vehicle or form does not exist.</value>
+  </data>
+  <data name="CharEntityNotInside" xml:space="preserve">
+    <value>The character is not inside a vehicle or form.</value>
+  </data>
+  <data name="CharEntityOwnerOnly" xml:space="preserve">
+    <value>Only its owner, its occupants or the DM can do that.</value>
+  </data>
+  <data name="CharEntityQuickRepairLabel" xml:space="preserve">
+    <value>Quick repair: speed × {0} until the next damage.</value>
+  </data>
+  <data name="CharEntityReplacementMoney" xml:space="preserve">
+    <value>Not enough money: replacing it costs {0}.</value>
+  </data>
+  <data name="CharEntitySeatFromLevel" xml:space="preserve">
+    <value>That seat opens at level {0} of its owner.</value>
+  </data>
+  <data name="CharEntitySeatFull" xml:space="preserve">
+    <value>That seat is taken.</value>
+  </data>
+  <data name="CharEntitySeatSize" xml:space="preserve">
+    <value>A {0} character does not fit in that seat.</value>
+  </data>
+  <data name="CharEntitySeatUnknown" xml:space="preserve">
+    <value>That seat does not exist.</value>
+  </data>
+  <data name="CharEntitySetRequired" xml:space="preserve">
+    <value>Give current or temporary hit points.</value>
+  </data>
   <data name="CharFeatNoAbility" xml:space="preserve">
     <value>«{0}» does not increase any ability.</value>
   </data>

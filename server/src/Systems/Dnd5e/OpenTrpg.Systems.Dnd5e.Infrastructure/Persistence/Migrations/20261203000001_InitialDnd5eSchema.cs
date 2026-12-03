@@ -241,6 +241,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Starter = table.Column<bool>(type: "boolean", nullable: false),
                     Repeatable = table.Column<bool>(type: "boolean", nullable: false),
                     ItemEffectsJson = table.Column<string>(type: "text", nullable: true),
+                    EntityJson = table.Column<string>(type: "text", nullable: true),
                     ChoicesJson = table.Column<string>(type: "text", nullable: true),
                     LevelChoicesJson = table.Column<string>(type: "text", nullable: true)
                 },
@@ -730,6 +731,43 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "CharacterEntities",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    CampaignId = table.Column<Guid>(type: "uuid", nullable: false),
+                    CharacterId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Kind = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
+                    EntityKey = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    SourceIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    FormIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    Name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    HitPointsCurrent = table.Column<int>(type: "integer", nullable: false),
+                    TemporaryHitPoints = table.Column<int>(type: "integer", nullable: false),
+                    FormHitPointsMax = table.Column<int>(type: "integer", nullable: true),
+                    Status = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
+                    QuickRepair = table.Column<bool>(type: "boolean", nullable: false),
+                    UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                    CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CharacterEntities", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_CharacterEntities_Campaigns_CampaignId",
+                        column: x => x.CampaignId,
+                        principalTable: "Campaigns",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_CharacterEntities_Dnd5eCharacters_CharacterId",
+                        column: x => x.CharacterId,
+                        principalTable: "Dnd5eCharacters",
+                        principalColumn: "CharacterId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "CharacterOverrides",
                 columns: table => new
                 {
@@ -901,6 +939,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     CompanionJson = table.Column<string>(type: "text", nullable: true),
                     ModifiersJson = table.Column<string>(type: "text", nullable: true),
                     ItemEnhancementJson = table.Column<string>(type: "text", nullable: true),
+                    EntityJson = table.Column<string>(type: "text", nullable: true),
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
                     ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
@@ -940,6 +979,36 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         column: x => x.SubclassIndex,
                         principalTable: "CatalogSubclasses",
                         principalColumn: "Index",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CharacterEntityOccupants",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    EntityId = table.Column<Guid>(type: "uuid", nullable: false),
+                    CharacterId = table.Column<Guid>(type: "uuid", nullable: false),
+                    SeatKey = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    SeatIndex = table.Column<int>(type: "integer", nullable: false),
+                    Role = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
+                    EnteredAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                    CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CharacterEntityOccupants", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_CharacterEntityOccupants_CharacterEntities_EntityId",
+                        column: x => x.EntityId,
+                        principalTable: "CharacterEntities",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_CharacterEntityOccupants_Dnd5eCharacters_CharacterId",
+                        column: x => x.CharacterId,
+                        principalTable: "Dnd5eCharacters",
+                        principalColumn: "CharacterId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -1177,6 +1246,28 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 column: "CharacterId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_CharacterEntities_CampaignId",
+                table: "CharacterEntities",
+                column: "CampaignId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CharacterEntities_CharacterId",
+                table: "CharacterEntities",
+                column: "CharacterId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CharacterEntityOccupants_CharacterId",
+                table: "CharacterEntityOccupants",
+                column: "CharacterId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CharacterEntityOccupants_EntityId_SeatKey_SeatIndex",
+                table: "CharacterEntityOccupants",
+                columns: new[] { "EntityId", "SeatKey", "SeatIndex" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_CharacterOverrides_CharacterId_Field",
                 table: "CharacterOverrides",
                 columns: new[] { "CharacterId", "Field" },
@@ -1335,6 +1426,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 name: "CharacterCompanions");
 
             migrationBuilder.DropTable(
+                name: "CharacterEntityOccupants");
+
+            migrationBuilder.DropTable(
                 name: "CharacterOverrides");
 
             migrationBuilder.DropTable(
@@ -1371,13 +1465,16 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 name: "CatalogRaces");
 
             migrationBuilder.DropTable(
-                name: "Dnd5eCharacters");
+                name: "CharacterEntities");
 
             migrationBuilder.DropTable(
                 name: "Dnd5eEncounters");
 
             migrationBuilder.DropTable(
                 name: "CatalogClasses");
+
+            migrationBuilder.DropTable(
+                name: "Dnd5eCharacters");
         }
     }
 }

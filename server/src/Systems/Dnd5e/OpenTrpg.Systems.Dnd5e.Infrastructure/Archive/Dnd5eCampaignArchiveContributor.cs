@@ -16,6 +16,7 @@ internal sealed class Dnd5eCampaignArchiveContributor(AppDbContext db) : ICampai
 {
     public const string Rules = "rules";
     public const string Sheets = "sheets";
+    public const string Entities = "entities";
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
@@ -48,6 +49,26 @@ internal sealed class Dnd5eCampaignArchiveContributor(AppDbContext db) : ICampai
         Child<CharacterResource>("resources", nameof(CharacterResource.CharacterId)),
         Child<CharacterOverride>("overrides", nameof(CharacterOverride.CharacterId)),
         Child<CharacterCompanion>("companions", nameof(CharacterCompanion.CharacterId)),
+        new ArchiveTable<CharacterEntity>
+        {
+            Name = Entities,
+            Query = (context, id) => context.Set<CharacterEntity>().Where(e => e.CampaignId == id),
+            Columns =
+            [
+                new(nameof(CharacterEntity.CampaignId), Campaign),
+                new(nameof(CharacterEntity.CharacterId), Reference, CoreArchiveTables.Characters, Required: true),
+            ],
+        },
+        new ArchiveTable<CharacterEntityOccupant>
+        {
+            Name = "entityOccupants",
+            Query = (context, id) => context.Set<CharacterEntityOccupant>().Where(o => context.Set<CharacterEntity>().Any(e => e.Id == o.EntityId && e.CampaignId == id)),
+            Columns =
+            [
+                new(nameof(CharacterEntityOccupant.EntityId), Reference, Entities, Required: true),
+                new(nameof(CharacterEntityOccupant.CharacterId), Reference, CoreArchiveTables.Characters, Required: true),
+            ],
+        },
     ];
 
     public string SystemId => Dnd5eSystem.SystemId;

@@ -20,6 +20,7 @@ public sealed partial class EncounterHandler(
     IBeastCatalog creatures,
     IFileRepository files,
     ICharacterSheetService sheets,
+    Characters.Entities.EntityDamage entityDamage,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)

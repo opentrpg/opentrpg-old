@@ -59,6 +59,10 @@ public sealed class OptionDefinition
 
     public ItemEffects? ItemEffects => Catalog.ItemEffects.Parse(ItemEffectsJson);
 
+    public string? EntityJson { get; init; }
+
+    public EntityRule? Entity => EntityRuleJson.Parse(EntityJson);
+
     public OptionPrerequisites Prerequisites => LevelChoiceJson.ParsePrerequisites(PrerequisitesJson);
 
     public IReadOnlyList<ChoiceModifier> Modifiers => LevelChoiceJson.ParseModifiers(ModifiersJson);

@@ -105,6 +105,6 @@ internal sealed partial class CatalogRepository
             ? []
             : await db.Set<FeatureDefinition>().AsNoTracking()
                 .Where(x => (x.SubclassIndex != null ? subclassIndexes.Contains(x.SubclassIndex) : classIndexes.Contains(x.ClassIndex))
-                    && (x.ResourceJson != null || x.CompanionJson != null || x.ModifiersJson != null || x.ItemEnhancementJson != null))
+                    && (x.ResourceJson != null || x.CompanionJson != null || x.ModifiersJson != null || x.ItemEnhancementJson != null || x.EntityJson != null))
                 .ToListAsync(cancellationToken);
 }

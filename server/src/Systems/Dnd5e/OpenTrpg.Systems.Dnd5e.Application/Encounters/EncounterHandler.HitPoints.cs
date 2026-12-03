@@ -77,7 +77,7 @@ public sealed partial class EncounterHandler
             switch (change.HitPointsDelta)
             {
                 case < 0 and var taken:
-                    damage.Add(DamageOutcomeDto.From(character.Id, character.ApplyDamage(-taken, now)));
+                    damage.Add(DamageOutcomeDto.From(character.Id, await entityDamage.ApplyToCharacterAsync(character, -taken, now, cancellationToken)));
                     break;
                 case > 0 and var healing:
                     character.Heal(healing, maxHp, now);

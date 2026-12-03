@@ -112,6 +112,7 @@ CatalogEquipmentCategories.Source character varying(60) NO
 CatalogFeatures.ClassIndex character varying(100) NO
 CatalogFeatures.CompanionJson text YES
 CatalogFeatures.Description text NO
+CatalogFeatures.EntityJson text YES
 CatalogFeatures.Index character varying(100) NO
 CatalogFeatures.ItemEnhancementJson text YES
 CatalogFeatures.Level integer NO
@@ -179,6 +180,7 @@ CatalogOptions.ChoicesJson text YES
 CatalogOptions.CostJson text YES
 CatalogOptions.CreationOnly boolean NO
 CatalogOptions.Description text NO
+CatalogOptions.EntityJson text YES
 CatalogOptions.GrantsJson text YES
 CatalogOptions.Index character varying(100) NO
 CatalogOptions.ItemEffectsJson text YES
@@ -333,6 +335,29 @@ CharacterCompanions.HitPointsMaxOverride integer YES
 CharacterCompanions.Id uuid NO
 CharacterCompanions.Name character varying(100) NO
 CharacterCompanions.UpdatedAt timestamp with time zone NO
+CharacterEntities.CampaignId uuid NO
+CharacterEntities.CharacterId uuid NO
+CharacterEntities.CreatedAt timestamp with time zone NO
+CharacterEntities.EntityKey character varying(100) NO
+CharacterEntities.FormHitPointsMax integer YES
+CharacterEntities.FormIndex character varying(100) YES
+CharacterEntities.HitPointsCurrent integer NO
+CharacterEntities.Id uuid NO
+CharacterEntities.Kind character varying(16) NO
+CharacterEntities.Name character varying(100) NO
+CharacterEntities.QuickRepair boolean NO
+CharacterEntities.SourceIndex character varying(100) NO
+CharacterEntities.Status character varying(16) NO
+CharacterEntities.TemporaryHitPoints integer NO
+CharacterEntities.UpdatedAt timestamp with time zone NO
+CharacterEntityOccupants.CharacterId uuid NO
+CharacterEntityOccupants.CreatedAt timestamp with time zone NO
+CharacterEntityOccupants.EnteredAt timestamp with time zone NO
+CharacterEntityOccupants.EntityId uuid NO
+CharacterEntityOccupants.Id uuid NO
+CharacterEntityOccupants.Role character varying(16) NO
+CharacterEntityOccupants.SeatIndex integer NO
+CharacterEntityOccupants.SeatKey character varying(100) NO
 CharacterItems.CampaignId uuid NO
 CharacterItems.CharacterId uuid NO
 CharacterItems.Charges integer YES
@@ -760,6 +785,8 @@ CREATE INDEX "IX_ChangeRequests_RequestedByUserId" ON public."ChangeRequests" US
 CREATE INDEX "IX_ChangeRequests_ResolvedByUserId" ON public."ChangeRequests" USING btree ("ResolvedByUserId")
 CREATE INDEX "IX_CharacterChoices_CharacterId_ClassIndex_Key" ON public."CharacterChoices" USING btree ("CharacterId", "ClassIndex", "Key")
 CREATE INDEX "IX_CharacterCompanions_CharacterId" ON public."CharacterCompanions" USING btree ("CharacterId")
+CREATE INDEX "IX_CharacterEntities_CampaignId" ON public."CharacterEntities" USING btree ("CampaignId")
+CREATE INDEX "IX_CharacterEntities_CharacterId" ON public."CharacterEntities" USING btree ("CharacterId")
 CREATE INDEX "IX_CharacterItems_CampaignId" ON public."CharacterItems" USING btree ("CampaignId")
 CREATE INDEX "IX_CharacterItems_CharacterId" ON public."CharacterItems" USING btree ("CharacterId")
 CREATE INDEX "IX_CharacterItems_TemplateId" ON public."CharacterItems" USING btree ("TemplateId")
@@ -832,6 +859,8 @@ CREATE UNIQUE INDEX "IX_CampaignMembers_CampaignId_UserId" ON public."CampaignMe
 CREATE UNIQUE INDEX "IX_CatalogClassLevels_ClassIndex_Level" ON public."CatalogClassLevels" USING btree ("ClassIndex", "Level")
 CREATE UNIQUE INDEX "IX_CatalogSubclassLevels_SubclassIndex_Level" ON public."CatalogSubclassLevels" USING btree ("SubclassIndex", "Level")
 CREATE UNIQUE INDEX "IX_CharacterClassLevels_CharacterId_ClassIndex" ON public."CharacterClassLevels" USING btree ("CharacterId", "ClassIndex")
+CREATE UNIQUE INDEX "IX_CharacterEntityOccupants_CharacterId" ON public."CharacterEntityOccupants" USING btree ("CharacterId")
+CREATE UNIQUE INDEX "IX_CharacterEntityOccupants_EntityId_SeatKey_SeatIndex" ON public."CharacterEntityOccupants" USING btree ("EntityId", "SeatKey", "SeatIndex")
 CREATE UNIQUE INDEX "IX_CharacterOverrides_CharacterId_Field" ON public."CharacterOverrides" USING btree ("CharacterId", "Field")
 CREATE UNIQUE INDEX "IX_CharacterProficiencies_CharacterId_Type_Key" ON public."CharacterProficiencies" USING btree ("CharacterId", "Type", "Key")
 CREATE UNIQUE INDEX "IX_CharacterSpellSlots_CharacterId_Level" ON public."CharacterSpellSlots" USING btree ("CharacterId", "Level")
@@ -880,6 +909,8 @@ CREATE UNIQUE INDEX "PK_ChangeRequests" ON public."ChangeRequests" USING btree (
 CREATE UNIQUE INDEX "PK_CharacterChoices" ON public."CharacterChoices" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CharacterClassLevels" ON public."CharacterClassLevels" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CharacterCompanions" ON public."CharacterCompanions" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterEntities" ON public."CharacterEntities" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterEntityOccupants" ON public."CharacterEntityOccupants" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CharacterItems" ON public."CharacterItems" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CharacterOverrides" ON public."CharacterOverrides" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CharacterProficiencies" ON public."CharacterProficiencies" USING btree ("Id")
@@ -977,6 +1008,12 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "CharacterClassLevels" PK_CharacterClassLevels PRIMARY KEY ("Id")
 "CharacterCompanions" FK_CharacterCompanions_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
 "CharacterCompanions" PK_CharacterCompanions PRIMARY KEY ("Id")
+"CharacterEntities" FK_CharacterEntities_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"CharacterEntities" FK_CharacterEntities_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterEntities" PK_CharacterEntities PRIMARY KEY ("Id")
+"CharacterEntityOccupants" FK_CharacterEntityOccupants_CharacterEntities_EntityId FOREIGN KEY ("EntityId") REFERENCES "CharacterEntities"("Id") ON DELETE CASCADE
+"CharacterEntityOccupants" FK_CharacterEntityOccupants_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterEntityOccupants" PK_CharacterEntityOccupants PRIMARY KEY ("Id")
 "CharacterItems" FK_CharacterItems_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
 "CharacterItems" FK_CharacterItems_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE
 "CharacterItems" FK_CharacterItems_ItemTemplates_TemplateId FOREIGN KEY ("TemplateId") REFERENCES "ItemTemplates"("Id")

@@ -24,6 +24,7 @@ public static partial class Dnd5eCharacterEndpoints
 
         MapSheetRoutes(group);
         MapCompanionRoutes(group);
+        MapEntityRoutes(group);
         MapSpellAndResourceRoutes(group);
         MapChoiceAndActionRoutes(group);
 

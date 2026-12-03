@@ -97,6 +97,14 @@ public static class Dnd5eApplicationServices
         services.AddScoped<PartyLevelHandler>();
         services.AddScoped<PartyNewDayHandler>();
         services.AddScoped<Encounters.EncounterHandler>();
+        services.AddScoped<Characters.Entities.EntityPlanner>();
+        services.AddScoped<Characters.Entities.EntityViews>();
+        services.AddScoped<Characters.Entities.EntityNotifier>();
+        services.AddScoped<Characters.Entities.EntityAccess>();
+        services.AddScoped<Characters.Entities.EntitySeating>();
+        services.AddScoped<Characters.Entities.EntityDamage>();
+        services.AddScoped<Characters.Entities.EntityRepairs>();
+        services.AddScoped<Characters.Entities.EntityRests>();
 
         return services;
     }

@@ -47,7 +47,12 @@ public sealed class CharacterTracker(
         notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);
 }
 
-public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogRepository catalog, Campaigns.CampaignPointLimitsReader limits, IDateTimeProvider clock)
+public sealed class UpdateCombatHandler(
+    CharacterTracker tracker,
+    ICatalogRepository catalog,
+    Campaigns.CampaignPointLimitsReader limits,
+    Entities.EntityDamage entityDamage,
+    IDateTimeProvider clock)
 {
     public async Task<CharacterDetailDto> HandleAsync(Guid currentUserId, Guid characterId, CombatUpdateRequest request, CancellationToken cancellationToken = default)
     {
@@ -74,10 +79,13 @@ public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogReposi
         }
 
         var sheet = await tracker.SheetAsync(character, cancellationToken);
+        var entity = request.HitPointsCurrent is { } current
+            ? await entityDamage.SetPilotHitPointsAsync(character, current, clock.UtcNow, cancellationToken)
+            : null;
         character.ApplyCombatUpdate(
             new CombatUpdate
             {
-                HitPointsCurrent = request.HitPointsCurrent,
+                HitPointsCurrent = entity is null ? request.HitPointsCurrent : null,
                 TemporaryHitPoints = request.TemporaryHitPoints,
                 DeathSaveSuccesses = request.DeathSaveSuccesses,
                 DeathSaveFailures = request.DeathSaveFailures,
@@ -90,16 +98,22 @@ public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogReposi
             sheet.HitPointsMax,
             clock.UtcNow,
             sheet.DeathSaveFailuresToDie);
-        return await tracker.SaveAsync(character, cancellationToken);
+        var detail = await tracker.SaveAsync(character, cancellationToken);
+        if (entity is not null)
+        {
+            await entityDamage.NotifyAsync(entity, character.Id, cancellationToken);
+        }
+
+        return detail;
     }
 }
 
-public sealed class ApplyDamageHandler(CharacterTracker tracker, IDateTimeProvider clock)
+public sealed class ApplyDamageHandler(CharacterTracker tracker, Entities.EntityDamage entityDamage, IDateTimeProvider clock)
 {
     public async Task<DamageResultDto> HandleAsync(Guid currentUserId, Guid characterId, DamageRequest request, CancellationToken cancellationToken = default)
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
-        var result = character.ApplyDamage(request.Amount, clock.UtcNow);
+        var result = await entityDamage.ApplyToCharacterAsync(character, request.Amount, clock.UtcNow, cancellationToken);
         var detail = await tracker.SaveAsync(character, cancellationToken);
         return new DamageResultDto(detail, DamageOutcomeDto.From(character.Id, result));
     }

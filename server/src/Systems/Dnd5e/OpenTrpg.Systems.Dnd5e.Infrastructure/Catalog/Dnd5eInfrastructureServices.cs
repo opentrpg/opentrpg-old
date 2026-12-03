@@ -20,6 +20,7 @@ public static class Dnd5eInfrastructureServices
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<IDnd5eCharacterRepository, Dnd5eCharacterRepository>();
         services.AddScoped<ICharacterCompanionRepository, CharacterCompanionRepository>();
+        services.AddScoped<ICharacterEntityRepository, CharacterEntityRepository>();
         services.AddScoped<ICampaignRulesRepository, CampaignRulesRepository>();
         services.AddScoped<IEncounterRepository, EncounterRepository>();
         services.AddScoped<IDnd5eCatalogSystem, Dnd5eCatalogSystem>();

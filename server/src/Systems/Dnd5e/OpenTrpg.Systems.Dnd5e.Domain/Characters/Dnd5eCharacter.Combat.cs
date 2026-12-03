@@ -83,35 +83,7 @@ public sealed partial class Dnd5eCharacter
         Touch(now);
     }
 
-    public DamageResult ApplyDamage(int amount, DateTimeOffset now)
-    {
-        if (amount < 0)
-        {
-            throw DomainException.RuleViolation(Strings.SheetDamageNegative);
-        }
-
-        var absorbed = Math.Min(TemporaryHitPoints, amount);
-        TemporaryHitPoints -= absorbed;
-        HitPointsCurrent = Math.Max(0, HitPointsCurrent - (amount - absorbed));
-        var concentrating = ConcentratingOnSpellIndex;
-        int? checkDc = null;
-        var ended = false;
-        if (concentrating is not null && amount > 0)
-        {
-            if (HitPointsCurrent == 0)
-            {
-                ConcentratingOnSpellIndex = null;
-                ended = true;
-            }
-            else
-            {
-                checkDc = ConcentrationCheckDc(amount);
-            }
-        }
-
-        Touch(now);
-        return new DamageResult(amount, absorbed, HitPointsCurrent, concentrating, checkDc, ended);
-    }
+    public DamageResult ApplyDamage(int amount, DateTimeOffset now) => ApplyDamage(amount, now, null);
 
     public static int ConcentrationCheckDc(int damage) => Math.Max(10, damage / 2);
 

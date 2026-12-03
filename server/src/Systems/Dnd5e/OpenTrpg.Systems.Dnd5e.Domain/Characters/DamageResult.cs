@@ -8,4 +8,9 @@ public sealed record DamageResult(
     int HitPointsCurrent,
     string? ConcentratingOn,
     int? ConcentrationCheckDc,
-    bool ConcentrationEnded);
+    bool ConcentrationEnded)
+{
+    public FormDamage? Form { get; init; }
+}
+
+public sealed record FormDamage(Guid EntityId, int Absorbed, int HitPointsCurrent, bool Reverted, int Overflow);

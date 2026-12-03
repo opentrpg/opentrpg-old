@@ -51,6 +51,25 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   known, not prepared.
 - Resources and modifiers of subclass features reached join those of the chosen options.
 
+## Vehicles and forms
+
+- A feature or option with an internal entity rule (`EntityJson`, not a pack key yet) grants a vehicle or a
+  form. Its formulas (AC, HP, hit-die repair) use `EntityFormulas.Vocabulary` (`owner:`, `pilot:`, `self:`;
+  `die` only in repairs); until pilot control exists, `pilot:` names read the owner.
+- A vehicle (`CharacterEntity`, kind `Vehicle`) is built once by its owner; any campaign character may take a
+  free seat matching its size and the owner level (`CharacterEntityOccupant`, at most one seat per
+  character); the owner or a DM unseats. A form is created on entering (fixed HP from the creature) with an
+  implicit `self` seat and removed on exit, on reaching 0 HP (excess to the owner) and on any rest.
+- `EntityDamage` applies damage to a vehicle and, per `sharedDamage`, a share of the incoming amount to each
+  occupant through its own `ApplyDamage`. A vehicle stops at 0 and becomes `Inactive` (nobody is ejected).
+  Damage aimed at a character in a form goes through the form first in every damage path.
+- `hitPointsCurrent` in `PATCH /combat` edits the entity while the character holds a pilot seat.
+- Repairs: quick (owner, inactive only, cleared by damage), owner hit dice in a short rest request
+  (`entityHitDice`), full on long rest, replacement paid from the owner's money as a purchase transaction.
+  Healing is refused for `construct` and `undead` unless the request lists the type in `affects`.
+- Entity blocks appear only in the owner's detail (`entities`, `entityGrants`) and in an occupant's detail
+  (`occupancy`); empty fields are omitted.
+
 ## Localization notes
 
 - Catalog text is stored without a language. The pack import drops "Prerequisite:"-style prefixes

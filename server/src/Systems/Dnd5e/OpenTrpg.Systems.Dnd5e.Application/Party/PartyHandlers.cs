@@ -39,6 +39,7 @@ public sealed class PartyRestHandler(
     Dnd5ePartyLoader loader,
     ICharacterSheetService sheets,
     CompanionPlanner companions,
+    Characters.Entities.EntityRests entityRests,
     RestRequestLoader restRequests,
     IDiceRoller dice,
     IUnitOfWork unitOfWork,
@@ -88,6 +89,8 @@ public sealed class PartyRestHandler(
         {
             await companions.RestoreAfterLongRestAsync(targets, now, cancellationToken);
         }
+
+        await entityRests.AfterRestAsync(targets, kind == PartyRestKinds.Long, now, cancellationToken);
     }
 }
 

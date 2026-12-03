@@ -98,6 +98,7 @@ public sealed class RestHandler(
     ICampaignNotifier notifier,
     IDiceRoller dice,
     CompanionPlanner companions,
+    Entities.EntityRests entityRests,
     IDateTimeProvider clock)
 {
     public async Task<CharacterDetailDto> ShortRestAsync(Guid currentUserId, Guid characterId, ShortRestRequest? request, CancellationToken cancellationToken = default)
@@ -108,6 +109,7 @@ public sealed class RestHandler(
             ?? new Dictionary<string, int>(StringComparer.Ordinal);
         var now = clock.UtcNow;
         character.ShortRest(hitDice, sheet, dice, now);
+        await entityRests.AfterRestAsync([character], longRest: false, now, cancellationToken);
         return await SaveAsync(currentUserId, character, now, cancellationToken);
     }
 
@@ -118,6 +120,7 @@ public sealed class RestHandler(
         var now = clock.UtcNow;
         character.LongRest(sheet, now);
         await companions.RestoreAfterLongRestAsync([character], now, cancellationToken);
+        await entityRests.AfterRestAsync([character], longRest: true, now, cancellationToken);
         return await SaveAsync(currentUserId, character, now, cancellationToken);
     }
 

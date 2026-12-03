@@ -115,6 +115,7 @@ public sealed partial class CharacterSheetService
             .Select(i => new Items.CharacterGraftDto(i.Entry.Id, InventoryView.Resolve(templates, i.Entry).Name, i.Slot!, i.Entry.Equipped))
             .ToList();
 
+        var entityParts = await entityViews.ForCharacterAsync(character, sheet, cancellationToken);
         return new Dnd5eCharacterDetailDto
         {
             RaceIndex = character.RaceIndex,
@@ -191,6 +192,9 @@ public sealed partial class CharacterSheetService
             Companions = companionDtos,
             CompanionFeature = companionGrant is null ? null : await companionPlanner.FeatureDtoAsync(companionGrant, sheet.ProficiencyBonus, cancellationToken),
             CompanionPending = companionGrant is not null && companionDtos.Count == 0,
+            Entities = entityParts.Entities,
+            EntityGrants = entityParts.Grants,
+            Occupancy = entityParts.Occupancy,
         };
     }
 }

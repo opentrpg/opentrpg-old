@@ -51,6 +51,7 @@ public sealed partial class CharacterSheetService(
     ICharacterCompanionRepository companions,
     CompanionPlanner companionPlanner,
     Items.ItemEnhancementPlanner enhancementPlanner,
+    Entities.EntityViews entityViews,
     CharacterViews views,
     CatalogScopeContext scope,
     Dnd5eSystem system,

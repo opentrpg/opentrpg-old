@@ -123,6 +123,10 @@ server {
     # Equal to or greater than the API upload limit (200 MB by default).
     client_max_body_size 200m;
 
+    # Optional: the API already gzips its JSON answers (see "Compression" below).
+    # gzip on;
+    # gzip_types application/json application/problem+json;
+
     location / {
         proxy_pass         http://127.0.0.1:8080;
         proxy_http_version 1.1;
@@ -179,6 +183,13 @@ since that header can be forged, the per-account limit is the one that really pr
 To change a value, add the variable to the `environment` block of `api` in `docker-compose.yml`. The
 app's «Server → Test connection» screen checks the API, the session, the hub through the proxy and the
 transport used (`GET /api/v1/realtime/status`); if it is not WebSockets, check `Upgrade`/`Connection`.
+
+**Compression**: the API already gzips its JSON answers when the client asks for it
+(`Accept-Encoding: gzip`, which the app sends), except the `/api/v1/auth/*` answers that carry tokens
+(BREACH). Compressing in the proxy is optional: the commented `gzip on; gzip_types application/json
+application/problem+json;` lines in nginx, or `encode gzip` inside the Caddy site block. Neither proxy
+compresses again an answer that already has `Content-Encoding`, but both would also compress the
+token answers that the API leaves plain, so leaving them off is the safer choice.
 
 **Own CA or self-signed certificate**: the Android app trusts the user certificates on the device.
 Install your CA in Settings → Security → User credentials (or pin the certificate fingerprint from

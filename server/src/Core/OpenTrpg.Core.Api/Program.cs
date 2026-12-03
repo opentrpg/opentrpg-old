@@ -64,6 +64,7 @@ builder.Services.Replace(ServiceDescriptor.Singleton<IRealtimeConnections>(sp =>
 builder.Services.AddAppRateLimiting(builder.Configuration);
 
 builder.Services.AddAppForwardedHeaders();
+builder.Services.AddAppResponseCompression();
 builder.Services.AddSingleton<IPublicUrlProvider, PublicUrlProvider>();
 
 builder.Services.AddOptions<KestrelServerOptions>().Configure<IOptions<FileStorageOptions>>((kestrel, files) =>
@@ -101,6 +102,7 @@ var app = builder.Build();
 await app.InitializeAsync();
 
 app.UseForwardedHeaders();
+app.UseResponseCompression();
 
 app.UseRequestCorrelation();
 app.UseSerilogRequestLogging(options => options.GetLevel = LoggingSetup.RequestLevel);

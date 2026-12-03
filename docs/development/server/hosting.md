@@ -41,6 +41,19 @@ Startup and middleware of `OpenTrpg.Core.Api` (`Program.cs`, `Hosting/`).
   multipart overhead.
 - Data Protection keys persist next to the uploaded files so they survive container restarts.
 
+## Compression
+- `ResponseCompressionSetup` turns on response compression, HTTPS included: gzip only (level
+  `Fastest`, no Brotli) and only `application/json` and `application/problem+json`. File downloads,
+  pages, static files and the SignalR transports keep their own encoding; already compressed types
+  are never touched.
+- `UseResponseCompression` runs right after `UseForwardedHeaders`, so error ProblemDetails are
+  compressed too and the HTTPS scheme is already resolved.
+- Endpoints marked with `WithoutResponseCompression()` are never compressed, over HTTP or HTTPS
+  (`AppResponseCompressionProvider` checks the endpoint metadata). Today that is the whole
+  `/api/v1/auth` group: login and refresh return tokens and the rest takes secrets, and compressing
+  a secret next to attacker-influenced input opens BREACH-style length leaks. A new route that
+  returns a token or secret gets the same marker.
+
 ## Background work
 - `ReminderDispatcher` wakes `ReminderProcessor` every `Reminders:PollSeconds` (off with
   `Reminders:Enabled=false`, as in tests). A failed tick is logged and the loop goes on.

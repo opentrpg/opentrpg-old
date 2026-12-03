@@ -12,6 +12,7 @@ public static class AuthEndpoints
     {
         var group = app.MapGroup("/api/v1/auth")
             .WithTags("Auth")
+            .WithoutResponseCompression()
             .AddEndpointFilter<ValidationFilter>();
 
         group.MapPost("/login", async (LoginRequest request, LoginHandler handler, CancellationToken ct) =>

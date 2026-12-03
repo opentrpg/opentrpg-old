@@ -22,7 +22,7 @@ internal sealed class PackSpeedConverter : JsonConverter<PackSpeedJson>
             case JsonTokenType.Number:
                 return new PackSpeedJson { Value = reader.GetInt32() };
             case JsonTokenType.StartObject:
-                var shape = JsonSerializer.Deserialize<Shape>(ref reader, options);
+                var shape = NestedJson.Deserialize<Shape>(ref reader, options);
                 return new PackSpeedJson { Value = shape?.Value, Tags = shape?.Tags };
             default:
                 throw new JsonException();

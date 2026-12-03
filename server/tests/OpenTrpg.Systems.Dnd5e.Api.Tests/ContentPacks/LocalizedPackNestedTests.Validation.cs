@@ -12,7 +12,7 @@ public partial class LocalizedPackNestedTests
         { "classes[0].resources[0]", "name", Long(101), "classes[0].resources[0].localized.es.name: Cannot exceed 100" },
         { "races[0].traits[0].counters[0]", "name", Long(101), "races[0].traits[0].counters[0].localized.es.name: Cannot exceed 100" },
         { "races[0].traits[0].counters[0].thresholds[0]", "label", Long(61), "races[0].traits[0].counters[0].thresholds[0].localized.es.label: Cannot exceed 60" },
-        { "races[0].traits[0].counterActions[0]", "counter", "\"x\"", "counterActions[0].localized.es.counter: Unknown property" },
+        { "races[0].traits[0].counterActions[0]", "counter", "\"x\"", "races[0].traits[0].counterActions[0].localized.es.counter: Unknown property" },
         { "races[0].traits[0].counterActions[0]", "name", Long(101), "races[0].traits[0].counterActions[0].localized.es.name: Cannot exceed 100" },
         { "classes[0].features[0].entity", "kind", "\"vehicle\"", "classes[0].features[0].entity.localized.es.kind: Unknown property" },
         { "classes[0].features[0].entity", "name", Long(101), "classes[0].features[0].entity.localized.es.name: Cannot exceed 100" },

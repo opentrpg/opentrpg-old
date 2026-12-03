@@ -28,9 +28,10 @@ internal sealed partial class Dnd5eCatalogSystem
 
     private static string DescribeJsonError(JsonException exception)
     {
-        var path = exception.Path is { Length: > 0 } p ? p.TrimStart('$').TrimStart('.') : string.Empty;
-        if (exception.Message.Contains("could not be mapped", StringComparison.Ordinal)
-            && UnmappedPropertyPattern().Match(exception.Message) is { Success: true } match)
+        var path = NestedJsonException.FullPath(exception).TrimStart('$').TrimStart('.');
+        var origin = NestedJsonException.Origin(exception);
+        if (origin.Message.Contains("could not be mapped", StringComparison.Ordinal)
+            && UnmappedPropertyPattern().Match(origin.Message) is { Success: true } match)
         {
             var property = match.Groups[1].Value;
             var propertyPath = path.Length == 0 ? property
@@ -42,7 +43,7 @@ internal sealed partial class Dnd5eCatalogSystem
         if (exception.LineNumber is { } line)
         {
             var location = string.Format(Strings.PackJsonLocation, line + 1, (exception.BytePositionInLine ?? 0) + 1);
-            return exception.InnerException is null && exception.Message.Contains("could not be converted", StringComparison.Ordinal)
+            return origin.InnerException is null && origin.Message.Contains("could not be converted", StringComparison.Ordinal)
                 ? string.Format(Strings.PackJsonInvalidValueType, (path.Length == 0 ? "$" : path), location)
                 : string.Format(Strings.PackJsonInvalidAt, (path.Length == 0 ? "$" : path), location);
         }

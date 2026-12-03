@@ -10,8 +10,8 @@ internal sealed class SingleOrListConverter<T> : JsonConverter<List<T?>>
         reader.TokenType switch
         {
             JsonTokenType.Null => null,
-            JsonTokenType.StartArray => JsonSerializer.Deserialize<List<T?>>(ref reader, options),
-            _ => [JsonSerializer.Deserialize<T>(ref reader, options)],
+            JsonTokenType.StartArray => NestedJson.Deserialize<List<T?>>(ref reader, options),
+            _ => [NestedJson.Deserialize<T>(ref reader, options)],
         };
 
     public override void Write(Utf8JsonWriter writer, List<T?> value, JsonSerializerOptions options) =>
@@ -29,7 +29,7 @@ internal sealed class PackOptionRefConverter : JsonConverter<PackOptionRefJson>
             case JsonTokenType.String:
                 return new PackOptionRefJson { Index = reader.GetString() };
             default:
-                var shape = JsonSerializer.Deserialize<Shape>(ref reader, options);
+                var shape = NestedJson.Deserialize<Shape>(ref reader, options);
                 return shape is null ? null : new PackOptionRefJson { Index = shape.Index, Name = shape.Name };
         }
     }
@@ -56,7 +56,7 @@ internal sealed class PackTraitConverter : JsonConverter<PackTraitJson>
             case JsonTokenType.String:
                 return new PackTraitJson { Index = reader.GetString(), IsReference = true };
             default:
-                var shape = JsonSerializer.Deserialize<Shape>(ref reader, options);
+                var shape = NestedJson.Deserialize<Shape>(ref reader, options);
                 return shape is null ? null : new PackTraitJson
                 {
                     Index = shape.Index,
@@ -126,7 +126,7 @@ internal sealed class PackTableEntryConverter : JsonConverter<PackTableEntryJson
             case JsonTokenType.String:
                 return new PackTableEntryJson { Text = reader.GetString() };
             default:
-                var shape = JsonSerializer.Deserialize<Shape>(ref reader, options);
+                var shape = NestedJson.Deserialize<Shape>(ref reader, options);
                 return shape is null ? null : new PackTableEntryJson { Text = shape.Text, Localized = shape.Localized, Tags = shape.Tags, IsObject = true };
         }
     }

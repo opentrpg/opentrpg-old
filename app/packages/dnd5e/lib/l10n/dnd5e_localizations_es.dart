@@ -4709,11 +4709,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String retrainingLevelHeading(int level, String className) {
-    return 'Nivel $level de $className';
-  }
-
-  @override
   String get retrainingCancel => 'Cancelar';
 
   @override

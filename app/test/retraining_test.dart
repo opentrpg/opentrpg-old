@@ -101,6 +101,25 @@ void main() {
     expect(find.byKey(const Key('retraining')), findsOneWidget);
   });
 
+  testWidgets('each improvement is headed by the server label with the class name', (tester) async {
+    final characters = FakeCharactersRepository(characters: [_character()]);
+    final plan = _plan();
+    final choice = (plan['choices'] as List).single as Map<String, dynamic>;
+    choice['classIndex'] = 'example-tinkerer';
+    choice['label'] = 'Level 4 of Tinkerer';
+    characters.retrainPlans['ch1'] = plan;
+    await pumpRealApp(
+      tester,
+      location: _route,
+      fakes: AppFakes(
+        campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
+        characters: characters,
+      ),
+    );
+    expect(find.textContaining(RegExp('level 4 of tinkerer', caseSensitive: false)), findsOneWidget);
+    expect(find.textContaining('example-tinkerer'), findsNothing);
+  });
+
   testWidgets('the player swaps their +2 for a feat and sends it to the DM', (tester) async {
     final characters = await _pump(tester);
     expect(find.text('+2 Strength'), findsOneWidget);

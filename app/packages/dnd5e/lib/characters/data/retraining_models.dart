@@ -18,6 +18,7 @@ class RetrainChoice {
     required this.choiceId,
     required this.classIndex,
     required this.level,
+    this.label = '',
     this.asi,
     this.featIndex,
     this.featName,
@@ -39,6 +40,7 @@ class RetrainChoice {
       choiceId: '${json['choiceId']}',
       classIndex: '${json['classIndex'] ?? ''}',
       level: (json['level'] as num?)?.toInt() ?? 0,
+      label: '${json['label'] ?? ''}',
       asi: asi.isEmpty ? null : asi,
       featIndex: feat is Map ? '${feat['index']}' : null,
       featName: feat is Map ? '${feat['name'] ?? feat['index']}' : null,
@@ -55,6 +57,7 @@ class RetrainChoice {
   final String choiceId;
   final String classIndex;
   final int level;
+  final String label;
   final Map<String, int>? asi;
   final String? featIndex;
   final String? featName;

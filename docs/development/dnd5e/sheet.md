@@ -53,7 +53,7 @@
   The Replace button only shows when there are real invalid picks.
 - Retraining (`/characters/:id/retraining`): every Ability Score Improvement or feat chosen at a level
   can be chosen again. DMs and the owner of a draft change it at once; the owner of an active
-  character sends it to the DM.
+  character sends it to the DM. Each one is headed by the server's `label` ("Level 4 of <class name>").
 - Spell picker: full-screen catalog search filtered by class and by the highest spell level the class
   can cast; the wizard narrows it with `minLevel`, `maxLevel` and `limit`. Its title defaults to the
   catalog text when none is given.

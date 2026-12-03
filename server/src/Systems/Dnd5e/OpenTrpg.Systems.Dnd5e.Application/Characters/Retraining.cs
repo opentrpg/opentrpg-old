@@ -49,6 +49,7 @@ public sealed class RetrainingPlanner(ICatalogRepository catalog, CatalogScopeCo
             .OrderBy(o => o.Name, StringComparer.Ordinal)
             .ToList();
         var byIndex = feats.ToDictionary(o => o.Index, StringComparer.Ordinal);
+        var classNames = await ClassNamesAsync(character, resolved, cancellationToken);
 
         var choices = new List<RetrainChoiceDto>();
         foreach (var choice in Retrainable(character))
@@ -75,7 +76,7 @@ public sealed class RetrainingPlanner(ICatalogRepository catalog, CatalogScopeCo
                 choice.Id,
                 choice.ClassIndex!,
                 choice.Level,
-                Label(choice),
+                Label(choice, classNames),
                 selection.Asi,
                 selection.Feat is { } feat ? ChoiceItemDto.From(feat) : null,
                 selection.Ability,
@@ -87,7 +88,16 @@ public sealed class RetrainingPlanner(ICatalogRepository catalog, CatalogScopeCo
         return new RetrainingDto(character.Id, choices);
     }
 
-    public static string Label(CharacterChoice choice) => string.Format(Strings.CharRetrainLabel, choice.Level, choice.ClassIndex);
+    public async Task<string> LabelAsync(Dnd5eCharacter character, CharacterChoice choice, CancellationToken cancellationToken) =>
+        Label(choice, await ClassNamesAsync(character, await texts.GetAsync(cancellationToken), cancellationToken));
+
+    private static string Label(CharacterChoice choice, IReadOnlyDictionary<string, string> classNames) =>
+        string.Format(Strings.CharRetrainLabel, choice.Level, classNames.GetValueOrDefault(choice.ClassIndex!, choice.ClassIndex!));
+
+    private async Task<Dictionary<string, string>> ClassNamesAsync(Dnd5eCharacter character, ContentTexts resolved, CancellationToken cancellationToken) =>
+        (await catalog.ListClassesByIndexAsync([.. character.Classes.Select(c => c.ClassIndex)], cancellationToken))
+            .GroupBy(c => c.Index, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => SheetCatalog.NameOf(g.First(), resolved), StringComparer.Ordinal);
 
     private static int Max(CharacterSheet sheet, string ability) =>
         sheet.AbilityMaxScores.TryGetValue(ability, out var max) ? max : DefaultAbilityMax;

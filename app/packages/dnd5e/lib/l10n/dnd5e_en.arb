@@ -4253,17 +4253,6 @@
       }
     }
   },
-  "retrainingLevelHeading": "Level {level} of {className}",
-  "@retrainingLevelHeading": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      },
-      "className": {
-        "type": "String"
-      }
-    }
-  },
   "retrainingCancel": "Cancel",
   "retrainingChange": "Change",
   "retrainingKindAbility": "Ability score improvement",

@@ -30,6 +30,7 @@ public sealed partial class LinkedChoicesPackTests
 
         var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/retraining";
         var retrain = Assert.Single((await s.Dm.Client.GetFromJsonAsync<RetrainingDto>(url))!.Choices);
+        Assert.Equal("Level 4 of Fighter", retrain.Label);
         Assert.Contains(retrain.Feats, f => f.Index == I("dote-tenaz") && f.Eligible);
         var direct = await s.Dm.Client.PostAsJsonAsync(url, new { choiceId = retrain.ChoiceId, feat = I("dote-tenaz"), ability = "int" });
         Assert.True(direct.StatusCode == HttpStatusCode.OK, await direct.Content.ReadAsStringAsync());

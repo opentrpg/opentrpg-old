@@ -7508,12 +7508,6 @@ abstract class Dnd5eLocalizations {
   /// **'+{amount} {ability}'**
   String retrainingCurrentAsi(int amount, String ability);
 
-  /// No description provided for @retrainingLevelHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Level {level} of {className}'**
-  String retrainingLevelHeading(int level, String className);
-
   /// No description provided for @retrainingCancel.
   ///
   /// In en, this message translates to:

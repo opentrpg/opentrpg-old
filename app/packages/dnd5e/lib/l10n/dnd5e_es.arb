@@ -1234,7 +1234,6 @@
   "retrainingCurrentFeat": "Dote: {name}",
   "retrainingCurrentFeatAbility": "Dote: {name} (+1 {ability})",
   "retrainingCurrentAsi": "+{amount} {ability}",
-  "retrainingLevelHeading": "Nivel {level} de {className}",
   "retrainingCancel": "Cancelar",
   "retrainingChange": "Cambiar",
   "retrainingKindAbility": "Mejora de característica",

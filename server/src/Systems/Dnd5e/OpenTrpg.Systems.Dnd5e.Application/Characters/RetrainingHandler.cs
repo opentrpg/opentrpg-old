@@ -47,7 +47,7 @@ public sealed class RetrainingHandler(
         }
 
         var (choice, _, summary) = await planner.ValidateAsync(character, request, cancellationToken);
-        var label = RetrainingPlanner.Label(choice);
+        var label = await planner.LabelAsync(character, choice, cancellationToken);
         var changeRequest = ChangeRequest.Create(
             character.CampaignId,
             character.Id,

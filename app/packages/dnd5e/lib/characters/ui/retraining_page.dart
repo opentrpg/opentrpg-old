@@ -1,15 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_error.dart' show describeCharacterError;
-import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
+import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/retraining_models.dart';
 import '../dnd5e_characters_controller.dart';
 import '../domain/character_format.dart' show abilityAbbreviation, abilityName;
-import '../domain/class_theme.dart';
-import '../models.dart';
 import 'level_up/level_up_widgets.dart';
 import 'retraining_actions.dart';
 import 'retraining_editor.dart';
@@ -29,7 +27,7 @@ class _RetrainingPageState extends ConsumerState<RetrainingPage>
   Widget build(BuildContext context) {
     final l = context.l5e;
     final planAsync = ref.watch(retrainingProvider(widget.characterId));
-    final character = ref.watch(characterControllerProvider(widget.characterId)).value;
+    ref.watch(characterControllerProvider(widget.characterId));
     return Scaffold(
       key: const Key('retraining'),
       appBar: AppBar(title: Text(l.retrainingTitle)),
@@ -57,20 +55,12 @@ class _RetrainingPageState extends ConsumerState<RetrainingPage>
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           children: [
             if (plan.choices.isEmpty) Text(l.retrainingEmpty, key: const Key('retraining-empty')),
-            for (final choice in plan.choices) _choice(choice, character),
+            for (final choice in plan.choices) _choice(choice),
           ],
         ),
       ),
     );
   }
-
-  String _className(String classIndex, CharacterDetail? character) =>
-      character?.classes
-          .where((c) => c.classIndex == classIndex)
-          .map((c) => c.localizedName)
-          .firstOrNull ??
-      classThemes[classIndex]?.label ??
-      classIndex;
 
   String _current(RetrainChoice choice) {
     final l = context.l5e;
@@ -85,7 +75,7 @@ class _RetrainingPageState extends ConsumerState<RetrainingPage>
     ].join(', ');
   }
 
-  Widget _choice(RetrainChoice choice, CharacterDetail? character) {
+  Widget _choice(RetrainChoice choice) {
     final l = context.l5e;
     final isEditing = editing == choice.choiceId;
     return Padding(
@@ -95,7 +85,7 @@ class _RetrainingPageState extends ConsumerState<RetrainingPage>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SectionHeader(
-            l.retrainingLevelHeading(choice.level, _className(choice.classIndex, character)),
+            choice.label,
             padding: LevelUpNote.headingPadding,
             subtitle: LevelUpNote.of(_current(choice)),
             trailing: TextButton(

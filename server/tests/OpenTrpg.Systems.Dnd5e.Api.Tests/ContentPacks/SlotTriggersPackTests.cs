@@ -39,7 +39,7 @@ public class SlotTriggersPackTests(SlotTriggersPackApiFactory factory) : IClassF
         """)!.AsObject();
 
     [Fact]
-    public async Task A_slot_spent_trigger_and_the_player_restore_flag_reach_the_sheet()
+    public async Task A_slot_spent_trigger_reaches_the_sheet_and_only_player_restore_resources_are_restored_by_the_player()
     {
         var admin = await factory.CreateAdminClientAsync();
         var import = await admin.PostAsync($"{PacksUrl}?confirm=true", Json(Pack(Triggers)));
@@ -60,6 +60,9 @@ public class SlotTriggersPackTests(SlotTriggersPackApiFactory factory) : IClassF
         var tides = Assert.Single(detail.Resources, r => r.Key == "sample-spark-tides");
         var glow = Assert.Single(detail.Resources, r => r.Key == "sample-spark-glow");
         Assert.Equal((true, false), (tides.PlayerRestore, glow.PlayerRestore));
+        Assert.Equal(HttpStatusCode.OK, await SpendAndRestoreAsync(s.Player.Client, hero.Id, tides.Id));
+        Assert.Equal(HttpStatusCode.Forbidden, await SpendAndRestoreAsync(s.Player.Client, hero.Id, glow.Id));
+        Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/resources/{glow.Id}/restore", new { amount = 1 })).StatusCode);
     }
 
     [Theory]
@@ -82,6 +85,13 @@ public class SlotTriggersPackTests(SlotTriggersPackApiFactory factory) : IClassF
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Contains($"features[0].triggers[0].{path}", await response.Content.ReadAsStringAsync());
+    }
+
+    private static async Task<HttpStatusCode> SpendAndRestoreAsync(HttpClient client, Guid id, Guid resourceId)
+    {
+        var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/resources/{resourceId}";
+        Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync($"{url}/spend", new { amount = 1 })).StatusCode);
+        return (await client.PostAsJsonAsync($"{url}/restore", new { amount = 1 })).StatusCode;
     }
 
     private static StringContent Json(JsonObject pack) => new(pack.ToJsonString(), Encoding.UTF8, "application/json");

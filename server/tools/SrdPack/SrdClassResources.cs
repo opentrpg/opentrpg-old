@@ -20,7 +20,7 @@ internal static class SrdClassResources
         "indomitable-1-use" => Resource("indomitable", "Indomitable", ByLevel((9, 1), (13, 2), (17, 3)), "LongRest"),
         "ki" => Resource("ki", "Ki", "classLevel", "ShortRest"),
         "lay-on-hands" => Resource("lay-on-hands", "Lay on Hands", "5*classLevel", "LongRest"),
-        "font-of-magic" => Resource("sorcery-points", "Sorcery Points", "classLevel", "LongRest"),
+        "font-of-magic" => PlayerRestore(Resource("sorcery-points", "Sorcery Points", "classLevel", "LongRest")),
         "arcane-recovery" => Resource("arcane-recovery", "Arcane Recovery", 1, "LongRest"),
         _ => null,
     };
@@ -37,6 +37,12 @@ internal static class SrdClassResources
         }
 
         return new JsonObject { ["byLevel"] = table };
+    }
+
+    private static JsonObject PlayerRestore(JsonObject resource)
+    {
+        resource["playerRestore"] = true;
+        return resource;
     }
 
     private static JsonObject WithBardDice(JsonObject resource)

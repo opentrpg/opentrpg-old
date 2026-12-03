@@ -106,7 +106,7 @@ public static class CatalogEndpoints
         group.MapGet("/roll-tables", async (string? subclass, [FromQuery(Name = "class")] string? classIndex, ListRollTablesHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(new ListRollTablesQuery(subclass, classIndex), ct)))
             .WithName("ListCatalogRollTables")
-            .WithSummary("Roll tables of the content packs (e.g. the wild magic surge), with filters subclass= and class=; empty with only the SRD.");
+            .WithSummary("Roll tables of the content packs, with filters subclass= and class=; empty with only the SRD.");
 
         group.MapGet("/conditions", async (ListConditionsHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(ct)))

@@ -20,11 +20,6 @@ public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOf
 {
     public static string AutoResourceRestoreForbidden => Strings.CharTrackAutoResourceRestoreForbidden;
 
-    public const string TidesOfChaosSuffix = "tides-of-chaos";
-
-    public static bool PlayerMayRestore(string? key) =>
-        key == ClassResourceRules.SorceryPoints || (key is not null && key.EndsWith(TidesOfChaosSuffix, StringComparison.Ordinal));
-
     public async Task<CharacterDetailDto> SpendAsync(Guid currentUserId, Guid characterId, Guid resourceId, AmountRequest? request, CancellationToken cancellationToken = default)
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
@@ -45,9 +40,13 @@ public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOf
         var loaded = await tracker.LoadWithRoleAsync(currentUserId, characterId, cancellationToken);
         var character = loaded.Character;
         var resource = character.Resources.FirstOrDefault(r => r.Id == resourceId);
-        if (resource is { IsAuto: true } && !PlayerMayRestore(resource.Key) && !loaded.IsDm)
+        if (resource is { IsAuto: true } && !loaded.IsDm)
         {
-            throw AppException.Forbidden(AutoResourceRestoreForbidden);
+            var sheet = await tracker.SheetAsync(character, cancellationToken);
+            if (CharacterSheetService.AutoResourceTemplates(character, sheet).FirstOrDefault(t => t.Key == resource.Key) is not { PlayerRestore: true })
+            {
+                throw AppException.Forbidden(AutoResourceRestoreForbidden);
+            }
         }
 
         character.RestoreResource(resourceId, request?.Amount ?? 1, clock.UtcNow);

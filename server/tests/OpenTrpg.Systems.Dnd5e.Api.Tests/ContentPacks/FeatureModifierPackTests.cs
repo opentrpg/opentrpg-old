@@ -49,7 +49,7 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
                                         index = "chispas-ejemplo-mareas",
                                         name = "Mareas de ejemplo",
                                         description = new[] { "Texto de ejemplo: ventaja una vez." },
-                                        resource = new { key = "chispas-ejemplo-tides-of-chaos", name = "Mareas de ejemplo", max = 1, recharge = "LongRest" },
+                                        resource = new { key = "sample-spark-tides", name = "Mareas de ejemplo", max = 1, recharge = "LongRest", playerRestore = true },
                                     },
                                 },
                             },
@@ -105,15 +105,15 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
     }
 
     [Fact]
-    public async Task A_player_restores_tides_of_chaos_by_themselves()
+    public async Task A_player_restores_a_player_restore_resource_by_themselves()
     {
         await ImportAsync();
         var s = await factory.CreateCampaignScenarioAsync();
         await s.EnablePacksAsync();
         var hero = await s.Player.CreateCharacterAsync(s.CampaignId, "Marea");
         var detail = await PatchAsync(s, hero.Id, level: 3, subclass: Subclass);
-        var tides = Assert.Single(detail.Resources, r => r.Key == "chispas-ejemplo-tides-of-chaos");
-        Assert.True(tides.IsAuto);
+        var tides = Assert.Single(detail.Resources, r => r.Key == "sample-spark-tides");
+        Assert.True(tides.IsAuto && tides.PlayerRestore);
         var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/resources/{tides.Id}";
         Assert.Equal(HttpStatusCode.OK, (await s.Player.Client.PostAsJsonAsync($"{url}/spend", new { amount = 1 })).StatusCode);
 
@@ -130,7 +130,7 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
         var admin = await factory.CreateAdminClientAsync();
         var modifiers = JsonSerializer.Deserialize<JsonElement>("""
             [{"kind":"InitiativeBonus","value":1,"condition":{"armor":["None","Light"]}},
-             {"kind":"SpeedBonus","value":5,"condition":{"any":[{"state":"raging"},{"resource":{"key":"chispas-ejemplo-tides-of-chaos","min":1}}]}},
+             {"kind":"SpeedBonus","value":5,"condition":{"any":[{"state":"raging"},{"resource":{"key":"sample-spark-tides","min":1}}]}},
              {"kind":"AttackBonus","value":1,"condition":{"all":[{"weaponCategory":"Martial"},{"not":{"offHand":true}}]}},
              {"kind":"SpellAttackBonus","value":1,"condition":{"all":[{"cantrip":true},{"not":{"hasCondition":"poisoned"}}]}}]
             """);

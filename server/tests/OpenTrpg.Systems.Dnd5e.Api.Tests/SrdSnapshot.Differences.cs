@@ -39,6 +39,9 @@ internal static partial class SrdSnapshot
     private const string ClassResource = "The SRD feature carries the class resource it grants (ResourceJson); the old dataset left the "
         + "resources to a table in code.";
 
+    private const string PlayerRestore = "The SRD feature carries the class resource it grants (ResourceJson) and lets the player "
+        + "restore it (playerRestore); the old dataset left both to code.";
+
     private const string ClassModifier = "The SRD feature carries its sheet rule as modifiers (unarmored defense as ArmorClassFormula, "
         + "martial arts as MartialArts); the old dataset left them to code.";
 
@@ -109,7 +112,7 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/arcane-recovery"] = ("f3da48a6c7ffc4de", "d265e1ee9e8961de", ClassResource),
         ["FeatureDefinition/channel-divinity"] = ("3dc8e036ec3d29b5", "3532c442db922200", ClassResource),
         ["FeatureDefinition/channel-divinity-1-rest"] = ("5e8f396abc1120e0", "d7fec7c19707345c", ClassResource),
-        ["FeatureDefinition/font-of-magic"] = ("bccf515b7fa769b0", "9e5427fd797341ca", ClassResource),
+        ["FeatureDefinition/font-of-magic"] = ("bccf515b7fa769b0", "2f517b3c3493966d", PlayerRestore),
         ["FeatureDefinition/indomitable-1-use"] = ("37fcc37e208e8657", "b9877d462aea872e", ClassResource),
         ["FeatureDefinition/ki"] = ("74f63a66b227ffcb", "b2e8a3197b4c78f5", ClassResource),
         ["FeatureDefinition/lay-on-hands"] = ("00e2d61311b62cd5", "0a552e3e254f8d70", ClassResource),

@@ -22,6 +22,7 @@ mixin WizardOriginActions on WizardControllerBase {
         campaignId,
         name: s.name.trim(),
         owner: await ownerToSend(s),
+        system: s.creationSystem,
       );
       id = created.id;
       createdId = id;

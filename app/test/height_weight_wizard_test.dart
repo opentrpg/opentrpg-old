@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/data/character_wizard_controller.dart';
+import 'package:opentrpg_dnd5e/characters/data/wizard/wizard_state.dart';
+import 'package:opentrpg_dnd5e/characters/data/wizard/wizard_state_scores.dart';
 import 'package:opentrpg_dnd5e/characters/ui/wizard/character_wizard_page.dart';
 
 import 'height_weight_fixtures.dart';
@@ -28,6 +30,15 @@ void main() {
       final container = ProviderScope.containerOf(tester.element(find.byType(CharacterWizardPage)));
       final state = container.read(characterWizardControllerProvider(wizardArgs));
       expect((state.heightInches, state.weightPounds), (68, 128));
+    });
+
+    test('create sends height and weight inside system, nothing when both are empty', () {
+      expect(const WizardState(heightText: '68', weightText: '128').creationSystem, {
+        'heightInches': 68,
+        'weightPounds': 128,
+      });
+      expect(const WizardState(weightText: '128').creationSystem, {'weightPounds': 128});
+      expect(const WizardState().creationSystem, isNull);
     });
 
     testWidgets('without a table there are only fields and an out of range value blocks the step', (

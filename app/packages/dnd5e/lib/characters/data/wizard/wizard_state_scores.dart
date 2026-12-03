@@ -13,6 +13,11 @@ extension WizardStateScores on WizardState {
 
   int? get weightPounds => parseMeasure(weightText, min: minWeightPounds, max: maxWeightPounds);
 
+  Map<String, Object?>? get creationSystem {
+    final system = {'heightInches': ?heightInches, 'weightPounds': ?weightPounds};
+    return system.isEmpty ? null : system;
+  }
+
   String? get heightWeightError {
     final core = lookupCoreLocalizations(deviceLocale());
     return measureError(

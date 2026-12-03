@@ -24,6 +24,7 @@ import 'wizard/wizard_state_copy.dart';
 import 'wizard/wizard_state_equipment_lines.dart';
 import 'wizard/wizard_state_languages.dart';
 import 'wizard/wizard_state_patch.dart';
+import 'wizard/wizard_state_scores.dart';
 import 'wizard/wizard_state_steps.dart';
 import 'wizard/wizard_state_validation.dart';
 import 'wizard/wizard_support.dart';
@@ -114,6 +115,7 @@ class CharacterWizardController extends Notifier<WizardState>
         campaignId,
         name: s.name.trim(),
         owner: await ownerToSend(s),
+        system: s.creationSystem,
       );
       id = created.id;
       createdId = id;

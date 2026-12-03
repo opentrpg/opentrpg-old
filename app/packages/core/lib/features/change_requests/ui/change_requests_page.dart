@@ -47,7 +47,9 @@ class _ChangeRequestsPageState extends ConsumerState<ChangeRequestsPage> {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.changeRequestsTitle)),
+      appBar: AppBar(
+        title: Text(isDm ? strings.changeRequestsTitleToApprove : strings.changeRequestsTitle),
+      ),
       body: OfflineBannerLayout(
         scopes: [
           staleTree('${CampaignsRepository.campaignPath(widget.campaignId)}/change-requests'),

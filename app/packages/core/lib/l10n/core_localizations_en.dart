@@ -1966,6 +1966,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get changeRequestsTitle => 'Change requests';
 
   @override
+  String get changeRequestsTitleToApprove => 'To approve';
+
+  @override
   String get changeRequestsFilterPending => 'Pending';
 
   @override
@@ -4285,6 +4288,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get desktopLocationToApprove => 'To approve';
+
+  @override
+  String get desktopLocationChangeRequests => 'Change requests';
 
   @override
   String get desktopLocationNewCharacter => 'New character';

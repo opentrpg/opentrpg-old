@@ -20,6 +20,8 @@
 - Names agree everywhere: the sidebar entry, the tab label and the screen title say the same
   ("Combat and map" for the map table, "Items" for the campaign item catalog, "Packs" for the
   content packs in Administration and in the campaign).
+- The change requests of a campaign are "To approve" for the DM and "Change requests" for a
+  player, in the tab (`playerLabel` of the location) and in the screen title alike.
 - Click on the sidebar opens in the tab in front; Ctrl+click or the middle button opens a new
   tab; the right button offers both. Keys: Ctrl+T, Ctrl+W, Ctrl+Tab and Ctrl+Shift+Tab, Ctrl+1…9
   (9 is the last), Ctrl+B folds the sidebar.

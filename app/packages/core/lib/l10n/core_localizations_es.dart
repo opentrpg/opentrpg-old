@@ -1970,6 +1970,9 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get changeRequestsTitle => 'Solicitudes de cambio';
 
   @override
+  String get changeRequestsTitleToApprove => 'Por aprobar';
+
+  @override
   String get changeRequestsFilterPending => 'Pendientes';
 
   @override
@@ -4291,6 +4294,9 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get desktopLocationToApprove => 'Por aprobar';
+
+  @override
+  String get desktopLocationChangeRequests => 'Solicitudes de cambio';
 
   @override
   String get desktopLocationNewCharacter => 'Nuevo personaje';

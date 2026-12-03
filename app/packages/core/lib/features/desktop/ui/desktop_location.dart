@@ -25,6 +25,7 @@ class DesktopLocation {
     this.loreEntryId,
     this.characterId,
     this.campaignName = false,
+    this.playerLabel,
   });
 
   final AppIcons icon;
@@ -37,6 +38,8 @@ class DesktopLocation {
   final String? characterId;
 
   final bool campaignName;
+
+  final String? playerLabel;
 }
 
 DesktopLocation describeLocation(
@@ -108,7 +111,13 @@ DesktopLocation describeLocation(
         case 'encounter':
           return of(AppIcons.sword, l.desktopLocationCombat, DesktopPlace.role);
         case 'change-requests':
-          return of(AppIcons.seal, l.desktopLocationToApprove, DesktopPlace.role);
+          return DesktopLocation(
+            AppIcons.seal,
+            l.desktopLocationToApprove,
+            DesktopPlace.role,
+            campaignId: id,
+            playerLabel: l.desktopLocationChangeRequests,
+          );
         case 'characters':
           return at(3) == 'new'
               ? of(AppIcons.hood, l.desktopLocationNewCharacter, DesktopPlace.characters)
@@ -165,6 +174,10 @@ String desktopLocationLabel(WidgetRef ref, DesktopLocation where) {
   }
   if (where.characterId case final id?) {
     return ref.watch(characterControllerProvider(id)).value?.name ?? where.label;
+  }
+  if ((where.playerLabel, where.campaignId) case (final player?, final id?)) {
+    final role = ref.watch(campaignDetailControllerProvider(id)).value?.myRole;
+    return role == null || role.isAtLeastDm ? where.label : player;
   }
   if (where.campaignName && where.campaignId != null) {
     return ref.watch(campaignDetailControllerProvider(where.campaignId!)).value?.name ??

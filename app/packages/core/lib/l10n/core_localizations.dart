@@ -3459,6 +3459,12 @@ abstract class CoreLocalizations {
   /// **'Change requests'**
   String get changeRequestsTitle;
 
+  /// No description provided for @changeRequestsTitleToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve'**
+  String get changeRequestsTitleToApprove;
+
   /// No description provided for @changeRequestsFilterPending.
   ///
   /// In en, this message translates to:
@@ -7466,6 +7472,12 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'To approve'**
   String get desktopLocationToApprove;
+
+  /// No description provided for @desktopLocationChangeRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Change requests'**
+  String get desktopLocationChangeRequests;
 
   /// No description provided for @desktopLocationNewCharacter.
   ///

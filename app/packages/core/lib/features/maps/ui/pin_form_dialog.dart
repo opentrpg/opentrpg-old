@@ -14,6 +14,7 @@ class PinFormDialog extends StatefulWidget {
     this.initial,
     this.loreEntries = const [],
     this.maps = const [],
+    required this.gm,
   });
 
   final String title;
@@ -22,6 +23,8 @@ class PinFormDialog extends StatefulWidget {
   final List<LoreSummary> loreEntries;
 
   final List<MapSummary> maps;
+
+  final String gm;
 
   @override
   State<PinFormDialog> createState() => _PinFormDialogState();
@@ -158,7 +161,7 @@ class _PinFormDialogState extends State<PinFormDialog> {
                   decoration: InputDecoration(labelText: l10n.mapsPinFormVisibility),
                   items: [
                     for (final v in ContentVisibility.values)
-                      DropdownMenuItem(value: v, child: Text(v.text(l10n))),
+                      DropdownMenuItem(value: v, child: Text(v.text(l10n, widget.gm))),
                   ],
                   onChanged: (v) => setState(() => _visibility = v ?? _visibility),
                 ),

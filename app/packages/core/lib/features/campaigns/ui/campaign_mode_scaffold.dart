@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/reserved_gold.dart';
@@ -57,7 +58,7 @@ class CampaignModeScaffold extends ConsumerWidget {
           AdaptiveDestination(
             key: const Key('nav-dm'),
             icon: const AppIcon(AppIcons.crown),
-            label: l10n.campaignShellNavDm,
+            label: l10n.campaignShellNavDm(ref.watchGm(context, campaignId)),
           )
         else
           AdaptiveDestination(

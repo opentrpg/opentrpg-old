@@ -91,7 +91,7 @@ class ShopBody extends ConsumerWidget {
             key: const Key('shop-empty'),
             icon: AppIcons.treasure,
             title: l.shopEmptyTitle,
-            message: isDm ? l.shopEmptyDm : l.shopEmptyPlayer,
+            message: isDm ? l.shopEmptyDm : l.shopEmptyPlayer(system.gameMasterTerm(context).short),
           ),
         for (final item in shop.items)
           ShopItemTile(

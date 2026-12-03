@@ -4,16 +4,16 @@ import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
 
-class GoldDialog extends StatefulWidget {
-  const GoldDialog({super.key, required this.system});
+class StashMoneyDialog extends StatefulWidget {
+  const StashMoneyDialog({super.key, required this.system});
 
   final GameSystemUi system;
 
   @override
-  State<GoldDialog> createState() => _GoldDialogState();
+  State<StashMoneyDialog> createState() => _StashMoneyDialogState();
 }
 
-class _GoldDialogState extends State<GoldDialog> {
+class _StashMoneyDialogState extends State<StashMoneyDialog> {
   final _amount = TextEditingController();
   String? _error;
 
@@ -35,8 +35,9 @@ class _GoldDialogState extends State<GoldDialog> {
   @override
   Widget build(BuildContext context) {
     final strings = context.l10n;
+    final currency = widget.system.currencyTerm(context);
     return AlertDialog(
-      title: Text(strings.sessionStashGoldTitle),
+      title: Text(strings.sessionStashMoneyTitle(currency.noun, currency.capitalized)),
       content: TextField(
         key: const Key('stash-gold-amount'),
         controller: _amount,

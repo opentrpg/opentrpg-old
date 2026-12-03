@@ -91,7 +91,7 @@ void main() {
 
       expect(find.text('Invitation to La tumba'), findsOneWidget);
       expect(find.text('Diego invites you as Player.'), findsOneWidget);
-      expect(find.text('Ana invites you as DM.'), findsOneWidget);
+      expect(find.text('Ana invites you as GM.'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('invitation-decline-inv-b')));
       await tester.pumpAndSettle();

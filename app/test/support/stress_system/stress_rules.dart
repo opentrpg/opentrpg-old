@@ -108,4 +108,15 @@ mixin StressRules on GameSystemUi {
 
   @override
   List<String> get contentTypeOrder => const [];
+
+  @override
+  GameMasterTerm gameMasterTerm(BuildContext context) =>
+      const GameMasterTerm(name: 'Supervisor', short: 'Sup.');
+
+  @override
+  CurrencyTerm currencyTerm(BuildContext context) =>
+      const CurrencyTerm(noun: 'scrip', capitalized: 'Scrip');
+
+  @override
+  AccentColorTexts? accentColorTexts(BuildContext context) => null;
 }

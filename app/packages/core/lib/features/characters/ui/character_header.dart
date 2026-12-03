@@ -109,7 +109,7 @@ class CharacterHeader extends StatelessWidget {
             key: const Key('character-submit'),
             onPressed: onSubmit,
             icon: const Icon(Icons.send_outlined),
-            label: Text(l10n.characterHeaderSubmit),
+            label: Text(l10n.characterHeaderSubmit(system.gameMasterTerm(context).short)),
           ),
         if (permissions.canActivate)
           FilledButton.icon(

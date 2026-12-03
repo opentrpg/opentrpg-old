@@ -166,7 +166,7 @@ void main() {
         sessions: FakeSessionsRepository(sessions: [oldestSession]),
       );
 
-      expect(find.text('Only the DM can edit the summary.'), findsOneWidget);
+      expect(find.text('Only the GM can edit the summary.'), findsOneWidget);
       expect(find.byKey(const Key('summary-field')), findsNothing);
     });
   });

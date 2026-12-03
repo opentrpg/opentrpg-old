@@ -1,3 +1,5 @@
+import '../../../core/systems/system_terms_ref.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -135,7 +137,9 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
             IconButton(
               key: const Key('map-view-as-players'),
               isSelected: _viewAsPlayers,
-              tooltip: _viewAsPlayers ? l10n.mapsViewerViewAsDm : l10n.mapsViewerViewAsPlayers,
+              tooltip: _viewAsPlayers
+                  ? l10n.mapsViewerViewAsDm(ref.watchGm(context, widget.campaignId))
+                  : l10n.mapsViewerViewAsPlayers,
               icon: const Icon(Icons.groups_outlined),
               selectedIcon: const Icon(Icons.groups),
               onPressed: _toggleViewAsPlayers,

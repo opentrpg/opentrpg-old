@@ -7,9 +7,9 @@ import '../../../l10n/core_l10n.dart';
 import '../../../l10n/device_locale.dart';
 import '../domain/campaign_models.dart';
 
-String campaignRoleTitle(CampaignRole role, [CoreLocalizations? l10n]) {
+String campaignRoleTitle(CampaignRole role, String gm, [CoreLocalizations? l10n]) {
   final strings = l10n ?? lookupCoreLocalizations(deviceLocale());
-  return role.isAtLeastDm ? strings.campaignShellRoleDm : strings.campaignShellRolePlayer;
+  return role.isAtLeastDm ? strings.campaignShellRoleDm(gm) : strings.campaignShellRolePlayer;
 }
 
 class CampaignTitle extends StatelessWidget {

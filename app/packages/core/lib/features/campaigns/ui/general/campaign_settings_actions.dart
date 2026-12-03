@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_router.dart';
+import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/ui/app_message.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../sessions/ui/calendar_settings_dialog.dart';
@@ -76,6 +77,7 @@ Future<void> transferCampaign(
     context: context,
     builder: (_) => TransferOwnershipDialog(
       candidates: campaign.members.where((m) => m.userId != myUserId).toList(),
+      gm: ref.readGm(context, campaign.id),
       onSubmit: (data) =>
           _controllerOf(ref, campaign.id).transferOwnership(data.to.userId, data.previousOwnerRole),
     ),

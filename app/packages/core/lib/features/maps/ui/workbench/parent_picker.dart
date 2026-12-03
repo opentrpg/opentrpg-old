@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/content/content_visibility.dart';
 import '../../../../core/network/api_error.dart';
+import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../campaigns/ui/confirm_dialog.dart';
 import '../../../campaigns/ui/feedback.dart';
@@ -70,7 +71,11 @@ Future<void> pickMapParent(
             ),
             minLeadingWidth: 20,
             title: Text(hidden ? l10n.mapsParentShow : l10n.mapsParentHide),
-            subtitle: Text(hidden ? l10n.mapsParentNowDmOnly : l10n.mapsParentNowPlayers),
+            subtitle: Text(
+              hidden
+                  ? l10n.mapsParentNowDmOnly(ref.readGm(context, campaignId))
+                  : l10n.mapsParentNowPlayers,
+            ),
             onTap: () => Navigator.of(context).pop(_visibility),
           ),
         ],
@@ -106,7 +111,9 @@ Future<void> _toggleVisibility(
     () => ref
         .read(mapsControllerProvider(campaignId).notifier)
         .edit(map.id, visibility: hidden ? ContentVisibility.players : ContentVisibility.dmOnly),
-    success: hidden ? l10n.mapsVisibilityShown(map.name) : l10n.mapsVisibilityHidden(map.name),
+    success: hidden
+        ? l10n.mapsVisibilityShown(map.name)
+        : l10n.mapsVisibilityHidden(map.name, ref.readGm(context, campaignId)),
     describe: describeContentError,
   );
 }

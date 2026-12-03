@@ -18,6 +18,7 @@ void main() {
           ConditionedEntry(
             key: const Key('entry-ok'),
             keyPrefix: 'ok',
+            gm: 'DM',
             title: 'Reflejo de ejemplo',
             trigger: 'Cuando una criatura que ves te impacta',
             requirements: const [Requirement(label: 'Nivel 3', state: RequirementState.met)],
@@ -28,6 +29,7 @@ void main() {
           ConditionedEntry(
             key: const Key('entry-no'),
             keyPrefix: 'no',
+            gm: 'DM',
             title: 'Maestría de ejemplo',
             requirements: const [
               Requirement(label: 'Nivel 7', state: RequirementState.unmet, reason: 'Tienes 3'),

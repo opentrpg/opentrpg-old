@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
@@ -41,6 +42,7 @@ class _AddItemPageState extends ConsumerState<AddItemPage> {
         overrides: composed?.overrides ?? const ItemOverrides(),
       ),
       applied: context.l10n.addItemDone,
+      gm: ref.readGm(context, widget.campaignId),
     );
     if (done && mounted) Navigator.of(context).pop(true);
     return done;

@@ -21,13 +21,14 @@ List<Widget> desktopCampaignEntries(
   String campaignId,
   CampaignRole role,
   DesktopSidebarEntry item, {
+  required String gm,
   required bool usesMoney,
 }) => [
   if (role.isAtLeastDm)
     item(
       'role',
       AppIcons.crown,
-      l10n.desktopSidebarDmTable,
+      l10n.desktopSidebarDmTable(gm),
       AppRoutes.campaignDmView(campaignId),
       DesktopPlace.role,
     )

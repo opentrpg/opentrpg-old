@@ -39,7 +39,11 @@ class DesktopLocation {
   final bool campaignName;
 }
 
-DesktopLocation describeLocation(String location, [CoreLocalizations? l10n]) {
+DesktopLocation describeLocation(
+  String location,
+  String Function(String campaignId) gm, [
+  CoreLocalizations? l10n,
+]) {
   final l = l10n ?? lookupCoreLocalizations(deviceLocale());
   final s = Uri.parse(location).pathSegments.where((p) => p.isNotEmpty).toList();
   if (s.isEmpty) {
@@ -102,7 +106,7 @@ DesktopLocation describeLocation(String location, [CoreLocalizations? l10n]) {
         case 'table':
           return of(AppIcons.screen, l.desktopLocationTable, DesktopPlace.table);
         case 'dm':
-          return of(AppIcons.crown, l.desktopLocationDmTable, DesktopPlace.role);
+          return of(AppIcons.crown, l.desktopLocationDmTable(gm(id)), DesktopPlace.role);
         case 'player':
           return of(AppIcons.hood, l.desktopLocationMySession, DesktopPlace.role);
         case 'encounter':

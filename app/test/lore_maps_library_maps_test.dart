@@ -43,7 +43,7 @@ void main() {
       );
       await openGeneralSection(tester, 'maps');
       expect(find.byKey(const Key('maps-new')), findsOneWidget);
-      expect(find.text('DM only'), findsOneWidget);
+      expect(find.text('GM only'), findsOneWidget);
     });
 
     testWidgets('the DM uploads a map: MapImage image and then creates the map', (tester) async {

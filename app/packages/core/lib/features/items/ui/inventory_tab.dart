@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/systems/system_registry.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/ui/detail_widgets.dart' show sheetListBottomPadding;
@@ -61,6 +62,7 @@ class _InventoryView extends ConsumerWidget {
       context,
       () => _controller(ref).adjustMoney(delta: change.delta, reason: change.reason),
       applied: context.l10n.inventoryMoneyUpdated,
+      gm: ref.readGm(context, character.campaignId),
     );
   }
 
@@ -106,7 +108,7 @@ class _InventoryView extends ConsumerWidget {
             key: const Key('inventory-empty'),
             icon: AppIcons.backpack,
             title: l.inventoryEmptyTitle,
-            message: l.inventoryEmptyMessage,
+            message: l.inventoryEmptyMessage(system.gameMasterTerm(context).short),
             actions: [addButton],
           )
         else

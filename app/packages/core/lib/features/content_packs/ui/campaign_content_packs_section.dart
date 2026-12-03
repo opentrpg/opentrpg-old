@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/campaign_content_packs_controller.dart';
@@ -47,6 +48,7 @@ class _CampaignContentPacksSectionState extends ConsumerState<CampaignContentPac
     final draft = _draft;
     if (draft == null) return;
     final messenger = ScaffoldMessenger.of(context);
+    final gm = ref.readGm(context, widget.campaignId);
     setState(() => _saving = true);
     try {
       await ref
@@ -56,7 +58,7 @@ class _CampaignContentPacksSectionState extends ConsumerState<CampaignContentPac
       setState(() => _draft = null);
       showAppMessageWith(messenger, context.l10n.contentPacksSaved);
     } catch (error) {
-      showAppMessageWith(messenger, describeContentPacksError(error));
+      showAppMessageWith(messenger, describeContentPacksError(error, gm: gm));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -84,7 +86,9 @@ class _CampaignContentPacksSectionState extends ConsumerState<CampaignContentPac
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
-                widget.editable ? l.contentPacksIntroEditable : l.contentPacksIntro,
+                widget.editable
+                    ? l.contentPacksIntroEditable
+                    : l.contentPacksIntro(ref.watchGm(context, widget.campaignId)),
                 style: theme.textTheme.bodySmall,
               ),
             ),

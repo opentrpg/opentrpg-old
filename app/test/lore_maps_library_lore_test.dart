@@ -127,7 +127,7 @@ void main() {
 
     testWidgets('a player cannot open the editor', (tester) async {
       await pumpLoreMapsLibraryApp(tester, location: '/campaigns/c1/lore/new');
-      expect(find.text('Only the DM can edit the lore.'), findsOneWidget);
+      expect(find.text('Only the GM can edit the lore.'), findsOneWidget);
       expect(find.byKey(const Key('lore-save')), findsNothing);
     });
   });

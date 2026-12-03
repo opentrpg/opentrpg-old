@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -22,7 +23,7 @@ class LoreEditorPage extends ConsumerWidget {
     if (campaign.hasValue && !campaign.value!.myRole.isAtLeastDm) {
       return Scaffold(
         appBar: AppBar(title: Text(title)),
-        body: Center(child: Text(l10n.loreEditorDmOnly)),
+        body: Center(child: Text(l10n.loreEditorDmOnly(ref.watchGm(context, campaignId)))),
       );
     }
     if (entryId == null) {

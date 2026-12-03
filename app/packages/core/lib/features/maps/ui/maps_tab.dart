@@ -5,6 +5,7 @@ import '../../../core/files/image_upload.dart';
 import '../../../core/files/stored_file.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/offline_widgets.dart';
@@ -39,6 +40,7 @@ class MapsTab extends ConsumerWidget {
       builder: (_) => MapFormDialog(
         title: context.l10n.mapsTabNewTitle,
         initialName: stored.fileName.replaceFirst(RegExp(r'\.[^.]*$'), ''),
+        gm: ref.readGm(context, campaign.id),
       ),
     );
     if (data == null || !context.mounted) return;
@@ -59,6 +61,7 @@ class MapsTab extends ConsumerWidget {
         title: context.l10n.mapsTabEditTitle,
         initialName: map.name,
         initialVisibility: map.visibility,
+        gm: ref.readGm(context, campaign.id),
       ),
     );
     if (data == null || !context.mounted) return;
@@ -120,7 +123,9 @@ class MapsTab extends ConsumerWidget {
                     const SizedBox(height: 96),
                     Center(
                       child: Text(
-                        isDm ? context.l10n.mapsTabEmptyDm : context.l10n.mapsTabEmptyPlayer,
+                        isDm
+                            ? context.l10n.mapsTabEmptyDm
+                            : context.l10n.mapsTabEmptyPlayer(ref.watchGm(context, campaign.id)),
                         key: const Key('maps-empty'),
                       ),
                     ),

@@ -24,6 +24,7 @@ class AppearancePage extends ConsumerWidget {
     final theme = Theme.of(context);
     final brightness = _effectiveBrightness(context, settings.themeMode);
     final system = ref.watch(defaultGameSystemUiProvider);
+    final accent = system.accentColorTexts(context);
     return Scaffold(
       key: const Key('settings-appearance'),
       appBar: AppBar(
@@ -135,17 +136,18 @@ class AppearancePage extends ConsumerWidget {
                       ],
                     ),
                     SectionHeader(strings.appearanceSectionSurfaces),
-                    SwitchListTile(
-                      key: const Key('appearance-class-colors'),
-                      value: settings.classColors,
-                      onChanged: appearance.setClassColors,
-                      title: Text(strings.appearanceClassColors),
-                      subtitle: Text(
-                        settings.palette.recommendsClassColors
-                            ? strings.appearanceClassColorsHint
-                            : strings.appearanceClassColorsHintPalette(settings.palette.label),
+                    if (accent != null)
+                      SwitchListTile(
+                        key: const Key('appearance-class-colors'),
+                        value: settings.classColors,
+                        onChanged: appearance.setClassColors,
+                        title: Text(accent.title),
+                        subtitle: Text(
+                          settings.palette.recommendsClassColors
+                              ? accent.hint
+                              : accent.hintWithPalette(settings.palette.label),
+                        ),
                       ),
-                    ),
                     SwitchListTile(
                       key: const Key('appearance-textures'),
                       value: settings.textures,

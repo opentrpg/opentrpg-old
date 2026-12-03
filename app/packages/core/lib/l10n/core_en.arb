@@ -76,7 +76,14 @@
   "serverUrlHost": "The server name or IP is not valid.",
   "serverUrlPort": "The port must be between 1 and 65535.",
   "contentVisibilityPlayers": "Players",
-  "contentVisibilityDmOnly": "DM only",
+  "contentVisibilityDmOnly": "{gm} only",
+  "@contentVisibilityDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "compendiumSearchHint": "Search the compendium",
   "compendiumSearchClear": "Clear search",
   "compendiumSourceLabel": "Source",
@@ -415,7 +422,14 @@
   "contentPacksTitleEditable": "Content and rules",
   "contentPacksTitle": "Content packs",
   "contentPacksIntroEditable": "Choose which packs the campaign uses. Character creation and advancement, shops and the campaign compendium only offer their content.",
-  "contentPacksIntro": "Packs the campaign uses. Only the owner or a DM can change them.",
+  "contentPacksIntro": "Packs the campaign uses. Only the owner or a {gm} can change them.",
+  "@contentPacksIntro": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "contentPacksRetry": "Retry",
   "contentPacksCompendium": "View the campaign compendium",
   "contentPacksRequires": "Requires: {names}",
@@ -467,7 +481,14 @@
   "contentPacksErrorMissingRequirement": "A pack needs another one that is not enabled.",
   "contentPacksErrorUnknownPack": "One of the packs no longer exists.",
   "contentPacksErrorInvalid": "The pack selection is not valid.",
-  "contentPacksErrorForbidden": "Only the owner or a DM can change the campaign packs.",
+  "contentPacksErrorForbidden": "Only the owner or a {gm} can change the campaign packs.",
+  "@contentPacksErrorForbidden": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "contentPacksErrorNotFound": "The campaign does not exist or you have no access.",
   "unsupportedSystemNotice": "This app does not include the system {systemId}.",
   "@unsupportedSystemNotice": {
@@ -480,6 +501,10 @@
   "unsupportedSystemSheetTab": "Sheet",
   "unsupportedSystemWeight": "Weight",
   "unsupportedSystemMoneyUnit": "units",
+  "systemTermGameMaster": "Game Master",
+  "systemTermGameMasterShort": "GM",
+  "systemTermCurrency": "money",
+  "systemTermCurrencyCapitalized": "Money",
   "contentPackCountItems": "{count, plural, =1{1 item} other{{count} items}}",
   "@contentPackCountItems": {
     "placeholders": {
@@ -584,7 +609,14 @@
   "mapsTabDeleted": "Map deleted.",
   "mapsTabUpload": "Upload map",
   "mapsTabEmptyDm": "There are no maps in this campaign yet",
-  "mapsTabEmptyPlayer": "The DM has not published any maps yet",
+  "mapsTabEmptyPlayer": "The {gm} has not published any maps yet",
+  "@mapsTabEmptyPlayer": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "mapsTabMenuEdit": "Edit",
   "mapsTabMenuDelete": "Delete",
   "mapsFormNameLabel": "Name",
@@ -629,7 +661,14 @@
   "mapsViewerFogEnd": "Finish with the fog",
   "mapsViewerFogStart": "Cover or reveal parts of the map",
   "mapsViewerFog": "Fog",
-  "mapsViewerViewAsDm": "View as DM",
+  "mapsViewerViewAsDm": "View as {gm}",
+  "@mapsViewerViewAsDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "mapsViewerViewAsPlayers": "View as players",
   "mapsViewerAddPin": "Add pin",
   "mapsFogBarUnsaved": "Unsaved changes",
@@ -664,7 +703,14 @@
   "mapsParentTop": "At the very top",
   "mapsParentShow": "Show to players",
   "mapsParentHide": "Hide from players",
-  "mapsParentNowDmOnly": "Now it is DM only",
+  "mapsParentNowDmOnly": "Now it is {gm} only",
+  "@mapsParentNowDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "mapsParentNowPlayers": "Now players see it",
   "mapsVisibilityShowTitle": "Show «{name}» to players",
   "@mapsVisibilityShowTitle": {
@@ -694,10 +740,13 @@
       }
     }
   },
-  "mapsVisibilityHidden": "«{name}» is now DM only.",
+  "mapsVisibilityHidden": "«{name}» is now {gm} only.",
   "@mapsVisibilityHidden": {
     "placeholders": {
       "name": {
+        "type": "String"
+      },
+      "gm": {
         "type": "String"
       }
     }
@@ -770,7 +819,14 @@
   "loreTabNew": "New entry",
   "loreTabSearch": "Search the lore",
   "loreTabEmptyDm": "There are no lore entries in this campaign yet",
-  "loreTabEmptyPlayer": "The DM has not published any lore yet",
+  "loreTabEmptyPlayer": "The {gm} has not published any lore yet",
+  "@loreTabEmptyPlayer": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "loreTabNoMatch": "No entry matches the search",
   "loreTabIn": "In {parent}",
   "@loreTabIn": {
@@ -809,7 +865,14 @@
   "loreEntryClose": "Close",
   "loreEditorNewTitle": "New entry",
   "loreEditorEditTitle": "Edit entry",
-  "loreEditorDmOnly": "Only the DM can edit the lore.",
+  "loreEditorDmOnly": "Only the {gm} can edit the lore.",
+  "@loreEditorDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "loreEditorCreated": "Entry created.",
   "loreEditorSaved": "Entry saved.",
   "loreEditorSave": "Save",
@@ -1144,16 +1207,6 @@
   "appearanceTextSizeLarge": "Large",
   "appearanceTextSizeExtraLarge": "Extra large",
   "appearanceSectionSurfaces": "Surfaces",
-  "appearanceClassColors": "Class colors",
-  "appearanceClassColorsHint": "Cards and panels are tinted with the class color.",
-  "appearanceClassColorsHintPalette": "Cards and panels are tinted with the class color. With {palette} it is recommended to turn it off.",
-  "@appearanceClassColorsHintPalette": {
-    "placeholders": {
-      "palette": {
-        "type": "String"
-      }
-    }
-  },
   "appearanceTextures": "Textures",
   "appearanceTexturesHint": "A very subtle grain on the backgrounds.",
   "appearanceSectionMotion": "Animations",
@@ -1227,10 +1280,13 @@
   "libraryStatusIdle": "Not downloaded",
   "libraryStatusDownloading": "Downloading…",
   "libraryStatusAvailable": "Available offline",
-  "libraryDmNote": "DM note: {note}",
+  "libraryDmNote": "{gm} note: {note}",
   "@libraryDmNote": {
     "placeholders": {
       "note": {
+        "type": "String"
+      },
+      "gm": {
         "type": "String"
       }
     }
@@ -1308,7 +1364,14 @@
   "brandSemantics": "OpenTRPG, tabletop RPG",
   "brandRuby": "tabletop RPG",
   "contentErrorRetry": "Retry",
-  "dmOnlyBadge": "DM only",
+  "dmOnlyBadge": "{gm} only",
+  "@dmOnlyBadge": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "floatingPanelHelp": "Help",
   "floatingPanelUnpin": "Unpin",
   "floatingPanelPin": "Pin to the side",
@@ -1372,10 +1435,13 @@
       }
     }
   },
-  "requirementJudged": "{label} · The DM decides",
+  "requirementJudged": "{label} · The {gm} decides",
   "@requirementJudged": {
     "placeholders": {
       "label": {
+        "type": "String"
+      },
+      "gm": {
         "type": "String"
       }
     }
@@ -1396,10 +1462,13 @@
       }
     }
   },
-  "requirementJudgedSemantics": "The DM decides: {label}",
+  "requirementJudgedSemantics": "The {gm} decides: {label}",
   "@requirementJudgedSemantics": {
     "placeholders": {
       "label": {
+        "type": "String"
+      },
+      "gm": {
         "type": "String"
       }
     }
@@ -1643,7 +1712,14 @@
   "sessionsDialogCancel": "Cancel",
   "sessionsSave": "Save",
   "sessionsEditTitle": "Edit session",
-  "sessionsFormDmOnly": "Only the DM can schedule sessions.",
+  "sessionsFormDmOnly": "Only the {gm} can schedule sessions.",
+  "@sessionsFormDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "sessionsPickDateHelp": "Session date",
   "sessionsPickTimeHelp": "Session time ({zone})",
   "@sessionsPickTimeHelp": {
@@ -1683,7 +1759,14 @@
   "sessionsFieldNotes": "Notes beforehand (markdown)",
   "sessionsUntitled": "Untitled",
   "sessionsSummaryTitle": "Session summary",
-  "sessionsSummaryDmOnly": "Only the DM can edit the summary.",
+  "sessionsSummaryDmOnly": "Only the {gm} can edit the summary.",
+  "@sessionsSummaryDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "sessionsSummaryRemoved": "Summary removed.",
   "sessionsSummarySaved": "Summary saved.",
   "sessionsSummaryField": "Summary (markdown)",
@@ -1756,7 +1839,14 @@
       }
     }
   },
-  "sessionInboxTitle": "Messages from the DM",
+  "sessionInboxTitle": "Messages from the {gm}",
+  "@sessionInboxTitle": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "sessionInboxRetry": "{error} Retry",
   "@sessionInboxRetry": {
     "placeholders": {
@@ -1765,7 +1855,14 @@
       }
     }
   },
-  "sessionInboxEmpty": "The DM has not sent you any messages yet.",
+  "sessionInboxEmpty": "The {gm} has not sent you any messages yet.",
+  "@sessionInboxEmpty": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "sessionInboxItem": "To {name} · {from}",
   "@sessionInboxItem": {
     "placeholders": {
@@ -1777,13 +1874,60 @@
       }
     }
   },
-  "sessionStashGoldAdded": "Gold added to the loot.",
-  "sessionStashGoldWithdrawn": "Gold withdrawn from the loot.",
-  "sessionStashSplitTitle": "Split gold",
+  "sessionStashMoneyAdded": "{Currency} added to the loot.",
+  "@sessionStashMoneyAdded": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashMoneyWithdrawn": "{Currency} withdrawn from the loot.",
+  "@sessionStashMoneyWithdrawn": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashSplitTitle": "Split {currency}",
+  "@sessionStashSplitTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
   "sessionStashSplit": "Split",
-  "sessionStashGoldSplit": "Gold split.",
+  "sessionStashMoneySplit": "{Currency} split.",
+  "@sessionStashMoneySplit": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
   "sessionStashPlayersCanTake": "Players can now take items from the loot.",
-  "sessionStashDmOnly": "Only the DM splits the loot.",
+  "sessionStashDmOnly": "Only the {gm} splits the loot.",
+  "@sessionStashDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "sessionStashTakeTitle": "Take from the loot",
   "sessionStashTakeMessage": "Move \"{name}\" to your inventory?",
   "@sessionStashTakeMessage": {
@@ -1827,7 +1971,17 @@
   "sessionStashRemove": "Remove",
   "sessionStashRemoved": "Removed from the loot.",
   "sessionStashTitle": "Party loot",
-  "sessionStashGoldAdd": "Add gold",
+  "sessionStashMoneyAdd": "Add {currency}",
+  "@sessionStashMoneyAdd": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
   "sessionStashPlayersTake": "Players can take items",
   "sessionStashEmpty": "The loot is empty.",
   "sessionStashCharges": "Charges {current}/{max}",
@@ -1842,7 +1996,17 @@
     }
   },
   "sessionStashEdit": "Edit",
-  "sessionStashGoldTitle": "Party gold",
+  "sessionStashMoneyTitle": "Party {currency}",
+  "@sessionStashMoneyTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
   "sessionStashGoldInvalid": "Enter an amount in {unit}",
   "@sessionStashGoldInvalid": {
     "placeholders": {
@@ -1928,8 +2092,22 @@
   "sessionPlayerDetail": "Detail",
   "sessionPlayerCharacter": "Character",
   "sessionPlayerNoCharacter": "You have no character in this campaign",
-  "sessionPlayerCreateHint": "Create one and send it to the DM to activate it.",
-  "sessionPlayerDraftsHint": "Your drafts will appear here when the DM activates them.",
+  "sessionPlayerCreateHint": "Create one and send it to the {gm} to activate it.",
+  "@sessionPlayerCreateHint": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlayerDraftsHint": "Your drafts will appear here when the {gm} activates them.",
+  "@sessionPlayerDraftsHint": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "sessionPlayerCreate": "Create character",
   "sessionPlayerDrafts": "Drafts",
   "sessionPlayerOpenShops": "Open shops",
@@ -1946,7 +2124,14 @@
   "conditionedEntryUnavailable": "Not available now",
   "expandableEntryEmpty": "No description.",
   "campaignRoleOwner": "Owner",
-  "campaignRoleDm": "DM",
+  "campaignRoleDm": "{gm}",
+  "@campaignRoleDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "campaignRolePlayer": "Player",
   "campaignConfirmCancel": "Cancel",
   "campaignCharactersPlaceholder": "Pick a character to see their sheet.",
@@ -2162,7 +2347,14 @@
   "campaignsCreated": "Campaign created.",
   "campaignsRetry": "Retry",
   "campaignsEmptyTitle": "You have no campaigns yet",
-  "campaignsEmptyMessage": "Create one to run it or import one you already have. If your DM invites you, you will see it here.",
+  "campaignsEmptyMessage": "Create one to run it or import one you already have. If your {gm} invites you, you will see it here.",
+  "@campaignsEmptyMessage": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "campaignsImport": "Import campaign",
   "campaignsYours": "Your campaigns",
   "campaignCardToApprove": "{count, plural, =1{1 to approve} other{{count} to approve}}",
@@ -2331,8 +2523,15 @@
   "campaignSettingsLeave": "Leave the campaign",
   "campaignShellRemoved": "You are no longer part of this campaign",
   "campaignShellView": "View",
-  "campaignShellDmMessage": "Message from the DM",
-  "campaignShellActivateAccepted": "The DM accepted your character {character}{suffix}",
+  "campaignShellDmMessage": "Message from the {gm}",
+  "@campaignShellDmMessage": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellActivateAccepted": "The {gm} accepted your character {character}{suffix}",
   "@campaignShellActivateAccepted": {
     "placeholders": {
       "character": {
@@ -2340,10 +2539,13 @@
       },
       "suffix": {
         "type": "String"
+      },
+      "gm": {
+        "type": "String"
       }
     }
   },
-  "campaignShellActivateRejected": "The DM rejected your character {character}{suffix}",
+  "campaignShellActivateRejected": "The {gm} rejected your character {character}{suffix}",
   "@campaignShellActivateRejected": {
     "placeholders": {
       "character": {
@@ -2351,10 +2553,13 @@
       },
       "suffix": {
         "type": "String"
+      },
+      "gm": {
+        "type": "String"
       }
     }
   },
-  "campaignShellRequestAccepted": "The DM accepted your request ({type}) for {character}{suffix}",
+  "campaignShellRequestAccepted": "The {gm} accepted your request ({type}) for {character}{suffix}",
   "@campaignShellRequestAccepted": {
     "placeholders": {
       "type": {
@@ -2365,10 +2570,13 @@
       },
       "suffix": {
         "type": "String"
+      },
+      "gm": {
+        "type": "String"
       }
     }
   },
-  "campaignShellRequestRejected": "The DM rejected your request ({type}) for {character}{suffix}",
+  "campaignShellRequestRejected": "The {gm} rejected your request ({type}) for {character}{suffix}",
   "@campaignShellRequestRejected": {
     "placeholders": {
       "type": {
@@ -2378,6 +2586,9 @@
         "type": "String"
       },
       "suffix": {
+        "type": "String"
+      },
+      "gm": {
         "type": "String"
       }
     }
@@ -2390,11 +2601,25 @@
   "campaignShellHomeTooltip": "Campaigns",
   "campaignShellMoreOptions": "More options",
   "campaignShellRetry": "Retry",
-  "campaignShellRoleDm": "DM table",
+  "campaignShellRoleDm": "{gm} table",
+  "@campaignShellRoleDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "campaignShellRolePlayer": "Player",
   "campaignShellMessages": "Messages",
   "campaignShellToApprove": "To approve",
-  "campaignShellNavDm": "DM table",
+  "campaignShellNavDm": "{gm} table",
+  "@campaignShellNavDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "campaignShellNavPlayer": "My session",
   "campaignShellNavCharacters": "Characters",
   "campaignShellNavGeneral": "Campaign",
@@ -2513,7 +2738,14 @@
       }
     }
   },
-  "characterPageSubmitted": "Sent to the DM for approval",
+  "characterPageSubmitted": "Sent to the {gm} for approval",
+  "@characterPageSubmitted": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "characterPageActivated": "Character activated.",
   "characterPageTabCombat": "Combat",
   "characterPageTabDetail": "Detail",
@@ -2530,7 +2762,14 @@
     }
   },
   "characterHeaderEdit": "Edit sheet",
-  "characterHeaderSubmit": "Send to DM",
+  "characterHeaderSubmit": "Send to {gm}",
+  "@characterHeaderSubmit": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "characterHeaderActivate": "Activate",
   "characterDiceTooltip": "Dice",
   "desktopLocationApp": "OpenTRPG",
@@ -2548,7 +2787,14 @@
   "desktopLocationCampaign": "Campaign",
   "desktopLocationDocuments": "Documents",
   "desktopLocationTable": "Table",
-  "desktopLocationDmTable": "DM table",
+  "desktopLocationDmTable": "{gm} table",
+  "@desktopLocationDmTable": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "desktopLocationMySession": "My session",
   "desktopLocationCombat": "Combat",
   "desktopLocationToApprove": "To approve",
@@ -2569,7 +2815,14 @@
   "desktopTabClose": "Close",
   "desktopTabCloseTooltip": "Close (Ctrl+W)",
   "desktopSidebarCampaigns": "Campaigns",
-  "desktopSidebarDmTable": "DM table",
+  "desktopSidebarDmTable": "{gm} table",
+  "@desktopSidebarDmTable": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "desktopSidebarMySession": "My session",
   "desktopSidebarTable": "Table",
   "desktopSidebarDocuments": "Documents",
@@ -2748,7 +3001,14 @@
   "itemsRemove": "Remove",
   "itemsQuantity": "Quantity",
   "itemsUpdated": "Item updated.",
-  "itemsSentToDm": "Sent to the DM for approval",
+  "itemsSentToDm": "Sent to the {gm} for approval",
+  "@itemsSentToDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "itemsPriceInvalid": "Invalid price",
   "itemsPriceLabel": "Price ({unit})",
   "@itemsPriceLabel": {
@@ -2771,8 +3031,28 @@
   "transactionTypeStashRemove": "Loot removed",
   "transactionTypeStashTake": "Taken from the loot",
   "transactionTypeStashReturn": "Returned to the loot",
-  "transactionTypeStashGoldAdd": "Party gold",
-  "transactionTypeStashGoldSplit": "Gold split",
+  "transactionTypeStashMoneyAdd": "Party {currency}",
+  "@transactionTypeStashMoneyAdd": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionTypeStashMoneySplit": "{Currency} split",
+  "@transactionTypeStashMoneySplit": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
   "transactionsTitle": "Transactions",
   "transactionsEmpty": "No transactions yet",
   "transactionBy": "by {name}",
@@ -2899,7 +3179,14 @@
     }
   },
   "inventoryEmptyTitle": "The backpack is empty",
-  "inventoryEmptyMessage": "What you buy in the campaign shops or the DM gives you appears here. You can also add an item yourself.",
+  "inventoryEmptyMessage": "What you buy in the campaign shops or the {gm} gives you appears here. You can also add an item yourself.",
+  "@inventoryEmptyMessage": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "inventoryGroupEquipped": "Equipped",
   "inventoryGroupBackpack": "Backpack",
   "inventoryGroupConsumables": "Consumables",
@@ -3120,7 +3407,14 @@
   "shopOpenSwitch": "Shop open",
   "shopEmptyTitle": "This shop has no items",
   "shopEmptyDm": "Add items from the catalog or create one with \"Add item\".",
-  "shopEmptyPlayer": "When the DM puts items up for sale, you will see them here.",
+  "shopEmptyPlayer": "When the {gm} puts items up for sale, you will see them here.",
+  "@shopEmptyPlayer": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
   "shopMoneyYouHave": "You have",
   "shopBuyerWith": "You buy with",
   "shopItemMissing": "You are missing",

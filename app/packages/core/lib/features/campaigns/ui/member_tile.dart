@@ -13,6 +13,7 @@ class MemberTile extends StatelessWidget {
     required this.canChangeRole,
     required this.canRemove,
     required this.onAction,
+    required this.gm,
   });
 
   final Member member;
@@ -20,6 +21,7 @@ class MemberTile extends StatelessWidget {
   final bool canChangeRole;
   final bool canRemove;
   final ValueChanged<MemberAction> onAction;
+  final String gm;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,7 @@ class MemberTile extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Chip(
-            label: Text(member.role.labelIn(l10n)),
+            label: Text(member.role.labelIn(l10n, gm)),
             visualDensity: VisualDensity.compact,
             padding: EdgeInsets.zero,
           ),

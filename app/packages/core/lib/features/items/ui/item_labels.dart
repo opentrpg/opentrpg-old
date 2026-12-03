@@ -4,16 +4,23 @@ import '../data/campaign_items_repository.dart';
 import '../data/models.dart';
 import '../domain/items_format.dart';
 
-String transactionTypeLabel(CoreLocalizations l, TransactionType type) => switch (type) {
-  TransactionType.purchase => l.transactionTypePurchase,
-  TransactionType.sale => l.transactionTypeSale,
-  TransactionType.stashAdd => l.transactionTypeStashAdd,
-  TransactionType.stashRemove => l.transactionTypeStashRemove,
-  TransactionType.stashTake => l.transactionTypeStashTake,
-  TransactionType.stashReturn => l.transactionTypeStashReturn,
-  TransactionType.stashGoldAdd => l.transactionTypeStashGoldAdd,
-  TransactionType.stashGoldSplit => l.transactionTypeStashGoldSplit,
-};
+String transactionTypeLabel(CoreLocalizations l, TransactionType type, CurrencyTerm currency) =>
+    switch (type) {
+      TransactionType.purchase => l.transactionTypePurchase,
+      TransactionType.sale => l.transactionTypeSale,
+      TransactionType.stashAdd => l.transactionTypeStashAdd,
+      TransactionType.stashRemove => l.transactionTypeStashRemove,
+      TransactionType.stashTake => l.transactionTypeStashTake,
+      TransactionType.stashReturn => l.transactionTypeStashReturn,
+      TransactionType.stashGoldAdd => l.transactionTypeStashMoneyAdd(
+        currency.noun,
+        currency.capitalized,
+      ),
+      TransactionType.stashGoldSplit => l.transactionTypeStashMoneySplit(
+        currency.noun,
+        currency.capitalized,
+      ),
+    };
 
 String inventoryGroupLabel(CoreLocalizations l, InventoryGroup group) => switch (group) {
   InventoryGroup.equipped => l.inventoryGroupEquipped,

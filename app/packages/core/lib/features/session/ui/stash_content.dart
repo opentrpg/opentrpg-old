@@ -43,6 +43,7 @@ class StashContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = context.l10n;
     final theme = Theme.of(context);
+    final currency = system.currencyTerm(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -62,7 +63,7 @@ class StashContent extends StatelessWidget {
                 OfflineAware(
                   builder: (context, canWrite) => IconButton(
                     key: const Key('stash-gold-add'),
-                    tooltip: strings.sessionStashGoldAdd,
+                    tooltip: strings.sessionStashMoneyAdd(currency.noun, currency.capitalized),
                     onPressed: canWrite ? onAdjustGold : null,
                     icon: const AppIcon(AppIcons.coins),
                   ),
@@ -70,7 +71,7 @@ class StashContent extends StatelessWidget {
                 OfflineAware(
                   builder: (context, canWrite) => IconButton(
                     key: const Key('stash-gold-split'),
-                    tooltip: strings.sessionStashSplitTitle,
+                    tooltip: strings.sessionStashSplitTitle(currency.noun, currency.capitalized),
                     onPressed: canWrite && stash.money > 0 ? onSplitGold : null,
                     icon: const AppIcon(AppIcons.users),
                   ),

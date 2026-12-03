@@ -17,11 +17,13 @@ class MapFormDialog extends StatefulWidget {
     required this.title,
     this.initialName = '',
     this.initialVisibility = ContentVisibility.players,
+    required this.gm,
   });
 
   final String title;
   final String initialName;
   final ContentVisibility initialVisibility;
+  final String gm;
 
   @override
   State<MapFormDialog> createState() => _MapFormDialogState();
@@ -69,7 +71,7 @@ class _MapFormDialogState extends State<MapFormDialog> {
               decoration: InputDecoration(labelText: l10n.mapsFormVisibility),
               items: [
                 for (final v in ContentVisibility.values)
-                  DropdownMenuItem(value: v, child: Text(v.text(l10n))),
+                  DropdownMenuItem(value: v, child: Text(v.text(l10n, widget.gm))),
               ],
               onChanged: (v) => setState(() => _visibility = v ?? _visibility),
             ),

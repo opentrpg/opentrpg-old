@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
@@ -47,6 +48,7 @@ class MapPinActions {
         title: context.l10n.mapsPinNewTitle,
         loreEntries: _lore,
         maps: _linkableMaps,
+        gm: ref.readGm(context, campaignId),
       ),
     );
     if (draft == null || !context.mounted) return;
@@ -66,6 +68,7 @@ class MapPinActions {
         initial: PinDraft.of(pin),
         loreEntries: _lore,
         maps: _linkableMaps,
+        gm: ref.readGm(context, campaignId),
       ),
     );
     if (draft == null || !context.mounted) return;
@@ -127,6 +130,7 @@ class MapPinActions {
         }
 
         return PinSheet(
+          campaignId: campaignId,
           pin: pin,
           isDm: isDm,
           lore: lore,

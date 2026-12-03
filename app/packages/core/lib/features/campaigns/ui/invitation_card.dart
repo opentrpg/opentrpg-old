@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/reserved_gold.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
@@ -58,7 +59,7 @@ class InvitationCard extends ConsumerWidget {
             Text(
               l10n.campaignInvitationBody(
                 invitation.invitedByDisplayName,
-                invitation.role.labelIn(l10n),
+                invitation.role.labelIn(l10n, ref.watchGm(context)),
               ),
               style: theme.textTheme.bodyMedium,
             ),

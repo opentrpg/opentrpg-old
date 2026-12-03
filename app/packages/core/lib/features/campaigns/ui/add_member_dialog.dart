@@ -11,9 +11,16 @@ import '../domain/campaign_models.dart';
 typedef NewMemberData = ({UserSummary user, CampaignRole role});
 
 class AddMemberDialog extends ConsumerStatefulWidget {
-  const AddMemberDialog({super.key, required this.canAddDm, this.excludedUserIds = const {}});
+  const AddMemberDialog({
+    super.key,
+    required this.canAddDm,
+    this.excludedUserIds = const {},
+    required this.gm,
+  });
 
   final bool canAddDm;
+
+  final String gm;
 
   final Set<String> excludedUserIds;
 
@@ -140,14 +147,15 @@ class _AddMemberDialogState extends ConsumerState<AddMemberDialog> {
                   key: const Key('member-role'),
                   showSelectedIcon: false,
                   segments: [
-                    for (final r in roles) ButtonSegment(value: r, label: Text(r.labelIn(l10n))),
+                    for (final r in roles)
+                      ButtonSegment(value: r, label: Text(r.labelIn(l10n, widget.gm))),
                   ],
                   selected: {_role},
                   onSelectionChanged: (selection) => setState(() => _role = selection.first),
                 ),
                 const SizedBox(height: 12),
               ] else
-                Text(l10n.addMemberAsRole(CampaignRole.player.labelIn(l10n))),
+                Text(l10n.addMemberAsRole(CampaignRole.player.labelIn(l10n, widget.gm))),
               _resultsView(),
             ],
           ),

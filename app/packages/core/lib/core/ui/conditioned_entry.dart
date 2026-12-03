@@ -20,6 +20,7 @@ class ConditionedEntry extends StatelessWidget {
     this.leading,
     this.trailing,
     this.keyPrefix,
+    required this.gm,
   });
 
   final String title;
@@ -38,6 +39,8 @@ class ConditionedEntry extends StatelessWidget {
   final Widget? trailing;
 
   final String? keyPrefix;
+
+  final String gm;
 
   static const dimmed = 0.6;
 
@@ -96,6 +99,7 @@ class ConditionedEntry extends StatelessWidget {
                 child: RequirementChips(
                   requirements,
                   keyPrefix: prefix == null ? null : '$prefix-requirement',
+                  gm: gm,
                 ),
               ),
             if (uses != null && available)

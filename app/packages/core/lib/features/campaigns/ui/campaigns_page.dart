@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/ui/empty_state.dart';
@@ -103,7 +104,7 @@ class CampaignsPage extends ConsumerWidget {
                     key: const Key('campaigns-empty'),
                     icon: AppIcons.castle,
                     title: l10n.campaignsEmptyTitle,
-                    message: l10n.campaignsEmptyMessage,
+                    message: l10n.campaignsEmptyMessage(ref.watchGm(context)),
                     actions: [
                       OfflineAware(
                         builder: (context, canWrite) => FilledButton.icon(

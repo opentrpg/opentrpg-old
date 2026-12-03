@@ -5,9 +5,15 @@ import '../domain/campaign_models.dart';
 import 'member_error.dart';
 
 class MemberRoleDialog extends StatefulWidget {
-  const MemberRoleDialog({super.key, required this.member, required this.onSubmit});
+  const MemberRoleDialog({
+    super.key,
+    required this.member,
+    required this.onSubmit,
+    required this.gm,
+  });
 
   final Member member;
+  final String gm;
   final Future<void> Function(CampaignRole role) onSubmit;
 
   @override
@@ -51,7 +57,7 @@ class MemberRoleDialogState extends State<MemberRoleDialog> {
             children: [
               Icon(r == widget.member.role ? Icons.radio_button_checked : Icons.radio_button_off),
               const SizedBox(width: 12),
-              Text(r.labelIn(context.l10n)),
+              Text(r.labelIn(context.l10n, widget.gm)),
             ],
           ),
         ),

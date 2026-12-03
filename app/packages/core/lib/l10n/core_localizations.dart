@@ -408,8 +408,8 @@ abstract class CoreLocalizations {
   /// No description provided for @contentVisibilityDmOnly.
   ///
   /// In en, this message translates to:
-  /// **'DM only'**
-  String get contentVisibilityDmOnly;
+  /// **'{gm} only'**
+  String contentVisibilityDmOnly(String gm);
 
   /// No description provided for @compendiumSearchHint.
   ///
@@ -1458,8 +1458,8 @@ abstract class CoreLocalizations {
   /// No description provided for @contentPacksIntro.
   ///
   /// In en, this message translates to:
-  /// **'Packs the campaign uses. Only the owner or a DM can change them.'**
-  String get contentPacksIntro;
+  /// **'Packs the campaign uses. Only the owner or a {gm} can change them.'**
+  String contentPacksIntro(String gm);
 
   /// No description provided for @contentPacksRetry.
   ///
@@ -1584,8 +1584,8 @@ abstract class CoreLocalizations {
   /// No description provided for @contentPacksErrorForbidden.
   ///
   /// In en, this message translates to:
-  /// **'Only the owner or a DM can change the campaign packs.'**
-  String get contentPacksErrorForbidden;
+  /// **'Only the owner or a {gm} can change the campaign packs.'**
+  String contentPacksErrorForbidden(String gm);
 
   /// No description provided for @contentPacksErrorNotFound.
   ///
@@ -1616,6 +1616,30 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'units'**
   String get unsupportedSystemMoneyUnit;
+
+  /// No description provided for @systemTermGameMaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Game Master'**
+  String get systemTermGameMaster;
+
+  /// No description provided for @systemTermGameMasterShort.
+  ///
+  /// In en, this message translates to:
+  /// **'GM'**
+  String get systemTermGameMasterShort;
+
+  /// No description provided for @systemTermCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'money'**
+  String get systemTermCurrency;
+
+  /// No description provided for @systemTermCurrencyCapitalized.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get systemTermCurrencyCapitalized;
 
   /// No description provided for @contentPackCountItems.
   ///
@@ -1908,8 +1932,8 @@ abstract class CoreLocalizations {
   /// No description provided for @mapsTabEmptyPlayer.
   ///
   /// In en, this message translates to:
-  /// **'The DM has not published any maps yet'**
-  String get mapsTabEmptyPlayer;
+  /// **'The {gm} has not published any maps yet'**
+  String mapsTabEmptyPlayer(String gm);
 
   /// No description provided for @mapsTabMenuEdit.
   ///
@@ -2178,8 +2202,8 @@ abstract class CoreLocalizations {
   /// No description provided for @mapsViewerViewAsDm.
   ///
   /// In en, this message translates to:
-  /// **'View as DM'**
-  String get mapsViewerViewAsDm;
+  /// **'View as {gm}'**
+  String mapsViewerViewAsDm(String gm);
 
   /// No description provided for @mapsViewerViewAsPlayers.
   ///
@@ -2304,8 +2328,8 @@ abstract class CoreLocalizations {
   /// No description provided for @mapsParentNowDmOnly.
   ///
   /// In en, this message translates to:
-  /// **'Now it is DM only'**
-  String get mapsParentNowDmOnly;
+  /// **'Now it is {gm} only'**
+  String mapsParentNowDmOnly(String gm);
 
   /// No description provided for @mapsParentNowPlayers.
   ///
@@ -2358,8 +2382,8 @@ abstract class CoreLocalizations {
   /// No description provided for @mapsVisibilityHidden.
   ///
   /// In en, this message translates to:
-  /// **'«{name}» is now DM only.'**
-  String mapsVisibilityHidden(String name);
+  /// **'«{name}» is now {gm} only.'**
+  String mapsVisibilityHidden(String name, String gm);
 
   /// No description provided for @mapsTableStatusOff.
   ///
@@ -2646,8 +2670,8 @@ abstract class CoreLocalizations {
   /// No description provided for @loreTabEmptyPlayer.
   ///
   /// In en, this message translates to:
-  /// **'The DM has not published any lore yet'**
-  String get loreTabEmptyPlayer;
+  /// **'The {gm} has not published any lore yet'**
+  String loreTabEmptyPlayer(String gm);
 
   /// No description provided for @loreTabNoMatch.
   ///
@@ -2754,8 +2778,8 @@ abstract class CoreLocalizations {
   /// No description provided for @loreEditorDmOnly.
   ///
   /// In en, this message translates to:
-  /// **'Only the DM can edit the lore.'**
-  String get loreEditorDmOnly;
+  /// **'Only the {gm} can edit the lore.'**
+  String loreEditorDmOnly(String gm);
 
   /// No description provided for @loreEditorCreated.
   ///
@@ -3675,24 +3699,6 @@ abstract class CoreLocalizations {
   /// **'Surfaces'**
   String get appearanceSectionSurfaces;
 
-  /// No description provided for @appearanceClassColors.
-  ///
-  /// In en, this message translates to:
-  /// **'Class colors'**
-  String get appearanceClassColors;
-
-  /// No description provided for @appearanceClassColorsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Cards and panels are tinted with the class color.'**
-  String get appearanceClassColorsHint;
-
-  /// No description provided for @appearanceClassColorsHintPalette.
-  ///
-  /// In en, this message translates to:
-  /// **'Cards and panels are tinted with the class color. With {palette} it is recommended to turn it off.'**
-  String appearanceClassColorsHintPalette(String palette);
-
   /// No description provided for @appearanceTextures.
   ///
   /// In en, this message translates to:
@@ -3966,8 +3972,8 @@ abstract class CoreLocalizations {
   /// No description provided for @libraryDmNote.
   ///
   /// In en, this message translates to:
-  /// **'DM note: {note}'**
-  String libraryDmNote(String note);
+  /// **'{gm} note: {note}'**
+  String libraryDmNote(String note, String gm);
 
   /// No description provided for @libraryRemoveRecommended.
   ///
@@ -4326,8 +4332,8 @@ abstract class CoreLocalizations {
   /// No description provided for @dmOnlyBadge.
   ///
   /// In en, this message translates to:
-  /// **'DM only'**
-  String get dmOnlyBadge;
+  /// **'{gm} only'**
+  String dmOnlyBadge(String gm);
 
   /// No description provided for @floatingPanelHelp.
   ///
@@ -4440,8 +4446,8 @@ abstract class CoreLocalizations {
   /// No description provided for @requirementJudged.
   ///
   /// In en, this message translates to:
-  /// **'{label} · The DM decides'**
-  String requirementJudged(String label);
+  /// **'{label} · The {gm} decides'**
+  String requirementJudged(String label, String gm);
 
   /// No description provided for @requirementUnknown.
   ///
@@ -4458,8 +4464,8 @@ abstract class CoreLocalizations {
   /// No description provided for @requirementJudgedSemantics.
   ///
   /// In en, this message translates to:
-  /// **'The DM decides: {label}'**
-  String requirementJudgedSemantics(String label);
+  /// **'The {gm} decides: {label}'**
+  String requirementJudgedSemantics(String label, String gm);
 
   /// No description provided for @requirementUnknownSemantics.
   ///
@@ -5004,8 +5010,8 @@ abstract class CoreLocalizations {
   /// No description provided for @sessionsFormDmOnly.
   ///
   /// In en, this message translates to:
-  /// **'Only the DM can schedule sessions.'**
-  String get sessionsFormDmOnly;
+  /// **'Only the {gm} can schedule sessions.'**
+  String sessionsFormDmOnly(String gm);
 
   /// No description provided for @sessionsPickDateHelp.
   ///
@@ -5118,8 +5124,8 @@ abstract class CoreLocalizations {
   /// No description provided for @sessionsSummaryDmOnly.
   ///
   /// In en, this message translates to:
-  /// **'Only the DM can edit the summary.'**
-  String get sessionsSummaryDmOnly;
+  /// **'Only the {gm} can edit the summary.'**
+  String sessionsSummaryDmOnly(String gm);
 
   /// No description provided for @sessionsSummaryRemoved.
   ///
@@ -5388,8 +5394,8 @@ abstract class CoreLocalizations {
   /// No description provided for @sessionInboxTitle.
   ///
   /// In en, this message translates to:
-  /// **'Messages from the DM'**
-  String get sessionInboxTitle;
+  /// **'Messages from the {gm}'**
+  String sessionInboxTitle(String gm);
 
   /// No description provided for @sessionInboxRetry.
   ///
@@ -5400,8 +5406,8 @@ abstract class CoreLocalizations {
   /// No description provided for @sessionInboxEmpty.
   ///
   /// In en, this message translates to:
-  /// **'The DM has not sent you any messages yet.'**
-  String get sessionInboxEmpty;
+  /// **'The {gm} has not sent you any messages yet.'**
+  String sessionInboxEmpty(String gm);
 
   /// No description provided for @sessionInboxItem.
   ///
@@ -5409,23 +5415,23 @@ abstract class CoreLocalizations {
   /// **'To {name} · {from}'**
   String sessionInboxItem(String name, String from);
 
-  /// No description provided for @sessionStashGoldAdded.
+  /// No description provided for @sessionStashMoneyAdded.
   ///
   /// In en, this message translates to:
-  /// **'Gold added to the loot.'**
-  String get sessionStashGoldAdded;
+  /// **'{Currency} added to the loot.'**
+  String sessionStashMoneyAdded(String currency, String Currency);
 
-  /// No description provided for @sessionStashGoldWithdrawn.
+  /// No description provided for @sessionStashMoneyWithdrawn.
   ///
   /// In en, this message translates to:
-  /// **'Gold withdrawn from the loot.'**
-  String get sessionStashGoldWithdrawn;
+  /// **'{Currency} withdrawn from the loot.'**
+  String sessionStashMoneyWithdrawn(String currency, String Currency);
 
   /// No description provided for @sessionStashSplitTitle.
   ///
   /// In en, this message translates to:
-  /// **'Split gold'**
-  String get sessionStashSplitTitle;
+  /// **'Split {currency}'**
+  String sessionStashSplitTitle(String currency, String Currency);
 
   /// No description provided for @sessionStashSplit.
   ///
@@ -5433,11 +5439,11 @@ abstract class CoreLocalizations {
   /// **'Split'**
   String get sessionStashSplit;
 
-  /// No description provided for @sessionStashGoldSplit.
+  /// No description provided for @sessionStashMoneySplit.
   ///
   /// In en, this message translates to:
-  /// **'Gold split.'**
-  String get sessionStashGoldSplit;
+  /// **'{Currency} split.'**
+  String sessionStashMoneySplit(String currency, String Currency);
 
   /// No description provided for @sessionStashPlayersCanTake.
   ///
@@ -5448,8 +5454,8 @@ abstract class CoreLocalizations {
   /// No description provided for @sessionStashDmOnly.
   ///
   /// In en, this message translates to:
-  /// **'Only the DM splits the loot.'**
-  String get sessionStashDmOnly;
+  /// **'Only the {gm} splits the loot.'**
+  String sessionStashDmOnly(String gm);
 
   /// No description provided for @sessionStashTakeTitle.
   ///
@@ -5541,11 +5547,11 @@ abstract class CoreLocalizations {
   /// **'Party loot'**
   String get sessionStashTitle;
 
-  /// No description provided for @sessionStashGoldAdd.
+  /// No description provided for @sessionStashMoneyAdd.
   ///
   /// In en, this message translates to:
-  /// **'Add gold'**
-  String get sessionStashGoldAdd;
+  /// **'Add {currency}'**
+  String sessionStashMoneyAdd(String currency, String Currency);
 
   /// No description provided for @sessionStashPlayersTake.
   ///
@@ -5571,11 +5577,11 @@ abstract class CoreLocalizations {
   /// **'Edit'**
   String get sessionStashEdit;
 
-  /// No description provided for @sessionStashGoldTitle.
+  /// No description provided for @sessionStashMoneyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Party gold'**
-  String get sessionStashGoldTitle;
+  /// **'Party {currency}'**
+  String sessionStashMoneyTitle(String currency, String Currency);
 
   /// No description provided for @sessionStashGoldInvalid.
   ///
@@ -5754,14 +5760,14 @@ abstract class CoreLocalizations {
   /// No description provided for @sessionPlayerCreateHint.
   ///
   /// In en, this message translates to:
-  /// **'Create one and send it to the DM to activate it.'**
-  String get sessionPlayerCreateHint;
+  /// **'Create one and send it to the {gm} to activate it.'**
+  String sessionPlayerCreateHint(String gm);
 
   /// No description provided for @sessionPlayerDraftsHint.
   ///
   /// In en, this message translates to:
-  /// **'Your drafts will appear here when the DM activates them.'**
-  String get sessionPlayerDraftsHint;
+  /// **'Your drafts will appear here when the {gm} activates them.'**
+  String sessionPlayerDraftsHint(String gm);
 
   /// No description provided for @sessionPlayerCreate.
   ///
@@ -5820,8 +5826,8 @@ abstract class CoreLocalizations {
   /// No description provided for @campaignRoleDm.
   ///
   /// In en, this message translates to:
-  /// **'DM'**
-  String get campaignRoleDm;
+  /// **'{gm}'**
+  String campaignRoleDm(String gm);
 
   /// No description provided for @campaignRolePlayer.
   ///
@@ -6366,8 +6372,8 @@ abstract class CoreLocalizations {
   /// No description provided for @campaignsEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'Create one to run it or import one you already have. If your DM invites you, you will see it here.'**
-  String get campaignsEmptyMessage;
+  /// **'Create one to run it or import one you already have. If your {gm} invites you, you will see it here.'**
+  String campaignsEmptyMessage(String gm);
 
   /// No description provided for @campaignsImport.
   ///
@@ -6738,32 +6744,32 @@ abstract class CoreLocalizations {
   /// No description provided for @campaignShellDmMessage.
   ///
   /// In en, this message translates to:
-  /// **'Message from the DM'**
-  String get campaignShellDmMessage;
+  /// **'Message from the {gm}'**
+  String campaignShellDmMessage(String gm);
 
   /// No description provided for @campaignShellActivateAccepted.
   ///
   /// In en, this message translates to:
-  /// **'The DM accepted your character {character}{suffix}'**
-  String campaignShellActivateAccepted(String character, String suffix);
+  /// **'The {gm} accepted your character {character}{suffix}'**
+  String campaignShellActivateAccepted(String character, String suffix, String gm);
 
   /// No description provided for @campaignShellActivateRejected.
   ///
   /// In en, this message translates to:
-  /// **'The DM rejected your character {character}{suffix}'**
-  String campaignShellActivateRejected(String character, String suffix);
+  /// **'The {gm} rejected your character {character}{suffix}'**
+  String campaignShellActivateRejected(String character, String suffix, String gm);
 
   /// No description provided for @campaignShellRequestAccepted.
   ///
   /// In en, this message translates to:
-  /// **'The DM accepted your request ({type}) for {character}{suffix}'**
-  String campaignShellRequestAccepted(String type, String character, String suffix);
+  /// **'The {gm} accepted your request ({type}) for {character}{suffix}'**
+  String campaignShellRequestAccepted(String type, String character, String suffix, String gm);
 
   /// No description provided for @campaignShellRequestRejected.
   ///
   /// In en, this message translates to:
-  /// **'The DM rejected your request ({type}) for {character}{suffix}'**
-  String campaignShellRequestRejected(String type, String character, String suffix);
+  /// **'The {gm} rejected your request ({type}) for {character}{suffix}'**
+  String campaignShellRequestRejected(String type, String character, String suffix, String gm);
 
   /// No description provided for @campaignShellMenuChangeRequests.
   ///
@@ -6816,8 +6822,8 @@ abstract class CoreLocalizations {
   /// No description provided for @campaignShellRoleDm.
   ///
   /// In en, this message translates to:
-  /// **'DM table'**
-  String get campaignShellRoleDm;
+  /// **'{gm} table'**
+  String campaignShellRoleDm(String gm);
 
   /// No description provided for @campaignShellRolePlayer.
   ///
@@ -6840,8 +6846,8 @@ abstract class CoreLocalizations {
   /// No description provided for @campaignShellNavDm.
   ///
   /// In en, this message translates to:
-  /// **'DM table'**
-  String get campaignShellNavDm;
+  /// **'{gm} table'**
+  String campaignShellNavDm(String gm);
 
   /// No description provided for @campaignShellNavPlayer.
   ///
@@ -7230,8 +7236,8 @@ abstract class CoreLocalizations {
   /// No description provided for @characterPageSubmitted.
   ///
   /// In en, this message translates to:
-  /// **'Sent to the DM for approval'**
-  String get characterPageSubmitted;
+  /// **'Sent to the {gm} for approval'**
+  String characterPageSubmitted(String gm);
 
   /// No description provided for @characterPageActivated.
   ///
@@ -7290,8 +7296,8 @@ abstract class CoreLocalizations {
   /// No description provided for @characterHeaderSubmit.
   ///
   /// In en, this message translates to:
-  /// **'Send to DM'**
-  String get characterHeaderSubmit;
+  /// **'Send to {gm}'**
+  String characterHeaderSubmit(String gm);
 
   /// No description provided for @characterHeaderActivate.
   ///
@@ -7398,8 +7404,8 @@ abstract class CoreLocalizations {
   /// No description provided for @desktopLocationDmTable.
   ///
   /// In en, this message translates to:
-  /// **'DM table'**
-  String get desktopLocationDmTable;
+  /// **'{gm} table'**
+  String desktopLocationDmTable(String gm);
 
   /// No description provided for @desktopLocationMySession.
   ///
@@ -7524,8 +7530,8 @@ abstract class CoreLocalizations {
   /// No description provided for @desktopSidebarDmTable.
   ///
   /// In en, this message translates to:
-  /// **'DM table'**
-  String get desktopSidebarDmTable;
+  /// **'{gm} table'**
+  String desktopSidebarDmTable(String gm);
 
   /// No description provided for @desktopSidebarMySession.
   ///
@@ -7962,8 +7968,8 @@ abstract class CoreLocalizations {
   /// No description provided for @itemsSentToDm.
   ///
   /// In en, this message translates to:
-  /// **'Sent to the DM for approval'**
-  String get itemsSentToDm;
+  /// **'Sent to the {gm} for approval'**
+  String itemsSentToDm(String gm);
 
   /// No description provided for @itemsPriceInvalid.
   ///
@@ -8055,17 +8061,17 @@ abstract class CoreLocalizations {
   /// **'Returned to the loot'**
   String get transactionTypeStashReturn;
 
-  /// No description provided for @transactionTypeStashGoldAdd.
+  /// No description provided for @transactionTypeStashMoneyAdd.
   ///
   /// In en, this message translates to:
-  /// **'Party gold'**
-  String get transactionTypeStashGoldAdd;
+  /// **'Party {currency}'**
+  String transactionTypeStashMoneyAdd(String currency, String Currency);
 
-  /// No description provided for @transactionTypeStashGoldSplit.
+  /// No description provided for @transactionTypeStashMoneySplit.
   ///
   /// In en, this message translates to:
-  /// **'Gold split'**
-  String get transactionTypeStashGoldSplit;
+  /// **'{Currency} split'**
+  String transactionTypeStashMoneySplit(String currency, String Currency);
 
   /// No description provided for @transactionsTitle.
   ///
@@ -8430,8 +8436,8 @@ abstract class CoreLocalizations {
   /// No description provided for @inventoryEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'What you buy in the campaign shops or the DM gives you appears here. You can also add an item yourself.'**
-  String get inventoryEmptyMessage;
+  /// **'What you buy in the campaign shops or the {gm} gives you appears here. You can also add an item yourself.'**
+  String inventoryEmptyMessage(String gm);
 
   /// No description provided for @inventoryGroupEquipped.
   ///
@@ -8910,8 +8916,8 @@ abstract class CoreLocalizations {
   /// No description provided for @shopEmptyPlayer.
   ///
   /// In en, this message translates to:
-  /// **'When the DM puts items up for sale, you will see them here.'**
-  String get shopEmptyPlayer;
+  /// **'When the {gm} puts items up for sale, you will see them here.'**
+  String shopEmptyPlayer(String gm);
 
   /// No description provided for @shopMoneyYouHave.
   ///

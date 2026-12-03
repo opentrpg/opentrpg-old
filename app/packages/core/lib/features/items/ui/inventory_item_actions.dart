@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/systems/system_registry.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../session/data/session_controllers.dart';
 import '../data/items_controllers.dart';
@@ -106,6 +107,7 @@ Future<void> handleInventoryItemAction(
         context,
         () => controller().remove(item.id, quantity: quantity == item.quantity ? null : quantity),
         applied: l.inventoryRemoved,
+        gm: ref.readGm(context, character.campaignId),
       );
   }
 }

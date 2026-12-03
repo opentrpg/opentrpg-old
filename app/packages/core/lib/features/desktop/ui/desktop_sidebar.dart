@@ -5,6 +5,7 @@ import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/reserved_gold.dart';
@@ -37,7 +38,7 @@ class DesktopSidebar extends ConsumerWidget {
     final tokens = context.tokens;
     final l10n = context.l10n;
     final folded = state.collapsed;
-    final here = describeLocation(state.current.location, l10n);
+    final here = describeLocation(state.current.location, (id) => ref.watchGm(context, id), l10n);
     final campaignId = state.campaignId;
     final campaign = campaignId == null
         ? null
@@ -117,6 +118,7 @@ class DesktopSidebar extends ConsumerWidget {
                       campaignId,
                       role,
                       item,
+                      gm: ref.watchGm(context, campaignId),
                       usesMoney: ref.watch(campaignSystemUiProvider(campaignId)).usesMoney,
                     ),
                   ],

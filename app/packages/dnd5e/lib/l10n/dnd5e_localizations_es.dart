@@ -7075,4 +7075,28 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get levelUpCelebrationTitle => '¡Subes de nivel!';
+
+  @override
+  String get appearanceClassColors => 'Colores de clase';
+
+  @override
+  String get appearanceClassColorsHint =>
+      'Las tarjetas y paneles se tiñen con el color de la clase.';
+
+  @override
+  String appearanceClassColorsHintPalette(String palette) {
+    return 'Las tarjetas y paneles se tiñen con el color de la clase. Con $palette se recomienda desactivarlo.';
+  }
+
+  @override
+  String get gameMasterName => 'Dungeon Master';
+
+  @override
+  String get gameMasterShort => 'DM';
+
+  @override
+  String get currencyNoun => 'oro';
+
+  @override
+  String get currencyCapitalized => 'Oro';
 }

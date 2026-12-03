@@ -11379,6 +11379,48 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Level up!'**
   String get levelUpCelebrationTitle;
+
+  /// No description provided for @appearanceClassColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Class colors'**
+  String get appearanceClassColors;
+
+  /// No description provided for @appearanceClassColorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards and panels are tinted with the class color.'**
+  String get appearanceClassColorsHint;
+
+  /// No description provided for @appearanceClassColorsHintPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards and panels are tinted with the class color. With {palette} it is recommended to turn it off.'**
+  String appearanceClassColorsHintPalette(String palette);
+
+  /// No description provided for @gameMasterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Dungeon Master'**
+  String get gameMasterName;
+
+  /// No description provided for @gameMasterShort.
+  ///
+  /// In en, this message translates to:
+  /// **'DM'**
+  String get gameMasterShort;
+
+  /// No description provided for @currencyNoun.
+  ///
+  /// In en, this message translates to:
+  /// **'gold'**
+  String get currencyNoun;
+
+  /// No description provided for @currencyCapitalized.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get currencyCapitalized;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

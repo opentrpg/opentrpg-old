@@ -42,7 +42,7 @@ class TransactionTile extends StatelessWidget {
       _ => null,
     };
     final subtitle = [
-      if (!isTrade) transactionTypeLabel(l, t.type),
+      if (!isTrade) transactionTypeLabel(l, t.type, system.currencyTerm(context)),
       t.characterName,
       t.shopName,
       if (!isTrade && t.actorDisplayName.isNotEmpty) l.transactionBy(t.actorDisplayName),

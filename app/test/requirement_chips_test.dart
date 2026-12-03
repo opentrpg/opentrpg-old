@@ -46,13 +46,13 @@ void main() {
   });
 
   test('los cuatro estados se distinguen por el texto, no solo por el color', () {
-    expect(requirementSamples.map(requirementText), [
+    expect(requirementSamples.map((r) => requirementText(r, 'DM')), [
       'Nivel 3',
       'Missing: Nivel 5 (tienes 3)',
       'Haber cruzado el mar de ejemplo · The DM decides',
       'Fuerza 13 · No data',
     ]);
-    expect(requirementSemantics(requirementSamples[0]), 'Met: Nivel 3');
+    expect(requirementSemantics(requirementSamples[0], 'DM'), 'Met: Nivel 3');
   });
 
   for (final scale in [1.0, 1.3]) {
@@ -62,7 +62,7 @@ void main() {
       ) async {
         await pumpRequirement(
           tester,
-          const RequirementChips(requirementSamples),
+          const RequirementChips(requirementSamples, gm: 'DM'),
           scale: scale,
           theme: dark ? AppTheme.dark() : AppTheme.light(),
         );

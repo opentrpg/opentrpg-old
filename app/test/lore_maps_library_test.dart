@@ -26,7 +26,7 @@ void main() {
       expect(find.text('Valle del Norte'), findsOneWidget);
       expect(find.text('Reina Mara'), findsOneWidget);
       expect(find.text('Secreto del Culto'), findsNothing);
-      expect(find.text('DM only'), findsNothing);
+      expect(find.text('GM only'), findsNothing);
       expect(find.byKey(const Key('lore-new')), findsNothing);
       expect(find.byKey(const Key('lore-group-Region')), findsOneWidget);
       expect(find.text('Regions'), findsOneWidget);
@@ -58,7 +58,7 @@ void main() {
       expect(find.text('Secreto del Culto'), findsOneWidget);
       expect(find.byKey(const Key('lore-dm-badge-l2')), findsOneWidget);
       expect(find.byKey(const Key('lore-dm-badge-l1')), findsNothing);
-      expect(find.text('DM only'), findsOneWidget);
+      expect(find.text('GM only'), findsOneWidget);
       expect(find.byKey(const Key('lore-new')), findsOneWidget);
     });
 
@@ -83,7 +83,7 @@ void main() {
     testWidgets('with no entries the player sees a notice', (tester) async {
       await pumpLoreMapsLibraryApp(tester, location: '/campaigns/c1');
       await openGeneralSection(tester, 'lore');
-      expect(find.text('The DM has not published any lore yet'), findsOneWidget);
+      expect(find.text('The GM has not published any lore yet'), findsOneWidget);
     });
 
     test('groupLore groups by category in order and respects sortOrder', () {

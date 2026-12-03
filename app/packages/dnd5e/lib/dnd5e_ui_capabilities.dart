@@ -90,4 +90,19 @@ mixin Dnd5eCapabilitiesUi on GameSystemUi {
 
   @override
   List<String> get contentTypeOrder => dnd5eContentTypeOrder;
+
+  @override
+  GameMasterTerm gameMasterTerm(BuildContext context) =>
+      GameMasterTerm(name: context.l5e.gameMasterName, short: context.l5e.gameMasterShort);
+
+  @override
+  CurrencyTerm currencyTerm(BuildContext context) =>
+      CurrencyTerm(noun: context.l5e.currencyNoun, capitalized: context.l5e.currencyCapitalized);
+
+  @override
+  AccentColorTexts accentColorTexts(BuildContext context) => AccentColorTexts(
+    title: context.l5e.appearanceClassColors,
+    hint: context.l5e.appearanceClassColorsHint,
+    hintWithPalette: context.l5e.appearanceClassColorsHintPalette,
+  );
 }

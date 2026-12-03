@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/characters/models.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/systems/system_registry.dart';
+import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/theme/icons.dart';
@@ -26,6 +27,7 @@ class PlayerNoCharacter extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = context.l10n;
     final theme = Theme.of(context);
+    final gm = ref.watchGm(context, campaign.id);
     return ListView(
       key: const Key('player-no-character'),
       padding: const EdgeInsets.all(24),
@@ -39,7 +41,9 @@ class PlayerNoCharacter extends ConsumerWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          drafts.isEmpty ? strings.sessionPlayerCreateHint : strings.sessionPlayerDraftsHint,
+          drafts.isEmpty
+              ? strings.sessionPlayerCreateHint(gm)
+              : strings.sessionPlayerDraftsHint(gm),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 16),

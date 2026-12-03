@@ -180,7 +180,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get contentVisibilityPlayers => 'Players';
 
   @override
-  String get contentVisibilityDmOnly => 'DM only';
+  String contentVisibilityDmOnly(String gm) {
+    return '$gm only';
+  }
 
   @override
   String get compendiumSearchHint => 'Search the compendium';
@@ -763,8 +765,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
       'Choose which packs the campaign uses. Character creation and advancement, shops and the campaign compendium only offer their content.';
 
   @override
-  String get contentPacksIntro =>
-      'Packs the campaign uses. Only the owner or a DM can change them.';
+  String contentPacksIntro(String gm) {
+    return 'Packs the campaign uses. Only the owner or a $gm can change them.';
+  }
 
   @override
   String get contentPacksRetry => 'Retry';
@@ -836,7 +839,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get contentPacksErrorInvalid => 'The pack selection is not valid.';
 
   @override
-  String get contentPacksErrorForbidden => 'Only the owner or a DM can change the campaign packs.';
+  String contentPacksErrorForbidden(String gm) {
+    return 'Only the owner or a $gm can change the campaign packs.';
+  }
 
   @override
   String get contentPacksErrorNotFound => 'The campaign does not exist or you have no access.';
@@ -854,6 +859,18 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get unsupportedSystemMoneyUnit => 'units';
+
+  @override
+  String get systemTermGameMaster => 'Game Master';
+
+  @override
+  String get systemTermGameMasterShort => 'GM';
+
+  @override
+  String get systemTermCurrency => 'money';
+
+  @override
+  String get systemTermCurrencyCapitalized => 'Money';
 
   @override
   String contentPackCountItems(int count) {
@@ -1040,7 +1057,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get mapsTabEmptyDm => 'There are no maps in this campaign yet';
 
   @override
-  String get mapsTabEmptyPlayer => 'The DM has not published any maps yet';
+  String mapsTabEmptyPlayer(String gm) {
+    return 'The $gm has not published any maps yet';
+  }
 
   @override
   String get mapsTabMenuEdit => 'Edit';
@@ -1177,7 +1196,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get mapsViewerFog => 'Fog';
 
   @override
-  String get mapsViewerViewAsDm => 'View as DM';
+  String mapsViewerViewAsDm(String gm) {
+    return 'View as $gm';
+  }
 
   @override
   String get mapsViewerViewAsPlayers => 'View as players';
@@ -1245,7 +1266,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get mapsParentHide => 'Hide from players';
 
   @override
-  String get mapsParentNowDmOnly => 'Now it is DM only';
+  String mapsParentNowDmOnly(String gm) {
+    return 'Now it is $gm only';
+  }
 
   @override
   String get mapsParentNowPlayers => 'Now players see it';
@@ -1280,8 +1303,8 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
-  String mapsVisibilityHidden(String name) {
-    return '«$name» is now DM only.';
+  String mapsVisibilityHidden(String name, String gm) {
+    return '«$name» is now $gm only.';
   }
 
   @override
@@ -1432,7 +1455,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get loreTabEmptyDm => 'There are no lore entries in this campaign yet';
 
   @override
-  String get loreTabEmptyPlayer => 'The DM has not published any lore yet';
+  String loreTabEmptyPlayer(String gm) {
+    return 'The $gm has not published any lore yet';
+  }
 
   @override
   String get loreTabNoMatch => 'No entry matches the search';
@@ -1492,7 +1517,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get loreEditorEditTitle => 'Edit entry';
 
   @override
-  String get loreEditorDmOnly => 'Only the DM can edit the lore.';
+  String loreEditorDmOnly(String gm) {
+    return 'Only the $gm can edit the lore.';
+  }
 
   @override
   String get loreEditorCreated => 'Entry created.';
@@ -2024,17 +2051,6 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get appearanceSectionSurfaces => 'Surfaces';
 
   @override
-  String get appearanceClassColors => 'Class colors';
-
-  @override
-  String get appearanceClassColorsHint => 'Cards and panels are tinted with the class color.';
-
-  @override
-  String appearanceClassColorsHintPalette(String palette) {
-    return 'Cards and panels are tinted with the class color. With $palette it is recommended to turn it off.';
-  }
-
-  @override
   String get appearanceTextures => 'Textures';
 
   @override
@@ -2179,8 +2195,8 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get libraryStatusAvailable => 'Available offline';
 
   @override
-  String libraryDmNote(String note) {
-    return 'DM note: $note';
+  String libraryDmNote(String note, String gm) {
+    return '$gm note: $note';
   }
 
   @override
@@ -2365,7 +2381,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get contentErrorRetry => 'Retry';
 
   @override
-  String get dmOnlyBadge => 'DM only';
+  String dmOnlyBadge(String gm) {
+    return '$gm only';
+  }
 
   @override
   String get floatingPanelHelp => 'Help';
@@ -2440,8 +2458,8 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
-  String requirementJudged(String label) {
-    return '$label · The DM decides';
+  String requirementJudged(String label, String gm) {
+    return '$label · The $gm decides';
   }
 
   @override
@@ -2455,8 +2473,8 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
-  String requirementJudgedSemantics(String label) {
-    return 'The DM decides: $label';
+  String requirementJudgedSemantics(String label, String gm) {
+    return 'The $gm decides: $label';
   }
 
   @override
@@ -2776,7 +2794,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get sessionsEditTitle => 'Edit session';
 
   @override
-  String get sessionsFormDmOnly => 'Only the DM can schedule sessions.';
+  String sessionsFormDmOnly(String gm) {
+    return 'Only the $gm can schedule sessions.';
+  }
 
   @override
   String get sessionsPickDateHelp => 'Session date';
@@ -2839,7 +2859,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get sessionsSummaryTitle => 'Session summary';
 
   @override
-  String get sessionsSummaryDmOnly => 'Only the DM can edit the summary.';
+  String sessionsSummaryDmOnly(String gm) {
+    return 'Only the $gm can edit the summary.';
+  }
 
   @override
   String get sessionsSummaryRemoved => 'Summary removed.';
@@ -2984,7 +3006,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
-  String get sessionInboxTitle => 'Messages from the DM';
+  String sessionInboxTitle(String gm) {
+    return 'Messages from the $gm';
+  }
 
   @override
   String sessionInboxRetry(String error) {
@@ -2992,7 +3016,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
-  String get sessionInboxEmpty => 'The DM has not sent you any messages yet.';
+  String sessionInboxEmpty(String gm) {
+    return 'The $gm has not sent you any messages yet.';
+  }
 
   @override
   String sessionInboxItem(String name, String from) {
@@ -3000,25 +3026,35 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
-  String get sessionStashGoldAdded => 'Gold added to the loot.';
+  String sessionStashMoneyAdded(String currency, String Currency) {
+    return '$Currency added to the loot.';
+  }
 
   @override
-  String get sessionStashGoldWithdrawn => 'Gold withdrawn from the loot.';
+  String sessionStashMoneyWithdrawn(String currency, String Currency) {
+    return '$Currency withdrawn from the loot.';
+  }
 
   @override
-  String get sessionStashSplitTitle => 'Split gold';
+  String sessionStashSplitTitle(String currency, String Currency) {
+    return 'Split $currency';
+  }
 
   @override
   String get sessionStashSplit => 'Split';
 
   @override
-  String get sessionStashGoldSplit => 'Gold split.';
+  String sessionStashMoneySplit(String currency, String Currency) {
+    return '$Currency split.';
+  }
 
   @override
   String get sessionStashPlayersCanTake => 'Players can now take items from the loot.';
 
   @override
-  String get sessionStashDmOnly => 'Only the DM splits the loot.';
+  String sessionStashDmOnly(String gm) {
+    return 'Only the $gm splits the loot.';
+  }
 
   @override
   String get sessionStashTakeTitle => 'Take from the loot';
@@ -3074,7 +3110,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get sessionStashTitle => 'Party loot';
 
   @override
-  String get sessionStashGoldAdd => 'Add gold';
+  String sessionStashMoneyAdd(String currency, String Currency) {
+    return 'Add $currency';
+  }
 
   @override
   String get sessionStashPlayersTake => 'Players can take items';
@@ -3091,7 +3129,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get sessionStashEdit => 'Edit';
 
   @override
-  String get sessionStashGoldTitle => 'Party gold';
+  String sessionStashMoneyTitle(String currency, String Currency) {
+    return 'Party $currency';
+  }
 
   @override
   String sessionStashGoldInvalid(String unit) {
@@ -3197,10 +3237,14 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get sessionPlayerNoCharacter => 'You have no character in this campaign';
 
   @override
-  String get sessionPlayerCreateHint => 'Create one and send it to the DM to activate it.';
+  String sessionPlayerCreateHint(String gm) {
+    return 'Create one and send it to the $gm to activate it.';
+  }
 
   @override
-  String get sessionPlayerDraftsHint => 'Your drafts will appear here when the DM activates them.';
+  String sessionPlayerDraftsHint(String gm) {
+    return 'Your drafts will appear here when the $gm activates them.';
+  }
 
   @override
   String get sessionPlayerCreate => 'Create character';
@@ -3232,7 +3276,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get campaignRoleOwner => 'Owner';
 
   @override
-  String get campaignRoleDm => 'DM';
+  String campaignRoleDm(String gm) {
+    return '$gm';
+  }
 
   @override
   String get campaignRolePlayer => 'Player';
@@ -3556,8 +3602,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get campaignsEmptyTitle => 'You have no campaigns yet';
 
   @override
-  String get campaignsEmptyMessage =>
-      'Create one to run it or import one you already have. If your DM invites you, you will see it here.';
+  String campaignsEmptyMessage(String gm) {
+    return 'Create one to run it or import one you already have. If your $gm invites you, you will see it here.';
+  }
 
   @override
   String get campaignsImport => 'Import campaign';
@@ -3790,26 +3837,28 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get campaignShellView => 'View';
 
   @override
-  String get campaignShellDmMessage => 'Message from the DM';
-
-  @override
-  String campaignShellActivateAccepted(String character, String suffix) {
-    return 'The DM accepted your character $character$suffix';
+  String campaignShellDmMessage(String gm) {
+    return 'Message from the $gm';
   }
 
   @override
-  String campaignShellActivateRejected(String character, String suffix) {
-    return 'The DM rejected your character $character$suffix';
+  String campaignShellActivateAccepted(String character, String suffix, String gm) {
+    return 'The $gm accepted your character $character$suffix';
   }
 
   @override
-  String campaignShellRequestAccepted(String type, String character, String suffix) {
-    return 'The DM accepted your request ($type) for $character$suffix';
+  String campaignShellActivateRejected(String character, String suffix, String gm) {
+    return 'The $gm rejected your character $character$suffix';
   }
 
   @override
-  String campaignShellRequestRejected(String type, String character, String suffix) {
-    return 'The DM rejected your request ($type) for $character$suffix';
+  String campaignShellRequestAccepted(String type, String character, String suffix, String gm) {
+    return 'The $gm accepted your request ($type) for $character$suffix';
+  }
+
+  @override
+  String campaignShellRequestRejected(String type, String character, String suffix, String gm) {
+    return 'The $gm rejected your request ($type) for $character$suffix';
   }
 
   @override
@@ -3837,7 +3886,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get campaignShellRetry => 'Retry';
 
   @override
-  String get campaignShellRoleDm => 'DM table';
+  String campaignShellRoleDm(String gm) {
+    return '$gm table';
+  }
 
   @override
   String get campaignShellRolePlayer => 'Player';
@@ -3849,7 +3900,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get campaignShellToApprove => 'To approve';
 
   @override
-  String get campaignShellNavDm => 'DM table';
+  String campaignShellNavDm(String gm) {
+    return '$gm table';
+  }
 
   @override
   String get campaignShellNavPlayer => 'My session';
@@ -4057,7 +4110,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
-  String get characterPageSubmitted => 'Sent to the DM for approval';
+  String characterPageSubmitted(String gm) {
+    return 'Sent to the $gm for approval';
+  }
 
   @override
   String get characterPageActivated => 'Character activated.';
@@ -4095,7 +4150,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get characterHeaderEdit => 'Edit sheet';
 
   @override
-  String get characterHeaderSubmit => 'Send to DM';
+  String characterHeaderSubmit(String gm) {
+    return 'Send to $gm';
+  }
 
   @override
   String get characterHeaderActivate => 'Activate';
@@ -4149,7 +4206,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get desktopLocationTable => 'Table';
 
   @override
-  String get desktopLocationDmTable => 'DM table';
+  String desktopLocationDmTable(String gm) {
+    return '$gm table';
+  }
 
   @override
   String get desktopLocationMySession => 'My session';
@@ -4212,7 +4271,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get desktopSidebarCampaigns => 'Campaigns';
 
   @override
-  String get desktopSidebarDmTable => 'DM table';
+  String desktopSidebarDmTable(String gm) {
+    return '$gm table';
+  }
 
   @override
   String get desktopSidebarMySession => 'My session';
@@ -4459,7 +4520,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get itemsUpdated => 'Item updated.';
 
   @override
-  String get itemsSentToDm => 'Sent to the DM for approval';
+  String itemsSentToDm(String gm) {
+    return 'Sent to the $gm for approval';
+  }
 
   @override
   String get itemsPriceInvalid => 'Invalid price';
@@ -4509,10 +4572,14 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get transactionTypeStashReturn => 'Returned to the loot';
 
   @override
-  String get transactionTypeStashGoldAdd => 'Party gold';
+  String transactionTypeStashMoneyAdd(String currency, String Currency) {
+    return 'Party $currency';
+  }
 
   @override
-  String get transactionTypeStashGoldSplit => 'Gold split';
+  String transactionTypeStashMoneySplit(String currency, String Currency) {
+    return '$Currency split';
+  }
 
   @override
   String get transactionsTitle => 'Transactions';
@@ -4721,8 +4788,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get inventoryEmptyTitle => 'The backpack is empty';
 
   @override
-  String get inventoryEmptyMessage =>
-      'What you buy in the campaign shops or the DM gives you appears here. You can also add an item yourself.';
+  String inventoryEmptyMessage(String gm) {
+    return 'What you buy in the campaign shops or the $gm gives you appears here. You can also add an item yourself.';
+  }
 
   @override
   String get inventoryGroupEquipped => 'Equipped';
@@ -4998,7 +5066,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get shopEmptyDm => 'Add items from the catalog or create one with \"Add item\".';
 
   @override
-  String get shopEmptyPlayer => 'When the DM puts items up for sale, you will see them here.';
+  String shopEmptyPlayer(String gm) {
+    return 'When the $gm puts items up for sale, you will see them here.';
+  }
 
   @override
   String get shopMoneyYouHave => 'You have';

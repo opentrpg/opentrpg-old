@@ -53,9 +53,12 @@ class MapTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   if (isDm && map.visibility.isDmOnly)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 4),
-                      child: Align(alignment: Alignment.centerLeft, child: DmOnlyBadge()),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: DmOnlyBadge(campaignId: map.campaignId),
+                      ),
                     ),
                 ],
               ),

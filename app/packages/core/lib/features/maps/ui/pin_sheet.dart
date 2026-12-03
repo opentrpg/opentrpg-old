@@ -11,6 +11,7 @@ import '../data/models.dart';
 class PinSheet extends StatelessWidget {
   const PinSheet({
     super.key,
+    required this.campaignId,
     required this.pin,
     required this.isDm,
     required this.lore,
@@ -21,6 +22,7 @@ class PinSheet extends StatelessWidget {
     required this.onDelete,
   });
 
+  final String campaignId;
   final MapPin pin;
   final bool isDm;
   final List<LoreSummary> lore;
@@ -48,7 +50,7 @@ class PinSheet extends StatelessWidget {
                 Icon(pin.icon.icon, color: parsePinColor(pin.color)),
                 const SizedBox(width: 8),
                 Expanded(child: Text(pin.title, style: theme.textTheme.titleLarge)),
-                if (isDm && pin.visibility.isDmOnly) const DmOnlyBadge(),
+                if (isDm && pin.visibility.isDmOnly) DmOnlyBadge(campaignId: campaignId),
               ],
             ),
             const SizedBox(height: 8),

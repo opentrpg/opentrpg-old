@@ -8,9 +8,16 @@ import 'member_error.dart';
 typedef TransferData = ({Member to, CampaignRole previousOwnerRole});
 
 class TransferOwnershipDialog extends StatefulWidget {
-  const TransferOwnershipDialog({super.key, required this.candidates, required this.onSubmit});
+  const TransferOwnershipDialog({
+    super.key,
+    required this.candidates,
+    required this.onSubmit,
+    required this.gm,
+  });
 
   final List<Member> candidates;
+
+  final String gm;
 
   final Future<void> Function(TransferData data) onSubmit;
 
@@ -84,7 +91,7 @@ class _TransferOwnershipDialogState extends State<TransferOwnershipDialog> {
                   DropdownMenuItem(
                     value: m,
                     child: Text(
-                      '${m.displayName} (${m.role.labelIn(l10n)})',
+                      '${m.displayName} (${m.role.labelIn(l10n, widget.gm)})',
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -101,10 +108,13 @@ class _TransferOwnershipDialogState extends State<TransferOwnershipDialog> {
               key: const Key('transfer-role'),
               showSelectedIcon: false,
               segments: [
-                ButtonSegment(value: CampaignRole.dm, label: Text(CampaignRole.dm.labelIn(l10n))),
+                ButtonSegment(
+                  value: CampaignRole.dm,
+                  label: Text(CampaignRole.dm.labelIn(l10n, widget.gm)),
+                ),
                 ButtonSegment(
                   value: CampaignRole.player,
-                  label: Text(CampaignRole.player.labelIn(l10n)),
+                  label: Text(CampaignRole.player.labelIn(l10n, widget.gm)),
                 ),
               ],
               selected: {_keptRole},

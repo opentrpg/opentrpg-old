@@ -8,12 +8,14 @@ import 'party_meter.dart';
 import 'rest_option.dart';
 import 'roll_types.dart';
 import 'shop_preset.dart';
+import 'system_terms.dart';
 
 export 'binding_text.dart';
 export 'party_meter.dart';
 export 'rest_option.dart';
 export 'roll_types.dart';
 export 'shop_preset.dart';
+export 'system_terms.dart';
 
 mixin GameSystemCapabilities {
   List<RollOutcome> get rollOutcomes;
@@ -59,4 +61,10 @@ mixin GameSystemCapabilities {
   String contentTypeLabel(String type, int count);
 
   List<String> get contentTypeOrder;
+
+  GameMasterTerm gameMasterTerm(BuildContext context);
+
+  CurrencyTerm currencyTerm(BuildContext context);
+
+  AccentColorTexts? accentColorTexts(BuildContext context);
 }

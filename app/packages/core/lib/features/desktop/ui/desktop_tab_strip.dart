@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/desktop_workspace.dart';
@@ -91,7 +92,7 @@ class DesktopTabItemState extends ConsumerState<DesktopTabItem> {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    final where = describeLocation(widget.tab.location, l10n);
+    final where = describeLocation(widget.tab.location, (id) => ref.watchGm(context, id), l10n);
     final label = desktopLocationLabel(ref, where);
     final active = widget.active;
     final id = widget.tab.id;

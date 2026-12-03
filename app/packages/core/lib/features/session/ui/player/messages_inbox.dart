@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/motion/wax_seal.dart';
+import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/theme/icons.dart';
@@ -79,6 +80,7 @@ class MessagesInbox extends ConsumerWidget {
     final theme = Theme.of(context);
     final tokens = context.tokens;
     final messages = ref.watch(messagesControllerProvider(campaignId));
+    final gm = ref.watchGm(context, campaignId);
     final unread =
         ref.watch(unreadMessagesCountProvider(campaignId)).value ??
         (messages.value?.where((m) => !m.isRead).length ?? 0);
@@ -105,7 +107,9 @@ class MessagesInbox extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              Expanded(child: Text(strings.sessionInboxTitle, style: theme.textTheme.titleMedium)),
+              Expanded(
+                child: Text(strings.sessionInboxTitle(gm), style: theme.textTheme.titleMedium),
+              ),
             ],
           ),
           messages.when(
@@ -121,7 +125,7 @@ class MessagesInbox extends ConsumerWidget {
             data: (list) => list.isEmpty
                 ? Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(strings.sessionInboxEmpty, key: const Key('messages-empty')),
+                    child: Text(strings.sessionInboxEmpty(gm), key: const Key('messages-empty')),
                   )
                 : Column(
                     children: [

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/auth/auth_controller.dart';
 import '../../../../core/auth/auth_state.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/ui/offline_widgets.dart';
 import '../../../../l10n/core_l10n.dart';
@@ -34,7 +35,10 @@ class CampaignSettingsSection extends ConsumerWidget {
         Text(campaign.name, style: theme.textTheme.headlineSmall),
         const SizedBox(height: 4),
         Text(
-          l10n.campaignSettingsMeta(campaign.ownerDisplayName, role.labelIn(l10n)),
+          l10n.campaignSettingsMeta(
+            campaign.ownerDisplayName,
+            role.labelIn(l10n, ref.watchGm(context, campaign.id)),
+          ),
           key: const Key('campaign-meta'),
           style: theme.textTheme.bodyMedium,
         ),

@@ -6,6 +6,7 @@ import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
 import '../../../core/cache/stale_data.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
@@ -166,6 +167,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> with LibraryPageActio
                       download: downloads[document.id] ?? DocumentDownload.idle,
                       recommended: recommendedIds.contains(document.id),
                       note: notes[document.id],
+                      gm: ref.watchGm(context, campaignId),
                       showRecommend: isDm && !state.offline,
                       canDelete: isAdmin && !document.isSystem && !state.offline,
                       onOpen: () => openDocument(document),

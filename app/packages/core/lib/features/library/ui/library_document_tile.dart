@@ -11,6 +11,7 @@ class LibraryDocumentTile extends StatelessWidget {
     required this.download,
     required this.recommended,
     required this.note,
+    required this.gm,
     required this.showRecommend,
     required this.canDelete,
     required this.onOpen,
@@ -26,6 +27,7 @@ class LibraryDocumentTile extends StatelessWidget {
   final DocumentDownload download;
   final bool recommended;
   final String? note;
+  final String gm;
   final bool showRecommend;
   final bool canDelete;
   final VoidCallback onOpen;
@@ -62,7 +64,7 @@ class LibraryDocumentTile extends StatelessWidget {
         children: [
           Text(_details(strings)),
           if (note != null && recommended)
-            Text(strings.libraryDmNote(note!), style: theme.textTheme.bodySmall),
+            Text(strings.libraryDmNote(note!, gm), style: theme.textTheme.bodySmall),
           Text(
             status,
             key: Key('library-status-$id'),

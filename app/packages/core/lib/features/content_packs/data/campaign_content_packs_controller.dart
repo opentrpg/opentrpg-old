@@ -35,7 +35,7 @@ final campaignContentPacksControllerProvider = AsyncNotifierProvider.autoDispose
       retry: (retryCount, error) => null,
     );
 
-String describeContentPacksError(Object error) {
+String describeContentPacksError(Object error, {required String gm}) {
   final l = lookupCoreLocalizations(deviceLocale());
   if (error is DioException && error.response?.statusCode == 400) {
     final detail = problemDetail(error);
@@ -47,6 +47,6 @@ String describeContentPacksError(Object error) {
   }
   return describeApiError(
     error,
-    byStatus: {403: l.contentPacksErrorForbidden, 404: l.contentPacksErrorNotFound},
+    byStatus: {403: l.contentPacksErrorForbidden(gm), 404: l.contentPacksErrorNotFound},
   );
 }

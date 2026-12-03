@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/files/authenticated_image.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/offline_widgets.dart';
@@ -75,7 +76,11 @@ class _LoreTabState extends ConsumerState<LoreTab> {
                     child: Center(
                       child: Text(
                         entries.isEmpty
-                            ? (isDm ? context.l10n.loreTabEmptyDm : context.l10n.loreTabEmptyPlayer)
+                            ? (isDm
+                                  ? context.l10n.loreTabEmptyDm
+                                  : context.l10n.loreTabEmptyPlayer(
+                                      ref.watchGm(context, campaign.id),
+                                    ))
                             : context.l10n.loreTabNoMatch,
                         key: const Key('lore-empty'),
                         textAlign: TextAlign.center,
@@ -143,7 +148,9 @@ class _LoreTile extends StatelessWidget {
             ),
       title: Text(entry.title),
       subtitle: parentTitle == null ? null : Text(context.l10n.loreTabIn(parentTitle!)),
-      trailing: showDmBadge ? DmOnlyBadge(key: Key('lore-dm-badge-${entry.id}')) : null,
+      trailing: showDmBadge
+          ? DmOnlyBadge(key: Key('lore-dm-badge-${entry.id}'), campaignId: entry.campaignId)
+          : null,
       selected: selected,
       onTap: onTap,
     );

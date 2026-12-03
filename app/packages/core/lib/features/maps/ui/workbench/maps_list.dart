@@ -90,7 +90,9 @@ class MapsList extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-                    trailing: row.map.visibility.isDmOnly ? const DmOnlyBadge() : null,
+                    trailing: row.map.visibility.isDmOnly
+                        ? DmOnlyBadge(campaignId: row.map.campaignId)
+                        : null,
                     onTap: () => onOpen(row.map.id),
                     onLongPress: onPickParent == null ? null : () => onPickParent!(row.map.id),
                   ),

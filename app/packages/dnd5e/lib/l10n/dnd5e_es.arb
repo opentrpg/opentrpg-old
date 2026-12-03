@@ -1879,5 +1879,12 @@
   "panelResultConcentrating": "Concentración: {name}.",
   "panelRollTableMissing": "La tabla {name} no está en el catálogo.",
   "appearanceBodyFontSample": "Tira 1d20 + 5 para atacar: 17 contra CA 15.",
-  "levelUpCelebrationTitle": "¡Subes de nivel!"
+  "levelUpCelebrationTitle": "¡Subes de nivel!",
+  "appearanceClassColors": "Colores de clase",
+  "appearanceClassColorsHint": "Las tarjetas y paneles se tiñen con el color de la clase.",
+  "appearanceClassColorsHintPalette": "Las tarjetas y paneles se tiñen con el color de la clase. Con {palette} se recomienda desactivarlo.",
+  "gameMasterName": "Dungeon Master",
+  "gameMasterShort": "DM",
+  "currencyNoun": "oro",
+  "currencyCapitalized": "Oro"
 }

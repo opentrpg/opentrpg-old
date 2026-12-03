@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../data/sessions_controllers.dart';
@@ -21,7 +22,7 @@ class SummaryEditorPage extends ConsumerWidget {
     if (campaign.hasValue && !campaign.value!.myRole.isAtLeastDm) {
       return Scaffold(
         appBar: AppBar(title: Text(title)),
-        body: Center(child: Text(strings.sessionsSummaryDmOnly)),
+        body: Center(child: Text(strings.sessionsSummaryDmOnly(ref.watchGm(context, campaignId)))),
       );
     }
     final session = ref.watch(sessionControllerProvider(sessionId));

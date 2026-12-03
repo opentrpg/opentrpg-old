@@ -10,10 +10,11 @@ Future<bool> runWrite(
   BuildContext context,
   Future<InventoryWriteResult> Function() action, {
   required String applied,
+  required String gm,
   Map<int, String> errors = const {},
 }) async {
   final messenger = ScaffoldMessenger.of(context);
-  final sentToDm = context.l10n.itemsSentToDm;
+  final sentToDm = context.l10n.itemsSentToDm(gm);
   InventoryWriteResult? result;
   final done = await runAction(
     context,

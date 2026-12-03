@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/realtime/realtime_status_icon.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../desktop/data/desktop_workspace.dart';
@@ -35,7 +36,9 @@ PreferredSizeWidget buildCampaignAppBar(
 }) {
   final l10n = context.l10n;
   final name = campaign?.name ?? l10n.campaignShellDefaultName;
-  final subtitle = role == null ? null : campaignRoleTitle(role, l10n);
+  final subtitle = role == null
+      ? null
+      : campaignRoleTitle(role, ref.watchGm(context, campaignId), l10n);
   final theme = Theme.of(context);
   final tokens = context.tokens;
   final nameStyle = theme.textTheme.titleMedium!.copyWith(color: tokens.bone, height: 1.2);

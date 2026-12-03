@@ -19,6 +19,7 @@ class LoreEditorFields extends StatelessWidget {
     required this.parentValue,
     required this.onParent,
     required this.attachments,
+    required this.gm,
   });
 
   final GlobalKey<FormState> formKey;
@@ -32,6 +33,7 @@ class LoreEditorFields extends StatelessWidget {
   final String? parentValue;
   final ValueChanged<String?> onParent;
   final Widget attachments;
+  final String gm;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +71,7 @@ class LoreEditorFields extends StatelessWidget {
             decoration: InputDecoration(labelText: l10n.loreEditorVisibility),
             items: [
               for (final v in ContentVisibility.values)
-                DropdownMenuItem(value: v, child: Text(v.text(l10n))),
+                DropdownMenuItem(value: v, child: Text(v.text(l10n, gm))),
             ],
             onChanged: (value) => onVisibility(value ?? visibility),
           ),

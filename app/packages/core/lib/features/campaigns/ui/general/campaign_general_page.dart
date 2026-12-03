@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_router.dart';
 import '../../../../core/systems/system_registry.dart';
+import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/theme/tokens.dart';
@@ -78,7 +79,10 @@ class _Intro extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.campaignGeneralMeta(campaign.ownerDisplayName, campaign.myRole.labelIn(l10n)),
+            l10n.campaignGeneralMeta(
+              campaign.ownerDisplayName,
+              campaign.myRole.labelIn(l10n, ref.watchGm(context, campaign.id)),
+            ),
             key: const Key('general-meta'),
             style: theme.textTheme.bodyMedium?.copyWith(color: context.tokens.inkMuted),
           ),

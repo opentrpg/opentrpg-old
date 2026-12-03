@@ -72,4 +72,19 @@ mixin UnsupportedSystemCapabilities on GameSystemUi {
 
   @override
   List<String> get contentTypeOrder => const [];
+
+  @override
+  GameMasterTerm gameMasterTerm(BuildContext context) => GameMasterTerm(
+    name: context.l10n.systemTermGameMaster,
+    short: context.l10n.systemTermGameMasterShort,
+  );
+
+  @override
+  CurrencyTerm currencyTerm(BuildContext context) => CurrencyTerm(
+    noun: context.l10n.systemTermCurrency,
+    capitalized: context.l10n.systemTermCurrencyCapitalized,
+  );
+
+  @override
+  AccentColorTexts? accentColorTexts(BuildContext context) => null;
 }

@@ -105,7 +105,7 @@ class CharacterPageBodyState extends ConsumerState<CharacterPageBody>
           () async {
             await _controller(ref).submit();
           },
-          success: l10n.characterPageSubmitted,
+          success: l10n.characterPageSubmitted(system.gameMasterTerm(context).short),
           describe: describeCharacterError,
         ),
         onActivate: () => runAction(

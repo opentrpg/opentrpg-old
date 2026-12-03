@@ -6,6 +6,7 @@ import '../../../core/content/content_visibility.dart';
 import '../../../core/files/image_upload.dart';
 import '../../../core/files/stored_file.dart';
 import '../../../core/network/api_error.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/ui/feedback.dart';
@@ -165,6 +166,7 @@ class _LoreEditorFormState extends ConsumerState<LoreEditorForm> {
               parents: parents,
               parentValue: parentValue,
               onParent: (value) => setState(() => _parentId = value),
+              gm: ref.watchGm(context, widget.campaignId),
               attachments: LoreAttachmentsEditor(
                 existing: _existing,
                 added: _added,

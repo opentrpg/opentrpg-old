@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
@@ -28,6 +29,7 @@ class MembersSection extends ConsumerWidget {
       context: context,
       builder: (_) => AddMemberDialog(
         canAddDm: campaign.myRole.isOwner,
+        gm: ref.readGm(context, campaign.id),
         excludedUserIds: {for (final m in campaign.members) m.userId},
       ),
     );
@@ -35,7 +37,10 @@ class MembersSection extends ConsumerWidget {
     await runAction(
       context,
       () => _controllerOf(ref, campaign.id).invite(data.user.id, data.role),
-      success: l10n.membersInvitationSent(data.user.displayName, data.role.labelIn(l10n)),
+      success: l10n.membersInvitationSent(
+        data.user.displayName,
+        data.role.labelIn(l10n, ref.readGm(context, campaign.id)),
+      ),
       errors: {409: l10n.membersAlreadyMember},
     );
   }
@@ -57,6 +62,7 @@ class MembersSection extends ConsumerWidget {
       context: context,
       builder: (_) => MemberRoleDialog(
         member: member,
+        gm: ref.readGm(context, campaign.id),
         onSubmit: (role) => _controllerOf(ref, campaign.id).changeRole(member.userId, role),
       ),
     );
@@ -77,6 +83,7 @@ class MembersSection extends ConsumerWidget {
     final auth = ref.watch(authControllerProvider);
     final myUserId = auth is AuthSignedIn ? auth.user.id : '';
     final myRole = campaign.myRole;
+    final gm = ref.watchGm(context, campaign.id);
     final invitations = myRole.isAtLeastDm
         ? ref.watch(campaignInvitationsProvider(campaign.id)).value ?? const <CampaignInvitation>[]
         : const <CampaignInvitation>[];
@@ -118,7 +125,7 @@ class MembersSection extends ConsumerWidget {
               ),
               subtitle: Text(
                 l10n.membersInvitedBy(
-                  invitation.role.labelIn(l10n),
+                  invitation.role.labelIn(l10n, gm),
                   invitation.invitedByDisplayName,
                 ),
               ),
@@ -137,6 +144,7 @@ class MembersSection extends ConsumerWidget {
           MemberTile(
             member: member,
             isSelf: member.userId == myUserId,
+            gm: gm,
             canChangeRole: MemberPermissions.canChangeRole(myRole, member),
             canRemove: MemberPermissions.canRemove(myRole, myUserId, member),
             onAction: (action) => switch (action) {

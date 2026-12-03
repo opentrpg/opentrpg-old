@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/systems/system_registry.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../campaigns/domain/campaign_models.dart';
@@ -27,21 +28,25 @@ class StashActions {
     final strings = context.l10n;
     final delta = await showDialog<int>(
       context: context,
-      builder: (_) => GoldDialog(system: ref.read(campaignSystemUiProvider(campaign.id))),
+      builder: (_) => StashMoneyDialog(system: ref.read(campaignSystemUiProvider(campaign.id))),
     );
     if (delta == null || !context.mounted) return;
+    final currency = ref.read(campaignSystemUiProvider(campaign.id)).currencyTerm(context);
     await runTableAction(
       context,
       () => _controller(ref).adjustGold(delta),
-      success: delta > 0 ? strings.sessionStashGoldAdded : strings.sessionStashGoldWithdrawn,
+      success: delta > 0
+          ? strings.sessionStashMoneyAdded(currency.noun, currency.capitalized)
+          : strings.sessionStashMoneyWithdrawn(currency.noun, currency.capitalized),
     );
   }
 
   Future<void> splitGold(BuildContext context, WidgetRef ref) async {
     final strings = context.l10n;
+    final currency = ref.read(campaignSystemUiProvider(campaign.id)).currencyTerm(context);
     final chosen = await pickCharacters(
       context,
-      title: strings.sessionStashSplitTitle,
+      title: strings.sessionStashSplitTitle(currency.noun, currency.capitalized),
       characters: characters,
       confirmLabel: strings.sessionStashSplit,
     );
@@ -50,18 +55,24 @@ class StashActions {
     await runTableAction(
       context,
       () => _controller(ref).splitGold(characterIds: everyone ? null : chosen.toList()),
-      success: strings.sessionStashGoldSplit,
+      success: strings.sessionStashMoneySplit(currency.noun, currency.capitalized),
     );
   }
 
   Future<void> setPlayersCanTake(BuildContext context, WidgetRef ref, bool value) async {
     final strings = context.l10n;
-    await runTableAction(context, () async {
-      await ref
-          .read(campaignDetailControllerProvider(campaign.id).notifier)
-          .updateSettings(playersCanTakeFromStash: value);
-      ref.invalidate(stashControllerProvider(campaign.id));
-    }, success: value ? strings.sessionStashPlayersCanTake : strings.sessionStashDmOnly);
+    await runTableAction(
+      context,
+      () async {
+        await ref
+            .read(campaignDetailControllerProvider(campaign.id).notifier)
+            .updateSettings(playersCanTakeFromStash: value);
+        ref.invalidate(stashControllerProvider(campaign.id));
+      },
+      success: value
+          ? strings.sessionStashPlayersCanTake
+          : strings.sessionStashDmOnly(ref.readGm(context, campaign.id)),
+    );
   }
 
   Future<void> add(BuildContext context) => Navigator.of(

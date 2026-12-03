@@ -1,3 +1,5 @@
+import '../../../core/systems/system_terms_ref.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -112,11 +114,12 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
       final name = request.characterName;
       final type = request.type.label.toLowerCase();
       final suffix = request.comment == null ? '' : ': ${request.comment}';
+      final gm = ref.readGm(context, campaignId);
       final text = switch ((request.type == ChangeRequestType.activate, accepted)) {
-        (true, true) => l10n.campaignShellActivateAccepted(name, suffix),
-        (true, false) => l10n.campaignShellActivateRejected(name, suffix),
-        (false, true) => l10n.campaignShellRequestAccepted(type, name, suffix),
-        (false, false) => l10n.campaignShellRequestRejected(type, name, suffix),
+        (true, true) => l10n.campaignShellActivateAccepted(name, suffix, gm),
+        (true, false) => l10n.campaignShellActivateRejected(name, suffix, gm),
+        (false, true) => l10n.campaignShellRequestAccepted(type, name, suffix, gm),
+        (false, false) => l10n.campaignShellRequestRejected(type, name, suffix, gm),
       };
       showAppMessage(
         context,
@@ -154,7 +157,7 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
     final tokens = context.tokens;
     showAppMessage(
       context,
-      context.l10n.campaignShellDmMessage,
+      context.l10n.campaignShellDmMessage(ref.readGm(context, campaignId)),
       key: const Key(key),
       icon: AppIcon(AppIcons.seal, key: const Key('$key-icon'), size: 20, color: tokens.blood),
       action: SnackBarAction(

@@ -10,9 +10,9 @@ enum ContentVisibility {
 
   final String label;
 
-  String text(CoreLocalizations l10n) => switch (this) {
+  String text(CoreLocalizations l10n, String gm) => switch (this) {
     players => l10n.contentVisibilityPlayers,
-    dmOnly => l10n.contentVisibilityDmOnly,
+    dmOnly => l10n.contentVisibilityDmOnly(gm),
   };
 
   static ContentVisibility fromApi(Object? value) => ContentVisibility.values.firstWhere(

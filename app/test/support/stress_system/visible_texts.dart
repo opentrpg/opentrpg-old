@@ -8,6 +8,8 @@ final forbiddenTexts = <String, RegExp>{
     r'\bd20\b',
     r'\bgp\b',
     'gold',
+    r'\bdm\b',
+    'dungeon master',
     'attune',
     'short rest',
     'long rest',

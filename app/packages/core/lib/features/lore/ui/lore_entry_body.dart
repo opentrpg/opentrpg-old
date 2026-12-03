@@ -58,7 +58,7 @@ class LoreEntryBody extends StatelessWidget {
                     visualDensity: VisualDensity.compact,
                   ),
                   if (isDm && entry.visibility.isDmOnly)
-                    const DmOnlyBadge(key: Key('lore-dm-badge')),
+                    DmOnlyBadge(key: const Key('lore-dm-badge'), campaignId: campaignId),
                 ],
               ),
               const SizedBox(height: 12),
@@ -84,7 +84,9 @@ class LoreEntryBody extends StatelessWidget {
               key: Key('lore-child-${child.id}'),
               leading: const Icon(Icons.subdirectory_arrow_right),
               title: Text(child.title),
-              trailing: isDm && child.visibility.isDmOnly ? const DmOnlyBadge() : null,
+              trailing: isDm && child.visibility.isDmOnly
+                  ? DmOnlyBadge(campaignId: campaignId)
+                  : null,
               onTap: () => context.push(AppRoutes.loreEntry(campaignId, child.id)),
             ),
         ],

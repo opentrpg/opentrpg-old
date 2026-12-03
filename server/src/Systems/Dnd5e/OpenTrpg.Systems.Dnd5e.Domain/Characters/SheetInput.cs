@@ -40,6 +40,8 @@ public sealed record ClassInfo
 
     public IReadOnlyDictionary<int, IReadOnlyList<int>> SpellSlotsByLevel { get; init; } = new Dictionary<int, IReadOnlyList<int>>();
 
+    public IReadOnlyDictionary<int, int> CantripsByLevel { get; init; } = new Dictionary<int, int>();
+
     public int SpellcastingFromLevel { get; init; } = 1;
 
     public SubclassSpellcasting? SubclassSpellcasting { get; init; }
@@ -58,6 +60,7 @@ public sealed record ClassInfo
         || SubclassSpellcasting is not null
         || Casting is { WithoutSlots: true }
         || Casting?.MaxSpellLevelAt(classLevel) > 0
+        || CantripsByLevel.GetValueOrDefault(classLevel) > 0
         || SlotsByLevel(classLevel).Any(s => s > 0);
 
     public ClassInfo WithSubclassSpellcasting(SubclassSpellcasting? spellcasting)
@@ -103,6 +106,10 @@ public sealed record ClassInfo
                 .Where(l => l.ClassIndex == definition.Index)
                 .GroupBy(l => l.Level)
                 .ToDictionary(g => g.Key, g => g.First().SpellSlots),
+            CantripsByLevel = levels
+                .Where(l => l.ClassIndex == definition.Index && l.CantripsKnown > 0)
+                .GroupBy(l => l.Level)
+                .ToDictionary(g => g.Key, g => g.First().CantripsKnown ?? 0),
         };
     }
 }

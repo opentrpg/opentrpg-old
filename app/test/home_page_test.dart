@@ -13,7 +13,7 @@ import 'package:opentrpg_core/features/home/ui/home_page.dart';
 import 'package:opentrpg_core/features/home/ui/profile_page.dart';
 import 'package:opentrpg_core/features/session/data/models.dart' show DirectMessage;
 import 'package:opentrpg_core/features/sessions/data/models.dart' show RsvpCounts;
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
@@ -33,7 +33,7 @@ Widget _app({required UserDto user, bool serverUp = true, Widget home = const Ho
           serverInfoProvider.overrideWith((ref) async => throw Exception('sin red')),
       ],
       child: MaterialApp(
-        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        localizationsDelegates: coreLocalizationsDelegates,
         home: home,
       ),
     );

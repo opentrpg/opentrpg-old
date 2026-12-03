@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 import 'package:opentrpg_core/features/compendium/ui/compendium_page.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
 import 'package:opentrpg_dnd5e/catalog/data/beast_models.dart';
@@ -98,7 +98,7 @@ Future<void> _pump(WidgetTester tester, Widget home, FakeCatalogRepository catal
       ],
       child: MaterialApp.router(
         routerConfig: router,
-        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        localizationsDelegates: coreLocalizationsDelegates,
         builder: reducedMotionBuilder,
       ),
     ),

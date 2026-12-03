@@ -10,7 +10,7 @@ import '../../features/desktop/data/desktop_workspace.dart';
 import '../../features/desktop/ui/desktop_shell.dart';
 import '../../features/dice/three_d/dice_throw.dart';
 import '../../features/settings/data/appearance_controller.dart';
-import '../../l10n/core_localizations.dart';
+import '../../l10n/core_l10n.dart';
 
 class OpenTrpgApp extends ConsumerWidget {
   const OpenTrpgApp({super.key, this.localizationsDelegates = const []});
@@ -37,7 +37,7 @@ class OpenTrpgApp extends ConsumerWidget {
       themeMode: appearance.themeMode,
       supportedLocales: CoreLocalizations.supportedLocales,
       localizationsDelegates: [
-        ...CoreLocalizations.localizationsDelegates,
+        ...coreLocalizationsDelegates,
         ...localizationsDelegates,
       ],
       routerConfig: router,

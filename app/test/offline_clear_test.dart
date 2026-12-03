@@ -11,7 +11,7 @@ import 'package:opentrpg_core/core/cache/response_cache.dart';
 import 'package:opentrpg_core/core/cache/stale_data.dart';
 import 'package:opentrpg_core/core/files/file_disk_cache.dart';
 import 'package:opentrpg_core/core/server/server_config_controller.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import 'helpers/fakes.dart';
 import 'helpers/session_fakes.dart';
@@ -37,7 +37,7 @@ void main() {
             fileDiskCacheProvider.overrideWithValue(files),
           ],
           child: const MaterialApp(
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             home: ProfilePage(),
           ),
         ),

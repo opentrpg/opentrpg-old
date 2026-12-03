@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:opentrpg_core/features/desktop/ui/desktop_shell.dart';
 import 'package:go_router/go_router.dart';
@@ -55,7 +55,7 @@ Future<GoRouter> pumpRealApp(
           return MaterialApp.router(
             theme: theme ?? AppTheme.light(),
             routerConfig: router,
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             supportedLocales: CoreLocalizations.supportedLocales,
             builder: (context, child) {
               final page = desktop ? DesktopGate(child: child ?? const SizedBox.shrink()) : child;

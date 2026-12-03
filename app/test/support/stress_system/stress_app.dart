@@ -22,7 +22,7 @@ import 'package:opentrpg_core/features/session/data/rest_requests_repository.dar
 import 'package:opentrpg_core/features/session/data/stash_repository.dart';
 import 'package:opentrpg_core/features/sessions/data/sessions_controllers.dart';
 import 'package:opentrpg_core/features/systems/domain/game_system.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../helpers/app_pump.dart';
 import '../../helpers/fake_realtime_hub.dart';
@@ -78,7 +78,7 @@ Future<GoRouter> pumpStressApp(
           return MaterialApp.router(
             theme: AppTheme.light(),
             routerConfig: router,
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             supportedLocales: CoreLocalizations.supportedLocales,
             builder: (context, child) {
               final page = desktop ? DesktopGate(child: child ?? const SizedBox.shrink()) : child;

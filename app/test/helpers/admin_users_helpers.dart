@@ -7,7 +7,7 @@ import 'package:opentrpg_core/core/auth/user_dto.dart';
 import 'package:opentrpg_core/core/network/connectivity.dart';
 import 'package:opentrpg_core/features/admin/data/admin_users_repository.dart';
 import 'package:opentrpg_core/features/admin/ui/admin_users_page.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import 'fakes.dart';
 
@@ -37,7 +37,7 @@ Future<FakeAdminUsersRepository> pumpAdminPage(
         if (offline) connectivityProvider.overrideWith(OfflineConnectivity.new),
       ],
       child: const MaterialApp(
-        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        localizationsDelegates: coreLocalizationsDelegates,
         home: AdminUsersPage(),
       ),
     ),

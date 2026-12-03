@@ -20,7 +20,7 @@ import 'package:opentrpg_core/features/sessions/data/sessions_controllers.dart';
 import 'package:opentrpg_core/features/sessions/ui/session_form_page.dart';
 import 'package:opentrpg_core/features/sessions/ui/session_page.dart';
 import 'package:opentrpg_core/features/sessions/ui/summary_editor_page.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import 'helpers/content_pack_fakes.dart';
 import 'helpers/app_pump.dart';
@@ -95,7 +95,7 @@ Future<GoRouter> pumpSessionsApp(
         ),
       ],
       child: MaterialApp.router(
-        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        localizationsDelegates: coreLocalizationsDelegates,
         routerConfig: router,
         builder: reducedMotionBuilder,
       ),

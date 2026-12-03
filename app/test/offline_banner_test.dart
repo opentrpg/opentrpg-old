@@ -14,7 +14,7 @@ import 'package:opentrpg_core/core/network/connectivity.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/home.dart';
 import 'package:opentrpg_core/features/campaigns/ui/campaigns_page.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import 'helpers/fakes.dart';
 import 'helpers/session_fakes.dart';
@@ -61,7 +61,7 @@ void main() {
             ),
           ],
           child: const MaterialApp(
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             home: HomePage(),
           ),
         ),
@@ -94,7 +94,7 @@ void main() {
             ),
           ],
           child: const MaterialApp(
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             home: HomePage(),
           ),
         ),
@@ -115,7 +115,7 @@ void main() {
             connectivitySourceProvider.overrideWithValue(const FixedSource(false)),
           ],
           child: const MaterialApp(
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             home: CampaignsPage(),
           ),
         ),

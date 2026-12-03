@@ -6,7 +6,7 @@ import 'package:opentrpg_core/core/realtime/realtime_hub.dart';
 import 'package:opentrpg_core/core/realtime/realtime_provider.dart';
 import 'package:opentrpg_core/core/realtime/realtime_status_icon.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 class _FixedRealtime extends CampaignRealtime {
   _FixedRealtime(this.initial) : super('c1');
@@ -34,7 +34,7 @@ Future<_FixedRealtime> _pump(
       overrides: [campaignRealtimeProvider('c1').overrideWith(() => fake)],
       child: MaterialApp(
         theme: AppTheme.light(),
-        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        localizationsDelegates: coreLocalizationsDelegates,
         supportedLocales: CoreLocalizations.supportedLocales,
         home: Scaffold(
           appBar: AppBar(actions: const [RealtimeStatusIcon(campaignId: 'c1')]),

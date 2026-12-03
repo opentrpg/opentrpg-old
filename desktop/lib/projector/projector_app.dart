@@ -22,7 +22,7 @@ class ProjectorApp extends StatelessWidget {
     final set = AppPalette.values.where((p) => p.name == palette).firstOrNull ?? AppPalette.ember;
     return MaterialApp(
       title: tableWindowTitle,
-      localizationsDelegates: CoreLocalizations.localizationsDelegates,
+      localizationsDelegates: coreLocalizationsDelegates,
       supportedLocales: CoreLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(palette: set),

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/class_detail_page.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/spell_detail_page.dart';
 
@@ -14,7 +14,7 @@ void main() {
         scopeCatalog(
           repositoryCatalog(),
           const MaterialApp(
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             home: SpellDetailPage(index: 'fireball'),
           ),
         ),
@@ -36,7 +36,7 @@ void main() {
         scopeCatalog(
           repositoryCatalog(),
           const MaterialApp(
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             home: SpellDetailPage(index: 'nope'),
           ),
         ),
@@ -50,7 +50,7 @@ void main() {
         scopeCatalog(
           repositoryCatalog(),
           const MaterialApp(
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             home: ClassDetailPage(index: 'wizard'),
           ),
         ),
@@ -76,7 +76,7 @@ void main() {
         scopeCatalog(
           repositoryCatalog(),
           const MaterialApp(
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             home: ClassDetailPage(index: 'wizard'),
           ),
         ),
@@ -96,7 +96,7 @@ void main() {
         scopeCatalog(
           repository,
           const MaterialApp(
-            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            localizationsDelegates: coreLocalizationsDelegates,
             home: ClassDetailPage(index: 'fighter'),
           ),
         ),

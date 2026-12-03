@@ -8,7 +8,7 @@ import 'package:opentrpg_core/features/activity/activity_scope.dart';
 import 'package:opentrpg_core/features/activity/dm_feed.dart';
 import 'package:opentrpg_core/features/activity/roll_history.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 class _FakeActivity implements ActivityRepository {
@@ -87,7 +87,7 @@ void main() {
           gameSystemsProvider.overrideWithValue(const [Dnd5eUi()]),
         ],
         child: MaterialApp(
-          localizationsDelegates: CoreLocalizations.localizationsDelegates,
+          localizationsDelegates: coreLocalizationsDelegates,
           home: Scaffold(
             body: Column(
               children: [
@@ -161,7 +161,7 @@ void main() {
           gameSystemsProvider.overrideWithValue(const [Dnd5eUi()]),
         ],
         child: const MaterialApp(
-          localizationsDelegates: CoreLocalizations.localizationsDelegates,
+          localizationsDelegates: coreLocalizationsDelegates,
           home: Scaffold(body: RollHistoryList(campaignId: 'c')),
         ),
       ),

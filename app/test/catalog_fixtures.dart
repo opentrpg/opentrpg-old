@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 import 'package:opentrpg_core/features/compendium/ui/compendium_page.dart';
 import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
@@ -150,7 +150,7 @@ Future<void> pumpCompendiumCatalog(WidgetTester tester, FakeCatalogRepository re
     scopeCatalog(
       repository,
       const MaterialApp(
-        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        localizationsDelegates: coreLocalizationsDelegates,
         home: CompendiumPage(),
       ),
     ),

@@ -94,7 +94,7 @@ void main() {
     testWidgets('says what will show up while nothing was sent', (tester) async {
       await pump(tester);
 
-      expect(find.text('Levels and secret messages you send show up here.'), findsOneWidget);
+      expect(find.text('What you send to the table shows up here.'), findsOneWidget);
     });
   });
 }

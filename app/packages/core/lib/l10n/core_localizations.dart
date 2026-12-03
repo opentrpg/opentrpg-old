@@ -5826,7 +5826,7 @@ abstract class CoreLocalizations {
   /// No description provided for @sessionDmSentEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Levels and secret messages you send show up here.'**
+  /// **'What you send to the table shows up here.'**
   String get sessionDmSentEmpty;
 
   /// No description provided for @sessionDmSentLine.

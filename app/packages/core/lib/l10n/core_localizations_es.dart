@@ -3329,7 +3329,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get sessionDmSent => 'Enviado a la mesa';
 
   @override
-  String get sessionDmSentEmpty => 'Aquí verás los niveles y mensajes secretos que envíes.';
+  String get sessionDmSentEmpty => 'Aquí verás lo que envíes a la mesa.';
 
   @override
   String sessionDmSentLine(String title, String character) {

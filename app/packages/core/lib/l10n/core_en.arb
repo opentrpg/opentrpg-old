@@ -2241,7 +2241,7 @@
   "sessionDmRolls": "Rolls",
   "sessionDmRollsAll": "See all",
   "sessionDmSent": "Sent to the table",
-  "sessionDmSentEmpty": "Levels and secret messages you send show up here.",
+  "sessionDmSentEmpty": "What you send to the table shows up here.",
   "sessionDmSentLine": "{title} → {character}",
   "@sessionDmSentLine": {
     "placeholders": {

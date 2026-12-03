@@ -955,7 +955,7 @@
   "sessionDmRolls": "Tiradas",
   "sessionDmRollsAll": "Ver todas",
   "sessionDmSent": "Enviado a la mesa",
-  "sessionDmSentEmpty": "Aquí verás los niveles y mensajes secretos que envíes.",
+  "sessionDmSentEmpty": "Aquí verás lo que envíes a la mesa.",
   "sessionDmSentLine": "{title} → {character}",
   "sessionDmSentAt": "Enviado {time}",
   "sessionDmSeenAt": "Visto {time}",

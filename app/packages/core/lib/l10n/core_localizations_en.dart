@@ -3325,7 +3325,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get sessionDmSent => 'Sent to the table';
 
   @override
-  String get sessionDmSentEmpty => 'Levels and secret messages you send show up here.';
+  String get sessionDmSentEmpty => 'What you send to the table shows up here.';
 
   @override
   String sessionDmSentLine(String title, String character) {

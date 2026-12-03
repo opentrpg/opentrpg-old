@@ -54,10 +54,15 @@ public sealed class StandalonePackValidator
 
         var reach = new HashSet<string>(StringComparer.Ordinal) { Dnd5eCatalogSources.Srd };
         reach.UnionWith((pack.Requires ?? []).OfType<string>().Select(r => r.Trim()));
+        reach.UnionWith(TranslationTargets.Sources(pack));
         var ownId = pack.Id?.Trim() ?? string.Empty;
         reach.Add(ownId);
         var others = _packs.Where(p => p.Id != ownId).ToList();
-        var context = StandalonePackContext.Build(others, reach, ownId) with { ItemContents = SrdBasePack.ItemContents };
+        var context = StandalonePackContext.Build(others, reach, ownId) with
+        {
+            ItemContents = SrdBasePack.ItemContents,
+            Translations = StandaloneTranslationTargets.Build(others, pack),
+        };
         var validator = new ContentPackValidator(context);
         var rows = validator.Validate(pack);
         if (validator.Id.Length > 0)
@@ -71,7 +76,11 @@ public sealed class StandalonePackValidator
         }
 
         _packs.RemoveAll(p => p.Id == validator.Id);
-        _packs.Add(new LoadedPack(validator.Id, false, rows));
+        if (validator.Kind == Core.Domain.Catalog.ContentPackKind.Content)
+        {
+            _packs.Add(new LoadedPack(validator.Id, false, rows) { Language = validator.Language });
+        }
+
         return [];
     }
 

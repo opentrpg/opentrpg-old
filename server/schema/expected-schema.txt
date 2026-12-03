@@ -315,6 +315,12 @@ CatalogTraits.ResourceJson text YES
 CatalogTraits.Source character varying(60) NO
 CatalogTraits.SubraceIndexes text NO
 CatalogTraits.TriggersJson text YES
+CatalogTranslations.ElementIndex character varying(100) NO
+CatalogTranslations.ElementType character varying(40) NO
+CatalogTranslations.Json text NO
+CatalogTranslations.Language character varying(5) NO
+CatalogTranslations.Source character varying(60) NO
+CatalogTranslations.TargetSource character varying(60) NO
 CatalogTrinkets.ItemIndex character varying(100) NO
 CatalogTrinkets.Roll integer NO
 CatalogTrinkets.Source character varying(60) NO
@@ -458,6 +464,7 @@ ContentPacks.FormatVersion integer NO
 ContentPacks.Id character varying(60) NO
 ContentPacks.ImportedAt timestamp with time zone NO
 ContentPacks.IsBase boolean NO
+ContentPacks.Kind character varying(16) NO default 'Content'::character varying
 ContentPacks.Language character varying(5) NO default 'en'::character varying
 ContentPacks.LocalizedJson text NO default '{}'::text
 ContentPacks.Name character varying(200) NO
@@ -814,6 +821,7 @@ CREATE INDEX "IX_CatalogSubraces_RaceIndex" ON public."CatalogSubraces" USING bt
 CREATE INDEX "IX_CatalogSubraces_Source" ON public."CatalogSubraces" USING btree ("Source")
 CREATE INDEX "IX_CatalogTraits_Name" ON public."CatalogTraits" USING btree ("Name")
 CREATE INDEX "IX_CatalogTraits_Source" ON public."CatalogTraits" USING btree ("Source")
+CREATE INDEX "IX_CatalogTranslations_TargetSource" ON public."CatalogTranslations" USING btree ("TargetSource")
 CREATE INDEX "IX_ChangeRequests_CampaignId_Status" ON public."ChangeRequests" USING btree ("CampaignId", "Status")
 CREATE INDEX "IX_ChangeRequests_CharacterId_Status" ON public."ChangeRequests" USING btree ("CharacterId", "Status")
 CREATE INDEX "IX_ChangeRequests_RequestedByUserId" ON public."ChangeRequests" USING btree ("RequestedByUserId")
@@ -939,6 +947,7 @@ CREATE UNIQUE INDEX "PK_CatalogSubclassLevels" ON public."CatalogSubclassLevels"
 CREATE UNIQUE INDEX "PK_CatalogSubclasses" ON public."CatalogSubclasses" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogSubraces" ON public."CatalogSubraces" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogTraits" ON public."CatalogTraits" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogTranslations" ON public."CatalogTranslations" USING btree ("Source", "ElementType", "ElementIndex")
 CREATE UNIQUE INDEX "PK_CatalogTrinkets" ON public."CatalogTrinkets" USING btree ("Source", "Roll")
 CREATE UNIQUE INDEX "PK_ChangeRequests" ON public."ChangeRequests" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CharacterChoices" ON public."CharacterChoices" USING btree ("Id")
@@ -1031,6 +1040,7 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "CatalogSubraces" FK_CatalogSubraces_CatalogRaces_RaceIndex FOREIGN KEY ("RaceIndex") REFERENCES "CatalogRaces"("Index") ON DELETE CASCADE
 "CatalogSubraces" PK_CatalogSubraces PRIMARY KEY ("Index")
 "CatalogTraits" PK_CatalogTraits PRIMARY KEY ("Index")
+"CatalogTranslations" PK_CatalogTranslations PRIMARY KEY ("Source", "ElementType", "ElementIndex")
 "CatalogTrinkets" PK_CatalogTrinkets PRIMARY KEY ("Source", "Roll")
 "ChangeRequests" FK_ChangeRequests_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
 "ChangeRequests" FK_ChangeRequests_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE

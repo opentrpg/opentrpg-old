@@ -13,6 +13,7 @@ using OpenTrpg.Core.Domain.Releases;
 using OpenTrpg.Core.Domain.Sessions;
 using OpenTrpg.Core.Domain.Users;
 using Microsoft.EntityFrameworkCore;
+using OpenTrpg.Core.Infrastructure.Catalog;
 
 namespace OpenTrpg.Core.Infrastructure.Persistence;
 
@@ -20,9 +21,17 @@ public class AppDbContext : DbContext, IUnitOfWork
 {
     private readonly IEnumerable<IModelConfigurator> _configurators;
 
+    private readonly CatalogTranslationOverlay? _translations;
+
     public AppDbContext(DbContextOptions<AppDbContext> options, IEnumerable<IModelConfigurator> configurators)
         : this((DbContextOptions)options, configurators)
     {
+    }
+
+    public AppDbContext(DbContextOptions<AppDbContext> options, IEnumerable<IModelConfigurator> configurators, CatalogTranslationOverlay translations)
+        : this((DbContextOptions)options, configurators)
+    {
+        _translations = translations;
     }
 
     protected AppDbContext(DbContextOptions options, IEnumerable<IModelConfigurator> configurators)
@@ -50,6 +59,10 @@ public class AppDbContext : DbContext, IUnitOfWork
     public DbSet<ContentPack> ContentPacks => Set<ContentPack>();
 
     public DbSet<CampaignContentPack> CampaignContentPacks => Set<CampaignContentPack>();
+
+    public DbSet<CatalogTranslation> CatalogTranslations => Set<CatalogTranslation>();
+
+    internal CatalogTranslationOverlay? Translations => _translations;
 
     public DbSet<Character> Characters => Set<Character>();
 
@@ -92,6 +105,9 @@ public class AppDbContext : DbContext, IUnitOfWork
     public DbSet<SessionRsvp> SessionRsvps => Set<SessionRsvp>();
 
     public DbSet<Reminder> Reminders => Set<Reminder>();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) =>
+        optionsBuilder.AddInterceptors(CatalogTranslationInterceptor.Instance);
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

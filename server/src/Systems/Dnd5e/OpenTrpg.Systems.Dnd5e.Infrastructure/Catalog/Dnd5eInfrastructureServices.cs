@@ -25,6 +25,7 @@ public static class Dnd5eInfrastructureServices
         services.AddScoped<IEncounterRepository, EncounterRepository>();
         services.AddScoped<IDnd5eCatalogSystem, Dnd5eCatalogSystem>();
         services.AddScoped<ICreatureCatalog, CreatureCatalog>();
+        services.AddSingleton<OpenTrpg.Core.Application.Abstractions.ICatalogTranslationEntities, Dnd5eTranslationEntities>();
         services.AddScoped<ICampaignArchiveContributor, Dnd5eCampaignArchiveContributor>();
 
         return services;

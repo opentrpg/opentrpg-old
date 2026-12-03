@@ -2,7 +2,10 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-internal sealed record LoadedPack(string Id, bool IsBase, ContentPackRows Rows);
+internal sealed record LoadedPack(string Id, bool IsBase, ContentPackRows Rows)
+{
+    public string Language { get; init; } = Core.Domain.Catalog.LocalizedText.DefaultLanguage;
+}
 
 internal static class StandalonePackContext
 {

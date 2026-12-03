@@ -45,4 +45,6 @@ internal sealed record ContentPackContext(
     public IReadOnlyDictionary<string, IReadOnlyList<StartingItem>>? ItemContents { get; init; }
 
     public string? BaseId { get; init; }
+
+    public TranslationTargets? Translations { get; init; }
 }

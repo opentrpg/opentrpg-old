@@ -106,6 +106,7 @@ public sealed partial class CharacterSheetService
                     Requirements = [Dnd5eRequirements.Level(level, entry.Level, className, ownerName)],
                     Trigger = ElementConditions.Trigger(t.NullableText("trigger", feature.Trigger)),
                     Uses = level <= entry.Level ? Dnd5eRequirements.UsesOf(resources, ResourceSourceKinds.Feature, feature.Index) : null,
+                    Language = t.Language,
                 });
             }
         }

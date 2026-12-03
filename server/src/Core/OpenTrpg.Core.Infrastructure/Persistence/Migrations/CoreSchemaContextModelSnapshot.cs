@@ -193,6 +193,41 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.ToTable("CampaignContentPacks", (string)null);
                 });
 
+            modelBuilder.Entity("OpenTrpg.Core.Domain.Catalog.CatalogTranslation", b =>
+                {
+                    b.Property<string>("Source")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.Property<string>("ElementType")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<string>("ElementIndex")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Json")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)");
+
+                    b.Property<string>("TargetSource")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.HasKey("Source", "ElementType", "ElementIndex");
+
+                    b.HasIndex("TargetSource");
+
+                    b.ToTable("CatalogTranslations", (string)null);
+                });
+
             modelBuilder.Entity("OpenTrpg.Core.Domain.Catalog.ContentPack", b =>
                 {
                     b.Property<string>("Id")
@@ -219,6 +254,13 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("IsBase")
                         .HasColumnType("boolean");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasDefaultValue("Content");
 
                     b.Property<string>("Language")
                         .IsRequired()

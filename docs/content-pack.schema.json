@@ -51,6 +51,151 @@
         "null"
       ]
     },
+    "kind": {
+      "enum": [
+        "Content",
+        "Translation"
+      ],
+      "default": "Content"
+    },
+    "translates": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "translations": {
+      "type": "object",
+      "properties": {
+        "abilityScoreMethods": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "backgrounds": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "classes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "creatures": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "feats": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "hitPointModes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "optionalRules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "optionSets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "races": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "reference": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "rollTables": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "rules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "spells": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "subclasses": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "subraces": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "traits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "version": {
       "type": [
         "string",
@@ -275,6 +420,69 @@
     }
   },
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "Translation"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "language",
+          "translates",
+          "translations"
+        ],
+        "propertyNames": {
+          "enum": [
+            "$schema",
+            "formatVersion",
+            "system",
+            "id",
+            "name",
+            "language",
+            "kind",
+            "translates",
+            "translations",
+            "version",
+            "attribution",
+            "edition",
+            "releasedOn"
+          ]
+        },
+        "properties": {
+          "translates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "translates"
+              ]
+            },
+            {
+              "required": [
+                "translations"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
   "$defs": {
     "AbilityBonus": {
       "type": [
@@ -9493,6 +9701,12 @@
             },
             "name": {
               "type": "string"
+            },
+            "localized": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/NamedTexts"
+              }
             },
             "description": {
               "type": "array",

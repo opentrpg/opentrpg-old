@@ -12,6 +12,22 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "CatalogTranslations",
+                columns: table => new
+                {
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ElementType = table.Column<string>(type: "character varying(40)", maxLength: 40, nullable: false),
+                    ElementIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Language = table.Column<string>(type: "character varying(5)", maxLength: 5, nullable: false),
+                    TargetSource = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    Json = table.Column<string>(type: "text", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CatalogTranslations", x => new { x.Source, x.ElementType, x.ElementIndex });
+                });
+
+            migrationBuilder.CreateTable(
                 name: "ContentPacks",
                 columns: table => new
                 {
@@ -25,6 +41,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     LocalizedJson = table.Column<string>(type: "text", nullable: false, defaultValue: "{}"),
                     ReleasedOn = table.Column<DateOnly>(type: "date", nullable: true),
                     IsBase = table.Column<bool>(type: "boolean", nullable: false),
+                    Kind = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false, defaultValue: "Content"),
                     ImportedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     CountsJson = table.Column<string>(type: "text", nullable: false),
                     ElementsJson = table.Column<string>(type: "text", nullable: false),
@@ -1082,6 +1099,11 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                 column: "OwnerId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_CatalogTranslations_TargetSource",
+                table: "CatalogTranslations",
+                column: "TargetSource");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_ChangeRequests_CampaignId_Status",
                 table: "ChangeRequests",
                 columns: new[] { "CampaignId", "Status" });
@@ -1439,6 +1461,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "CampaignMembers");
+
+            migrationBuilder.DropTable(
+                name: "CatalogTranslations");
 
             migrationBuilder.DropTable(
                 name: "ChangeRequests");

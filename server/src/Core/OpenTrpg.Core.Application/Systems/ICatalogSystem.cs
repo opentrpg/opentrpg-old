@@ -30,4 +30,6 @@ public sealed record PackImportResult(string Id, string Name, string Version, IR
     public string Language { get; init; } = Domain.Catalog.LocalizedText.DefaultLanguage;
 
     public string LocalizedJson { get; init; } = Domain.Catalog.LocalizedText.Empty;
+
+    public Domain.Catalog.ContentPackKind Kind { get; init; } = Domain.Catalog.ContentPackKind.Content;
 }

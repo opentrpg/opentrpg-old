@@ -28,4 +28,14 @@ public sealed record PackChangePlan(string PackId, string Version, string? Previ
     public IReadOnlyList<PackRenameRef> Renamed { get; init; } = [];
 
     public IReadOnlyList<PackAffectedCharacter> Affected { get; init; } = [];
+
+    public string Kind { get; init; } = nameof(Domain.Catalog.ContentPackKind.Content);
+
+    public string? Language { get; init; }
+
+    public IReadOnlyList<string> Translates { get; init; } = [];
+
+    public IReadOnlyDictionary<string, int>? Translated { get; init; }
+
+    public IReadOnlyList<PackElementRef> TranslationsWithoutTarget { get; init; } = [];
 }

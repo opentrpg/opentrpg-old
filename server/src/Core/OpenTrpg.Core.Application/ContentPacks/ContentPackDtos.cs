@@ -21,6 +21,10 @@ public sealed record ContentPackDto(
 
     public string Language { get; init; } = LocalizedText.DefaultLanguage;
 
+    public string Kind { get; init; } = nameof(ContentPackKind.Content);
+
+    public IReadOnlyList<string> Translates { get; init; } = [];
+
     [System.Text.Json.Serialization.JsonIgnore]
     public string LocalizedJson { get; init; } = LocalizedText.Empty;
 }
@@ -32,6 +36,12 @@ public sealed record ContentPackImportResultDto(string Id, string Name, string V
     public int FormatVersion { get; init; }
 
     public IReadOnlyList<string> Requires { get; init; } = [];
+
+    public string Kind { get; init; } = nameof(ContentPackKind.Content);
+
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyList<string> Translates { get; init; } = [];
 }
 
 public sealed record CatalogSourceDto(string Id, string Name, string? Version)
@@ -51,12 +61,23 @@ public sealed record CampaignContentPackDto(string Id, string Name, string Versi
 
     public DateOnly? ReleasedOn { get; init; }
 
+    public string Kind { get; init; } = nameof(ContentPackKind.Content);
+
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyList<string> Translates { get; init; } = [];
+
     public static CampaignContentPackDto From(ContentPack pack, bool enabled) =>
         new(pack.Id, pack.Name, pack.Version, pack.IsBase, enabled, pack.Requires)
         {
             Edition = pack.Edition,
             ReleasedOn = pack.ReleasedOn,
+            Kind = pack.Kind.ToString(),
+            Language = pack.Language,
+            Translates = TranslatesOf(pack),
         };
+
+    public static IReadOnlyList<string> TranslatesOf(ContentPack pack) => pack.Kind == ContentPackKind.Translation ? pack.Requires : [];
 }
 
 public sealed record SetCampaignContentPacksRequest(IReadOnlyList<string>? PackIds);

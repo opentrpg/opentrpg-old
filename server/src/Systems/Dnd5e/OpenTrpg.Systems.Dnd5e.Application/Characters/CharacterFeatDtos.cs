@@ -29,6 +29,8 @@ public sealed record CharacterFeatDto(
 
     public ElementUsesDto? Uses { get; init; }
 
+    public string? Language { get; init; }
+
     public static CharacterFeatDto From(CharacterChoice choice, OptionDefinition? definition, ContentTexts texts)
     {
         var feat = choice.Selection.Feat!;
@@ -43,6 +45,7 @@ public sealed record CharacterFeatDto(
             choice.ClassIndex)
         {
             Trigger = ElementConditions.Trigger(definition is null ? null : t.NullableText("trigger", definition.Trigger)),
+            Language = definition is null ? null : t.Language,
         };
     }
 }
@@ -62,6 +65,8 @@ public sealed record CharacterFeatureDto(
     public string? Trigger { get; init; }
 
     public ElementUsesDto? Uses { get; init; }
+
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
 }
 
 public sealed record ChoiceItemDto(string Index, string Name)

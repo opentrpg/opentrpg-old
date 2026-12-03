@@ -59,6 +59,10 @@ public static class DependencyInjection
         services.AddScoped<IContentPackImporter, ContentPackRegistry>();
         services.AddScoped<IContentPackRepository, ContentPackRepository>();
         services.AddScoped<ICatalogScopeResolver, CatalogScopeResolver>();
+        services.AddSingleton<CatalogTranslationCache>();
+        services.AddSingleton<ICatalogTranslationCache>(sp => sp.GetRequiredService<CatalogTranslationCache>());
+        services.AddScoped<CatalogTranslationOverlay>();
+        services.AddScoped<ICatalogTranslationStore, CatalogTranslationStore>();
         services.AddScoped<ICampaignArchiveStore, CampaignArchiveStore>();
         services.AddSingleton<ICampaignArchiveLimits, CampaignArchiveLimits>();
 

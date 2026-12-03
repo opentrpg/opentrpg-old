@@ -14,6 +14,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 internal sealed partial class Dnd5eCatalogSystem(
     AppDbContext db,
     IDateTimeProvider clock,
+    ICatalogTranslationStore translationStore,
     ILogger<Dnd5eCatalogSystem> logger) : IDnd5eCatalogSystem
 {
     public const int MaxErrors = 100;
@@ -92,19 +93,23 @@ internal sealed partial class Dnd5eCatalogSystem(
     public async Task<PackChangePlan> PlanPackAsync(Stream json, CancellationToken cancellationToken = default)
     {
         var (validator, _) = await ValidateAsync(await DeserializeAsync(json, cancellationToken), null, cancellationToken);
-        return (await ChangesAsync(validator, cancellationToken)).Plan;
+        return validator.Kind == ContentPackKind.Translation
+            ? TranslationPlan(validator)
+            : await WithUntranslatedAsync((await ChangesAsync(validator, cancellationToken)).Plan, validator, cancellationToken);
     }
 
     private async Task<(ContentPackValidator Validator, ContentPackRows Rows)> ValidateAsync(PackJson pack, string? baseId, CancellationToken cancellationToken)
     {
         var reach = new HashSet<string>(StringComparer.Ordinal) { Dnd5eCatalogSources.Srd };
         reach.UnionWith((pack.Requires ?? []).OfType<string>().Select(r => r.Trim()));
+        reach.UnionWith(TranslationTargets.Sources(pack));
         var ownId = pack.Id?.Trim() ?? string.Empty;
         reach.Add(ownId);
         var context = await LoadContextAsync(reach, ownId, cancellationToken) with
         {
             BaseId = baseId,
             ItemContents = baseId is null ? SrdBasePack.ItemContents : null,
+            Translations = pack.Kind?.Trim() == nameof(ContentPackKind.Translation) ? await LoadTranslationTargetsAsync(pack, cancellationToken) : null,
         };
         var validator = new ContentPackValidator(context);
         var rows = validator.Validate(pack);
@@ -124,6 +129,11 @@ internal sealed partial class Dnd5eCatalogSystem(
     private async Task<PackImportResult> ImportAsync(PackJson pack, string? baseId, CancellationToken cancellationToken)
     {
         var (validator, rows) = await ValidateAsync(pack, baseId, cancellationToken);
+        if (validator.Kind == ContentPackKind.Translation)
+        {
+            return await ImportTranslationAsync(validator, cancellationToken);
+        }
+
         var id = validator.Id;
         var now = clock.UtcNow;
         var counts = rows.Counts();
@@ -139,6 +149,7 @@ internal sealed partial class Dnd5eCatalogSystem(
             }
 
             await WriteAsync(id, rows, baseId is not null, now, cancellationToken);
+            await translationStore.ReplaceAsync(id, [], cancellationToken);
         }
         finally
         {

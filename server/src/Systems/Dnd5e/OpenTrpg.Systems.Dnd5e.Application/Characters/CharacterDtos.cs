@@ -83,6 +83,8 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
 
     public string? OriginalName { get; init; }
 
+    public string? Language { get; init; }
+
     public static CharacterResourceDto From(CharacterResource r, ResourceTemplate? template = null, ContentTexts? texts = null)
     {
         var t = (texts ?? ContentTexts.Originals).For(template?.TextSource, template?.Localized);
@@ -91,6 +93,7 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
         {
             Name = name.Name,
             OriginalName = name.OriginalName,
+            Language = template is null ? null : t.Language,
             RechargeText = template?.RechargeText is { } text ? t.Text("rechargeText", text) : null,
         };
     }

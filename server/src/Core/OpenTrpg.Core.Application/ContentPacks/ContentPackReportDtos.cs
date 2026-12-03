@@ -20,6 +20,16 @@ public sealed record ContentPackReportDto(
     IReadOnlyList<PackRenameRef> Renamed,
     ContentPackAffectedDto Affected)
 {
+    public string Kind { get; init; } = nameof(Domain.Catalog.ContentPackKind.Content);
+
+    public string? Language { get; init; }
+
+    public IReadOnlyList<string> Translates { get; init; } = [];
+
+    public IReadOnlyDictionary<string, int>? Translated { get; init; }
+
+    public IReadOnlyList<PackElementRef> TranslationsWithoutTarget { get; init; } = [];
+
     [JsonIgnore]
     public bool AffectsCharacters => Affected.Campaigns.Count > 0;
 
@@ -38,7 +48,14 @@ public sealed record ContentPackReportDto(
             .ThenBy(c => c.Id)
             .ToList();
         return new ContentPackReportDto(
-            plan.PackId, plan.Version, plan.PreviousVersion, plan.Added, plan.Changed, plan.Removed, plan.Renamed, new ContentPackAffectedDto(campaigns));
+            plan.PackId, plan.Version, plan.PreviousVersion, plan.Added, plan.Changed, plan.Removed, plan.Renamed, new ContentPackAffectedDto(campaigns))
+        {
+            Kind = plan.Kind,
+            Language = plan.Language,
+            Translates = plan.Translates,
+            Translated = plan.Translated,
+            TranslationsWithoutTarget = plan.TranslationsWithoutTarget,
+        };
     }
 }
 

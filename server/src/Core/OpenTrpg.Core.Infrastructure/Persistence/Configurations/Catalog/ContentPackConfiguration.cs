@@ -25,6 +25,23 @@ internal sealed class ContentPackConfiguration : IEntityTypeConfiguration<Conten
         builder.Property(x => x.Language).HasMaxLength(LocalizedText.LanguageMaxLength).IsRequired().HasDefaultValue(LocalizedText.DefaultLanguage);
         builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.Property(x => x.Requires).HasJsonListConversion();
+        builder.Property(x => x.Kind).HasConversion<string>().HasMaxLength(16).IsRequired().HasDefaultValue(ContentPackKind.Content);
+    }
+}
+
+internal sealed class CatalogTranslationConfiguration : IEntityTypeConfiguration<CatalogTranslation>
+{
+    public void Configure(EntityTypeBuilder<CatalogTranslation> builder)
+    {
+        builder.ToTable("CatalogTranslations");
+        builder.HasKey(x => new { x.Source, x.ElementType, x.ElementIndex });
+        builder.Property(x => x.Source).HasMaxLength(ContentPack.IdMaxLength);
+        builder.Property(x => x.Language).HasMaxLength(LocalizedText.LanguageMaxLength).IsRequired();
+        builder.Property(x => x.TargetSource).HasMaxLength(ContentPack.IdMaxLength).IsRequired();
+        builder.Property(x => x.ElementType).HasMaxLength(CatalogTranslation.ElementTypeMaxLength);
+        builder.Property(x => x.ElementIndex).HasMaxLength(CatalogTranslation.ElementIndexMaxLength);
+        builder.Property(x => x.Json).IsRequired();
+        builder.HasIndex(x => x.TargetSource);
     }
 }
 

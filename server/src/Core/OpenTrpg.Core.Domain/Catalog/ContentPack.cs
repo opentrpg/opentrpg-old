@@ -29,6 +29,8 @@ public sealed class ContentPack
 
     public bool IsBase { get; init; }
 
+    public ContentPackKind Kind { get; init; } = ContentPackKind.Content;
+
     public DateTimeOffset ImportedAt { get; init; }
 
     public string CountsJson { get; init; } = "{}";
@@ -36,6 +38,12 @@ public sealed class ContentPack
     public string ElementsJson { get; init; } = "{}";
 
     public IReadOnlyList<string> Requires { get; init; } = [];
+}
+
+public enum ContentPackKind
+{
+    Content,
+    Translation,
 }
 
 public sealed class CampaignContentPack

@@ -66,6 +66,7 @@ public static partial class StandalonePackSchema
         }
 
         schema["properties"]!["formatVersion"] = new JsonObject { ["const"] = ContentPackValidator.CurrentFormatVersion };
+        TranslationVariant(schema);
         foreach (var (name, node) in Canonical(occurrences))
         {
             definitions.TryAdd(name, node);
@@ -140,6 +141,7 @@ public static partial class StandalonePackSchema
             {
                 ["index"] = Text(),
                 ["name"] = Text(),
+                ["localized"] = new JsonObject { ["type"] = "object", ["additionalProperties"] = Ref(typeof(PackNamedTextsJson)) },
                 ["description"] = new JsonObject { ["type"] = "array", ["items"] = Text() },
                 ["resource"] = Ref(typeof(PackResourceJson)),
                 ["triggers"] = new JsonObject { ["type"] = "array", ["items"] = Ref(typeof(PackTriggerJson)) },

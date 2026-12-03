@@ -15,6 +15,7 @@ internal sealed partial class ContentPackRegistry(
     AppDbContext db,
     IGameSystemRegistry systems,
     IDateTimeProvider clock,
+    ICatalogTranslationCache translations,
     ILogger<ContentPackRegistry> logger) : IContentPackImporter
 {
     public const string BasePackCode = "base-pack";
@@ -66,6 +67,7 @@ internal sealed partial class ContentPackRegistry(
                 Requires = result.Requires,
                 Language = result.Language,
                 LocalizedJson = result.LocalizedJson,
+                Kind = result.Kind,
             };
             if (existing is null)
             {
@@ -81,6 +83,7 @@ internal sealed partial class ContentPackRegistry(
         }
 
         db.ChangeTracker.Clear();
+        await translations.ReloadAsync(cancellationToken);
         logger.LogInformation(
             "Content pack {PackId} {Version} imported: {Counts}",
             result.Id,
@@ -91,6 +94,9 @@ internal sealed partial class ContentPackRegistry(
             SystemId = system.Id,
             FormatVersion = result.FormatVersion,
             Requires = result.Requires,
+            Kind = result.Kind.ToString(),
+            Language = result.Language,
+            Translates = result.Kind == ContentPackKind.Translation ? result.Requires : [],
         };
     }
 
@@ -105,6 +111,8 @@ internal sealed partial class ContentPackRegistry(
                 ReleasedOn = x.ReleasedOn,
                 Language = x.Language,
                 LocalizedJson = x.LocalizedJson,
+                Kind = x.Kind.ToString(),
+                Translates = CampaignContentPackDto.TranslatesOf(x),
             })
             .OrderByDescending(x => x.IsBase)
             .ThenBy(x => x.Name, StringComparer.CurrentCultureIgnoreCase)
@@ -140,10 +148,12 @@ internal sealed partial class ContentPackRegistry(
         {
             await system.Catalog.DeletePackAsync(id, cancellationToken);
             await db.CampaignContentPacks.Where(x => x.PackId == id).ExecuteDeleteAsync(cancellationToken);
+            await db.CatalogTranslations.Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
             await db.ContentPacks.Where(x => x.Id == id).ExecuteDeleteAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
 
+        await translations.ReloadAsync(cancellationToken);
         logger.LogInformation("Content pack {PackId} deleted", id);
         return true;
     }

@@ -1134,4 +1134,40 @@
   <data name="PackLocalizedUnknownKey" xml:space="preserve">
     <value>Not a key of the original.</value>
   </data>
+  <data name="PackKindInvalid" xml:space="preserve">
+    <value>Use Content or Translation.</value>
+  </data>
+  <data name="PackTranslationOnly" xml:space="preserve">
+    <value>Only translation packs (kind Translation) use this field.</value>
+  </data>
+  <data name="PackTranslationContent" xml:space="preserve">
+    <value>A translation pack has no content: move this to a content pack.</value>
+  </data>
+  <data name="PackTranslationSameLanguage" xml:space="preserve">
+    <value>Pack '{0}' is already written in this language.</value>
+  </data>
+  <data name="PackTranslationUnknownType" xml:space="preserve">
+    <value>Not a translatable type. Use: {0}.</value>
+  </data>
+  <data name="PackTranslationUnknownElement" xml:space="preserve">
+    <value>'{0}' is not in the translated packs.</value>
+  </data>
+  <data name="PackTranslationUnknownKey" xml:space="preserve">
+    <value>Not in the original element.</value>
+  </data>
+  <data name="PackTranslationNotText" xml:space="preserve">
+    <value>Not a text of this element.</value>
+  </data>
+  <data name="PackTranslationExpectsText" xml:space="preserve">
+    <value>Must be a text.</value>
+  </data>
+  <data name="PackTranslationExpectsList" xml:space="preserve">
+    <value>Must be a list of texts.</value>
+  </data>
+  <data name="PackTranslationExpectsMap" xml:space="preserve">
+    <value>Must be an object of texts.</value>
+  </data>
+  <data name="PackTranslationExpectsObject" xml:space="preserve">
+    <value>Must be an object.</value>
+  </data>
 </root>

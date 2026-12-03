@@ -19,6 +19,12 @@ internal sealed class PackJson
 
     public string? Language { get; set; }
 
+    public string? Kind { get; set; }
+
+    public List<string?>? Translates { get; set; }
+
+    public Dictionary<string, Dictionary<string, System.Text.Json.Nodes.JsonObject?>?>? Translations { get; set; }
+
     public string? Version { get; set; }
 
     public List<string?>? Requires { get; set; }

@@ -57,6 +57,12 @@ internal sealed partial class ContentPackValidator
         Version = RequiredText("version", pack.Version, VersionMaxLength);
         PackProvenance(pack);
 
+        if (PackKind(pack) && _id.Length > 0)
+        {
+            Translation(pack);
+            return rows;
+        }
+
         if (_id.Length == 0)
         {
             return rows;

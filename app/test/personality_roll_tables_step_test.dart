@@ -3,12 +3,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/ui/selection_grid.dart';
 
 import 'package:opentrpg_dnd5e/catalog/ui/table_entry_tags.dart';
+import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 import 'package:opentrpg_dnd5e/l10n/dnd5e_localizations.dart';
 
 import 'personality_roll_tables_fixtures.dart';
 
 void main() {
   group('personality step', () {
+    testWidgets('the tables are named by the background in the device language', (tester) async {
+      debugGlossaryLanguageOverride = 'es';
+      addTearDown(() => debugGlossaryLanguageOverride = null);
+      await toPersonalityPersonalityRollTables(tester, 'Acólito');
+      expect(find.textContaining('tables of Acólito'), findsOneWidget);
+    });
+
     testWidgets('rolling, choosing and writing travel in the sheet patch', (tester) async {
       final characters = await toPersonalityPersonalityRollTables(tester, 'Cartógrafo de ejemplo');
       expect(find.text('Roll d3'), findsOneWidget);

@@ -30,7 +30,7 @@ class PersonalityStep extends ConsumerWidget {
         Text(
           background?.personality == null
               ? l.wizardPersonalityWrite
-              : l.wizardPersonalityRoll(background!.name),
+              : l.wizardPersonalityRoll(background!.displayName),
           style: theme.textTheme.bodyMedium,
         ),
         for (final kind in PersonalityKind.values)

@@ -102,6 +102,12 @@ FakeCatalogRepository catalogPersonalityRollTables() => FakeCatalogRepository(
   backgroundList: [
     cartographerPersonalityRollTables,
     const Background(index: 'pack-vacio', name: 'Trasfondo sin tablas'),
+    Background.fromJson({
+      ...cartographerJsonPersonalityRollTables,
+      'index': 'acolyte',
+      'name': 'Acolyte',
+      'source': 'srd',
+    }),
   ],
 );
 

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
@@ -26,11 +27,17 @@ class EntityHeaderHp extends StatelessWidget {
       child: Row(
         children: [
           Flexible(
-            child: Text(
-              e.name,
-              style: theme.textTheme.labelLarge?.copyWith(color: tokens.boneMuted),
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: OriginalNameSuffix.differs(e.name, e.originalName)
+                ? NameWithOriginal(
+                    e.name,
+                    original: e.originalName,
+                    style: theme.textTheme.labelLarge?.copyWith(color: tokens.boneMuted),
+                  )
+                : Text(
+                    e.name,
+                    style: theme.textTheme.labelLarge?.copyWith(color: tokens.boneMuted),
+                    overflow: TextOverflow.ellipsis,
+                  ),
           ),
           const SizedBox(width: 8),
           Text(

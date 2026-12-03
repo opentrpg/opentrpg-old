@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/network/connectivity.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
@@ -21,7 +22,15 @@ class EntityMenu extends ConsumerWidget {
         final confirmed = await showDialog<bool>(
           context: context,
           builder: (dialogContext) => AlertDialog(
-            title: Text(l.entityLostTitle(e.name)),
+            title: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.entityLostTitle(e.name)),
+                if (OriginalNameSuffix.differs(e.name, e.originalName))
+                  OriginalNameSuffix(e.originalName!, separator: false),
+              ],
+            ),
             content: Text(l.entityLostBody),
             actions: [
               TextButton(

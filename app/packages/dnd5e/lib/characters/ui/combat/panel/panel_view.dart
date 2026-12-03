@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'panel_context.dart';
+import 'panel_list_row.dart';
 import 'panel_row_widgets.dart';
 import 'panel_text_rows.dart';
 import 'panel_rows.dart';

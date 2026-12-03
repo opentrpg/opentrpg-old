@@ -2895,12 +2895,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get layOnHandsTargetConfirm => 'Heal';
 
   @override
-  String get sorcererSubclassTables => 'Subclass tables';
-
-  @override
-  String get sorcererSubclassTablesHint => 'Look up the result of a roll.';
-
-  @override
   String get spellbookCantrip => 'Cantrip';
 
   @override
@@ -3512,11 +3506,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   @override
   String attacksCriticalRange(int range) {
     return 'Critical on $range-20';
-  }
-
-  @override
-  String attacksRageDamage(String bonus) {
-    return 'Rage $bonus to damage';
   }
 
   @override
@@ -6943,9 +6932,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get combatPanelError => 'This class panel could not be read.';
 
   @override
-  String get combatPanelListUnavailable => 'This list is not available.';
-
-  @override
   String get panelEnd => 'End';
 
   @override
@@ -6994,12 +6980,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get panelAmountLabel => 'Amount';
 
   @override
-  String get panelResultSuccess => 'Success.';
-
-  @override
-  String get panelResultFailure => 'Failure.';
-
-  @override
   String get panelConvertNone => 'No slot can be converted right now.';
 
   @override
@@ -7010,5 +6990,72 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   @override
   String panelConvertPointsChip(int points, int level) {
     return '$points → level $level';
+  }
+
+  @override
+  String get panelDieSpend => 'Spend';
+
+  @override
+  String panelModifierDamage(String value) {
+    return '$value damage';
+  }
+
+  @override
+  String panelModifierAttack(String value) {
+    return '$value to attack';
+  }
+
+  @override
+  String get panelItemPrepared => 'Prepared';
+
+  @override
+  String get panelItemNotPrepared => 'Not prepared';
+
+  @override
+  String panelPreparedCount(int count, int max) {
+    return '$count of $max prepared';
+  }
+
+  @override
+  String panelResultRoll(String outcome, int value) {
+    String _temp0 = intl.Intl.selectLogic(outcome, {
+      'success': 'Rolled $value: success.',
+      'other': 'Rolled $value: failure.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String panelResultHeal(String target, int value) {
+    String _temp0 = intl.Intl.selectLogic(target, {
+      'self': 'You recover $value hit points.',
+      'other': 'Another creature recovers $value hit points.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String panelResultDie(String dice) {
+    return 'One use spent: $dice.';
+  }
+
+  @override
+  String panelResultStateStarted(String name) {
+    return '$name started.';
+  }
+
+  @override
+  String panelResultStateEnded(String name) {
+    return '$name ended.';
+  }
+
+  @override
+  String panelResultConcentrating(String name) {
+    return 'Concentrating: $name.';
+  }
+
+  @override
+  String panelRollTableMissing(String name) {
+    return 'The table $name is not in the catalog.';
   }
 }

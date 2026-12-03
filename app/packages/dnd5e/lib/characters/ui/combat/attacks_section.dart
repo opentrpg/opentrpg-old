@@ -5,7 +5,6 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
 import 'attack_row.dart';
 import 'combat_rows.dart';
-import 'combat_state.dart';
 import 'resources_section.dart' show openCombatItemDetail;
 
 export 'attack_row.dart';
@@ -20,7 +19,6 @@ class AttacksSection extends ConsumerWidget {
     final l = context.l5e;
     final attacks = character.combat.attacks;
     if (attacks.isEmpty) return const SizedBox.shrink();
-    final rageBonus = rageDamageBonusOf(character);
     return CombatGroup(
       key: const Key('combat-attacks'),
       title: l.attacksTitle,
@@ -30,7 +28,6 @@ class AttacksSection extends ConsumerWidget {
             key: Key('attack-$i'),
             index: i,
             attack: attacks[i],
-            rageBonus: attacks[i].isRanged ? 0 : rageBonus,
             onDetail: attacks[i].itemId == null
                 ? null
                 : () => openCombatItemDetail(context, ref, character.id, attacks[i].itemId!),

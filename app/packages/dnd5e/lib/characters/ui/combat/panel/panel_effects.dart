@@ -23,6 +23,25 @@ const _effectKinds = {
   'spendSlotForDice': PanelEffectKind.spendSlotForDice,
 };
 
+enum PanelModifierKind { attackBonus, damageBonus }
+
+class PanelModifier {
+  const PanelModifier({required this.kind, required this.value, this.condition});
+
+  factory PanelModifier.fromJson(JsonObj o) => PanelModifier(
+    kind: o.named('kind', const {
+      'attackBonus': PanelModifierKind.attackBonus,
+      'damageBonus': PanelModifierKind.damageBonus,
+    }),
+    value: o.integer('value'),
+    condition: o.optStr('condition'),
+  );
+
+  final PanelModifierKind kind;
+  final int value;
+  final String? condition;
+}
+
 class PanelEffect {
   const PanelEffect({
     required this.kind,
@@ -48,6 +67,7 @@ class PanelEffect {
     this.dicePerLevel,
     this.cap,
     this.bonusVs,
+    this.modifiers = const [],
   });
 
   factory PanelEffect.fromJson(JsonObj o) {
@@ -86,6 +106,10 @@ class PanelEffect {
       dicePerLevel: o.optStr('dicePerLevel'),
       cap: o.optInt('cap'),
       bonusVs: o.optStr('bonusVs'),
+      modifiers: [
+        for (final (i, m) in (o.optList('modifiers') ?? const []).indexed)
+          PanelModifier.fromJson(JsonObj.of(m, '${o.path}.modifiers[$i]')),
+      ],
     );
   }
 
@@ -112,6 +136,7 @@ class PanelEffect {
   final String? dicePerLevel;
   final int? cap;
   final String? bonusVs;
+  final List<PanelModifier> modifiers;
 
   bool get needsRolledValue =>
       (kind == PanelEffectKind.heal || kind == PanelEffectKind.roll) && expr != null && min != max;

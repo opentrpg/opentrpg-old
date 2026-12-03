@@ -18,7 +18,7 @@ void main() {
         ]),
       ),
       'results': [
-        {'kind': 'roll', 'value': 7, 'text': '1d100', 'success': true},
+        {'kind': 'roll', 'value': 7, 'dice': '1d100', 'target': 'self', 'success': true},
       ],
     };
     final repository = Dnd5eCharactersRepository(
@@ -44,5 +44,7 @@ void main() {
     expect(run.results.single.kind, 'roll');
     expect(run.results.single.value, 7);
     expect(run.results.single.success, isTrue);
+    expect(run.results.single.dice, '1d100');
+    expect(run.results.single.target, 'self');
   });
 }

@@ -103,6 +103,7 @@ class ActionRow extends PanelRow {
     required this.active,
     required this.effects,
     this.cost,
+    this.costUses,
     this.uses,
   });
 
@@ -110,6 +111,7 @@ class ActionRow extends PanelRow {
   final bool available;
   final bool active;
   final PanelCost? cost;
+  final PanelUses? costUses;
   final PanelUses? uses;
   final List<PanelEffect> effects;
 
@@ -119,18 +121,27 @@ class ActionRow extends PanelRow {
 }
 
 class NoteRow extends PanelRow {
-  const NoteRow(super.header, {required this.text, this.values});
+  const NoteRow(super.header, {required this.text, this.values, this.valueLabels});
 
   final String text;
   final Map<String, String>? values;
+  final Map<String, String>? valueLabels;
 }
 
 class PanelItem {
-  const PanelItem({required this.id, required this.name, this.detail});
+  const PanelItem({
+    required this.id,
+    required this.name,
+    this.detail,
+    this.prepared = false,
+    this.description,
+  });
 
   final String id;
   final String name;
   final String? detail;
+  final bool prepared;
+  final String? description;
 }
 
 class ListRow extends PanelRow {
@@ -139,13 +150,17 @@ class ListRow extends PanelRow {
     required this.source,
     this.filter,
     this.values,
+    this.valueLabels,
     this.items = const [],
   });
 
   final PanelListSource source;
   final String? filter;
   final Map<String, String>? values;
+  final Map<String, String>? valueLabels;
   final List<PanelItem> items;
+
+  int get preparedCount => items.where((i) => i.prepared).length;
 }
 
 class PanelData {

@@ -65,7 +65,7 @@ void main() {
 
     testWidgets('lists show their values and the options the server sent', (tester) async {
       await pumpPanel(tester, rangerJson(), FakeRunner());
-      expect(find.text('count: 2'), findsOneWidget);
+      expect(find.text('Count: 2'), findsOneWidget);
       expect(find.text('Undead'), findsOneWidget);
     });
   });
@@ -75,10 +75,10 @@ void main() {
       tester,
     ) async {
       await pumpPanel(tester, bardJson(), FakeRunner());
-      expect(find.text('2 / 3 uses'), findsOneWidget);
-      expect(find.byKey(const Key('bardic-inspiration-roll')), findsOneWidget);
+      expect(find.text('2 / 3 uses'), findsNWidgets(2));
+      expect(find.byKey(const Key('bardic-inspiration-use')), findsOneWidget);
       expect(find.byKey(const Key('song-of-rest-roll')), findsOneWidget);
-      expect(find.text('Roll 1d8'), findsNWidgets(2));
+      expect(find.text('Roll 1d8'), findsOneWidget);
     });
 
     testWidgets('several dice roll as written and a critical doubles them', (tester) async {
@@ -101,7 +101,7 @@ void main() {
 
   testWidgets('warlock lists and notes draw the values sent by the server', (tester) async {
     await pumpPanel(tester, warlockJson(), FakeRunner());
-    expect(find.text('known: 4'), findsOneWidget);
+    expect(find.text('Known: 4'), findsOneWidget);
     expect(find.text('Agonizing Blast'), findsOneWidget);
     expect(find.byKey(const Key('mystic-arcanum-value-spell-level')), findsOneWidget);
   });

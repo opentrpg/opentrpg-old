@@ -10,8 +10,9 @@ class PanelContext {
     required this.canEdit,
     required this.runner,
     required this.featureTitle,
-    required this.listBuilder,
     this.featureInfo,
+    this.spellInfo,
+    this.preparedMax,
     this.slots = const [],
     this.openItem,
     this.uses = const {},
@@ -22,15 +23,19 @@ class PanelContext {
   final bool canEdit;
   final ClassActionRunner runner;
   final String Function(String feature) featureTitle;
-  final Widget Function(BuildContext context, ListRow row) listBuilder;
   final Widget? Function(String feature)? featureInfo;
+  final Widget? Function(String spell)? spellInfo;
+  final int? preparedMax;
   final List<SpellSlot> slots;
   final void Function(BuildContext context, ListRow row, PanelItem item)? openItem;
   final Map<String, PanelUses> uses;
   final Future<bool> Function(BuildContext context, String spell)? confirmConcentration;
 
-  Future<bool> run(PanelRow row, Map<String, Object?> params) =>
+  Future<List<PanelEffectResult>?> runForResults(PanelRow row, Map<String, Object?> params) =>
       runner.runClassAction(classIndex, row, params);
+
+  Future<bool> run(PanelRow row, Map<String, Object?> params) async =>
+      await runForResults(row, params) != null;
 
   String titleOf(PanelRow row) => switch (row.feature) {
     final feature? => featureTitle(feature),

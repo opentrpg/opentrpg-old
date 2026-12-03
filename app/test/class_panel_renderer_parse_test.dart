@@ -81,7 +81,7 @@ void main() {
       ('wolf', 'Wolf', '1/4'),
       ('bat', 'Bat', '0'),
     ]);
-    expect((rows[2] as ListRow).items, isEmpty);
+    expect((rows[2] as ListRow).items.single.id, 'surge');
   });
 
   test('every icon of the contract maps to an app icon', () {

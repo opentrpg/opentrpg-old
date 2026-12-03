@@ -10,11 +10,10 @@ import '../combat_errors.dart';
 import '../panel/class_action_runner.dart';
 import '../panel/panel_rows.dart';
 import 'lay_on_hands_target_sheet.dart';
+import 'panel_result_messages.dart';
 import 'panel_support.dart';
 
 const poolTargetParam = 'targetCharacterId';
-
-const _silentKinds = {'state', 'concentrate', 'heal'};
 
 class ControllerClassActionRunner implements ClassActionRunner {
   const ControllerClassActionRunner({
@@ -28,13 +27,17 @@ class ControllerClassActionRunner implements ClassActionRunner {
   final CharacterDetail character;
 
   @override
-  Future<bool> runClassAction(String classIndex, PanelRow row, Map<String, Object?> params) async {
+  Future<List<PanelEffectResult>?> runClassAction(
+    String classIndex,
+    PanelRow row,
+    Map<String, Object?> params,
+  ) async {
     final title = _titleOf(row);
     final roll = _roll(row, params);
     var sent = roll == null ? params : {...params, 'value': roll.total};
     if (row is PoolRow && params['target'] == PanelTarget.other.name) {
       final target = await _pickTarget();
-      if (target == null || !context.mounted) return false;
+      if (target == null || !context.mounted) return null;
       sent = {...sent, poolTargetParam: target};
     }
     var results = const <PanelEffectResult>[];
@@ -44,19 +47,17 @@ class ControllerClassActionRunner implements ClassActionRunner {
         character,
       ).runClassAction(classIndex, row.id, sent, title: title);
     });
-    if (done && context.mounted) _announce(results);
-    if (done && roll != null) ref.read(diceControllerProvider.notifier).record(roll, label: title);
-    return done;
+    if (!done) return null;
+    if (context.mounted) _announce(title, params, results);
+    if (roll != null) ref.read(diceControllerProvider.notifier).record(roll, label: title);
+    return results;
   }
 
-  void _announce(List<PanelEffectResult> results) {
+  void _announce(String title, Map<String, Object?> params, List<PanelEffectResult> results) {
     final l = context.l5e;
     final lines = [
-      for (final r in results.where((r) => !_silentKinds.contains(r.kind)))
-        if (r.text != null && r.text!.isNotEmpty)
-          r.text!
-        else if (r.success != null)
-          r.success! ? l.panelResultSuccess : l.panelResultFailure,
+      for (final r in results)
+        ?panelResultMessage(l, r, title: title, ended: params['end'] == true),
     ];
     if (lines.isNotEmpty) showCombatMessage(context, lines.join('\n'));
   }

@@ -6,7 +6,7 @@
   preferences (a convenience: without storage it is not kept).
 - Tabs (`CombatSection`, keyed `combat-tab-<section>`): Actions (attacks, castable spells, class
   rows), Spells (slots, spells by level, class rows, "Prepare spells"), Resources (every limited
-  use), Status (conditions, the six stats, inspiration and desperation), More (companions,
+  use), Status (conditions, the six stats, inspiration), More (companions,
   consumables or combat items, class reminders, rests). A section with nothing to show loses its tab
   (`combatSectionsOf`).
 - Portrait: header and tabs never scroll. On a short screen (`isShortScreen`) only the tabs stay
@@ -29,8 +29,8 @@
 - `runCombat` runs an action with the combat error texts (`describeCombatError`: network failures
   say nothing changed, a 400 shows the server's reason). Without a context the texts come from the
   device locale. `promptNumber` asks for a whole number.
-- Rage, Wild Shape and Reckless Attack are local, not stored, switches kept for the whole session
-  (`combat_state.dart`).
+- Rage, Wild Shape and Reckless Attack are server states of the class panel; the attack rows only
+  draw what the server sends (a state's modifiers arrive in the attack bonus, damage and breakdown).
 
 ## Hit points and states
 - `HpStrip`: large tabular figures (" / max" edits the maximum as the `hitPointsMax` override,

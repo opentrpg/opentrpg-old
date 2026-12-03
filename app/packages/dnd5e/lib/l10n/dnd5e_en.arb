@@ -2468,8 +2468,6 @@
   "layOnHandsTargetError": "Could not load the party. Type the name below.",
   "layOnHandsTargetOther": "Another creature",
   "layOnHandsTargetConfirm": "Heal",
-  "sorcererSubclassTables": "Subclass tables",
-  "sorcererSubclassTablesHint": "Look up the result of a roll.",
   "spellbookCantrip": "Cantrip",
   "arcaneRecoveryTitle": "Arcane Recovery",
   "arcaneRecoveryDialogSelected": "Levels selected: {sum} / {budget}",
@@ -3082,14 +3080,6 @@
     "placeholders": {
       "range": {
         "type": "int"
-      }
-    }
-  },
-  "attacksRageDamage": "Rage {bonus} to damage",
-  "@attacksRageDamage": {
-    "placeholders": {
-      "bonus": {
-        "type": "String"
       }
     }
   },
@@ -5903,7 +5893,6 @@
   "inventoryMenuAttune": "Attune",
   "sellAttuned": "You cannot sell an attuned item.",
   "combatPanelError": "This class panel could not be read.",
-  "combatPanelListUnavailable": "This list is not available.",
   "panelEnd": "End",
   "panelItemChallenge": "CR {value}",
   "@panelItemChallenge": {
@@ -5961,8 +5950,6 @@
   },
   "panelCancel": "Cancel",
   "panelAmountLabel": "Amount",
-  "panelResultSuccess": "Success.",
-  "panelResultFailure": "Failure.",
   "panelConvertNone": "No slot can be converted right now.",
   "panelConvertSlotChip": "Level {level} → +{points}",
   "@panelConvertSlotChip": {
@@ -5983,6 +5970,98 @@
       },
       "level": {
         "type": "int"
+      }
+    }
+  },
+  "panelDieSpend": "Spend",
+  "panelModifierDamage": "{value} damage",
+  "@panelModifierDamage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "panelModifierAttack": "{value} to attack",
+  "@panelModifierAttack": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "panelItemPrepared": "Prepared",
+  "panelItemNotPrepared": "Not prepared",
+  "panelPreparedCount": "{count} of {max} prepared",
+  "@panelPreparedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "panelResultRoll": "{outcome, select, success{Rolled {value}: success.} other{Rolled {value}: failure.}}",
+  "@panelResultRoll": {
+    "placeholders": {
+      "outcome": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "panelResultHeal": "{target, select, self{You recover {value} hit points.} other{Another creature recovers {value} hit points.}}",
+  "@panelResultHeal": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "panelResultDie": "One use spent: {dice}.",
+  "@panelResultDie": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "panelResultStateStarted": "{name} started.",
+  "@panelResultStateStarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panelResultStateEnded": "{name} ended.",
+  "@panelResultStateEnded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panelResultConcentrating": "Concentrating: {name}.",
+  "@panelResultConcentrating": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panelRollTableMissing": "The table {name} is not in the catalog.",
+  "@panelRollTableMissing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
     }
   }

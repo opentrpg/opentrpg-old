@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
+import 'package:opentrpg_dnd5e/characters/models.dart';
 
 import 'class_panel_renderer_fixtures.dart' show bardJson, wizardJson;
 import 'class_panels_fixtures.dart';
@@ -41,6 +42,27 @@ void main() {
       });
     });
 
+    testWidgets('the spellbook counts the prepared spells against the sheet maximum', (
+      tester,
+    ) async {
+      final repo = panelsRepo(
+        wizardClasses,
+        [wizardJson()],
+        spellcasting: const [
+          {
+            'classIndex': 'wizard',
+            'ability': 'int',
+            'saveDc': 13,
+            'attackBonus': 5,
+            'preparedMax': 6,
+          },
+        ],
+      );
+      await pumpClassPanels(tester, characters: repo);
+      expect(textClassPanels(tester, 'spellbook-prepared-count'), '1 of 6 prepared');
+      expect(find.byKey(const Key('spellbook-prepared-magic-missile')), findsOneWidget);
+    });
+
     testWidgets('a spent Arcane Recovery stays disabled', (tester) async {
       final repo = panelsRepo(wizardClasses, [wizardJson(recovery: false)]);
       await pumpClassPanels(tester, characters: repo);
@@ -53,11 +75,27 @@ void main() {
       final repo = panelsRepo(bardClasses, [bardJson()]);
       await pumpClassPanels(tester, characters: repo);
       expect(find.textContaining('(level 9)'), findsOneWidget);
-      expect(find.text('2 / 3 uses'), findsOneWidget);
+      expect(find.text('2 / 3 uses'), findsNWidgets(2));
       expect(find.byKey(const Key('song-of-rest-die')), findsOneWidget);
       await tapClassPanels(tester, 'cutting-words-use');
       expect(repo.runs.single.row, 'cutting-words');
       expect(repo.runs.single.params, isEmpty);
+    });
+
+    testWidgets('Bardic Inspiration spends a use and rolls its die; Song of Rest only rolls', (
+      tester,
+    ) async {
+      final repo = panelsRepo(bardClasses, [bardJson()]);
+      repo.results = const [PanelEffectResult(kind: 'die', value: 1, dice: 'd8')];
+      await pumpClassPanels(tester, characters: repo, face: 6);
+      await tapClassPanels(tester, 'bardic-inspiration-use');
+      expect(repo.runs.single.row, 'bardic-inspiration');
+      expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '6');
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('song-of-rest-use')), findsNothing);
+      await tapClassPanels(tester, 'song-of-rest-roll');
+      expect(repo.runs, hasLength(1));
     });
 
     testWidgets('whoever is neither owner nor DM sees the panel without acting', (tester) async {

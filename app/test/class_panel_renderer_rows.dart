@@ -1,64 +1,10 @@
-Map<String, Object?> rowJson(String id, String kind, Map<String, Object?> fields) => {
-  'id': id,
-  'kind': kind,
-  'feature': null,
-  'actionKind': null,
-  'icon': null,
-  'label': null,
-  'text': null,
-  'resource': null,
-  'uses': null,
-  'spend': null,
-  'targets': null,
-  'die': null,
-  'bonus': null,
-  'crit': false,
-  'cost': null,
-  'effects': null,
-  'values': null,
-  'source': null,
-  'filter': null,
-  'items': null,
-  'available': true,
-  'active': false,
-  ...fields,
-};
+import 'class_panel_row_json.dart';
 
-Map<String, Object?> effectJson(String kind, Map<String, Object?> fields) => {
-  'kind': kind,
-  'resource': null,
-  'amount': null,
-  'expr': null,
-  'min': null,
-  'max': null,
-  'target': null,
-  'from': null,
-  'to': null,
-  'table': null,
-  'budget': null,
-  'maxSlotLevel': null,
-  'label': null,
-  'crit': false,
-  'compareOp': null,
-  'compareValue': null,
-  'key': null,
-  'rounds': null,
-  'spell': null,
-  'baseDice': null,
-  'dicePerLevel': null,
-  'cap': null,
-  'bonusVs': null,
-  ...fields,
-};
+export 'class_panel_row_json.dart';
 
-Map<String, Object?> panelJson(
-  String classIndex,
-  int level,
-  List<Map<String, Object?>> rows, {
-  String? subclassIndex,
-}) => {'classIndex': classIndex, 'subclassIndex': subclassIndex, 'level': level, 'rows': rows};
-
-Map<String, Object?> usesJson(int max, int used) => {'max': max, 'used': used};
+const rageModifiers = [
+  {'kind': 'damageBonus', 'value': 3, 'condition': 'meleeStrength'},
+];
 
 Map<String, Object?> barbarianJson({bool active = false, bool available = true}) =>
     panelJson('barbarian', 9, [
@@ -69,8 +15,9 @@ Map<String, Object?> barbarianJson({bool active = false, bool available = true})
         'label': 'Rage',
         'cost': {'resource': 'rage', 'amount': 1},
         'effects': [
-          effectJson('state', {'key': 'raging', 'rounds': 10}),
+          effectJson('state', {'key': 'raging', 'rounds': 10, 'modifiers': rageModifiers}),
         ],
+        'costUses': usesJson(4, 1),
         'available': available,
         'active': active,
       }),
@@ -78,6 +25,7 @@ Map<String, Object?> barbarianJson({bool active = false, bool available = true})
         'feature': 'rage',
         'text': 'Rage damage bonus on Strength melee weapon attacks',
         'values': {'bonus': '3'},
+        'valueLabels': {'bonus': 'Damage bonus'},
       }),
       rowJson('reckless-attack', 'action', {
         'feature': 'reckless-attack',
@@ -91,6 +39,7 @@ Map<String, Object?> barbarianJson({bool active = false, bool available = true})
         'feature': 'brutal-critical-1-die',
         'text': 'Extra weapon damage dice on a melee critical hit',
         'values': {'dice': '1'},
+        'valueLabels': {'dice': 'Extra dice'},
       }),
     ]);
 
@@ -116,6 +65,7 @@ Map<String, Object?> fighterJson({int used = 0, int level = 5}) => panelJson('fi
     'feature': 'extra-attack-1',
     'text': 'Attacks with each Attack action',
     'values': {'attacks': '2'},
+    'valueLabels': {'attacks': 'Attacks'},
   }),
 ]);
 
@@ -136,6 +86,7 @@ Map<String, Object?> monkJson({int used = 1}) => panelJson('monk', 5, [
     'feature': 'ki',
     'text': 'Ki save DC',
     'values': {'dc': '13'},
+    'valueLabels': {'dc': 'Save DC'},
   }),
   rowJson('flurry-of-blows', 'action', {
     'feature': 'flurry-of-blows',
@@ -188,6 +139,8 @@ Map<String, Object?> listsJson() => panelJson('druid', 4, [
   rowJson('tables', 'list', {
     'feature': 'wild-shape',
     'source': 'rollTables',
-    'items': <Object?>[],
+    'items': [
+      {'id': 'surge', 'name': 'Wild surge', 'detail': 'd100'},
+    ],
   }),
 ]);

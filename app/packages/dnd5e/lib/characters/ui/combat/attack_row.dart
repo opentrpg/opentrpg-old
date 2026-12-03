@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
@@ -20,17 +19,10 @@ import 'combat_support.dart';
 import '../../../dice/d20_rolls.dart';
 
 class AttackRow extends StatefulWidget {
-  const AttackRow({
-    super.key,
-    required this.index,
-    required this.attack,
-    this.rageBonus = 0,
-    this.onDetail,
-  });
+  const AttackRow({super.key, required this.index, required this.attack, this.onDetail});
 
   final int index;
   final CombatAttack attack;
-  final int rageBonus;
   final VoidCallback? onDetail;
 
   @override
@@ -72,7 +64,6 @@ class _AttackRowState extends State<AttackRow> {
     _attack,
     twoHanded: _twoHanded,
     critical: _critical,
-    rageBonus: widget.rageBonus,
     power: _powerAttack,
   );
 
@@ -136,16 +127,6 @@ class _AttackRowState extends State<AttackRow> {
             style: small,
           ),
         AttackWarnings(index: widget.index, warnings: a.warnings),
-        if (widget.rageBonus != 0)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Chip(
-              key: Key('attack-rage-${widget.index}'),
-              avatar: const AppIcon(AppIcons.flame, size: 18),
-              label: Text(l.attacksRageDamage(formatModifier(widget.rageBonus))),
-              visualDensity: VisualDensity.compact,
-            ),
-          ),
       ],
       actions: [
         if (a.powerAttack case final power?)

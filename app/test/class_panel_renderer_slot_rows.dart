@@ -1,4 +1,4 @@
-import 'class_panel_renderer_rows.dart';
+import 'class_panel_row_json.dart';
 
 Map<String, Object?> smiteEffect() => effectJson('spendSlotForDice', {
   'baseDice': '2d8',
@@ -17,12 +17,14 @@ Map<String, Object?> actionRowJson(
   bool available = true,
   bool active = false,
   Map<String, Object?>? cost,
+  Map<String, Object?>? costUses,
 }) => rowJson(id, 'action', {
   'feature': id,
   'icon': 'star',
   'label': label,
   'effects': effects,
   'cost': cost,
+  'costUses': costUses,
   'available': available,
   'active': active,
 });
@@ -33,6 +35,7 @@ Map<String, Object?> paladinFullJson({int lohMax = 25, int lohUsed = 5}) =>
         'feature': 'divine-sense',
         'text': 'Uses per long rest',
         'values': {'uses': '4'},
+        'valueLabels': {'uses': 'Uses'},
       }),
       rowJson('lay-on-hands', 'pool', {
         'feature': 'lay-on-hands',
@@ -54,6 +57,7 @@ Map<String, Object?> paladinFullJson({int lohMax = 25, int lohUsed = 5}) =>
         'feature': 'aura-of-protection',
         'text': 'Saving throw bonus for you and friendly creatures within range',
         'values': {'bonus': '3', 'range': '10'},
+        'valueLabels': {'bonus': 'Bonus', 'range': 'Range'},
       }),
       actionRowJson(
         'sacred-weapon',
@@ -82,6 +86,7 @@ Map<String, Object?> clericJson() => panelJson('cleric', 10, [
     'feature': 'destroy-undead-cr-1-2-or-below',
     'text': 'Turned undead of this challenge rating or lower are destroyed',
     'values': {'cr': '1'},
+    'valueLabels': {'cr': 'Max CR'},
   }),
   actionRowJson('divine-intervention', 'Divine Intervention', [
     effectJson('roll', {
@@ -118,6 +123,7 @@ Map<String, Object?> druidJson({bool active = false, bool recovery = true}) =>
         'feature': 'wild-shape-cr-1-4-or-below-no-flying-or-swim-speed',
         'source': 'beasts',
         'values': {'max-cr': '1/2', 'swim': '1', 'fly': '0'},
+        'valueLabels': {'max-cr': 'Max. CR', 'swim': 'Swimming forms', 'fly': 'Flying forms'},
         'items': [
           {'id': 'wolf', 'name': 'Wolf', 'detail': '1/4'},
           {'id': 'crocodile', 'name': 'Crocodile', 'detail': '1/2'},

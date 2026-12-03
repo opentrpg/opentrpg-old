@@ -4767,18 +4767,6 @@ abstract class Dnd5eLocalizations {
   /// **'Heal'**
   String get layOnHandsTargetConfirm;
 
-  /// No description provided for @sorcererSubclassTables.
-  ///
-  /// In en, this message translates to:
-  /// **'Subclass tables'**
-  String get sorcererSubclassTables;
-
-  /// No description provided for @sorcererSubclassTablesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Look up the result of a roll.'**
-  String get sorcererSubclassTablesHint;
-
   /// No description provided for @spellbookCantrip.
   ///
   /// In en, this message translates to:
@@ -5774,12 +5762,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Critical on {range}-20'**
   String attacksCriticalRange(int range);
-
-  /// No description provided for @attacksRageDamage.
-  ///
-  /// In en, this message translates to:
-  /// **'Rage {bonus} to damage'**
-  String attacksRageDamage(String bonus);
 
   /// No description provided for @attacksPowerTooltip.
   ///
@@ -11218,12 +11200,6 @@ abstract class Dnd5eLocalizations {
   /// **'This class panel could not be read.'**
   String get combatPanelError;
 
-  /// No description provided for @combatPanelListUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'This list is not available.'**
-  String get combatPanelListUnavailable;
-
   /// No description provided for @panelEnd.
   ///
   /// In en, this message translates to:
@@ -11296,18 +11272,6 @@ abstract class Dnd5eLocalizations {
   /// **'Amount'**
   String get panelAmountLabel;
 
-  /// No description provided for @panelResultSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Success.'**
-  String get panelResultSuccess;
-
-  /// No description provided for @panelResultFailure.
-  ///
-  /// In en, this message translates to:
-  /// **'Failure.'**
-  String get panelResultFailure;
-
   /// No description provided for @panelConvertNone.
   ///
   /// In en, this message translates to:
@@ -11325,6 +11289,84 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'{points} → level {level}'**
   String panelConvertPointsChip(int points, int level);
+
+  /// No description provided for @panelDieSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend'**
+  String get panelDieSpend;
+
+  /// No description provided for @panelModifierDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} damage'**
+  String panelModifierDamage(String value);
+
+  /// No description provided for @panelModifierAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} to attack'**
+  String panelModifierAttack(String value);
+
+  /// No description provided for @panelItemPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared'**
+  String get panelItemPrepared;
+
+  /// No description provided for @panelItemNotPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Not prepared'**
+  String get panelItemNotPrepared;
+
+  /// No description provided for @panelPreparedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} prepared'**
+  String panelPreparedCount(int count, int max);
+
+  /// No description provided for @panelResultRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'{outcome, select, success{Rolled {value}: success.} other{Rolled {value}: failure.}}'**
+  String panelResultRoll(String outcome, int value);
+
+  /// No description provided for @panelResultHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'{target, select, self{You recover {value} hit points.} other{Another creature recovers {value} hit points.}}'**
+  String panelResultHeal(String target, int value);
+
+  /// No description provided for @panelResultDie.
+  ///
+  /// In en, this message translates to:
+  /// **'One use spent: {dice}.'**
+  String panelResultDie(String dice);
+
+  /// No description provided for @panelResultStateStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started.'**
+  String panelResultStateStarted(String name);
+
+  /// No description provided for @panelResultStateEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ended.'**
+  String panelResultStateEnded(String name);
+
+  /// No description provided for @panelResultConcentrating.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentrating: {name}.'**
+  String panelResultConcentrating(String name);
+
+  /// No description provided for @panelRollTableMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The table {name} is not in the catalog.'**
+  String panelRollTableMissing(String name);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

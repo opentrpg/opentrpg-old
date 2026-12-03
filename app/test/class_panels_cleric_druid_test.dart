@@ -15,7 +15,7 @@ void main() {
       expect(find.byKey(const Key('class-panel-cleric')), findsOneWidget);
       expect(find.text('1 / 2 uses'), findsOneWidget);
       expect(find.byKey(const Key('destroy-undead-value-cr')), findsOneWidget);
-      expect(textClassPanels(tester, 'destroy-undead-value-cr'), '1');
+      expect(textClassPanels(tester, 'destroy-undead-value-cr'), 'Max CR: 1');
 
       await tapClassPanels(tester, 'turn-undead-use');
       expect(repo.runs.single.classIndex, 'cleric');
@@ -33,16 +33,13 @@ void main() {
 
     testWidgets('the results of the effects are shown after the run', (tester) async {
       final repo = panelsRepo(clericClasses, [clericJson()]);
-      repo.results = const [PanelEffectResult(kind: 'roll', success: true)];
+      repo.results = const [PanelEffectResult(kind: 'roll', value: 7, success: true)];
       await pumpClassPanels(tester, characters: repo);
       await tapClassPanels(tester, 'divine-intervention-use');
-      expect(find.text('Success.'), findsOneWidget);
-      repo.results = const [PanelEffectResult(kind: 'roll', text: 'Your deity does not answer')];
+      expect(find.text('Rolled 7: success.'), findsOneWidget);
+      repo.results = const [PanelEffectResult(kind: 'roll', value: 62, success: false)];
       await tapClassPanels(tester, 'divine-intervention-use');
-      expect(find.text('Your deity does not answer'), findsOneWidget);
-      repo.results = const [PanelEffectResult(kind: 'roll', success: false)];
-      await tapClassPanels(tester, 'divine-intervention-use');
-      expect(find.text('Failure.'), findsOneWidget);
+      expect(find.text('Rolled 62: failure.'), findsOneWidget);
     });
 
     testWidgets('Preserve Life heals another with a fixed amount and no params', (tester) async {
@@ -80,9 +77,9 @@ void main() {
 
     testWidgets('the forms list draws the limits sent as values', (tester) async {
       await pumpClassPanels(tester, characters: panelsRepo(druidClasses, [druidJson()]));
-      expect(textClassPanels(tester, 'wild-shape-forms-value-max-cr'), 'max-cr: 1/2');
-      expect(textClassPanels(tester, 'wild-shape-forms-value-swim'), 'swim: 1');
-      expect(textClassPanels(tester, 'wild-shape-forms-value-fly'), 'fly: 0');
+      expect(textClassPanels(tester, 'wild-shape-forms-value-max-cr'), 'Max. CR: 1/2');
+      expect(textClassPanels(tester, 'wild-shape-forms-value-swim'), 'Swimming forms: 1');
+      expect(textClassPanels(tester, 'wild-shape-forms-value-fly'), 'Flying forms: 0');
     });
 
     testWidgets('without a server panel a druid draws no Dart panel', (tester) async {

@@ -75,12 +75,14 @@ RowHeader _header(JsonObj o) => RowHeader(
   resource: o.optStr('resource'),
 );
 
-PanelUses _uses(JsonObj o) {
-  final uses = o.obj('uses');
+PanelUses _usesOf(JsonObj o, String key) {
+  final uses = o.obj(key);
   return PanelUses(max: uses.integer('max'), used: uses.integer('used'));
 }
 
-PanelUses? _optUses(JsonObj o) => o.has('uses') ? _uses(o) : null;
+PanelUses _uses(JsonObj o) => _usesOf(o, 'uses');
+
+PanelUses? _optUses(JsonObj o, [String key = 'uses']) => o.has(key) ? _usesOf(o, key) : null;
 
 PanelRow _counter(JsonObj o) => CounterRow(_header(o), uses: _uses(o));
 
@@ -120,6 +122,7 @@ PanelRow _action(JsonObj o) {
     cost: cost == null
         ? null
         : PanelCost(resource: cost.str('resource'), amount: cost.integer('amount')),
+    costUses: _optUses(o, 'costUses'),
     uses: _optUses(o),
   );
 }
@@ -136,18 +139,45 @@ Map<String, String>? _values(JsonObj o) {
         };
 }
 
-PanelRow _note(JsonObj o) => NoteRow(_header(o), text: o.str('text'), values: _values(o));
+Map<String, String>? _valueLabels(JsonObj o, Map<String, String>? values) {
+  if (values == null) return null;
+  final labels = o.optObj('valueLabels');
+  final missing = values.keys.where((k) => labels?.map[k] is! String);
+  if (missing.isNotEmpty) {
+    throw PanelParseException('${o.path}.valueLabels: no label for "${missing.first}"');
+  }
+  return {for (final k in values.keys) k: labels!.map[k]! as String};
+}
 
-PanelRow _list(JsonObj o) => ListRow(
-  _header(o),
-  source: o.named('source', _sources),
-  filter: o.optStr('filter'),
-  values: _values(o),
-  items: [
-    for (final (i, item) in (o.optList('items') ?? const []).indexed)
-      _item(JsonObj.of(item, '${o.path}.items[$i]')),
-  ],
+PanelRow _note(JsonObj o) {
+  final values = _values(o);
+  return NoteRow(
+    _header(o),
+    text: o.str('text'),
+    values: values,
+    valueLabels: _valueLabels(o, values),
+  );
+}
+
+PanelRow _list(JsonObj o) {
+  final values = _values(o);
+  return ListRow(
+    _header(o),
+    source: o.named('source', _sources),
+    filter: o.optStr('filter'),
+    values: values,
+    valueLabels: _valueLabels(o, values),
+    items: [
+      for (final (i, item) in (o.optList('items') ?? const []).indexed)
+        _item(JsonObj.of(item, '${o.path}.items[$i]')),
+    ],
+  );
+}
+
+PanelItem _item(JsonObj o) => PanelItem(
+  id: o.str('id'),
+  name: o.str('name'),
+  detail: o.optStr('detail'),
+  prepared: o.has('prepared') && o.flag('prepared'),
+  description: o.has('description') ? o.strings('description').join('\n\n') : null,
 );
-
-PanelItem _item(JsonObj o) =>
-    PanelItem(id: o.str('id'), name: o.str('name'), detail: o.optStr('detail'));

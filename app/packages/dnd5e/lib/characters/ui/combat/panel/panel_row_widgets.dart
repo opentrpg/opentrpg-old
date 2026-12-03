@@ -96,29 +96,45 @@ class DieRowView extends StatelessWidget {
   final DieRow row;
   final PanelContext panel;
 
-  @override
-  Widget build(BuildContext context) {
+  Future<void> _spend(BuildContext context) async {
+    final results = await panel.runForResults(row, const {});
+    if (results == null || !context.mounted) return;
+    final dice = results.where((r) => r.kind == 'die').firstOrNull?.dice;
+    await rollAndShow(context, dice ?? row.expression, label: panel.titleOf(row));
+  }
+
+  Widget? _action(BuildContext context) {
     final l = context.l5e;
-    return PanelFrame(
-      row: row,
-      panel: panel,
-      cost: usesText(context, row.uses),
-      details: [
-        Text(row.bonus == null ? row.die : '${row.die} (${row.bonus})', key: Key('${row.id}-die')),
-        if (row.crit)
-          CriticalDamageRoll(
-            expression: row.expression,
-            label: panel.titleOf(row),
-            keyPrefix: row.id,
-          ),
-      ],
-      action: row.crit
-          ? null
-          : FilledButton(
-              key: Key('${row.id}-roll'),
-              onPressed: () => rollAndShow(context, row.expression, label: panel.titleOf(row)),
-              child: Text(l.panelRollDie(row.expression)),
-            ),
+    if (row.resource != null) {
+      final left = row.uses?.remaining ?? 1;
+      return FilledButton(
+        key: Key('${row.id}-use'),
+        onPressed: panel.canEdit && left > 0 ? () => _spend(context) : null,
+        child: Text(l.panelDieSpend),
+      );
+    }
+    if (row.crit) return null;
+    return FilledButton(
+      key: Key('${row.id}-roll'),
+      onPressed: () => rollAndShow(context, row.expression, label: panel.titleOf(row)),
+      child: Text(l.panelRollDie(row.expression)),
     );
   }
+
+  @override
+  Widget build(BuildContext context) => PanelFrame(
+    row: row,
+    panel: panel,
+    cost: usesText(context, row.uses),
+    details: [
+      Text(row.bonus == null ? row.die : '${row.die} (${row.bonus})', key: Key('${row.id}-die')),
+      if (row.crit)
+        CriticalDamageRoll(
+          expression: row.expression,
+          label: panel.titleOf(row),
+          keyPrefix: row.id,
+        ),
+    ],
+    action: _action(context),
+  );
 }

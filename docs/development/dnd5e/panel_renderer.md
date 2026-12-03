@@ -15,15 +15,19 @@ per-class Dart panels and no Dart rule tables for classes: a pack class declares
   - `CounterRow`: `uses` (`PanelUses`: `max`, `used`, `remaining`).
   - `PoolRow`: `uses`, `spend` (`SliderSpend`, or `FixedSpend`), `targets` (self/other).
   - `DieRow`: `die` (`d8` is one die, `2d6` is rolled as written), optional `bonus`, `crit`,
-    optional `uses`. The row only rolls locally; the server has no endpoint for it.
-  - `ActionRow`: `label`, `available`, `active`, `cost`, `effects`, optional `uses`.
-  - `NoteRow`: `text`, optional `values` (name to resolved text).
-  - `ListRow`: `source`, `filter?`, `values?`, `items` (`{id, name, detail?}` resolved by the
-    server).
-- `PanelEffect` (`panel_effects.dart`) mirrors the resolved effect (closed set of kinds).
+    optional `uses`. With a `resource` the row also runs on the server (one use per run); without
+    one (song of rest) it only rolls locally and the server would answer 400.
+  - `ActionRow`: `label`, `available`, `active`, `cost`, `costUses` (remaining/max of the cost
+    resource), `effects`, optional `uses`.
+  - `NoteRow`: `text`, optional `values` (name to resolved text) with `valueLabels`.
+  - `ListRow`: `source`, `filter?`, `values?` with `valueLabels`, `items` (`{id, name, detail?,
+    prepared?, description?}` resolved by the server; `description` joins the option's paragraphs).
+    A value without a label fails parsing (the contract requires labels).
+- `PanelEffect` (`panel_effects.dart`) mirrors the resolved effect (closed set of kinds); a `state`
+  effect also carries `modifiers` (`PanelModifier`: kind, value, condition).
 - Icons: the contract names map to catalog icons in `panel_json.dart`.
-- Pack texts (`label`, `text`, values, item names) are shown as given, values as
-  `<name>: <value>`. Button labels, "uses", "CR n" and "Level n" come from the catalog (`panel*`).
+- Pack texts (`label`, `text`, value labels, item names) are shown as given, values as
+  `<label>: <value>`. Button labels, "uses", "CR n" and "Level n" come from the catalog (`panel*`).
 
 ## Parser rule
 Every JSON field name and kind string lives in `panel_json.dart` and `panel_effects.dart`.
@@ -34,10 +38,14 @@ nothing falls back. A row takes its title from its `feature`; an `action` or a `
 ## Executor contract
 Widgets never call per-class endpoints. Each tap goes through
 `ClassActionRunner.runClassAction(classIndex, row, params)`, which maps to the single
-`POST .../characters/{id}/class-actions {classIndex, row, params}` and returns `{character,
-results}`. After a run the host applies the character and shows the `text` (or "Success."/
-"Failure.") of every result except `state`, `concentrate` and `heal`, whose `text` is an
-identifier, not a message.
+`POST .../characters/{id}/class-actions {classIndex, row, params}` and returns the typed results
+(`kind`, `value`, `dice`, `target`, `success`), or `null` when the run failed. Results carry no
+text: the messages are the client's (`panel_result_messages.dart`, catalog keys `panelResult*`):
+roll success or failure with the value, heal and pool amount with the target, die dice, state
+started or ended (`params.end`), concentration started. Other kinds are silent.
+
+A `die` row with a `resource` shows a spend button (`<id>-use`): it runs the row, then rolls the
+`dice` of the result locally and shows them. Rows without a resource only show the roll button.
 
 `panel_choice.dart` gathers what the row's effects ask from the player before the single call:
 - `spendSlotForDice`: `slot_dice_dialog.dart` (slot, Critical, `bonusVs`) sends `{slotLevel}` and
@@ -55,11 +63,26 @@ identifier, not a message.
   `value` for `heal`/`roll` effects with dice (rolled locally and kept in the dice history).
 
 ## Widget inputs
-`PanelContext` carries `classIndex`, `canEdit`, the runner, `featureTitle`, `listBuilder` (the
-`rollTables` source, see below), `featureInfo`, `slots`, `uses`, `openItem` and
-`confirmConcentration`. It reads no providers. `PanelView(rows:, panel:)` draws one widget per kind
-with keys `<row id>-<element>`: `-row`, `-uses`, `-use`, `-end`, `-active`, `-slider`, `-amount`,
-`-use-self`, `-use-other`, `-die`, `-roll`, `-critical`, `-text`, `-value-<name>`, `-item-<id>`.
+`PanelContext` carries `classIndex`, `canEdit`, the runner, `featureTitle`, `featureInfo`,
+`spellInfo` (info button of a `concentrate` effect's spell), `preparedMax` (the class's
+`sheet.spellcasting[].preparedMax`), `slots`, `uses`, `openItem` and `confirmConcentration`. It
+reads no providers. `PanelView(rows:, panel:)` draws one widget per kind with keys
+`<row id>-<element>`: `-row`, `-uses`, `-use`, `-end`, `-active`, `-modifier-<n>`, `-slider`,
+`-amount`, `-use-self`, `-use-other`, `-die`, `-roll`, `-critical`, `-text`, `-value-<name>`,
+`-item-<id>`, `-description-<id>`, `-prepared-<id>`, `-prepared-count`; roll tables are
+`roll-table-open-<table key>`.
+
+- While an action row is `active`, its state `modifiers` are listed under it (`+3 damage`). The
+  attack rows draw nothing about them: the server applies them to `combat.attacks` (bonus, damage
+  and a breakdown line labelled with the row), so the client has no rage rule.
+- A `spellbook` list marks each item `prepared` and, when `preparedMax` is known, shows "x of max
+  prepared". A `classFeatures` item with a `description` is an expandable tile.
+- A `rollTables` list draws one button per item; the host opens the existing roll table sheet with
+  the table's entries from the catalog (by the item id, the table key), or an entry-less table
+  with the item's dice when the catalog has none.
+- An action row with a `concentrate` effect shows an info button for its spell. The critical hit
+  roll is client side from the spell: `spell_extra_damage.dart` maps the spell index to its extra
+  dice (only Hunter's Mark, `1d6`); the server row carries no dice for it.
 
 ## Host (`panel_host/`)
 - `combat.panels[]` is parsed in `CombatSummary` (`models/combat_panels.dart`). A malformed element
@@ -68,9 +91,8 @@ with keys `<row id>-<element>`: `-row`, `-uses`, `-use`, `-end`, `-active`, `-sl
   without an error draws nothing.
 - `ServerPanelGroup` builds the `PanelContext` (feature titles through `featureLabel`, info through
   `FeatureInfoButton`). `ControllerClassActionRunner` runs rows through `runCombat`.
-- Items open the beast sheet (`beasts`) or the spell detail (`spellbook`); option items
-  (`classFeatures`) have no detail page because the item id is an option index.
-- `rollTables` lists still use the client roll tables (`PanelRollTables`): the server sends no
-  items for them yet.
+- Items open the beast sheet (`beasts`), the spell detail (`spellbook`) or the roll table sheet
+  (`rollTables`); option items (`classFeatures`) have no detail page because the item id is an
+  option index.
 - `critical_damage_roll.dart` (die rows with `crit`) and `lay_on_hands_target_sheet.dart` are the
   generic pieces kept from the old panels.

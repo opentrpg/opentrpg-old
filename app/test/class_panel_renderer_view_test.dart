@@ -13,7 +13,7 @@ void main() {
     expect(find.byKey(const Key('rage-end')), findsNothing);
     expect(find.byKey(const Key('rage-damage-text')), findsOneWidget);
     expect(find.byKey(const Key('rage-damage-value-bonus')), findsOneWidget);
-    expect(find.text('3'), findsOneWidget);
+    expect(find.text('Damage bonus: 3'), findsOneWidget);
     final first = tester.getTopLeft(find.byKey(const Key('rage-row'))).dy;
     expect(first, lessThan(tester.getTopLeft(find.byKey(const Key('brutal-critical-row'))).dy));
   });
@@ -83,6 +83,7 @@ void main() {
     expect(find.text('CR 1/4'), findsOneWidget);
     expect(find.text('Level 1'), findsOneWidget);
     expect(find.text('Cantrip'), findsOneWidget);
-    expect(find.byKey(const Key('tables-list')), findsOneWidget);
+    expect(find.byKey(const Key('roll-table-open-surge')), findsOneWidget);
+    expect(find.text('Wild surge (d100)'), findsOneWidget);
   });
 }

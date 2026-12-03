@@ -17,8 +17,8 @@ Map<String, Object?> wizardJson({bool recovery = true}) => panelJson('wizard', 4
     'icon': 'book',
     'source': 'spellbook',
     'items': [
-      {'id': 'magic-missile', 'name': 'Magic Missile', 'detail': '1'},
-      {'id': 'light', 'name': 'Light', 'detail': '0'},
+      {'id': 'magic-missile', 'name': 'Magic Missile', 'detail': '1', 'prepared': true},
+      {'id': 'light', 'name': 'Light', 'detail': '0', 'prepared': false},
     ],
   }),
 ]);
@@ -41,10 +41,21 @@ Map<String, Object?> sorcererJson({int used = 1}) => panelJson('sorcerer', 3, [
     'source': 'classFeatures',
     'filter': 'metamagic',
     'items': [
-      {'id': 'quickened-spell', 'name': 'Quickened Spell', 'detail': null},
+      {
+        'id': 'quickened-spell',
+        'name': 'Quickened Spell',
+        'detail': null,
+        'description': ['Cast a spell with a casting time of 1 action as a bonus action.'],
+      },
     ],
   }),
-  rowJson('wild-tables', 'list', {'feature': 'metamagic-1', 'source': 'rollTables'}),
+  rowJson('wild-tables', 'list', {
+    'feature': 'metamagic-1',
+    'source': 'rollTables',
+    'items': [
+      {'id': 'surge-example', 'name': 'Wild surge', 'detail': 'd100'},
+    ],
+  }),
 ]);
 
 Map<String, Object?> warlockJson() => panelJson('warlock', 11, [
@@ -54,14 +65,21 @@ Map<String, Object?> warlockJson() => panelJson('warlock', 11, [
     'source': 'classFeatures',
     'filter': 'eldritch-invocations',
     'values': {'known': '4'},
+    'valueLabels': {'known': 'Known'},
     'items': [
-      {'id': 'agonizing-blast', 'name': 'Agonizing Blast', 'detail': null},
+      {
+        'id': 'agonizing-blast',
+        'name': 'Agonizing Blast',
+        'detail': null,
+        'description': ['Add your Charisma modifier to the damage of eldritch blast.'],
+      },
     ],
   }),
   rowJson('mystic-arcanum', 'note', {
     'feature': 'mystic-arcanum-6th-level',
     'text': 'Highest spell level of your arcanum spells, each cast once per long rest',
     'values': {'spell-level': '6'},
+    'valueLabels': {'spell-level': 'Arcanum level'},
   }),
 ]);
 
@@ -69,6 +87,7 @@ Map<String, Object?> bardJson({int used = 1}) => panelJson('bard', 9, [
   rowJson('bardic-inspiration', 'die', {
     'feature': 'bardic-inspiration-d6',
     'icon': 'music',
+    'resource': 'bardic-inspiration',
     'die': 'd8',
     'uses': usesJson(3, used),
   }),
@@ -78,25 +97,28 @@ Map<String, Object?> bardJson({int used = 1}) => panelJson('bard', 9, [
     'Cutting Words',
     const [],
     cost: {'resource': 'bardic-inspiration', 'amount': 1},
+    costUses: usesJson(3, 1),
   ),
 ], subclassIndex: 'lore');
 
-Map<String, Object?> rangerJson() => panelJson('ranger', 6, [
+Map<String, Object?> rangerJson({bool marking = false}) => panelJson('ranger', 6, [
   rowJson('favored-enemy', 'list', {
     'feature': 'favored-enemy-1-type',
     'source': 'classFeatures',
     'values': {'count': '2'},
+    'valueLabels': {'count': 'Count'},
     'items': [
       {'id': 'undead', 'name': 'Undead', 'detail': null},
     ],
   }),
   actionRowJson('hunters-mark', 'Hunter\'s Mark', [
     effectJson('concentrate', {'spell': 'hunters-mark'}),
-  ]),
+  ], active: marking),
   rowJson('extra-attack', 'note', {
     'feature': 'ranger-extra-attack',
     'text': 'Attacks with each Attack action',
     'values': {'attacks': '2'},
+    'valueLabels': {'attacks': 'Attacks'},
   }),
 ]);
 

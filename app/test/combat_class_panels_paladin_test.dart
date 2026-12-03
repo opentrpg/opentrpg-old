@@ -61,7 +61,7 @@ void main() {
       final repo = panelsRepo(paladinOnlyClasses, [paladinFullJson()]);
       await pumpCombat(tester, characters: repo);
       expect(find.byKey(const Key('aura-of-protection-value-range')), findsOneWidget);
-      expect(find.text('10'), findsOneWidget);
+      expect(find.text('Range: 10'), findsOneWidget);
       expect(find.byKey(const Key('divine-sense-value-uses')), findsOneWidget);
     });
   });

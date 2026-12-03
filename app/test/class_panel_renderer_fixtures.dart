@@ -26,11 +26,16 @@ class RunCall {
 
 class FakeRunner implements ClassActionRunner {
   final calls = <RunCall>[];
+  List<PanelEffectResult> results = const [];
 
   @override
-  Future<bool> runClassAction(String classIndex, PanelRow row, Map<String, Object?> params) async {
+  Future<List<PanelEffectResult>?> runClassAction(
+    String classIndex,
+    PanelRow row,
+    Map<String, Object?> params,
+  ) async {
     calls.add(RunCall(classIndex, row, params));
-    return true;
+    return results;
   }
 }
 
@@ -47,6 +52,8 @@ PanelContext makeContext(
   List<SpellSlot> slots = slotsFixture,
   Map<String, PanelUses> uses = const {},
   Future<bool> Function(BuildContext, String)? confirmConcentration,
+  int? preparedMax,
+  void Function(BuildContext, ListRow, PanelItem)? openItem,
 }) => PanelContext(
   classIndex: classIndex,
   canEdit: canEdit,
@@ -55,7 +62,9 @@ PanelContext makeContext(
   uses: uses,
   confirmConcentration: confirmConcentration,
   featureTitle: (feature) => 'Feature $feature',
-  listBuilder: (context, row) => Text('list ${row.id}', key: Key('${row.id}-list')),
+  preparedMax: preparedMax,
+  openItem: openItem,
+  spellInfo: (spell) => Text('info $spell', key: Key('spell-info-$spell')),
 );
 
 Future<void> pumpPanel(
@@ -65,6 +74,8 @@ Future<void> pumpPanel(
   bool canEdit = true,
   List<SpellSlot> slots = slotsFixture,
   Future<bool> Function(BuildContext, String)? confirmConcentration,
+  int? preparedMax,
+  void Function(BuildContext, ListRow, PanelItem)? openItem,
 }) async {
   final data = parsePanels([json]).single;
   await tester.pumpWidget(
@@ -82,6 +93,8 @@ Future<void> pumpPanel(
                 slots: slots,
                 uses: panelUsesByResource(data.rows),
                 confirmConcentration: confirmConcentration,
+                preparedMax: preparedMax,
+                openItem: openItem,
               ),
             ),
           ),

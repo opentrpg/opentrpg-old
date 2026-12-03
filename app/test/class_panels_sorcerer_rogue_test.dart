@@ -52,7 +52,7 @@ void main() {
       expect(find.textContaining('deep wellspring'), findsOneWidget);
     });
 
-    testWidgets('a rollTables row keeps the subclass tables and looks up the result', (
+    testWidgets('a rollTables row lists the server tables as buttons and looks up the result', (
       tester,
     ) async {
       final repo = panelsRepo(sorcererClasses, [sorcererJson()], spellSlots: _slots);
@@ -84,6 +84,17 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+
+    testWidgets('a table missing from the catalog shows a message instead of a sheet', (
+      tester,
+    ) async {
+      final repo = panelsRepo(sorcererClasses, [sorcererJson()], spellSlots: _slots);
+      final catalog = FakeCatalogRepository(rollTableList: const []);
+      await pumpClassPanels(tester, characters: repo, catalog: catalog);
+      await tapClassPanels(tester, 'roll-table-open-surge-example');
+      expect(find.byKey(const Key('roll-table-input')), findsNothing);
+      expect(find.textContaining('is not in the catalog'), findsOneWidget);
     });
   });
 

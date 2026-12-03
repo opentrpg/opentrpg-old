@@ -4,7 +4,8 @@ class PanelEffectResult {
   const PanelEffectResult({
     required this.kind,
     this.value,
-    this.text,
+    this.dice,
+    this.target,
     this.success,
     this.targetCharacterId,
   });
@@ -12,7 +13,8 @@ class PanelEffectResult {
   factory PanelEffectResult.fromJson(Map<String, dynamic> json) => PanelEffectResult(
     kind: json['kind'] is String ? json['kind'] as String : '',
     value: json['value'] is num ? (json['value'] as num).toInt() : null,
-    text: json['text'] is String ? json['text'] as String : null,
+    dice: json['dice'] is String ? json['dice'] as String : null,
+    target: json['target'] is String ? json['target'] as String : null,
     success: json['success'] is bool ? json['success'] as bool : null,
     targetCharacterId: json['targetCharacterId'] is String
         ? json['targetCharacterId'] as String
@@ -21,7 +23,8 @@ class PanelEffectResult {
 
   final String kind;
   final int? value;
-  final String? text;
+  final String? dice;
+  final String? target;
   final bool? success;
   final String? targetCharacterId;
 }

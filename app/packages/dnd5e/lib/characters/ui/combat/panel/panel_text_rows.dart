@@ -2,12 +2,34 @@ import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/motion/flash.dart';
 
 import '../../../../l10n/dnd5e_l10n.dart';
+import '../../../domain/character_format.dart';
+import 'critical_damage_roll.dart';
 import 'panel_choice.dart';
 import 'panel_context.dart';
 import 'panel_effects.dart';
 import 'panel_frame.dart';
 import 'panel_row_widgets.dart';
 import 'panel_rows.dart';
+import 'spell_extra_damage.dart';
+
+Iterable<String> _concentrationSpells(ActionRow row) => [
+  for (final e in row.effects)
+    if (e.kind == PanelEffectKind.concentrate && e.spell != null) e.spell!,
+];
+
+Iterable<String> _markedSpells(ActionRow row) =>
+    _concentrationSpells(row).where(spellExtraDamage.containsKey);
+
+List<Widget> _modifierLines(BuildContext context, ActionRow row) {
+  final l = context.l5e;
+  return [
+    for (final (i, m) in [for (final e in row.effects) ...e.modifiers].indexed)
+      Text(switch (m.kind) {
+        PanelModifierKind.damageBonus => l.panelModifierDamage(formatModifier(m.value)),
+        PanelModifierKind.attackBonus => l.panelModifierAttack(formatModifier(m.value)),
+      }, key: Key('${row.id}-modifier-$i')),
+  ];
+}
 
 class ActionRowView extends StatefulWidget {
   const ActionRowView({super.key, required this.row, required this.panel});
@@ -49,14 +71,24 @@ class _ActionRowViewState extends State<ActionRowView> {
       row: row,
       panel: panel,
       title: panel.titleOf(row),
-      cost: usesText(context, row.uses),
-      details: [if (row.active) Text(context.l5e.panelActive, key: Key('${row.id}-active'))],
+      cost: usesText(context, row.costUses ?? row.uses),
+      details: [
+        if (row.active) Text(context.l5e.panelActive, key: Key('${row.id}-active')),
+        if (row.active) ..._modifierLines(context, row),
+        for (final spell in _markedSpells(row))
+          CriticalDamageRoll(
+            expression: spellExtraDamage[spell]!,
+            label: panel.titleOf(row),
+            keyPrefix: row.id,
+          ),
+      ],
       action: FilledButton(
         key: Key('${row.id}-use'),
         onPressed: panel.canEdit && row.available ? _use : null,
         child: Text(row.label),
       ),
       actions: [
+        for (final spell in _concentrationSpells(row)) ?panel.spellInfo?.call(spell),
         if (row.active && row.endable)
           OutlinedButton(
             key: Key('${row.id}-end'),
@@ -91,53 +123,12 @@ class NoteRowView extends StatelessWidget {
           Text(row.text, key: Key('${row.id}-text')),
           if (values != null)
             for (final entry in values.entries)
-              Text(entry.value, key: Key('${row.id}-value-${entry.key}')),
+              Text(
+                '${row.valueLabels?[entry.key] ?? entry.key}: ${entry.value}',
+                key: Key('${row.id}-value-${entry.key}'),
+              ),
         ],
       ),
-    );
-  }
-}
-
-class ListRowView extends StatelessWidget {
-  const ListRowView({super.key, required this.row, required this.panel});
-
-  final ListRow row;
-  final PanelContext panel;
-
-  String? _detail(BuildContext context, PanelItem item) {
-    final detail = item.detail;
-    final l = context.l5e;
-    if (detail == null || detail.isEmpty) return null;
-    return switch (row.source) {
-      PanelListSource.beasts => l.panelItemChallenge(detail),
-      PanelListSource.spellbook =>
-        detail == '0' ? l.spellbookCantrip : l.panelItemSpellLevel(detail),
-      _ => detail,
-    };
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (row.source == PanelListSource.rollTables) return panel.listBuilder(context, row);
-    return PanelFrame(
-      row: row,
-      panel: panel,
-      details: [
-        for (final entry in (row.values ?? const <String, String>{}).entries)
-          Text('${entry.key}: ${entry.value}', key: Key('${row.id}-value-${entry.key}')),
-        for (final item in row.items)
-          ListTile(
-            key: Key('${row.id}-item-${item.id}'),
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            title: Text(item.name),
-            onTap: panel.openItem == null ? null : () => panel.openItem!(context, row, item),
-            trailing: switch (_detail(context, item)) {
-              final detail? => Text(detail),
-              null => null,
-            },
-          ),
-      ],
     );
   }
 }

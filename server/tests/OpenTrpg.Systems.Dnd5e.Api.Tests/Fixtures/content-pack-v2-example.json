@@ -33,7 +33,7 @@
           "name": "Juramento del Faro",
           "description": ["Texto de ejemplo: conoces el truco luz y puedes lanzar un destello tantas veces como tu bonificador por competencia."],
           "grants": { "cantrips": ["light"] },
-          "resource": { "key": "tierras-ejemplo-destello", "name": "Destello", "max": "proficiencyBonus", "recharge": "LongRest" }
+          "resource": { "key": "tierras-ejemplo-destello", "name": "Destello", "max": "prof", "recharge": "LongRest" }
         }
       ]
     }

@@ -8,30 +8,10 @@ import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_dnd5e/characters/domain/combat_math.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers/dice_helpers.dart';
+
+export 'helpers/dice_helpers.dart';
 import 'helpers/fakes.dart';
-
-/// Answers the given faces in order (1-based), repeating the last one.
-class SequenceRandom implements Random {
-  SequenceRandom(this.faces);
-
-  /// Every die shows [face].
-  SequenceRandom.always(int face) : faces = [face];
-
-  final List<int> faces;
-  int _next = 0;
-
-  @override
-  int nextInt(int max) {
-    final face = faces[_next < faces.length ? _next++ : faces.length - 1];
-    return (face - 1).clamp(0, max - 1);
-  }
-
-  @override
-  double nextDouble() => 0;
-
-  @override
-  bool nextBool() => false;
-}
 
 void main() {
   group('DiceExpression.parse', () {
@@ -77,7 +57,6 @@ void main() {
     });
 
     test('r2 repite una vez los 1 y los 2', () {
-      // d1 = 1 -> 5, d2 = 6, d3 = 2 -> 2 (solo se repite una vez).
       final result = DiceExpression.parse('3d6r2').roll(SequenceRandom([1, 5, 6, 2, 2]));
       final dice = result.pieces.single.dice;
       expect(dice.map((d) => d.value), [5, 6, 2]);
@@ -137,18 +116,14 @@ void main() {
       expect(roll('1d20+5', [20]).isCritical, isTrue);
       expect(roll('1d20+5', [1]).isFumble, isTrue);
       expect(roll('1d20+5', [10]).isCritical, isFalse);
-      // Ventaja: cuenta el dado que se queda.
       expect(roll('adv', [3, 20]).isCritical, isTrue);
       expect(roll('adv', [1, 1]).isFumble, isTrue);
       expect(roll('adv', [1, 12]).isFumble, isFalse);
       expect(roll('dis', [1, 20]).isFumble, isTrue);
-      // Bendición: sigue siendo un solo d20.
       expect(roll('1d20+1d4', [20, 2]).isCritical, isTrue);
-      // Otros dados o varios d20 no son críticos.
       expect(roll('2d20', [20, 20]).isCritical, isFalse);
       expect(roll('1d20+1d20', [20, 20]).isCritical, isFalse);
       expect(roll('1d12', [12]).isCritical, isFalse);
-      // Rango de crítico ampliado (19-20): solo con un único d20.
       expect(roll('1d20+5', [19]).isCriticalFrom(19), isTrue);
       expect(roll('1d20+5', [19]).isCriticalFrom(20), isFalse);
       expect(roll('1d20+5', [18]).isCriticalFrom(19), isFalse);
@@ -175,140 +150,6 @@ void main() {
       expect(d20Expression(5), '1d20+5');
       expect(d20Expression(-1, mode: AdvantageMode.disadvantage), 'dis-1');
       expect(d20Expression(0, mode: AdvantageMode.advantage), 'adv');
-    });
-  });
-
-  group('combat_math', () {
-    test('el daño consume primero los PG temporales y no baja de 0', () {
-      expect(applyDamage(hp: 20, temp: 3, amount: 2), (hp: 20, temp: 1));
-      expect(applyDamage(hp: 20, temp: 3, amount: 5), (hp: 18, temp: 0));
-      expect(applyDamage(hp: 4, temp: 0, amount: 9), (hp: 0, temp: 0));
-    });
-
-    test('la curación no pasa del máximo', () {
-      expect(applyHealing(hp: 20, max: 28, amount: 5), 25);
-      expect(applyHealing(hp: 20, max: 28, amount: 50), 28);
-      expect(applyHealing(hp: 0, max: 0, amount: 3), 3);
-    });
-
-    test('una salvación de muerte tirada suma éxito, fallo, dos fallos o 1 PG', () {
-      final success = applyDeathSaveRoll(natural: 10, successes: 1, failures: 1);
-      expect((success.successes, success.failures, success.revived), (2, 1, false));
-      final failure = applyDeathSaveRoll(natural: 9, successes: 1, failures: 1);
-      expect((failure.successes, failure.failures), (1, 2));
-      final one = applyDeathSaveRoll(natural: 1, successes: 0, failures: 2);
-      expect(one.failures, 3);
-      final twenty = applyDeathSaveRoll(natural: 20, successes: 2, failures: 2);
-      expect((twenty.successes, twenty.failures, twenty.revived), (0, 0, true));
-      expect(applyDeathSaveRoll(natural: 15, successes: 3, failures: 0).successes, 3);
-    });
-
-    test('las salvaciones de muerte se marcan y se desmarcan', () {
-      expect(toggleDeathSave(0, 0), 1);
-      expect(toggleDeathSave(1, 2), 3);
-      expect(toggleDeathSave(2, 1), 1);
-      expect(toggleDeathSave(3, 0), 1);
-    });
-  });
-
-  group('historial y favoritos', () {
-    DiceResult roll(String text) => DiceExpression.parse(text).roll(SequenceRandom.always(3));
-
-    Future<ProviderContainer> open(Map<String, Object> stored, {SharedPreferences? prefs}) async {
-      SharedPreferences.setMockInitialValues(stored);
-      final container = ProviderContainer(
-        overrides: [
-          localPreferencesProvider.overrideWithValue(
-            prefs ?? await SharedPreferences.getInstance(),
-          ),
-          dnd5eSystemsOverride(),
-        ],
-      );
-      addTearDown(container.dispose);
-      return container;
-    }
-
-    test('guarda las últimas 100 tiradas y las recupera al reabrir', () async {
-      final container = await open({});
-      final controller = container.read(diceControllerProvider.notifier);
-      for (var i = 0; i < 105; i++) {
-        controller.record(roll('1d20+$i'), label: i == 104 ? 'Última' : null);
-      }
-      controller.toggleFavorite('2d6+3');
-
-      final state = container.read(diceControllerProvider);
-      expect(state.history, hasLength(diceHistoryLimit));
-      expect(state.history.first.expression, '1d20+104');
-      expect(state.history.first.label, 'Última');
-      expect(state.history.first.total, 3 + 104);
-      expect(state.history.last.expression, '1d20+5');
-      expect(state.favorites, ['2d6+3']);
-
-      // Otro arranque con las mismas preferencias.
-      final prefs = await SharedPreferences.getInstance();
-      final reopened = ProviderContainer(
-        overrides: [localPreferencesProvider.overrideWithValue(prefs)],
-      );
-      addTearDown(reopened.dispose);
-      final restored = reopened.read(diceControllerProvider);
-      expect(restored.history, hasLength(diceHistoryLimit));
-      expect(restored.history.first.label, 'Última');
-      expect(restored.favorites, ['2d6+3']);
-
-      reopened.read(diceControllerProvider.notifier).toggleFavorite('2d6+3');
-      reopened.read(diceControllerProvider.notifier).clearHistory();
-      expect(reopened.read(diceControllerProvider).history, isEmpty);
-      expect(reopened.read(diceControllerProvider).favorites, isEmpty);
-      expect(prefs.getStringList('dice.history'), isEmpty);
-    });
-
-    test('sin almacenamiento el historial vive en memoria', () {
-      final container = ProviderContainer();
-      addTearDown(container.dispose);
-      container.read(diceControllerProvider.notifier).record(roll('1d6'));
-      expect(container.read(diceControllerProvider).history, hasLength(1));
-    });
-
-    test(
-      'el historial guarda el tipo de tirada y solo resalta ataques y salvaciones de muerte',
-      () async {
-        final container = await open({});
-        final controller = container.read(diceControllerProvider.notifier);
-        final one = DiceExpression.parse('1d20+5').roll(SequenceRandom.always(1));
-        controller.record(one, label: 'Iniciativa');
-        controller.record(one, label: 'Ataque: Espada', kind: RollKind.attack);
-        final history = container.read(diceControllerProvider).history;
-        expect(history[1].kind, RollKind.check);
-        expect(history[1].fumble, isTrue);
-        expect(history[1].showsFumble, isFalse);
-        expect(history[1].natural, 1);
-        expect(history[0].kind, RollKind.attack);
-        expect(history[0].showsFumble, isTrue);
-
-        final restored = DiceHistoryEntry.tryFromJson(history[0].toJson())!;
-        expect(restored.kind, RollKind.attack);
-        expect(restored.natural, 1);
-      },
-    );
-
-    test('las tiradas guardadas sin tipo se deducen de la etiqueta', () async {
-      final container = await open({
-        'dice.history': [
-          '{"expression":"1d20+5","total":6,"label":"Iniciativa","fumble":true}',
-          '{"expression":"1d20+5","total":6,"label":"Ataque: Espada","fumble":true}',
-          '{"expression":"1d20","total":20,"label":"Salvación de muerte","critical":true}',
-        ],
-      });
-      final history = container.read(diceControllerProvider).history;
-      expect(history.map((e) => e.kind), [RollKind.check, RollKind.attack, RollKind.deathSave]);
-      expect(history.map((e) => e.showsFumble || e.showsCritical), [false, true, true]);
-    });
-
-    test('las líneas corruptas del historial se saltan y el resto se conserva', () async {
-      final container = await open({
-        'dice.history': ['no es json', '[]', '{"expression":"1d4","total":3,"detail":"[3]"}'],
-      });
-      expect(container.read(diceControllerProvider).history.map((e) => e.expression), ['1d4']);
     });
   });
 }

@@ -8,23 +8,18 @@ import 'package:desktop_multi_window/desktop_multi_window.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/config/app_config.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
+import 'package:opentrpg_core/l10n/device_locale.dart';
 import 'package:opentrpg_core/core/projector/table_projector.dart';
 import 'package:opentrpg_core/features/settings/data/appearance_controller.dart';
 
 import 'projector_app.dart';
 
-/// The table as a second window with an engine of its own
-/// (desktop_multi_window). It is created the first time it is opened, with
-/// its waiting screen, and only receives what "Llevar a la mesa" sends
-/// ([show]) and the live content of that map ([refresh]), as bytes: it needs
-/// neither the network nor the session. On KWin (and its forks) it is sent to
-/// a screen other than the DM's and put in full screen ([placeTableWindow]).
 class MultiWindowProjectorOutput implements ProjectorOutput {
   MultiWindowProjectorOutput(this._ref, {this.placeWindow = placeTableWindow});
 
   final Ref _ref;
 
-  /// Moves the table to the other screen; replaced in tests.
   final Future<void> Function() placeWindow;
 
   WindowController? _window;
@@ -33,7 +28,6 @@ class MultiWindowProjectorOutput implements ProjectorOutput {
 
   static const _channel = WindowMethodChannel(ProjectorApp.channel);
 
-  /// How long a new table window may take to start listening.
   static const _startTimeout = Duration(seconds: 8);
 
   @override
@@ -57,17 +51,11 @@ class MultiWindowProjectorOutput implements ProjectorOutput {
     );
     _window = created;
     await created.show();
-    // Closed from its title bar: the DM's window says the table is off.
     _changes ??= onWindowsChanged.listen((_) => unawaited(_checkStillOpen()));
-    // Ready when its channel answers: then it has its title too, which is how
-    // the compositor finds it.
     await _invoke('reset');
     unawaited(placeWindow());
   }
 
-  /// Sends [method] to the table. A table window just created needs a moment
-  /// to register its channel ("unknown registered channel"): the message is
-  /// retried until it listens.
   Future<void> _invoke(String method, [Object? arguments]) async {
     final deadline = DateTime.now().add(_startTimeout);
     while (true) {
@@ -113,16 +101,9 @@ class MultiWindowProjectorOutput implements ProjectorOutput {
   }
 }
 
-/// Title of the table window, set by [ProjectorApp]; the compositor finds it
-/// by this caption.
-String get tableWindowTitle => '${AppConfig.appName} · Mesa';
+String get tableWindowTitle =>
+    lookupCoreLocalizations(deviceLocale()).projectorWindowTitle(AppConfig.appName);
 
-/// Only the compositor can move a window to another screen (neither Flutter
-/// nor Wayland let an app pick one). On KWin and its forks a script goes in
-/// through D-Bus: it finds the table by its title, sends it to a screen other
-/// than the DM's window and puts it in full screen. With a single screen it
-/// does nothing, so it never covers the DM. Elsewhere the call fails silently
-/// and the window stays where the system put it.
 Future<void> placeTableWindow() async {
   if (!Platform.isLinux) return;
   final script =
@@ -165,8 +146,7 @@ Future<void> placeTableWindow() async {
   } finally {
     try {
       await file?.delete();
-    } on Object {
-      // Already gone.
-    }
+      // ignore: empty_catches
+    } on Object {}
   }
 }

@@ -1,32 +1,29 @@
 import 'package:desktop_multi_window/desktop_multi_window.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:opentrpg_core/core/config/app_config.dart';
 import 'package:opentrpg_core/core/projector/table_projector.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/features/maps/ui/table_scene_view.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
-/// The window of the table (TV or projector). It shows its waiting screen
-/// until the DM brings a scene with "Llevar a la mesa": it has no network, no
-/// session and no way to load anything by itself. Always dark (the room is),
-/// in the set of the DM. F11 toggles full screen; Escape leaves it.
+import 'multi_window_projector.dart';
+
 class ProjectorApp extends StatelessWidget {
   const ProjectorApp({super.key, this.palette});
 
-  /// The `window` argument of this window.
   static const windowKind = 'table';
 
-  /// Channel between the DM's window and this one.
   static const channel = 'opentrpg/table';
 
-  /// Key of the DM's set (`AppPalette.name`).
   final String? palette;
 
   @override
   Widget build(BuildContext context) {
     final set = AppPalette.values.where((p) => p.name == palette).firstOrNull ?? AppPalette.ember;
     return MaterialApp(
-      title: '${AppConfig.appName} · Mesa',
+      title: tableWindowTitle,
+      localizationsDelegates: CoreLocalizations.localizationsDelegates,
+      supportedLocales: CoreLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(palette: set),
       home: const ProjectorScreen(),
@@ -34,11 +31,9 @@ class ProjectorApp extends StatelessWidget {
   }
 }
 
-/// What the table shows: the last scene received, or the waiting screen.
 class ProjectorScreen extends StatefulWidget {
   const ProjectorScreen({super.key, this.listen = true});
 
-  /// False in tests: no window channel.
   final bool listen;
 
   @override
@@ -56,17 +51,14 @@ class ProjectorScreenState extends State<ProjectorScreen> {
   void initState() {
     super.initState();
     if (widget.listen) {
-      // Unidirectional: the DM's window only sends, so it never joins a pair.
-      // (Bidirectional, the default, only lets two registered windows talk.)
       const WindowMethodChannel(
         ProjectorApp.channel,
         mode: ChannelMode.unidirectional,
       ).setMethodCallHandler(handle);
-      _window.invokeMethod<void>('setTitle', '${AppConfig.appName} · Mesa').ignore();
+      _window.invokeMethod<void>('setTitle', tableWindowTitle).ignore();
     }
   }
 
-  /// A message of the DM's window: a scene, a pause or a reset.
   Future<void> handle(MethodCall call) async {
     switch (call.method) {
       case 'scene':
@@ -113,9 +105,8 @@ class ProjectorScreenState extends State<ProjectorScreen> {
     setState(() => _fullScreen = on);
     try {
       await _window.invokeMethod<void>('setFullScreen', on);
-    } on MissingPluginException {
-      // Not on the desktop runner (tests): the flag is enough.
-    }
+      // ignore: empty_catches
+    } on MissingPluginException {}
   }
 
   @override
@@ -141,7 +132,7 @@ class ProjectorScreenState extends State<ProjectorScreen> {
                   left: 16,
                   bottom: 16,
                   child: Text(
-                    'Lleva esta ventana a la TV y pulsa F11 para verla a pantalla completa.',
+                    context.l10n.projectorHint,
                     key: const Key('table-hint'),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
                   ),

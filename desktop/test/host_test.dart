@@ -6,11 +6,8 @@ import 'package:opentrpg_core/core/systems/system_registry.dart';
 import 'package:opentrpg_desktop/main.dart';
 import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
-/// The `flutter:` section of a pubspec from `assets:` on (assets and fonts).
 String _assetsAndFonts(String pubspec) => pubspec.substring(pubspec.indexOf('  assets:'));
 
-/// The desktop host (`opentrpg_desktop`, phase 42): the same systems, assets
-/// and fonts as the Android app, taken from the same files.
 void main() {
   test('el anfitrión de escritorio registra D&D 5e', () {
     final container = ProviderContainer(
@@ -24,7 +21,6 @@ void main() {
     final desktop = File('pubspec.yaml').readAsStringSync();
     final app = File('../app/pubspec.yaml').readAsStringSync();
     expect(_assetsAndFonts(desktop), _assetsAndFonts(app));
-    // desktop/assets is a link to app/assets: same keys, no copies.
     expect(Link('assets').targetSync(), '../app/assets');
     expect(File('assets/brand/opentrpg-mark.svg').existsSync(), isTrue);
   });

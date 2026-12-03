@@ -9,8 +9,6 @@ import '../../app/test/helpers/encounter_fakes.dart';
 import '../../app/test/helpers/fakes.dart';
 import '../../app/test/helpers/party_fakes.dart';
 
-/// "Ver hoja completa" opens the full sheet of the character (in a new tab on
-/// the computer), never a summary of it.
 void main() {
   AppFakes fakes() => AppFakes(
     campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.owner)]),

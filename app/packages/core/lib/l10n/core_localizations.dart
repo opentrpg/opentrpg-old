@@ -9452,6 +9452,18 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'No list price (0 gp)'**
   String get shopCatalogNoPrice;
+
+  /// No description provided for @projectorWindowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} · Table'**
+  String projectorWindowTitle(String app);
+
+  /// No description provided for @projectorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move this window to the TV and press F11 to view it in full screen.'**
+  String get projectorHint;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

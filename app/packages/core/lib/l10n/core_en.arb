@@ -3367,5 +3367,14 @@
       }
     }
   },
-  "shopCatalogNoPrice": "No list price (0 gp)"
+  "shopCatalogNoPrice": "No list price (0 gp)",
+  "projectorWindowTitle": "{app} · Table",
+  "@projectorWindowTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorHint": "Move this window to the TV and press F11 to view it in full screen."
 }

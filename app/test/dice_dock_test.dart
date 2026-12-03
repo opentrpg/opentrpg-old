@@ -6,18 +6,12 @@ import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/item_fakes.dart';
 
-/// The dice button never covers a control of the sheet: at 400 dp, at 1.0 and
-/// 1.3x, in "Combate" and "Inventario", at rest and at the end of the list, no
-/// enabled ink response (a button, a row, a chip) shows under it.
-
 const _size = Size(400, 860);
 
 final _fab = find.byKey(const Key('dice-fab'));
 
 Rect _globalRect(RenderBox box) => box.localToGlobal(Offset.zero) & box.size;
 
-/// The part of [element] on screen: its rectangle clipped by the viewports
-/// that hold it.
 Rect _visibleRect(Element element) {
   var rect = _globalRect(element.renderObject! as RenderBox);
   element.visitAncestorElements((ancestor) {
@@ -29,17 +23,14 @@ Rect _visibleRect(Element element) {
   return rect;
 }
 
-/// The enabled ink responses on screen whose visible part meets the dice
-/// button, described for the failure message.
 List<String> _controlsUnderFab(WidgetTester tester) {
   final fab = tester.getRect(_fab);
   final fabElements = _fab.evaluate().toSet();
   final found = <String>[];
-  for (final element in find
-      .byWidgetPredicate(
-        (w) => w is InkResponse && (w.onTap != null || w.onLongPress != null),
-      )
-      .evaluate()) {
+  for (final element
+      in find
+          .byWidgetPredicate((w) => w is InkResponse && (w.onTap != null || w.onLongPress != null))
+          .evaluate()) {
     var inFab = false;
     element.visitAncestorElements((a) {
       inFab = fabElements.contains(a);
@@ -61,7 +52,6 @@ List<String> _controlsUnderFab(WidgetTester tester) {
   return found;
 }
 
-/// Scrolls the innermost vertical list of the page to its end.
 Future<void> _scrollToEnd(WidgetTester tester) async {
   final lists = find.byWidgetPredicate(
     (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
@@ -139,7 +129,6 @@ void main() {
     final fab = tester.getRect(_fab);
     expect(fab.top, greaterThanOrEqualTo(dock.top));
     expect(fab.right, _size.width - 16);
-    // The content ends where the dock starts.
     final list = find.descendant(
       of: find.byKey(const Key('combat-view')),
       matching: find.byWidgetPredicate(
@@ -164,9 +153,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('dice-dock')), findsNothing);
     expect(_fab, findsOneWidget);
-    final list = tester.widget<CustomScrollView>(
-      find.byKey(const Key('combat-section-actions')),
-    );
+    final list = tester.widget<CustomScrollView>(find.byKey(const Key('combat-section-actions')));
     final padding = list.slivers.whereType<SliverPadding>().single.padding;
     expect(padding.resolve(TextDirection.ltr).bottom, greaterThanOrEqualTo(fabClearance));
   });

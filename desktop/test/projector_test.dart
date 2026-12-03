@@ -29,8 +29,6 @@ Future<ProjectorScreenState> _pump(WidgetTester tester) async {
   return tester.state<ProjectorScreenState>(find.byType(ProjectorScreen));
 }
 
-/// Phase 42: the table window (TV or projector) shows only what the DM's
-/// window sends it, and nothing until then.
 void main() {
   test('la escena viaja entera por el canal entre ventanas', () {
     final scene = _scene();
@@ -106,7 +104,8 @@ void main() {
     await screen.handle(MethodCall('scene', _scene().toMap()));
     await tester.pump();
     final scene = find.byKey(const Key('table-scene-m1'));
-    double mapWidth() => tester.getSize(find.descendant(of: scene, matching: find.byType(Positioned)).first).width;
+    double mapWidth() =>
+        tester.getSize(find.descendant(of: scene, matching: find.byType(Positioned)).first).width;
     final before = mapWidth();
 
     await screen.handle(const MethodCall('view', <Object>[0.4, 0.4, 0.6, 0.6]));

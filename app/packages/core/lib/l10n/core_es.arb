@@ -1559,5 +1559,7 @@
   "shopCatalogSubmitNone": "Elige objetos",
   "shopCatalogSubmitOne": "Añadir 1 objeto",
   "shopCatalogSubmitMany": "Añadir {count} objetos",
-  "shopCatalogNoPrice": "Sin precio de lista (0 po)"
+  "shopCatalogNoPrice": "Sin precio de lista (0 po)",
+  "projectorWindowTitle": "{app} · Mesa",
+  "projectorHint": "Lleva esta ventana a la TV y pulsa F11 para verla a pantalla completa."
 }

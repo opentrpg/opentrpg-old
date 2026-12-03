@@ -5387,4 +5387,12 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get shopCatalogNoPrice => 'No list price (0 gp)';
+
+  @override
+  String projectorWindowTitle(String app) {
+    return '$app · Table';
+  }
+
+  @override
+  String get projectorHint => 'Move this window to the TV and press F11 to view it in full screen.';
 }

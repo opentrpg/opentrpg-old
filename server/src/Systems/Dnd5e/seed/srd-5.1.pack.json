@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.17",
+  "version": "5.1.19",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -3996,6 +3996,12 @@
               "name": "Extra Attack",
               "description": [
                 "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn."
+              ],
+              "modifiers": [
+                {
+                  "kind": "AttacksPerAction",
+                  "value": 2
+                }
               ]
             },
             {
@@ -8459,6 +8465,19 @@
               "name": "Extra Attack",
               "description": [
                 "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. The number of attacks increases to three when you reach 11th level in this class and to four when you reach 20th level in this class."
+              ],
+              "modifiers": [
+                {
+                  "kind": "AttacksPerAction",
+                  "value": {
+                    "byLevel": {
+                      "5": 2,
+                      "11": 3,
+                      "20": 4
+                    },
+                    "scale": "classLevel"
+                  }
+                }
               ]
             }
           ],
@@ -9437,6 +9456,12 @@
               "name": "Extra Attack",
               "description": [
                 "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn."
+              ],
+              "modifiers": [
+                {
+                  "kind": "AttacksPerAction",
+                  "value": 2
+                }
               ]
             },
             {
@@ -10378,6 +10403,12 @@
               "name": "Extra Attack",
               "description": [
                 "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn."
+              ],
+              "modifiers": [
+                {
+                  "kind": "AttacksPerAction",
+                  "value": 2
+                }
               ]
             }
           ],
@@ -11394,6 +11425,12 @@
               "name": "Extra Attack",
               "description": [
                 "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn."
+              ],
+              "modifiers": [
+                {
+                  "kind": "AttacksPerAction",
+                  "value": 2
+                }
               ]
             }
           ],

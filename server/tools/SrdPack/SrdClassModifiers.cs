@@ -18,8 +18,16 @@ internal static class SrdClassModifiers
                 ["simpleMelee"] = true,
             },
         ],
+        "extra-attack-1" => [AttacksPerAction(new JsonObject
+        {
+            ["byLevel"] = new JsonObject { ["5"] = 2, ["11"] = 3, ["20"] = 4 },
+            ["scale"] = "classLevel",
+        })],
+        "barbarian-extra-attack" or "monk-extra-attack" or "paladin-extra-attack" or "ranger-extra-attack" => [AttacksPerAction(2)],
         _ => null,
     };
+
+    private static JsonObject AttacksPerAction(JsonNode value) => new() { ["kind"] = "AttacksPerAction", ["value"] = value };
 
     private static JsonObject NoArmor() => new() { ["armor"] = "None" };
 

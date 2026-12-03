@@ -45,6 +45,9 @@ internal static partial class SrdSnapshot
     private const string Spellcasting = "The SRD class declares how it casts (SpellPreparation, SpellbookStartingSpells) and the rogue "
         + "expertise lists thieves' tools in its filter; the old dataset left both to code.";
 
+    private const string ExtraAttack = "The SRD Extra Attack features carry an AttacksPerAction "
+        + "modifier; the old dataset always made one attack per Attack action.";
+
     private const string Panel = "The SRD class carries its combat panel (PanelJson); the old dataset left it to app code.";
 
     private static readonly Dictionary<string, (string Before, string Now, string Why)> AcceptedDifferences = new(StringComparer.Ordinal)
@@ -112,6 +115,11 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/second-wind"] = ("65a67986344dd5aa", "f59756fa4023e569", ClassResource),
         ["FeatureDefinition/wild-shape-cr-1-4-or-below-no-flying-or-swim-speed"] = ("67365de4389eeeb2", "1423710152fb942b", ClassResource),
         ["FeatureDefinition/barbarian-unarmored-defense"] = ("b757c73feddfb22d", "c863305d1d59ac07", ClassModifier + " " + Conditions),
+        ["FeatureDefinition/barbarian-extra-attack"] = ("deea926670f87bad", "e8577407bfec9c25", ExtraAttack),
+        ["FeatureDefinition/extra-attack-1"] = ("5b7778dd75e58099", "fd115888de56a1aa", ExtraAttack),
+        ["FeatureDefinition/monk-extra-attack"] = ("145bfe1073552268", "538de70b788d7a3c", ExtraAttack),
+        ["FeatureDefinition/paladin-extra-attack"] = ("7660cd0b0dc92176", "0cd8541a14092f6d", ExtraAttack),
+        ["FeatureDefinition/ranger-extra-attack"] = ("e472895a8eb8639f", "03485d34c785daa2", ExtraAttack),
         ["FeatureDefinition/martial-arts"] = ("7e1739fc249681b2", "ea41d91f181146cb", ClassModifier),
         ["FeatureDefinition/monk-unarmored-defense"] = ("dd467daa71fb9f54", "478a1dbe22e1e504", ClassModifier + " " + Conditions),
         ["LevelChoiceRule/rogue/-/1/expertise"] = ("6c4f55f56b3cb196", "052d70141e0c2cc7", Spellcasting),

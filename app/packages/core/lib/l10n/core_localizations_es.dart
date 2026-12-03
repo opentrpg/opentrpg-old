@@ -5228,4 +5228,19 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get originalTextHide => 'Ocultar original';
+
+  @override
+  String get alertsSecretBody => 'Mensaje secreto';
+
+  @override
+  String get alertsOpenAction => 'Abrir';
+
+  @override
+  String get alertsChannelAlerts => 'Avisos de sesión';
+
+  @override
+  String get alertsChannelStill => 'Avisos de sesión sin vibración';
+
+  @override
+  String get alertsChannelQuiet => 'Avisos de sesión silenciosos';
 }

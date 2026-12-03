@@ -24,3 +24,15 @@
   executable (`keyringProbeArgument`). If the child dies, the session is kept in memory only;
   tokens are never written to a plain file. A locked keyring shows its unlock prompt from the
   child, hence the long wait.
+
+## Session alerts
+- The host injects the real alert adapters (`LocalNotificationSink`, `AssetSoundPlayer`); see
+  `alerts.md`. Notifications go over D-Bus (`org.freedesktop.Notifications`, pure Dart, no native
+  library); sounds go through GStreamer (`audioplayers_linux`).
+- Build: `libgstreamer1.0-dev` and `libgstreamer-plugins-base1.0-dev` (CI apt lines in `ci.yml`
+  and `release.yml`). Runtime: GStreamer with the base plugins (Ogg demuxer, Opus decoder).
+- Flatpak: `--talk-name=org.freedesktop.Notifications` and `--socket=pulseaudio`; the
+  freedesktop 25.08 runtime ships GStreamer and its base plugins. The AppImage takes GStreamer
+  from the host, like GTK, so its recipe is unchanged.
+- The window counts as "in the foreground" while it has focus: the Linux embedder reports
+  `inactive` when it loses focus, so a notification is only shown then.

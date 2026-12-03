@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../../features/items/data/models.dart';
+import '../alerts/alert_cue.dart';
+import '../alerts/alert_kind.dart';
 import '../characters/models.dart';
 import '../theme/icons.dart';
 
@@ -102,12 +104,16 @@ class CampaignEventNotice {
     required this.text,
     this.icon,
     this.openSession = false,
+    this.alert,
+    this.cue,
   });
 
   final String id;
   final String text;
   final AppIcons? icon;
   final bool openSession;
+  final AlertKind? alert;
+  final AlertCue? cue;
 }
 
 typedef PartyColumnsBuilder = Widget Function(Widget roster, Widget actions);

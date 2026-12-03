@@ -373,6 +373,10 @@ Each `v*` tag pushed to the repository produces, with the same version `X.Y.Z`:
   is kept as an artifact of the run;
 - the Linux desktop AppImage, single-file Flatpak bundle (`flatpak install --user <file>`) and
   tarball, attached to the same release;
+  session sounds use the system GStreamer (base plugins: Ogg and Opus) for the AppImage and the
+  tarball, and the runtime's for the Flatpak, which may also play audio (PulseAudio) and show
+  desktop notifications (`org.freedesktop.Notifications`); the build machine needs
+  `libgstreamer1.0-dev` and `libgstreamer-plugins-base1.0-dev`;
 - the content pack validator `opentrpg-pack-validate` for linux-x64 and win-x64 and
   `content-pack.schema.json`, attached to the same release;
 - the image `ghcr.io/<owner>/opentrpg-api:X.Y.Z` (and `:latest`), which reports that version in

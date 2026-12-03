@@ -161,7 +161,7 @@ PGHOST=... PGUSER=... PGPASSWORD=... PGDATABASE=<empty db> bash scripts/check-sc
 
 # Client
 cd app && flutter pub get && flutter analyze && flutter test   # analyze walks the 3 packages
-cd desktop && flutter analyze && flutter test && flutter build linux   # apt: clang, cmake, ninja-build, libgtk-3-dev
+cd desktop && flutter analyze && flutter test && flutter build linux   # apt: clang, cmake, ninja-build, libgtk-3-dev, libsecret-1-dev, libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev
 cd app/packages/core && dart run build_runner build --delete-conflicting-outputs   # drift cache
 cd app && flutter run   # the server URL is set inside the app ("Server" screen)
 cd app && flutter build apk --release --dart-define=API_BASE_URL=https://trpg.example.com

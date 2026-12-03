@@ -3553,5 +3553,10 @@
   "sessionsStart": "Start session",
   "sessionsStarted": "Session started.",
   "originalTextShow": "Show original",
-  "originalTextHide": "Hide original"
+  "originalTextHide": "Hide original",
+  "alertsSecretBody": "Secret message",
+  "alertsOpenAction": "Open",
+  "alertsChannelAlerts": "Session alerts",
+  "alertsChannelStill": "Session alerts without vibration",
+  "alertsChannelQuiet": "Quiet session alerts"
 }

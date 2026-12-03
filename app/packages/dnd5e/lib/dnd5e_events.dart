@@ -21,6 +21,13 @@ final class LevelUpGranted extends UnknownCampaignEvent {
   static const type = 'levelUp.granted';
 }
 
+final class LevelUpCompleted extends UnknownCampaignEvent {
+  const LevelUpCompleted({required super.campaignId, super.characterId, super.entityId, super.at})
+    : super(rawType: type);
+
+  static const type = 'levelUp.completed';
+}
+
 final class EncounterUpdated extends UnknownCampaignEvent {
   const EncounterUpdated({required super.campaignId, super.characterId, super.entityId, super.at})
     : super(rawType: type);
@@ -29,7 +36,11 @@ final class EncounterUpdated extends UnknownCampaignEvent {
 }
 
 CampaignEvent dnd5eEventOf(CampaignEvent event) => switch (event) {
-  PartyRest() || PartyNewDay() || LevelUpGranted() || EncounterUpdated() => event,
+  PartyRest() ||
+  PartyNewDay() ||
+  LevelUpGranted() ||
+  LevelUpCompleted() ||
+  EncounterUpdated() => event,
   UnknownCampaignEvent(rawType: PartyRest.type) => PartyRest(
     campaignId: event.campaignId,
     characterId: event.characterId,
@@ -43,6 +54,12 @@ CampaignEvent dnd5eEventOf(CampaignEvent event) => switch (event) {
     at: event.at,
   ),
   UnknownCampaignEvent(rawType: LevelUpGranted.type) => LevelUpGranted(
+    campaignId: event.campaignId,
+    characterId: event.characterId,
+    entityId: event.entityId,
+    at: event.at,
+  ),
+  UnknownCampaignEvent(rawType: LevelUpCompleted.type) => LevelUpCompleted(
     campaignId: event.campaignId,
     characterId: event.characterId,
     entityId: event.entityId,

@@ -1501,5 +1501,10 @@
   "sessionsStart": "Empezar sesión",
   "sessionsStarted": "Sesión empezada.",
   "originalTextShow": "Ver original",
-  "originalTextHide": "Ocultar original"
+  "originalTextHide": "Ocultar original",
+  "alertsSecretBody": "Mensaje secreto",
+  "alertsOpenAction": "Abrir",
+  "alertsChannelAlerts": "Avisos de sesión",
+  "alertsChannelStill": "Avisos de sesión sin vibración",
+  "alertsChannelQuiet": "Avisos de sesión silenciosos"
 }

@@ -9104,6 +9104,36 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Hide original'**
   String get originalTextHide;
+
+  /// No description provided for @alertsSecretBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret message'**
+  String get alertsSecretBody;
+
+  /// No description provided for @alertsOpenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get alertsOpenAction;
+
+  /// No description provided for @alertsChannelAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Session alerts'**
+  String get alertsChannelAlerts;
+
+  /// No description provided for @alertsChannelStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Session alerts without vibration'**
+  String get alertsChannelStill;
+
+  /// No description provided for @alertsChannelQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet session alerts'**
+  String get alertsChannelQuiet;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

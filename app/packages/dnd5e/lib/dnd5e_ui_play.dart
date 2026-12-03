@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/alerts/alert_cue.dart';
+import 'package:opentrpg_core/core/alerts/alert_kind.dart';
 import 'package:opentrpg_core/core/realtime/realtime_events.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
@@ -81,9 +83,17 @@ mixin Dnd5ePlayUi on GameSystemUi {
           id: 'level-up',
           text: l.levelUpCardTitle('$level'),
           openSession: true,
+          alert: AlertKind.levelGranted,
+          cue: AlertCue.levelUp,
         );
       case PartyRest():
-        return CampaignEventNotice(id: 'rest', text: l.dnd5eNoticeRest, icon: AppIcons.campfire);
+        return CampaignEventNotice(
+          id: 'rest',
+          text: l.dnd5eNoticeRest,
+          icon: AppIcons.campfire,
+          alert: AlertKind.rest,
+          cue: AlertCue.rest,
+        );
       default:
         return null;
     }

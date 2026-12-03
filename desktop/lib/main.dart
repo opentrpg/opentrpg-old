@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:desktop_multi_window/desktop_multi_window.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/alerts/asset_sound_player.dart';
+import 'package:opentrpg_core/core/alerts/local_notification_sink.dart';
+import 'package:opentrpg_core/core/alerts/session_alerts.dart';
 import 'package:opentrpg_core/core/app/host_bootstrap.dart';
 import 'package:opentrpg_core/core/app/open_trpg_app.dart';
 import 'package:opentrpg_core/core/auth/token_storage.dart';
@@ -37,6 +40,8 @@ Future<void> main(List<String> args) async {
     ProviderScope(
       overrides: [
         ...await hostOverrides(systems: hostGameSystems),
+        notificationSinkProvider.overrideWithValue(await LocalNotificationSink.create()),
+        soundPlayerProvider.overrideWithValue(AssetSoundPlayer()),
         if (!keystore) tokenStorageProvider.overrideWithValue(TokenStorage(MemorySecretStore())),
         projectorOutputProvider.overrideWith((ref) => MultiWindowProjectorOutput(ref)),
         desktopUiProvider.overrideWithValue(true),

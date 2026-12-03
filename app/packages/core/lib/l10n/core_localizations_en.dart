@@ -5222,4 +5222,19 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get originalTextHide => 'Hide original';
+
+  @override
+  String get alertsSecretBody => 'Secret message';
+
+  @override
+  String get alertsOpenAction => 'Open';
+
+  @override
+  String get alertsChannelAlerts => 'Session alerts';
+
+  @override
+  String get alertsChannelStill => 'Session alerts without vibration';
+
+  @override
+  String get alertsChannelQuiet => 'Quiet session alerts';
 }

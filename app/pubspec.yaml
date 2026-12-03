@@ -24,6 +24,7 @@ dependencies:
 dev_dependencies:
   dio: ^5.11.1
   drift: ^2.35.1
+  flutter_local_notifications: ^23.0.4
   flutter_svg: ^2.3.0
   flutter_test:
     sdk: flutter

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/alerts/session_alerts.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
 import '../../../core/characters/models.dart';
@@ -21,6 +22,7 @@ import '../../../l10n/core_l10n.dart';
 import '../../characters/data/characters_controller.dart';
 import '../../characters/data/characters_repository.dart';
 import '../data/campaigns_controller.dart';
+import 'campaign_alert.dart';
 import 'campaign_shell.dart';
 
 mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
@@ -42,8 +44,21 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
     _notices = null;
   }
 
+  void _alert(AlertKind kind, String key, String body, {AlertCue? cue, bool secret = false}) =>
+      raiseCampaignAlert(
+        ref,
+        campaignId: campaignId,
+        fallbackTitle: context.l10n.campaignShellDefaultName,
+        kind: kind,
+        key: key,
+        body: body,
+        cue: cue,
+        secret: secret,
+      );
+
   void _onMembershipRemoved() {
     ref.invalidate(campaignsControllerProvider);
+    _alert(AlertKind.removed, 'removed:$campaignId', context.l10n.campaignShellRemoved);
     final messenger = ScaffoldMessenger.maybeOf(context);
     final router = GoRouter.of(context);
     router.go(AppRoutes.home);
@@ -80,6 +95,10 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
         .read(campaignSystemUiProvider(campaignId))
         .playerNotice(event, ownCharacter: _ownCharacter);
     if (notice == null || !mounted) return;
+    if (notice.alert case final kind?) {
+      final target = event.characterId ?? event.entityId ?? '';
+      _alert(kind, '${notice.id}:$target', notice.text, cue: notice.cue);
+    }
     final key = 'realtime-notice-${notice.id}';
     final icon = notice.icon;
     final tokens = context.tokens;
@@ -121,6 +140,12 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
         (false, true) => l10n.campaignShellRequestAccepted(type, name, suffix, gm),
         (false, false) => l10n.campaignShellRequestRejected(type, name, suffix, gm),
       };
+      _alert(
+        AlertKind.requestResolved,
+        'request:$requestId',
+        text,
+        cue: accepted ? AlertCue.approved : AlertCue.rejected,
+      );
       showAppMessage(
         context,
         text,
@@ -153,6 +178,8 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
       return;
     }
     if (event is! MessageReceived) return;
+    final id = event.entityId ?? '${event.at}';
+    _alert(AlertKind.secretMessage, 'message:$id', '', cue: AlertCue.message, secret: true);
     const key = 'realtime-notice-message';
     final tokens = context.tokens;
     showAppMessage(

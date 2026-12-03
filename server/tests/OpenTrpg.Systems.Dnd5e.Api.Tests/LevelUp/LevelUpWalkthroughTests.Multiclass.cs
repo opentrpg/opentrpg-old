@@ -101,7 +101,8 @@ public partial class LevelUpWalkthroughTests
         var plan = await PlanAsync(s.Player, hero.Id);
 
         var expertise = Assert.Single(plan.Choices, c => c.Key == "expertise");
-        Assert.Equal((4, 0), (expertise.Choose, expertise.Required));
+        Assert.Equal("thieves-tools", Assert.Single(hero.System().Choices, c => c.Key == "expertise").Selected.Single().Index);
+        Assert.Equal((2, 0), (expertise.Choose, expertise.Required));
         Assert.Empty(expertise.Options);
         Assert.NotNull(expertise.Warning);
         Assert.Contains("No option meets", expertise.Warning, StringComparison.OrdinalIgnoreCase);

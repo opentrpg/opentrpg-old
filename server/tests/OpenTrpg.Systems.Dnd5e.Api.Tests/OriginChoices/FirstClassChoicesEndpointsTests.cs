@@ -73,7 +73,7 @@ public partial class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
 
         var expertise = Assert.Single((await OriginAsync(s.Player, hero.Id)).Choices, c => c.Key == "class.expertise");
         Assert.Equal(("Expertise", 2, 2), (expertise.Kind, expertise.Choose, expertise.Required));
-        Assert.Equal(["acrobatics", "perception", "stealth"], expertise.Options.Select(o => o.Index).Order());
+        Assert.Equal(["acrobatics", "perception", "stealth", "thieves-tools"], expertise.Options.Select(o => o.Index).Order());
 
         Assert.Equal(HttpStatusCode.BadRequest, (await SaveAsync(s.Player, hero.Id, new { key = "class.expertise", selected = new[] { "stealth" } })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await SaveAsync(s.Player, hero.Id, new { key = "class.expertise", selected = new[] { "stealth", "arcana" } })).StatusCode);

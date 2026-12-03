@@ -97,7 +97,14 @@ public sealed class Dnd5eSheetSystem(
         await creationRules.EnsurePatchAsync(loaded, patch, cancellationToken);
         var edit = patch.ToSheetEdit() with { KeepSpellPreparation = keepSpellPreparation };
         await sheets.EnsureCatalogReferencesAsync(loaded, edit, cancellationToken);
+        var firstClass = loaded.OrderedClasses.FirstOrDefault()?.ClassIndex;
         loaded.ApplySheetEdit(edit, now);
+        if ((patch.Classes is not null || patch.Proficiencies is not null)
+            && (loaded.Status == CharacterStatus.Draft || loaded.OrderedClasses.FirstOrDefault()?.ClassIndex != firstClass))
+        {
+            await FirstClassProficiencies.SyncAsync(catalog, loaded, firstClass, cancellationToken);
+        }
+
         await sheets.RecalculateAsync(loaded, cancellationToken);
     }
 

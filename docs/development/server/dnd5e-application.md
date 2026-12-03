@@ -15,6 +15,12 @@
 - Class fixed tool proficiencies are resolved from the proficiency texts: an entry that is an item index,
   or whose index form ("Thieves' Tools" to `thieves-tools`) is one, is a tool; armor and weapon groups are
   left out.
+- The first class's armor, weapon and tool proficiencies are added as `Class` rows by the sheet patch
+  (`FirstClassProficiencies`) while the character is a draft, or when the patch changes its first class
+  (the old class's rows go). Each text is an armor key (`ProficiencyKeys.NormalizeArmor`), a weapon
+  group, or a catalog item found by its index form or singular ("Hand crossbows" to `crossbow-hand`),
+  kept as the item index (a weapon or a tool); other texts are left out. A multiclass adds its
+  `multiclassing.proficiencies` on level-up instead.
 - Race height and weight: height = base + height roll (inches); weight = base + height roll times weight
   roll (pounds). Modifiers are dice expressions ("2d10") or a whole number.
 - Origin choices of races, subraces and backgrounds are saved with `PUT /characters/{id}/origin-choices`.

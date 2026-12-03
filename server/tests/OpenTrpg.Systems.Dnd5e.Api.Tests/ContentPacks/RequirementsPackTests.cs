@@ -48,7 +48,7 @@ public partial class RequirementsPackTests(RequirementsPackApiFactory factory) :
         Assert.Equal((RequirementStates.Unmet, "You do not have it"), (Only("cadena").State, Only("cadena").Reason));
         Assert.Equal((RequirementStates.Unmet, "You have no race"), (Only("raza").State, Only("raza").Reason));
         Assert.Equal((RequirementStates.Unmet, "You cast no spells"), (Only("arcana").State, Only("arcana").Reason));
-        Assert.Equal(("Proficiency with heavy armor", RequirementStates.Unmet, "You do not have it"), (Only("pesada").Label, Only("pesada").State, Only("pesada").Reason));
+        Assert.Equal(("Proficiency with heavy armor", RequirementStates.Met, (string?)null), (Only("pesada").Label, Only("pesada").State, Only("pesada").Reason));
         Assert.Equal(RequirementStates.Unmet, Only("lanzador").State);
         Assert.Equal(("Subclass Senda de Ejemplo", RequirementStates.Unmet), (Only("senda").Label, Only("senda").State));
 

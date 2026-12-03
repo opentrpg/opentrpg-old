@@ -4882,19 +4882,54 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
@@ -4903,7 +4938,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -4919,7 +4954,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -4942,7 +4977,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -4965,7 +5000,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -4988,7 +5023,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -5014,7 +5049,7 @@
       "overrides": [],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -5899,7 +5934,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -6429,7 +6464,7 @@
               "cost": null,
               "requires": null,
               "removeSavingThrows": null,
-              "itemId": "<id49>",
+              "itemId": "<id54>",
               "skillChoicesDelta": 0,
               "parent": null,
               "originalName": null
@@ -6455,7 +6490,7 @@
               "cost": null,
               "requires": null,
               "removeSavingThrows": null,
-              "itemId": "<id50>",
+              "itemId": "<id55>",
               "skillChoicesDelta": 0,
               "parent": null,
               "originalName": null
@@ -6481,7 +6516,7 @@
               "cost": null,
               "requires": null,
               "removeSavingThrows": null,
-              "itemId": "<id51>",
+              "itemId": "<id56>",
               "skillChoicesDelta": 0,
               "parent": null,
               "originalName": null
@@ -7023,7 +7058,7 @@
               "cost": null,
               "requires": null,
               "removeSavingThrows": null,
-              "itemId": "<id49>",
+              "itemId": "<id54>",
               "skillChoicesDelta": 0,
               "parent": null,
               "originalName": null
@@ -7049,7 +7084,7 @@
               "cost": null,
               "requires": null,
               "removeSavingThrows": null,
-              "itemId": "<id50>",
+              "itemId": "<id55>",
               "skillChoicesDelta": 0,
               "parent": null,
               "originalName": null
@@ -7075,7 +7110,7 @@
               "cost": null,
               "requires": null,
               "removeSavingThrows": null,
-              "itemId": "<id51>",
+              "itemId": "<id56>",
               "skillChoicesDelta": 0,
               "parent": null,
               "originalName": null
@@ -7744,26 +7779,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -7772,7 +7842,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -7788,7 +7858,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -7811,7 +7881,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -7834,7 +7904,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -7857,7 +7927,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -7883,7 +7953,7 @@
       "overrides": [],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -8768,7 +8838,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -8958,7 +9028,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -9395,7 +9465,7 @@
     "request": "POST /api/v1/characters/<character>/submit",
     "status": 201,
     "body": {
-      "id": "<id54>",
+      "id": "<id59>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión",
@@ -9419,7 +9489,7 @@
     "status": 200,
     "body": [
       {
-        "id": "<id54>",
+        "id": "<id59>",
         "campaignId": "<campaign>",
         "characterId": "<character>",
         "characterName": "Regresión",
@@ -9440,10 +9510,10 @@
   },
   {
     "step": "change-request.get",
-    "request": "GET /api/v1/change-requests/<id54>",
+    "request": "GET /api/v1/change-requests/<id59>",
     "status": 200,
     "body": {
-      "id": "<id54>",
+      "id": "<id59>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión",
@@ -9463,10 +9533,10 @@
   },
   {
     "step": "change-request.approve.activate",
-    "request": "POST /api/v1/change-requests/<id54>/approve",
+    "request": "POST /api/v1/change-requests/<id59>/approve",
     "status": 200,
     "body": {
-      "id": "<id54>",
+      "id": "<id59>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión",
@@ -9576,26 +9646,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -9604,7 +9709,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -9620,7 +9725,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -9643,7 +9748,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -9666,7 +9771,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -9689,7 +9794,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -9715,7 +9820,7 @@
       "overrides": [],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -10600,7 +10705,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -10790,7 +10895,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -11115,7 +11220,7 @@
     "request": "PATCH /api/v1/systems/dnd5e/characters/<character>/sheet",
     "status": 202,
     "body": {
-      "id": "<id55>",
+      "id": "<id60>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión",
@@ -11141,10 +11246,10 @@
   },
   {
     "step": "change-request.reject",
-    "request": "POST /api/v1/change-requests/<id55>/reject",
+    "request": "POST /api/v1/change-requests/<id60>/reject",
     "status": 200,
     "body": {
-      "id": "<id55>",
+      "id": "<id60>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión",
@@ -11173,7 +11278,7 @@
     "request": "PATCH /api/v1/systems/dnd5e/characters/<character>/sheet",
     "status": 202,
     "body": {
-      "id": "<id56>",
+      "id": "<id61>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión",
@@ -11197,10 +11302,10 @@
   },
   {
     "step": "change-request.cancel",
-    "request": "POST /api/v1/change-requests/<id56>/cancel",
+    "request": "POST /api/v1/change-requests/<id61>/cancel",
     "status": 200,
     "body": {
-      "id": "<id56>",
+      "id": "<id61>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión",
@@ -11227,7 +11332,7 @@
     "request": "PATCH /api/v1/systems/dnd5e/characters/<character>/sheet",
     "status": 202,
     "body": {
-      "id": "<id57>",
+      "id": "<id62>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión",
@@ -11259,10 +11364,10 @@
   },
   {
     "step": "change-request.approve.sheet",
-    "request": "POST /api/v1/change-requests/<id57>/approve",
+    "request": "POST /api/v1/change-requests/<id62>/approve",
     "status": 200,
     "body": {
-      "id": "<id57>",
+      "id": "<id62>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -11384,26 +11489,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -11412,7 +11552,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -11428,7 +11568,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -11451,7 +11591,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -11474,7 +11614,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -11497,7 +11637,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -11529,7 +11669,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -12421,7 +12561,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -12611,7 +12751,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -13028,26 +13168,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -13056,7 +13231,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -13072,7 +13247,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -13095,7 +13270,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -13118,7 +13293,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -13141,7 +13316,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -13173,7 +13348,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -14065,7 +14240,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -14255,7 +14430,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -14672,26 +14847,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -14700,7 +14910,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -14716,7 +14926,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -14739,7 +14949,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -14762,7 +14972,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -14785,7 +14995,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -14817,7 +15027,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -15709,7 +15919,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -15899,7 +16109,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -16317,26 +16527,61 @@
           {
             "id": "<id40>",
             "type": "Weapon",
+            "key": "crossbow-light",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id41>",
+            "type": "Weapon",
+            "key": "dagger",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id42>",
+            "type": "Weapon",
+            "key": "dart",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id43>",
+            "type": "Weapon",
             "key": "handaxes",
             "expertise": false,
             "source": "Race"
           },
           {
-            "id": "<id41>",
+            "id": "<id44>",
             "type": "Weapon",
             "key": "light-hammers",
             "expertise": false,
             "source": "Race"
           },
           {
-            "id": "<id42>",
+            "id": "<id45>",
+            "type": "Weapon",
+            "key": "quarterstaff",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id46>",
+            "type": "Weapon",
+            "key": "sling",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id47>",
             "type": "Weapon",
             "key": "warhammers",
             "expertise": false,
             "source": "Race"
           },
           {
-            "id": "<id52>",
+            "id": "<id57>",
             "type": "Tool",
             "key": "smiths-tools",
             "expertise": false,
@@ -16345,7 +16590,7 @@
         ],
         "spells": [
           {
-            "id": "<id43>",
+            "id": "<id48>",
             "spellIndex": "fire-bolt",
             "classIndex": "wizard",
             "isPrepared": true,
@@ -16361,7 +16606,7 @@
             "uses": null
           },
           {
-            "id": "<id44>",
+            "id": "<id49>",
             "spellIndex": "mage-armor",
             "classIndex": "wizard",
             "isPrepared": false,
@@ -16384,7 +16629,7 @@
             "uses": null
           },
           {
-            "id": "<id45>",
+            "id": "<id50>",
             "spellIndex": "magic-missile",
             "classIndex": "wizard",
             "isPrepared": true,
@@ -16407,7 +16652,7 @@
             "uses": null
           },
           {
-            "id": "<id46>",
+            "id": "<id51>",
             "spellIndex": "shield",
             "classIndex": "wizard",
             "isPrepared": true,
@@ -16430,7 +16675,7 @@
             "uses": null
           },
           {
-            "id": "<id47>",
+            "id": "<id52>",
             "spellIndex": "sleep",
             "classIndex": "wizard",
             "isPrepared": false,
@@ -16462,7 +16707,7 @@
         ],
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -17354,7 +17599,7 @@
           "pactSlots": null,
           "resources": [
             {
-              "id": "<id48>",
+              "id": "<id53>",
               "key": "arcane-recovery",
               "name": "Arcane Recovery",
               "max": 1,
@@ -17544,7 +17789,7 @@
         "restRollsPending": false,
         "choices": [
           {
-            "id": "<id53>",
+            "id": "<id58>",
             "level": 0,
             "classIndex": null,
             "key": "race.tools.tool-proficiency",
@@ -17970,26 +18215,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -17998,7 +18278,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -18014,7 +18294,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -18037,7 +18317,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -18060,7 +18340,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -18083,7 +18363,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -18115,7 +18395,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -19007,7 +19287,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -19197,7 +19477,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -19614,26 +19894,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -19642,7 +19957,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -19658,7 +19973,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -19681,7 +19996,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -19704,7 +20019,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -19727,7 +20042,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -19759,7 +20074,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -20651,7 +20966,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -20841,7 +21156,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -21258,26 +21573,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -21286,7 +21636,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -21302,7 +21652,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -21325,7 +21675,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -21348,7 +21698,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -21371,7 +21721,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -21403,7 +21753,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -22295,7 +22645,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -22485,7 +22835,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -22902,26 +23252,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -22930,7 +23315,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -22946,7 +23331,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -22969,7 +23354,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -22992,7 +23377,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -23015,7 +23400,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -23047,7 +23432,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -23939,7 +24324,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -24129,7 +24514,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -24547,26 +24932,61 @@
           {
             "id": "<id40>",
             "type": "Weapon",
+            "key": "crossbow-light",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id41>",
+            "type": "Weapon",
+            "key": "dagger",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id42>",
+            "type": "Weapon",
+            "key": "dart",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id43>",
+            "type": "Weapon",
             "key": "handaxes",
             "expertise": false,
             "source": "Race"
           },
           {
-            "id": "<id41>",
+            "id": "<id44>",
             "type": "Weapon",
             "key": "light-hammers",
             "expertise": false,
             "source": "Race"
           },
           {
-            "id": "<id42>",
+            "id": "<id45>",
+            "type": "Weapon",
+            "key": "quarterstaff",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id46>",
+            "type": "Weapon",
+            "key": "sling",
+            "expertise": false,
+            "source": "Class"
+          },
+          {
+            "id": "<id47>",
             "type": "Weapon",
             "key": "warhammers",
             "expertise": false,
             "source": "Race"
           },
           {
-            "id": "<id52>",
+            "id": "<id57>",
             "type": "Tool",
             "key": "smiths-tools",
             "expertise": false,
@@ -24575,7 +24995,7 @@
         ],
         "spells": [
           {
-            "id": "<id43>",
+            "id": "<id48>",
             "spellIndex": "fire-bolt",
             "classIndex": "wizard",
             "isPrepared": true,
@@ -24591,7 +25011,7 @@
             "uses": null
           },
           {
-            "id": "<id44>",
+            "id": "<id49>",
             "spellIndex": "mage-armor",
             "classIndex": "wizard",
             "isPrepared": false,
@@ -24614,7 +25034,7 @@
             "uses": null
           },
           {
-            "id": "<id45>",
+            "id": "<id50>",
             "spellIndex": "magic-missile",
             "classIndex": "wizard",
             "isPrepared": true,
@@ -24637,7 +25057,7 @@
             "uses": null
           },
           {
-            "id": "<id46>",
+            "id": "<id51>",
             "spellIndex": "shield",
             "classIndex": "wizard",
             "isPrepared": true,
@@ -24660,7 +25080,7 @@
             "uses": null
           },
           {
-            "id": "<id47>",
+            "id": "<id52>",
             "spellIndex": "sleep",
             "classIndex": "wizard",
             "isPrepared": false,
@@ -24692,7 +25112,7 @@
         ],
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -25584,7 +26004,7 @@
           "pactSlots": null,
           "resources": [
             {
-              "id": "<id48>",
+              "id": "<id53>",
               "key": "arcane-recovery",
               "name": "Arcane Recovery",
               "max": 1,
@@ -25774,7 +26194,7 @@
         "restRollsPending": false,
         "choices": [
           {
-            "id": "<id53>",
+            "id": "<id58>",
             "level": 0,
             "classIndex": null,
             "key": "race.tools.tool-proficiency",
@@ -26149,7 +26569,7 @@
     "request": "POST /api/v1/systems/dnd5e/characters/<character>/resources",
     "status": 201,
     "body": {
-      "id": "<id58>",
+      "id": "<id63>",
       "key": null,
       "name": "Suerte",
       "max": 3,
@@ -26180,7 +26600,7 @@
   },
   {
     "step": "resources.spend",
-    "request": "POST /api/v1/systems/dnd5e/characters/<character>/resources/<id58>/spend",
+    "request": "POST /api/v1/systems/dnd5e/characters/<character>/resources/<id63>/spend",
     "status": 200,
     "body": {
       "id": "<character>",
@@ -26275,26 +26695,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -26303,7 +26758,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -26319,7 +26774,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -26342,7 +26797,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -26365,7 +26820,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -26388,7 +26843,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -26420,7 +26875,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -26458,7 +26913,7 @@
           "language": "en"
         },
         {
-          "id": "<id58>",
+          "id": "<id63>",
           "key": null,
           "name": "Suerte",
           "max": 3,
@@ -27341,7 +27796,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -27379,7 +27834,7 @@
             "language": "en"
           },
           {
-            "id": "<id58>",
+            "id": "<id63>",
             "key": null,
             "name": "Suerte",
             "max": 3,
@@ -27560,7 +28015,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -27882,7 +28337,7 @@
   },
   {
     "step": "resources.restore",
-    "request": "POST /api/v1/systems/dnd5e/characters/<character>/resources/<id58>/restore",
+    "request": "POST /api/v1/systems/dnd5e/characters/<character>/resources/<id63>/restore",
     "status": 200,
     "body": {
       "id": "<character>",
@@ -27977,26 +28432,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -28005,7 +28495,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -28021,7 +28511,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -28044,7 +28534,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -28067,7 +28557,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -28090,7 +28580,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -28122,7 +28612,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -28160,7 +28650,7 @@
           "language": "en"
         },
         {
-          "id": "<id58>",
+          "id": "<id63>",
           "key": null,
           "name": "Suerte",
           "max": 3,
@@ -29043,7 +29533,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -29081,7 +29571,7 @@
             "language": "en"
           },
           {
-            "id": "<id58>",
+            "id": "<id63>",
             "key": null,
             "name": "Suerte",
             "max": 3,
@@ -29262,7 +29752,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -29584,7 +30074,7 @@
   },
   {
     "step": "resources.rolls",
-    "request": "POST /api/v1/systems/dnd5e/characters/<character>/resources/<id58>/rolls",
+    "request": "POST /api/v1/systems/dnd5e/characters/<character>/resources/<id63>/rolls",
     "status": 400,
     "body": {
       "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
@@ -29595,7 +30085,7 @@
   },
   {
     "step": "resources.delete",
-    "request": "DELETE /api/v1/systems/dnd5e/characters/<character>/resources/<id58>",
+    "request": "DELETE /api/v1/systems/dnd5e/characters/<character>/resources/<id63>",
     "status": 204,
     "body": null
   },
@@ -29709,26 +30199,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -29737,7 +30262,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -29753,7 +30278,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -29776,7 +30301,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -29799,7 +30324,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -29822,7 +30347,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -29854,7 +30379,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -30746,7 +31271,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -30936,7 +31461,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -31353,26 +31878,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -31381,7 +31941,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -31397,7 +31957,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -31420,7 +31980,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -31443,7 +32003,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -31466,7 +32026,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -31498,7 +32058,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -32390,7 +32950,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -32580,7 +33140,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -33121,26 +33681,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -33149,7 +33744,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -33165,7 +33760,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -33188,7 +33783,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -33211,7 +33806,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -33234,7 +33829,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -33266,7 +33861,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -34158,7 +34753,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -34348,7 +34943,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -34765,26 +35360,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -34793,7 +35423,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -34809,7 +35439,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -34832,7 +35462,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -34855,7 +35485,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -34878,7 +35508,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -34910,7 +35540,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -35802,7 +36432,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -35992,7 +36622,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -36409,26 +37039,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -36437,7 +37102,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -36453,7 +37118,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -36476,7 +37141,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -36499,7 +37164,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -36522,7 +37187,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -36554,7 +37219,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -37446,7 +38111,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -37636,7 +38301,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -40328,26 +40993,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -40356,7 +41056,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -40372,7 +41072,7 @@
           "uses": null
         },
         {
-          "id": "<id59>",
+          "id": "<id64>",
           "spellIndex": "alarm",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -40395,7 +41095,7 @@
           "uses": null
         },
         {
-          "id": "<id60>",
+          "id": "<id65>",
           "spellIndex": "burning-hands",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -40418,7 +41118,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -40441,7 +41141,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -40464,7 +41164,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -40487,7 +41187,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -40519,7 +41219,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -41411,7 +42111,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -41615,7 +42315,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -41634,7 +42334,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id61>",
+          "id": "<id66>",
           "level": 2,
           "classIndex": "wizard",
           "key": "subclass",
@@ -41653,7 +42353,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id62>",
+          "id": "<id67>",
           "level": 2,
           "classIndex": "wizard",
           "key": "spellbook",
@@ -42179,26 +42879,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -42207,7 +42942,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -42223,7 +42958,7 @@
           "uses": null
         },
         {
-          "id": "<id59>",
+          "id": "<id64>",
           "spellIndex": "alarm",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -42246,7 +42981,7 @@
           "uses": null
         },
         {
-          "id": "<id60>",
+          "id": "<id65>",
           "spellIndex": "burning-hands",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -42269,7 +43004,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -42292,7 +43027,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -42315,7 +43050,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -42338,7 +43073,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -42370,7 +43105,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -43262,7 +43997,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -43466,7 +44201,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -43485,7 +44220,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id62>",
+          "id": "<id67>",
           "level": 2,
           "classIndex": "wizard",
           "key": "spellbook",
@@ -43508,7 +44243,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id61>",
+          "id": "<id66>",
           "level": 2,
           "classIndex": "wizard",
           "key": "subclass",
@@ -43952,7 +44687,7 @@
     "request": "POST /api/v1/characters/<character>/inventory",
     "status": 201,
     "body": {
-      "id": "<id63>",
+      "id": "<id68>",
       "templateId": "<id26>",
       "templateName": "Longsword",
       "quantity": 1,
@@ -43997,10 +44732,10 @@
   },
   {
     "step": "inventory.equip",
-    "request": "PATCH /api/v1/characters/<character>/inventory/<id63>",
+    "request": "PATCH /api/v1/characters/<character>/inventory/<id68>",
     "status": 200,
     "body": {
-      "id": "<id63>",
+      "id": "<id68>",
       "templateId": "<id26>",
       "templateName": "Longsword",
       "quantity": 1,
@@ -44048,7 +44783,7 @@
     "request": "POST /api/v1/characters/<character>/inventory",
     "status": 202,
     "body": {
-      "id": "<id64>",
+      "id": "<id69>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -44104,10 +44839,10 @@
   },
   {
     "step": "change-request.approve.add-item",
-    "request": "POST /api/v1/change-requests/<id64>/approve",
+    "request": "POST /api/v1/change-requests/<id69>/approve",
     "status": 200,
     "body": {
-      "id": "<id64>",
+      "id": "<id69>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -44168,7 +44903,7 @@
     "body": {
       "items": [
         {
-          "id": "<id63>",
+          "id": "<id68>",
           "templateId": "<id26>",
           "templateName": "Longsword",
           "quantity": 1,
@@ -44211,7 +44946,7 @@
           "uses": null
         },
         {
-          "id": "<id65>",
+          "id": "<id70>",
           "templateId": "<id27>",
           "templateName": "Potion of Healing",
           "quantity": 2,
@@ -44268,12 +45003,12 @@
   },
   {
     "step": "inventory.use",
-    "request": "POST /api/v1/characters/<character>/inventory/<id65>/use",
+    "request": "POST /api/v1/characters/<character>/inventory/<id70>/use",
     "status": 200,
     "body": {
       "items": [
         {
-          "id": "<id63>",
+          "id": "<id68>",
           "templateId": "<id26>",
           "templateName": "Longsword",
           "quantity": 1,
@@ -44316,7 +45051,7 @@
           "uses": null
         },
         {
-          "id": "<id65>",
+          "id": "<id70>",
           "templateId": "<id27>",
           "templateName": "Potion of Healing",
           "quantity": 1,
@@ -44373,10 +45108,10 @@
   },
   {
     "step": "inventory.remove.player",
-    "request": "DELETE /api/v1/characters/<character>/inventory/<id63>",
+    "request": "DELETE /api/v1/characters/<character>/inventory/<id68>",
     "status": 202,
     "body": {
-      "id": "<id66>",
+      "id": "<id71>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -44385,7 +45120,7 @@
       "type": "RemoveItem",
       "typeLabel": "Quitar objeto",
       "payload": {
-        "itemId": "<id63>",
+        "itemId": "<id68>",
         "itemName": "Longsword"
       },
       "status": "Pending",
@@ -44406,7 +45141,7 @@
     "body": {
       "items": [
         {
-          "id": "<id63>",
+          "id": "<id68>",
           "templateId": "<id26>",
           "templateName": "Longsword",
           "quantity": 1,
@@ -44449,7 +45184,7 @@
           "uses": null
         },
         {
-          "id": "<id65>",
+          "id": "<id70>",
           "templateId": "<id27>",
           "templateName": "Potion of Healing",
           "quantity": 1,
@@ -44509,7 +45244,7 @@
     "request": "POST /api/v1/characters/<character>/money",
     "status": 202,
     "body": {
-      "id": "<id67>",
+      "id": "<id72>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -44534,10 +45269,10 @@
   },
   {
     "step": "change-request.approve.money",
-    "request": "POST /api/v1/change-requests/<id67>/approve",
+    "request": "POST /api/v1/change-requests/<id72>/approve",
     "status": 200,
     "body": {
-      "id": "<id67>",
+      "id": "<id72>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -44566,7 +45301,7 @@
     "status": 200,
     "body": [
       {
-        "id": "<id67>",
+        "id": "<id72>",
         "campaignId": "<campaign>",
         "characterId": "<character>",
         "characterName": "Regresión II",
@@ -44589,7 +45324,7 @@
         }
       },
       {
-        "id": "<id66>",
+        "id": "<id71>",
         "campaignId": "<campaign>",
         "characterId": "<character>",
         "characterName": "Regresión II",
@@ -44598,7 +45333,7 @@
         "type": "RemoveItem",
         "typeLabel": "Quitar objeto",
         "payload": {
-          "itemId": "<id63>",
+          "itemId": "<id68>",
           "itemName": "Longsword"
         },
         "status": "Pending",
@@ -44612,7 +45347,7 @@
         }
       },
       {
-        "id": "<id64>",
+        "id": "<id69>",
         "campaignId": "<campaign>",
         "characterId": "<character>",
         "characterName": "Regresión II",
@@ -44666,7 +45401,7 @@
         }
       },
       {
-        "id": "<id57>",
+        "id": "<id62>",
         "campaignId": "<campaign>",
         "characterId": "<character>",
         "characterName": "Regresión II",
@@ -44696,7 +45431,7 @@
         }
       },
       {
-        "id": "<id56>",
+        "id": "<id61>",
         "campaignId": "<campaign>",
         "characterId": "<character>",
         "characterName": "Regresión II",
@@ -44718,7 +45453,7 @@
         }
       },
       {
-        "id": "<id55>",
+        "id": "<id60>",
         "campaignId": "<campaign>",
         "characterId": "<character>",
         "characterName": "Regresión II",
@@ -44742,7 +45477,7 @@
         }
       },
       {
-        "id": "<id54>",
+        "id": "<id59>",
         "campaignId": "<campaign>",
         "characterId": "<character>",
         "characterName": "Regresión II",
@@ -44782,7 +45517,7 @@
       "version": 49,
       "pendingChangeRequests": [
         {
-          "id": "<id66>",
+          "id": "<id71>",
           "campaignId": "<campaign>",
           "characterId": "<character>",
           "characterName": "Regresión II",
@@ -44791,7 +45526,7 @@
           "type": "RemoveItem",
           "typeLabel": "Quitar objeto",
           "payload": {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "itemName": "Longsword"
           },
           "status": "Pending",
@@ -44882,26 +45617,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -44910,7 +45680,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -44926,7 +45696,7 @@
           "uses": null
         },
         {
-          "id": "<id59>",
+          "id": "<id64>",
           "spellIndex": "alarm",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -44949,7 +45719,7 @@
           "uses": null
         },
         {
-          "id": "<id60>",
+          "id": "<id65>",
           "spellIndex": "burning-hands",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -44972,7 +45742,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -44995,7 +45765,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -45018,7 +45788,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -45041,7 +45811,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -45073,7 +45843,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -45900,7 +46670,7 @@
       "inventory": {
         "items": [
           {
-            "id": "<id63>",
+            "id": "<id68>",
             "templateId": "<id26>",
             "templateName": "Longsword",
             "quantity": 1,
@@ -45943,7 +46713,7 @@
             "uses": null
           },
           {
-            "id": "<id65>",
+            "id": "<id70>",
             "templateId": "<id27>",
             "templateName": "Potion of Healing",
             "quantity": 1,
@@ -46000,7 +46770,7 @@
       "combat": {
         "attacks": [
           {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "name": "Longsword",
             "attackBonus": -1,
             "damage": "1d8-1",
@@ -46099,7 +46869,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -46139,7 +46909,7 @@
         ],
         "quickConsumables": [
           {
-            "itemId": "<id65>",
+            "itemId": "<id70>",
             "name": "Potion of Healing",
             "quantity": 1,
             "charges": null,
@@ -46311,7 +47081,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -46330,7 +47100,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id62>",
+          "id": "<id67>",
           "level": 2,
           "classIndex": "wizard",
           "key": "spellbook",
@@ -46353,7 +47123,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id61>",
+          "id": "<id66>",
           "level": 2,
           "classIndex": "wizard",
           "key": "subclass",
@@ -46783,7 +47553,7 @@
     "request": "POST /api/v1/characters/<character>/rest-requests",
     "status": 201,
     "body": {
-      "id": "<id68>",
+      "id": "<id73>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -46807,7 +47577,7 @@
     "status": 200,
     "body": [
       {
-        "id": "<id68>",
+        "id": "<id73>",
         "campaignId": "<campaign>",
         "characterId": "<character>",
         "characterName": "Regresión II",
@@ -46828,10 +47598,10 @@
   },
   {
     "step": "rest-request.get",
-    "request": "GET /api/v1/rest-requests/<id68>",
+    "request": "GET /api/v1/rest-requests/<id73>",
     "status": 200,
     "body": {
-      "id": "<id68>",
+      "id": "<id73>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -46851,10 +47621,10 @@
   },
   {
     "step": "rest-request.approve.short",
-    "request": "POST /api/v1/rest-requests/<id68>/approve",
+    "request": "POST /api/v1/rest-requests/<id73>/approve",
     "status": 200,
     "body": {
-      "id": "<id68>",
+      "id": "<id73>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -46877,7 +47647,7 @@
     "request": "POST /api/v1/characters/<character>/rest-requests",
     "status": 201,
     "body": {
-      "id": "<id69>",
+      "id": "<id74>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -46895,10 +47665,10 @@
   },
   {
     "step": "rest-request.reject",
-    "request": "POST /api/v1/rest-requests/<id69>/reject",
+    "request": "POST /api/v1/rest-requests/<id74>/reject",
     "status": 200,
     "body": {
-      "id": "<id69>",
+      "id": "<id74>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -46919,7 +47689,7 @@
     "request": "POST /api/v1/characters/<character>/rest-requests",
     "status": 201,
     "body": {
-      "id": "<id70>",
+      "id": "<id75>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -46946,7 +47716,7 @@
     "request": "POST /api/v1/characters/<character>/rest-requests",
     "status": 201,
     "body": {
-      "id": "<id71>",
+      "id": "<id76>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -46964,10 +47734,10 @@
   },
   {
     "step": "rest-request.approve.long",
-    "request": "POST /api/v1/rest-requests/<id71>/approve",
+    "request": "POST /api/v1/rest-requests/<id76>/approve",
     "status": 200,
     "body": {
-      "id": "<id71>",
+      "id": "<id76>",
       "campaignId": "<campaign>",
       "characterId": "<character>",
       "characterName": "Regresión II",
@@ -47004,7 +47774,7 @@
       "version": 52,
       "pendingChangeRequests": [
         {
-          "id": "<id66>",
+          "id": "<id71>",
           "campaignId": "<campaign>",
           "characterId": "<character>",
           "characterName": "Regresión II",
@@ -47013,7 +47783,7 @@
           "type": "RemoveItem",
           "typeLabel": "Quitar objeto",
           "payload": {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "itemName": "Longsword"
           },
           "status": "Pending",
@@ -47104,26 +47874,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -47132,7 +47937,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -47148,7 +47953,7 @@
           "uses": null
         },
         {
-          "id": "<id59>",
+          "id": "<id64>",
           "spellIndex": "alarm",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -47171,7 +47976,7 @@
           "uses": null
         },
         {
-          "id": "<id60>",
+          "id": "<id65>",
           "spellIndex": "burning-hands",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -47194,7 +47999,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -47217,7 +48022,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -47240,7 +48045,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -47263,7 +48068,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -47295,7 +48100,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -48122,7 +48927,7 @@
       "inventory": {
         "items": [
           {
-            "id": "<id63>",
+            "id": "<id68>",
             "templateId": "<id26>",
             "templateName": "Longsword",
             "quantity": 1,
@@ -48165,7 +48970,7 @@
             "uses": null
           },
           {
-            "id": "<id65>",
+            "id": "<id70>",
             "templateId": "<id27>",
             "templateName": "Potion of Healing",
             "quantity": 1,
@@ -48222,7 +49027,7 @@
       "combat": {
         "attacks": [
           {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "name": "Longsword",
             "attackBonus": -1,
             "damage": "1d8-1",
@@ -48321,7 +49126,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -48361,7 +49166,7 @@
         ],
         "quickConsumables": [
           {
-            "itemId": "<id65>",
+            "itemId": "<id70>",
             "name": "Potion of Healing",
             "quantity": 1,
             "charges": null,
@@ -48533,7 +49338,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -48552,7 +49357,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id62>",
+          "id": "<id67>",
           "level": 2,
           "classIndex": "wizard",
           "key": "spellbook",
@@ -48575,7 +49380,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id61>",
+          "id": "<id66>",
           "level": 2,
           "classIndex": "wizard",
           "key": "subclass",
@@ -49005,7 +49810,7 @@
     "request": "POST /api/v1/campaigns/<campaign>/items",
     "status": 201,
     "body": {
-      "id": "<id72>",
+      "id": "<id77>",
       "campaignId": "<campaign>",
       "index": null,
       "name": "Espada de prueba",
@@ -49053,7 +49858,7 @@
     "body": {
       "items": [
         {
-          "id": "<id73>",
+          "id": "<id78>",
           "index": "abacus",
           "name": "Abacus",
           "category": "AdventuringGear",
@@ -49074,7 +49879,7 @@
           }
         },
         {
-          "id": "<id74>",
+          "id": "<id79>",
           "index": "acid-vial",
           "name": "Acid (vial)",
           "category": "AdventuringGear",
@@ -49095,7 +49900,7 @@
           }
         },
         {
-          "id": "<id75>",
+          "id": "<id80>",
           "index": "adamantine-armor",
           "name": "Adamantine Armor",
           "category": "Armor",
@@ -49116,7 +49921,7 @@
           }
         },
         {
-          "id": "<id76>",
+          "id": "<id81>",
           "index": "elemental-gem-air",
           "name": "Air Elemental Gem",
           "category": "MagicItem",
@@ -49137,7 +49942,7 @@
           }
         },
         {
-          "id": "<id77>",
+          "id": "<id82>",
           "index": "alchemists-supplies",
           "name": "Alchemist's Supplies",
           "category": "Tool",
@@ -49158,7 +49963,7 @@
           }
         },
         {
-          "id": "<id78>",
+          "id": "<id83>",
           "index": "alchemists-fire-flask",
           "name": "Alchemist's fire (flask)",
           "category": "AdventuringGear",
@@ -49179,7 +49984,7 @@
           }
         },
         {
-          "id": "<id79>",
+          "id": "<id84>",
           "index": "alms-box",
           "name": "Alms box",
           "category": "AdventuringGear",
@@ -49200,7 +50005,7 @@
           }
         },
         {
-          "id": "<id80>",
+          "id": "<id85>",
           "index": "ammunition-1",
           "name": "Ammunition, +1",
           "category": "Consumable",
@@ -49221,7 +50026,7 @@
           }
         },
         {
-          "id": "<id81>",
+          "id": "<id86>",
           "index": "ammunition",
           "name": "Ammunition, +1, +2, or +3",
           "category": "Consumable",
@@ -49242,7 +50047,7 @@
           }
         },
         {
-          "id": "<id82>",
+          "id": "<id87>",
           "index": "ammunition-2",
           "name": "Ammunition, +2",
           "category": "Consumable",
@@ -49263,7 +50068,7 @@
           }
         },
         {
-          "id": "<id83>",
+          "id": "<id88>",
           "index": "ammunition-3",
           "name": "Ammunition, +3",
           "category": "Consumable",
@@ -49284,7 +50089,7 @@
           }
         },
         {
-          "id": "<id84>",
+          "id": "<id89>",
           "index": "amulet",
           "name": "Amulet",
           "category": "AdventuringGear",
@@ -49305,7 +50110,7 @@
           }
         },
         {
-          "id": "<id85>",
+          "id": "<id90>",
           "index": "amulet-of-health",
           "name": "Amulet of Health",
           "category": "MagicItem",
@@ -49326,7 +50131,7 @@
           }
         },
         {
-          "id": "<id86>",
+          "id": "<id91>",
           "index": "amulet-of-proof-against-detection-and-location",
           "name": "Amulet of Proof against Detection and Location",
           "category": "MagicItem",
@@ -49347,7 +50152,7 @@
           }
         },
         {
-          "id": "<id87>",
+          "id": "<id92>",
           "index": "amulet-of-the-planes",
           "name": "Amulet of the Planes",
           "category": "MagicItem",
@@ -49368,7 +50173,7 @@
           }
         },
         {
-          "id": "<id88>",
+          "id": "<id93>",
           "index": "feather-token-anchor",
           "name": "Anchor Feather Token",
           "category": "MagicItem",
@@ -49389,7 +50194,7 @@
           }
         },
         {
-          "id": "<id89>",
+          "id": "<id94>",
           "index": "animal-feed-1-day",
           "name": "Animal Feed (1 day)",
           "category": "Mount",
@@ -49410,7 +50215,7 @@
           }
         },
         {
-          "id": "<id90>",
+          "id": "<id95>",
           "index": "animated-shield",
           "name": "Animated Shield",
           "category": "Armor",
@@ -49431,7 +50236,7 @@
           }
         },
         {
-          "id": "<id91>",
+          "id": "<id96>",
           "index": "antitoxin-vial",
           "name": "Antitoxin (vial)",
           "category": "AdventuringGear",
@@ -49452,7 +50257,7 @@
           }
         },
         {
-          "id": "<id92>",
+          "id": "<id97>",
           "index": "apparatus-of-the-crab",
           "name": "Apparatus of the Crab",
           "category": "MagicItem",
@@ -49473,7 +50278,7 @@
           }
         },
         {
-          "id": "<id93>",
+          "id": "<id98>",
           "index": "armor-of-invulnerability",
           "name": "Armor of Invulnerability",
           "category": "Armor",
@@ -49494,7 +50299,7 @@
           }
         },
         {
-          "id": "<id94>",
+          "id": "<id99>",
           "index": "armor-of-resistance",
           "name": "Armor of Resistance",
           "category": "Armor",
@@ -49515,7 +50320,7 @@
           }
         },
         {
-          "id": "<id95>",
+          "id": "<id100>",
           "index": "armor-of-vulnerability",
           "name": "Armor of Vulnerability",
           "category": "Armor",
@@ -49536,7 +50341,7 @@
           }
         },
         {
-          "id": "<id96>",
+          "id": "<id101>",
           "index": "armor-1",
           "name": "Armor, +1",
           "category": "Armor",
@@ -49557,7 +50362,7 @@
           }
         },
         {
-          "id": "<id97>",
+          "id": "<id102>",
           "index": "armor",
           "name": "Armor, +1, +2, or +3",
           "category": "Armor",
@@ -49578,7 +50383,7 @@
           }
         },
         {
-          "id": "<id98>",
+          "id": "<id103>",
           "index": "armor-2",
           "name": "Armor, +2",
           "category": "Armor",
@@ -49599,7 +50404,7 @@
           }
         },
         {
-          "id": "<id99>",
+          "id": "<id104>",
           "index": "armor-3",
           "name": "Armor, +3",
           "category": "Armor",
@@ -49620,7 +50425,7 @@
           }
         },
         {
-          "id": "<id100>",
+          "id": "<id105>",
           "index": "arrow",
           "name": "Arrow",
           "category": "Consumable",
@@ -49641,7 +50446,7 @@
           }
         },
         {
-          "id": "<id101>",
+          "id": "<id106>",
           "index": "arrow-of-slaying",
           "name": "Arrow of Slaying",
           "category": "Consumable",
@@ -49662,7 +50467,7 @@
           }
         },
         {
-          "id": "<id102>",
+          "id": "<id107>",
           "index": "arrow-catching-shield",
           "name": "Arrow-Catching Shield",
           "category": "Armor",
@@ -49704,7 +50509,7 @@
           }
         },
         {
-          "id": "<id103>",
+          "id": "<id108>",
           "index": "bag-of-beans",
           "name": "Bag of Beans",
           "category": "MagicItem",
@@ -49725,7 +50530,7 @@
           }
         },
         {
-          "id": "<id104>",
+          "id": "<id109>",
           "index": "bag-of-devouring",
           "name": "Bag of Devouring",
           "category": "MagicItem",
@@ -49746,7 +50551,7 @@
           }
         },
         {
-          "id": "<id105>",
+          "id": "<id110>",
           "index": "bag-of-holding",
           "name": "Bag of Holding",
           "category": "MagicItem",
@@ -49767,7 +50572,7 @@
           }
         },
         {
-          "id": "<id106>",
+          "id": "<id111>",
           "index": "bag-of-tricks",
           "name": "Bag of Tricks",
           "category": "MagicItem",
@@ -49788,7 +50593,7 @@
           }
         },
         {
-          "id": "<id107>",
+          "id": "<id112>",
           "index": "bagpipes",
           "name": "Bagpipes",
           "category": "Tool",
@@ -49809,7 +50614,7 @@
           }
         },
         {
-          "id": "<id108>",
+          "id": "<id113>",
           "index": "ball-bearings-bag-of-1000",
           "name": "Ball bearings (bag of 1,000)",
           "category": "AdventuringGear",
@@ -49830,7 +50635,7 @@
           }
         },
         {
-          "id": "<id109>",
+          "id": "<id114>",
           "index": "barding-breastplate",
           "name": "Barding: Breastplate",
           "category": "Mount",
@@ -49851,7 +50656,7 @@
           }
         },
         {
-          "id": "<id110>",
+          "id": "<id115>",
           "index": "barding-chain-mail",
           "name": "Barding: Chain mail",
           "category": "Mount",
@@ -49872,7 +50677,7 @@
           }
         },
         {
-          "id": "<id111>",
+          "id": "<id116>",
           "index": "barding-chain-shirt",
           "name": "Barding: Chain shirt",
           "category": "Mount",
@@ -49893,7 +50698,7 @@
           }
         },
         {
-          "id": "<id112>",
+          "id": "<id117>",
           "index": "barding-half-plate",
           "name": "Barding: Half plate",
           "category": "Mount",
@@ -49914,7 +50719,7 @@
           }
         },
         {
-          "id": "<id113>",
+          "id": "<id118>",
           "index": "barding-hide",
           "name": "Barding: Hide",
           "category": "Mount",
@@ -49935,7 +50740,7 @@
           }
         },
         {
-          "id": "<id114>",
+          "id": "<id119>",
           "index": "barding-leather",
           "name": "Barding: Leather",
           "category": "Mount",
@@ -49956,7 +50761,7 @@
           }
         },
         {
-          "id": "<id115>",
+          "id": "<id120>",
           "index": "barding-padded",
           "name": "Barding: Padded",
           "category": "Mount",
@@ -49977,7 +50782,7 @@
           }
         },
         {
-          "id": "<id116>",
+          "id": "<id121>",
           "index": "barding-plate",
           "name": "Barding: Plate",
           "category": "Mount",
@@ -49998,7 +50803,7 @@
           }
         },
         {
-          "id": "<id117>",
+          "id": "<id122>",
           "index": "barding-ring-mail",
           "name": "Barding: Ring mail",
           "category": "Mount",
@@ -50019,7 +50824,7 @@
           }
         },
         {
-          "id": "<id118>",
+          "id": "<id123>",
           "index": "barding-scale-mail",
           "name": "Barding: Scale mail",
           "category": "Mount",
@@ -50040,7 +50845,7 @@
           }
         },
         {
-          "id": "<id119>",
+          "id": "<id124>",
           "index": "barding-splint",
           "name": "Barding: Splint",
           "category": "Mount",
@@ -50061,7 +50866,7 @@
           }
         },
         {
-          "id": "<id120>",
+          "id": "<id125>",
           "index": "barding-studded-leather",
           "name": "Barding: Studded Leather",
           "category": "Mount",
@@ -50082,7 +50887,7 @@
           }
         },
         {
-          "id": "<id121>",
+          "id": "<id126>",
           "index": "barrel",
           "name": "Barrel",
           "category": "AdventuringGear",
@@ -50110,10 +50915,10 @@
   },
   {
     "step": "homebrew.get",
-    "request": "GET /api/v1/campaigns/<campaign>/items/<id72>",
+    "request": "GET /api/v1/campaigns/<campaign>/items/<id77>",
     "status": 200,
     "body": {
-      "id": "<id72>",
+      "id": "<id77>",
       "campaignId": "<campaign>",
       "index": null,
       "name": "Espada de prueba",
@@ -50156,10 +50961,10 @@
   },
   {
     "step": "homebrew.patch",
-    "request": "PATCH /api/v1/campaigns/<campaign>/items/<id72>",
+    "request": "PATCH /api/v1/campaigns/<campaign>/items/<id77>",
     "status": 200,
     "body": {
-      "id": "<id72>",
+      "id": "<id77>",
       "campaignId": "<campaign>",
       "index": null,
       "name": "Espada de prueba",
@@ -50202,10 +51007,10 @@
   },
   {
     "step": "catalog.item.homebrew",
-    "request": "GET /api/v1/systems/dnd5e/catalog/items/<id72>",
+    "request": "GET /api/v1/systems/dnd5e/catalog/items/<id77>",
     "status": 200,
     "body": {
-      "id": "<id72>",
+      "id": "<id77>",
       "campaignId": "<campaign>",
       "index": null,
       "name": "Espada de prueba",
@@ -50251,7 +51056,7 @@
     "request": "POST /api/v1/campaigns/<campaign>/shops",
     "status": 201,
     "body": {
-      "id": "<id122>",
+      "id": "<id127>",
       "campaignId": "<campaign>",
       "name": "Herrería",
       "description": "Armas",
@@ -50262,10 +51067,10 @@
   },
   {
     "step": "shop.open",
-    "request": "PATCH /api/v1/shops/<id122>",
+    "request": "PATCH /api/v1/shops/<id127>",
     "status": 200,
     "body": {
-      "id": "<id122>",
+      "id": "<id127>",
       "campaignId": "<campaign>",
       "name": "Herrería",
       "description": "Armas",
@@ -50276,11 +51081,11 @@
   },
   {
     "step": "shop.item.add",
-    "request": "POST /api/v1/shops/<id122>/items",
+    "request": "POST /api/v1/shops/<id127>/items",
     "status": 201,
     "body": {
-      "id": "<id123>",
-      "templateId": "<id72>",
+      "id": "<id128>",
+      "templateId": "<id77>",
       "price": 2000,
       "stock": 2,
       "sortOrder": 0,
@@ -50322,10 +51127,10 @@
   },
   {
     "step": "shop.item.bulk",
-    "request": "POST /api/v1/shops/<id122>/items/bulk",
+    "request": "POST /api/v1/shops/<id127>/items/bulk",
     "status": 200,
     "body": {
-      "id": "<id122>",
+      "id": "<id127>",
       "campaignId": "<campaign>",
       "name": "Herrería",
       "description": "Armas",
@@ -50333,8 +51138,8 @@
       "buybackPercent": 50,
       "items": [
         {
-          "id": "<id123>",
-          "templateId": "<id72>",
+          "id": "<id128>",
+          "templateId": "<id77>",
           "price": 2000,
           "stock": 2,
           "sortOrder": 0,
@@ -50374,7 +51179,7 @@
           }
         },
         {
-          "id": "<id124>",
+          "id": "<id129>",
           "templateId": "<id26>",
           "price": 1500,
           "stock": null,
@@ -50411,11 +51216,11 @@
   },
   {
     "step": "shop.item.patch",
-    "request": "PATCH /api/v1/shops/<id122>/items/<id123>",
+    "request": "PATCH /api/v1/shops/<id127>/items/<id128>",
     "status": 200,
     "body": {
-      "id": "<id123>",
-      "templateId": "<id72>",
+      "id": "<id128>",
+      "templateId": "<id77>",
       "price": 1800,
       "stock": 2,
       "sortOrder": 0,
@@ -50457,10 +51262,10 @@
   },
   {
     "step": "shop.get",
-    "request": "GET /api/v1/shops/<id122>",
+    "request": "GET /api/v1/shops/<id127>",
     "status": 200,
     "body": {
-      "id": "<id122>",
+      "id": "<id127>",
       "campaignId": "<campaign>",
       "name": "Herrería",
       "description": "Armas",
@@ -50468,8 +51273,8 @@
       "buybackPercent": 50,
       "items": [
         {
-          "id": "<id123>",
-          "templateId": "<id72>",
+          "id": "<id128>",
+          "templateId": "<id77>",
           "price": 1800,
           "stock": 2,
           "sortOrder": 0,
@@ -50509,7 +51314,7 @@
           }
         },
         {
-          "id": "<id124>",
+          "id": "<id129>",
           "templateId": "<id26>",
           "price": 1500,
           "stock": null,
@@ -50550,7 +51355,7 @@
     "status": 200,
     "body": [
       {
-        "id": "<id122>",
+        "id": "<id127>",
         "campaignId": "<campaign>",
         "name": "Herrería",
         "description": "Armas",
@@ -50562,13 +51367,13 @@
   },
   {
     "step": "shop.buy",
-    "request": "POST /api/v1/shops/<id122>/buy",
+    "request": "POST /api/v1/shops/<id127>/buy",
     "status": 200,
     "body": {
       "inventory": {
         "items": [
           {
-            "id": "<id63>",
+            "id": "<id68>",
             "templateId": "<id26>",
             "templateName": "Longsword",
             "quantity": 1,
@@ -50611,7 +51416,7 @@
             "uses": null
           },
           {
-            "id": "<id65>",
+            "id": "<id70>",
             "templateId": "<id27>",
             "templateName": "Potion of Healing",
             "quantity": 1,
@@ -50658,8 +51463,8 @@
             "uses": null
           },
           {
-            "id": "<id125>",
-            "templateId": "<id72>",
+            "id": "<id130>",
+            "templateId": "<id77>",
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": false,
@@ -50717,8 +51522,8 @@
         }
       },
       "transaction": {
-        "id": "<id126>",
-        "shopId": "<id122>",
+        "id": "<id131>",
+        "shopId": "<id127>",
         "shopName": "Herrería",
         "characterId": "<character>",
         "characterName": "Regresión II",
@@ -50734,11 +51539,11 @@
   },
   {
     "step": "inventory.attune",
-    "request": "PATCH /api/v1/characters/<character>/inventory/<id125>",
+    "request": "PATCH /api/v1/characters/<character>/inventory/<id130>",
     "status": 200,
     "body": {
-      "id": "<id125>",
-      "templateId": "<id72>",
+      "id": "<id130>",
+      "templateId": "<id77>",
       "templateName": "Espada de prueba",
       "quantity": 1,
       "equipped": true,
@@ -50809,7 +51614,7 @@
       "version": 56,
       "pendingChangeRequests": [
         {
-          "id": "<id66>",
+          "id": "<id71>",
           "campaignId": "<campaign>",
           "characterId": "<character>",
           "characterName": "Regresión II",
@@ -50818,7 +51623,7 @@
           "type": "RemoveItem",
           "typeLabel": "Quitar objeto",
           "payload": {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "itemName": "Longsword"
           },
           "status": "Pending",
@@ -50909,26 +51714,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -50937,7 +51777,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -50953,7 +51793,7 @@
           "uses": null
         },
         {
-          "id": "<id59>",
+          "id": "<id64>",
           "spellIndex": "alarm",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -50976,7 +51816,7 @@
           "uses": null
         },
         {
-          "id": "<id60>",
+          "id": "<id65>",
           "spellIndex": "burning-hands",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -50999,7 +51839,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -51022,7 +51862,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -51045,7 +51885,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -51068,7 +51908,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -51100,7 +51940,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -51927,7 +52767,7 @@
       "inventory": {
         "items": [
           {
-            "id": "<id63>",
+            "id": "<id68>",
             "templateId": "<id26>",
             "templateName": "Longsword",
             "quantity": 1,
@@ -51970,7 +52810,7 @@
             "uses": null
           },
           {
-            "id": "<id65>",
+            "id": "<id70>",
             "templateId": "<id27>",
             "templateName": "Potion of Healing",
             "quantity": 1,
@@ -52017,8 +52857,8 @@
             "uses": null
           },
           {
-            "id": "<id125>",
-            "templateId": "<id72>",
+            "id": "<id130>",
+            "templateId": "<id77>",
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
@@ -52078,7 +52918,7 @@
       "combat": {
         "attacks": [
           {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "name": "Longsword",
             "attackBonus": -1,
             "damage": "1d8-1",
@@ -52121,7 +52961,7 @@
             "originalName": null
           },
           {
-            "itemId": "<id125>",
+            "itemId": "<id130>",
             "name": "Espada de prueba",
             "attackBonus": 0,
             "damage": "1d8-1",
@@ -52225,7 +53065,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -52265,7 +53105,7 @@
         ],
         "quickConsumables": [
           {
-            "itemId": "<id65>",
+            "itemId": "<id70>",
             "name": "Potion of Healing",
             "quantity": 1,
             "charges": null,
@@ -52437,7 +53277,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -52456,7 +53296,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id62>",
+          "id": "<id67>",
           "level": 2,
           "classIndex": "wizard",
           "key": "spellbook",
@@ -52479,7 +53319,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id61>",
+          "id": "<id66>",
           "level": 2,
           "classIndex": "wizard",
           "key": "subclass",
@@ -52906,7 +53746,7 @@
   },
   {
     "step": "shop.sell",
-    "request": "POST /api/v1/shops/<id122>/sell",
+    "request": "POST /api/v1/shops/<id127>/sell",
     "status": 400,
     "body": {
       "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
@@ -52927,8 +53767,8 @@
     "body": {
       "items": [
         {
-          "id": "<id126>",
-          "shopId": "<id122>",
+          "id": "<id131>",
+          "shopId": "<id127>",
           "shopName": "Herrería",
           "characterId": "<character>",
           "characterName": "Regresión II",
@@ -52948,19 +53788,19 @@
   },
   {
     "step": "shop.item.delete",
-    "request": "DELETE /api/v1/shops/<id122>/items/<id123>",
+    "request": "DELETE /api/v1/shops/<id127>/items/<id128>",
     "status": 204,
     "body": null
   },
   {
     "step": "shop.delete",
-    "request": "DELETE /api/v1/shops/<id122>",
+    "request": "DELETE /api/v1/shops/<id127>",
     "status": 204,
     "body": null
   },
   {
     "step": "homebrew.delete",
-    "request": "DELETE /api/v1/campaigns/<campaign>/items/<id72>",
+    "request": "DELETE /api/v1/campaigns/<campaign>/items/<id77>",
     "status": 409,
     "body": {
       "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
@@ -52984,7 +53824,7 @@
     "request": "POST /api/v1/campaigns/<campaign>/stash/items",
     "status": 201,
     "body": {
-      "id": "<id127>",
+      "id": "<id132>",
       "templateId": "<id26>",
       "item": {
         "name": "Longsword",
@@ -53021,10 +53861,10 @@
   },
   {
     "step": "stash.item.patch",
-    "request": "PATCH /api/v1/campaigns/<campaign>/stash/items/<id127>",
+    "request": "PATCH /api/v1/campaigns/<campaign>/stash/items/<id132>",
     "status": 200,
     "body": {
-      "id": "<id127>",
+      "id": "<id132>",
       "templateId": "<id26>",
       "item": {
         "name": "Longsword",
@@ -53061,14 +53901,14 @@
   },
   {
     "step": "stash.item.take",
-    "request": "POST /api/v1/campaigns/<campaign>/stash/items/<id127>/take",
+    "request": "POST /api/v1/campaigns/<campaign>/stash/items/<id132>/take",
     "status": 200,
     "body": {
       "money": 0,
       "playersCanTakeFromStash": true,
       "items": [
         {
-          "id": "<id127>",
+          "id": "<id132>",
           "templateId": "<id26>",
           "item": {
             "name": "Longsword",
@@ -53112,7 +53952,7 @@
     "body": {
       "items": [
         {
-          "id": "<id63>",
+          "id": "<id68>",
           "templateId": "<id26>",
           "templateName": "Longsword",
           "quantity": 1,
@@ -53155,7 +53995,7 @@
           "uses": null
         },
         {
-          "id": "<id65>",
+          "id": "<id70>",
           "templateId": "<id27>",
           "templateName": "Potion of Healing",
           "quantity": 1,
@@ -53202,8 +54042,8 @@
           "uses": null
         },
         {
-          "id": "<id125>",
-          "templateId": "<id72>",
+          "id": "<id130>",
+          "templateId": "<id77>",
           "templateName": "Espada de prueba",
           "quantity": 1,
           "equipped": true,
@@ -53253,7 +54093,7 @@
           "uses": null
         },
         {
-          "id": "<id128>",
+          "id": "<id133>",
           "templateId": "<id26>",
           "templateName": "Longsword",
           "quantity": 1,
@@ -53313,7 +54153,7 @@
       "playersCanTakeFromStash": true,
       "items": [
         {
-          "id": "<id127>",
+          "id": "<id132>",
           "templateId": "<id26>",
           "item": {
             "name": "Longsword",
@@ -53348,7 +54188,7 @@
           "addedByDisplayName": "Dm User"
         },
         {
-          "id": "<id129>",
+          "id": "<id134>",
           "templateId": "<id26>",
           "item": {
             "name": "Longsword",
@@ -53394,7 +54234,7 @@
       "playersCanTakeFromStash": true,
       "items": [
         {
-          "id": "<id127>",
+          "id": "<id132>",
           "templateId": "<id26>",
           "item": {
             "name": "Longsword",
@@ -53429,7 +54269,7 @@
           "addedByDisplayName": "Dm User"
         },
         {
-          "id": "<id129>",
+          "id": "<id134>",
           "templateId": "<id26>",
           "item": {
             "name": "Longsword",
@@ -53475,7 +54315,7 @@
       "playersCanTakeFromStash": true,
       "items": [
         {
-          "id": "<id127>",
+          "id": "<id132>",
           "templateId": "<id26>",
           "item": {
             "name": "Longsword",
@@ -53510,7 +54350,7 @@
           "addedByDisplayName": "Dm User"
         },
         {
-          "id": "<id129>",
+          "id": "<id134>",
           "templateId": "<id26>",
           "item": {
             "name": "Longsword",
@@ -53549,7 +54389,7 @@
   },
   {
     "step": "stash.item.delete",
-    "request": "DELETE /api/v1/campaigns/<campaign>/stash/items/<id127>",
+    "request": "DELETE /api/v1/campaigns/<campaign>/stash/items/<id132>",
     "status": 204,
     "body": null
   },
@@ -53559,7 +54399,7 @@
     "status": 201,
     "body": [
       {
-        "id": "<id130>",
+        "id": "<id135>",
         "campaignId": "<campaign>",
         "senderUserId": "<dm>",
         "senderDisplayName": "Dm User",
@@ -53578,7 +54418,7 @@
     "status": 200,
     "body": [
       {
-        "id": "<id130>",
+        "id": "<id135>",
         "campaignId": "<campaign>",
         "senderUserId": "<dm>",
         "senderDisplayName": "Dm User",
@@ -53601,10 +54441,10 @@
   },
   {
     "step": "message.read",
-    "request": "POST /api/v1/messages/<id130>/read",
+    "request": "POST /api/v1/messages/<id135>/read",
     "status": 200,
     "body": {
-      "id": "<id130>",
+      "id": "<id135>",
       "campaignId": "<campaign>",
       "senderUserId": "<dm>",
       "senderDisplayName": "Dm User",
@@ -53637,7 +54477,7 @@
       "version": 60,
       "pendingChangeRequests": [
         {
-          "id": "<id66>",
+          "id": "<id71>",
           "campaignId": "<campaign>",
           "characterId": "<character>",
           "characterName": "Regresión II",
@@ -53646,7 +54486,7 @@
           "type": "RemoveItem",
           "typeLabel": "Quitar objeto",
           "payload": {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "itemName": "Longsword"
           },
           "status": "Pending",
@@ -53737,26 +54577,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -53765,7 +54640,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -53781,7 +54656,7 @@
           "uses": null
         },
         {
-          "id": "<id59>",
+          "id": "<id64>",
           "spellIndex": "alarm",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -53804,7 +54679,7 @@
           "uses": null
         },
         {
-          "id": "<id60>",
+          "id": "<id65>",
           "spellIndex": "burning-hands",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -53827,7 +54702,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -53850,7 +54725,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -53873,7 +54748,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -53896,7 +54771,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -53928,7 +54803,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -54755,7 +55630,7 @@
       "inventory": {
         "items": [
           {
-            "id": "<id63>",
+            "id": "<id68>",
             "templateId": "<id26>",
             "templateName": "Longsword",
             "quantity": 1,
@@ -54798,7 +55673,7 @@
             "uses": null
           },
           {
-            "id": "<id65>",
+            "id": "<id70>",
             "templateId": "<id27>",
             "templateName": "Potion of Healing",
             "quantity": 1,
@@ -54845,8 +55720,8 @@
             "uses": null
           },
           {
-            "id": "<id125>",
-            "templateId": "<id72>",
+            "id": "<id130>",
+            "templateId": "<id77>",
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
@@ -54906,7 +55781,7 @@
       "combat": {
         "attacks": [
           {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "name": "Longsword",
             "attackBonus": -1,
             "damage": "1d8-1",
@@ -54949,7 +55824,7 @@
             "originalName": null
           },
           {
-            "itemId": "<id125>",
+            "itemId": "<id130>",
             "name": "Espada de prueba",
             "attackBonus": 0,
             "damage": "1d8-1",
@@ -55053,7 +55928,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -55093,7 +55968,7 @@
         ],
         "quickConsumables": [
           {
-            "itemId": "<id65>",
+            "itemId": "<id70>",
             "name": "Potion of Healing",
             "quantity": 1,
             "charges": null,
@@ -55265,7 +56140,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -55284,7 +56159,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id62>",
+          "id": "<id67>",
           "level": 2,
           "classIndex": "wizard",
           "key": "spellbook",
@@ -55307,7 +56182,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id61>",
+          "id": "<id66>",
           "level": 2,
           "classIndex": "wizard",
           "key": "subclass",
@@ -55753,7 +56628,7 @@
       "version": 61,
       "pendingChangeRequests": [
         {
-          "id": "<id66>",
+          "id": "<id71>",
           "campaignId": "<campaign>",
           "characterId": "<character>",
           "characterName": "Regresión II",
@@ -55762,7 +56637,7 @@
           "type": "RemoveItem",
           "typeLabel": "Quitar objeto",
           "payload": {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "itemName": "Longsword"
           },
           "status": "Pending",
@@ -55853,26 +56728,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -55881,7 +56791,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -55897,7 +56807,7 @@
           "uses": null
         },
         {
-          "id": "<id59>",
+          "id": "<id64>",
           "spellIndex": "alarm",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -55920,7 +56830,7 @@
           "uses": null
         },
         {
-          "id": "<id60>",
+          "id": "<id65>",
           "spellIndex": "burning-hands",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -55943,7 +56853,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -55966,7 +56876,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -55989,7 +56899,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -56012,7 +56922,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -56044,7 +56954,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -56871,7 +57781,7 @@
       "inventory": {
         "items": [
           {
-            "id": "<id63>",
+            "id": "<id68>",
             "templateId": "<id26>",
             "templateName": "Longsword",
             "quantity": 1,
@@ -56914,7 +57824,7 @@
             "uses": null
           },
           {
-            "id": "<id65>",
+            "id": "<id70>",
             "templateId": "<id27>",
             "templateName": "Potion of Healing",
             "quantity": 1,
@@ -56961,8 +57871,8 @@
             "uses": null
           },
           {
-            "id": "<id125>",
-            "templateId": "<id72>",
+            "id": "<id130>",
+            "templateId": "<id77>",
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
@@ -57022,7 +57932,7 @@
       "combat": {
         "attacks": [
           {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "name": "Longsword",
             "attackBonus": -1,
             "damage": "1d8-1",
@@ -57065,7 +57975,7 @@
             "originalName": null
           },
           {
-            "itemId": "<id125>",
+            "itemId": "<id130>",
             "name": "Espada de prueba",
             "attackBonus": 0,
             "damage": "1d8-1",
@@ -57169,7 +58079,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -57209,7 +58119,7 @@
         ],
         "quickConsumables": [
           {
-            "itemId": "<id65>",
+            "itemId": "<id70>",
             "name": "Potion of Healing",
             "quantity": 1,
             "charges": null,
@@ -57381,7 +58291,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -57400,7 +58310,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id62>",
+          "id": "<id67>",
           "level": 2,
           "classIndex": "wizard",
           "key": "spellbook",
@@ -57423,7 +58333,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id61>",
+          "id": "<id66>",
           "level": 2,
           "classIndex": "wizard",
           "key": "subclass",
@@ -57869,7 +58779,7 @@
       "version": 62,
       "pendingChangeRequests": [
         {
-          "id": "<id66>",
+          "id": "<id71>",
           "campaignId": "<campaign>",
           "characterId": "<character>",
           "characterName": "Regresión II",
@@ -57878,7 +58788,7 @@
           "type": "RemoveItem",
           "typeLabel": "Quitar objeto",
           "payload": {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "itemName": "Longsword"
           },
           "status": "Pending",
@@ -57969,26 +58879,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -57997,7 +58942,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -58013,7 +58958,7 @@
           "uses": null
         },
         {
-          "id": "<id59>",
+          "id": "<id64>",
           "spellIndex": "alarm",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -58036,7 +58981,7 @@
           "uses": null
         },
         {
-          "id": "<id60>",
+          "id": "<id65>",
           "spellIndex": "burning-hands",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -58059,7 +59004,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -58082,7 +59027,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -58105,7 +59050,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -58128,7 +59073,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -58160,7 +59105,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -58987,7 +59932,7 @@
       "inventory": {
         "items": [
           {
-            "id": "<id63>",
+            "id": "<id68>",
             "templateId": "<id26>",
             "templateName": "Longsword",
             "quantity": 1,
@@ -59030,7 +59975,7 @@
             "uses": null
           },
           {
-            "id": "<id65>",
+            "id": "<id70>",
             "templateId": "<id27>",
             "templateName": "Potion of Healing",
             "quantity": 1,
@@ -59077,8 +60022,8 @@
             "uses": null
           },
           {
-            "id": "<id125>",
-            "templateId": "<id72>",
+            "id": "<id130>",
+            "templateId": "<id77>",
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
@@ -59138,7 +60083,7 @@
       "combat": {
         "attacks": [
           {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "name": "Longsword",
             "attackBonus": -1,
             "damage": "1d8-1",
@@ -59181,7 +60126,7 @@
             "originalName": null
           },
           {
-            "itemId": "<id125>",
+            "itemId": "<id130>",
             "name": "Espada de prueba",
             "attackBonus": 0,
             "damage": "1d8-1",
@@ -59285,7 +60230,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -59325,7 +60270,7 @@
         ],
         "quickConsumables": [
           {
-            "itemId": "<id65>",
+            "itemId": "<id70>",
             "name": "Potion of Healing",
             "quantity": 1,
             "charges": null,
@@ -59497,7 +60442,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -59516,7 +60461,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id62>",
+          "id": "<id67>",
           "level": 2,
           "classIndex": "wizard",
           "key": "spellbook",
@@ -59539,7 +60484,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id61>",
+          "id": "<id66>",
           "level": 2,
           "classIndex": "wizard",
           "key": "subclass",
@@ -60014,7 +60959,7 @@
       "version": 62,
       "pendingChangeRequests": [
         {
-          "id": "<id66>",
+          "id": "<id71>",
           "campaignId": "<campaign>",
           "characterId": "<character>",
           "characterName": "Regresión II",
@@ -60023,7 +60968,7 @@
           "type": "RemoveItem",
           "typeLabel": "Quitar objeto",
           "payload": {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "itemName": "Longsword"
           },
           "status": "Pending",
@@ -60114,26 +61059,61 @@
         {
           "id": "<id40>",
           "type": "Weapon",
+          "key": "crossbow-light",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id41>",
+          "type": "Weapon",
+          "key": "dagger",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id42>",
+          "type": "Weapon",
+          "key": "dart",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id43>",
+          "type": "Weapon",
           "key": "handaxes",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id41>",
+          "id": "<id44>",
           "type": "Weapon",
           "key": "light-hammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id42>",
+          "id": "<id45>",
+          "type": "Weapon",
+          "key": "quarterstaff",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id46>",
+          "type": "Weapon",
+          "key": "sling",
+          "expertise": false,
+          "source": "Class"
+        },
+        {
+          "id": "<id47>",
           "type": "Weapon",
           "key": "warhammers",
           "expertise": false,
           "source": "Race"
         },
         {
-          "id": "<id52>",
+          "id": "<id57>",
           "type": "Tool",
           "key": "smiths-tools",
           "expertise": false,
@@ -60142,7 +61122,7 @@
       ],
       "spells": [
         {
-          "id": "<id43>",
+          "id": "<id48>",
           "spellIndex": "fire-bolt",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -60158,7 +61138,7 @@
           "uses": null
         },
         {
-          "id": "<id59>",
+          "id": "<id64>",
           "spellIndex": "alarm",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -60181,7 +61161,7 @@
           "uses": null
         },
         {
-          "id": "<id60>",
+          "id": "<id65>",
           "spellIndex": "burning-hands",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -60204,7 +61184,7 @@
           "uses": null
         },
         {
-          "id": "<id44>",
+          "id": "<id49>",
           "spellIndex": "mage-armor",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -60227,7 +61207,7 @@
           "uses": null
         },
         {
-          "id": "<id45>",
+          "id": "<id50>",
           "spellIndex": "magic-missile",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -60250,7 +61230,7 @@
           "uses": null
         },
         {
-          "id": "<id46>",
+          "id": "<id51>",
           "spellIndex": "shield",
           "classIndex": "wizard",
           "isPrepared": false,
@@ -60273,7 +61253,7 @@
           "uses": null
         },
         {
-          "id": "<id47>",
+          "id": "<id52>",
           "spellIndex": "sleep",
           "classIndex": "wizard",
           "isPrepared": true,
@@ -60305,7 +61285,7 @@
       ],
       "resources": [
         {
-          "id": "<id48>",
+          "id": "<id53>",
           "key": "arcane-recovery",
           "name": "Arcane Recovery",
           "max": 1,
@@ -61132,7 +62112,7 @@
       "inventory": {
         "items": [
           {
-            "id": "<id63>",
+            "id": "<id68>",
             "templateId": "<id26>",
             "templateName": "Longsword",
             "quantity": 1,
@@ -61175,7 +62155,7 @@
             "uses": null
           },
           {
-            "id": "<id65>",
+            "id": "<id70>",
             "templateId": "<id27>",
             "templateName": "Potion of Healing",
             "quantity": 1,
@@ -61222,8 +62202,8 @@
             "uses": null
           },
           {
-            "id": "<id125>",
-            "templateId": "<id72>",
+            "id": "<id130>",
+            "templateId": "<id77>",
             "templateName": "Espada de prueba",
             "quantity": 1,
             "equipped": true,
@@ -61283,7 +62263,7 @@
       "combat": {
         "attacks": [
           {
-            "itemId": "<id63>",
+            "itemId": "<id68>",
             "name": "Longsword",
             "attackBonus": -1,
             "damage": "1d8-1",
@@ -61326,7 +62306,7 @@
             "originalName": null
           },
           {
-            "itemId": "<id125>",
+            "itemId": "<id130>",
             "name": "Espada de prueba",
             "attackBonus": 0,
             "damage": "1d8-1",
@@ -61430,7 +62410,7 @@
         "pactSlots": null,
         "resources": [
           {
-            "id": "<id48>",
+            "id": "<id53>",
             "key": "arcane-recovery",
             "name": "Arcane Recovery",
             "max": 1,
@@ -61470,7 +62450,7 @@
         ],
         "quickConsumables": [
           {
-            "itemId": "<id65>",
+            "itemId": "<id70>",
             "name": "Potion of Healing",
             "quantity": 1,
             "charges": null,
@@ -61642,7 +62622,7 @@
       "restRollsPending": false,
       "choices": [
         {
-          "id": "<id53>",
+          "id": "<id58>",
           "level": 0,
           "classIndex": null,
           "key": "race.tools.tool-proficiency",
@@ -61661,7 +62641,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id62>",
+          "id": "<id67>",
           "level": 2,
           "classIndex": "wizard",
           "key": "spellbook",
@@ -61684,7 +62664,7 @@
           "createdAt": "<time>"
         },
         {
-          "id": "<id61>",
+          "id": "<id66>",
           "level": 2,
           "classIndex": "wizard",
           "key": "subclass",
@@ -62114,7 +63094,7 @@
     "request": "POST /api/v1/campaigns/<campaign>/characters",
     "status": 201,
     "body": {
-      "id": "<id131>",
+      "id": "<id136>",
       "campaignId": "<campaign>",
       "ownerUserId": null,
       "ownerDisplayName": null,

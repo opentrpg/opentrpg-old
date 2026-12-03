@@ -6,7 +6,7 @@ import 'models.dart' show ItemSummary;
 
 enum ItemSource {
   all('all'),
-  srd('srd'),
+  catalog('catalog'),
   homebrew('homebrew');
 
   const ItemSource(this.apiValue);

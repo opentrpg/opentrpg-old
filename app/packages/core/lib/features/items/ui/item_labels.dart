@@ -12,11 +12,11 @@ String transactionTypeLabel(CoreLocalizations l, TransactionType type, CurrencyT
       TransactionType.stashRemove => l.transactionTypeStashRemove,
       TransactionType.stashTake => l.transactionTypeStashTake,
       TransactionType.stashReturn => l.transactionTypeStashReturn,
-      TransactionType.stashGoldAdd => l.transactionTypeStashMoneyAdd(
+      TransactionType.stashMoneyAdd => l.transactionTypeStashMoneyAdd(
         currency.noun,
         currency.capitalized,
       ),
-      TransactionType.stashGoldSplit => l.transactionTypeStashMoneySplit(
+      TransactionType.stashMoneySplit => l.transactionTypeStashMoneySplit(
         currency.noun,
         currency.capitalized,
       ),
@@ -31,6 +31,6 @@ String inventoryGroupLabel(CoreLocalizations l, InventoryGroup group) => switch 
 String itemSourceLabel(CoreLocalizations l, ItemSource source, GameSystemUi system) =>
     switch (source) {
       ItemSource.all => l.itemSourceAll,
-      ItemSource.srd => system.builtInSourceLabel,
+      ItemSource.catalog => system.builtInSourceLabel,
       ItemSource.homebrew => l.itemSourceHomebrew,
     };

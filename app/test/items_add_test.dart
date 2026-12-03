@@ -86,7 +86,7 @@ void main() {
       expect(find.text('Espada de la mina'), findsOneWidget);
 
       await tapItems(tester, find.text('SRD'));
-      expect(items.sources.last, ItemSource.srd);
+      expect(items.sources.last, ItemSource.catalog);
       expect(find.text('Espada de la mina'), findsNothing);
 
       await tapItems(tester, find.text('Campaign'));

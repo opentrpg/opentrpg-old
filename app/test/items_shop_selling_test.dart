@@ -94,13 +94,13 @@ void main() {
         'characterName': 'Thorin',
         'actorUserId': 'owner',
         'actorDisplayName': 'Dueña Demo',
-        'type': 'StashGoldSplit',
+        'type': 'StashMoneySplit',
         'itemName': 'Reparto del oro del grupo',
         'quantity': 1,
         'total': 250,
         'at': '2026-10-01T20:00:00Z',
       });
-      expect(t.type, TransactionType.stashGoldSplit);
+      expect(t.type, TransactionType.stashMoneySplit);
       expect(t.shopId, isNull);
       expect(t.shopName, '');
       expect(t.actorDisplayName, 'Dueña Demo');
@@ -108,7 +108,7 @@ void main() {
       expect(TransactionType.fromApi('StashReturn'), TransactionType.stashReturn);
       expect(TransactionType.fromApi('StashAdd'), TransactionType.stashAdd);
       expect(TransactionType.fromApi('StashRemove'), TransactionType.stashRemove);
-      expect(TransactionType.fromApi('StashGoldAdd'), TransactionType.stashGoldAdd);
+      expect(TransactionType.fromApi('StashMoneyAdd'), TransactionType.stashMoneyAdd);
     });
   });
 }

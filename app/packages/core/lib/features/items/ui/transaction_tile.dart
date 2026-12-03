@@ -19,8 +19,8 @@ class TransactionTile extends StatelessWidget {
     TransactionType.stashRemove => Icons.indeterminate_check_box_outlined,
     TransactionType.stashTake => Icons.move_to_inbox_outlined,
     TransactionType.stashReturn => Icons.outbox_outlined,
-    TransactionType.stashGoldAdd => Icons.savings_outlined,
-    TransactionType.stashGoldSplit => Icons.call_split,
+    TransactionType.stashMoneyAdd => Icons.savings_outlined,
+    TransactionType.stashMoneySplit => Icons.call_split,
   };
 
   @override
@@ -33,12 +33,12 @@ class TransactionTile extends StatelessWidget {
         : formatNumericDateTime(t.at!.toLocal(), Localizations.localeOf(context));
     final isTrade = t.type == TransactionType.purchase || t.type == TransactionType.sale;
     final isGold =
-        t.type == TransactionType.stashGoldAdd || t.type == TransactionType.stashGoldSplit;
+        t.type == TransactionType.stashMoneyAdd || t.type == TransactionType.stashMoneySplit;
 
     final String? amount = switch (t.type) {
       TransactionType.purchase => '-${system.formatPrice(t.total)}',
-      TransactionType.sale || TransactionType.stashGoldSplit => '+${system.formatPrice(t.total)}',
-      TransactionType.stashGoldAdd => system.formatPrice(t.total),
+      TransactionType.sale || TransactionType.stashMoneySplit => '+${system.formatPrice(t.total)}',
+      TransactionType.stashMoneyAdd => system.formatPrice(t.total),
       _ => null,
     };
     final subtitle = [

@@ -127,7 +127,7 @@ class _ShopCatalogAddPageState extends ConsumerState<ShopCatalogAddPage> {
       final page = await _repository.list(
         widget.campaignId,
         indexes: preset.items.keys.toList(),
-        source: ItemSource.srd,
+        source: ItemSource.catalog,
         pageSize: 200,
       );
       if (!mounted) return;

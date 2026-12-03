@@ -8,8 +8,8 @@ enum TransactionType {
   stashRemove('StashRemove'),
   stashTake('StashTake'),
   stashReturn('StashReturn'),
-  stashGoldAdd('StashGoldAdd'),
-  stashGoldSplit('StashGoldSplit');
+  stashMoneyAdd('StashMoneyAdd'),
+  stashMoneySplit('StashMoneySplit');
 
   const TransactionType(this.apiValue);
 

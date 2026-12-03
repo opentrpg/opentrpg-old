@@ -24,7 +24,7 @@ class StashActions {
   StashController _controller(WidgetRef ref) =>
       ref.read(stashControllerProvider(campaign.id).notifier);
 
-  Future<void> adjustGold(BuildContext context, WidgetRef ref) async {
+  Future<void> adjustMoney(BuildContext context, WidgetRef ref) async {
     final strings = context.l10n;
     final delta = await showDialog<int>(
       context: context,
@@ -34,14 +34,14 @@ class StashActions {
     final currency = ref.read(campaignSystemUiProvider(campaign.id)).currencyTerm(context);
     await runTableAction(
       context,
-      () => _controller(ref).adjustGold(delta),
+      () => _controller(ref).adjustMoney(delta),
       success: delta > 0
           ? strings.sessionStashMoneyAdded(currency.noun, currency.capitalized)
           : strings.sessionStashMoneyWithdrawn(currency.noun, currency.capitalized),
     );
   }
 
-  Future<void> splitGold(BuildContext context, WidgetRef ref) async {
+  Future<void> splitMoney(BuildContext context, WidgetRef ref) async {
     final strings = context.l10n;
     final currency = ref.read(campaignSystemUiProvider(campaign.id)).currencyTerm(context);
     final chosen = await pickCharacters(
@@ -54,7 +54,7 @@ class StashActions {
     final everyone = chosen.length == characters.length;
     await runTableAction(
       context,
-      () => _controller(ref).splitGold(characterIds: everyone ? null : chosen.toList()),
+      () => _controller(ref).splitMoney(characterIds: everyone ? null : chosen.toList()),
       success: strings.sessionStashMoneySplit(currency.noun, currency.capitalized),
     );
   }

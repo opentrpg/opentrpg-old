@@ -27,7 +27,7 @@ void main() {
         ..history.addAll([
           Transaction(
             id: 'tx1',
-            type: TransactionType.stashGoldAdd,
+            type: TransactionType.stashMoneyAdd,
             itemName: 'Oro añadido al alijo',
             total: 1000,
             actorDisplayName: 'Dueña Demo',
@@ -42,7 +42,7 @@ void main() {
           ),
           const Transaction(
             id: 'tx3',
-            type: TransactionType.stashGoldSplit,
+            type: TransactionType.stashMoneySplit,
             itemName: 'Reparto del oro del grupo',
             characterName: 'Thorin',
             total: 250,

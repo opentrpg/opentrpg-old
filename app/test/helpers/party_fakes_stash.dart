@@ -164,7 +164,7 @@ class FakeStashRepository implements StashRepository {
   }
 
   @override
-  Future<PartyStash> adjustGold(String campaignId, int delta) async {
+  Future<PartyStash> adjustMoney(String campaignId, int delta) async {
     _fail();
     goldChanges.add(delta);
     money += delta;
@@ -172,7 +172,7 @@ class FakeStashRepository implements StashRepository {
   }
 
   @override
-  Future<PartyStash> splitGold(String campaignId, {List<String>? characterIds}) async {
+  Future<PartyStash> splitMoney(String campaignId, {List<String>? characterIds}) async {
     _fail();
     splits.add(characterIds);
     money = 0;

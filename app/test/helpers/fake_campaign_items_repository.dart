@@ -51,7 +51,7 @@ class FakeCampaignItemsRepository implements CampaignItemsRepository {
     final q = (search ?? '').toLowerCase();
     final categories = category?.split(',');
     final all =
-        [if (source != ItemSource.homebrew) ...srd, if (source != ItemSource.srd) ...homebrew]
+        [if (source != ItemSource.homebrew) ...srd, if (source != ItemSource.catalog) ...homebrew]
             .where((i) => i.name.toLowerCase().contains(q) || alsoIndexes.contains(i.index))
             .where((i) => categories == null || categories.contains(i.category))
             .where(

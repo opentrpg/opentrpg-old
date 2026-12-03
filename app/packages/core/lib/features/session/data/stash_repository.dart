@@ -80,17 +80,17 @@ class StashRepository {
     return PartyStash.fromJson(response.data!);
   }
 
-  Future<PartyStash> adjustGold(String campaignId, int delta) async {
+  Future<PartyStash> adjustMoney(String campaignId, int delta) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
-      '${stashPath(campaignId)}/gold',
+      '${stashPath(campaignId)}/money',
       data: {'delta': delta},
     );
     return PartyStash.fromJson(response.data!);
   }
 
-  Future<PartyStash> splitGold(String campaignId, {List<String>? characterIds}) async {
+  Future<PartyStash> splitMoney(String campaignId, {List<String>? characterIds}) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
-      '${stashPath(campaignId)}/gold/split',
+      '${stashPath(campaignId)}/money/split',
       data: {'characterIds': ?characterIds},
     );
     return PartyStash.fromJson(response.data!);

@@ -43,6 +43,40 @@ jobs:
         if: env.VALIDATE == 'true'
         run: dotnet test --no-build --configuration Release --logger "trx;LogFileName=results.trx"
 
+  schema:
+    name: Database schema (PostgreSQL)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: change-me
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: change-me
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Create an empty database
+        run: psql -c 'CREATE DATABASE schema_check'
+      - name: Compare the migrated schema with the snapshot
+        env:
+          PGDATABASE: schema_check
+        run: bash scripts/check-schema.sh
+      - name: Test the schema bootstrap
+        env:
+          OPENTRPG_TEST_POSTGRES: Host=localhost;Username=postgres;Password=change-me;Database=postgres
+        run: dotnet test server/tests/OpenTrpg.Core.Api.Tests --filter "Category=Postgres"
+
   app:
     name: App (Flutter)
     runs-on: ubuntu-latest

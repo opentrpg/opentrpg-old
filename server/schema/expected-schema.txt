@@ -1,0 +1,1070 @@
+# columns
+AppReleases.BuildNumber integer NO
+AppReleases.CreatedAt timestamp with time zone NO
+AppReleases.FileId uuid NO
+AppReleases.Id uuid NO
+AppReleases.IsMandatory boolean NO
+AppReleases.Notes character varying(4000) YES
+AppReleases.PublishedAt timestamp with time zone NO
+AppReleases.Version character varying(32) NO
+CampaignContentPacks.CampaignId uuid NO
+CampaignContentPacks.EnabledAt timestamp with time zone NO
+CampaignContentPacks.EnabledByUserId uuid NO
+CampaignContentPacks.PackId character varying(60) NO
+CampaignDocuments.CampaignId uuid NO
+CampaignDocuments.CreatedAt timestamp with time zone NO
+CampaignDocuments.DocumentId uuid NO
+CampaignDocuments.Id uuid NO
+CampaignDocuments.Note character varying(500) YES
+CampaignInvitations.CampaignId uuid NO
+CampaignInvitations.CreatedAt timestamp with time zone NO
+CampaignInvitations.Id uuid NO
+CampaignInvitations.InvitedByUserId uuid NO
+CampaignInvitations.Role character varying(16) NO
+CampaignInvitations.UserId uuid NO
+CampaignMembers.CampaignId uuid NO
+CampaignMembers.Id uuid NO
+CampaignMembers.JoinedAt timestamp with time zone NO
+CampaignMembers.Role character varying(16) NO
+CampaignMembers.UserId uuid NO
+Campaigns.CreatedAt timestamp with time zone NO
+Campaigns.Description character varying(2000) NO
+Campaigns.Id uuid NO
+Campaigns.Name character varying(100) NO
+Campaigns.OwnerId uuid NO
+Campaigns.PlayersCanTakeFromStash boolean NO
+Campaigns.ReminderOffsetsMinutesJson character varying(256) NO
+Campaigns.StashCopperPieces bigint NO
+Campaigns.SystemId character varying(32) NO default 'dnd5e'::character varying
+Campaigns.TimeZoneId character varying(64) NO
+Campaigns.UpdatedAt timestamp with time zone NO
+CatalogBackgrounds.ChoicesJson text YES
+CatalogBackgrounds.FeatureDescription text NO
+CatalogBackgrounds.FeatureName character varying(200) NO
+CatalogBackgrounds.Index character varying(100) NO
+CatalogBackgrounds.Name character varying(200) NO
+CatalogBackgrounds.OptionalTablesJson text YES
+CatalogBackgrounds.PersonalityJson text YES
+CatalogBackgrounds.SkillProficiencies text NO
+CatalogBackgrounds.Source character varying(60) NO
+CatalogBackgrounds.StartingEquipmentJson text YES
+CatalogBackgrounds.StartingEquipmentText text NO
+CatalogClassLevels.AbilityScoreBonuses integer NO
+CatalogClassLevels.CantripsKnown integer YES
+CatalogClassLevels.ClassIndex character varying(100) NO
+CatalogClassLevels.ClassSpecificJson text NO
+CatalogClassLevels.FeatureIndexes text NO
+CatalogClassLevels.Index character varying(100) NO
+CatalogClassLevels.Level integer NO
+CatalogClassLevels.ProfBonus integer NO
+CatalogClassLevels.Source character varying(60) NO
+CatalogClassLevels.SpellSlots text NO
+CatalogClassLevels.SpellsKnown integer YES
+CatalogClasses.CountsAsCasterLevel boolean NO
+CatalogClasses.Description text NO
+CatalogClasses.HitDie integer NO
+CatalogClasses.Index character varying(100) NO
+CatalogClasses.IsAuxiliary boolean NO
+CatalogClasses.IsPactCaster boolean NO
+CatalogClasses.IsSpellcaster boolean NO
+CatalogClasses.LocalizedNamesJson text YES
+CatalogClasses.MulticlassJson text YES
+CatalogClasses.Name character varying(200) NO
+CatalogClasses.PrerequisitesJson text YES
+CatalogClasses.PrerequisitesText character varying(2000) YES
+CatalogClasses.ProficiencyNames text NO
+CatalogClasses.ResourcesJson text YES
+CatalogClasses.SaveDcsJson text YES
+CatalogClasses.SavingThrows text NO
+CatalogClasses.SkillChoicesJson text NO
+CatalogClasses.Source character varying(60) NO
+CatalogClasses.SpellListJson text YES
+CatalogClasses.SpellcastingAbility character varying(8) YES
+CatalogClasses.SpellcastingJson text YES
+CatalogClasses.SpellcastingLevel integer NO
+CatalogClasses.StartingEquipmentJson text YES
+CatalogClasses.StartingEquipmentText text NO
+CatalogClasses.SubclassFlavor character varying(200) NO
+CatalogClasses.SubclassLevel integer NO
+CatalogConditions.Description text NO
+CatalogConditions.Index character varying(100) NO
+CatalogConditions.LocalizedNamesJson text YES
+CatalogConditions.Name character varying(200) NO
+CatalogConditions.Source character varying(60) NO
+CatalogEquipmentCategories.Index character varying(100) NO
+CatalogEquipmentCategories.ItemIndexes text NO
+CatalogEquipmentCategories.Name character varying(200) NO
+CatalogEquipmentCategories.Source character varying(60) NO
+CatalogFeatures.ClassIndex character varying(100) NO
+CatalogFeatures.CompanionJson text YES
+CatalogFeatures.Description text NO
+CatalogFeatures.Index character varying(100) NO
+CatalogFeatures.ItemEnhancementJson text YES
+CatalogFeatures.Level integer NO
+CatalogFeatures.ModifiersJson text YES
+CatalogFeatures.Name character varying(200) NO
+CatalogFeatures.ResourceJson text YES
+CatalogFeatures.Source character varying(60) NO
+CatalogFeatures.SubclassIndex character varying(100) YES
+CatalogFeatures.Trigger character varying(160) YES
+CatalogItemDescriptionOverrides.Description text NO
+CatalogItemDescriptionOverrides.ImportedAt timestamp with time zone NO
+CatalogItemDescriptionOverrides.ItemIndex character varying(100) NO
+CatalogItemDescriptionOverrides.OriginalDescription text NO
+CatalogItemDescriptionOverrides.Source character varying(60) NO
+CatalogLevelChoiceRules.After character varying(100) YES
+CatalogLevelChoiceRules.AlsoFromJson text YES
+CatalogLevelChoiceRules.Choose integer NO
+CatalogLevelChoiceRules.ClassIndex character varying(100) NO
+CatalogLevelChoiceRules.Cumulative boolean NO
+CatalogLevelChoiceRules.FilterJson text YES
+CatalogLevelChoiceRules.FromJson text YES
+CatalogLevelChoiceRules.Id character varying(308) NO
+CatalogLevelChoiceRules.Key character varying(100) NO
+CatalogLevelChoiceRules.Kind character varying(32) NO
+CatalogLevelChoiceRules.Level integer NO
+CatalogLevelChoiceRules.Name character varying(200) NO
+CatalogLevelChoiceRules.Note character varying(2000) NO
+CatalogLevelChoiceRules.Replaces boolean NO
+CatalogLevelChoiceRules.SetId character varying(100) YES
+CatalogLevelChoiceRules.Source character varying(60) NO
+CatalogLevelChoiceRules.SubclassIndex character varying(100) YES
+CatalogOptionSets.Name character varying(200) NO
+CatalogOptionSets.SetId character varying(100) NO
+CatalogOptionSets.Source character varying(60) NO
+CatalogOptions.AbilityIncreaseJson text YES
+CatalogOptions.Category character varying(40) YES
+CatalogOptions.ChoicesJson text YES
+CatalogOptions.CostJson text YES
+CatalogOptions.CreationOnly boolean NO
+CatalogOptions.Description text NO
+CatalogOptions.GrantsJson text YES
+CatalogOptions.Index character varying(100) NO
+CatalogOptions.ItemEffectsJson text YES
+CatalogOptions.LevelChoicesJson text YES
+CatalogOptions.ModifiersJson text NO
+CatalogOptions.Name character varying(200) NO
+CatalogOptions.PrerequisitesJson text YES
+CatalogOptions.PrerequisitesText character varying(2000) YES
+CatalogOptions.Repeatable boolean NO
+CatalogOptions.ResourceJson text YES
+CatalogOptions.SetId character varying(100) NO
+CatalogOptions.Source character varying(60) NO
+CatalogOptions.Starter boolean NO
+CatalogOptions.Trigger character varying(160) YES
+CatalogRaceExtensions.GrantsJson text YES
+CatalogRaceExtensions.HeightWeightJson text YES
+CatalogRaceExtensions.Id character varying(161) NO
+CatalogRaceExtensions.RaceIndex character varying(100) NO
+CatalogRaceExtensions.Source character varying(60) NO
+CatalogRaceExtensions.TraitIndexes text NO
+CatalogRaces.AbilityBonusesJson text NO
+CatalogRaces.Age text NO
+CatalogRaces.Alignment text NO
+CatalogRaces.ChoicesJson text YES
+CatalogRaces.GrantsJson text YES
+CatalogRaces.HeightWeightJson text YES
+CatalogRaces.Index character varying(100) NO
+CatalogRaces.Languages text NO
+CatalogRaces.LocalizedNamesJson text YES
+CatalogRaces.Name character varying(200) NO
+CatalogRaces.Resistances text NO
+CatalogRaces.Size character varying(100) NO
+CatalogRaces.SizeDescription text NO
+CatalogRaces.Source character varying(60) NO
+CatalogRaces.Speed integer NO
+CatalogRaces.SubraceIndexes text NO
+CatalogRaces.TraitIndexes text NO
+CatalogRollTables.ClassIndex character varying(100) YES
+CatalogRollTables.Dice character varying(8) NO
+CatalogRollTables.EntriesJson text NO
+CatalogRollTables.Key character varying(100) NO
+CatalogRollTables.Name character varying(200) NO
+CatalogRollTables.Source character varying(60) NO
+CatalogRollTables.SubclassIndex character varying(100) YES
+CatalogSkills.AbilityIndex character varying(8) NO
+CatalogSkills.Description text NO
+CatalogSkills.Index character varying(100) NO
+CatalogSkills.Name character varying(200) NO
+CatalogSpellTags.Source character varying(60) NO
+CatalogSpellTags.SpellIndex character varying(100) NO
+CatalogSpellTags.Tag character varying(100) NO
+CatalogSpells.AttackType character varying(16) YES
+CatalogSpells.CastingTime character varying(100) NO
+CatalogSpells.Category character varying(16) NO
+CatalogSpells.ClassIndexes text NO
+CatalogSpells.Components text NO
+CatalogSpells.Concentration boolean NO
+CatalogSpells.DamageJson text YES
+CatalogSpells.DcAbility character varying(8) YES
+CatalogSpells.Description text NO
+CatalogSpells.Duration character varying(100) NO
+CatalogSpells.HealJson text YES
+CatalogSpells.HigherLevel text NO
+CatalogSpells.Index character varying(100) NO
+CatalogSpells.Level integer NO
+CatalogSpells.Material text YES
+CatalogSpells.Name character varying(200) NO
+CatalogSpells.Range character varying(100) NO
+CatalogSpells.Ritual boolean NO
+CatalogSpells.School character varying(100) NO
+CatalogSpells.Source character varying(60) NO
+CatalogSpells.SubclassIndexes text NO
+CatalogSpells.Trigger character varying(160) YES
+CatalogSubclassLevels.FeatureIndexes text NO
+CatalogSubclassLevels.GrantsJson text YES
+CatalogSubclassLevels.Index character varying(100) NO
+CatalogSubclassLevels.Level integer NO
+CatalogSubclassLevels.Source character varying(60) NO
+CatalogSubclassLevels.SubclassIndex character varying(100) NO
+CatalogSubclasses.ClassIndex character varying(100) NO
+CatalogSubclasses.Description text NO
+CatalogSubclasses.ExpandedSpellListJson text YES
+CatalogSubclasses.Flavor character varying(200) NO
+CatalogSubclasses.Index character varying(100) NO
+CatalogSubclasses.LocalizedNamesJson text YES
+CatalogSubclasses.Name character varying(200) NO
+CatalogSubclasses.PrerequisitesJson text YES
+CatalogSubclasses.PrerequisitesText character varying(2000) YES
+CatalogSubclasses.Source character varying(60) NO
+CatalogSubclasses.SpellcastingJson text YES
+CatalogSubraces.AbilityBonusesJson text NO
+CatalogSubraces.ChoicesJson text YES
+CatalogSubraces.Description text NO
+CatalogSubraces.GrantsJson text YES
+CatalogSubraces.HeightWeightJson text YES
+CatalogSubraces.Index character varying(100) NO
+CatalogSubraces.LocalizedNamesJson text YES
+CatalogSubraces.Name character varying(200) NO
+CatalogSubraces.RaceIndex character varying(100) NO
+CatalogSubraces.Resistances text NO
+CatalogSubraces.Source character varying(60) NO
+CatalogSubraces.Speed integer YES
+CatalogSubraces.TraitIndexes text NO
+CatalogTraits.Description text NO
+CatalogTraits.Index character varying(100) NO
+CatalogTraits.Name character varying(200) NO
+CatalogTraits.RaceIndexes text NO
+CatalogTraits.ResourceJson text YES
+CatalogTraits.Source character varying(60) NO
+CatalogTraits.SubraceIndexes text NO
+CatalogTrinkets.ItemIndex character varying(100) NO
+CatalogTrinkets.Roll integer NO
+CatalogTrinkets.Source character varying(60) NO
+ChangeRequests.BeforeJson text YES
+ChangeRequests.CampaignId uuid NO
+ChangeRequests.CharacterId uuid NO
+ChangeRequests.Comment character varying(1000) YES
+ChangeRequests.CreatedAt timestamp with time zone NO
+ChangeRequests.Id uuid NO
+ChangeRequests.PayloadJson text NO
+ChangeRequests.RequestedByUserId uuid NO
+ChangeRequests.ResolvedAt timestamp with time zone YES
+ChangeRequests.ResolvedByUserId uuid YES
+ChangeRequests.Status character varying(16) NO
+ChangeRequests.Type character varying(16) NO
+CharacterChoices.CharacterId uuid NO
+CharacterChoices.ClassIndex character varying(100) YES
+CharacterChoices.CreatedAt timestamp with time zone NO
+CharacterChoices.Id uuid NO
+CharacterChoices.Key character varying(100) NO
+CharacterChoices.Level integer NO
+CharacterChoices.SelectedJson text NO
+CharacterClassLevels.CharacterId uuid NO
+CharacterClassLevels.ClassIndex character varying(100) NO
+CharacterClassLevels.Id uuid NO
+CharacterClassLevels.Level integer NO
+CharacterClassLevels.Order integer NO
+CharacterClassLevels.SubclassIndex character varying(100) YES
+CharacterCompanions.BeastIndex character varying(100) NO
+CharacterCompanions.CharacterId uuid NO
+CharacterCompanions.CreatedAt timestamp with time zone NO
+CharacterCompanions.HitPointsCurrent integer NO
+CharacterCompanions.HitPointsMaxOverride integer YES
+CharacterCompanions.Id uuid NO
+CharacterCompanions.Name character varying(100) NO
+CharacterCompanions.UpdatedAt timestamp with time zone NO
+CharacterItems.Attuned boolean NO
+CharacterItems.CampaignId uuid NO
+CharacterItems.CharacterId uuid NO
+CharacterItems.Charges integer YES
+CharacterItems.ChargesMax integer YES
+CharacterItems.CreatedAt timestamp with time zone NO
+CharacterItems.Equipped boolean NO
+CharacterItems.Id uuid NO
+CharacterItems.Notes character varying(2000) YES
+CharacterItems.OverrideAddDexModifier boolean YES
+CharacterItems.OverrideArmorClassBase integer YES
+CharacterItems.OverrideAttackBonus integer YES
+CharacterItems.OverrideCategory character varying(32) YES
+CharacterItems.OverrideDamageBonus integer YES
+CharacterItems.OverrideDamageDice character varying(32) YES
+CharacterItems.OverrideDamageType character varying(32) YES
+CharacterItems.OverrideDescription text YES
+CharacterItems.OverrideEffects text YES
+CharacterItems.OverrideMaxDexBonus integer YES
+CharacterItems.OverrideModifiers text YES
+CharacterItems.OverrideName character varying(200) YES
+CharacterItems.OverrideProperties text YES
+CharacterItems.OverrideRangeLong integer YES
+CharacterItems.OverrideRangeNormal integer YES
+CharacterItems.OverrideRarity character varying(16) YES
+CharacterItems.OverrideRequiresAttunement boolean YES
+CharacterItems.OverrideStealthDisadvantage boolean YES
+CharacterItems.OverrideStrengthMinimum integer YES
+CharacterItems.OverrideVersatileDice character varying(32) YES
+CharacterItems.OverrideWeightLb numeric YES
+CharacterItems.Quantity integer NO
+CharacterItems.SortOrder integer NO
+CharacterItems.TemplateId uuid YES
+CharacterItems.UpdatedAt timestamp with time zone NO
+CharacterOverrides.CharacterId uuid NO
+CharacterOverrides.Field character varying(132) NO
+CharacterOverrides.Id uuid NO
+CharacterOverrides.Note character varying(500) YES
+CharacterOverrides.Value integer NO
+CharacterProficiencies.CharacterId uuid NO
+CharacterProficiencies.Expertise boolean NO
+CharacterProficiencies.Id uuid NO
+CharacterProficiencies.Key character varying(100) NO
+CharacterProficiencies.Source character varying(16) NO
+CharacterProficiencies.Type character varying(16) NO
+CharacterResources.CharacterId uuid NO
+CharacterResources.Id uuid NO
+CharacterResources.IsAuto boolean NO
+CharacterResources.Key character varying(100) YES
+CharacterResources.Max integer NO
+CharacterResources.Name character varying(100) NO
+CharacterResources.Recharge character varying(16) NO
+CharacterResources.RollCount integer YES
+CharacterResources.RollDie integer YES
+CharacterResources.RollRest character varying(16) YES
+CharacterResources.RollsJson text NO default '[]'::text
+CharacterResources.RollsPending boolean NO
+CharacterResources.Used integer NO
+CharacterSpellSlots.CharacterId uuid NO
+CharacterSpellSlots.Id uuid NO
+CharacterSpellSlots.Level integer NO
+CharacterSpellSlots.Used integer NO
+CharacterSpells.AlwaysPrepared boolean NO
+CharacterSpells.CharacterId uuid NO
+CharacterSpells.ClassIndex character varying(100) NO
+CharacterSpells.Id uuid NO
+CharacterSpells.IsPrepared boolean NO
+CharacterSpells.SpellIndex character varying(100) NO
+Characters.Backstory text NO
+Characters.Bonds character varying(1000) NO
+Characters.CampaignId uuid NO
+Characters.CopperPieces integer NO
+Characters.CreatedAt timestamp with time zone NO
+Characters.Flaws character varying(1000) NO
+Characters.HeightInches integer YES
+Characters.Id uuid NO
+Characters.Ideals character varying(1000) NO
+Characters.Name character varying(100) NO
+Characters.Notes text NO
+Characters.OwnerUserId uuid YES
+Characters.PersonalityTraits character varying(1000) NO
+Characters.PortraitFileId uuid YES
+Characters.PreviousOwnerName character varying(100) YES
+Characters.Status character varying(16) NO
+Characters.UpdatedAt timestamp with time zone NO
+Characters.Version integer NO
+Characters.WeightPounds integer YES
+ContentPacks.CountsJson text NO
+ContentPacks.FormatVersion integer NO
+ContentPacks.Id character varying(60) NO
+ContentPacks.ImportedAt timestamp with time zone NO
+ContentPacks.IsBase boolean NO
+ContentPacks.Name character varying(200) NO
+ContentPacks.Requires text NO
+ContentPacks.SystemId character varying(32) NO
+ContentPacks.Version character varying(40) NO
+DirectMessages.Body character varying(2000) NO
+DirectMessages.CampaignId uuid NO
+DirectMessages.CharacterId uuid NO
+DirectMessages.CreatedAt timestamp with time zone NO
+DirectMessages.Id uuid NO
+DirectMessages.ReadAt timestamp with time zone YES
+DirectMessages.RecipientUserId uuid NO
+DirectMessages.SenderUserId uuid NO
+DirectMessages.SentAt timestamp with time zone NO
+Dnd5eCampaignRules.CampaignId uuid NO
+Dnd5eCampaignRules.StarterFeatsEnabled boolean NO
+Dnd5eCampaignRules.UpdatedAt timestamp with time zone NO
+Dnd5eCharacters.Alignment character varying(50) YES
+Dnd5eCharacters.ApplyRacialBonuses boolean NO
+Dnd5eCharacters.BackgroundDetail character varying(200) NO
+Dnd5eCharacters.BackgroundIndex character varying(100) YES
+Dnd5eCharacters.BaseCha integer NO
+Dnd5eCharacters.BaseCon integer NO
+Dnd5eCharacters.BaseDex integer NO
+Dnd5eCharacters.BaseInt integer NO
+Dnd5eCharacters.BaseStr integer NO
+Dnd5eCharacters.BaseWis integer NO
+Dnd5eCharacters.CharacterId uuid NO
+Dnd5eCharacters.ConcentratingOnSpellIndex character varying(100) YES
+Dnd5eCharacters.ConditionsJson text NO
+Dnd5eCharacters.DeathSaveFailures integer NO
+Dnd5eCharacters.DeathSaveSuccesses integer NO
+Dnd5eCharacters.DesperationPoints integer NO
+Dnd5eCharacters.ExhaustionLevel integer NO
+Dnd5eCharacters.HitDiceUsedJson text NO
+Dnd5eCharacters.HitPointsCurrent integer NO
+Dnd5eCharacters.HpMode character varying(16) NO
+Dnd5eCharacters.Inspiration boolean NO
+Dnd5eCharacters.InspirationPoints integer NO
+Dnd5eCharacters.ItemEnhancementsJson text NO default '{}'::text
+Dnd5eCharacters.LevelGrantedAt timestamp with time zone YES
+Dnd5eCharacters.LevelGrantedByUserId uuid YES
+Dnd5eCharacters.PendingLevelUpTo integer YES
+Dnd5eCharacters.RaceIndex character varying(100) YES
+Dnd5eCharacters.SpellPreparationPending boolean NO
+Dnd5eCharacters.SpellPreparationReason character varying(16) YES
+Dnd5eCharacters.SubraceIndex character varying(100) YES
+Dnd5eCharacters.TemporaryHitPoints integer NO
+Dnd5eCreatures.ChallengeRating double precision NO
+Dnd5eCreatures.DataJson text NO
+Dnd5eCreatures.Index character varying(100) NO
+Dnd5eCreatures.Name character varying(200) NO
+Dnd5eCreatures.Size character varying(16) NO
+Dnd5eCreatures.Source character varying(60) NO
+Dnd5eCreatures.Subtype character varying(200) YES
+Dnd5eCreatures.Type character varying(40) NO
+Dnd5eEncounterCombatants.ArmorClass integer NO
+Dnd5eEncounterCombatants.Attitude character varying(20) NO
+Dnd5eEncounterCombatants.CampaignId uuid NO
+Dnd5eEncounterCombatants.CharacterId uuid YES
+Dnd5eEncounterCombatants.CreatureIndex character varying(100) YES
+Dnd5eEncounterCombatants.HitPointsCurrent integer NO
+Dnd5eEncounterCombatants.HitPointsMax integer NO
+Dnd5eEncounterCombatants.Id uuid NO
+Dnd5eEncounterCombatants.Initiative integer YES
+Dnd5eEncounterCombatants.InitiativeBonus integer NO
+Dnd5eEncounterCombatants.Kind character varying(20) NO
+Dnd5eEncounterCombatants.Name character varying(80) NO
+Dnd5eEncounterCombatants.PortraitFileId uuid YES
+Dnd5eEncounterCombatants.SortOrder integer NO
+Dnd5eEncounterCombatants.TemporaryHitPoints integer NO
+Dnd5eEncounters.ActiveCombatantId uuid YES
+Dnd5eEncounters.CampaignId uuid NO
+Dnd5eEncounters.Round integer NO
+Dnd5eEncounters.UpdatedAt timestamp with time zone NO
+Dnd5eReferenceEntries.DescriptionJson text NO
+Dnd5eReferenceEntries.Index character varying(100) NO
+Dnd5eReferenceEntries.Kind character varying(40) NO
+Dnd5eReferenceEntries.Name character varying(200) NO
+Dnd5eReferenceEntries.Source character varying(60) NO
+Dnd5eRules.Body text NO
+Dnd5eRules.Category character varying(40) NO
+Dnd5eRules.Index character varying(100) NO
+Dnd5eRules.Source character varying(60) NO
+Dnd5eRules.Tags text NO
+Dnd5eRules.Title character varying(200) NO
+GameSessions.CampaignId uuid NO
+GameSessions.CreatedAt timestamp with time zone NO
+GameSessions.CreatedByUserId uuid NO
+GameSessions.DurationMinutes integer YES
+GameSessions.Id uuid NO
+GameSessions.Location character varying(200) YES
+GameSessions.Notes text YES
+GameSessions.Number integer NO
+GameSessions.StartsAt timestamp with time zone NO
+GameSessions.Status character varying(16) NO
+GameSessions.SummaryMarkdown text YES
+GameSessions.SummaryUpdatedAt timestamp with time zone YES
+GameSessions.Title character varying(200) NO
+GameSessions.UpdatedAt timestamp with time zone NO
+ItemTemplates.AddDexModifier boolean YES
+ItemTemplates.ArmorClassBase integer YES
+ItemTemplates.CampaignId uuid YES
+ItemTemplates.Category character varying(32) NO
+ItemTemplates.CostCp integer YES
+ItemTemplates.CreatedAt timestamp with time zone NO
+ItemTemplates.DamageDice character varying(32) YES
+ItemTemplates.DamageType character varying(32) YES
+ItemTemplates.Description text NO
+ItemTemplates.Effects text NO
+ItemTemplates.Id uuid NO
+ItemTemplates.Index character varying(100) YES
+ItemTemplates.LocalizedNamesJson text YES
+ItemTemplates.MaxDexBonus integer YES
+ItemTemplates.Modifiers text NO
+ItemTemplates.Name character varying(200) NO
+ItemTemplates.Properties text NO
+ItemTemplates.PropertyTags text NO
+ItemTemplates.RangeLong integer YES
+ItemTemplates.RangeNormal integer YES
+ItemTemplates.Rarity character varying(16) YES
+ItemTemplates.RequiresAttunement boolean NO
+ItemTemplates.Source character varying(60) NO
+ItemTemplates.StealthDisadvantage boolean NO
+ItemTemplates.StrengthMinimum integer YES
+ItemTemplates.Subcategory character varying(100) NO
+ItemTemplates.SystemDataJson text YES
+ItemTemplates.VersatileDice character varying(32) YES
+ItemTemplates.WeightLb numeric YES
+LibraryDocuments.Category character varying(16) NO
+LibraryDocuments.CreatedAt timestamp with time zone NO
+LibraryDocuments.Description character varying(2000) YES
+LibraryDocuments.FileId uuid NO
+LibraryDocuments.Id uuid NO
+LibraryDocuments.IsSystem boolean NO
+LibraryDocuments.PageCount integer YES
+LibraryDocuments.Title character varying(200) NO
+LibraryDocuments.UploadedByUserId uuid YES
+LoreAttachments.Caption character varying(200) YES
+LoreAttachments.CreatedAt timestamp with time zone NO
+LoreAttachments.FileId uuid NO
+LoreAttachments.Id uuid NO
+LoreAttachments.LoreEntryId uuid NO
+LoreEntries.CampaignId uuid NO
+LoreEntries.Category character varying(16) NO
+LoreEntries.ContentMarkdown text NO
+LoreEntries.CoverFileId uuid YES
+LoreEntries.CreatedAt timestamp with time zone NO
+LoreEntries.CreatedByUserId uuid NO
+LoreEntries.Id uuid NO
+LoreEntries.ParentId uuid YES
+LoreEntries.Slug character varying(100) NO
+LoreEntries.SortOrder integer NO
+LoreEntries.Title character varying(200) NO
+LoreEntries.UpdatedAt timestamp with time zone NO
+LoreEntries.Visibility character varying(16) NO
+MapFogs.HeightPx integer NO
+MapFogs.MapId uuid NO
+MapFogs.Png bytea NO
+MapFogs.WidthPx integer NO
+MapPins.Color character varying(9) YES
+MapPins.CreatedAt timestamp with time zone NO
+MapPins.Icon character varying(16) NO
+MapPins.Id uuid NO
+MapPins.LabelOffsetX double precision YES
+MapPins.LabelOffsetY double precision YES
+MapPins.LinkedMapId uuid YES
+MapPins.LoreEntryId uuid YES
+MapPins.MapId uuid NO
+MapPins.Note text NO
+MapPins.Title character varying(100) NO
+MapPins.Visibility character varying(16) NO
+MapPins.X double precision NO
+MapPins.Y double precision NO
+Maps.CampaignId uuid NO
+Maps.CreatedAt timestamp with time zone NO
+Maps.FileId uuid NO
+Maps.FogRevision integer NO default 0
+Maps.HasFog boolean NO default false
+Maps.HeightPx integer NO
+Maps.Id uuid NO
+Maps.Name character varying(100) NO
+Maps.SortOrder integer NO
+Maps.UpdatedAt timestamp with time zone NO
+Maps.Visibility character varying(16) NO
+Maps.WidthPx integer NO
+OwnershipTransfers.CampaignId uuid NO
+OwnershipTransfers.FromUserId uuid NO
+OwnershipTransfers.Id uuid NO
+OwnershipTransfers.PreviousOwnerNewRole character varying(16) NO
+OwnershipTransfers.ToUserId uuid NO
+OwnershipTransfers.TransferredAt timestamp with time zone NO
+PartyStashItems.AddedAt timestamp with time zone NO
+PartyStashItems.AddedByUserId uuid NO
+PartyStashItems.CampaignId uuid NO
+PartyStashItems.Charges integer YES
+PartyStashItems.ChargesMax integer YES
+PartyStashItems.CreatedAt timestamp with time zone NO
+PartyStashItems.Id uuid NO
+PartyStashItems.Notes character varying(2000) YES
+PartyStashItems.OverrideAddDexModifier boolean YES
+PartyStashItems.OverrideArmorClassBase integer YES
+PartyStashItems.OverrideAttackBonus integer YES
+PartyStashItems.OverrideCategory character varying(32) YES
+PartyStashItems.OverrideDamageBonus integer YES
+PartyStashItems.OverrideDamageDice character varying(32) YES
+PartyStashItems.OverrideDamageType character varying(32) YES
+PartyStashItems.OverrideDescription text YES
+PartyStashItems.OverrideEffects text YES
+PartyStashItems.OverrideMaxDexBonus integer YES
+PartyStashItems.OverrideModifiers text YES
+PartyStashItems.OverrideName character varying(200) YES
+PartyStashItems.OverrideProperties text YES
+PartyStashItems.OverrideRangeLong integer YES
+PartyStashItems.OverrideRangeNormal integer YES
+PartyStashItems.OverrideRarity character varying(16) YES
+PartyStashItems.OverrideRequiresAttunement boolean YES
+PartyStashItems.OverrideStealthDisadvantage boolean YES
+PartyStashItems.OverrideStrengthMinimum integer YES
+PartyStashItems.OverrideVersatileDice character varying(32) YES
+PartyStashItems.OverrideWeightLb numeric YES
+PartyStashItems.Quantity integer NO
+PartyStashItems.TemplateId uuid YES
+PartyStashItems.Version integer NO
+PasswordTokens.CreatedAt timestamp with time zone NO
+PasswordTokens.ExpiresAt timestamp with time zone NO
+PasswordTokens.Id uuid NO
+PasswordTokens.Purpose character varying(16) NO
+PasswordTokens.TokenHash character varying(64) NO
+PasswordTokens.UsedAt timestamp with time zone YES
+PasswordTokens.UserId uuid NO
+RefreshTokens.CreatedAt timestamp with time zone NO
+RefreshTokens.ExpiresAt timestamp with time zone NO
+RefreshTokens.Id uuid NO
+RefreshTokens.ReplacedByTokenHash character varying(64) YES
+RefreshTokens.RevokedAt timestamp with time zone YES
+RefreshTokens.TokenHash character varying(64) NO
+RefreshTokens.UserId uuid NO
+Reminders.Attempts integer NO
+Reminders.FailedAt timestamp with time zone YES
+Reminders.Id uuid NO
+Reminders.LastAttemptAt timestamp with time zone YES
+Reminders.LastError character varying(500) YES
+Reminders.OffsetMinutes integer NO
+Reminders.SendAt timestamp with time zone NO
+Reminders.SentAt timestamp with time zone YES
+Reminders.SessionId uuid NO
+RestRequests.CampaignId uuid NO
+RestRequests.CharacterId uuid NO
+RestRequests.Comment character varying(1000) YES
+RestRequests.CreatedAt timestamp with time zone NO
+RestRequests.Id uuid NO
+RestRequests.Kind character varying(16) NO
+RestRequests.PayloadJson text NO
+RestRequests.RequestedAt timestamp with time zone NO
+RestRequests.RequestedByUserId uuid NO
+RestRequests.ResolvedAt timestamp with time zone YES
+RestRequests.ResolvedByUserId uuid YES
+RestRequests.Status character varying(16) NO
+SessionRsvps.Comment character varying(500) YES
+SessionRsvps.Id uuid NO
+SessionRsvps.SessionId uuid NO
+SessionRsvps.Status character varying(16) NO
+SessionRsvps.UpdatedAt timestamp with time zone NO
+SessionRsvps.UserId uuid NO
+ShopItems.Id uuid NO
+ShopItems.OverrideAddDexModifier boolean YES
+ShopItems.OverrideArmorClassBase integer YES
+ShopItems.OverrideAttackBonus integer YES
+ShopItems.OverrideCategory character varying(32) YES
+ShopItems.OverrideDamageBonus integer YES
+ShopItems.OverrideDamageDice character varying(32) YES
+ShopItems.OverrideDamageType character varying(32) YES
+ShopItems.OverrideDescription text YES
+ShopItems.OverrideEffects text YES
+ShopItems.OverrideMaxDexBonus integer YES
+ShopItems.OverrideModifiers text YES
+ShopItems.OverrideName character varying(200) YES
+ShopItems.OverrideProperties text YES
+ShopItems.OverrideRangeLong integer YES
+ShopItems.OverrideRangeNormal integer YES
+ShopItems.OverrideRarity character varying(16) YES
+ShopItems.OverrideRequiresAttunement boolean YES
+ShopItems.OverrideStealthDisadvantage boolean YES
+ShopItems.OverrideStrengthMinimum integer YES
+ShopItems.OverrideVersatileDice character varying(32) YES
+ShopItems.OverrideWeightLb numeric YES
+ShopItems.PriceCp integer NO
+ShopItems.ShopId uuid NO
+ShopItems.SortOrder integer NO
+ShopItems.Stock integer YES
+ShopItems.TemplateId uuid YES
+ShopItems.Version integer NO
+Shops.BuybackPercent integer NO
+Shops.CampaignId uuid NO
+Shops.CreatedAt timestamp with time zone NO
+Shops.Description character varying(5000) YES
+Shops.Id uuid NO
+Shops.IsOpen boolean NO
+Shops.Name character varying(100) NO
+Shops.UpdatedAt timestamp with time zone NO
+StoredFiles.CampaignId uuid YES
+StoredFiles.ContentType character varying(100) NO
+StoredFiles.CreatedAt timestamp with time zone NO
+StoredFiles.FileName character varying(255) NO
+StoredFiles.HeightPx integer YES
+StoredFiles.Id uuid NO
+StoredFiles.Kind character varying(32) NO
+StoredFiles.OwnerUserId uuid YES
+StoredFiles.Sha256 character varying(64) NO
+StoredFiles.SizeBytes bigint NO
+StoredFiles.StoragePath character varying(400) NO
+StoredFiles.WidthPx integer YES
+Transactions.ActorUserId uuid YES
+Transactions.At timestamp with time zone NO
+Transactions.CampaignId uuid NO
+Transactions.CharacterId uuid YES
+Transactions.CreatedAt timestamp with time zone NO
+Transactions.Id uuid NO
+Transactions.ItemName character varying(200) NO
+Transactions.Quantity integer NO
+Transactions.ShopId uuid YES
+Transactions.TotalCp integer NO
+Transactions.Type character varying(16) NO
+Users.CreatedAt timestamp with time zone NO
+Users.DisplayName character varying(100) NO
+Users.Email character varying(254) NO
+Users.Id uuid NO
+Users.IsActive boolean NO
+Users.LastLoginAt timestamp with time zone YES
+Users.NotificationsEnabled boolean NO
+Users.PasswordHash character varying(512) YES
+Users.PreferredLanguage character varying(8) YES
+Users.Role character varying(16) NO
+# indexes
+CREATE INDEX "IX_AppReleases_FileId" ON public."AppReleases" USING btree ("FileId")
+CREATE INDEX "IX_CampaignContentPacks_PackId" ON public."CampaignContentPacks" USING btree ("PackId")
+CREATE INDEX "IX_CampaignDocuments_DocumentId" ON public."CampaignDocuments" USING btree ("DocumentId")
+CREATE INDEX "IX_CampaignInvitations_InvitedByUserId" ON public."CampaignInvitations" USING btree ("InvitedByUserId")
+CREATE INDEX "IX_CampaignInvitations_UserId" ON public."CampaignInvitations" USING btree ("UserId")
+CREATE INDEX "IX_CampaignMembers_UserId" ON public."CampaignMembers" USING btree ("UserId")
+CREATE INDEX "IX_Campaigns_OwnerId" ON public."Campaigns" USING btree ("OwnerId")
+CREATE INDEX "IX_CatalogBackgrounds_Name" ON public."CatalogBackgrounds" USING btree ("Name")
+CREATE INDEX "IX_CatalogBackgrounds_Source" ON public."CatalogBackgrounds" USING btree ("Source")
+CREATE INDEX "IX_CatalogClassLevels_Source" ON public."CatalogClassLevels" USING btree ("Source")
+CREATE INDEX "IX_CatalogClasses_Name" ON public."CatalogClasses" USING btree ("Name")
+CREATE INDEX "IX_CatalogClasses_Source" ON public."CatalogClasses" USING btree ("Source")
+CREATE INDEX "IX_CatalogConditions_Name" ON public."CatalogConditions" USING btree ("Name")
+CREATE INDEX "IX_CatalogConditions_Source" ON public."CatalogConditions" USING btree ("Source")
+CREATE INDEX "IX_CatalogEquipmentCategories_Source" ON public."CatalogEquipmentCategories" USING btree ("Source")
+CREATE INDEX "IX_CatalogFeatures_ClassIndex_Level" ON public."CatalogFeatures" USING btree ("ClassIndex", "Level")
+CREATE INDEX "IX_CatalogFeatures_Name" ON public."CatalogFeatures" USING btree ("Name")
+CREATE INDEX "IX_CatalogFeatures_Source" ON public."CatalogFeatures" USING btree ("Source")
+CREATE INDEX "IX_CatalogFeatures_SubclassIndex" ON public."CatalogFeatures" USING btree ("SubclassIndex")
+CREATE INDEX "IX_CatalogItemDescriptionOverrides_ItemIndex" ON public."CatalogItemDescriptionOverrides" USING btree ("ItemIndex")
+CREATE INDEX "IX_CatalogLevelChoiceRules_ClassIndex_Level" ON public."CatalogLevelChoiceRules" USING btree ("ClassIndex", "Level")
+CREATE INDEX "IX_CatalogLevelChoiceRules_Source" ON public."CatalogLevelChoiceRules" USING btree ("Source")
+CREATE INDEX "IX_CatalogOptionSets_Source" ON public."CatalogOptionSets" USING btree ("Source")
+CREATE INDEX "IX_CatalogOptions_SetId" ON public."CatalogOptions" USING btree ("SetId")
+CREATE INDEX "IX_CatalogOptions_Source" ON public."CatalogOptions" USING btree ("Source")
+CREATE INDEX "IX_CatalogRaceExtensions_RaceIndex" ON public."CatalogRaceExtensions" USING btree ("RaceIndex")
+CREATE INDEX "IX_CatalogRaceExtensions_Source" ON public."CatalogRaceExtensions" USING btree ("Source")
+CREATE INDEX "IX_CatalogRaces_Name" ON public."CatalogRaces" USING btree ("Name")
+CREATE INDEX "IX_CatalogRaces_Source" ON public."CatalogRaces" USING btree ("Source")
+CREATE INDEX "IX_CatalogRollTables_SubclassIndex" ON public."CatalogRollTables" USING btree ("SubclassIndex")
+CREATE INDEX "IX_CatalogSkills_Name" ON public."CatalogSkills" USING btree ("Name")
+CREATE INDEX "IX_CatalogSpellTags_SpellIndex" ON public."CatalogSpellTags" USING btree ("SpellIndex")
+CREATE INDEX "IX_CatalogSpells_Level" ON public."CatalogSpells" USING btree ("Level")
+CREATE INDEX "IX_CatalogSpells_Name" ON public."CatalogSpells" USING btree ("Name")
+CREATE INDEX "IX_CatalogSpells_Source" ON public."CatalogSpells" USING btree ("Source")
+CREATE INDEX "IX_CatalogSubclassLevels_Source" ON public."CatalogSubclassLevels" USING btree ("Source")
+CREATE INDEX "IX_CatalogSubclasses_ClassIndex" ON public."CatalogSubclasses" USING btree ("ClassIndex")
+CREATE INDEX "IX_CatalogSubclasses_Name" ON public."CatalogSubclasses" USING btree ("Name")
+CREATE INDEX "IX_CatalogSubclasses_Source" ON public."CatalogSubclasses" USING btree ("Source")
+CREATE INDEX "IX_CatalogSubraces_Name" ON public."CatalogSubraces" USING btree ("Name")
+CREATE INDEX "IX_CatalogSubraces_RaceIndex" ON public."CatalogSubraces" USING btree ("RaceIndex")
+CREATE INDEX "IX_CatalogSubraces_Source" ON public."CatalogSubraces" USING btree ("Source")
+CREATE INDEX "IX_CatalogTraits_Name" ON public."CatalogTraits" USING btree ("Name")
+CREATE INDEX "IX_CatalogTraits_Source" ON public."CatalogTraits" USING btree ("Source")
+CREATE INDEX "IX_ChangeRequests_CampaignId_Status" ON public."ChangeRequests" USING btree ("CampaignId", "Status")
+CREATE INDEX "IX_ChangeRequests_CharacterId_Status" ON public."ChangeRequests" USING btree ("CharacterId", "Status")
+CREATE INDEX "IX_ChangeRequests_RequestedByUserId" ON public."ChangeRequests" USING btree ("RequestedByUserId")
+CREATE INDEX "IX_ChangeRequests_ResolvedByUserId" ON public."ChangeRequests" USING btree ("ResolvedByUserId")
+CREATE INDEX "IX_CharacterChoices_CharacterId_ClassIndex_Key" ON public."CharacterChoices" USING btree ("CharacterId", "ClassIndex", "Key")
+CREATE INDEX "IX_CharacterCompanions_CharacterId" ON public."CharacterCompanions" USING btree ("CharacterId")
+CREATE INDEX "IX_CharacterItems_CampaignId" ON public."CharacterItems" USING btree ("CampaignId")
+CREATE INDEX "IX_CharacterItems_CharacterId" ON public."CharacterItems" USING btree ("CharacterId")
+CREATE INDEX "IX_CharacterItems_TemplateId" ON public."CharacterItems" USING btree ("TemplateId")
+CREATE INDEX "IX_CharacterResources_CharacterId" ON public."CharacterResources" USING btree ("CharacterId")
+CREATE INDEX "IX_Characters_CampaignId" ON public."Characters" USING btree ("CampaignId")
+CREATE INDEX "IX_Characters_OwnerUserId" ON public."Characters" USING btree ("OwnerUserId")
+CREATE INDEX "IX_Characters_PortraitFileId" ON public."Characters" USING btree ("PortraitFileId")
+CREATE INDEX "IX_ContentPacks_SystemId" ON public."ContentPacks" USING btree ("SystemId")
+CREATE INDEX "IX_DirectMessages_CampaignId_RecipientUserId_ReadAt" ON public."DirectMessages" USING btree ("CampaignId", "RecipientUserId", "ReadAt")
+CREATE INDEX "IX_DirectMessages_CampaignId_SenderUserId" ON public."DirectMessages" USING btree ("CampaignId", "SenderUserId")
+CREATE INDEX "IX_DirectMessages_CharacterId" ON public."DirectMessages" USING btree ("CharacterId")
+CREATE INDEX "IX_DirectMessages_RecipientUserId" ON public."DirectMessages" USING btree ("RecipientUserId")
+CREATE INDEX "IX_DirectMessages_SenderUserId" ON public."DirectMessages" USING btree ("SenderUserId")
+CREATE INDEX "IX_Dnd5eCharacters_LevelGrantedByUserId" ON public."Dnd5eCharacters" USING btree ("LevelGrantedByUserId")
+CREATE INDEX "IX_Dnd5eCreatures_Name" ON public."Dnd5eCreatures" USING btree ("Name")
+CREATE INDEX "IX_Dnd5eCreatures_Source" ON public."Dnd5eCreatures" USING btree ("Source")
+CREATE INDEX "IX_Dnd5eCreatures_Type" ON public."Dnd5eCreatures" USING btree ("Type")
+CREATE INDEX "IX_Dnd5eEncounterCombatants_CampaignId" ON public."Dnd5eEncounterCombatants" USING btree ("CampaignId")
+CREATE INDEX "IX_Dnd5eEncounterCombatants_CharacterId" ON public."Dnd5eEncounterCombatants" USING btree ("CharacterId")
+CREATE INDEX "IX_Dnd5eEncounterCombatants_PortraitFileId" ON public."Dnd5eEncounterCombatants" USING btree ("PortraitFileId")
+CREATE INDEX "IX_Dnd5eReferenceEntries_Source" ON public."Dnd5eReferenceEntries" USING btree ("Source")
+CREATE INDEX "IX_Dnd5eRules_Source" ON public."Dnd5eRules" USING btree ("Source")
+CREATE INDEX "IX_Dnd5eRules_Title" ON public."Dnd5eRules" USING btree ("Title")
+CREATE INDEX "IX_GameSessions_CreatedByUserId" ON public."GameSessions" USING btree ("CreatedByUserId")
+CREATE INDEX "IX_ItemTemplates_CampaignId_Name" ON public."ItemTemplates" USING btree ("CampaignId", "Name")
+CREATE INDEX "IX_ItemTemplates_Category" ON public."ItemTemplates" USING btree ("Category")
+CREATE INDEX "IX_ItemTemplates_Name" ON public."ItemTemplates" USING btree ("Name")
+CREATE INDEX "IX_ItemTemplates_Source" ON public."ItemTemplates" USING btree ("Source")
+CREATE INDEX "IX_LibraryDocuments_FileId" ON public."LibraryDocuments" USING btree ("FileId")
+CREATE INDEX "IX_LibraryDocuments_UploadedByUserId" ON public."LibraryDocuments" USING btree ("UploadedByUserId")
+CREATE INDEX "IX_LoreAttachments_FileId" ON public."LoreAttachments" USING btree ("FileId")
+CREATE INDEX "IX_LoreAttachments_LoreEntryId" ON public."LoreAttachments" USING btree ("LoreEntryId")
+CREATE INDEX "IX_LoreEntries_CoverFileId" ON public."LoreEntries" USING btree ("CoverFileId")
+CREATE INDEX "IX_LoreEntries_CreatedByUserId" ON public."LoreEntries" USING btree ("CreatedByUserId")
+CREATE INDEX "IX_LoreEntries_ParentId" ON public."LoreEntries" USING btree ("ParentId")
+CREATE INDEX "IX_MapPins_LinkedMapId" ON public."MapPins" USING btree ("LinkedMapId")
+CREATE INDEX "IX_MapPins_LoreEntryId" ON public."MapPins" USING btree ("LoreEntryId")
+CREATE INDEX "IX_MapPins_MapId" ON public."MapPins" USING btree ("MapId")
+CREATE INDEX "IX_Maps_CampaignId" ON public."Maps" USING btree ("CampaignId")
+CREATE INDEX "IX_Maps_FileId" ON public."Maps" USING btree ("FileId")
+CREATE INDEX "IX_OwnershipTransfers_CampaignId" ON public."OwnershipTransfers" USING btree ("CampaignId")
+CREATE INDEX "IX_OwnershipTransfers_FromUserId" ON public."OwnershipTransfers" USING btree ("FromUserId")
+CREATE INDEX "IX_OwnershipTransfers_ToUserId" ON public."OwnershipTransfers" USING btree ("ToUserId")
+CREATE INDEX "IX_PartyStashItems_AddedByUserId" ON public."PartyStashItems" USING btree ("AddedByUserId")
+CREATE INDEX "IX_PartyStashItems_CampaignId" ON public."PartyStashItems" USING btree ("CampaignId")
+CREATE INDEX "IX_PartyStashItems_TemplateId" ON public."PartyStashItems" USING btree ("TemplateId")
+CREATE INDEX "IX_PasswordTokens_UserId" ON public."PasswordTokens" USING btree ("UserId")
+CREATE INDEX "IX_RefreshTokens_UserId" ON public."RefreshTokens" USING btree ("UserId")
+CREATE INDEX "IX_Reminders_SentAt_FailedAt_SendAt" ON public."Reminders" USING btree ("SentAt", "FailedAt", "SendAt")
+CREATE INDEX "IX_Reminders_SessionId" ON public."Reminders" USING btree ("SessionId")
+CREATE INDEX "IX_RestRequests_CampaignId_Status" ON public."RestRequests" USING btree ("CampaignId", "Status")
+CREATE INDEX "IX_RestRequests_CharacterId_Status" ON public."RestRequests" USING btree ("CharacterId", "Status")
+CREATE INDEX "IX_RestRequests_RequestedByUserId" ON public."RestRequests" USING btree ("RequestedByUserId")
+CREATE INDEX "IX_RestRequests_ResolvedByUserId" ON public."RestRequests" USING btree ("ResolvedByUserId")
+CREATE INDEX "IX_SessionRsvps_UserId" ON public."SessionRsvps" USING btree ("UserId")
+CREATE INDEX "IX_ShopItems_ShopId" ON public."ShopItems" USING btree ("ShopId")
+CREATE INDEX "IX_ShopItems_TemplateId" ON public."ShopItems" USING btree ("TemplateId")
+CREATE INDEX "IX_Shops_CampaignId_Name" ON public."Shops" USING btree ("CampaignId", "Name")
+CREATE INDEX "IX_StoredFiles_CampaignId" ON public."StoredFiles" USING btree ("CampaignId")
+CREATE INDEX "IX_StoredFiles_OwnerUserId" ON public."StoredFiles" USING btree ("OwnerUserId")
+CREATE INDEX "IX_Transactions_ActorUserId" ON public."Transactions" USING btree ("ActorUserId")
+CREATE INDEX "IX_Transactions_CampaignId" ON public."Transactions" USING btree ("CampaignId")
+CREATE INDEX "IX_Transactions_CharacterId" ON public."Transactions" USING btree ("CharacterId")
+CREATE INDEX "IX_Transactions_ShopId" ON public."Transactions" USING btree ("ShopId")
+CREATE UNIQUE INDEX "IX_AppReleases_BuildNumber" ON public."AppReleases" USING btree ("BuildNumber")
+CREATE UNIQUE INDEX "IX_AppReleases_Version" ON public."AppReleases" USING btree ("Version")
+CREATE UNIQUE INDEX "IX_CampaignDocuments_CampaignId_DocumentId" ON public."CampaignDocuments" USING btree ("CampaignId", "DocumentId")
+CREATE UNIQUE INDEX "IX_CampaignInvitations_CampaignId_UserId" ON public."CampaignInvitations" USING btree ("CampaignId", "UserId")
+CREATE UNIQUE INDEX "IX_CampaignMembers_CampaignId_UserId" ON public."CampaignMembers" USING btree ("CampaignId", "UserId")
+CREATE UNIQUE INDEX "IX_CatalogClassLevels_ClassIndex_Level" ON public."CatalogClassLevels" USING btree ("ClassIndex", "Level")
+CREATE UNIQUE INDEX "IX_CatalogSubclassLevels_SubclassIndex_Level" ON public."CatalogSubclassLevels" USING btree ("SubclassIndex", "Level")
+CREATE UNIQUE INDEX "IX_CharacterClassLevels_CharacterId_ClassIndex" ON public."CharacterClassLevels" USING btree ("CharacterId", "ClassIndex")
+CREATE UNIQUE INDEX "IX_CharacterOverrides_CharacterId_Field" ON public."CharacterOverrides" USING btree ("CharacterId", "Field")
+CREATE UNIQUE INDEX "IX_CharacterProficiencies_CharacterId_Type_Key" ON public."CharacterProficiencies" USING btree ("CharacterId", "Type", "Key")
+CREATE UNIQUE INDEX "IX_CharacterSpellSlots_CharacterId_Level" ON public."CharacterSpellSlots" USING btree ("CharacterId", "Level")
+CREATE UNIQUE INDEX "IX_CharacterSpells_CharacterId_SpellIndex_ClassIndex" ON public."CharacterSpells" USING btree ("CharacterId", "SpellIndex", "ClassIndex")
+CREATE UNIQUE INDEX "IX_GameSessions_CampaignId_Number" ON public."GameSessions" USING btree ("CampaignId", "Number")
+CREATE UNIQUE INDEX "IX_ItemTemplates_Index" ON public."ItemTemplates" USING btree ("Index")
+CREATE UNIQUE INDEX "IX_LoreEntries_CampaignId_Slug" ON public."LoreEntries" USING btree ("CampaignId", "Slug")
+CREATE UNIQUE INDEX "IX_PasswordTokens_TokenHash" ON public."PasswordTokens" USING btree ("TokenHash")
+CREATE UNIQUE INDEX "IX_RefreshTokens_TokenHash" ON public."RefreshTokens" USING btree ("TokenHash")
+CREATE UNIQUE INDEX "IX_RestRequests_CharacterId_Pending" ON public."RestRequests" USING btree ("CharacterId") WHERE (("Status")::text = 'Pending'::text)
+CREATE UNIQUE INDEX "IX_SessionRsvps_SessionId_UserId" ON public."SessionRsvps" USING btree ("SessionId", "UserId")
+CREATE UNIQUE INDEX "IX_StoredFiles_StoragePath" ON public."StoredFiles" USING btree ("StoragePath")
+CREATE UNIQUE INDEX "IX_Users_Email" ON public."Users" USING btree ("Email")
+CREATE UNIQUE INDEX "PK_AppReleases" ON public."AppReleases" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CampaignContentPacks" ON public."CampaignContentPacks" USING btree ("CampaignId", "PackId")
+CREATE UNIQUE INDEX "PK_CampaignDocuments" ON public."CampaignDocuments" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CampaignInvitations" ON public."CampaignInvitations" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CampaignMembers" ON public."CampaignMembers" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_Campaigns" ON public."Campaigns" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CatalogBackgrounds" ON public."CatalogBackgrounds" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogClassLevels" ON public."CatalogClassLevels" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogClasses" ON public."CatalogClasses" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogConditions" ON public."CatalogConditions" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogEquipmentCategories" ON public."CatalogEquipmentCategories" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogFeatures" ON public."CatalogFeatures" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogItemDescriptionOverrides" ON public."CatalogItemDescriptionOverrides" USING btree ("Source", "ItemIndex")
+CREATE UNIQUE INDEX "PK_CatalogLevelChoiceRules" ON public."CatalogLevelChoiceRules" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CatalogOptionSets" ON public."CatalogOptionSets" USING btree ("SetId")
+CREATE UNIQUE INDEX "PK_CatalogOptions" ON public."CatalogOptions" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogRaceExtensions" ON public."CatalogRaceExtensions" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CatalogRaces" ON public."CatalogRaces" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogRollTables" ON public."CatalogRollTables" USING btree ("Source", "Key")
+CREATE UNIQUE INDEX "PK_CatalogSkills" ON public."CatalogSkills" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogSpellTags" ON public."CatalogSpellTags" USING btree ("Source", "Tag", "SpellIndex")
+CREATE UNIQUE INDEX "PK_CatalogSpells" ON public."CatalogSpells" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogSubclassLevels" ON public."CatalogSubclassLevels" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogSubclasses" ON public."CatalogSubclasses" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogSubraces" ON public."CatalogSubraces" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogTraits" ON public."CatalogTraits" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogTrinkets" ON public."CatalogTrinkets" USING btree ("Source", "Roll")
+CREATE UNIQUE INDEX "PK_ChangeRequests" ON public."ChangeRequests" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterChoices" ON public."CharacterChoices" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterClassLevels" ON public."CharacterClassLevels" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterCompanions" ON public."CharacterCompanions" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterItems" ON public."CharacterItems" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterOverrides" ON public."CharacterOverrides" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterProficiencies" ON public."CharacterProficiencies" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterResources" ON public."CharacterResources" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterSpellSlots" ON public."CharacterSpellSlots" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CharacterSpells" ON public."CharacterSpells" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_Characters" ON public."Characters" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_ContentPacks" ON public."ContentPacks" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_DirectMessages" ON public."DirectMessages" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_Dnd5eCampaignRules" ON public."Dnd5eCampaignRules" USING btree ("CampaignId")
+CREATE UNIQUE INDEX "PK_Dnd5eCharacters" ON public."Dnd5eCharacters" USING btree ("CharacterId")
+CREATE UNIQUE INDEX "PK_Dnd5eCreatures" ON public."Dnd5eCreatures" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_Dnd5eEncounterCombatants" ON public."Dnd5eEncounterCombatants" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_Dnd5eEncounters" ON public."Dnd5eEncounters" USING btree ("CampaignId")
+CREATE UNIQUE INDEX "PK_Dnd5eReferenceEntries" ON public."Dnd5eReferenceEntries" USING btree ("Kind", "Index")
+CREATE UNIQUE INDEX "PK_Dnd5eRules" ON public."Dnd5eRules" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_GameSessions" ON public."GameSessions" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_ItemTemplates" ON public."ItemTemplates" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_LibraryDocuments" ON public."LibraryDocuments" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_LoreAttachments" ON public."LoreAttachments" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_LoreEntries" ON public."LoreEntries" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_MapFogs" ON public."MapFogs" USING btree ("MapId")
+CREATE UNIQUE INDEX "PK_MapPins" ON public."MapPins" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_Maps" ON public."Maps" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_OwnershipTransfers" ON public."OwnershipTransfers" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_PartyStashItems" ON public."PartyStashItems" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_PasswordTokens" ON public."PasswordTokens" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_RefreshTokens" ON public."RefreshTokens" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_Reminders" ON public."Reminders" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_RestRequests" ON public."RestRequests" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_SessionRsvps" ON public."SessionRsvps" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_ShopItems" ON public."ShopItems" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_Shops" ON public."Shops" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_StoredFiles" ON public."StoredFiles" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_Transactions" ON public."Transactions" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
+# constraints
+"AppReleases" FK_AppReleases_StoredFiles_FileId FOREIGN KEY ("FileId") REFERENCES "StoredFiles"("Id") ON DELETE RESTRICT
+"AppReleases" PK_AppReleases PRIMARY KEY ("Id")
+"CampaignContentPacks" FK_CampaignContentPacks_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"CampaignContentPacks" FK_CampaignContentPacks_ContentPacks_PackId FOREIGN KEY ("PackId") REFERENCES "ContentPacks"("Id") ON DELETE CASCADE
+"CampaignContentPacks" PK_CampaignContentPacks PRIMARY KEY ("CampaignId", "PackId")
+"CampaignDocuments" FK_CampaignDocuments_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"CampaignDocuments" FK_CampaignDocuments_LibraryDocuments_DocumentId FOREIGN KEY ("DocumentId") REFERENCES "LibraryDocuments"("Id") ON DELETE CASCADE
+"CampaignDocuments" PK_CampaignDocuments PRIMARY KEY ("Id")
+"CampaignInvitations" FK_CampaignInvitations_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"CampaignInvitations" FK_CampaignInvitations_Users_InvitedByUserId FOREIGN KEY ("InvitedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"CampaignInvitations" FK_CampaignInvitations_Users_UserId FOREIGN KEY ("UserId") REFERENCES "Users"("Id") ON DELETE CASCADE
+"CampaignInvitations" PK_CampaignInvitations PRIMARY KEY ("Id")
+"CampaignMembers" FK_CampaignMembers_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"CampaignMembers" FK_CampaignMembers_Users_UserId FOREIGN KEY ("UserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"CampaignMembers" PK_CampaignMembers PRIMARY KEY ("Id")
+"Campaigns" FK_Campaigns_Users_OwnerId FOREIGN KEY ("OwnerId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"Campaigns" PK_Campaigns PRIMARY KEY ("Id")
+"CatalogBackgrounds" PK_CatalogBackgrounds PRIMARY KEY ("Index")
+"CatalogClassLevels" FK_CatalogClassLevels_CatalogClasses_ClassIndex FOREIGN KEY ("ClassIndex") REFERENCES "CatalogClasses"("Index") ON DELETE CASCADE
+"CatalogClassLevels" PK_CatalogClassLevels PRIMARY KEY ("Index")
+"CatalogClasses" PK_CatalogClasses PRIMARY KEY ("Index")
+"CatalogConditions" PK_CatalogConditions PRIMARY KEY ("Index")
+"CatalogEquipmentCategories" PK_CatalogEquipmentCategories PRIMARY KEY ("Index")
+"CatalogFeatures" FK_CatalogFeatures_CatalogClasses_ClassIndex FOREIGN KEY ("ClassIndex") REFERENCES "CatalogClasses"("Index") ON DELETE CASCADE
+"CatalogFeatures" FK_CatalogFeatures_CatalogSubclasses_SubclassIndex FOREIGN KEY ("SubclassIndex") REFERENCES "CatalogSubclasses"("Index") ON DELETE CASCADE
+"CatalogFeatures" PK_CatalogFeatures PRIMARY KEY ("Index")
+"CatalogItemDescriptionOverrides" PK_CatalogItemDescriptionOverrides PRIMARY KEY ("Source", "ItemIndex")
+"CatalogLevelChoiceRules" PK_CatalogLevelChoiceRules PRIMARY KEY ("Id")
+"CatalogOptionSets" PK_CatalogOptionSets PRIMARY KEY ("SetId")
+"CatalogOptions" PK_CatalogOptions PRIMARY KEY ("Index")
+"CatalogRaceExtensions" FK_CatalogRaceExtensions_CatalogRaces_RaceIndex FOREIGN KEY ("RaceIndex") REFERENCES "CatalogRaces"("Index") ON DELETE CASCADE
+"CatalogRaceExtensions" PK_CatalogRaceExtensions PRIMARY KEY ("Id")
+"CatalogRaces" PK_CatalogRaces PRIMARY KEY ("Index")
+"CatalogRollTables" PK_CatalogRollTables PRIMARY KEY ("Source", "Key")
+"CatalogSkills" PK_CatalogSkills PRIMARY KEY ("Index")
+"CatalogSpellTags" PK_CatalogSpellTags PRIMARY KEY ("Source", "Tag", "SpellIndex")
+"CatalogSpells" PK_CatalogSpells PRIMARY KEY ("Index")
+"CatalogSubclassLevels" FK_CatalogSubclassLevels_CatalogSubclasses_SubclassIndex FOREIGN KEY ("SubclassIndex") REFERENCES "CatalogSubclasses"("Index") ON DELETE CASCADE
+"CatalogSubclassLevels" PK_CatalogSubclassLevels PRIMARY KEY ("Index")
+"CatalogSubclasses" FK_CatalogSubclasses_CatalogClasses_ClassIndex FOREIGN KEY ("ClassIndex") REFERENCES "CatalogClasses"("Index") ON DELETE CASCADE
+"CatalogSubclasses" PK_CatalogSubclasses PRIMARY KEY ("Index")
+"CatalogSubraces" FK_CatalogSubraces_CatalogRaces_RaceIndex FOREIGN KEY ("RaceIndex") REFERENCES "CatalogRaces"("Index") ON DELETE CASCADE
+"CatalogSubraces" PK_CatalogSubraces PRIMARY KEY ("Index")
+"CatalogTraits" PK_CatalogTraits PRIMARY KEY ("Index")
+"CatalogTrinkets" PK_CatalogTrinkets PRIMARY KEY ("Source", "Roll")
+"ChangeRequests" FK_ChangeRequests_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"ChangeRequests" FK_ChangeRequests_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE
+"ChangeRequests" FK_ChangeRequests_Users_RequestedByUserId FOREIGN KEY ("RequestedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"ChangeRequests" FK_ChangeRequests_Users_ResolvedByUserId FOREIGN KEY ("ResolvedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"ChangeRequests" PK_ChangeRequests PRIMARY KEY ("Id")
+"CharacterChoices" FK_CharacterChoices_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterChoices" PK_CharacterChoices PRIMARY KEY ("Id")
+"CharacterClassLevels" FK_CharacterClassLevels_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterClassLevels" PK_CharacterClassLevels PRIMARY KEY ("Id")
+"CharacterCompanions" FK_CharacterCompanions_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterCompanions" PK_CharacterCompanions PRIMARY KEY ("Id")
+"CharacterItems" FK_CharacterItems_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"CharacterItems" FK_CharacterItems_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE
+"CharacterItems" FK_CharacterItems_ItemTemplates_TemplateId FOREIGN KEY ("TemplateId") REFERENCES "ItemTemplates"("Id")
+"CharacterItems" PK_CharacterItems PRIMARY KEY ("Id")
+"CharacterOverrides" FK_CharacterOverrides_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterOverrides" PK_CharacterOverrides PRIMARY KEY ("Id")
+"CharacterProficiencies" FK_CharacterProficiencies_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterProficiencies" PK_CharacterProficiencies PRIMARY KEY ("Id")
+"CharacterResources" FK_CharacterResources_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterResources" PK_CharacterResources PRIMARY KEY ("Id")
+"CharacterSpellSlots" FK_CharacterSpellSlots_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterSpellSlots" PK_CharacterSpellSlots PRIMARY KEY ("Id")
+"CharacterSpells" FK_CharacterSpells_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"CharacterSpells" PK_CharacterSpells PRIMARY KEY ("Id")
+"Characters" FK_Characters_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"Characters" FK_Characters_StoredFiles_PortraitFileId FOREIGN KEY ("PortraitFileId") REFERENCES "StoredFiles"("Id")
+"Characters" FK_Characters_Users_OwnerUserId FOREIGN KEY ("OwnerUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"Characters" PK_Characters PRIMARY KEY ("Id")
+"ContentPacks" PK_ContentPacks PRIMARY KEY ("Id")
+"DirectMessages" FK_DirectMessages_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"DirectMessages" FK_DirectMessages_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE
+"DirectMessages" FK_DirectMessages_Users_RecipientUserId FOREIGN KEY ("RecipientUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"DirectMessages" FK_DirectMessages_Users_SenderUserId FOREIGN KEY ("SenderUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"DirectMessages" PK_DirectMessages PRIMARY KEY ("Id")
+"Dnd5eCampaignRules" FK_Dnd5eCampaignRules_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"Dnd5eCampaignRules" PK_Dnd5eCampaignRules PRIMARY KEY ("CampaignId")
+"Dnd5eCharacters" FK_Dnd5eCharacters_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE
+"Dnd5eCharacters" FK_Dnd5eCharacters_Users_LevelGrantedByUserId FOREIGN KEY ("LevelGrantedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"Dnd5eCharacters" PK_Dnd5eCharacters PRIMARY KEY ("CharacterId")
+"Dnd5eCreatures" PK_Dnd5eCreatures PRIMARY KEY ("Index")
+"Dnd5eEncounterCombatants" FK_Dnd5eEncounterCombatants_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE
+"Dnd5eEncounterCombatants" FK_Dnd5eEncounterCombatants_Dnd5eEncounters_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Dnd5eEncounters"("CampaignId") ON DELETE CASCADE
+"Dnd5eEncounterCombatants" FK_Dnd5eEncounterCombatants_StoredFiles_PortraitFileId FOREIGN KEY ("PortraitFileId") REFERENCES "StoredFiles"("Id") ON DELETE SET NULL
+"Dnd5eEncounterCombatants" PK_Dnd5eEncounterCombatants PRIMARY KEY ("Id")
+"Dnd5eEncounters" FK_Dnd5eEncounters_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"Dnd5eEncounters" PK_Dnd5eEncounters PRIMARY KEY ("CampaignId")
+"Dnd5eReferenceEntries" PK_Dnd5eReferenceEntries PRIMARY KEY ("Kind", "Index")
+"Dnd5eRules" PK_Dnd5eRules PRIMARY KEY ("Index")
+"GameSessions" FK_GameSessions_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"GameSessions" FK_GameSessions_Users_CreatedByUserId FOREIGN KEY ("CreatedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"GameSessions" PK_GameSessions PRIMARY KEY ("Id")
+"ItemTemplates" FK_ItemTemplates_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"ItemTemplates" PK_ItemTemplates PRIMARY KEY ("Id")
+"LibraryDocuments" FK_LibraryDocuments_StoredFiles_FileId FOREIGN KEY ("FileId") REFERENCES "StoredFiles"("Id")
+"LibraryDocuments" FK_LibraryDocuments_Users_UploadedByUserId FOREIGN KEY ("UploadedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"LibraryDocuments" PK_LibraryDocuments PRIMARY KEY ("Id")
+"LoreAttachments" FK_LoreAttachments_LoreEntries_LoreEntryId FOREIGN KEY ("LoreEntryId") REFERENCES "LoreEntries"("Id") ON DELETE CASCADE
+"LoreAttachments" FK_LoreAttachments_StoredFiles_FileId FOREIGN KEY ("FileId") REFERENCES "StoredFiles"("Id")
+"LoreAttachments" PK_LoreAttachments PRIMARY KEY ("Id")
+"LoreEntries" FK_LoreEntries_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"LoreEntries" FK_LoreEntries_LoreEntries_ParentId FOREIGN KEY ("ParentId") REFERENCES "LoreEntries"("Id") ON DELETE SET NULL
+"LoreEntries" FK_LoreEntries_StoredFiles_CoverFileId FOREIGN KEY ("CoverFileId") REFERENCES "StoredFiles"("Id")
+"LoreEntries" FK_LoreEntries_Users_CreatedByUserId FOREIGN KEY ("CreatedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"LoreEntries" PK_LoreEntries PRIMARY KEY ("Id")
+"MapFogs" FK_MapFogs_Maps_MapId FOREIGN KEY ("MapId") REFERENCES "Maps"("Id") ON DELETE CASCADE
+"MapFogs" PK_MapFogs PRIMARY KEY ("MapId")
+"MapPins" FK_MapPins_LoreEntries_LoreEntryId FOREIGN KEY ("LoreEntryId") REFERENCES "LoreEntries"("Id") ON DELETE SET NULL
+"MapPins" FK_MapPins_Maps_LinkedMapId FOREIGN KEY ("LinkedMapId") REFERENCES "Maps"("Id") ON DELETE SET NULL
+"MapPins" FK_MapPins_Maps_MapId FOREIGN KEY ("MapId") REFERENCES "Maps"("Id") ON DELETE CASCADE
+"MapPins" PK_MapPins PRIMARY KEY ("Id")
+"Maps" FK_Maps_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"Maps" FK_Maps_StoredFiles_FileId FOREIGN KEY ("FileId") REFERENCES "StoredFiles"("Id")
+"Maps" PK_Maps PRIMARY KEY ("Id")
+"OwnershipTransfers" FK_OwnershipTransfers_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"OwnershipTransfers" FK_OwnershipTransfers_Users_FromUserId FOREIGN KEY ("FromUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"OwnershipTransfers" FK_OwnershipTransfers_Users_ToUserId FOREIGN KEY ("ToUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"OwnershipTransfers" PK_OwnershipTransfers PRIMARY KEY ("Id")
+"PartyStashItems" FK_PartyStashItems_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"PartyStashItems" FK_PartyStashItems_ItemTemplates_TemplateId FOREIGN KEY ("TemplateId") REFERENCES "ItemTemplates"("Id")
+"PartyStashItems" FK_PartyStashItems_Users_AddedByUserId FOREIGN KEY ("AddedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"PartyStashItems" PK_PartyStashItems PRIMARY KEY ("Id")
+"PasswordTokens" FK_PasswordTokens_Users_UserId FOREIGN KEY ("UserId") REFERENCES "Users"("Id") ON DELETE CASCADE
+"PasswordTokens" PK_PasswordTokens PRIMARY KEY ("Id")
+"RefreshTokens" FK_RefreshTokens_Users_UserId FOREIGN KEY ("UserId") REFERENCES "Users"("Id") ON DELETE CASCADE
+"RefreshTokens" PK_RefreshTokens PRIMARY KEY ("Id")
+"Reminders" FK_Reminders_GameSessions_SessionId FOREIGN KEY ("SessionId") REFERENCES "GameSessions"("Id") ON DELETE CASCADE
+"Reminders" PK_Reminders PRIMARY KEY ("Id")
+"RestRequests" FK_RestRequests_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"RestRequests" FK_RestRequests_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE
+"RestRequests" FK_RestRequests_Users_RequestedByUserId FOREIGN KEY ("RequestedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"RestRequests" FK_RestRequests_Users_ResolvedByUserId FOREIGN KEY ("ResolvedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"RestRequests" PK_RestRequests PRIMARY KEY ("Id")
+"SessionRsvps" FK_SessionRsvps_GameSessions_SessionId FOREIGN KEY ("SessionId") REFERENCES "GameSessions"("Id") ON DELETE CASCADE
+"SessionRsvps" FK_SessionRsvps_Users_UserId FOREIGN KEY ("UserId") REFERENCES "Users"("Id") ON DELETE CASCADE
+"SessionRsvps" PK_SessionRsvps PRIMARY KEY ("Id")
+"ShopItems" FK_ShopItems_ItemTemplates_TemplateId FOREIGN KEY ("TemplateId") REFERENCES "ItemTemplates"("Id")
+"ShopItems" FK_ShopItems_Shops_ShopId FOREIGN KEY ("ShopId") REFERENCES "Shops"("Id") ON DELETE CASCADE
+"ShopItems" PK_ShopItems PRIMARY KEY ("Id")
+"Shops" FK_Shops_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"Shops" PK_Shops PRIMARY KEY ("Id")
+"StoredFiles" FK_StoredFiles_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"StoredFiles" FK_StoredFiles_Users_OwnerUserId FOREIGN KEY ("OwnerUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"StoredFiles" PK_StoredFiles PRIMARY KEY ("Id")
+"Transactions" FK_Transactions_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"Transactions" FK_Transactions_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE
+"Transactions" FK_Transactions_Shops_ShopId FOREIGN KEY ("ShopId") REFERENCES "Shops"("Id") ON DELETE CASCADE
+"Transactions" FK_Transactions_Users_ActorUserId FOREIGN KEY ("ActorUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
+"Transactions" PK_Transactions PRIMARY KEY ("Id")
+"Users" PK_Users PRIMARY KEY ("Id")

@@ -11,6 +11,7 @@ import '../../../../l10n/core_l10n.dart';
 import '../../data/session_controllers.dart';
 import '../session_feedback.dart';
 import 'message_dialog.dart';
+import 'messages_list.dart';
 
 class MessagesInbox extends ConsumerWidget {
   const MessagesInbox({super.key, required this.campaignId});
@@ -70,30 +71,13 @@ class MessagesInbox extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Text(strings.sessionInboxEmpty(gm), key: const Key('messages-empty')),
                   )
-                : Column(
-                    children: [
-                      for (final m in list)
-                        ListTile(
-                          key: Key('message-${m.id}'),
-                          contentPadding: EdgeInsets.zero,
-                          leading: m.isRead
-                              ? AppIcon(AppIcons.envelope, color: tokens.boneMuted)
-                              : AppIcon(AppIcons.seal, color: tokens.blood),
-                          title: Text(
-                            m.body.split('\n').first,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: m.isRead ? null : const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          subtitle: Text(
-                            strings.sessionInboxItem(
-                              m.characterName,
-                              directMessageFrom(strings, m, Localizations.localeOf(context)),
-                            ),
-                          ),
-                          onTap: () => openDirectMessage(context, ref, campaignId, m),
-                        ),
-                    ],
+                : MessagesList(
+                    messages: list,
+                    subtitleOf: (m) => strings.sessionInboxItem(
+                      m.characterName,
+                      directMessageFrom(strings, m, Localizations.localeOf(context)),
+                    ),
+                    onOpen: (m) => openDirectMessage(context, ref, campaignId, m),
                   ),
           ),
         ],

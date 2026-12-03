@@ -11,6 +11,7 @@ DirectMessage makeMessage({
   String characterName = 'Thorin',
   String body = 'Escuchas pasos tras la puerta.',
   bool read = false,
+  DateTime? sentAt,
 }) => DirectMessage(
   id: id,
   campaignId: 'c1',
@@ -20,7 +21,7 @@ DirectMessage makeMessage({
   characterId: characterId,
   characterName: characterName,
   body: body,
-  sentAt: DateTime.utc(2026, 10, 1, 20),
+  sentAt: sentAt ?? DateTime.utc(2026, 10, 1, 20),
   readAt: read ? DateTime.utc(2026, 10, 1, 21) : null,
 );
 

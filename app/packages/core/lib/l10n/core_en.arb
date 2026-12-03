@@ -3717,5 +3717,17 @@
       }
     }
   },
-  "inventoryNoMatch": "No item matches the search."
+  "inventoryNoMatch": "No item matches the search.",
+  "sessionInboxUnread": "Unread",
+  "sessionInboxUnreadHeader": "Unread · {count}",
+  "@sessionInboxUnreadHeader": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionInboxReadHeader": "Read",
+  "sessionInboxSearch": "Search the messages",
+  "sessionInboxNoMatch": "No message matches the search."
 }

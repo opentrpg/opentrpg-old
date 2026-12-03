@@ -5328,4 +5328,21 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get inventoryNoMatch => 'Ningún objeto coincide con la búsqueda.';
+
+  @override
+  String get sessionInboxUnread => 'Sin leer';
+
+  @override
+  String sessionInboxUnreadHeader(int count) {
+    return 'Sin leer · $count';
+  }
+
+  @override
+  String get sessionInboxReadHeader => 'Leídos';
+
+  @override
+  String get sessionInboxSearch => 'Buscar en los mensajes';
+
+  @override
+  String get sessionInboxNoMatch => 'Ningún mensaje coincide con la búsqueda.';
 }

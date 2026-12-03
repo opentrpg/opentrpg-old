@@ -17,6 +17,10 @@
   A failed refresh after sending keeps the previous list because the message was sent. Opening an unread
   message marks it as read (a failure only leaves it unread) and breaks its wax seal. The unread count
   is 0 for DMs.
+- The inbox (`MessagesList`) shows the unread messages first ("Unread · n"), then the read ones, each
+  newest first. Chips: "Unread" while there is one, and one per character when the messages are for
+  more than one (a player with several characters, a DM who wrote to many). The search field shows from
+  `MessagesList.searchFrom` messages and reads character, sender and body.
 - `describeTableError` shows the server's reason for a 400 or 409 when it sends one; 403 and 404 use the
   `sessionError*` texts. `runTableAction` is `runAction` with those texts. `pickCharacters` lets the DM
   choose several characters (all checked by default) or exactly one.

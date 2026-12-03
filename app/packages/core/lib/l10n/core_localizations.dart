@@ -9248,6 +9248,36 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'No item matches the search.'**
   String get inventoryNoMatch;
+
+  /// No description provided for @sessionInboxUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get sessionInboxUnread;
+
+  /// No description provided for @sessionInboxUnreadHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread · {count}'**
+  String sessionInboxUnreadHeader(int count);
+
+  /// No description provided for @sessionInboxReadHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get sessionInboxReadHeader;
+
+  /// No description provided for @sessionInboxSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the messages'**
+  String get sessionInboxSearch;
+
+  /// No description provided for @sessionInboxNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No message matches the search.'**
+  String get sessionInboxNoMatch;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

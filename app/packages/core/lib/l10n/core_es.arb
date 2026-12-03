@@ -1525,5 +1525,10 @@
   "listFilterChip": "{label} {count}",
   "listSearchHint": "Buscar en {count, plural, =1{1 entrada} other{{count} entradas}}",
   "inventorySearchHint": "Buscar en {count, plural, =1{1 objeto} other{{count} objetos}}",
-  "inventoryNoMatch": "Ningún objeto coincide con la búsqueda."
+  "inventoryNoMatch": "Ningún objeto coincide con la búsqueda.",
+  "sessionInboxUnread": "Sin leer",
+  "sessionInboxUnreadHeader": "Sin leer · {count}",
+  "sessionInboxReadHeader": "Leídos",
+  "sessionInboxSearch": "Buscar en los mensajes",
+  "sessionInboxNoMatch": "Ningún mensaje coincide con la búsqueda."
 }

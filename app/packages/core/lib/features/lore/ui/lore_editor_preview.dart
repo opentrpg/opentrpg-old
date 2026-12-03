@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/ui/markdown_view.dart';
 import '../../../l10n/core_l10n.dart';

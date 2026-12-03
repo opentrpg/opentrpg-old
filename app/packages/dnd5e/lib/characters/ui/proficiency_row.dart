@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../catalog/data/models.dart' show ReferenceEntry;
 import '../../catalog/ui/catalog_detail_links.dart' show DetailInfoButton;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/features/items/domain/items_format.dart';
 
 import '../../catalog/domain/item_modifier_format.dart';

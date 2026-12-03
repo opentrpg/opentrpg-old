@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/files/authenticated_image.dart';
 import 'package:opentrpg_core/core/theme/resin.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';

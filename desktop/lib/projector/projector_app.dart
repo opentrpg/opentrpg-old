@@ -1,5 +1,5 @@
 import 'package:desktop_multi_window/desktop_multi_window.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:opentrpg_core/core/projector/table_projector.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';

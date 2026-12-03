@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/auth/user_dto.dart';
 import 'package:opentrpg_core/features/admin/data/admin_users_repository.dart';

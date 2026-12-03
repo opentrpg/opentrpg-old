@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../catalog/ui/catalog_detail_links.dart';
 import '../../ui/action_type.dart';

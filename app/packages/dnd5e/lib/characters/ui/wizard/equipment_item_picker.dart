@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/features/items/ui/item_search_list.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/characters/models.dart' show CharacterSummary;
 import '../../../core/theme/components.dart';

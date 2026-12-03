@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:opentrpg_core/core/network/connectivity.dart';
 import 'package:opentrpg_core/features/maps/ui/workbench/table_shortcuts.dart';

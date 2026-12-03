@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 
 import 'combat_support.dart';

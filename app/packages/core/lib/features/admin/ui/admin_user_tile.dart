@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/auth/user_dto.dart';
 import '../../../l10n/core_l10n.dart';

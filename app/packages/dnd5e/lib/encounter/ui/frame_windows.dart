@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/floating_panel.dart';
 import 'package:opentrpg_core/features/activity/roll_history.dart';
 import 'package:opentrpg_core/features/library/ui/library_documents_panel.dart';

@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 import '../files/authenticated_image.dart';
+import 'legacy_material_scope.dart';
 
 const loreLinkScheme = 'lore';
 
@@ -39,10 +40,14 @@ class MarkdownView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    return LegacyMaterialScope(child: Builder(builder: (context) => _body(context, theme)));
+  }
+
+  Widget _body(BuildContext context, ThemeData theme) {
     return MarkdownBody(
       data: expandWikiLinks(data, titles: titles),
       selectable: selectable,
-      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+      styleSheet: MarkdownStyleSheet.fromTheme(LegacyMaterialScope.themeOf(context)).copyWith(
         a: TextStyle(color: theme.colorScheme.primary, decoration: TextDecoration.underline),
       ),
       onTapLink: (text, href, title) {

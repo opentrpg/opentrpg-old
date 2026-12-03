@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../session/hit_point_modes.dart';
 import '../../models.dart' show HpMode;

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/ui/detail_widgets.dart' show OriginalNameSuffix;
 import 'package:opentrpg_dnd5e/i18n/glossary.dart';

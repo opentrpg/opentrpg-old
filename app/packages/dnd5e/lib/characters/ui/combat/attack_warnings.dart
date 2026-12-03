@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AttackWarnings extends StatelessWidget {
   const AttackWarnings({super.key, required this.index, required this.warnings});

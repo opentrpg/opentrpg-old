@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/components.dart' show navigationBarMaxTextScale;
 import '../theme/tokens.dart';

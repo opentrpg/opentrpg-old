@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/arrow_text.dart';
 import 'package:opentrpg_core/core/ui/requirement_chips.dart' show AvailableNowFilter;
 

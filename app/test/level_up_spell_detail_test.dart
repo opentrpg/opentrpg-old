@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart' show SpellDetail;
 import 'package:opentrpg_dnd5e/catalog/ui/catalog_detail_links.dart';

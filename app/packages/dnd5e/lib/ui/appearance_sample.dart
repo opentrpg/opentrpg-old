@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';

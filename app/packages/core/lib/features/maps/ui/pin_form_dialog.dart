@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/content/content_visibility.dart';
 import '../../../core/theme/components.dart' show controlTextStyle;

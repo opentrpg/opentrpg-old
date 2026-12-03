@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/motion/glitter_burst.dart';
 import '../../../core/systems/game_system_ui.dart';

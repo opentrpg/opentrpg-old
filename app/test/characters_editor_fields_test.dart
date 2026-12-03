@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Page;
+import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/catalog_creation_fake.dart';

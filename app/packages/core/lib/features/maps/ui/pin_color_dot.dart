@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PinColorDot extends StatelessWidget {
   const PinColorDot({super.key, required this.color, required this.selected, required this.onTap});

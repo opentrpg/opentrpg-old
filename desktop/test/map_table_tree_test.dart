@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/lore/data/lore_repository.dart';
 import 'package:opentrpg_core/features/maps/data/maps_repository.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Page;
+import 'package:material_ui/material_ui.dart' hide Page;
 
 import '../../../core/network/api_error.dart';
 import '../../../core/systems/game_system_ui.dart';

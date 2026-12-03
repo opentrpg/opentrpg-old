@@ -63,6 +63,7 @@ void main() {
       for (final uri in _importsOf(file, source!)) {
         expect(
           uri.startsWith('package:flutter/') ||
+              uri.startsWith('package:material_ui/') ||
               uri.startsWith('dart:') ||
               uri.startsWith('core/') ||
               uri.startsWith('l10n/'),

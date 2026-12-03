@@ -16,6 +16,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.4.3
+  material_ui: ^1.5.0
   opentrpg_core: any
   opentrpg_dnd5e: any
   shared_preferences: ^2.5.5

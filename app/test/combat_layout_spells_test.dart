@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart' show kSecondaryButton;
-import 'package:flutter/material.dart' hide Page;
+import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';

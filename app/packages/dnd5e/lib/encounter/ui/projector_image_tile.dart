@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../l10n/dnd5e_l10n.dart';

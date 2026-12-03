@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Page;
+import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/content_packs/domain/campaign_content_pack.dart';
 import 'package:opentrpg_dnd5e/catalog/data/beast_models.dart';

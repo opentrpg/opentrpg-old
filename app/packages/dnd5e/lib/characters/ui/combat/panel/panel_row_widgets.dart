@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 

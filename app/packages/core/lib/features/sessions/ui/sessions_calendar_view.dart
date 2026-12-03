@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../core/ui/legacy_material_scope.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../data/models.dart';
@@ -39,20 +40,22 @@ class SessionsCalendarView extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.only(bottom: 88),
       children: [
-        TableCalendar<Session>(
-          key: const Key('sessions-calendar'),
-          locale: locale.languageCode,
-          firstDay: DateTime.utc(2020),
-          lastDay: DateTime.utc(2100),
-          focusedDay: focused,
-          startingDayOfWeek: StartingDayOfWeek.monday,
-          calendarFormat: CalendarFormat.month,
-          availableCalendarFormats: {CalendarFormat.month: strings.sessionsCalendarMonth},
-          headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
-          selectedDayPredicate: (day) => selectedDay != null && isSameDay(selectedDay, day),
-          eventLoader: (day) => byDay[dayOf(day)] ?? const [],
-          onDaySelected: onSelected,
-          onPageChanged: onPageChanged,
+        LegacyMaterialScope(
+          child: TableCalendar<Session>(
+            key: const Key('sessions-calendar'),
+            locale: locale.languageCode,
+            firstDay: DateTime.utc(2020),
+            lastDay: DateTime.utc(2100),
+            focusedDay: focused,
+            startingDayOfWeek: StartingDayOfWeek.monday,
+            calendarFormat: CalendarFormat.month,
+            availableCalendarFormats: {CalendarFormat.month: strings.sessionsCalendarMonth},
+            headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
+            selectedDayPredicate: (day) => selectedDay != null && isSameDay(selectedDay, day),
+            eventLoader: (day) => byDay[dayOf(day)] ?? const [],
+            onDaySelected: onSelected,
+            onPageChanged: onPageChanged,
+          ),
         ),
         const Divider(),
         if (selectedDay == null)

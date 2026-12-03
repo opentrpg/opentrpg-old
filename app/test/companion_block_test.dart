@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/beast_page.dart';
 import 'package:opentrpg_dnd5e/characters/domain/change_details.dart';

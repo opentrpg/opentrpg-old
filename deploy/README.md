@@ -247,7 +247,7 @@ scope.
 
 `./backup.sh` saves to `deploy/backups/`:
 
-- `dnd-<date>.sql.gz`: PostgreSQL dump (`pg_dump`).
+- `opentrpg-<date>.sql.gz`: PostgreSQL dump (`pg_dump`).
 - `files-<date>.tgz`: contents of the files volume (maps, portraits, PDFs, APK), with
   `docker run --rm -v opentrpg_files:/data ... tar czf`. The volume is called
   `<project>_files` and the project is `opentrpg` (the `name` field of the compose file); if you have
@@ -257,23 +257,23 @@ It deletes backups older than 14 days (`BACKUP_RETENTION_DAYS`). Schedule it in 
 copy `backups/` off the machine (another disk, `rsync`, object storage):
 
 ```cron
-0 4 * * * /path/to/repo/deploy/backup.sh >> /var/log/dnd-backup.log 2>&1
+0 4 * * * /path/to/repo/deploy/backup.sh >> /var/log/opentrpg-backup.log 2>&1
 ```
 
 ### Restore
 
-Pick a pair of backups (`dnd-X.sql.gz` and `files-X.tgz`, from the same date). To go back to the
+Pick a pair of backups (`opentrpg-X.sql.gz` and `files-X.tgz`, from the same date). To go back to the
 state of the backup on a running installation:
 
 ```bash
 cd deploy
-POSTGRES_USER=dnd POSTGRES_DB=dnd        # the values from your .env
+POSTGRES_USER=opentrpg POSTGRES_DB=opentrpg        # the values from your .env
 docker compose stop api
 
 # Database: recreate it and load the dump
 docker compose exec -T postgres psql -U "$POSTGRES_USER" -d postgres \
   -c "DROP DATABASE IF EXISTS $POSTGRES_DB" -c "CREATE DATABASE $POSTGRES_DB"
-gunzip -c backups/dnd-X.sql.gz | docker compose exec -T postgres psql -U "$POSTGRES_USER" "$POSTGRES_DB"
+gunzip -c backups/opentrpg-X.sql.gz | docker compose exec -T postgres psql -U "$POSTGRES_USER" "$POSTGRES_DB"
 
 # Files: empty the volume and extract the backup (as root; the image uses UID 1654)
 docker run --rm -v opentrpg_files:/data -v "$PWD/backups:/backup" alpine:3.20 \
@@ -300,7 +300,7 @@ emails already sent** (new reminders will carry valid links). To also close all 
 everyone to sign in again:
 
 ```bash
-docker compose exec -T postgres psql -U dnd dnd -c 'DELETE FROM "RefreshTokens"'
+docker compose exec -T postgres psql -U opentrpg opentrpg -c 'DELETE FROM "RefreshTokens"'
 ```
 
 Rotate the secret if you suspect it has leaked and, periodically, on the dates you decide.

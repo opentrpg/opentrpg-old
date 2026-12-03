@@ -20,10 +20,10 @@ fi
 
 mkdir -p backups
 stamp="$(date +%Y%m%d-%H%M%S)"
-db_file="backups/dnd-${stamp}.sql.gz"
+db_file="backups/opentrpg-${stamp}.sql.gz"
 files_file="backups/files-${stamp}.tgz"
 
-docker compose exec -T postgres pg_dump -U "${POSTGRES_USER:-dnd}" "${POSTGRES_DB:-dnd}" | gzip > "${db_file}.tmp"
+docker compose exec -T postgres pg_dump -U "${POSTGRES_USER:-opentrpg}" "${POSTGRES_DB:-opentrpg}" | gzip > "${db_file}.tmp"
 mv "${db_file}.tmp" "$db_file"
 echo "Database backup written to $db_file"
 
@@ -34,4 +34,4 @@ docker run --rm \
 mv "${files_file}.tmp" "$files_file"
 echo "Files backup written to $files_file"
 
-find backups \( -name 'dnd-*.sql.gz' -o -name 'files-*.tgz' \) -mtime "+${RETENTION_DAYS}" -delete
+find backups \( -name 'opentrpg-*.sql.gz' -o -name 'files-*.tgz' \) -mtime "+${RETENTION_DAYS}" -delete

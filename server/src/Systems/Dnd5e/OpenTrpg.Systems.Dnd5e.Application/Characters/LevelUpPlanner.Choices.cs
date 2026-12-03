@@ -95,10 +95,8 @@ public sealed partial class LevelUpPlanner
         var languages = choiceKinds.Contains(LevelChoiceKind.Language)
             ? await catalog.ListReferenceEntriesAsync(ReferenceEntry.Languages, cancellationToken)
             : [];
-        var races = prerequisites.Any(p => p.ReferencedRaces.Any())
-            ? (await catalog.ListRacesAsync(cancellationToken)).ToDictionary(r => r.Index, r => r.Name, StringComparer.Ordinal)
-            : new Dictionary<string, string>(StringComparer.Ordinal);
-        var names = await PrerequisiteNamesAsync(prerequisites, options, allClasses, cancellationToken);
+        var names = (await PrerequisiteNames.LoadAsync(catalog, prerequisites, options, cancellationToken, allClasses.Select(c => c.Index)))
+            .In(await texts.GetAsync(cancellationToken));
         var size = prerequisites.Any(p => p.Sizes.Count > 0 || p.AnyOf.Any(a => a.Sizes.Count > 0)) && character.RaceIndex is { } raceIndex
             ? (await catalog.GetRaceAsync(raceIndex, cancellationToken))?.Size
             : null;
@@ -121,7 +119,7 @@ public sealed partial class LevelUpPlanner
                 .GroupBy(r => r.Key, StringComparer.Ordinal)
                 .ToDictionary(g => g.Key, g => g.First().Name, StringComparer.Ordinal)
             : new Dictionary<string, string>(StringComparer.Ordinal);
-        var context = new PlanContext(character, sheet, definition, newLevel, pendingPicks, options, spells, skills, subclasses, classLevel, races)
+        var context = new PlanContext(character, sheet, definition, newLevel, pendingPicks, options, spells, skills, subclasses, classLevel)
         {
             ResourceNames = resourceNames,
             PendingChoices = pendingChoices,

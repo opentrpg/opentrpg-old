@@ -100,11 +100,10 @@ public sealed partial class LevelUpPlanner
         private string? PrerequisitesText(OptionPrerequisites prerequisites) => PrerequisiteEvaluator.Text(prerequisites, Name, definition.Index);
 
         private string Name(string index) =>
-            _options.GetValueOrDefault(index)?.Name
+            Names(index)
+            ?? _options.GetValueOrDefault(index)?.Name
             ?? _spells.GetValueOrDefault(index)?.Name
-            ?? races.GetValueOrDefault(index)
             ?? subclasses.FirstOrDefault(s => s.Index == index)?.Name
-            ?? Names.GetValueOrDefault(index)
             ?? BreakdownLabels.Class(index);
 
         private PrerequisiteFacts Facts => _facts ??= new PrerequisiteFacts
@@ -119,8 +118,8 @@ public sealed partial class LevelUpPlanner
             Size = Size,
             IsPactClass = IsPactClass,
             Name = Name,
-            CurrentPactBoon = _active.FirstOrDefault(p => p.SetId == OptionSets.PactBoons)?.Item.Name
-                ?? pendingPicks.Select(p => _options.GetValueOrDefault(p)).FirstOrDefault(o => o?.SetId == OptionSets.PactBoons)?.Name,
+            CurrentPactBoon = _active.FirstOrDefault(p => p.SetId == OptionSets.PactBoons)?.Item is { } boon ? Names(boon.Index) ?? boon.Name
+                : pendingPicks.Select(p => _options.GetValueOrDefault(p)).FirstOrDefault(o => o?.SetId == OptionSets.PactBoons) is { } pending ? Name(pending.Index) : null,
             Detailed = true,
         };
 

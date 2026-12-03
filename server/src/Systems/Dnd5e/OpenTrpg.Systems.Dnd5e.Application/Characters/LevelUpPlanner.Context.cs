@@ -29,8 +29,7 @@ public sealed partial class LevelUpPlanner
         IReadOnlyList<SpellDefinition> spells,
         IReadOnlyList<SkillDefinition> skills,
         IReadOnlyList<SubclassDefinition> subclasses,
-        ClassLevel? classLevel,
-        IReadOnlyDictionary<string, string> races)
+        ClassLevel? classLevel)
     {
         private readonly IReadOnlyList<ActivePick> _active = character.ActivePicks();
         private readonly Dictionary<string, OptionDefinition> _options = options.ToDictionary(o => o.Index, StringComparer.Ordinal);
@@ -38,7 +37,7 @@ public sealed partial class LevelUpPlanner
         private readonly List<PlannedChoice> _planned = [];
         private PrerequisiteFacts? _facts;
 
-        public IReadOnlyDictionary<string, string> Names { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
+        public Func<string, string?> Names { get; init; } = _ => null;
 
         public string? Size { get; init; }
 

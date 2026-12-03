@@ -19,40 +19,6 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 public sealed partial class LevelUpPlanner
 {
-    private async Task<Dictionary<string, string>> PrerequisiteNamesAsync(
-        IReadOnlyList<OptionPrerequisites> prerequisites,
-        IReadOnlyList<OptionDefinition> options,
-        IReadOnlyList<ClassDefinition> allClasses,
-        CancellationToken cancellationToken)
-    {
-        var names = allClasses.ToDictionary(c => c.Index, c => c.Name, StringComparer.Ordinal);
-        if (prerequisites.Count == 0)
-        {
-            return names;
-        }
-
-        var known = options.Select(o => o.Index).ToHashSet(StringComparer.Ordinal);
-        var otherOptions = prerequisites.SelectMany(p => p.ReferencedOptions).Where(o => !known.Contains(o)).Distinct(StringComparer.Ordinal).ToList();
-        if (otherOptions.Count > 0)
-        {
-            foreach (var option in await catalog.ListOptionsByIndexAsync(otherOptions, cancellationToken))
-            {
-                names[option.Index] = option.Name;
-            }
-        }
-
-        var subclassIndexes = prerequisites.SelectMany(p => p.ReferencedSubclasses).Distinct(StringComparer.Ordinal).ToList();
-        if (subclassIndexes.Count > 0)
-        {
-            foreach (var subclass in await catalog.ListSubclassesByIndexAsync(subclassIndexes, cancellationToken))
-            {
-                names[subclass.Index] = subclass.Name;
-            }
-        }
-
-        return names;
-    }
-
     private static SubclassSpellcasting? SubclassCasting(ClassDefinition definition, IReadOnlyList<SubclassDefinition> subclasses, string? subclass) =>
         definition.MayGainSubclassSpellcasting && subclass is not null
             ? subclasses.FirstOrDefault(s => s.Index == subclass)?.Spellcasting

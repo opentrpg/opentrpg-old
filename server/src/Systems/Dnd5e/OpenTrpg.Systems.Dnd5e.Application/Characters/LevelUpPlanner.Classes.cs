@@ -19,7 +19,7 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 public sealed partial class LevelUpPlanner
 {
-    private static List<LevelUpClassDto> ClassOptions(Dnd5eCharacter character, CharacterSheet sheet, IReadOnlyList<ClassDefinition> allClasses, ContentTexts texts)
+    private static List<LevelUpClassDto> ClassOptions(Dnd5eCharacter character, CharacterSheet sheet, IReadOnlyList<ClassDefinition> allClasses, ContentTexts texts, Func<string, string?> prerequisiteName)
     {
         var names = allClasses.ToDictionary(c => c.Index, c => texts.Name(c.Source, c.LocalizedJson, c.Name), StringComparer.Ordinal);
         var labels = allClasses.ToDictionary(c => c.Index, c => SheetCatalog.NameOf(c, texts), StringComparer.Ordinal);
@@ -63,7 +63,7 @@ public sealed partial class LevelUpPlanner
                         ClassLevel = character.TotalLevel + 1,
                         Picks = picks,
                         IsPactClass = index => allClasses.FirstOrDefault(c => c.Index == index)?.IsPactCaster ?? false,
-                        Name = LabelOf,
+                        Name = i => prerequisiteName(i) ?? LabelOf(i),
                         Detailed = true,
                     })
                 : current.Count == 0 ? null : MulticlassRules.WhyNot(definition.Index, current.Select(c => c.ClassIndex), Score, index => allClasses.FirstOrDefault(c => c.Index == index)?.Multiclassing, LabelOf);

@@ -68,6 +68,8 @@
   their names through the request texts. `ChoiceValidity` takes that resolver (`SheetCatalog.PrerequisiteName`
   in the sheet, `PrerequisiteNames.In` in the invalid choices and retraining planners), so a missing
   required option is named too.
+  The level-up planner resolves its prerequisite names, the generated prerequisite text and the
+  current pact boon ("you have <boon>") the same way, and so do the reasons of auxiliary classes.
 - Item enhancement resources (an enhancement option with `itemEffects.uses`) take the option's
   `localized` as their texts and its name in the request language as their source, so the resource
   name and its "no uses left" message follow the request language; the stored name stays the original.

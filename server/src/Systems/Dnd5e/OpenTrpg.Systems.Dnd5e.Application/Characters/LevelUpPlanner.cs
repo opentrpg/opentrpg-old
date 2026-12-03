@@ -69,7 +69,8 @@ public sealed partial class LevelUpPlanner(ICatalogRepository catalog, ICharacte
         }
 
         var resolved = await texts.GetAsync(cancellationToken);
-        var classes = ClassOptions(character, sheet, allClasses, resolved);
+        var auxiliary = await PrerequisiteNames.LoadAsync(catalog, allClasses.Where(c => c.IsAuxiliary).Select(c => c.Prerequisites), [], cancellationToken);
+        var classes = ClassOptions(character, sheet, allClasses, resolved, auxiliary.In(resolved));
         var classLevels = await catalog.ListClassLevelsAsync(definition.Index, cancellationToken);
         var classLevel = classLevels.FirstOrDefault(l => l.Level == newLevel);
         var subclasses = await catalog.ListSubclassesAsync(definition.Index, cancellationToken);

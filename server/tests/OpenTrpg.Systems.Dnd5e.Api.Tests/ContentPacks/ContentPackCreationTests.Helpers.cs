@@ -108,7 +108,7 @@ public partial class ContentPackCreationTests
         return await s.Player.GetCharacterAsync(character.Id);
     }
 
-    private static object[] Answers(LevelUpPlanDto plan, CharacterDetailDto hero, Func<LevelUpChoiceDto, object?>? custom = null)
+    internal static object[] Answers(LevelUpPlanDto plan, CharacterDetailDto hero, Func<LevelUpChoiceDto, object?>? custom = null)
     {
         var chosenSubclass = plan.Choices.FirstOrDefault(c => c.Kind == "Subclass")?.Options.FirstOrDefault(o => o.Eligible)?.Index
             ?? hero.Classes.FirstOrDefault(c => c.ClassIndex == plan.ClassIndex)?.SubclassIndex;

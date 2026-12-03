@@ -9,11 +9,8 @@ import 'npc_name_models.dart';
 
 class CatalogRepository {
   CatalogRepository(this._client);
-
   final ApiClient _client;
-
   static const _base = '/api/v1/systems/dnd5e/catalog';
-
   static const rootPath = _base;
 
   Future<List<T>> _list<T>(

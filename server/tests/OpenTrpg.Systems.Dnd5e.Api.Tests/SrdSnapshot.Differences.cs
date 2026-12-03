@@ -51,6 +51,9 @@ internal static partial class SrdSnapshot
     private const string ExtraAttack = "The SRD Extra Attack features carry an AttacksPerAction "
         + "modifier; the old dataset always made one attack per Attack action.";
 
+    private const string SubclassSpells = "The SRD domain and oath spells are granted always prepared by the subclass's first level "
+        + "(grants.spells with minLevel); the old dataset left them out.";
+
     private const string Panel = "The SRD class carries its combat panel (PanelJson); the old dataset left it to app code.";
 
     private const string ClassColor = "The SRD class declares its colour (Color); the old dataset had none and the app kept a map.";
@@ -132,6 +135,8 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/monk-unarmored-defense"] = ("dd467daa71fb9f54", "478a1dbe22e1e504", ClassModifier + " " + Conditions),
         ["LevelChoiceRule/rogue/-/1/expertise"] = ("6c4f55f56b3cb196", "052d70141e0c2cc7", Spellcasting),
         ["LevelChoiceRule/rogue/-/6/expertise"] = ("b92e9914b860030c", "3ae463c44d5a6b0d", Spellcasting),
+        ["SubclassLevel/life-1"] = ("0503bf50e6c7e8f5", "9f2dbfd1da649ddc", SubclassSpells),
+        ["SubclassLevel/devotion-3"] = ("d8708f8c2c60bac7", "977246fadeec57e2", SubclassSpells),
         ["SubclassDefinition/devotion"] = ("512eefed0f6b143a", "47bb2e09d8f06bcd", Panel),
         ["SubclassDefinition/draconic"] = ("3e3bb531e4cc4f3d", "695c1c0146ac084a", Panel),
         ["SubclassDefinition/evocation"] = ("d6cae86f94013bf8", "bee30db9a182a6f8", Panel),

@@ -44,7 +44,7 @@ public partial class LevelUpWalkthroughTests
         var after = await ApplyAsync(s.Player, hero.Id, new { classIndex, hitPointsRolled = 1, choices = Answers(plan, hero, null) });
 
         Assert.Equal(cantrips, after.Spells.Count(sp => sp.ClassIndex == classIndex && sp.SpellLevel == 0));
-        Assert.Equal(spells, after.Spells.Count(sp => sp.ClassIndex == classIndex && sp.SpellLevel > 0));
+        Assert.Equal(spells, after.Spells.Count(sp => sp.ClassIndex == classIndex && sp.SpellLevel > 0 && !sp.AlwaysPrepared));
     }
 
     [Fact]

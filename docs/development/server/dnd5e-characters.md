@@ -21,6 +21,9 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   free. `RollOnRest` resources keep dice rolled by the player after a rest (`RollsPending` until recorded).
 - Spell preparation becomes pending after the first entry into play, a long rest and a level gained in a preparing
   class; always-prepared spells and spells missing from the catalog are never touched by preparation.
+- Granted spells and proficiencies (`ChoiceGrants`: picked and granted options, subclass `levels[].grants`) are
+  applied on every level-up, origin answer, retraining, invalid-choice replacement and sheet edit that sends
+  `classes`, so a subclass set by the creation wizard or by the DM (a level 1 domain) grants its spells at once.
 - Level choices (`CharacterChoice`) record what was picked at each class level (hit point rolls included); origin
   choices (race, background) use level 0 and no class. A pick whose prerequisites later fail, or whose content
   pack was disabled, is reported by `ChoiceValidity` and must be replaced. A content snapshot (`ContentSnapshot`,

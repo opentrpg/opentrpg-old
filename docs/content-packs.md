@@ -2761,7 +2761,9 @@ different from the spell's level).
 
 Each level of a subclass can carry `grants` (same format): they apply on reaching that class level with
 the subclass chosen (domains with always-prepared spells, extra proficiencies,
-options granted with `options`...).
+options granted with `options`...), and also when a sheet edit sets the class or subclass. A spell in
+`grants.spells` is always prepared, counts for neither the prepared maximum nor the spells known, and with
+`minLevel` arrives at that class level: one level can carry a whole domain table.
 
 ### `levels[].features[].resource`
 
@@ -3730,6 +3732,10 @@ as the base pack (`IsBase`). Differences from an instance pack:
   spellcasting blocks and the links between a shapechanger's forms have no field: their text stays in
   the descriptions where the dataset has it. The `SrdPackEquivalenceTests` test compares what is imported with the capture of the
   catalog from before the pack.
+
+The SRD domain and oath spells (Life, Devotion) come from the dataset's subclass `spells` as `grants.spells` of
+the subclass's first level with `minLevel`; the Land circle spells are `grants.spells` of each land option
+(`druid-lands`), chosen at level 2.
 
 The format extensions the SRD needed serve any pack: `attribution`,
 [shared traits](#shared-traits), per-level spell tables (`spellcastingAbility`,

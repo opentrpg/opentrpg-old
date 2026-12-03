@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.24",
+  "version": "5.1.25",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -6840,7 +6840,45 @@
                     "Also starting at 1st level, your healing spells are more effective. Whenever you use a spell of 1st level or higher to restore hit points to a creature, the creature regains additional hit points equal to 2 + the spell's level."
                   ]
                 }
-              ]
+              ],
+              "grants": {
+                "spells": [
+                  {
+                    "index": "bless"
+                  },
+                  {
+                    "index": "cure-wounds"
+                  },
+                  {
+                    "index": "lesser-restoration",
+                    "minLevel": 3
+                  },
+                  {
+                    "index": "spiritual-weapon",
+                    "minLevel": 3
+                  },
+                  {
+                    "index": "beacon-of-hope",
+                    "minLevel": 5
+                  },
+                  {
+                    "index": "revivify",
+                    "minLevel": 5
+                  },
+                  {
+                    "index": "death-ward",
+                    "minLevel": 7
+                  },
+                  {
+                    "index": "mass-cure-wounds",
+                    "minLevel": 9
+                  },
+                  {
+                    "index": "raise-dead",
+                    "minLevel": 9
+                  }
+                ]
+              }
             },
             {
               "level": 2,
@@ -10944,7 +10982,49 @@
                     "A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action."
                   ]
                 }
-              ]
+              ],
+              "grants": {
+                "spells": [
+                  {
+                    "index": "protection-from-evil-and-good"
+                  },
+                  {
+                    "index": "sanctuary"
+                  },
+                  {
+                    "index": "lesser-restoration",
+                    "minLevel": 5
+                  },
+                  {
+                    "index": "zone-of-truth",
+                    "minLevel": 5
+                  },
+                  {
+                    "index": "beacon-of-hope",
+                    "minLevel": 9
+                  },
+                  {
+                    "index": "dispel-magic",
+                    "minLevel": 9
+                  },
+                  {
+                    "index": "freedom-of-movement",
+                    "minLevel": 13
+                  },
+                  {
+                    "index": "guardian-of-faith",
+                    "minLevel": 13
+                  },
+                  {
+                    "index": "commune",
+                    "minLevel": 17
+                  },
+                  {
+                    "index": "flame-strike",
+                    "minLevel": 17
+                  }
+                ]
+              }
             },
             {
               "level": 7,

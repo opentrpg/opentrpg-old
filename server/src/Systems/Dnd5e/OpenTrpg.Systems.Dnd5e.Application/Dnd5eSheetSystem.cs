@@ -105,6 +105,11 @@ public sealed class Dnd5eSheetSystem(
             await FirstClassProficiencies.SyncAsync(catalog, loaded, firstClass, cancellationToken);
         }
 
+        if (edit.Classes is not null)
+        {
+            await ChoiceGrants.ApplyAsync(catalog, loaded, [], now, cancellationToken);
+        }
+
         await sheets.RecalculateAsync(loaded, cancellationToken);
     }
 

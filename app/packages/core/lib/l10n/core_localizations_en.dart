@@ -4282,7 +4282,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get desktopItemOpenNewTab => 'Open in a new tab';
 
   @override
-  String get diceErrorEmpty => 'Type a dice expression, for example 1d20+5.';
+  String get diceErrorEmpty => 'Type a dice expression, for example 2d6+3.';
 
   @override
   String get diceErrorIncomplete =>

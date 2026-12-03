@@ -7536,7 +7536,7 @@ abstract class CoreLocalizations {
   /// No description provided for @diceErrorEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Type a dice expression, for example 1d20+5.'**
+  /// **'Type a dice expression, for example 2d6+3.'**
   String get diceErrorEmpty;
 
   /// No description provided for @diceErrorIncomplete.

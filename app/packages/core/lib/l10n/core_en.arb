@@ -2844,7 +2844,7 @@
   "desktopPickerChange": "Change campaign",
   "desktopItemOpenHere": "Open here",
   "desktopItemOpenNewTab": "Open in a new tab",
-  "diceErrorEmpty": "Type a dice expression, for example 1d20+5.",
+  "diceErrorEmpty": "Type a dice expression, for example 2d6+3.",
   "diceErrorIncomplete": "The expression is incomplete: a value is missing next to a sign.",
   "diceErrorTooManyParts": "The expression has too many parts (maximum 20).",
   "diceErrorNumberTooBig": "The number \"{term}\" is too large.",

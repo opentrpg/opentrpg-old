@@ -1240,7 +1240,7 @@
   "desktopPickerChange": "Cambiar de campaña",
   "desktopItemOpenHere": "Abrir aquí",
   "desktopItemOpenNewTab": "Abrir en una pestaña nueva",
-  "diceErrorEmpty": "Escribe una expresión de dados, por ejemplo 1d20+5.",
+  "diceErrorEmpty": "Escribe una expresión de dados, por ejemplo 2d6+3.",
   "diceErrorIncomplete": "La expresión está incompleta: falta un valor junto a un signo.",
   "diceErrorTooManyParts": "La expresión tiene demasiadas partes (máximo 20).",
   "diceErrorNumberTooBig": "El número \"{term}\" es demasiado grande.",

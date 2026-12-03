@@ -4288,7 +4288,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get desktopItemOpenNewTab => 'Abrir en una pestaña nueva';
 
   @override
-  String get diceErrorEmpty => 'Escribe una expresión de dados, por ejemplo 1d20+5.';
+  String get diceErrorEmpty => 'Escribe una expresión de dados, por ejemplo 2d6+3.';
 
   @override
   String get diceErrorIncomplete =>

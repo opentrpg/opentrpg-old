@@ -74,6 +74,7 @@ const dnd5eSystemItems = SystemItems(
     SystemItemOption(key: 'Tool', label: 'Tool'),
     SystemItemOption(key: 'Mount', label: 'Mount or vehicle'),
     SystemItemOption(key: 'Consumable', label: 'Consumable'),
+    SystemItemOption(key: 'MagicItem', label: 'Magic item'),
     SystemItemOption(key: 'Other', label: 'Other'),
   ],
   filters: [
@@ -87,6 +88,7 @@ const dnd5eSystemItems = SystemItems(
         SystemItemOption(key: 'VeryRare', label: 'Very rare'),
         SystemItemOption(key: 'Legendary', label: 'Legendary'),
         SystemItemOption(key: 'Artifact', label: 'Artifact'),
+        SystemItemOption(key: 'Varies', label: 'Varies'),
       ],
     ),
     SystemItemFilter(

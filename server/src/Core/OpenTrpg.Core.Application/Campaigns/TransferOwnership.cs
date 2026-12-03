@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Characters;
@@ -6,22 +7,17 @@ using FluentValidation;
 
 namespace OpenTrpg.Core.Application.Campaigns;
 
-/// <param name="PreviousOwnerRole">Role the current owner keeps: "DM" or "Player".</param>
 public sealed record TransferOwnershipRequest(Guid ToUserId, string PreviousOwnerRole);
 
 public sealed class TransferOwnershipRequestValidator : AbstractValidator<TransferOwnershipRequest>
 {
     public TransferOwnershipRequestValidator()
     {
-        RuleFor(x => x.ToUserId).NotEmpty().WithMessage("Indica el nuevo propietario.");
-        RuleFor(x => x.PreviousOwnerRole).Must(CampaignRoles.IsAssignable).WithMessage(CampaignRoles.AssignableMessage);
+        RuleFor(x => x.ToUserId).NotEmpty().WithMessage(_ => Strings.TransferNewOwnerRequired);
+        RuleFor(x => x.PreviousOwnerRole).Must(CampaignRoles.IsAssignable).WithMessage(_ => CampaignRoles.AssignableMessage);
     }
 }
 
-/// <summary>
-/// Hands the campaign over to another member and records an <see cref="OwnershipTransfer"/>. Owner only.
-/// A member who still owns characters in the campaign cannot become owner (409).
-/// </summary>
 public sealed class TransferOwnershipHandler(
     ICampaignAccess access,
     ICampaignRepository campaigns,

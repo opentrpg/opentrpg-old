@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Domain.Campaigns;
@@ -5,7 +6,6 @@ using FluentValidation;
 
 namespace OpenTrpg.Core.Application.Campaigns;
 
-/// <summary>Partial update: null fields are left unchanged.</summary>
 public sealed record UpdateCampaignRequest(string? Name, string? Description);
 
 public sealed class UpdateCampaignRequestValidator : AbstractValidator<UpdateCampaignRequest>
@@ -13,17 +13,16 @@ public sealed class UpdateCampaignRequestValidator : AbstractValidator<UpdateCam
     public UpdateCampaignRequestValidator()
     {
         RuleFor(x => x.Name)
-            .NotEmpty().WithMessage("El nombre no puede estar vacío.")
+            .NotEmpty().WithMessage(_ => Strings.NameCannotBeEmpty)
             .MaximumLength(Campaign.NameMaxLength)
-            .WithMessage($"El nombre no puede superar los {Campaign.NameMaxLength} caracteres.")
+            .WithMessage(_ => string.Format(Strings.NameTooLong, Campaign.NameMaxLength))
             .When(x => x.Name is not null);
         RuleFor(x => x.Description)
             .MaximumLength(Campaign.DescriptionMaxLength)
-            .WithMessage($"La descripción no puede superar los {Campaign.DescriptionMaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.DescriptionTooLong, Campaign.DescriptionMaxLength));
     }
 }
 
-/// <summary>Edits name and description. Requires at least DM.</summary>
 public sealed class UpdateCampaignHandler(
     ICampaignAccess access,
     ICampaignRepository campaigns,

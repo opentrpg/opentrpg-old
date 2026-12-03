@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
@@ -7,7 +8,6 @@ using FluentValidation;
 
 namespace OpenTrpg.Core.Application.Campaigns;
 
-/// <param name="SystemId">Game system of the campaign; null uses the instance's default system.</param>
 public sealed record CreateCampaignRequest(string Name, string? Description, string? SystemId = null);
 
 public sealed class CreateCampaignRequestValidator : AbstractValidator<CreateCampaignRequest>
@@ -15,19 +15,18 @@ public sealed class CreateCampaignRequestValidator : AbstractValidator<CreateCam
     public CreateCampaignRequestValidator()
     {
         RuleFor(x => x.Name)
-            .NotEmpty().WithMessage("Introduce el nombre de la campaña.")
+            .NotEmpty().WithMessage(_ => Strings.CampaignNameRequired)
             .MaximumLength(Campaign.NameMaxLength)
-            .WithMessage($"El nombre no puede superar los {Campaign.NameMaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.NameTooLong, Campaign.NameMaxLength));
         RuleFor(x => x.Description)
             .MaximumLength(Campaign.DescriptionMaxLength)
-            .WithMessage($"La descripción no puede superar los {Campaign.DescriptionMaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.DescriptionTooLong, Campaign.DescriptionMaxLength));
         RuleFor(x => x.SystemId)
             .MaximumLength(Campaign.SystemIdMaxLength)
-            .WithMessage($"El sistema de juego no puede superar los {Campaign.SystemIdMaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.CampaignSystemIdTooLong, Campaign.SystemIdMaxLength));
     }
 }
 
-/// <summary>Creates a campaign owned by the current user, who becomes its first member.</summary>
 public sealed class CreateCampaignHandler(
     ICampaignRepository campaigns,
     IUserRepository users,
@@ -39,10 +38,10 @@ public sealed class CreateCampaignHandler(
     public async Task<CampaignDto> HandleAsync(Guid currentUserId, CreateCampaignRequest request, CancellationToken cancellationToken = default)
     {
         var user = await users.GetByIdAsync(currentUserId, cancellationToken)
-            ?? throw AppException.Unauthorized("La sesión no es válida.");
+            ?? throw AppException.Unauthorized(Strings.AuthSessionInvalid);
         if (!user.IsActive)
         {
-            throw AppException.Forbidden("Tu cuenta está desactivada.");
+            throw AppException.Forbidden(Strings.AccountDisabled);
         }
 
         var system = request.SystemId is null
@@ -59,5 +58,5 @@ public sealed class CreateCampaignHandler(
     }
 
     private static AppException UnknownSystem(string systemId) =>
-        AppException.Validation("systemId", $"Sistema de juego desconocido: «{systemId}».", "unknown-system");
+        AppException.Validation("systemId", string.Format(Strings.CampaignUnknownSystem, systemId), "unknown-system");
 }

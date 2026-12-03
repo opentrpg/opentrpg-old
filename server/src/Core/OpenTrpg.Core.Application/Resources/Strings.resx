@@ -12,10 +12,289 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>Your account is disabled.</value>
+  </data>
+  <data name="ActivityCampaignNotFound" xml:space="preserve">
+    <value>The campaign does not exist or you do not have access.</value>
+  </data>
+  <data name="ActivityCharacterNotFound" xml:space="preserve">
+    <value>The character does not exist in the campaign.</value>
+  </data>
+  <data name="ActivityKindInvalid" xml:space="preserve">
+    <value>The kind must be {0} or {1}.</value>
+  </data>
+  <data name="ActivityLogForbidden" xml:space="preserve">
+    <value>Only the character's owner or a DM can log its activity.</value>
+  </data>
   <data name="AmountOutOfRange" xml:space="preserve">
     <value>The amount must be between 1 and {0}.</value>
   </data>
+  <data name="ArchiveBrokenReference" xml:space="preserve">
+    <value>The archive has a broken reference to «{0}».</value>
+  </data>
+  <data name="ArchiveContainsLink" xml:space="preserve">
+    <value>The archive contains a link: «{0}».</value>
+  </data>
+  <data name="ArchiveDefaultDocumentTitle" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="ArchiveDefaultFileName" xml:space="preserve">
+    <value>campaign</value>
+  </data>
+  <data name="ArchiveDefaultImportFileName" xml:space="preserve">
+    <value>file</value>
+  </data>
+  <data name="ArchiveDocumentsSkipped" xml:space="preserve">
+    <value>{0} recommended document(s) are not in this server's library and only an administrator can add them: they are not imported.</value>
+  </data>
+  <data name="ArchiveDuplicateIds" xml:space="preserve">
+    <value>The archive has repeated or empty ids in «{0}».</value>
+  </data>
+  <data name="ArchiveEntryDamaged" xml:space="preserve">
+    <value>The entry «{0}» is damaged.</value>
+  </data>
+  <data name="ArchiveEntryExceedsLimit" xml:space="preserve">
+    <value>The entry «{0}» decompresses beyond the allowed limit.</value>
+  </data>
+  <data name="ArchiveEntryInvalidJson" xml:space="preserve">
+    <value>«{0}» is not valid JSON.</value>
+  </data>
+  <data name="ArchiveEntryMissing" xml:space="preserve">
+    <value>«{0}» is missing from the archive.</value>
+  </data>
+  <data name="ArchiveEntryNotAllowed" xml:space="preserve">
+    <value>The archive contains a disallowed entry: «{0}».</value>
+  </data>
+  <data name="ArchiveEntryNotJsonObject" xml:space="preserve">
+    <value>«{0}» is not a JSON object.</value>
+  </data>
+  <data name="ArchiveEntryRepeated" xml:space="preserve">
+    <value>The archive repeats the entry «{0}».</value>
+  </data>
+  <data name="ArchiveEntryTooLarge" xml:space="preserve">
+    <value>The entry «{0}» is too large once decompressed.</value>
+  </data>
+  <data name="ArchiveExportFileChanged" xml:space="preserve">
+    <value>One of the campaign's files has changed on the server disk; it cannot be exported.</value>
+  </data>
+  <data name="ArchiveExportFileMissing" xml:space="preserve">
+    <value>One of the campaign's files is missing from the server disk; it cannot be exported.</value>
+  </data>
+  <data name="ArchiveExportForbidden" xml:space="preserve">
+    <value>Only the campaign owner or an administrator can export it.</value>
+  </data>
+  <data name="ArchiveFieldContainsNonObject" xml:space="preserve">
+    <value>«{0}» contains something that is not an object.</value>
+  </data>
+  <data name="ArchiveFieldMissing" xml:space="preserve">
+    <value>«{0}» is missing.</value>
+  </data>
+  <data name="ArchiveFieldMissingOrNotObject" xml:space="preserve">
+    <value>«{0}» is missing or is not an object.</value>
+  </data>
+  <data name="ArchiveFieldNotBool" xml:space="preserve">
+    <value>«{0}» is not true or false.</value>
+  </data>
+  <data name="ArchiveFieldNotDate" xml:space="preserve">
+    <value>«{0}» is not a date.</value>
+  </data>
+  <data name="ArchiveFieldNotId" xml:space="preserve">
+    <value>«{0}» is not a valid identifier.</value>
+  </data>
+  <data name="ArchiveFieldNotInteger" xml:space="preserve">
+    <value>«{0}» is not an integer.</value>
+  </data>
+  <data name="ArchiveFieldNotList" xml:space="preserve">
+    <value>«{0}» is not a list.</value>
+  </data>
+  <data name="ArchiveFieldNotObject" xml:space="preserve">
+    <value>«{0}» is not an object.</value>
+  </data>
+  <data name="ArchiveFieldNotText" xml:space="preserve">
+    <value>«{0}» is not a text.</value>
+  </data>
+  <data name="ArchiveFieldOutOfRange" xml:space="preserve">
+    <value>«{0}» is out of range.</value>
+  </data>
+  <data name="ArchiveFieldTooLong" xml:space="preserve">
+    <value>«{0}» is too long or not valid.</value>
+  </data>
+  <data name="ArchiveFileEmptyOrTooLarge" xml:space="preserve">
+    <value>A campaign file is empty or exceeds the maximum upload size.</value>
+  </data>
+  <data name="ArchiveFileHashMismatch" xml:space="preserve">
+    <value>A file in the archive does not match its hash: the archive is damaged or has been modified.</value>
+  </data>
+  <data name="ArchiveFileKindInvalid" xml:space="preserve">
+    <value>A campaign file has an invalid kind.</value>
+  </data>
+  <data name="ArchiveFileMissing" xml:space="preserve">
+    <value>One of the files used by the campaign is missing from the archive.</value>
+  </data>
+  <data name="ArchiveFileTypeMismatch" xml:space="preserve">
+    <value>A campaign file is not of the type it claims to be. {0}</value>
+  </data>
+  <data name="ArchiveFogNotPng" xml:space="preserve">
+    <value>A fog mask is not a valid PNG image.</value>
+  </data>
+  <data name="ArchiveFogTooLarge" xml:space="preserve">
+    <value>A fog mask exceeds the maximum size.</value>
+  </data>
+  <data name="ArchiveFogTwice" xml:space="preserve">
+    <value>A map has two fog masks.</value>
+  </data>
+  <data name="ArchiveFormerMember" xml:space="preserve">
+    <value>Former member</value>
+  </data>
+  <data name="ArchiveImageInvalid" xml:space="preserve">
+    <value>A campaign image is not valid or is damaged.</value>
+  </data>
+  <data name="ArchiveManifestMissing" xml:space="preserve">
+    <value>The file is not an OpenTRPG campaign archive (manifest.json or campaign.json is missing).</value>
+  </data>
+  <data name="ArchiveMissingPacks" xml:space="preserve">
+    <value>Content packs used by the campaign are missing on this server. Import them before, or confirm the import without them.</value>
+  </data>
+  <data name="ArchiveNotCampaign" xml:space="preserve">
+    <value>The file is not an OpenTRPG campaign archive.</value>
+  </data>
+  <data name="ArchiveNotZip" xml:space="preserve">
+    <value>The file is not an OpenTRPG campaign archive (invalid ZIP).</value>
+  </data>
+  <data name="ArchivePacksMissingWarning" xml:space="preserve">
+    <value>Content packs are missing: what the characters chose from them will appear as content of a disabled pack to be replaced, and their catalog items remain as hand-made items with their name.</value>
+  </data>
+  <data name="ArchivePacksVersionWarning" xml:space="preserve">
+    <value>Some content packs have another version on this server; review the characters after importing.</value>
+  </data>
+  <data name="ArchiveRemindersInvalid" xml:space="preserve">
+    <value>The campaign reminders are not valid.</value>
+  </data>
+  <data name="ArchiveSystemDataUnreadable" xml:space="preserve">
+    <value>This server cannot read the game system's own data in the archive; only the core data is imported.</value>
+  </data>
+  <data name="ArchiveTooBig" xml:space="preserve">
+    <value>The file exceeds the maximum size ({0} MB).</value>
+  </data>
+  <data name="ArchiveTooLargeDecompressed" xml:space="preserve">
+    <value>The decompressed archive exceeds the maximum allowed size.</value>
+  </data>
+  <data name="ArchiveTooManyEntries" xml:space="preserve">
+    <value>The archive has too many entries (maximum {0}).</value>
+  </data>
+  <data name="ArchiveUnknownSystem" xml:space="preserve">
+    <value>This server does not have the system «{0}».</value>
+  </data>
+  <data name="ArchiveVersionUnsupported" xml:space="preserve">
+    <value>Unsupported campaign archive version.</value>
+  </data>
+  <data name="AuthCredentialsInvalid" xml:space="preserve">
+    <value>Incorrect email or password.</value>
+  </data>
+  <data name="AuthEmailInvalid" xml:space="preserve">
+    <value>The email address is not valid.</value>
+  </data>
+  <data name="AuthEmailRequired" xml:space="preserve">
+    <value>Enter your email address.</value>
+  </data>
+  <data name="AuthLinkInvalid" xml:space="preserve">
+    <value>The link is not valid, has expired or has already been used. Request a new one.</value>
+  </data>
+  <data name="AuthLinkTokenRequired" xml:space="preserve">
+    <value>The link token is missing.</value>
+  </data>
+  <data name="AuthNewPasswordRequired" xml:space="preserve">
+    <value>Enter a password.</value>
+  </data>
+  <data name="AuthPasswordRequired" xml:space="preserve">
+    <value>Enter your password.</value>
+  </data>
+  <data name="AuthPasswordTooLong" xml:space="preserve">
+    <value>The password cannot exceed {0} characters.</value>
+  </data>
+  <data name="AuthPasswordTooShort" xml:space="preserve">
+    <value>The password must be at least {0} characters long.</value>
+  </data>
+  <data name="AuthRefreshTokenRequired" xml:space="preserve">
+    <value>The refresh token is missing.</value>
+  </data>
+  <data name="AuthSessionInvalid" xml:space="preserve">
+    <value>The session is not valid.</value>
+  </data>
+  <data name="AuthSessionInvalidOrExpired" xml:space="preserve">
+    <value>The session is not valid or has expired.</value>
+  </data>
+  <data name="CampaignInsufficientRole" xml:space="preserve">
+    <value>You do not have enough permissions in this campaign.</value>
+  </data>
+  <data name="CampaignNameRequired" xml:space="preserve">
+    <value>Enter the campaign name.</value>
+  </data>
+  <data name="CampaignNotFound" xml:space="preserve">
+    <value>Campaign not found.</value>
+  </data>
+  <data name="CampaignRoleAssignable" xml:space="preserve">
+    <value>The role must be "DM" or "Player".</value>
+  </data>
+  <data name="CampaignSystemIdTooLong" xml:space="preserve">
+    <value>The game system cannot exceed {0} characters.</value>
+  </data>
+  <data name="CampaignUnknownSystem" xml:space="preserve">
+    <value>Unknown game system: «{0}».</value>
+  </data>
+  <data name="ChangeRequestApproveForbidden" xml:space="preserve">
+    <value>Only a DM can approve requests.</value>
+  </data>
+  <data name="ChangeRequestCommentTooLong" xml:space="preserve">
+    <value>The comment cannot exceed {0} characters.</value>
+  </data>
+  <data name="ChangeRequestKindUnsupported" xml:space="preserve">
+    <value>This kind of request is not supported yet.</value>
+  </data>
+  <data name="ChangeRequestNotPending" xml:space="preserve">
+    <value>The request is no longer pending.</value>
+  </data>
+  <data name="ChangeRequestRejectForbidden" xml:space="preserve">
+    <value>Only a DM can reject requests.</value>
+  </data>
+  <data name="ChangeRequestRejectReasonRequired" xml:space="preserve">
+    <value>The reason for the rejection must be given.</value>
+  </data>
+  <data name="ChangeRequestStatusInvalid" xml:space="preserve">
+    <value>The status must be {0}.</value>
+  </data>
+  <data name="ChangeRequestViewForbidden" xml:space="preserve">
+    <value>You cannot view this request.</value>
+  </data>
+  <data name="DescriptionTooLong" xml:space="preserve">
+    <value>The description cannot exceed {0} characters.</value>
+  </data>
   <data name="EnumNamesLastSeparator" xml:space="preserve">
     <value>{0} or {1}</value>
+  </data>
+  <data name="InvitationAlreadyPending" xml:space="preserve">
+    <value>The user already has a pending invitation to this campaign.</value>
+  </data>
+  <data name="InvitationNotFound" xml:space="preserve">
+    <value>Invitation not found.</value>
+  </data>
+  <data name="InvitationUserRequired" xml:space="preserve">
+    <value>Specify the user.</value>
+  </data>
+  <data name="InvitationUserUnavailable" xml:space="preserve">
+    <value>The user does not exist or is deactivated.</value>
+  </data>
+  <data name="NameCannotBeEmpty" xml:space="preserve">
+    <value>The name cannot be empty.</value>
+  </data>
+  <data name="NameTooLong" xml:space="preserve">
+    <value>The name cannot exceed {0} characters.</value>
+  </data>
+  <data name="TransferNewOwnerRequired" xml:space="preserve">
+    <value>Specify the new owner.</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>User not found.</value>
   </data>
 </root>

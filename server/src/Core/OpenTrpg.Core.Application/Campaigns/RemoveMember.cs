@@ -4,7 +4,6 @@ using OpenTrpg.Core.Domain.Campaigns;
 
 namespace OpenTrpg.Core.Application.Campaigns;
 
-/// <summary>Removes another member: the owner removes anyone but themselves; a DM only players.</summary>
 public sealed class RemoveMemberHandler(
     ICampaignAccess access,
     ICampaignRepository campaigns,
@@ -21,7 +20,6 @@ public sealed class RemoveMemberHandler(
         campaign.RemoveMember(currentUserId, userId);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        // Their open connections stop receiving the campaign's events; the app learns it was removed.
         await realtime.RemoveFromCampaignAsync(userId, campaignId, cancellationToken);
         await notifier.MembershipRemovedAsync(campaignId, userId, clock.UtcNow, cancellationToken);
     }

@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Characters;
@@ -7,21 +8,16 @@ using FluentValidation;
 
 namespace OpenTrpg.Core.Application.Campaigns;
 
-/// <param name="Role">"DM" or "Player".</param>
 public sealed record ChangeMemberRoleRequest(string Role);
 
 public sealed class ChangeMemberRoleRequestValidator : AbstractValidator<ChangeMemberRoleRequest>
 {
     public ChangeMemberRoleRequestValidator()
     {
-        RuleFor(x => x.Role).Must(CampaignRoles.IsAssignable).WithMessage(CampaignRoles.AssignableMessage);
+        RuleFor(x => x.Role).Must(CampaignRoles.IsAssignable).WithMessage(_ => CampaignRoles.AssignableMessage);
     }
 }
 
-/// <summary>
-/// Switches a member between DM and Player. Owner only; the owner's own role cannot change here. A
-/// player who still owns characters in the campaign cannot become DM (409).
-/// </summary>
 public sealed class ChangeMemberRoleHandler(
     ICampaignAccess access,
     ICampaignRepository campaigns,
@@ -44,7 +40,7 @@ public sealed class ChangeMemberRoleHandler(
 
         var member = campaign.ChangeRole(currentUserId, userId, role);
         var user = await users.GetByIdAsync(userId, cancellationToken)
-            ?? throw AppException.NotFound("Usuario no encontrado.");
+            ?? throw AppException.NotFound(Strings.UserNotFound);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return new MemberDto(user.Id, user.DisplayName, user.Email, member.Role.ToString(), member.JoinedAt);

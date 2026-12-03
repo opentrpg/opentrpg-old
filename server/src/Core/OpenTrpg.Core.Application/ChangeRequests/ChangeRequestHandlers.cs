@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using System.Text.Json;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
@@ -11,10 +12,6 @@ using FluentValidation;
 
 namespace OpenTrpg.Core.Application.ChangeRequests;
 
-/// <summary>
-/// Change requests of a campaign, newest first: DMs see all of them, players only their own.
-/// <paramref name="status"/> filters by status name (Pending, Approved, Rejected, Cancelled).
-/// </summary>
 public sealed class ListChangeRequestsHandler(ICampaignAccess access, IChangeRequestRepository changeRequests)
 {
     public async Task<IReadOnlyList<ChangeRequestDto>> HandleAsync(Guid currentUserId, Guid campaignId, string? status, CancellationToken cancellationToken = default)
@@ -26,7 +23,7 @@ public sealed class ListChangeRequestsHandler(ICampaignAccess access, IChangeReq
         {
             statusFilter = EnumNames.TryParse<ChangeRequestStatus>(status, out var parsed)
                 ? parsed
-                : throw AppException.Validation("status", $"El estado debe ser {EnumNames.Describe<ChangeRequestStatus>()}.");
+                : throw AppException.Validation("status", string.Format(Strings.ChangeRequestStatusInvalid, EnumNames.Describe<ChangeRequestStatus>()));
         }
 
         var views = await changeRequests.ListViewsAsync(
@@ -39,7 +36,6 @@ public sealed class ListChangeRequestsHandler(ICampaignAccess access, IChangeReq
     }
 }
 
-/// <summary>Loads a change request with the actor's role in its campaign (404 for non-members).</summary>
 public sealed class ChangeRequestLoader(IChangeRequestRepository changeRequests, ICampaignAccess access)
 {
     public async Task<(ChangeRequestView View, CampaignRole Role)> LoadViewAsync(Guid requestId, Guid actorUserId, CancellationToken cancellationToken)
@@ -51,7 +47,6 @@ public sealed class ChangeRequestLoader(IChangeRequestRepository changeRequests,
         return (view, role);
     }
 
-    /// <summary>Tracked request, for resolving it.</summary>
     public async Task<(ChangeRequest Request, CampaignRole Role)> LoadAsync(Guid requestId, Guid actorUserId, CancellationToken cancellationToken)
     {
         var request = await changeRequests.GetByIdAsync(requestId, cancellationToken) ?? throw CharacterErrors.ChangeRequestNotFound();
@@ -64,7 +59,6 @@ public sealed class ChangeRequestLoader(IChangeRequestRepository changeRequests,
         ChangeRequestDto.From((await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: requestId), cancellationToken)).Single());
 }
 
-/// <summary>A change request: DMs, its requester and the character's owner.</summary>
 public sealed class GetChangeRequestHandler(ChangeRequestLoader loader)
 {
     public async Task<ChangeRequestDto> HandleAsync(Guid currentUserId, Guid requestId, CancellationToken cancellationToken = default)
@@ -72,7 +66,7 @@ public sealed class GetChangeRequestHandler(ChangeRequestLoader loader)
         var (view, role) = await loader.LoadViewAsync(requestId, currentUserId, cancellationToken);
         if (!role.IsAtLeast(CampaignRole.DM) && view.Request.RequestedByUserId != currentUserId && view.CharacterOwnerUserId != currentUserId)
         {
-            throw AppException.Forbidden("No puedes ver esta solicitud.");
+            throw AppException.Forbidden(Strings.ChangeRequestViewForbidden);
         }
 
         return ChangeRequestDto.From(view);
@@ -86,14 +80,10 @@ public sealed class ApproveChangeRequestRequestValidator : AbstractValidator<App
     public ApproveChangeRequestRequestValidator()
     {
         RuleFor(x => x.Comment).MaximumLength(ChangeRequest.CommentMaxLength)
-            .WithMessage($"El comentario no puede superar los {ChangeRequest.CommentMaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.ChangeRequestCommentTooLong, ChangeRequest.CommentMaxLength));
     }
 }
 
-/// <summary>
-/// A DM approves a pending request and its payload is applied in the same transaction, with the
-/// same logic as a direct edit. "Other" requests carry nothing to apply (409).
-/// </summary>
 public sealed class ApproveChangeRequestHandler(
     ChangeRequestLoader loader,
     ICharacterRepository characters,
@@ -109,12 +99,12 @@ public sealed class ApproveChangeRequestHandler(
         var (request, role) = await loader.LoadAsync(requestId, currentUserId, cancellationToken);
         if (!role.IsAtLeast(CampaignRole.DM))
         {
-            throw AppException.Forbidden("Solo un DM puede aprobar solicitudes.");
+            throw AppException.Forbidden(Strings.ChangeRequestApproveForbidden);
         }
 
         if (!request.IsPending)
         {
-            throw AppException.Conflict("La solicitud ya no está pendiente.");
+            throw AppException.Conflict(Strings.ChangeRequestNotPending);
         }
 
         var character = await characters.GetWithDetailsAsync(request.CharacterId, cancellationToken) ?? throw CharacterErrors.CharacterNotFound();
@@ -129,7 +119,6 @@ public sealed class ApproveChangeRequestHandler(
             case ChangeRequestTypes.AddItem or ChangeRequestTypes.CustomItem or ChangeRequestTypes.RemoveItem or ChangeRequestTypes.AdjustMoney:
                 await inventory.ApplyApprovedAsync(character, request, now, cancellationToken);
 
-                // Removing an equipped item can lower the sheet (item modifiers): the system recalculates it.
                 await system.Items.OnInventoryChangedAsync(reference, new InventoryChange(InventoryChangeKinds.Approved), cancellationToken);
                 break;
             case var type when system.ChangeRequests.Types.Contains(type):
@@ -140,7 +129,7 @@ public sealed class ApproveChangeRequestHandler(
 
                 break;
             default:
-                throw AppException.Conflict("Este tipo de solicitud todavía no está soportado.");
+                throw AppException.Conflict(Strings.ChangeRequestKindUnsupported);
         }
 
         request.Approve(currentUserId, body?.Comment, now);
@@ -159,13 +148,12 @@ public sealed class RejectChangeRequestRequestValidator : AbstractValidator<Reje
     public RejectChangeRequestRequestValidator()
     {
         RuleFor(x => x.Comment)
-            .Must(c => !string.IsNullOrWhiteSpace(c)).WithMessage("Hay que indicar el motivo del rechazo.")
+            .Must(c => !string.IsNullOrWhiteSpace(c)).WithMessage(_ => Strings.ChangeRequestRejectReasonRequired)
             .MaximumLength(ChangeRequest.CommentMaxLength)
-            .WithMessage($"El comentario no puede superar los {ChangeRequest.CommentMaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.ChangeRequestCommentTooLong, ChangeRequest.CommentMaxLength));
     }
 }
 
-/// <summary>A DM rejects a pending request with a comment.</summary>
 public sealed class RejectChangeRequestHandler(ChangeRequestLoader loader, IUnitOfWork unitOfWork, ICampaignNotifier notifier, IDateTimeProvider clock)
 {
     public async Task<ChangeRequestDto> HandleAsync(Guid currentUserId, Guid requestId, RejectChangeRequestRequest body, CancellationToken cancellationToken = default)
@@ -173,7 +161,7 @@ public sealed class RejectChangeRequestHandler(ChangeRequestLoader loader, IUnit
         var (request, role) = await loader.LoadAsync(requestId, currentUserId, cancellationToken);
         if (!role.IsAtLeast(CampaignRole.DM))
         {
-            throw AppException.Forbidden("Solo un DM puede rechazar solicitudes.");
+            throw AppException.Forbidden(Strings.ChangeRequestRejectForbidden);
         }
 
         request.Reject(currentUserId, body.Comment, clock.UtcNow);
@@ -184,7 +172,6 @@ public sealed class RejectChangeRequestHandler(ChangeRequestLoader loader, IUnit
     }
 }
 
-/// <summary>The requester withdraws a pending request.</summary>
 public sealed class CancelChangeRequestHandler(ChangeRequestLoader loader, IUnitOfWork unitOfWork, ICampaignNotifier notifier, IDateTimeProvider clock)
 {
     public async Task<ChangeRequestDto> HandleAsync(Guid currentUserId, Guid requestId, CancellationToken cancellationToken = default)

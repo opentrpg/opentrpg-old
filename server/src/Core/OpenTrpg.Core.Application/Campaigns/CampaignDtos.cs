@@ -28,7 +28,6 @@ public sealed record CampaignDto(
     bool PlayersCanTakeFromStash,
     string SystemId)
 {
-    /// <param name="members">Current members of the campaign, as returned by the repository.</param>
     public static CampaignDto From(Campaign campaign, IReadOnlyList<MemberDto> members, Guid currentUserId) => new(
         campaign.Id,
         campaign.Name,

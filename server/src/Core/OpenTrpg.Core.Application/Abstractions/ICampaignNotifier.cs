@@ -2,86 +2,48 @@ using OpenTrpg.Core.Domain.Sessions;
 
 namespace OpenTrpg.Core.Application.Abstractions;
 
-/// <summary>
-/// Realtime event of a campaign (SignalR message <c>campaignEvent</c>). It only carries ids: the client
-/// fetches again over HTTP whatever it is allowed to see.
-/// </summary>
-/// <param name="Type">One of <see cref="CampaignEventTypes"/>, or a kind declared by a game system (<c>IGameSystem.RealtimeEventKinds</c>).</param>
-/// <param name="CharacterId">Character concerned, when there is one.</param>
-/// <param name="EntityId">Other entity concerned (message, shop, change request, session...), or null.</param>
 public sealed record CampaignEvent(string Type, Guid CampaignId, Guid? CharacterId, Guid? EntityId, DateTimeOffset At);
 
-/// <summary>Values of <see cref="CampaignEvent.Type"/> published by the core; game systems declare their own kinds.</summary>
 public static class CampaignEventTypes
 {
-    /// <summary>A secret message for the user (sent to that user only).</summary>
     public const string MessageReceived = "message.received";
 
-    /// <summary>Combat state, rest, sheet, inventory or an approved request of a character changed.</summary>
     public const string CharacterUpdated = "character.updated";
 
     public const string ShopUpdated = "shop.updated";
 
     public const string ChangeRequestUpdated = "changeRequest.updated";
 
-    /// <summary>A DM approved or rejected the user's request (sent to the requester only; <see cref="CampaignEvent.EntityId"/> = request).</summary>
     public const string ChangeRequestResolved = "changeRequest.resolved";
 
     public const string SessionUpdated = "session.updated";
 
     public const string PartyStashUpdated = "party.stash.updated";
 
-    /// <summary>
-    /// The user was removed from the campaign or left it (sent to that user only; their connections no
-    /// longer receive the campaign's events).
-    /// </summary>
     public const string MembershipRemoved = "membership.removed";
 
-    /// <summary>A rest request was created, approved, rejected or cancelled (<see cref="CampaignEvent.EntityId"/> = request).</summary>
     public const string RestRequestUpdated = "restRequest.updated";
 
-    /// <summary>
-    /// The user was invited to the campaign (sent to that user only; <see cref="CampaignEvent.EntityId"/> = invitation).
-    /// The members of the campaign receive <see cref="MembersUpdated"/> when the invitation is accepted or declined.
-    /// </summary>
     public const string InvitationReceived = "invitation.received";
 
-    /// <summary>Someone accepted or declined an invitation, or an invitation was cancelled.</summary>
     public const string MembersUpdated = "members.updated";
 
-    /// <summary>The campaign changed in a way every member must reload: today, the content packs it enables.</summary>
     public const string CampaignUpdated = "campaign.updated";
 
-    /// <summary>
-    /// A map or any of its pins (labels and links included) was created, edited or deleted
-    /// (<see cref="CampaignEvent.EntityId"/> = map). For a DM-only map only the DMs receive it.
-    /// </summary>
     public const string MapUpdated = "map.updated";
 
-    /// <summary>The fog of war of a map was replaced or removed (<see cref="CampaignEvent.EntityId"/> = map). Same audience as <see cref="MapUpdated"/>.</summary>
     public const string MapFogUpdated = "map.fog.updated";
 
-    /// <summary>
-    /// A player rolled dice or used an ability (sent to the DMs and the Owner only; <see cref="CampaignEvent.EntityId"/> =
-    /// entry of <c>GET /campaigns/{id}/activity</c>).
-    /// </summary>
     public const string ActivityLogged = "activity.logged";
 }
 
-/// <summary>
-/// Publishes realtime campaign events. Called after <c>SaveChanges</c>; implementations never throw
-/// (a failed notification is logged and the request still succeeds).
-/// </summary>
 public interface ICampaignNotifier
 {
-    /// <summary>Sends the event to every connection that joined the campaign.</summary>
     Task NotifyAsync(CampaignEvent e, CancellationToken cancellationToken = default);
 
-    /// <summary>Sends the event only to the connections of one user (e.g. <see cref="CampaignEventTypes.MessageReceived"/>).</summary>
     Task NotifyUserAsync(Guid userId, CampaignEvent e, CancellationToken cancellationToken = default);
 }
 
-/// <summary>Notifier that does nothing: the default outside the API host (no realtime transport).</summary>
 public sealed class NoopCampaignNotifier : ICampaignNotifier
 {
     public Task NotifyAsync(CampaignEvent e, CancellationToken cancellationToken = default) => Task.CompletedTask;
@@ -89,7 +51,6 @@ public sealed class NoopCampaignNotifier : ICampaignNotifier
     public Task NotifyUserAsync(Guid userId, CampaignEvent e, CancellationToken cancellationToken = default) => Task.CompletedTask;
 }
 
-/// <summary>Shortcuts to build and publish the usual events.</summary>
 public static class CampaignNotifierExtensions
 {
     public static Task CharacterUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, Guid characterId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
@@ -116,11 +77,9 @@ public static class CampaignNotifierExtensions
     public static Task MembersUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.MembersUpdated, campaignId, null, null, at), cancellationToken);
 
-    /// <summary><see cref="CampaignEventTypes.MapUpdated"/> to the whole campaign, or only to <paramref name="onlyUserIds"/> when given (DM-only maps).</summary>
     public static Task MapUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, Guid mapId, IReadOnlyCollection<Guid>? onlyUserIds, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.MapEventAsync(CampaignEventTypes.MapUpdated, campaignId, mapId, onlyUserIds, at, cancellationToken);
 
-    /// <summary><see cref="CampaignEventTypes.MapFogUpdated"/>, with the same audience rules as <see cref="MapUpdatedAsync"/>.</summary>
     public static Task MapFogUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, Guid mapId, IReadOnlyCollection<Guid>? onlyUserIds, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.MapEventAsync(CampaignEventTypes.MapFogUpdated, campaignId, mapId, onlyUserIds, at, cancellationToken);
 

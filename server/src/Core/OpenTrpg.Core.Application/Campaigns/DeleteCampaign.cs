@@ -5,7 +5,6 @@ using OpenTrpg.Core.Domain.Campaigns;
 
 namespace OpenTrpg.Core.Application.Campaigns;
 
-/// <summary>Physically deletes the campaign and everything that belongs to it (stored files included). Owner only.</summary>
 public sealed class DeleteCampaignHandler(ICampaignAccess access, ICampaignRepository campaigns, IFileRepository files, FileCleanup cleanup, IUnitOfWork unitOfWork)
 {
     public async Task HandleAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)
@@ -17,7 +16,6 @@ public sealed class DeleteCampaignHandler(ICampaignAccess access, ICampaignRepos
         campaigns.Remove(campaign);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        // The rows of the campaign's files go with it (cascade); the bytes on disk are removed afterwards.
         await cleanup.DeleteFromDiskAsync(storedPaths);
     }
 }

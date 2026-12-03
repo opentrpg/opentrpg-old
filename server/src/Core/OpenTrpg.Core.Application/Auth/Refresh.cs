@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
@@ -11,14 +12,10 @@ public sealed class RefreshRequestValidator : AbstractValidator<RefreshRequest>
 {
     public RefreshRequestValidator()
     {
-        RuleFor(x => x.RefreshToken).NotEmpty().WithMessage("Falta el token de refresco.");
+        RuleFor(x => x.RefreshToken).NotEmpty().WithMessage(_ => Strings.AuthRefreshTokenRequired);
     }
 }
 
-/// <summary>
-/// Rotates a refresh token: the presented one is revoked and a new one is issued. Presenting a
-/// token that was already revoked is treated as theft and revokes every token of the user.
-/// </summary>
 public sealed class RefreshHandler(
     IRefreshTokenRepository refreshTokens,
     IUserRepository users,
@@ -59,5 +56,5 @@ public sealed class RefreshHandler(
         return response;
     }
 
-    private static AppException InvalidSession() => AppException.Unauthorized("La sesión no es válida o ha caducado.");
+    private static AppException InvalidSession() => AppException.Unauthorized(Strings.AuthSessionInvalidOrExpired);
 }

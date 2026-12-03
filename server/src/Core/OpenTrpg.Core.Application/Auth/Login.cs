@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
@@ -12,8 +13,8 @@ public sealed class LoginRequestValidator : AbstractValidator<LoginRequest>
 {
     public LoginRequestValidator()
     {
-        RuleFor(x => x.Email).NotEmpty().WithMessage("Introduce tu correo electrónico.");
-        RuleFor(x => x.Password).NotEmpty().WithMessage("Introduce tu contraseña.");
+        RuleFor(x => x.Email).NotEmpty().WithMessage(_ => Strings.AuthEmailRequired);
+        RuleFor(x => x.Password).NotEmpty().WithMessage(_ => Strings.AuthPasswordRequired);
     }
 }
 
@@ -49,5 +50,5 @@ public sealed class LoginHandler(
         return response;
     }
 
-    private static AppException InvalidCredentials() => AppException.Unauthorized("Correo o contraseña incorrectos.");
+    private static AppException InvalidCredentials() => AppException.Unauthorized(Strings.AuthCredentialsInvalid);
 }

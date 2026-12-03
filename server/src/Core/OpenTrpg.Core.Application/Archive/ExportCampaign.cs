@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -11,15 +12,9 @@ using Microsoft.Extensions.Logging;
 
 namespace OpenTrpg.Core.Application.Archive;
 
-/// <summary>The archive ready to download: a temporary file deleted when <see cref="Content"/> is closed.</summary>
 public sealed record CampaignArchiveDownload(Stream Content, string FileName);
 
-/// <summary>
-/// Exports a campaign as a <c>.otrpg</c> archive (<see cref="CampaignArchiveFormat"/>). Only the owner of the campaign or
-/// an administrator. The members travel without email (export id, name and role); users, invitations, ownership
-/// transfers, reminders, RSVPs, pending change and rest requests and the content packs themselves do not.
-/// </summary>
-public sealed class ExportCampaignHandler(
+public sealed partial class ExportCampaignHandler(
     ICampaignRepository campaigns,
     IUserRepository users,
     IContentPackRepository packs,
@@ -31,7 +26,6 @@ public sealed class ExportCampaignHandler(
 {
     internal static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = false };
 
-    /// <summary>Version of the server that writes the archive.</summary>
     public static string ServerVersion { get; } = typeof(ExportCampaignHandler).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
 
     public async Task<CampaignArchiveDownload> HandleAsync(Guid currentUserId, bool isAdmin, Guid campaignId, CancellationToken cancellationToken = default)
@@ -46,7 +40,7 @@ public sealed class ExportCampaignHandler(
 
         if (!isAdmin && role != nameof(CampaignRole.Owner))
         {
-            throw AppException.Forbidden("Solo el propietario de la campaña o un administrador pueden exportarla.");
+            throw AppException.Forbidden(Strings.ArchiveExportForbidden);
         }
 
         var context = new CampaignArchiveExportContext(campaign.Id, campaign.SystemId);
@@ -102,7 +96,6 @@ public sealed class ExportCampaignHandler(
         var documents = new JsonArray();
         foreach (var (document, file) in data.Documents)
         {
-            // The documents of the system (the SRD) exist in every instance: they travel by name, without their bytes.
             if (!document.IsSystem)
             {
                 blobs.TryAdd(file.Sha256, () => storage.OpenRead(file.StoragePath));
@@ -189,65 +182,6 @@ public sealed class ExportCampaignHandler(
         {
             TryDelete(path);
             throw;
-        }
-    }
-
-    private static async Task WriteJsonAsync(ZipArchive zip, string name, JsonObject json, CancellationToken cancellationToken)
-    {
-        var entry = zip.CreateEntry(name, CompressionLevel.Optimal);
-        await using var stream = entry.Open();
-        await JsonSerializer.SerializeAsync(stream, json, Json, cancellationToken);
-    }
-
-    /// <summary>Copies a stored file checking its hash on the way: a file changed on disk must not travel under the wrong name.</summary>
-    private static async Task WriteBlobAsync(ZipArchive zip, string sha256, Func<Stream?> open, CancellationToken cancellationToken)
-    {
-        await using var source = open()
-            ?? throw AppException.Conflict("Falta en el disco del servidor uno de los ficheros de la campaña; no se puede exportar.", "missing-file");
-        var entry = zip.CreateEntry(CampaignArchiveFormat.FileEntry(sha256), CompressionLevel.Fastest);
-        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-        await using (var target = entry.Open())
-        {
-            var buffer = new byte[81_920];
-            int read;
-            while ((read = await source.ReadAsync(buffer, cancellationToken)) > 0)
-            {
-                hash.AppendData(buffer, 0, read);
-                await target.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
-            }
-        }
-
-        if (!string.Equals(Convert.ToHexStringLower(hash.GetHashAndReset()), sha256, StringComparison.Ordinal))
-        {
-            throw AppException.Conflict("Uno de los ficheros de la campaña ha cambiado en el disco del servidor; no se puede exportar.", "missing-file");
-        }
-    }
-
-    /// <summary>A file name from the campaign name: letters, digits and hyphens, at most 60 characters.</summary>
-    internal static string FileNameOf(string name)
-    {
-        var chars = name.Normalize(System.Text.NormalizationForm.FormD)
-            .Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark)
-            .Select(c => char.IsAsciiLetterOrDigit(c) ? char.ToLowerInvariant(c) : '-')
-            .ToArray();
-        var slug = string.Join('-', new string(chars).Split('-', StringSplitOptions.RemoveEmptyEntries));
-        if (slug.Length > 60)
-        {
-            slug = slug[..60].TrimEnd('-');
-        }
-
-        return slug.Length == 0 ? "campana" : slug;
-    }
-
-    private static void TryDelete(string path)
-    {
-        try
-        {
-            File.Delete(path);
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
-        {
-            // A leftover temporary file is harmless.
         }
     }
 }

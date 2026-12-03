@@ -12,10 +12,289 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>Tu cuenta está desactivada.</value>
+  </data>
+  <data name="ActivityCampaignNotFound" xml:space="preserve">
+    <value>La campaña no existe o no tienes acceso.</value>
+  </data>
+  <data name="ActivityCharacterNotFound" xml:space="preserve">
+    <value>El personaje no existe en la campaña.</value>
+  </data>
+  <data name="ActivityKindInvalid" xml:space="preserve">
+    <value>El tipo debe ser {0} o {1}.</value>
+  </data>
+  <data name="ActivityLogForbidden" xml:space="preserve">
+    <value>Solo el dueño del personaje o un DM pueden registrar su actividad.</value>
+  </data>
   <data name="AmountOutOfRange" xml:space="preserve">
     <value>La cantidad debe estar entre 1 y {0}.</value>
   </data>
+  <data name="ArchiveBrokenReference" xml:space="preserve">
+    <value>El archivo tiene una referencia rota a «{0}».</value>
+  </data>
+  <data name="ArchiveContainsLink" xml:space="preserve">
+    <value>El archivo contiene un enlace: «{0}».</value>
+  </data>
+  <data name="ArchiveDefaultDocumentTitle" xml:space="preserve">
+    <value>Documento</value>
+  </data>
+  <data name="ArchiveDefaultFileName" xml:space="preserve">
+    <value>campana</value>
+  </data>
+  <data name="ArchiveDefaultImportFileName" xml:space="preserve">
+    <value>fichero</value>
+  </data>
+  <data name="ArchiveDocumentsSkipped" xml:space="preserve">
+    <value>{0} documento(s) recomendado(s) no están en la biblioteca de este servidor y solo un administrador puede añadirlos: no se importan.</value>
+  </data>
+  <data name="ArchiveDuplicateIds" xml:space="preserve">
+    <value>El archivo tiene ids repetidos o vacíos en «{0}».</value>
+  </data>
+  <data name="ArchiveEntryDamaged" xml:space="preserve">
+    <value>La entrada «{0}» está dañada.</value>
+  </data>
+  <data name="ArchiveEntryExceedsLimit" xml:space="preserve">
+    <value>La entrada «{0}» se descomprime más allá del límite permitido.</value>
+  </data>
+  <data name="ArchiveEntryInvalidJson" xml:space="preserve">
+    <value>«{0}» no es un JSON válido.</value>
+  </data>
+  <data name="ArchiveEntryMissing" xml:space="preserve">
+    <value>Falta «{0}» en el archivo.</value>
+  </data>
+  <data name="ArchiveEntryNotAllowed" xml:space="preserve">
+    <value>El archivo contiene una entrada no permitida: «{0}».</value>
+  </data>
+  <data name="ArchiveEntryNotJsonObject" xml:space="preserve">
+    <value>«{0}» no es un objeto JSON.</value>
+  </data>
+  <data name="ArchiveEntryRepeated" xml:space="preserve">
+    <value>El archivo repite la entrada «{0}».</value>
+  </data>
+  <data name="ArchiveEntryTooLarge" xml:space="preserve">
+    <value>La entrada «{0}» es demasiado grande una vez descomprimida.</value>
+  </data>
+  <data name="ArchiveExportFileChanged" xml:space="preserve">
+    <value>Uno de los ficheros de la campaña ha cambiado en el disco del servidor; no se puede exportar.</value>
+  </data>
+  <data name="ArchiveExportFileMissing" xml:space="preserve">
+    <value>Falta en el disco del servidor uno de los ficheros de la campaña; no se puede exportar.</value>
+  </data>
+  <data name="ArchiveExportForbidden" xml:space="preserve">
+    <value>Solo el propietario de la campaña o un administrador pueden exportarla.</value>
+  </data>
+  <data name="ArchiveFieldContainsNonObject" xml:space="preserve">
+    <value>«{0}» contiene algo que no es un objeto.</value>
+  </data>
+  <data name="ArchiveFieldMissing" xml:space="preserve">
+    <value>Falta «{0}».</value>
+  </data>
+  <data name="ArchiveFieldMissingOrNotObject" xml:space="preserve">
+    <value>Falta «{0}» o no es un objeto.</value>
+  </data>
+  <data name="ArchiveFieldNotBool" xml:space="preserve">
+    <value>«{0}» no es verdadero o falso.</value>
+  </data>
+  <data name="ArchiveFieldNotDate" xml:space="preserve">
+    <value>«{0}» no es una fecha.</value>
+  </data>
+  <data name="ArchiveFieldNotId" xml:space="preserve">
+    <value>«{0}» no es un identificador válido.</value>
+  </data>
+  <data name="ArchiveFieldNotInteger" xml:space="preserve">
+    <value>«{0}» no es un número entero.</value>
+  </data>
+  <data name="ArchiveFieldNotList" xml:space="preserve">
+    <value>«{0}» no es una lista.</value>
+  </data>
+  <data name="ArchiveFieldNotObject" xml:space="preserve">
+    <value>«{0}» no es un objeto.</value>
+  </data>
+  <data name="ArchiveFieldNotText" xml:space="preserve">
+    <value>«{0}» no es un texto.</value>
+  </data>
+  <data name="ArchiveFieldOutOfRange" xml:space="preserve">
+    <value>«{0}» está fuera de rango.</value>
+  </data>
+  <data name="ArchiveFieldTooLong" xml:space="preserve">
+    <value>«{0}» es demasiado largo o no es válido.</value>
+  </data>
+  <data name="ArchiveFileEmptyOrTooLarge" xml:space="preserve">
+    <value>Un fichero de la campaña está vacío o supera el tamaño máximo de subida.</value>
+  </data>
+  <data name="ArchiveFileHashMismatch" xml:space="preserve">
+    <value>Un fichero del archivo no coincide con su hash: el archivo está dañado o se ha modificado.</value>
+  </data>
+  <data name="ArchiveFileKindInvalid" xml:space="preserve">
+    <value>Un fichero de la campaña tiene un tipo no válido.</value>
+  </data>
+  <data name="ArchiveFileMissing" xml:space="preserve">
+    <value>Falta en el archivo uno de los ficheros que usa la campaña.</value>
+  </data>
+  <data name="ArchiveFileTypeMismatch" xml:space="preserve">
+    <value>Un fichero de la campaña no es del tipo que dice ser. {0}</value>
+  </data>
+  <data name="ArchiveFogNotPng" xml:space="preserve">
+    <value>Una máscara de niebla no es una imagen PNG válida.</value>
+  </data>
+  <data name="ArchiveFogTooLarge" xml:space="preserve">
+    <value>Una máscara de niebla supera el tamaño máximo.</value>
+  </data>
+  <data name="ArchiveFogTwice" xml:space="preserve">
+    <value>Un mapa tiene dos nieblas.</value>
+  </data>
+  <data name="ArchiveFormerMember" xml:space="preserve">
+    <value>Antiguo miembro</value>
+  </data>
+  <data name="ArchiveImageInvalid" xml:space="preserve">
+    <value>Una imagen de la campaña no es válida o está dañada.</value>
+  </data>
+  <data name="ArchiveManifestMissing" xml:space="preserve">
+    <value>El archivo no es un archivo de campaña de OpenTRPG (faltan manifest.json o campaign.json).</value>
+  </data>
+  <data name="ArchiveMissingPacks" xml:space="preserve">
+    <value>Faltan en este servidor paquetes de contenido que usa la campaña. Impórtalos antes o confirma la importación sin ellos.</value>
+  </data>
+  <data name="ArchiveNotCampaign" xml:space="preserve">
+    <value>El archivo no es un archivo de campaña de OpenTRPG.</value>
+  </data>
+  <data name="ArchiveNotZip" xml:space="preserve">
+    <value>El archivo no es un archivo de campaña de OpenTRPG (ZIP no válido).</value>
+  </data>
+  <data name="ArchivePacksMissingWarning" xml:space="preserve">
+    <value>Faltan paquetes de contenido: lo que los personajes eligieron de ellos aparecerá como contenido de un paquete desactivado para sustituirlo, y los objetos de su catálogo quedan como objetos hechos a mano con su nombre.</value>
+  </data>
+  <data name="ArchivePacksVersionWarning" xml:space="preserve">
+    <value>Algunos paquetes de contenido tienen otra versión en este servidor; revisa los personajes tras importar.</value>
+  </data>
+  <data name="ArchiveRemindersInvalid" xml:space="preserve">
+    <value>Los avisos de la campaña no son válidos.</value>
+  </data>
+  <data name="ArchiveSystemDataUnreadable" xml:space="preserve">
+    <value>Este servidor no sabe leer los datos propios del sistema de juego del archivo; se importan solo los del núcleo.</value>
+  </data>
+  <data name="ArchiveTooBig" xml:space="preserve">
+    <value>El archivo supera el tamaño máximo ({0} MB).</value>
+  </data>
+  <data name="ArchiveTooLargeDecompressed" xml:space="preserve">
+    <value>El archivo descomprimido supera el tamaño máximo permitido.</value>
+  </data>
+  <data name="ArchiveTooManyEntries" xml:space="preserve">
+    <value>El archivo tiene demasiadas entradas (máximo {0}).</value>
+  </data>
+  <data name="ArchiveUnknownSystem" xml:space="preserve">
+    <value>Este servidor no tiene el sistema «{0}».</value>
+  </data>
+  <data name="ArchiveVersionUnsupported" xml:space="preserve">
+    <value>Versión del archivo de campaña no admitida.</value>
+  </data>
+  <data name="AuthCredentialsInvalid" xml:space="preserve">
+    <value>Correo o contraseña incorrectos.</value>
+  </data>
+  <data name="AuthEmailInvalid" xml:space="preserve">
+    <value>El correo electrónico no es válido.</value>
+  </data>
+  <data name="AuthEmailRequired" xml:space="preserve">
+    <value>Introduce tu correo electrónico.</value>
+  </data>
+  <data name="AuthLinkInvalid" xml:space="preserve">
+    <value>El enlace no es válido, ha caducado o ya se ha usado. Solicita uno nuevo.</value>
+  </data>
+  <data name="AuthLinkTokenRequired" xml:space="preserve">
+    <value>Falta el token del enlace.</value>
+  </data>
+  <data name="AuthNewPasswordRequired" xml:space="preserve">
+    <value>Introduce una contraseña.</value>
+  </data>
+  <data name="AuthPasswordRequired" xml:space="preserve">
+    <value>Introduce tu contraseña.</value>
+  </data>
+  <data name="AuthPasswordTooLong" xml:space="preserve">
+    <value>La contraseña no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="AuthPasswordTooShort" xml:space="preserve">
+    <value>La contraseña debe tener al menos {0} caracteres.</value>
+  </data>
+  <data name="AuthRefreshTokenRequired" xml:space="preserve">
+    <value>Falta el token de refresco.</value>
+  </data>
+  <data name="AuthSessionInvalid" xml:space="preserve">
+    <value>La sesión no es válida.</value>
+  </data>
+  <data name="AuthSessionInvalidOrExpired" xml:space="preserve">
+    <value>La sesión no es válida o ha caducado.</value>
+  </data>
+  <data name="CampaignInsufficientRole" xml:space="preserve">
+    <value>No tienes permisos suficientes en esta campaña.</value>
+  </data>
+  <data name="CampaignNameRequired" xml:space="preserve">
+    <value>Introduce el nombre de la campaña.</value>
+  </data>
+  <data name="CampaignNotFound" xml:space="preserve">
+    <value>Campaña no encontrada.</value>
+  </data>
+  <data name="CampaignRoleAssignable" xml:space="preserve">
+    <value>El rol debe ser "DM" o "Player".</value>
+  </data>
+  <data name="CampaignSystemIdTooLong" xml:space="preserve">
+    <value>El sistema de juego no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CampaignUnknownSystem" xml:space="preserve">
+    <value>Sistema de juego desconocido: «{0}».</value>
+  </data>
+  <data name="ChangeRequestApproveForbidden" xml:space="preserve">
+    <value>Solo un DM puede aprobar solicitudes.</value>
+  </data>
+  <data name="ChangeRequestCommentTooLong" xml:space="preserve">
+    <value>El comentario no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="ChangeRequestKindUnsupported" xml:space="preserve">
+    <value>Este tipo de solicitud todavía no está soportado.</value>
+  </data>
+  <data name="ChangeRequestNotPending" xml:space="preserve">
+    <value>La solicitud ya no está pendiente.</value>
+  </data>
+  <data name="ChangeRequestRejectForbidden" xml:space="preserve">
+    <value>Solo un DM puede rechazar solicitudes.</value>
+  </data>
+  <data name="ChangeRequestRejectReasonRequired" xml:space="preserve">
+    <value>Hay que indicar el motivo del rechazo.</value>
+  </data>
+  <data name="ChangeRequestStatusInvalid" xml:space="preserve">
+    <value>El estado debe ser {0}.</value>
+  </data>
+  <data name="ChangeRequestViewForbidden" xml:space="preserve">
+    <value>No puedes ver esta solicitud.</value>
+  </data>
+  <data name="DescriptionTooLong" xml:space="preserve">
+    <value>La descripción no puede superar los {0} caracteres.</value>
+  </data>
   <data name="EnumNamesLastSeparator" xml:space="preserve">
     <value>{0} o {1}</value>
+  </data>
+  <data name="InvitationAlreadyPending" xml:space="preserve">
+    <value>El usuario ya tiene una invitación pendiente a esta campaña.</value>
+  </data>
+  <data name="InvitationNotFound" xml:space="preserve">
+    <value>Invitación no encontrada.</value>
+  </data>
+  <data name="InvitationUserRequired" xml:space="preserve">
+    <value>Indica el usuario.</value>
+  </data>
+  <data name="InvitationUserUnavailable" xml:space="preserve">
+    <value>El usuario no existe o está desactivado.</value>
+  </data>
+  <data name="NameCannotBeEmpty" xml:space="preserve">
+    <value>El nombre no puede estar vacío.</value>
+  </data>
+  <data name="NameTooLong" xml:space="preserve">
+    <value>El nombre no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="TransferNewOwnerRequired" xml:space="preserve">
+    <value>Indica el nuevo propietario.</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>Usuario no encontrado.</value>
   </data>
 </root>

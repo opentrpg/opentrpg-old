@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using System.Collections.Concurrent;
 using FluentValidation;
 using OpenTrpg.Core.Application.Abstractions;
@@ -7,7 +8,6 @@ using OpenTrpg.Core.Domain.Campaigns;
 
 namespace OpenTrpg.Core.Application.Activity;
 
-/// <summary>Kinds of <see cref="ActivityEntry"/>: a die roll or the use of an ability (resource, class action, spell).</summary>
 public static class ActivityKinds
 {
     public const string Roll = "roll";
@@ -16,10 +16,6 @@ public static class ActivityKinds
     public static IReadOnlyList<string> All { get; } = [Roll, Ability];
 }
 
-/// <summary>
-/// Something a player did at the table that the DMs see as it happens ("Karl · Ataque: 18", "Karl usó Furia").
-/// Not stored: the feed keeps the last <see cref="ActivityFeed.Capacity"/> of each campaign in memory.
-/// </summary>
 public sealed record ActivityEntry(
     Guid Id,
     Guid CampaignId,
@@ -31,7 +27,6 @@ public sealed record ActivityEntry(
     string? Detail,
     DateTimeOffset At);
 
-/// <summary>Body of <c>POST /campaigns/{id}/activity</c>: <see cref="Title"/> ("Ataque: Greatsword", "Furia") and the result or detail ("18 (1d20+11: 7)").</summary>
 public sealed record LogActivityRequest(Guid? CharacterId, string Kind, string Title, string? Detail);
 
 public sealed class LogActivityRequestValidator : AbstractValidator<LogActivityRequest>
@@ -42,13 +37,12 @@ public sealed class LogActivityRequestValidator : AbstractValidator<LogActivityR
     public LogActivityRequestValidator()
     {
         RuleFor(x => x.Kind).Must(k => ActivityKinds.All.Contains(k))
-            .WithMessage($"El tipo debe ser {string.Join(" o ", ActivityKinds.All)}.");
+            .WithMessage(_ => string.Format(Strings.ActivityKindInvalid, ActivityKinds.Roll, ActivityKinds.Ability));
         RuleFor(x => x.Title).NotEmpty().MaximumLength(TitleMaxLength);
         RuleFor(x => x.Detail).MaximumLength(DetailMaxLength);
     }
 }
 
-/// <summary>The last entries of each campaign, newest first (a singleton: it lives as long as the server).</summary>
 public sealed class ActivityFeed
 {
     public const int Capacity = 200;
@@ -82,10 +76,6 @@ public sealed class ActivityFeed
     }
 }
 
-/// <summary>
-/// A member logs a roll or an ability of one of their characters (DMs: of any character of the campaign); the DMs
-/// and the Owner, except the actor, receive <see cref="CampaignEventTypes.ActivityLogged"/>.
-/// </summary>
 public sealed class LogActivityHandler(
     ActivityFeed feed,
     ICampaignAccess access,
@@ -97,19 +87,19 @@ public sealed class LogActivityHandler(
     public async Task HandleAsync(Guid currentUserId, Guid campaignId, LogActivityRequest request, CancellationToken cancellationToken = default)
     {
         var role = await access.GetRoleAsync(campaignId, currentUserId, cancellationToken)
-            ?? throw AppException.NotFound("La campaña no existe o no tienes acceso.");
+            ?? throw AppException.NotFound(Strings.ActivityCampaignNotFound);
         string? name = null;
         if (request.CharacterId is { } characterId)
         {
             var character = await characters.GetWithDetailsAsync(characterId, cancellationToken);
             if (character is null || character.CampaignId != campaignId)
             {
-                throw AppException.NotFound("El personaje no existe en la campaña.");
+                throw AppException.NotFound(Strings.ActivityCharacterNotFound);
             }
 
             if (!role.IsAtLeast(CampaignRole.DM) && !character.IsOwnedBy(currentUserId))
             {
-                throw AppException.Forbidden("Solo el dueño del personaje o un DM pueden registrar su actividad.");
+                throw AppException.Forbidden(Strings.ActivityLogForbidden);
             }
 
             name = character.Name;
@@ -127,7 +117,6 @@ public sealed class LogActivityHandler(
     }
 }
 
-/// <summary><c>GET /campaigns/{id}/activity</c>: the recent activity, newest first (DMs and the Owner).</summary>
 public sealed class ListActivityHandler(ActivityFeed feed, ICampaignAccess access)
 {
     public async Task<IReadOnlyList<ActivityEntry>> HandleAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)

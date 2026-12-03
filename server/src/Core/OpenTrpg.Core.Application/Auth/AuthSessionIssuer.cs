@@ -5,7 +5,6 @@ using OpenTrpg.Core.Domain.Users;
 
 namespace OpenTrpg.Core.Application.Auth;
 
-/// <summary>Issues an access JWT plus a new refresh token. The caller saves the unit of work.</summary>
 public sealed class AuthSessionIssuer(ITokenService tokens, IRefreshTokenRepository refreshTokens, IDateTimeProvider clock)
 {
     public (AuthResponse Response, string RefreshTokenHash) Issue(User user)
@@ -20,7 +19,6 @@ public sealed class AuthSessionIssuer(ITokenService tokens, IRefreshTokenReposit
         return (response, refreshTokenHash);
     }
 
-    /// <summary>Revokes every refresh token of the user that is still not revoked.</summary>
     public async Task RevokeAllAsync(Guid userId, CancellationToken cancellationToken)
     {
         var now = clock.UtcNow;

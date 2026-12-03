@@ -94,7 +94,7 @@ public class GameSystemEndpointsTests(ApiFactory factory) : IClassFixture<ApiFac
         var problem = await response.ReadProblemAsync();
         Assert.Equal("unknown-system", problem.GetProperty("code").GetString());
         Assert.True(problem.HasFieldError("systemId"));
-        Assert.Contains("Sistema de juego desconocido: «gurps».", problem.ToString());
+        Assert.Contains("Unknown game system: «gurps».", problem.ToString());
         Assert.Empty((await owner.Client.GetFromJsonAsync<List<CampaignSummaryDto>>("/api/v1/campaigns"))!);
     }
 

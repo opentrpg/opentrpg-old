@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
@@ -12,17 +13,16 @@ public sealed class SetPasswordRequestValidator : AbstractValidator<SetPasswordR
 {
     public SetPasswordRequestValidator()
     {
-        RuleFor(x => x.Token).NotEmpty().WithMessage("Falta el token del enlace.");
+        RuleFor(x => x.Token).NotEmpty().WithMessage(_ => Strings.AuthLinkTokenRequired);
         RuleFor(x => x.Password)
-            .NotEmpty().WithMessage("Introduce una contraseña.")
+            .NotEmpty().WithMessage(_ => Strings.AuthNewPasswordRequired)
             .MinimumLength(PasswordPolicy.MinLength)
-            .WithMessage($"La contraseña debe tener al menos {PasswordPolicy.MinLength} caracteres.")
+            .WithMessage(_ => string.Format(Strings.AuthPasswordTooShort, PasswordPolicy.MinLength))
             .MaximumLength(PasswordPolicy.MaxLength)
-            .WithMessage($"La contraseña no puede superar los {PasswordPolicy.MaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.AuthPasswordTooLong, PasswordPolicy.MaxLength));
     }
 }
 
-/// <summary>Consumes a setup/reset token, sets the password and closes every open session of the user.</summary>
 public sealed class SetPasswordHandler(
     IPasswordTokenRepository passwordTokens,
     IUserRepository users,
@@ -45,7 +45,6 @@ public sealed class SetPasswordHandler(
 
         user.SetPasswordHash(passwordHasher.Hash(user, request.Password));
 
-        // Single use: this token and any other outstanding link of the user stop working.
         foreach (var token in await passwordTokens.ListUnusedByUserAsync(user.Id, purpose: null, cancellationToken))
         {
             token.MarkUsed(now);
@@ -56,5 +55,5 @@ public sealed class SetPasswordHandler(
     }
 
     private static AppException InvalidToken() =>
-        AppException.Validation("token", "El enlace no es válido, ha caducado o ya se ha usado. Solicita uno nuevo.");
+        AppException.Validation("token", Strings.AuthLinkInvalid);
 }

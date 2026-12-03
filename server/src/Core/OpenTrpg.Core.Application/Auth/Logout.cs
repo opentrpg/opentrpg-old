@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using FluentValidation;
@@ -10,7 +11,7 @@ public sealed class LogoutRequestValidator : AbstractValidator<LogoutRequest>
 {
     public LogoutRequestValidator()
     {
-        RuleFor(x => x.RefreshToken).NotEmpty().WithMessage("Falta el token de refresco.");
+        RuleFor(x => x.RefreshToken).NotEmpty().WithMessage(_ => Strings.AuthRefreshTokenRequired);
     }
 }
 
@@ -20,7 +21,6 @@ public sealed class LogoutHandler(
     IUnitOfWork unitOfWork,
     IDateTimeProvider clock)
 {
-    /// <summary>Revokes the refresh token if it belongs to <paramref name="currentUserId"/>. Idempotent.</summary>
     public async Task HandleAsync(Guid currentUserId, LogoutRequest request, CancellationToken cancellationToken = default)
     {
         var stored = await refreshTokens.GetByHashAsync(tokens.HashToken(request.RefreshToken), cancellationToken);

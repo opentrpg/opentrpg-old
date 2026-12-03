@@ -4,10 +4,6 @@ using OpenTrpg.Core.Domain.Users;
 
 namespace OpenTrpg.Core.Application.Auth;
 
-/// <summary>
-/// Creates a new single-use password token and invalidates the previous unused ones with the same
-/// purpose. Returns the plain token (only its hash is stored). The caller saves the unit of work.
-/// </summary>
 public sealed class PasswordTokenIssuer(ITokenService tokens, IPasswordTokenRepository passwordTokens, IDateTimeProvider clock)
 {
     public async Task<string> IssueAsync(User user, PasswordTokenPurpose purpose, CancellationToken cancellationToken)

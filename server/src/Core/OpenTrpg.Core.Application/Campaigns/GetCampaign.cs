@@ -4,7 +4,6 @@ using OpenTrpg.Core.Domain.Campaigns;
 
 namespace OpenTrpg.Core.Application.Campaigns;
 
-/// <summary>Campaign detail with members. Any member can read it; non-members get 404.</summary>
 public sealed class GetCampaignHandler(ICampaignAccess access, ICampaignRepository campaigns)
 {
     public async Task<CampaignDto> HandleAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)

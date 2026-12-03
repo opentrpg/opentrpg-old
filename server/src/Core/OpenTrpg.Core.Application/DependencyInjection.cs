@@ -25,11 +25,10 @@ using OpenTrpg.Core.Domain.Rules;
 
 namespace OpenTrpg.Core.Application;
 
-public static class DependencyInjection
+public static partial class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        // Default FluentValidation messages (rules without a custom message) in Spanish.
         ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("es");
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
 
@@ -84,149 +83,11 @@ public static class DependencyInjection
         services.AddScoped<ImportContentPackHandler>();
         services.AddScoped<DeleteContentPackHandler>();
 
-        // Realtime events: nothing by default; the API host replaces it with the SignalR notifier.
         services.AddSingleton<ICampaignNotifier, NoopCampaignNotifier>();
         services.AddSingleton<IRealtimeConnections, NoopRealtimeConnections>();
 
-        services.AddSingleton<IDiceRoller>(RandomDiceRoller.Instance);
-        services.AddScoped<CharacterLoader>();
-        services.AddScoped<CharacterViews>();
-        services.AddScoped<CharacterActivation>();
-        services.AddScoped<InventoryHooks>();
-        services.AddScoped<ListCharactersHandler>();
-        services.AddScoped<CharacterOwnerRules>();
-        services.AddScoped<CreateCharacterHandler>();
-        services.AddScoped<SetCharacterOwnerHandler>();
-        services.AddScoped<GetCharacterHandler>();
-        services.AddScoped<UpdateSheetHandler>();
-        services.AddScoped<SubmitCharacterHandler>();
-        services.AddScoped<ActivateCharacterHandler>();
-        services.AddScoped<DeleteCharacterHandler>();
-
-        services.AddScoped<ChangeRequestLoader>();
-        services.AddScoped<ListChangeRequestsHandler>();
-        services.AddScoped<GetChangeRequestHandler>();
-        services.AddScoped<ApproveChangeRequestHandler>();
-        services.AddScoped<RejectChangeRequestHandler>();
-        services.AddScoped<CancelChangeRequestHandler>();
-
-        services.AddScoped<RestRequestLoader>();
-        services.AddScoped<CreateRestRequestHandler>();
-        services.AddScoped<CancelRestRequestHandler>();
-        services.AddScoped<ListRestRequestsHandler>();
-        services.AddScoped<GetRestRequestHandler>();
-        services.AddScoped<ApproveRestRequestHandler>();
-        services.AddScoped<RejectRestRequestHandler>();
-
-        services.AddScoped<SearchCampaignItemsHandler>();
-        services.AddScoped<GetCampaignItemHandler>();
-        services.AddScoped<CreateHomebrewItemHandler>();
-        services.AddScoped<UpdateHomebrewItemHandler>();
-        services.AddScoped<DeleteHomebrewItemHandler>();
-        services.AddScoped<InventoryReader>();
-        services.AddScoped<InventoryOperations>();
-        services.AddScoped<GetInventoryHandler>();
-        services.AddScoped<AddInventoryItemHandler>();
-        services.AddScoped<UpdateInventoryItemHandler>();
-        services.AddScoped<UseInventoryItemHandler>();
-        services.AddScoped<RemoveInventoryItemHandler>();
-        services.AddScoped<AdjustMoneyHandler>();
-        services.AddScoped<ShopLoader>();
-        services.AddScoped<TradeLoader>();
-        services.AddScoped<ListShopsHandler>();
-        services.AddScoped<CreateShopHandler>();
-        services.AddScoped<GetShopHandler>();
-        services.AddScoped<UpdateShopHandler>();
-        services.AddScoped<DeleteShopHandler>();
-        services.AddScoped<AddShopItemHandler>();
-        services.AddScoped<AddShopItemsBulkHandler>();
-        services.AddScoped<UpdateShopItemHandler>();
-        services.AddScoped<DeleteShopItemHandler>();
-        services.AddScoped<BuyHandler>();
-        services.AddScoped<SellHandler>();
-        services.AddScoped<ListTransactionsHandler>();
-        services.AddScoped<StashSupport>();
-        services.AddScoped<GetStashHandler>();
-        services.AddScoped<AddStashItemHandler>();
-        services.AddScoped<UpdateStashItemHandler>();
-        services.AddScoped<DeleteStashItemHandler>();
-        services.AddScoped<TakeStashItemHandler>();
-        services.AddScoped<ReturnStashItemHandler>();
-        services.AddScoped<StashGoldHandler>();
-        services.AddScoped<SplitStashGoldHandler>();
-
-        services.AddScoped<PartyLoader>();
-
-        services.AddScoped<SendMessageHandler>();
-        services.AddScoped<ListMessagesHandler>();
-        services.AddScoped<GetUnreadCountHandler>();
-        services.AddScoped<MarkMessageReadHandler>();
-
-        services.AddScoped<FileCleanup>();
-        services.AddScoped<CampaignFileGuard>();
-        services.AddScoped<UploadFileHandler>();
-        services.AddScoped<GetFileHandler>();
-        services.AddScoped<SetPortraitHandler>();
-
-        services.AddScoped<LoreLoader>();
-        services.AddScoped<ListLoreHandler>();
-        services.AddScoped<CreateLoreHandler>();
-        services.AddScoped<GetLoreHandler>();
-        services.AddScoped<UpdateLoreHandler>();
-        services.AddScoped<DeleteLoreHandler>();
-        services.AddScoped<AddLoreAttachmentHandler>();
-        services.AddScoped<DeleteLoreAttachmentHandler>();
-
-        services.AddScoped<MapLoader>();
-        services.AddScoped<ListMapsHandler>();
-        services.AddScoped<CreateMapHandler>();
-        services.AddScoped<GetMapHandler>();
-        services.AddScoped<UpdateMapHandler>();
-        services.AddScoped<DeleteMapHandler>();
-        services.AddScoped<MapEventPublisher>();
-        services.AddScoped<GetMapFogHandler>();
-        services.AddScoped<PutMapFogHandler>();
-        services.AddScoped<DeleteMapFogHandler>();
-        services.AddScoped<CreatePinHandler>();
-        services.AddScoped<UpdatePinHandler>();
-        services.AddScoped<DeletePinHandler>();
-
-        services.AddScoped<LibraryDocumentMapper>();
-        services.AddScoped<ListLibraryHandler>();
-        services.AddScoped<CreateLibraryDocumentHandler>();
-        services.AddScoped<UpdateLibraryDocumentHandler>();
-        services.AddScoped<DeleteLibraryDocumentHandler>();
-        services.AddScoped<ListCampaignLibraryHandler>();
-        services.AddScoped<RecommendDocumentHandler>();
-        services.AddScoped<RemoveRecommendationHandler>();
-
-        services.AddScoped<SessionLoader>();
-        services.AddScoped<SessionViewBuilder>();
-        services.AddScoped<PublicSessionLoader>();
-        services.AddScoped<ListSessionsHandler>();
-        services.AddScoped<CreateSessionHandler>();
-        services.AddScoped<GetSessionHandler>();
-        services.AddScoped<UpdateSessionHandler>();
-        services.AddScoped<DeleteSessionHandler>();
-        services.AddScoped<RespondToSessionHandler>();
-        services.AddScoped<SetSessionSummaryHandler>();
-        services.AddScoped<GetJournalHandler>();
-        services.AddScoped<ListMySessionsHandler>();
-        services.AddScoped<NotifySessionHandler>();
-        services.AddScoped<UpdateCampaignSettingsHandler>();
-        services.AddScoped<GetPublicSessionHandler>();
-        services.AddScoped<PublicRsvpHandler>();
-        services.AddScoped<ReminderProcessor>();
-
-        services.AddScoped<GetLatestReleaseHandler>();
-        services.AddScoped<DownloadReleaseHandler>();
-        services.AddScoped<ListReleasesHandler>();
-        services.AddScoped<PublishReleaseHandler>();
-        services.AddScoped<DeleteReleaseHandler>();
-        services.AddScoped<GetAdminStatsHandler>();
-
-        services.AddScoped<GetSetupStatusHandler>();
-        services.AddScoped<CreateInitialAdminHandler>();
+        AddGameplayServices(services);
+        AddWorldServices(services);
 
         return services;
     }

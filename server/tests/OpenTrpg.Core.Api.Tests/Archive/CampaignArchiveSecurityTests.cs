@@ -78,7 +78,7 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         var user = await factory.CreateSignedInUserAsync();
         var archive = ArchiveTestHelpers.MinimalArchive(MapImage, files: [(name, "x"u8.ToArray())]);
 
-        await AssertRejectedAsync(user, archive, "entrada no permitida");
+        await AssertRejectedAsync(user, archive, "disallowed entry");
     }
 
     [Fact]
@@ -102,7 +102,7 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
             archive = buffer.ToArray();
         }
 
-        await AssertRejectedAsync(user, archive, "enlace");
+        await AssertRejectedAsync(user, archive, "link");
     }
 
     [Fact]
@@ -114,7 +114,7 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         var archive = ArchiveTestHelpers.MinimalArchive(MapImage, files: [($"files/{ArchiveTestHelpers.Sha256(bomb)}", bomb)]);
         Assert.True(archive.Length < 1024 * 1024);
 
-        await AssertRejectedAsync(user, archive, "demasiado grande");
+        await AssertRejectedAsync(user, archive, "too large");
     }
 
     [Fact]
@@ -123,7 +123,7 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         var user = await factory.CreateSignedInUserAsync();
         var archive = ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["padding"] = new string(' ', 2 * 1024 * 1024));
 
-        await AssertRejectedAsync(user, archive, "demasiado grande");
+        await AssertRejectedAsync(user, archive, "too large");
     }
 
     [Fact]
@@ -157,11 +157,11 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         var script = "<script>alert('mapa')</script>"u8.ToArray();
         var archive = ArchiveTestHelpers.MinimalArchive(script);
 
-        await AssertRejectedAsync(user, archive, "no es del tipo que dice ser");
+        await AssertRejectedAsync(user, archive, "not of the type it claims to be");
 
         // A PNG signature with a broken header is not an image either.
         var broken = ContentTestHelpers.Png(640, 480)[..20];
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(broken), "imagen");
+        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(broken), "image");
     }
 
     [Fact]
@@ -171,7 +171,7 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         var extra = Enumerable.Range(0, CampaignArchiveFormat.MaxEntries).Select(i => ($"system/s{i}.json", "{}"u8.ToArray()));
         var archive = ArchiveTestHelpers.MinimalArchive(MapImage, files: extra);
 
-        await AssertRejectedAsync(user, archive, "demasiadas entradas");
+        await AssertRejectedAsync(user, archive, "too many entries");
     }
 
     [Fact]
@@ -195,8 +195,8 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         await AssertRejectedAsync(user, "esto no es un zip"u8.ToArray(), "ZIP");
         await AssertRejectedAsync(user, ArchiveTestHelpers.Zip([("manifest.json", "{}"u8.ToArray())]), "campaign.json");
         await AssertRejectedAsync(
-            user, ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["format"] = "otra-cosa"), "no es un archivo de campaña");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["version"] = 99), "Versión");
+            user, ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["format"] = "otra-cosa"), "not an OpenTRPG campaign archive");
+        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["version"] = 99), "version");
     }
 
     [Fact]
@@ -208,7 +208,7 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         var response = await user.Client.ImportArchiveAsync(archive, dryRun: true);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Contains("Este servidor no tiene el sistema «otro-sistema»", await response.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.Contains("This server does not have the system «otro-sistema»", await response.Content.ReadAsStringAsync(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -241,7 +241,7 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["maps"]![0]!["name"] = new string('m', 5000)), "name");
         await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["maps"]![0]!["name"] = null), "name");
         await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["maps"]![0]!["name"] = "con\u0000nulo"), "name");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["files"]![0]!["kind"] = "AppRelease"), "tipo no válido");
+        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["files"]![0]!["kind"] = "AppRelease"), "invalid kind");
         await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["campaign"]!["name"] = ""), "nombre");
     }
 

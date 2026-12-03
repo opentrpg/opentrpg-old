@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
@@ -6,33 +7,26 @@ using FluentValidation;
 
 namespace OpenTrpg.Core.Application.Campaigns;
 
-/// <param name="Role">"DM" or "Player".</param>
 public sealed record AddMemberRequest(Guid UserId, string Role);
 
 public sealed class AddMemberRequestValidator : AbstractValidator<AddMemberRequest>
 {
     public AddMemberRequestValidator()
     {
-        RuleFor(x => x.UserId).NotEmpty().WithMessage("Indica el usuario.");
-        RuleFor(x => x.Role).Must(CampaignRoles.IsAssignable).WithMessage(CampaignRoles.AssignableMessage);
+        RuleFor(x => x.UserId).NotEmpty().WithMessage(_ => Strings.InvitationUserRequired);
+        RuleFor(x => x.Role).Must(CampaignRoles.IsAssignable).WithMessage(_ => CampaignRoles.AssignableMessage);
     }
 }
 
-/// <summary>Pending invitation as the DMs of the campaign see it.</summary>
 public sealed record CampaignInvitationDto(Guid Id, Guid UserId, string DisplayName, string Email, string Role, string InvitedByDisplayName, DateTimeOffset CreatedAt);
 
-/// <summary>Pending invitation as the invited user sees it.</summary>
 public sealed record MyInvitationDto(Guid Id, Guid CampaignId, string CampaignName, string Role, string InvitedByDisplayName, DateTimeOffset CreatedAt);
 
 internal static class InvitationErrors
 {
-    public static AppException NotFound() => AppException.NotFound("Invitación no encontrada.");
+    public static AppException NotFound() => AppException.NotFound(Strings.InvitationNotFound);
 }
 
-/// <summary>
-/// Invites an active user to the campaign. At least DM invites players; only the owner invites DMs.
-/// The user becomes a member when they accept (<see cref="AcceptInvitationHandler"/>).
-/// </summary>
 public sealed class InviteMemberHandler(
     ICampaignAccess access,
     ICampaignRepository campaigns,
@@ -48,14 +42,14 @@ public sealed class InviteMemberHandler(
         var user = await users.GetByIdAsync(request.UserId, cancellationToken);
         if (user is null || !user.IsActive)
         {
-            throw AppException.NotFound("El usuario no existe o está desactivado.");
+            throw AppException.NotFound(Strings.InvitationUserUnavailable);
         }
 
         var campaign = await campaigns.GetWithMembersAsync(campaignId, cancellationToken) ?? throw CampaignErrors.CampaignNotFound();
         var invitation = campaign.Invite(currentUserId, user.Id, CampaignRoles.ParseAssignable(request.Role), clock.UtcNow);
         if (await campaigns.FindInvitationAsync(campaignId, user.Id, cancellationToken) is not null)
         {
-            throw AppException.Conflict("El usuario ya tiene una invitación pendiente a esta campaña.");
+            throw AppException.Conflict(Strings.InvitationAlreadyPending);
         }
 
         campaigns.AddInvitation(invitation);
@@ -69,7 +63,6 @@ public sealed class InviteMemberHandler(
     }
 }
 
-/// <summary>Pending invitations of a campaign. At least DM.</summary>
 public sealed class ListCampaignInvitationsHandler(ICampaignAccess access, ICampaignRepository campaigns)
 {
     public async Task<IReadOnlyList<CampaignInvitationDto>> HandleAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)
@@ -79,14 +72,12 @@ public sealed class ListCampaignInvitationsHandler(ICampaignAccess access, ICamp
     }
 }
 
-/// <summary>Pending invitations of the current user, newest first.</summary>
 public sealed class ListMyInvitationsHandler(ICampaignRepository campaigns)
 {
     public Task<IReadOnlyList<MyInvitationDto>> HandleAsync(Guid currentUserId, CancellationToken cancellationToken = default) =>
         campaigns.ListInvitationsForUserAsync(currentUserId, cancellationToken);
 }
 
-/// <summary>The invited user accepts: they join the campaign with the invited role.</summary>
 public sealed class AcceptInvitationHandler(
     ICampaignRepository campaigns,
     IUserRepository users,
@@ -113,7 +104,6 @@ public sealed class AcceptInvitationHandler(
     }
 }
 
-/// <summary>The invited user declines the invitation.</summary>
 public sealed class DeclineInvitationHandler(
     ICampaignRepository campaigns,
     IUnitOfWork unitOfWork,
@@ -134,7 +124,6 @@ public sealed class DeclineInvitationHandler(
     }
 }
 
-/// <summary>A DM cancels a pending invitation of their campaign.</summary>
 public sealed class CancelInvitationHandler(
     ICampaignAccess access,
     ICampaignRepository campaigns,

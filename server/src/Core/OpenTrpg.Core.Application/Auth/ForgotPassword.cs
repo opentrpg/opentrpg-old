@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Domain.Users;
@@ -13,12 +14,11 @@ public sealed class ForgotPasswordRequestValidator : AbstractValidator<ForgotPas
     public ForgotPasswordRequestValidator()
     {
         RuleFor(x => x.Email)
-            .NotEmpty().WithMessage("Introduce tu correo electrónico.")
-            .EmailAddress().WithMessage("El correo electrónico no es válido.");
+            .NotEmpty().WithMessage(_ => Strings.AuthEmailRequired)
+            .EmailAddress().WithMessage(_ => Strings.AuthEmailInvalid);
     }
 }
 
-/// <summary>Sends a reset link if the account exists and is active. Never reveals whether it exists.</summary>
 public sealed class ForgotPasswordHandler(
     IUserRepository users,
     PasswordTokenIssuer passwordTokens,
@@ -43,7 +43,6 @@ public sealed class ForgotPasswordHandler(
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            // The response must not reveal anything, so a delivery failure is only logged.
             logger.LogError(ex, "Could not send the password reset email to user {UserId}", user.Id);
         }
     }

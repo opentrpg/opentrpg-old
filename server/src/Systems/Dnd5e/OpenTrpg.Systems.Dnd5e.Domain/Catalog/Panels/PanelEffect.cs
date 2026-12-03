@@ -97,8 +97,9 @@ public static class PanelEffectKinds
     public const string State = "state";
     public const string Concentrate = "concentrate";
     public const string SpendSlotForDice = "spendSlotForDice";
+    public const string Counter = "counter";
 
-    public static IReadOnlyList<string> All { get; } = [Spend, Heal, Convert, RecoverSlots, Roll, State, Concentrate, SpendSlotForDice];
+    public static IReadOnlyList<string> All { get; } = [Spend, Heal, Convert, RecoverSlots, Roll, State, Concentrate, SpendSlotForDice, Counter];
 
     public static IReadOnlyList<string> CompareOps { get; } = ["<=", "<", ">=", ">", "=="];
 

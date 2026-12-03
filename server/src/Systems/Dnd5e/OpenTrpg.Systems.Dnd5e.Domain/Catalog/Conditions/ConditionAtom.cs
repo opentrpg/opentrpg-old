@@ -53,7 +53,7 @@ public sealed record ConditionAtom(string Key, ConditionScope Scope)
 public static partial class ConditionAtoms
 {
     private static readonly Lock Gate = new();
-    private static readonly List<ConditionAtom> Registered = [.. AttackAtoms(), .. SheetAtoms(), .. EntityAtoms(), .. TargetRollAtoms()];
+    private static readonly List<ConditionAtom> Registered = [.. AttackAtoms(), .. SheetAtoms(), .. EntityAtoms(), .. TargetRollAtoms(), .. CounterAtoms()];
 
     public static IReadOnlyList<ConditionAtom> All
     {

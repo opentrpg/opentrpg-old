@@ -1879,6 +1879,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<string>("CompanionJson")
                         .HasColumnType("text");
 
+                    b.Property<string>("CountersJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("text");
@@ -2067,6 +2070,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("CostJson")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CountersJson")
                         .HasColumnType("text");
 
                     b.Property<bool>("CreationOnly")
@@ -2731,6 +2737,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("CountersJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("text");
@@ -3250,6 +3259,12 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<string>("ContentSnapshotsJson")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<string>("CountersJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("[]");
 
                     b.Property<int>("DeathSaveFailures")
                         .HasColumnType("integer");

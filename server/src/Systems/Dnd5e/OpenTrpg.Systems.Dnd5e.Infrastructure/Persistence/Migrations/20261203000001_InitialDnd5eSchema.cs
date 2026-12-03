@@ -245,7 +245,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ChoicesJson = table.Column<string>(type: "text", nullable: true),
                     LevelChoicesJson = table.Column<string>(type: "text", nullable: true),
                     Parent = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
-                    TriggersJson = table.Column<string>(type: "text", nullable: true)
+                    TriggersJson = table.Column<string>(type: "text", nullable: true),
+                    CountersJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -384,7 +385,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ResourceJson = table.Column<string>(type: "text", nullable: true),
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
                     ProvenanceJson = table.Column<string>(type: "text", nullable: true),
-                    TriggersJson = table.Column<string>(type: "text", nullable: true)
+                    TriggersJson = table.Column<string>(type: "text", nullable: true),
+                    CountersJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -455,6 +457,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ExhaustionLevel = table.Column<int>(type: "integer", nullable: false),
                     ConditionsJson = table.Column<string>(type: "text", nullable: false),
                     StatesJson = table.Column<string>(type: "text", nullable: false),
+                    CountersJson = table.Column<string>(type: "text", nullable: false, defaultValue: "[]"),
                     ConcentratingOnSpellIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     Inspiration = table.Column<bool>(type: "boolean", nullable: false),
                     InspirationPoints = table.Column<int>(type: "integer", nullable: false),
@@ -958,7 +961,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     EntityJson = table.Column<string>(type: "text", nullable: true),
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
                     ProvenanceJson = table.Column<string>(type: "text", nullable: true),
-                    TriggersJson = table.Column<string>(type: "text", nullable: true)
+                    TriggersJson = table.Column<string>(type: "text", nullable: true),
+                    CountersJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {

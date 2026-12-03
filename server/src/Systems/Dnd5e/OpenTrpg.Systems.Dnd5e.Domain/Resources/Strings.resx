@@ -1398,4 +1398,25 @@
   <data name="SheetTriggerExtraDamage" xml:space="preserve">
     <value>Extra damage: {0}</value>
   </data>
+  <data name="ConditionAtomCounter" xml:space="preserve">
+    <value>Counter value</value>
+  </data>
+  <data name="ConditionTextCounterAtLeast" xml:space="preserve">
+    <value>while {0} is at least {1}</value>
+  </data>
+  <data name="ConditionTextCounterAtMost" xml:space="preserve">
+    <value>while {0} is at most {1}</value>
+  </data>
+  <data name="ConditionTextCounterBetween" xml:space="preserve">
+    <value>while {0} is between {1} and {2}</value>
+  </data>
+  <data name="SheetCounterRowLabel" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="SheetCounterRowFrom" xml:space="preserve">
+    <value>{0} ({1}+)</value>
+  </data>
+  <data name="SheetCounterValueRange" xml:space="preserve">
+    <value>{0} must be between 0 and {1}.</value>
+  </data>
 </root>

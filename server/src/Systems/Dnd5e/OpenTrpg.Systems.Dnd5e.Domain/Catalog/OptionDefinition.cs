@@ -77,6 +77,10 @@ public sealed class OptionDefinition
 
     public IReadOnlyList<TriggerRule> Triggers => TriggerRule.ParseList(TriggersJson);
 
+    public string? CountersJson { get; init; }
+
+    public CounterSet Counters => CounterSet.Parse(CountersJson);
+
     public AbilityIncrease? AbilityIncrease => LevelChoiceJson.ParseAbilityIncrease(AbilityIncreaseJson);
 
     public OptionGrants Grants => LevelChoiceJson.ParseGrants(GrantsJson);

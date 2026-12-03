@@ -104,7 +104,8 @@ public sealed record CombatantHitPointsChange(
     int? GrantTemporaryHitPoints = null,
     int? SetHitPointsCurrent = null,
     int? SetTemporaryHitPoints = null,
-    Guid? EntityId = null);
+    Guid? EntityId = null,
+    Guid? SourceCharacterId = null);
 
 public sealed class CombatantHitPointsChangesValidator : AbstractValidator<List<CombatantHitPointsChange>>
 {

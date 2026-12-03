@@ -2070,6 +2070,30 @@
             "natural"
           ],
           "additionalProperties": false
+        },
+        "counter": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$",
+              "maxLength": 100
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -2118,6 +2142,168 @@
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Counter": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterSource"
+          }
+        },
+        "reset": {
+          "$ref": "#/$defs/CounterReset"
+        },
+        "thresholds": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterThreshold"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CounterReset": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "idleRounds": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "on": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CounterSource": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "CounterSourceRef": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "counter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "CounterThreshold": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "at": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "until": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modifiers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/ChoiceModifier"
+          }
+        },
+        "naturalWeapons": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/NaturalWeapon"
+          }
         }
       },
       "additionalProperties": false
@@ -3716,6 +3902,24 @@
             "$ref": "#/$defs/Trigger"
           }
         },
+        "counters": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Counter"
+          }
+        },
+        "counterSources": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterSourceRef"
+          }
+        },
         "grants": {
           "$ref": "#/$defs/Grants"
         },
@@ -3853,6 +4057,24 @@
           ],
           "items": {
             "$ref": "#/$defs/Trigger"
+          }
+        },
+        "counters": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Counter"
+          }
+        },
+        "counterSources": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterSourceRef"
           }
         },
         "itemEnhancement": {
@@ -5239,6 +5461,24 @@
             "$ref": "#/$defs/Trigger"
           }
         },
+        "counters": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Counter"
+          }
+        },
+        "counterSources": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterSourceRef"
+          }
+        },
         "abilityIncrease": {
           "$ref": "#/$defs/AbilityIncrease"
         },
@@ -5754,6 +5994,12 @@
           "items": {
             "$ref": "#/$defs/PanelStateModifier"
           }
+        },
+        "add": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -6977,6 +7223,24 @@
             "$ref": "#/$defs/Trigger"
           }
         },
+        "counters": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Counter"
+          }
+        },
+        "counterSources": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CounterSourceRef"
+          }
+        },
         "provenance": {
           "$ref": "#/$defs/Provenance"
         }
@@ -7812,6 +8076,18 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/Trigger"
+              }
+            },
+            "counters": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Counter"
+              }
+            },
+            "counterSources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CounterSourceRef"
               }
             },
             "provenance": {

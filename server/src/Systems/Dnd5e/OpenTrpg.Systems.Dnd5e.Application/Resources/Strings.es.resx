@@ -1713,4 +1713,19 @@
   <data name="CharPreviewAttacksPerAction" xml:space="preserve">
     <value>Ataques por acción de Atacar</value>
   </data>
+  <data name="CharCounterNotFound" xml:space="preserve">
+    <value>El personaje no tiene el contador {0}.</value>
+  </data>
+  <data name="CharCounterNoListener" xml:space="preserve">
+    <value>Ningún contador del personaje cuenta {0}.</value>
+  </data>
+  <data name="CharCounterEventUnknown" xml:space="preserve">
+    <value>El evento debe ser uno de: {0}.</value>
+  </data>
+  <data name="CharCounterAmountRange" xml:space="preserve">
+    <value>La cantidad debe estar entre 1 y {0}.</value>
+  </data>
+  <data name="EncounterSourceCharacterInvalid" xml:space="preserve">
+    <value>El personaje de origen no es un personaje activo de la campaña.</value>
+  </data>
 </root>

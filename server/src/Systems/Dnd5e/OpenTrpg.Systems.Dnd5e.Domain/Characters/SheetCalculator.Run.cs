@@ -63,7 +63,7 @@ public static partial class SheetCalculator
             _overrides = _character.Overrides.ToDictionary(o => o.Field, StringComparer.Ordinal);
             _classes = ResolveClasses(_character, input.Classes);
             _gear = input.Gear ?? EquippedGear.None;
-            _choices = input.Choices ?? ChoiceEffects.None;
+            _choices = (input.Choices ?? ChoiceEffects.None).WithCounterRows(_character);
             _modifiers = _gear.Modifiers
                 .Where(m => !(m.FromWeapon && m.Modifier.Kind is ItemModifierKind.AttackBonus or ItemModifierKind.DamageBonus))
                 .ToList();
@@ -87,6 +87,7 @@ public static partial class SheetCalculator
             CalculateTraits();
             CalculateSenses();
             CalculateTriggers();
+            CalculateCounters();
             return CreateSheet();
         }
 
@@ -131,6 +132,7 @@ public static partial class SheetCalculator
             Modifier = Mod,
             Score = a => _abilities.TryGetValue(a, out var value) ? value.Score : 10,
             Resource = SheetVariables.RemainingOf(_character),
+            Counter = _character.CounterValue,
         }.ForClass(classIndex);
         BreakdownBuilder FromAbility(string ability) =>
             new BreakdownBuilder().Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), Mod(ability));

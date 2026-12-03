@@ -51,6 +51,8 @@ public sealed record ConditionSheetFacts
 
     public IReadOnlyDictionary<string, int> Resources { get; init; } = new Dictionary<string, int>();
 
+    public IReadOnlyDictionary<string, int> Counters { get; init; } = new Dictionary<string, int>();
+
     public EntityOccupancyFacts? Occupancy { get; init; }
 
     public static ConditionSheetFacts Of(Dnd5eCharacter character, EquippedGear gear)
@@ -68,6 +70,7 @@ public sealed record ConditionSheetFacts
                 .Where(r => r.Key is not null)
                 .GroupBy(r => r.Key!, StringComparer.Ordinal)
                 .ToDictionary(g => g.Key, g => g.Max(r => r.Remaining), StringComparer.Ordinal),
+            Counters = character.Counters.ToDictionary(c => c.Key, c => c.Value, StringComparer.Ordinal),
         };
     }
 

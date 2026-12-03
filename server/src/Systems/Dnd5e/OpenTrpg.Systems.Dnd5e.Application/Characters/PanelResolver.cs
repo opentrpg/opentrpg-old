@@ -35,7 +35,7 @@ public static class PanelResolver
     public static PanelVariables Context(CharacterSheet sheet, string classIndex, int classLevel, Dnd5eCharacter? character = null)
     {
         ArgumentNullException.ThrowIfNull(sheet);
-        return new PanelVariables(sheet, classIndex, classLevel, character is null ? null : SheetVariables.RemainingOf(character));
+        return new PanelVariables(sheet, classIndex, classLevel, character is null ? null : SheetVariables.RemainingOf(character), character is null ? null : character.CounterValue);
     }
 
     public static string Localized(string? text, IReadOnlyDictionary<string, string>? localized) =>

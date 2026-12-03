@@ -154,6 +154,8 @@ public sealed record CharacterSheet
 
     public IReadOnlyList<SheetTrigger> Triggers { get; init; } = [];
 
+    public IReadOnlyList<SheetCounter> Counters { get; init; } = [];
+
     public string? HitDiceRecoverySource { get; init; }
 
     public IReadOnlyDictionary<string, int> AbilityModifiers => Abilities.ToDictionary(a => a.Key, a => a.Value.Modifier);

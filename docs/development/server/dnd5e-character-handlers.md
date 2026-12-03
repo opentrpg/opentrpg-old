@@ -14,6 +14,11 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
 - Retraining (changing an ability score improvement or feat taken at an earlier level): DMs and the
   owner of a draft change it at once; the owner of an active character asks the DM through a
   `RetrainChoice` change request.
+- Counters: `CounterEvents.RaiseAsync` adds to every counter of the character that listens to the event,
+  using the encounter round when the character is a combatant. `EntityDamage` raises `DamageTaken` on every
+  damage path (own damage, forms and vehicle shares); the encounter's hit points raise `DamageDealt` for
+  `sourceCharacterId`; `CounterHandler` serves the manual value and the player events; the panel `counter`
+  effect adds its rolled formula. The encounter's turn resets idle counters when a round starts.
 - Companions: several are allowed, of any catalog creature type, chosen through a subclass feature
   with a companion rule. Only a DM removes one through the single-companion route. `CompanionPlanner`
   builds a `CompanionOwner` (character, sheet, grant) once and reuses it for every stat. Improvements

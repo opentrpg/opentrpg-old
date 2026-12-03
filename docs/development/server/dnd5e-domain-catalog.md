@@ -57,6 +57,15 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   resistances merge into `Resistances` (the first source of a damage type wins), senses and attacks per action
   take the highest value. Natural weapons may carry a sheet `Condition`; `CombatCalculator` only builds the lines
   whose condition holds.
+- Counters: `CounterSet` (`counters` + `counterSources`) is stored as `CountersJson` on options, features and traits;
+  threshold rows keep their modifiers and natural weapons in the stored modifier and grants formats.
+  `ChoiceEffects.Counters`/`CounterSources` collect them like triggers; `SheetCalculator.Run` first appends the
+  rows that apply at the stored value (`ChoiceEffects.WithCounterRows`), so every later step (modifiers, grants,
+  combat lines) treats them as feature effects. `CalculateCounters` resolves `max` with the owner's variables.
+  The character stores `CountersJson` rows `{ key, value, lastEventRound, lastEventAt, resetOn, idleRounds }`:
+  the reset rule is copied from the sheet at every write so rests (`RechargeAll`) and new rounds
+  (`ResetIdleCounters`) can reset without the catalog. A missing row reads as 0; a stored round above the
+  current one (another encounter) counts as round 1, and ending an encounter forgets the rounds.
 
 ## Level choices and options
 

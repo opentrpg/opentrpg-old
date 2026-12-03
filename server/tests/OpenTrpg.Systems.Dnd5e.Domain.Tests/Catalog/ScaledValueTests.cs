@@ -28,7 +28,8 @@ public class ScaledValueTests
     [InlineData("ability:str", false)]
     [InlineData("classLevel:", false)]
     [InlineData("rank", false)]
-    [InlineData("counter:golpes", false)]
+    [InlineData("counter:golpes", true)]
+    [InlineData("counter:", false)]
     public void Only_known_variables_scale_a_table(string scale, bool valid) => Assert.Equal(valid, ScaleVariables.IsValid(scale));
 
     [Theory]

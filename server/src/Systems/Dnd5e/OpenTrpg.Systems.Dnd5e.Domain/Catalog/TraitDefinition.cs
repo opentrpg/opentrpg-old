@@ -22,6 +22,10 @@ public sealed class TraitDefinition
 
     public IReadOnlyList<TriggerRule> Triggers => TriggerRule.ParseList(TriggersJson);
 
+    public string? CountersJson { get; init; }
+
+    public CounterSet Counters => CounterSet.Parse(CountersJson);
+
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 
     public string? ProvenanceJson { get; init; }

@@ -122,6 +122,10 @@ internal sealed class PackSharedTraitJson
 
     public List<PackTriggerJson?>? Triggers { get; set; }
 
+    public List<PackCounterJson?>? Counters { get; set; }
+
+    public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

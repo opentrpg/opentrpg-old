@@ -1056,4 +1056,22 @@
   <data name="PackTriggerDiceOnlyExtraDamage" xml:space="preserve">
     <value>Solo ExtraDamage lleva dados.</value>
   </data>
+  <data name="PackCounterKeyTaken" xml:space="preserve">
+    <value>La clave de contador {0} ya está en uso.</value>
+  </data>
+  <data name="PackCounterUnknown" xml:space="preserve">
+    <value>Contador desconocido {0}. Contadores conocidos: {1}.</value>
+  </data>
+  <data name="PackCounterSourcesRange" xml:space="preserve">
+    <value>Entre 1 y {0} fuentes, sin repetir.</value>
+  </data>
+  <data name="PackCounterThresholdsRange" xml:space="preserve">
+    <value>Entre 1 y {0} filas de umbral.</value>
+  </data>
+  <data name="PackCounterThresholdOrder" xml:space="preserve">
+    <value>Los valores de at deben ser estrictamente crecientes.</value>
+  </data>
+  <data name="PackCounterUntilAfterAt" xml:space="preserve">
+    <value>until debe ser mayor que at.</value>
+  </data>
 </root>

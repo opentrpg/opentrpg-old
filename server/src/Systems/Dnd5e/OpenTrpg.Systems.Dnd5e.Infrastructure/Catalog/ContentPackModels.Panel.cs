@@ -111,6 +111,8 @@ internal sealed class PackPanelEffectJson
     public string? BonusVs { get; set; }
 
     public List<PackPanelStateModifierJson?>? Modifiers { get; set; }
+
+    public string? Add { get; set; }
 }
 
 internal sealed class PackPanelStateModifierJson

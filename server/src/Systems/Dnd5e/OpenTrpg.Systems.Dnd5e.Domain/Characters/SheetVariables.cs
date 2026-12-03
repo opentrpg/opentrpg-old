@@ -19,6 +19,8 @@ public sealed record SheetVariables : IFormulaVariables
 
     public Func<string, int> Resource { get; init; } = _ => 0;
 
+    public Func<string, int> Counter { get; init; } = _ => 0;
+
     public int WalkingSpeed { get; init; }
 
     public SheetVariables ForClass(string? classIndex) =>
@@ -34,6 +36,7 @@ public sealed record SheetVariables : IFormulaVariables
         _ when name.StartsWith("mod:", StringComparison.Ordinal) => Modifier(name[4..]),
         _ when name.StartsWith("score:", StringComparison.Ordinal) => Score(name[6..]),
         _ when name.StartsWith(ScaleVariables.ResourcePrefix, StringComparison.Ordinal) => Resource(name[ScaleVariables.ResourcePrefix.Length..]),
+        _ when name.StartsWith(ScaleVariables.CounterPrefix, StringComparison.Ordinal) => Counter(name[ScaleVariables.CounterPrefix.Length..]),
         _ => throw new ArgumentOutOfRangeException(nameof(name), name, "The sheet does not provide this name."),
     };
 
@@ -50,6 +53,7 @@ public sealed record SheetVariables : IFormulaVariables
             Modifier = sheet.Modifier,
             Score = a => sheet.Abilities.TryGetValue(a, out var value) ? value.Score : 10,
             Resource = RemainingOf(character),
+            Counter = character.CounterValue,
         };
     }
 
@@ -81,6 +85,7 @@ public sealed record SheetVariables : IFormulaVariables
             Modifier = a => Rules.AbilityRules.Modifier(scores[a]),
             Score = a => scores[a],
             Resource = RemainingOf(character),
+            Counter = character.CounterValue,
         };
     }
 

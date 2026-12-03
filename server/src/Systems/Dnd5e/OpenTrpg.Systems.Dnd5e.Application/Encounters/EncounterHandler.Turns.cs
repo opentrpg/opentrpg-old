@@ -51,7 +51,8 @@ public sealed partial class EncounterHandler
                 scope.UnionWith(RechargeScopes.TurnStart);
             }
 
-            if (scope.Count > 0 && character.Recharge(scope, now) > 0)
+            var reset = newRound && character.ResetIdleCounters(encounter.Round, now);
+            if ((scope.Count > 0 && character.Recharge(scope, now) > 0) || reset)
             {
                 recharged.Add(character);
             }

@@ -7,6 +7,7 @@ using OpenTrpg.Core.Domain.Common;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Encounters;
 
@@ -35,6 +36,14 @@ public sealed partial class EncounterHandler
 
         foreach (var (change, combatant) in targets)
         {
+            if (change.SourceCharacterId is { } sourceId && change.HitPointsDelta is < 0 and var dealt)
+            {
+                var source = characterById.GetValueOrDefault(sourceId)
+                    ?? throw AppException.Validation("sourceCharacterId", Strings.EncounterSourceCharacterInvalid);
+                await counters.RaiseAsync(source, CounterEventKind.DamageDealt, -dealt, now, cancellationToken, encounter.Round);
+                touched.Add(source);
+            }
+
             if (combatant.Kind == CombatantKind.Creature)
             {
                 combatant.SetVitals(change.SetHitPointsCurrent, change.SetTemporaryHitPoints, null);

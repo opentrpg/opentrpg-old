@@ -1056,4 +1056,22 @@
   <data name="PackTriggerDiceOnlyExtraDamage" xml:space="preserve">
     <value>Only ExtraDamage takes dice.</value>
   </data>
+  <data name="PackCounterKeyTaken" xml:space="preserve">
+    <value>The counter key {0} is already used.</value>
+  </data>
+  <data name="PackCounterUnknown" xml:space="preserve">
+    <value>Unknown counter {0}. Known counters: {1}.</value>
+  </data>
+  <data name="PackCounterSourcesRange" xml:space="preserve">
+    <value>Between 1 and {0} sources, without repeats.</value>
+  </data>
+  <data name="PackCounterThresholdsRange" xml:space="preserve">
+    <value>Between 1 and {0} threshold rows.</value>
+  </data>
+  <data name="PackCounterThresholdOrder" xml:space="preserve">
+    <value>The at values must be strictly ascending.</value>
+  </data>
+  <data name="PackCounterUntilAfterAt" xml:space="preserve">
+    <value>until must be greater than at.</value>
+  </data>
 </root>

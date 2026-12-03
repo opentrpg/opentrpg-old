@@ -71,6 +71,8 @@ public sealed record CombatSummaryDto(
 {
     public IReadOnlyList<PanelDto> Panels { get; init; } = [];
 
+    public IReadOnlyList<CounterDto> Counters { get; init; } = [];
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Entities.EntityCombatDto? Entity { get; init; }
 }

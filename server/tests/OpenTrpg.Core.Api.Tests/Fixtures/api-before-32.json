@@ -389,6 +389,11 @@
             "key": "targetRoll",
             "label": "Tirada del objetivo",
             "context": "TargetRoll"
+          },
+          {
+            "key": "counter",
+            "label": "Valor de un contador",
+            "context": "Sheet"
           }
         ]
       }
@@ -4522,8 +4527,10 @@
         "resources": [],
         "quickConsumables": [],
         "onceSinceLongRest": [],
-        "panels": []
+        "panels": [],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -5820,8 +5827,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -8626,8 +8635,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -10377,8 +10388,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -12173,8 +12186,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -13792,8 +13807,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -15411,8 +15428,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -17031,8 +17050,10 @@
                 }
               ]
             }
-          ]
+          ],
+          "counters": []
         },
+        "counters": [],
         "pendingRest": null,
         "pendingLevelUpTo": null,
         "spellPreparationPending": false,
@@ -18659,8 +18680,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -20278,8 +20301,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -21897,8 +21922,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -23516,8 +23543,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -25136,8 +25165,10 @@
                 }
               ]
             }
-          ]
+          ],
+          "counters": []
         },
+        "counters": [],
         "pendingRest": null,
         "pendingLevelUpTo": null,
         "spellPreparationPending": false,
@@ -25459,7 +25490,9 @@
           "target": null,
           "value": 1,
           "success": null,
-          "targetCharacterId": null
+          "targetCharacterId": null,
+          "key": null,
+          "total": null
         }
       ]
     }
@@ -26876,8 +26909,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -28547,8 +28582,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -30196,8 +30233,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -31815,8 +31854,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -33558,8 +33599,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -35177,8 +35220,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -36796,8 +36841,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -40683,8 +40730,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -42504,8 +42553,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -45315,8 +45366,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -47506,8 +47559,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -51324,8 +51379,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -54120,8 +54177,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -56204,8 +56263,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -58288,8 +58349,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -60400,8 +60463,10 @@
               }
             ]
           }
-        ]
+        ],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": true,
@@ -61648,8 +61713,10 @@
         "resources": [],
         "quickConsumables": [],
         "onceSinceLongRest": [],
-        "panels": []
+        "panels": [],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -62472,8 +62539,10 @@
         "resources": [],
         "quickConsumables": [],
         "onceSinceLongRest": [],
-        "panels": []
+        "panels": [],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,
@@ -63296,8 +63365,10 @@
         "resources": [],
         "quickConsumables": [],
         "onceSinceLongRest": [],
-        "panels": []
+        "panels": [],
+        "counters": []
       },
+      "counters": [],
       "pendingRest": null,
       "pendingLevelUpTo": null,
       "spellPreparationPending": false,

@@ -110,6 +110,7 @@ CatalogEquipmentCategories.Name character varying(200) NO
 CatalogEquipmentCategories.Source character varying(60) NO
 CatalogFeatures.ClassIndex character varying(100) NO
 CatalogFeatures.CompanionJson text YES
+CatalogFeatures.CountersJson text YES
 CatalogFeatures.Description text NO
 CatalogFeatures.EntityJson text YES
 CatalogFeatures.Index character varying(100) NO
@@ -178,6 +179,7 @@ CatalogOptions.AbilityIncreaseJson text YES
 CatalogOptions.Category character varying(40) YES
 CatalogOptions.ChoicesJson text YES
 CatalogOptions.CostJson text YES
+CatalogOptions.CountersJson text YES
 CatalogOptions.CreationOnly boolean NO
 CatalogOptions.Description text NO
 CatalogOptions.EntityJson text YES
@@ -294,6 +296,7 @@ CatalogSubraces.Resistances text NO
 CatalogSubraces.Source character varying(60) NO
 CatalogSubraces.Speed integer YES
 CatalogSubraces.TraitIndexes text NO
+CatalogTraits.CountersJson text YES
 CatalogTraits.Description text NO
 CatalogTraits.Index character varying(100) NO
 CatalogTraits.Name character varying(200) NO
@@ -479,6 +482,7 @@ Dnd5eCharacters.CharacterId uuid NO
 Dnd5eCharacters.ConcentratingOnSpellIndex character varying(100) YES
 Dnd5eCharacters.ConditionsJson text NO
 Dnd5eCharacters.ContentSnapshotsJson text NO
+Dnd5eCharacters.CountersJson text NO default '[]'::text
 Dnd5eCharacters.DeathSaveFailures integer NO
 Dnd5eCharacters.DeathSaveSuccesses integer NO
 Dnd5eCharacters.ExhaustionLevel integer NO

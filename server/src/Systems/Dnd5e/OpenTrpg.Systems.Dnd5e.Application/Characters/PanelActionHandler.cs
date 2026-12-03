@@ -7,7 +7,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogRepository catalog, ICharacterRepository characters, IDateTimeProvider clock)
+public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogRepository catalog, ICharacterRepository characters, CounterEvents counters, IDateTimeProvider clock)
 {
     public async Task<PanelActionResultDto> HandleAsync(Guid currentUserId, Guid characterId, PanelActionRequest request, CancellationToken cancellationToken = default)
     {
@@ -27,7 +27,10 @@ public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogReposit
         }
 
         var sheet = await tracker.SheetAsync(character, cancellationToken);
-        var runner = new PanelEffectRunner(character, sheet, PanelResolver.Context(sheet, entry.ClassIndex, entry.Level, character), entry.ClassIndex, parameters, clock.UtcNow);
+        var runner = new PanelEffectRunner(character, sheet, PanelResolver.Context(sheet, entry.ClassIndex, entry.Level, character), entry.ClassIndex, parameters, clock.UtcNow)
+        {
+            Round = row.Effects?.Any(e => e.Kind == PanelEffectKinds.Counter) == true ? await counters.RoundAsync(character, cancellationToken) : null,
+        };
 
         var results = row.Kind switch
         {

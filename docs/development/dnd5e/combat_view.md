@@ -100,9 +100,16 @@
   character sends it to the DM. The card asks the new dice roll when `hitDice.pending` and offers
   the improvements dialog while `improvements.used` is below `earned`.
 
+- Counters (`counter_row.dart`) sit above the resources: value over the maximum, a bar with a mark
+  per threshold, the active row labels and the reset rule; +/− and the set dialog send
+  `PUT …/counters/{key}`. After a damage roll the attack row offers "Add to <counter>" when some
+  counter counts damage dealt, and the HP block shows a "Prevented" field only when one counts
+  damage prevented (`counter_events.dart`, both `POST …/counters/events`). Damage taken is counted
+  by the server. The panel `counter` effect is the panel renderer's.
+
 ## Texts
 - Everything the user reads is in `dnd5e_en.arb` / `dnd5e_es.arb`, keys grouped per screen
   (`combatView*`, `vitals*`, `resources*`, `spells*`, `attacks*`, `rest*`, `companion*`,
-  `concentration*`, `conditionPicker*`, `wildMagicSurge*`, `recovery*`).
+  `concentration*`, `conditionPicker*`, `wildMagicSurge*`, `recovery*`, `counter*`).
 - `resourceNameEs` of `SlotRecovery` is content data (the server names the resource in Spanish) and
   stays in the code; `recovery_reminder.dart` is listed as pending for that reason.

@@ -114,6 +114,7 @@ internal sealed partial class ContentPackValidator
             var description = Paragraphs($"{traitPath}.description", trait.Description);
             var resource = Resource($"{traitPath}.resource", trait.Resource);
             var traitTriggers = Triggers($"{traitPath}.triggers", trait.Triggers);
+            var traitCounters = Counters(traitPath, trait.Counters, trait.CounterSources);
             if (index is null)
             {
                 return;
@@ -129,6 +130,7 @@ internal sealed partial class ContentPackValidator
                 SubraceIndexes = subraceIndex is null ? [] : [subraceIndex],
                 ResourceJson = resource,
                 TriggersJson = traitTriggers,
+                CountersJson = traitCounters,
                 ProvenanceJson = Provenance(traitPath, trait.Provenance),
                 Source = _id,
             });

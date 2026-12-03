@@ -34,6 +34,10 @@ public sealed class FeatureDefinition
 
     public IReadOnlyList<TriggerRule> Triggers => TriggerRule.ParseList(TriggersJson);
 
+    public string? CountersJson { get; init; }
+
+    public CounterSet Counters => CounterSet.Parse(CountersJson);
+
     public string? ItemEnhancementJson { get; init; }
 
     public ItemEnhancementRule? ItemEnhancement => ItemEnhancementRule.Parse(ItemEnhancementJson);

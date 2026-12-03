@@ -122,6 +122,10 @@ public sealed record PanelEffectResultDto(string Kind)
     public bool? Success { get; init; }
 
     public Guid? TargetCharacterId { get; init; }
+
+    public string? Key { get; init; }
+
+    public int? Total { get; init; }
 }
 
 public sealed record PanelActionResultDto(CharacterDetailDto Character, IReadOnlyList<PanelEffectResultDto> Results);

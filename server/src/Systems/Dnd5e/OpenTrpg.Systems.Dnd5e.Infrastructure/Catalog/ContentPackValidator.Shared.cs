@@ -73,6 +73,7 @@ internal sealed partial class ContentPackValidator
             });
             var resource = Resource($"{path}.resource", trait.Resource);
             var triggers = Triggers($"{path}.triggers", trait.Triggers);
+            var counters = Counters(path, trait.Counters, trait.CounterSources);
             if (index is null)
             {
                 return;
@@ -88,6 +89,7 @@ internal sealed partial class ContentPackValidator
                 SubraceIndexes = subraces,
                 ResourceJson = resource,
                 TriggersJson = triggers,
+                CountersJson = counters,
                 ProvenanceJson = Provenance(path, trait.Provenance),
                 Source = _id,
             });

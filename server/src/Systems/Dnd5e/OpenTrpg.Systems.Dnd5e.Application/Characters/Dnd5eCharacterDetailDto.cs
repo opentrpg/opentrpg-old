@@ -107,6 +107,8 @@ public sealed record Dnd5eCharacterDetailDto
 
     public required CombatSummaryDto Combat { get; init; }
 
+    public IReadOnlyList<CounterDto> Counters => Combat.Counters;
+
     public PendingRestDto? PendingRest { get; init; }
 
     public int? PendingLevelUpTo { get; init; }

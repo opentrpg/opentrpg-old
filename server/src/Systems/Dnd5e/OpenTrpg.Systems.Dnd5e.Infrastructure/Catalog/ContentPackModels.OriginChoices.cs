@@ -138,6 +138,10 @@ internal sealed class PackTraitJson
 
     public List<PackTriggerJson?>? Triggers { get; set; }
 
+    public List<PackCounterJson?>? Counters { get; set; }
+
+    public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
+
     [JsonIgnore]
     public bool IsReference { get; set; }
 

@@ -81,6 +81,8 @@ public static class Dnd5eApplicationServices
         services.AddScoped<SpellSlotHandler>();
         services.AddScoped<CastSpellHandler>();
         services.AddScoped<ResourceHandler>();
+        services.AddScoped<CounterEvents>();
+        services.AddScoped<CounterHandler>();
         services.AddScoped<RestHandler>();
         services.AddScoped<ClassActionHandler>();
         services.AddScoped<PanelActionHandler>();

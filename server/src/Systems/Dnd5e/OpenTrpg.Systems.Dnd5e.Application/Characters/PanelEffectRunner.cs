@@ -17,6 +17,8 @@ public sealed partial class PanelEffectRunner(
 {
     private int? _spent;
 
+    public int? Round { get; init; }
+
     public IReadOnlyList<PanelEffectResultDto> Pool(PanelRow row)
     {
         var amount = row.Spend is { } spend && spend != "slider" ? int.Parse(spend, CultureInfo.InvariantCulture)
@@ -74,6 +76,7 @@ public sealed partial class PanelEffectRunner(
         PanelEffectKinds.Roll => Roll(effect),
         PanelEffectKinds.State => State(effect),
         PanelEffectKinds.Concentrate => Concentrate(effect),
+        PanelEffectKinds.Counter => Counter(effect),
         _ => SpendSlotForDice(effect),
     };
 

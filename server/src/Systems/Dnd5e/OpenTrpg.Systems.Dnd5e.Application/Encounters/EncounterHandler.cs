@@ -22,6 +22,7 @@ public sealed partial class EncounterHandler(
     ICharacterSheetService sheets,
     Characters.Entities.EntityDamage entityDamage,
     Characters.Entities.EntityCombatants entityCombatants,
+    CounterEvents counters,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -144,6 +145,7 @@ public sealed partial class EncounterHandler(
         var now = clock.UtcNow;
         var fighters = encounter.Combatants.Select(c => c.CharacterId).OfType<Guid>().ToHashSet();
         var recharged = characters.Where(c => fighters.Contains(c.Id) && c.Recharge(RechargeScopes.Scene, now) > 0).ToList();
+        characters.Where(c => fighters.Contains(c.Id)).ToList().ForEach(c => c.ForgetCounterRounds(now));
         encounter.End(now);
         var result = await SaveAsync(encounter, characters, now, cancellationToken);
         foreach (var character in recharged)

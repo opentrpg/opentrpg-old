@@ -35,12 +35,14 @@ public sealed partial class SheetCatalog
         }
     }
 
-    private IEnumerable<TriggerEffect> TraitTriggers(Dnd5eCharacter character) =>
+    private IEnumerable<TraitDefinition> TraitsOf(Dnd5eCharacter character) =>
         _traitResources
             .Where(t => (character.RaceIndex is { } race && t.RaceIndexes.Contains(race, StringComparer.Ordinal))
                 || (character.SubraceIndex is { } subrace && t.SubraceIndexes.Contains(subrace, StringComparer.Ordinal)))
-            .OrderBy(t => t.Index, StringComparer.Ordinal)
-            .SelectMany(t => t.Triggers.Select(rule => new TriggerEffect(t.Name, null, rule)));
+            .OrderBy(t => t.Index, StringComparer.Ordinal);
+
+    private IEnumerable<TriggerEffect> TraitTriggers(Dnd5eCharacter character) =>
+        TraitsOf(character).SelectMany(t => t.Triggers.Select(rule => new TriggerEffect(t.Name, null, rule)));
 
     public SheetInput InputFor(Dnd5eCharacter character, EquippedGear gear)
     {
@@ -60,6 +62,9 @@ public sealed partial class SheetCatalog
         var featureModifiers = ChoiceEffects.FeatureModifiers(character, _featureResources);
         var triggers = ChoiceEffects.FeatureTriggers(character, _featureResources).Concat(TraitTriggers(character)).ToList();
         var subclassGrants = ChoiceEffects.SubclassLevelGrants(character, _subclassLevels, i => Subclass(i)?.Name);
+        var (featureCounters, featureCounterSources) = ChoiceEffects.FeatureCounters(character, _featureResources);
+        var counters = featureCounters.Concat(TraitsOf(character).SelectMany(t => t.Counters.Counters.Select(c => new CounterEffect(t.Name, null, c)))).ToList();
+        var counterSources = featureCounterSources.Concat(TraitsOf(character).SelectMany(t => t.Counters.Sources.Select(c => new CounterSourceEffect(t.Name, c)))).ToList();
 
         var subclassCasting = new List<GrantedSpellcasting>();
         foreach (var level in _subclassLevels.Where(l => l.Grants.HasSpells).OrderBy(l => l.Level))
@@ -83,7 +88,8 @@ public sealed partial class SheetCatalog
                 _grantedSpellNames.GetValueOrDefault));
         }
 
-        if (featureResources.Count > 0 || featureModifiers.Count > 0 || subclassGrants.Count > 0 || subclassCasting.Count > 0 || triggers.Count > 0)
+        if (featureResources.Count > 0 || featureModifiers.Count > 0 || subclassGrants.Count > 0 || subclassCasting.Count > 0 || triggers.Count > 0
+            || counters.Count > 0 || counterSources.Count > 0)
         {
             var current = choices ?? ChoiceEffects.None;
             choices = current with
@@ -93,6 +99,8 @@ public sealed partial class SheetCatalog
                 Grants = [.. current.Grants, .. subclassGrants],
                 GrantedSpellcasting = [.. current.GrantedSpellcasting, .. subclassCasting],
                 Triggers = [.. current.Triggers, .. triggers],
+                Counters = [.. current.Counters, .. counters],
+                CounterSources = [.. current.CounterSources, .. counterSources],
             };
         }
 

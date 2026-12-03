@@ -7,6 +7,7 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 public static class ResourceFormulas
 {
     public const string ResourcePrefix = "resource";
+    public const string CounterPrefix = "counter";
 
     public static FormulaVocabulary Vocabulary { get; } = FormulaVocabulary.Empty
         .WithAbilities(FormulaScope.Unscoped)
@@ -16,7 +17,8 @@ public static class ResourceFormulas
             FormulaVocabulary.ClassLevel,
             FormulaVocabulary.HalfClassLevel,
             FormulaVocabulary.HalfClassLevelUp)
-        .WithKeyed(FormulaScope.Unscoped, ResourcePrefix);
+        .WithKeyed(FormulaScope.Unscoped, ResourcePrefix)
+        .WithKeyed(FormulaScope.Unscoped, CounterPrefix);
 
     public static FormulaVocabulary DiceOnly => FormulaVocabulary.Empty;
 

@@ -34,6 +34,7 @@ public static partial class ScaleVariables
     public const string ClassLevelPrefix = "classLevel:";
     public const string ScorePrefix = "score:";
     public const string ResourcePrefix = "resource:";
+    public const string CounterPrefix = "counter:";
     public const int MaxLevelKey = 20;
     public const int MaxKey = 999;
 
@@ -43,6 +44,7 @@ public static partial class ScaleVariables
         { } s when s.StartsWith(ClassLevelPrefix, StringComparison.Ordinal) => KeyPattern().IsMatch(s[ClassLevelPrefix.Length..]),
         { } s when s.StartsWith(ScorePrefix, StringComparison.Ordinal) => Abilities.IsValid(s[ScorePrefix.Length..]),
         { } s when s.StartsWith(ResourcePrefix, StringComparison.Ordinal) => KeyPattern().IsMatch(s[ResourcePrefix.Length..]),
+        { } s when s.StartsWith(CounterPrefix, StringComparison.Ordinal) => KeyPattern().IsMatch(s[CounterPrefix.Length..]),
         _ => false,
     };
 

@@ -113,6 +113,10 @@ internal sealed class PackFeatJson
 
     public List<PackTriggerJson?>? Triggers { get; set; }
 
+    public List<PackCounterJson?>? Counters { get; set; }
+
+    public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
+
     public PackGrantsJson? Grants { get; set; }
 
     public PackResourceJson? Resource { get; set; }

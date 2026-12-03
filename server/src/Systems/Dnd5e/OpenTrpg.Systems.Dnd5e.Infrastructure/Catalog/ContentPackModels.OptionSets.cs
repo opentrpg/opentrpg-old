@@ -31,6 +31,10 @@ internal sealed class PackOptionJson
 
     public List<PackTriggerJson?>? Triggers { get; set; }
 
+    public List<PackCounterJson?>? Counters { get; set; }
+
+    public List<PackCounterSourceRefJson?>? CounterSources { get; set; }
+
     public PackAbilityIncreaseJson? AbilityIncrease { get; set; }
 
     public PackGrantsJson? Grants { get; set; }

@@ -84,6 +84,7 @@ public static class CombatSummaryBuilder
         return new CombatSummaryDto(attacks, spellSlots, pactSlots, resources, quickConsumables, onceSinceLongRest)
         {
             Panels = PanelResolver.Resolve(character, sheet, catalog, resources, lists),
+            Counters = [.. sheet.Counters.Select(CounterDto.From)],
         };
     }
 }

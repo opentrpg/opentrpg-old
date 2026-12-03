@@ -1,3 +1,5 @@
+using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
@@ -21,5 +23,14 @@ public sealed partial class PanelEffectRunner
         }
 
         return results;
+    }
+
+    private PanelEffectResultDto Counter(PanelEffect effect)
+    {
+        var counter = sheet.Counters.FirstOrDefault(c => c.Key == effect.Key)
+            ?? throw AppException.Validation("row", string.Format(Strings.CharCounterNotFound, effect.Key));
+        var amount = Rolled(effect.Expr!);
+        var total = character.AddToCounter(counter, amount, Round, now);
+        return new PanelEffectResultDto(effect.Kind) { Key = counter.Key, Value = amount, Total = total, Dice = context.Evaluate(effect.Expr)?.Text };
     }
 }

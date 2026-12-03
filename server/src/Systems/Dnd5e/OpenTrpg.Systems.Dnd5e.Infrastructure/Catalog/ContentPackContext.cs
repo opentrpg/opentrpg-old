@@ -32,6 +32,8 @@ internal sealed record ContentPackContext(
 
     public IReadOnlySet<string>? ItemModes { get; init; }
 
+    public IReadOnlySet<string>? CounterKeys { get; init; }
+
     public IReadOnlySet<string>? Creatures { get; init; }
 
     public IReadOnlyDictionary<string, IReadOnlyList<StartingItem>>? ItemContents { get; init; }

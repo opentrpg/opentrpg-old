@@ -146,6 +146,7 @@ internal sealed partial class Dnd5eCatalogSystem
             Creatures = creatures.ToHashSet(StringComparer.Ordinal),
             PanelStates = ContentPackValidator.PanelStates(panels).ToHashSet(StringComparer.Ordinal),
             ItemModes = ContentPackValidator.ItemModeKeys(itemModes).ToHashSet(StringComparer.Ordinal),
+            CounterKeys = await CounterKeysAsync(reach, ownId, cancellationToken),
         };
     }
 }

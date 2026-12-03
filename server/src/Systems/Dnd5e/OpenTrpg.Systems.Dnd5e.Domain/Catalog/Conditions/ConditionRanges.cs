@@ -51,13 +51,16 @@ public static class ConditionRanges
     public static bool Within(JsonElement value, int current) =>
         current >= (Min(value) ?? int.MinValue) && current <= (Max(value) ?? int.MaxValue);
 
-    public static string Describe(JsonElement value, bool negated)
+    public static string Describe(JsonElement value, bool negated) =>
+        Describe(value, negated, Strings.ConditionTextResourceBetween, Strings.ConditionTextResourceAtLeast, Strings.ConditionTextResourceAtMost);
+
+    public static string Describe(JsonElement value, bool negated, string between, string atLeast, string atMost)
     {
         var text = (Min(value), Max(value)) switch
         {
-            ({ } low, { } high) => string.Format(Strings.ConditionTextResourceBetween, Key(value), low, high),
-            ({ } low, null) => string.Format(Strings.ConditionTextResourceAtLeast, Key(value), low),
-            (null, var high) => string.Format(Strings.ConditionTextResourceAtMost, Key(value), high),
+            ({ } low, { } high) => string.Format(between, Key(value), low, high),
+            ({ } low, null) => string.Format(atLeast, Key(value), low),
+            (null, var high) => string.Format(atMost, Key(value), high),
         };
         return negated ? string.Format(Strings.ConditionTextNot, text) : text;
     }

@@ -95,6 +95,7 @@ public static partial class SheetCalculator
                 AttacksPerActionSource = _attacksPerAction?.Label,
                 Senses = _senses,
                 Triggers = _triggers,
+                Counters = _counters,
             };
         }
     }

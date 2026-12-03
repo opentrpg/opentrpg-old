@@ -104,7 +104,7 @@ public sealed partial class Dnd5eCharacter
             resource.SetUsed(Math.Max(0, resource.Used - ResourceRegain.Amount(resource.Regain, resource.Max, dice)));
         }
 
-        return recharged.Count + RechargeItems(kinds, now, dice);
+        return recharged.Count + RechargeItems(kinds, now, dice) + ResetCounters(kinds);
     }
 
     public bool RollResourceRecharge(Guid resourceId, RechargeRoll roll, int value, DateTimeOffset now)

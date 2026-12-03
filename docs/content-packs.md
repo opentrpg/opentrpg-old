@@ -672,6 +672,7 @@ Expressions in panels (`bonus`, `values`, `expr`, `budget`, `compare.value` and 
 | `state` | `key` (**required**), `rounds` (1–100), `clears` (keys), `modifiers` | Starts a state of the character (server-side, every client sees it) and ends the `clears`. `params.end: true` ends the row's states instead. Rests end all states. While the state is on, its `modifiers` (up to 5: `{ "kind": "attackBonus" \| "damageBonus", "value": formula or { "byLevel" }, "condition"?: Condition }`, sheet and attack atoms, [see Conditions](#conditions)) apply to the character's attacks whose line meets the condition, each with a breakdown line labelled with the row's `label` and the condition text. The resolved effect carries `conditionText`. |
 | `concentrate` | `spell` (**required**), `dice` (dice `NdM`, such as `1d6`) | Sets the character's concentration. `dice` is the extra damage the spell adds, shown on the row. `params.end: true` ends the concentration when it is on this spell. |
 | `spendSlotForDice` | `baseDice`, `dicePerLevel` (dice `NdM`, **required**), `cap` (1–20 dice), `bonusVs` | Spends a slot of `params.slotLevel` and returns the dice: base + one step per slot level above 1, at most `cap`. |
+| `counter` | `key` (**required**, a [counter](#counters) key), `add` (**required**, formula) | Adds `add` to the character's counter, up to its maximum; with dice the player sends the rolled `params.value`, checked against the formula's range. The resolved effect carries `add` as `expr` with `min`/`max`. 400 if the character does not hold the counter. |
 
 ```json
 "panel": [
@@ -711,8 +712,9 @@ dice; `filter` narrows to one key).
 `{ "classIndex", "row", "params"?: { "amount", "value", "slotLevel", "slotLevels", "target", "targetCharacterId", "end" } }`
 runs a `pool`, `action` or `die` (with `resource`) row: its cost, then its effects. It returns
 `{ character, results }`, one result per effect (a `pool` or `die` row gives one): `kind`, `value`,
-`dice` (dice notation: `roll`, `spendSlotForDice`, `die`), `target` (`self` or `other`: `pool`, `heal`),
-`success` (`roll` with `compare`; `state`, `concentrate`), `targetCharacterId`. With `params.end` the results are
+`dice` (dice notation: `roll`, `spendSlotForDice`, `die`, `counter`), `target` (`self` or `other`: `pool`, `heal`),
+`success` (`roll` with `compare`; `state`, `concentrate`), `targetCharacterId`, and for `counter` `key`, `value`
+(the amount added) and `total` (the counter's new value). With `params.end` the results are
 `{ kind: "state", success: false }` when the row has states (or nothing else ended) and
 `{ kind: "concentrate", success: false }` when the row's concentration ended. Messages are the app's. With `target: "other"`, `targetCharacterId`
 (optional) names a character of the same campaign (400 otherwise); the server only reports it, since a player
@@ -1633,6 +1635,7 @@ name     := [scope ":"] name
 | `classLevel`, `halfClassLevel`, `halfClassLevelUp` | none, `owner:` | Level in the class that grants the element; half of it rounded down or up. |
 | `classLevel:<class>` | only as a `scale` | Level in the named class (0 if the character has none). |
 | `resource:<key>` | none, in resource fields, modifier values and `scale` | Uses left of a resource of the character. |
+| `counter:<key>` | none, in resource fields, modifier values, counter `max` and `scale` | Current value of a [counter](#counters) of the character (0 without a value). |
 | `spellAttack`, `spellDc` | none, `owner:` | Spell attack bonus and save DC of that class (0 if it casts no spells). |
 | `ac`, `hpMax` | none, `owner:` | Armor class and hit point maximum. |
 | `hp`, `hitDie`, `hitDice`, `ac` | `self:` | Hit points of the stat block, sides and number of its hit dice, armor class. |
@@ -1654,7 +1657,7 @@ A bare die is not a formula: write `1d6`, not `d6`.
 
 Every table by level listed here accepts a `scale` next to it that says which variable picks the entry. The
 `scale` is one [formula name](#formulas) with no scope: `level`, `classLevel`, `classLevel:<class>`, `prof`,
-`score:<ability>` or `resource:<key>`. Level scales (`level`, `classLevel`, `classLevel:<class>`) take keys
+`score:<ability>`, `resource:<key>` or `counter:<key>`. Level scales (`level`, `classLevel`, `classLevel:<class>`) take keys
 1–20, the others 0–999. Most tables default to `classLevel`; natural weapon and breath weapon damage default
 to `level`.
 
@@ -1674,8 +1677,7 @@ error. Where it lives:
 | Natural weapon and breath weapon `damageByLevel` | `scale` of the weapon |
 
 A breakdown line from a table with `scale` reads "<name>: Table by <variable> (<value>)", for example
-"Adamante de ejemplo: Table by classLevel:fighter (5)". `rank` does not exist in this system; `counter:<key>`
-arrives with counters.
+"Adamante de ejemplo: Table by classLevel:fighter (5)". `rank` does not exist in this system.
 
 Examples (fictitious elements): a panel note of the class "Faroleros" `"8+prof+mod:wis"` (13 for proficiency
 3 and Wisdom +2); a heal `"1d10+classLevel"`; a recovery budget `"ceil(classLevel/2)"`; a companion "Lechuza
@@ -1980,6 +1982,7 @@ if it is chosen, also the "Juramento"; at level 4, the feat appears next to Grap
 | `prerequisites` | `Prerequisites?` | Version that the app checks (see below). |
 | `modifiers` | `Modifier[]?` | ≤ 10 numeric effects: those of items plus `condition`. |
 | `triggers` | `Trigger[]?` | ≤ 5 effects fired by a target's roll (see [triggers](#triggers)). |
+| `counters`, `counterSources` | `Counter[]?`, `object[]?` | Counters of the option and sources it adds to other counters (see [counters](#counters)). |
 | `abilityIncrease` | `AbilityIncrease?` | Feats: `{ "amount": 1-2, "from": ["str", "dex"] }`. Empty `from` = any ability; with only one, it is applied without asking; with several, the player chooses one when taking the feat. The cap of 20 is respected and the ability breakdown names the feat ("Atleta (level 4)"). |
 | `grants` | `Grants?` | Proficiencies and spells it grants. |
 | `resource` | `Resource?` | Limited-use resource that appears as an automatic resource of the character. |
@@ -3142,6 +3145,7 @@ sheet then gives `cantripSaveDc` / `cantripAttackBonus` with the breakdowns `spe
 | `state` | state key | the character has that panel state on (`state` effect of a class or subclass panel). |
 | `hasCondition` | condition index | the character has that condition (SRD, the pack or its required packs). |
 | `resource` | `{ "key", "min"?, "max"? }` (0–999, at least one bound) | the uses left of that resource are within the bounds. |
+| `counter` | `{ "key", "min"?, "max"? }` (0–999, at least one bound) | the value of that [counter](#counters) is within the bounds (a counter without a value is 0). |
 | `entity` | entity key \| `Any` | the character occupies a seat of that vehicle or form (`Any`: of any). |
 | `entityKind` | `Vehicle` \| `Form` | the character is inside an entity of that kind. |
 | `seatRole` | `Pilot` \| `Passenger` | the character holds a seat with that role (a form's own seat is `Pilot`). |
@@ -3160,7 +3164,8 @@ Other systems and later features register their own atoms in the open atom regis
 `SpellSaveDcBonus` and `SpellAttackBonus`; sheet atoms everywhere a condition is accepted. `AbilityBonus`,
 `AbilitySet`, `AbilityMax`, `ResourceMaxBonus`, `DeathSaveFailures`, `HitDiceRecovery` and `SpellSaveAutoFail` take no condition.
 References must exist: `state` in a panel of the pack or of a pack it reaches, `hasCondition` among the
-conditions, `resource.key` among the resources of the pack or the catalog, `itemMode` among the mode keys of the items of the pack or of the packs it reaches.
+conditions, `resource.key` among the resources of the pack or the catalog, `itemMode` among the mode keys of the items of the pack or of the packs it reaches, `counter.key` among the
+counters of the pack or of the packs it reaches.
 
 **Breakdowns**: a conditional bonus shows its line with `condition`, the text of the condition in the
 request language ("while wearing no armor or light armor"); the app shows it under the line.
@@ -3215,6 +3220,67 @@ The sheet carries `triggers[] { source, whenText, naturalMax, roll, against, eff
 formula (`"1d6+3"`). Errors: `...triggers` (more than 5), `...triggers[0].when` (no target roll, or one under
 `any`/`not`), `...triggers[0].when.targetRoll` (invalid value), `...triggers[0].effects` (count),
 `...triggers[0].effects[0].kind` and `...triggers[0].effects[0].dice`.
+
+## Counters
+
+A counter is a value of the character that goes up with what happens in play and unlocks rows of effects at
+thresholds. Options, feats, class and subclass features and race traits (also shared traits) declare
+`counters` (at most 5) and can add sources to a counter declared elsewhere with `counterSources` (at most 5)
+while the character holds them.
+
+```json
+"counters": [{
+  "key": "mipaquete-furia", "name": "Reserva de ejemplo", "max": "100",
+  "sources": [{"on": "DamageTaken"}, {"on": "DamageDealt"}],
+  "reset": {"idleRounds": 10, "on": ["Scene", "ShortRest", "LongRest"]},
+  "thresholds": [
+    {"at": 10, "until": 50, "label": "Despertar", "modifiers": [{"kind": "DamageBonus", "value": 2}],
+     "naturalWeapons": [{"name": "Garras de ejemplo", "damage": "1d6", "damageType": "slashing"}]},
+    {"at": 20, "modifiers": [{"kind": "DamageResistance", "target": "bludgeoning"}]},
+    {"at": 40, "modifiers": [{"kind": "Speed", "target": "climb", "value": "speed:walk"}, {"kind": "Sense", "target": "blindsight", "value": 10}]},
+    {"at": 50, "modifiers": [{"kind": "DamageBonus", "value": 3}]}]
+}],
+"counterSources": [{"counter": "mipaquete-furia", "on": "DamagePrevented"}],
+"modifiers": [{"kind": "AttacksPerAction", "value": 3, "condition": {"counter": {"key": "mipaquete-furia", "min": 51}}}]
+```
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | **Required**. Lowercase letters, digits and hyphens; unique among the counters of the pack and of the packs it reaches. |
+| `name` | `string` | **Required**, at most 100 characters. Shown on the sheet and in the breakdown labels. |
+| `max` | `string?` | [Resource formula](#resource-formulas) without dice (`"100"`, `"10*prof"`); a constant must be 1–999. Without it the counter goes up to 999. |
+| `sources` | `object[]` | **Required**, 1–4 without repeats: `{ "on": "DamageTaken" \| "DamageDealt" \| "DamagePrevented" }`. |
+| `reset` | `object?` | `{ "idleRounds"?: 1–100, "on"?: [recharge values] }`. `on` takes the [recharge values](#recharge-values) except `Custom`. |
+| `thresholds` | `object[]` | **Required**, 1–12 rows with `at` strictly ascending. |
+
+A threshold row: `at` (**required**, 1–999), `until` (optional, greater than `at`), `label` (at most 60
+characters), `modifiers` (the [sheet rule modifiers](#sheet-rule-modifiers), conditions included) and
+`naturalWeapons` (the [natural weapons](#sheet-grants) of `grants`). A row applies while
+`at ≤ value < until`; without `until` it applies from `at` on, so rows stack; an `until` equal to the next
+row's `at` makes the row give way to the next one. While a row applies its modifiers and natural weapons feed
+the sheet like those of a feature, labelled "<counter name>: <row label>" or "<counter name> (<at>+)".
+
+**What adds.** The server counts `DamageTaken` on every damage path (the character's damage, the encounter's
+hit points, the party adjustment, damage through a form or a vehicle's shared damage) with the incoming
+amount, temporary hit points included. `DamageDealt` comes from the encounter's hit points when a change
+names `sourceCharacterId` (a negative delta on any combatant) and, like `DamagePrevented`, from
+`POST /api/v1/systems/dnd5e/characters/{id}/counters/events` `{ "on": "DamageDealt" | "DamagePrevented", "amount": 1-999 }`
+(owner or DM, no approval; 400 if no counter of the character listens to it). A panel action adds with the
+`counter` [effect](#class-panels). `PUT .../characters/{id}/counters/{key}` `{ "value" }` sets the value by
+hand (0 to the maximum; owner or DM, no approval). Every change sends `character.updated`.
+
+**Reset.** `idleRounds`: inside an encounter, when a new round starts and that many rounds have passed since
+the last event (the start of the encounter counts as round 1). Outside an encounter there are no rounds: use
+`on` (`Scene` resets when the encounter ends and on any rest, following the [recharge values](#recharge-values))
+or set the value by hand.
+
+**Using the value.** The [condition](#conditions) atom `counter` (`{ "key", "min"?, "max"? }`) makes any
+modifier depend on it, and `counter:<key>` is a [formula name](#formulas) and a `scale`.
+
+**Sheet and combat summary.** `counters[] { key, name, value, max?, sources[], reset { idleRounds?, on[] },
+thresholds[{ at, until?, label?, active }] }`. Errors carry the path: `...counters[0].sources[1].on`,
+`...counters[0].thresholds[1].at` (not ascending), `...counters[0].thresholds[0].until`, `...counters[0].max`,
+`...counters[0].reset.on[0]`, `...counters[1].key` (taken), `...counterSources[0].counter` (unknown counter).
 
 ## Requirements, triggers and normalization
 

@@ -90,6 +90,21 @@ internal sealed partial class ContentPackValidator
             });
         }
 
+        SortedDictionary<string, string>? rechargeByLevel = null;
+        if (resource.RechargeByLevel is { } rechargeTable)
+        {
+            rechargeByLevel = LevelTable($"{path}.rechargeByLevel", rechargeTable, (entryPath, value) =>
+            {
+                if (value is not null && EnumNames.TryParse(value.Trim(), out ResourceRecharge at))
+                {
+                    return at.ToString();
+                }
+
+                AddError(entryPath, string.Format(Strings.PackRechargeUnknown, string.Join(", ", Enum.GetNames<ResourceRecharge>())));
+                return null;
+            });
+        }
+
         var result = new Dictionary<string, object?>
         {
             ["key"] = key,
@@ -115,6 +130,11 @@ internal sealed partial class ContentPackValidator
         if (diceByLevel is not null)
         {
             result["diceByLevel"] = diceByLevel;
+        }
+
+        if (rechargeByLevel is not null)
+        {
+            result["rechargeByLevel"] = rechargeByLevel;
         }
 
         return LevelChoiceJson.Serialize(result);

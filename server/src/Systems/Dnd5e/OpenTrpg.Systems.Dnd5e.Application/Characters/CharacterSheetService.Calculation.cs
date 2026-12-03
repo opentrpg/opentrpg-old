@@ -54,7 +54,7 @@ public sealed partial class CharacterSheetService
             .ToList();
 
     internal static List<ResourceTemplate> AutoResourceTemplates(Dnd5eCharacter character, CharacterSheet sheet) =>
-        [.. ResourceTemplate.WithBonuses([.. ClassResourceRules.ForClasses(character.Classes, sheet.AbilityModifiers), .. sheet.ChoiceResources], sheet.FeatureModifiers)];
+        [.. ResourceTemplate.WithBonuses(sheet.ChoiceResources, sheet.FeatureModifiers)];
 
     private static CharacterSheetDto ToDto(CharacterSheet sheet) => new(
         sheet.Abilities.ToDictionary(a => a.Key, a => new AbilityDto(a.Value.Score, a.Value.Modifier, a.Value.Overridden)),

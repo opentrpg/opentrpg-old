@@ -109,7 +109,7 @@ public partial class LevelChoiceTests
         Pick(character, "eldritch-invocations", "OptionSet", "eldritch-invocations", DreadfulWord, level: 7);
 
         var sheet = SheetWith(character, EquippedGear.None, DreadfulWord);
-        character.SyncAutoResources([.. ClassResourceRules.ForClasses(character.Classes, sheet.AbilityModifiers), .. sheet.ChoiceResources]);
+        character.SyncAutoResources([.. TestClassResources.For(character), .. sheet.ChoiceResources]);
 
         var resource = Assert.Single(character.Resources, r => r.Key == "dreadful-word");
         Assert.Equal((1, ResourceRecharge.LongRest, true), (resource.Max, resource.Recharge, resource.IsAuto));

@@ -68,6 +68,8 @@ internal sealed class PackClassResourceJson
 
     public PackRechargeRollJson? RechargeRoll { get; set; }
 
+    public Dictionary<string, string?>? RechargeByLevel { get; set; }
+
     public PackResourceJson ToResource(JsonElement? max) => new()
     {
         Key = Key,
@@ -78,6 +80,7 @@ internal sealed class PackClassResourceJson
         Dice = Dice,
         DiceByLevel = DiceByLevel,
         RechargeRoll = RechargeRoll,
+        RechargeByLevel = RechargeByLevel,
     };
 }
 

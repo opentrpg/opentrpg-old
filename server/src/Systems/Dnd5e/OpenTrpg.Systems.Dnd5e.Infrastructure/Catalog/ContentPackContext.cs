@@ -22,6 +22,8 @@ internal sealed record ContentPackContext(
 {
     public IReadOnlyDictionary<string, string>? Packs { get; init; }
 
+    public IReadOnlyList<(string Key, string ClassIndex, string Source)> ResourceOwners { get; init; } = [];
+
     public IReadOnlyDictionary<string, IReadOnlySet<string>>? Vocabularies { get; init; }
 
     public IReadOnlySet<string>? Conditions { get; init; }

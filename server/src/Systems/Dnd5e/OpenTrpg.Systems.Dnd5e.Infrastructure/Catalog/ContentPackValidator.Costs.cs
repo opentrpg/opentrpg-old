@@ -58,13 +58,17 @@ internal sealed partial class ContentPackValidator
         foreach (var (path, setId, key) in _costReferences)
         {
             var classes = setId == OptionSets.Feats ? [] : setClasses[setId].Distinct(StringComparer.Ordinal).ToList();
-            var srdOwners = ClassResourceRules.ClassesWithResources.Where(c => ClassResourceRules.KeysFor(c).ContainsKey(key)).ToList();
+            var catalogOwners = _context.ResourceOwners
+                .Where(r => r.Key == key && IsOtherSource(r.Source))
+                .Select(r => r.ClassIndex)
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
             var forClass = classes.Count == 0 ? "" : string.Format(Strings.PackChoiceSetClassesSuffix, setId, string.Join(", ", classes));
-            if (srdOwners.Count > 0)
+            if (catalogOwners.Count > 0)
             {
-                if (classes.Count > 0 && !classes.Intersect(srdOwners, StringComparer.Ordinal).Any())
+                if (classes.Count > 0 && !classes.Intersect(catalogOwners, StringComparer.Ordinal).Any())
                 {
-                    AddError(path, string.Format(Strings.PackResourceOwnedByOtherClass, key, string.Join(", ", srdOwners), forClass));
+                    AddError(path, string.Format(Strings.PackResourceOwnedByOtherClass, key, string.Join(", ", catalogOwners), forClass));
                 }
 
                 continue;
@@ -88,7 +92,7 @@ internal sealed partial class ContentPackValidator
 
             if (!catalogResources.Contains(key))
             {
-                AddError(path, string.Format(Strings.PackResourceUnknown, key, string.Join(", ", ClassResourceRules.ClassesWithResources.SelectMany(c => ClassResourceRules.KeysFor(c).Keys).Distinct(StringComparer.Ordinal))));
+                AddError(path, string.Format(Strings.PackResourceUnknown, key, string.Join(", ", catalogResources.Order(StringComparer.Ordinal))));
             }
         }
     }

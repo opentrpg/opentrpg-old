@@ -14,7 +14,10 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
 - Hit points: `HpMode.Average` computes max die at level 1 of the main class, then `die / 2 + 1` per level plus Con;
   `Manual` takes the `hitPointsMax` override, which is then mandatory.
 - Spent spell slots are stored per level (1-9; level 0 stores Pact Magic); maxima come from the sheet.
-- Resources: automatic ones derive from class and level and are synced on every calculation; manual ones are
+- Resources: automatic ones come from the `resource` of the class and subclass features reached, options,
+  traits and class `resources` in the catalog (the SRD pack carries the SRD class resources, written by
+  `tools/SrdPack` `SrdClassResources`); no class has built-in resources. They are synced on every
+  calculation, keeping the higher maximum per key; manual ones are
   free. `RollOnRest` resources keep dice rolled by the player after a rest (`RollsPending` until recorded).
 - Spell preparation becomes pending after the first entry into play, a long rest and a level gained in a preparing
   class; always-prepared spells and spells missing from the catalog are never touched by preparation.

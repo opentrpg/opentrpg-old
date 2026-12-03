@@ -42,7 +42,7 @@ public sealed partial class LevelUpPlanner
                     var reason = PrerequisiteEvaluator.WhyNot(o.Prerequisites, facts);
                     return new PlannedOption(o.Index, o.Name, o.Description, o.PrerequisitesText ?? PrerequisitesText(o.Prerequisites), reason is null, reason, null, o, Preview(o))
                     {
-                        Cost = OptionCosts.Of(o, character, options),
+                        Cost = OptionCosts.Of(o, character, options, ResourceNames.GetValueOrDefault),
                         Requirements = Dnd5eRequirements.FromPrerequisites(o.Prerequisites, o.PrerequisitesText, facts),
                         Trigger = ElementConditions.Trigger(o.Trigger),
                     };

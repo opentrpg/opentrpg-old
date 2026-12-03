@@ -109,8 +109,19 @@ public sealed partial class LevelUpPlanner
             ? await catalog.ListSubclassLevelsAsync(expertiseSubclasses, cancellationToken)
             : [];
 
+        var resourceNames = options.Any(o => o.Cost is not null)
+            ? (await catalog.ListFeatureEffectsAsync(
+                    character.Classes.Select(c => c.ClassIndex).Append(definition.Index).Distinct(StringComparer.Ordinal).ToList(),
+                    character.Classes.Select(c => c.SubclassIndex).OfType<string>().Concat(subclasses.Select(s => s.Index)).Distinct(StringComparer.Ordinal).ToList(),
+                    cancellationToken))
+                .Select(f => f.Resource)
+                .OfType<OptionResource>()
+                .GroupBy(r => r.Key, StringComparer.Ordinal)
+                .ToDictionary(g => g.Key, g => g.First().Name, StringComparer.Ordinal)
+            : new Dictionary<string, string>(StringComparer.Ordinal);
         var context = new PlanContext(character, sheet, definition, newLevel, pendingPicks, options, spells, skills, subclasses, classLevel, races)
         {
+            ResourceNames = resourceNames,
             PendingChoices = pendingChoices,
             SubclassLevels = subclassLevels,
             CurrentSubclass = currentSubclass,

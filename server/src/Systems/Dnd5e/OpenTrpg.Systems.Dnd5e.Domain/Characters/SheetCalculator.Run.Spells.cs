@@ -125,7 +125,7 @@ public static partial class SheetCalculator
                 .Where(r => r.ClassLevel > 0)
                 .Select(r => (r.Effect, r.Resource, r.Label, r.ClassLevel, Breakdown: r.Resource.Calculate(_proficiencyBonus, r.ClassLevel, Mod, r.Label)))
                 .Where(r => r.Breakdown is not null)
-                .Select(r => new ResourceTemplate(r.Resource.Key, r.Resource.Name, r.Breakdown!.Total, r.Resource.Recharge)
+                .Select(r => new ResourceTemplate(r.Resource.Key, r.Resource.Name, r.Breakdown!.Total, r.Resource.RechargeAt(r.ClassLevel))
                 {
                     RollOnRest = r.Resource.RollOnRest,
                     RechargeRoll = r.Resource.RechargeRoll,

@@ -58,8 +58,12 @@ public static partial class LevelChoiceJson
             var diceByLevel = Property(root, "diceByLevel") is { ValueKind: JsonValueKind.Object } diceTable
                 ? LevelTable(diceTable, e => RollOnRest.ParseDie(Text(e)))
                 : null;
+            var rechargeByLevel = Property(root, "rechargeByLevel") is { ValueKind: JsonValueKind.Object } rechargeTable
+                ? LevelTable(rechargeTable, e => Text(e) is { } rest && Enum.TryParse<ResourceRecharge>(rest, ignoreCase: true, out var at) && Enum.IsDefined(at) ? (int)at : null)
+                : null;
             return new OptionResource(key, name, max, recharge)
             {
+                RechargeByLevel = rechargeByLevel is { Count: > 0 } ? rechargeByLevel.ToDictionary(e => e.Key, e => (ResourceRecharge)e.Value) : null,
                 RollOnRest = roll,
                 MaxByLevel = byLevel is { Count: > 0 } ? byLevel : null,
                 Min = min,

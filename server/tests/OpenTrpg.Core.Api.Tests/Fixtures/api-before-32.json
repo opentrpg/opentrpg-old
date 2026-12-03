@@ -3710,8 +3710,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -4549,8 +4558,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -4641,7 +4659,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -6211,8 +6238,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -7050,8 +7086,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -7162,7 +7207,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -7769,8 +7823,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -8608,8 +8671,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -8720,7 +8792,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -9363,8 +9444,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -10209,8 +10299,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -10321,7 +10420,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -10793,8 +10901,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -11639,8 +11756,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -11751,7 +11877,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -12223,8 +12358,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -13069,8 +13213,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -13181,7 +13334,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -13654,8 +13816,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -14500,8 +14671,17 @@
               "rolls": [],
               "rollsPending": false,
               "dice": null,
-              "source": null,
-              "breakdown": null,
+              "source": "Arcane Recovery (nivel 1)",
+              "breakdown": {
+                "total": 1,
+                "parts": [
+                  {
+                    "source": "feature",
+                    "label": "Arcane Recovery (nivel 1)",
+                    "value": 1
+                  }
+                ]
+              },
               "options": [],
               "rechargeRoll": null,
               "sourceKind": "feature",
@@ -14612,7 +14792,16 @@
               "current": 1,
               "max": 1,
               "recharge": "LongRest",
-              "maxBreakdown": null
+              "maxBreakdown": {
+                "total": 1,
+                "parts": [
+                  {
+                    "source": "feature",
+                    "label": "Arcane Recovery (nivel 1)",
+                    "value": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -15093,8 +15282,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -15939,8 +16137,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -16051,7 +16258,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -16523,8 +16739,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -17369,8 +17594,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -17481,7 +17715,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -17953,8 +18196,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -18799,8 +19051,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -18911,7 +19172,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -19383,8 +19653,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -20229,8 +20508,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -20341,7 +20629,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -20813,8 +21110,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -21659,8 +21965,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -21771,7 +22086,16 @@
             "current": 0,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -22290,8 +22614,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -23156,8 +23489,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -23288,7 +23630,16 @@
             "current": 0,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -23760,8 +24111,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -24626,8 +24986,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -24758,7 +25127,16 @@
             "current": 0,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -25260,8 +25638,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -26106,8 +26493,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -26218,7 +26614,16 @@
             "current": 0,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -26690,8 +27095,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -27536,8 +27950,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -27648,7 +28071,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -28244,8 +28676,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -29090,8 +29531,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -29202,7 +29652,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -29674,8 +30133,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -30520,8 +30988,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -30632,7 +31109,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -31104,8 +31590,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -31950,8 +32445,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -32062,7 +32566,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -34728,8 +35241,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -35574,8 +36096,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -35730,7 +36261,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -36348,8 +36888,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -37194,8 +37743,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -37350,7 +37908,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -38744,8 +39311,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -39709,8 +40285,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -39872,7 +40457,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -40718,8 +41312,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -41683,8 +42286,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -41846,7 +42458,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -43841,8 +44462,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -44895,8 +45525,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -45058,7 +45697,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -46371,8 +47019,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -47425,8 +48082,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -47588,7 +48254,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -48229,8 +48904,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -49283,8 +49967,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -49446,7 +50139,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -50087,8 +50789,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -51141,8 +51852,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -51304,7 +52024,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {
@@ -51973,8 +52702,17 @@
           "rolls": [],
           "rollsPending": false,
           "dice": null,
-          "source": null,
-          "breakdown": null,
+          "source": "Arcane Recovery (nivel 1)",
+          "breakdown": {
+            "total": 1,
+            "parts": [
+              {
+                "source": "feature",
+                "label": "Arcane Recovery (nivel 1)",
+                "value": 1
+              }
+            ]
+          },
           "options": [],
           "rechargeRoll": null,
           "sourceKind": "feature",
@@ -53027,8 +53765,17 @@
             "rolls": [],
             "rollsPending": false,
             "dice": null,
-            "source": null,
-            "breakdown": null,
+            "source": "Arcane Recovery (nivel 1)",
+            "breakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            },
             "options": [],
             "rechargeRoll": null,
             "sourceKind": "feature",
@@ -53190,7 +53937,16 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
-            "maxBreakdown": null
+            "maxBreakdown": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "feature",
+                  "label": "Arcane Recovery (nivel 1)",
+                  "value": 1
+                }
+              ]
+            }
           }
         },
         {

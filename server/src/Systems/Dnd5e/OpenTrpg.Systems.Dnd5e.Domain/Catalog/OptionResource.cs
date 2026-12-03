@@ -24,6 +24,11 @@ public sealed record OptionResource(string Key, string Name, string Max, Resourc
 
     public RechargeRoll? RechargeRoll { get; init; }
 
+    public IReadOnlyDictionary<int, ResourceRecharge>? RechargeByLevel { get; init; }
+
+    public ResourceRecharge RechargeAt(int classLevel) =>
+        RechargeByLevel?.Where(e => e.Key <= classLevel).OrderByDescending(e => e.Key).Select(e => (ResourceRecharge?)e.Value).FirstOrDefault() ?? Recharge;
+
     public const string ProficiencyBonusFormula = ResourceFormula.ProficiencyBonus;
     public const string ClassLevelFormula = ResourceFormula.ClassLevel;
     public const string HalfClassLevelFormula = ResourceFormula.HalfClassLevel;

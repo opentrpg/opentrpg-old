@@ -604,7 +604,7 @@
     <value>El recurso '{0}' es de {1}, no de la clase de la elección{2}.</value>
   </data>
   <data name="PackResourceUnknown" xml:space="preserve">
-    <value>El recurso '{0}' no existe: usa un recurso de clase ({1}) o el key de un resource del paquete o del catálogo.</value>
+    <value>El recurso '{0}' no existe: usa el key de un resource del paquete o del catálogo ({1}).</value>
   </data>
   <data name="PackRitualsOnlyNoPreparation" xml:space="preserve">
     <value>Un lanzador "ritualsOnly" no prepara conjuros: lanza como ritual los de su libro.</value>

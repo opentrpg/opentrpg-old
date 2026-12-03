@@ -39,7 +39,7 @@ public sealed partial class CharacterSheetService
         var autoTemplates = AutoResourceTemplates(character, sheet)
             .GroupBy(t => t.Key, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.MaxBy(t => t.Max)!, StringComparer.Ordinal);
-        var optionCosts = OptionCosts.ForCharacter(character, sheetCatalog.Option);
+        var optionCosts = OptionCosts.ForCharacter(character, sheetCatalog.Option, sheetCatalog.ResourceName);
         var resources = character.Resources
             .OrderBy(r => r.IsAuto ? 0 : 1)
             .ThenBy(r => r.Name, StringComparer.Ordinal)

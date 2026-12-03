@@ -131,6 +131,9 @@ public sealed partial class SheetCatalog
 
     public Func<CharacterItem, IReadOnlyList<AppliedEnhancement>> Enhancements(Dnd5eCharacter character) => ItemEnhancementEffects.For(character, Option);
 
+    public string? ResourceName(string key) =>
+        _featureResources.Select(f => f.Resource).Concat(_traitResources.Select(t => t.Resource)).FirstOrDefault(r => r?.Key == key)?.Name;
+
     public ItemEnhancementGrant? ItemEnhancement(Dnd5eCharacter character) => ItemEnhancementGrants.Find(character, _featureResources);
 
     public CompanionGrant? Companion(Dnd5eCharacter character) => CompanionGrants.Find(character, _featureResources);

@@ -62,10 +62,11 @@ internal sealed partial class Dnd5eCatalogSystem
             .Where(x => x.ResourceJson != null && reach.Contains(x.Source))
             .Select(x => new { x.ResourceJson, x.Source })
             .ToListAsync(cancellationToken);
-        resourceRows.AddRange(await db.Set<FeatureDefinition>().AsNoTracking()
+        var featureResourceRows = await db.Set<FeatureDefinition>().AsNoTracking()
             .Where(x => x.ResourceJson != null && reach.Contains(x.Source))
-            .Select(x => new { x.ResourceJson, x.Source })
-            .ToListAsync(cancellationToken));
+            .Select(x => new { x.ResourceJson, x.Source, x.ClassIndex })
+            .ToListAsync(cancellationToken);
+        resourceRows.AddRange(featureResourceRows.Select(x => new { x.ResourceJson, x.Source }));
         resourceRows.AddRange(await db.Set<TraitDefinition>().AsNoTracking()
             .Where(x => x.ResourceJson != null && reach.Contains(x.Source))
             .Select(x => new { x.ResourceJson, x.Source })
@@ -80,9 +81,15 @@ internal sealed partial class Dnd5eCatalogSystem
             .ToListAsync(cancellationToken);
         var classResources = (await db.Set<ClassDefinition>().AsNoTracking()
                 .Where(x => x.ResourcesJson != null && reach.Contains(x.Source))
-                .Select(x => new { x.ResourcesJson, x.Source })
+                .Select(x => new { x.ResourcesJson, x.Source, x.Index })
                 .ToListAsync(cancellationToken))
-            .SelectMany(x => LevelChoiceJson.ParseResources(x.ResourcesJson).Select(r => (r.Key, x.Source)))
+            .SelectMany(x => LevelChoiceJson.ParseResources(x.ResourcesJson).Select(r => (r.Key, ClassIndex: x.Index, x.Source)))
+            .ToList();
+        var resourceOwners = featureResourceRows
+            .Select(x => (Key: LevelChoiceJson.ParseResource(x.ResourceJson)?.Key, x.ClassIndex, x.Source))
+            .Where(x => x.Key is not null)
+            .Select(x => (x.Key!, x.ClassIndex, x.Source))
+            .Concat(classResources)
             .ToList();
         var ruleRows = await db.Set<LevelChoiceRule>().AsNoTracking()
             .Where(x => reach.Contains(x.Source))
@@ -115,13 +122,14 @@ internal sealed partial class Dnd5eCatalogSystem
             resourceRows.Select(x => (Key: LevelChoiceJson.ParseResource(x.ResourceJson)?.Key, x.Source))
                 .Where(x => x.Key is not null)
                 .Select(x => (x.Key!, x.Source))
-                .Concat(classResources)
+                .Concat(classResources.Select(x => (x.Key, x.Source)))
                 .ToList(),
             ruleRows.Where(x => x.SetId != null).Select(x => (x.SetId!, x.ClassIndex, x.Source)).ToList(),
             ruleRows.Select(x => (x.ClassIndex, x.Level, x.Key, x.Source)).ToList())
         {
             Packs = packs,
             Vocabularies = vocabularies,
+            ResourceOwners = resourceOwners,
             Conditions = conditions.ToHashSet(StringComparer.Ordinal),
             Creatures = creatures.ToHashSet(StringComparer.Ordinal),
         };

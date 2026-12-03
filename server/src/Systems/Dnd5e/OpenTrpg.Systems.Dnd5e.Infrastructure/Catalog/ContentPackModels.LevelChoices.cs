@@ -19,6 +19,8 @@ internal sealed class PackResourceJson
     public Dictionary<string, string?>? DiceByLevel { get; set; }
 
     public PackRechargeRollJson? RechargeRoll { get; set; }
+
+    public Dictionary<string, string?>? RechargeByLevel { get; set; }
 }
 
 internal sealed class PackRechargeRollJson

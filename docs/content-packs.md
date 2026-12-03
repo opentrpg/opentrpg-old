@@ -1616,6 +1616,7 @@ others. Classes have no per-level `grants`: what a class gives everyone is model
 | `rechargeRoll` | `object?` | `{ "dice": "d6", "min": 5 }`: fully recovered when the player rolls `min` or more on that die (see [recharge by die](#recharge-on-initiative-and-by-die)). |
 | `dice` | `string?` | Die rolled with each use: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`. |
 | `diceByLevel` | `object?` | Die per class level: `{ "3": "d8", "10": "d10", "18": "d12" }`. The highest entry not above the level applies; below the first, `dice` (or none). |
+| `rechargeByLevel` | `object?` | Recharge per class level, same values as `recharge`: `{ "5": "ShortRest" }` (the SRD Bardic Inspiration, which recovers on a short rest from level 5). The highest entry not above the level applies; below the first, `recharge`. |
 | `rollOnRest` | `object?` | Dice rolled when resting (see below). |
 
 **`max`** accepts five forms:

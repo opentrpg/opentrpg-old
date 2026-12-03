@@ -102,15 +102,4 @@ public class LevelChoiceOrderTests
     [InlineData("""{"resource":"ki","amount":21}""")]
     [InlineData("""{"amount":2}""")]
     public void Invalid_costs_are_ignored(string? json) => Assert.Null(LevelChoiceJson.ParseCost(json));
-
-    [Fact]
-    public void Class_resource_keys_include_every_level()
-    {
-        Assert.Equal("Ki", ClassResourceRules.KeysFor("monk")["ki"]);
-        Assert.Contains("indomitable", ClassResourceRules.KeysFor("fighter").Keys);
-        Assert.Contains("natural-recovery", ClassResourceRules.KeysFor("druid").Keys);
-        Assert.Empty(ClassResourceRules.KeysFor("rogue"));
-        Assert.Equal("Sorcery Points", ClassResourceRules.NameOf("sorcery-points"));
-        Assert.Null(ClassResourceRules.NameOf("no-existe"));
-    }
 }

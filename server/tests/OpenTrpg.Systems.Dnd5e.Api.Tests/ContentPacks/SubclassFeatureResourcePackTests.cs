@@ -118,7 +118,7 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
 
         var detail = (await patch.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
         var inspiration = Assert.Single(detail.Resources, r => r.Key == "bardic-inspiration");
-        Assert.Equal((3, "d8", (string?)null), (inspiration.Max, inspiration.Dice, inspiration.Source));
+        Assert.Equal((3, "d8", "Bardic Inspiration (d6) (level 1)"), (inspiration.Max, inspiration.Dice, inspiration.Source));
     }
 
     [Theory]
@@ -146,16 +146,20 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
     }
 
     [Fact]
-    public async Task Invalid_dice_are_reported_with_their_path()
+    public async Task Invalid_dice_and_recharges_are_reported_with_their_path()
     {
         var admin = await factory.CreateAdminClientAsync();
-        var bad = new { key = "malo", name = "Malo", max = 2, dice = "d7", diceByLevel = new Dictionary<string, string> { ["5"] = "d3", ["21"] = "d8" } };
+        var bad = new
+        {
+            key = "malo", name = "Malo", max = 2, dice = "d7", diceByLevel = new Dictionary<string, string> { ["5"] = "d3", ["21"] = "d8" },
+            rechargeByLevel = new Dictionary<string, string> { ["5"] = "Lunes" },
+        };
 
         var response = await admin.PostAsync(PacksUrl, Json(Pack(bad, Ward)));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var body = await response.Content.ReadAsStringAsync();
-        foreach (var path in new[] { "features[0].resource.dice", "features[0].resource.diceByLevel.5", "features[0].resource.diceByLevel.21" })
+        foreach (var path in new[] { "features[0].resource.dice", "features[0].resource.diceByLevel.5", "features[0].resource.diceByLevel.21", "features[0].resource.rechargeByLevel.5" })
         {
             Assert.Contains(path, body);
         }

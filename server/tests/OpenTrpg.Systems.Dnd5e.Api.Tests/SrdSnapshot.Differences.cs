@@ -36,6 +36,9 @@ internal static partial class SrdSnapshot
     private const string Multiclassing = "The SRD pack carries each class's multiclass prerequisites and proficiencies "
         + "(MulticlassJson); the old dataset left them to a table in code.";
 
+    private const string ClassResource = "The SRD feature carries the class resource it grants (ResourceJson); the old dataset left the "
+        + "resources to a table in code.";
+
     private static readonly Dictionary<string, (string Before, string Now, string Why)> AcceptedDifferences = new(StringComparer.Ordinal)
     {
         ["ReferenceEntry/tools/alchemists-supplies"] = ("900e9ad2ec29ee71", "d37841ae58b8bcf5", ToolDescriptions),
@@ -88,9 +91,21 @@ internal static partial class SrdSnapshot
         ["ClassLevel/rogue-17"] = ("455f4a7407ccfa84", "c464f079a80ea9e5", AsiRogue),
         ["ClassLevel/rogue-18"] = ("98a69d1ec8cc59ad", "b71dbdd2d315d222", AsiRogue),
         ["ClassLevel/rogue-20"] = ("8f147a1fb346ec67", "ab8e9f1511308a55", AsiRogue),
+        ["FeatureDefinition/action-surge-1-use"] = ("53e4d9497a3dbd01", "0244615d08a51f9c", ClassResource),
+        ["FeatureDefinition/arcane-recovery"] = ("f3da48a6c7ffc4de", "d265e1ee9e8961de", ClassResource),
+        ["FeatureDefinition/channel-divinity"] = ("3dc8e036ec3d29b5", "3532c442db922200", ClassResource),
+        ["FeatureDefinition/channel-divinity-1-rest"] = ("5e8f396abc1120e0", "d7fec7c19707345c", ClassResource),
+        ["FeatureDefinition/font-of-magic"] = ("bccf515b7fa769b0", "9e5427fd797341ca", ClassResource),
+        ["FeatureDefinition/indomitable-1-use"] = ("37fcc37e208e8657", "b9877d462aea872e", ClassResource),
+        ["FeatureDefinition/ki"] = ("74f63a66b227ffcb", "b2e8a3197b4c78f5", ClassResource),
+        ["FeatureDefinition/lay-on-hands"] = ("00e2d61311b62cd5", "0a552e3e254f8d70", ClassResource),
+        ["FeatureDefinition/natural-recovery"] = ("ef9517811b3f06d8", "3eabb797a4fa92aa", ClassResource),
+        ["FeatureDefinition/rage"] = ("8bd956cc29e2bf81", "fbcdf65302115065", ClassResource),
+        ["FeatureDefinition/second-wind"] = ("65a67986344dd5aa", "f59756fa4023e569", ClassResource),
+        ["FeatureDefinition/wild-shape-cr-1-4-or-below-no-flying-or-swim-speed"] = ("67365de4389eeeb2", "1423710152fb942b", ClassResource),
         ["FeatureDefinition/bardic-inspiration-d10"] = ("43750690a5c29858", "d01500e159a2fa16", Trimmed),
         ["FeatureDefinition/bardic-inspiration-d12"] = ("0757ecc66882d78f", "c0998a7f4ee31046", Trimmed),
-        ["FeatureDefinition/bardic-inspiration-d6"] = ("0891df495c19fb3f", "897be92ce2a99255", Trimmed),
+        ["FeatureDefinition/bardic-inspiration-d6"] = ("0891df495c19fb3f", "751263b31649f570", Trimmed + " " + ClassResource),
         ["FeatureDefinition/bardic-inspiration-d8"] = ("b59b2b0dccc47886", "552f1fd52582f78a", Trimmed),
         ["FeatureDefinition/flexible-casting-creating-spell-slots"] = ("92125fa78fc81f2f", "5471163a11e32a74", Trimmed),
         ["FeatureDefinition/intimidating-presence"] = ("178aecebbad423cd", "a6a0233c2b2896f3", Trimmed),
@@ -131,6 +146,7 @@ internal static partial class SrdSnapshot
     private static readonly Dictionary<string, string> AcceptedSampleFields = new(StringComparer.Ordinal)
     {
         ["ClassDefinition.MulticlassJson"] = Multiclassing,
+        ["FeatureDefinition.ResourceJson"] = ClassResource,
     };
 
     private static JsonNode? WithoutAccepted(string table, JsonNode? row)

@@ -139,7 +139,7 @@ public partial class CombatCalculatorTests
 
     private static Dnd5eCharacter WithResources(Dnd5eCharacter character)
     {
-        character.SyncAutoResources(ClassResourceRules.ForClasses(character.Classes, Sheet(character).AbilityModifiers));
+        character.SyncAutoResources(TestClassResources.For(character));
         return character;
     }
 

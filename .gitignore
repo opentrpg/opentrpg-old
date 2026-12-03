@@ -18,6 +18,7 @@ server/tests/**/Fixtures/*.actual.json
 /.dart_tool/
 app/.dart_tool/
 app/.packages
+/build/
 app/build/
 app/.flutter-plugins
 app/.flutter-plugins-dependencies

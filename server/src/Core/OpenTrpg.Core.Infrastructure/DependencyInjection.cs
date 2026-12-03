@@ -10,6 +10,7 @@ using OpenTrpg.Core.Infrastructure.Email;
 using OpenTrpg.Core.Infrastructure.Files;
 using OpenTrpg.Core.Infrastructure.Options;
 using OpenTrpg.Core.Infrastructure.Persistence;
+using OpenTrpg.Core.Infrastructure.Persistence.Schema;
 using OpenTrpg.Core.Infrastructure.Persistence.Repositories;
 using OpenTrpg.Core.Infrastructure.Sessions;
 using OpenTrpg.Core.Infrastructure.Time;
@@ -32,6 +33,8 @@ public static class DependencyInjection
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(connectionString, npgsql => npgsql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
+        services.AddSchemaContext<CoreSchemaContext>(0, CoreSchemaContext.HistoryTable, CoreSchemaContext.BaselineMigrationId);
+        services.AddScoped<SchemaInitializer>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
         services.AddScoped<IPasswordTokenRepository, PasswordTokenRepository>();

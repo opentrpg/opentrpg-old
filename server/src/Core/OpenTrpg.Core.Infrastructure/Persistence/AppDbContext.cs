@@ -16,9 +16,21 @@ using Microsoft.EntityFrameworkCore;
 
 namespace OpenTrpg.Core.Infrastructure.Persistence;
 
-public sealed class AppDbContext(DbContextOptions<AppDbContext> options, IEnumerable<IModelConfigurator> configurators)
-    : DbContext(options), IUnitOfWork
+public class AppDbContext : DbContext, IUnitOfWork
 {
+    private readonly IEnumerable<IModelConfigurator> _configurators;
+
+    public AppDbContext(DbContextOptions<AppDbContext> options, IEnumerable<IModelConfigurator> configurators)
+        : this((DbContextOptions)options, configurators)
+    {
+    }
+
+    protected AppDbContext(DbContextOptions options, IEnumerable<IModelConfigurator> configurators)
+        : base(options)
+    {
+        _configurators = configurators;
+    }
+
     public DbSet<User> Users => Set<User>();
 
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
@@ -84,7 +96,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, IEnumer
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
-        foreach (var configurator in configurators)
+        foreach (var configurator in _configurators)
         {
             configurator.Configure(modelBuilder);
         }

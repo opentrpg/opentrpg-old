@@ -138,7 +138,10 @@ STARTTLS; own CA via `SSL_CERT_FILE`).
 # Server
 cd server && dotnet build && dotnet test
 cd server && dotnet run --project src/Core/OpenTrpg.Core.Api   # http://localhost:8080/swagger
-cd server && dotnet ef migrations add <Name> -p src/Core/OpenTrpg.Core.Infrastructure -s src/Core/OpenTrpg.Core.Api
+dotnet tool restore   # dotnet-ef, pinned in .config/dotnet-tools.json
+cd server && dotnet ef migrations add <Name> -c CoreSchemaContext -p src/Core/OpenTrpg.Core.Infrastructure -s src/Core/OpenTrpg.Core.Api -o Persistence/Migrations
+cd server && dotnet ef migrations add <Name> -c Dnd5eSchemaContext -p src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Infrastructure -s src/Core/OpenTrpg.Core.Api -o Persistence/Migrations
+PGHOST=... PGUSER=... PGPASSWORD=... PGDATABASE=<empty db> bash scripts/check-schema.sh update   # after a migration
 
 # Client
 cd app && flutter pub get && flutter analyze && flutter test   # analyze walks the 3 packages

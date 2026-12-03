@@ -37,8 +37,9 @@
 
 ## Persistence
 
-- `AppDbContext` applies every `IModelConfigurator`, so the core and the game system modules share
-  one migration history.
+- At runtime `AppDbContext` applies every `IModelConfigurator`: one context, one unit of work for
+  the core and the game system modules. Each owner keeps its own schema and migrations (see
+  `database.md`).
 - Users are never deleted while they have history (they are deactivated), so user foreign keys do
   not cascade. References to `StoredFile` and item templates use NoAction so deleting a campaign can
   cascade over its files, homebrew templates and the rows using them in one statement; the

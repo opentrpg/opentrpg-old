@@ -1,8 +1,7 @@
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Infrastructure.Catalog;
 using OpenTrpg.Core.Infrastructure.Files;
-using OpenTrpg.Core.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using OpenTrpg.Core.Infrastructure.Persistence.Schema;
 using Microsoft.Extensions.Options;
 
 namespace OpenTrpg.Core.Api.Hosting;
@@ -16,7 +15,7 @@ public static class StartupTasks
 
         if (app.Configuration.GetValue<bool>("Database:AutoMigrate"))
         {
-            await services.GetRequiredService<AppDbContext>().Database.MigrateAsync(cancellationToken);
+            await services.GetRequiredService<SchemaInitializer>().MigrateAsync(cancellationToken);
         }
 
         if (services.GetRequiredService<IOptions<CatalogOptions>>().Value.SeedOnStartup)

@@ -5,11 +5,7 @@ using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Users;
 using OpenTrpg.Core.Infrastructure.Persistence;
-using OpenTrpg.Core.Infrastructure.Persistence.Migrations;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace OpenTrpg.Core.Api.Tests;
 
@@ -103,38 +99,5 @@ public class GameSystemEndpointsTests(ApiFactory factory) : IClassFixture<ApiFac
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.True((await response.ReadProblemAsync()).HasFieldError("systemId"));
-    }
-
-    [Fact]
-    public async Task Migration_moves_existing_campaigns_to_dnd5e()
-    {
-        using var connection = new SqliteConnection("DataSource=:memory:");
-        connection.Open();
-        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connection).Options;
-
-        await using (var db = new AppDbContext(options, ApiFactory.ModelConfigurators))
-        {
-            await db.Database.EnsureCreatedAsync();
-            var now = DateTimeOffset.UtcNow;
-            var owner = User.Create("old@example.com", "Old", UserRole.User, now);
-            db.Users.Add(owner);
-            db.Campaigns.Add(Campaign.Create("Antigua", null, owner.Id, now, "UTC", "other-system"));
-            await db.SaveChangesAsync();
-            await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"Campaigns\" DROP COLUMN \"SystemId\"");
-
-            var operations = new AddCampaignSystemId().UpOperations;
-            var commands = db.GetService<IMigrationsSqlGenerator>().Generate(operations, db.Model);
-            foreach (var command in commands)
-            {
-                await db.Database.ExecuteSqlRawAsync(command.CommandText);
-            }
-        }
-
-        await using (var db = new AppDbContext(options, ApiFactory.ModelConfigurators))
-        {
-            var campaign = await db.Campaigns.SingleAsync();
-            Assert.Equal("Antigua", campaign.Name);
-            Assert.Equal(Campaign.DefaultSystemId, campaign.SystemId);
-        }
     }
 }

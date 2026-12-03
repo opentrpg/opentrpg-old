@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Application.Archive;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Archive;
 using OpenTrpg.Core.Infrastructure.Persistence;
+using OpenTrpg.Core.Infrastructure.Persistence.Schema;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 using OpenTrpg.Systems.Dnd5e.Application;
@@ -15,6 +16,7 @@ public static class Dnd5eInfrastructureServices
     public static IServiceCollection AddDnd5eInfrastructure(this IServiceCollection services)
     {
         services.AddSingleton<IModelConfigurator, Dnd5eModelConfigurator>();
+        services.AddSchemaContext<Dnd5eSchemaContext>(10, Dnd5eSchemaContext.HistoryTable, Dnd5eSchemaContext.BaselineMigrationId);
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<IDnd5eCharacterRepository, Dnd5eCharacterRepository>();
         services.AddScoped<ICharacterCompanionRepository, CharacterCompanionRepository>();

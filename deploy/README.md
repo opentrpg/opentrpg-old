@@ -205,7 +205,13 @@ docker compose up -d
 ```
 
 The API applies the **migrations automatically** on start; `docker compose logs api` shows the
-result and `docker compose ps` must report `healthy` again. If the GHCR package is private, run
+result and `docker compose ps` must report `healthy` again.
+
+**Updating to 1.0.0 from an earlier install.** 1.0.0 starts the migration history again (one
+baseline for the core, one per game system). On its first start the API recognizes a database
+that is at the last pre-1.0 migration and records the new baselines without touching any table.
+A database older than that is refused with a clear message: update to the last pre-1.0 release
+first, let it start once, then update to 1.0.0. Take a backup before either step. If the GHCR package is private, run
 `docker login ghcr.io` first with a personal access token with the `read:packages` scope.
 
 ## Previous name

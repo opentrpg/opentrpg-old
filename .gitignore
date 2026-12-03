@@ -42,3 +42,4 @@ desktop/.flutter-plugins-dependencies
 .DS_Store
 .claude/worktrees/
 app/packages/*/build/
+server/src/Core/OpenTrpg.Core.Api/data/

@@ -84,6 +84,12 @@ class ServerDiagnosticLine extends StatelessWidget {
               children: [
                 Text('$number · ${result.step.title(l10n)}', style: theme.textTheme.titleSmall),
                 Text(result.detail, style: theme.textTheme.bodySmall),
+                if (result.live case final live?)
+                  Text(
+                    l10n.diagnosticsLiveTransport(live),
+                    key: Key('diagnose-live-${result.step.name}'),
+                    style: theme.textTheme.bodySmall,
+                  ),
                 if (result.cause != null)
                   Text(
                     result.cause!,

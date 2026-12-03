@@ -41,6 +41,30 @@ void main() {
       expect(find.textContaining('it works, but slower'), findsOneWidget);
     });
 
+    testWidgets('the hub step names the transport of the live connection on one line', (
+      tester,
+    ) async {
+      await _pump(tester, diagnosticsWith(liveTransport: () async => 'LongPolling'));
+      await _diagnose(tester);
+
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('diagnose-step-hub')),
+          matching: find.text('In use by the campaign: LongPolling'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('diagnose-live-hub')), findsOneWidget);
+    });
+
+    testWidgets('without a live connection there is no transport line', (tester) async {
+      await _pump(tester, diagnosticsWith(liveTransport: () async => throw StateError('down')));
+      await _diagnose(tester);
+
+      expect(find.byKey(const Key('diagnose-step-hub')), findsOneWidget);
+      expect(find.byKey(const Key('diagnose-live-hub')), findsNothing);
+    });
+
     testWidgets('step 3 with 404 shows in red with the proxy hint', (tester) async {
       await _pump(tester, diagnosticsWith(negotiate: diagFail(diagHttp(404))));
       await _diagnose(tester);

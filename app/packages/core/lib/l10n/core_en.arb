@@ -147,6 +147,14 @@
   "diagnosticStepHub": "Live connection",
   "diagnosticsSkipped": "Skipped",
   "diagnosticsSignInHint": "Sign in to run steps 2-4",
+  "diagnosticsLiveTransport": "In use by the campaign: {transport}",
+  "@diagnosticsLiveTransport": {
+    "placeholders": {
+      "transport": {
+        "type": "String"
+      }
+    }
+  },
   "diagnosticsProxyHint": "Your proxy does not forward Upgrade/Connection: it works, but slower.",
   "diagnosticsTimeout": "Timed out",
   "diagnosticsBadCertificate": "Invalid certificate",

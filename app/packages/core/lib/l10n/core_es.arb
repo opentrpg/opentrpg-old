@@ -102,6 +102,7 @@
   "diagnosticStepHub": "Conexión en vivo",
   "diagnosticsSkipped": "Omitido",
   "diagnosticsSignInHint": "Inicia sesión para probar los pasos 2-4",
+  "diagnosticsLiveTransport": "En uso por la campaña: {transport}",
   "diagnosticsProxyHint": "Tu proxy no reenvía Upgrade/Connection: funciona, pero más lento.",
   "diagnosticsTimeout": "Tiempo de espera agotado",
   "diagnosticsBadCertificate": "Certificado no válido",

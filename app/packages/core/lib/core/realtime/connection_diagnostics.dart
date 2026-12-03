@@ -18,6 +18,7 @@ class ConnectionDiagnostics {
     required this.hub,
     required this.isSignedIn,
     this.network,
+    this.liveTransport,
   });
 
   final DiagnosticAction health;
@@ -26,6 +27,7 @@ class ConnectionDiagnostics {
   final DiagnosticAction hub;
   final bool Function() isSignedIn;
   final Future<NetworkReport> Function()? network;
+  final Future<String?> Function()? liveTransport;
 
   Future<List<DiagnosticResult>> run(
     CoreLocalizations l10n, {
@@ -61,15 +63,16 @@ class ConnectionDiagnostics {
 
     add(await _run(l10n, DiagnosticStep.session, session));
     add(await _run(l10n, DiagnosticStep.negotiate, negotiate));
-    add(await _run(l10n, DiagnosticStep.hub, hub));
+    add(await _run(l10n, DiagnosticStep.hub, hub, live: await _live()));
     return results;
   }
 
   Future<DiagnosticResult> _run(
     CoreLocalizations l10n,
     DiagnosticStep step,
-    DiagnosticAction action,
-  ) async {
+    DiagnosticAction action, {
+    String? live,
+  }) async {
     try {
       final detail = await action(l10n);
       final slow = step == DiagnosticStep.hub && detail != 'WebSockets';
@@ -78,6 +81,7 @@ class ConnectionDiagnostics {
         outcome: DiagnosticOutcome.ok,
         detail: detail,
         cause: slow ? l10n.diagnosticsProxyHint : null,
+        live: live,
       );
     } catch (error) {
       return DiagnosticResult(
@@ -85,7 +89,16 @@ class ConnectionDiagnostics {
         outcome: DiagnosticOutcome.failed,
         detail: describeFailure(error, l10n),
         cause: probableCause(step, error, l10n),
+        live: live,
       );
+    }
+  }
+
+  Future<String?> _live() async {
+    try {
+      return await liveTransport?.call();
+    } catch (_) {
+      return null;
     }
   }
 

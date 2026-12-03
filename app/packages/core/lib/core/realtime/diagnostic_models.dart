@@ -22,12 +22,14 @@ class DiagnosticResult {
     required this.outcome,
     required this.detail,
     this.cause,
+    this.live,
   });
 
   final DiagnosticStep step;
   final DiagnosticOutcome outcome;
   final String detail;
   final String? cause;
+  final String? live;
 
   bool get ok => outcome == DiagnosticOutcome.ok;
 }

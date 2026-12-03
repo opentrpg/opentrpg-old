@@ -70,6 +70,9 @@
 - Four steps: `/health`, session (`/auth/me`), hub negotiate, a real hub connection and its
   transport. Steps are injected (`DiagnosticAction` receives the `CoreLocalizations`) so tests fake
   them; `diagnosticsProvider` wires the real ones. `run` never throws.
+- The hub step also shows, on its own line, the transport of the live campaign connection
+  (`GET /api/v1/realtime/status`, read before the probe opens its own connection); nothing when
+  there is no live connection or the request fails.
 - Without a session, steps 2-4 are skipped. A transport other than WebSockets gives a warning: the
   proxy does not forward `Upgrade`/`Connection`.
 - `health` only accepts the body `Healthy`: another proxy, a router page or a captive portal may

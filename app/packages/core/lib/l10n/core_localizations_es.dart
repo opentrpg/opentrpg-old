@@ -339,6 +339,11 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get diagnosticsSignInHint => 'Inicia sesión para probar los pasos 2-4';
 
   @override
+  String diagnosticsLiveTransport(String transport) {
+    return 'En uso por la campaña: $transport';
+  }
+
+  @override
   String get diagnosticsProxyHint =>
       'Tu proxy no reenvía Upgrade/Connection: funciona, pero más lento.';
 

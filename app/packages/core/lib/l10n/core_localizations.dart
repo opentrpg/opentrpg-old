@@ -705,6 +705,12 @@ abstract class CoreLocalizations {
   /// **'Sign in to run steps 2-4'**
   String get diagnosticsSignInHint;
 
+  /// No description provided for @diagnosticsLiveTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'In use by the campaign: {transport}'**
+  String diagnosticsLiveTransport(String transport);
+
   /// No description provided for @diagnosticsProxyHint.
   ///
   /// In en, this message translates to:

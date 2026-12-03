@@ -27,8 +27,10 @@ ConnectionDiagnostics diagnosticsWith({
   DiagnosticAction? hub,
   bool signedIn = true,
   Future<NetworkReport> Function()? network,
+  Future<String?> Function()? liveTransport,
 }) => ConnectionDiagnostics(
   network: network,
+  liveTransport: liveTransport,
   health: health ?? diagOk('HTTP 200'),
   session: session ?? diagOk('Valid session'),
   negotiate: negotiate ?? diagOk('transports: WebSockets, ServerSentEvents, LongPolling'),

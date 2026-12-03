@@ -99,6 +99,13 @@ final diagnosticsProvider = Provider<ConnectionDiagnostics>((ref) {
       return l10n.diagnosticsTransports(status, names.join(', '));
     },
     hub: (_) => ref.read(realtimeHubProvider).probe(),
+    liveTransport: () async {
+      final response = await dio.get<Object?>('/api/v1/realtime/status', options: options);
+      final body = response.data;
+      if (body is! Map || (body['connections'] as num? ?? 0) <= 0) return null;
+      final transport = body['transport'];
+      return transport is String && transport.isNotEmpty ? transport : null;
+    },
     network: () async {
       final network = ref.read(connectivityProvider).network;
       final host = serverHost(ref.read(serverConfigProvider).baseUrl);

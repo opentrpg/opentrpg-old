@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../catalog/ui/catalog_detail_links.dart' show openSpellDetail;
 import '../../../l10n/dnd5e_l10n.dart';
+import '../../../ui/rule_icon_widgets.dart';
 import '../../domain/character_format.dart';
 import '../../models.dart';
 import 'combat_controller.dart';
@@ -76,6 +77,7 @@ class ConditionsPanel extends ConsumerWidget {
             key: Key('condition-$index'),
             visualDensity: VisualDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            avatar: conditionGlyph(index),
             label: Text(title),
             deleteButtonTooltipMessage: l.vitalsRemove,
             onDeleted: canEdit ? () => _remove(context, ref, index, title) : null,
@@ -85,6 +87,7 @@ class ConditionsPanel extends ConsumerWidget {
             key: const Key('condition-exhaustion'),
             visualDensity: VisualDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            avatar: conditionGlyph('exhaustion'),
             label: Text(exhaustion),
             deleteButtonTooltipMessage: l.vitalsRemove,
             onPressed: canEdit ? () => setCombatExhaustion(context, ref, c) : null,

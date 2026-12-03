@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
@@ -71,6 +72,7 @@ class SpellSlotsSection extends ConsumerWidget {
           )
         : CombatActionRow(
             key: Key(key),
+            icon: AppIcons.blockUses,
             title: label,
             cost: '${slot.max - slot.used} / ${slot.max}',
             subtitle: subtitle,

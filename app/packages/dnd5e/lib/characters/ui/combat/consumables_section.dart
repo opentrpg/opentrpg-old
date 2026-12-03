@@ -43,7 +43,7 @@ class ConsumablesSection extends ConsumerWidget {
         for (final item in items)
           CombatActionRow(
             key: Key('consumable-${item.itemId}'),
-            icon: AppIcons.drop,
+            icon: AppIcons.itemConsumable,
             title: item.name,
             subtitle: switch (item) {
               QuickConsumable(:final uses?) => elementUsesLabel(context.l10n, uses),

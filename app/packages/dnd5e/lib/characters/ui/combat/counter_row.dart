@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
@@ -62,6 +63,7 @@ class CounterRow extends ConsumerWidget {
       if (c.idleRounds case final rounds?) l.counterIdleRounds(rounds),
     ];
     return CombatActionRow(
+      icon: AppIcons.blockCounter,
       title: c.name,
       original: c.originalName,
       cost: '${c.value} / ${c.cap}',

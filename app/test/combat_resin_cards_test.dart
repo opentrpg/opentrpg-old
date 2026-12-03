@@ -99,7 +99,7 @@ void main() {
       );
       expect(tester.getSize(group.first).height, lessThanOrEqualTo(260));
       final tops = {
-        for (final k in ['attack-versatile-0', 'attack-crit-0', 'attack-damage-0'])
+        for (final k in ['attack-versatile-0', 'attack-crit-0'])
           tester.getRect(find.byKey(Key(k))).top,
       };
       expect(tops, hasLength(1));

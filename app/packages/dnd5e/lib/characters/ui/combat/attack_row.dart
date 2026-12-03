@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/ui/catalog_detail_links.dart' show DetailInfoButton;
 import '../../../i18n/glossary.dart';
@@ -94,7 +95,7 @@ class _AttackRowState extends State<AttackRow> {
     final a = _attack;
     final name = _name;
     return CombatActionRow(
-      icon: a.isRanged ? AppIcons.bow : AppIcons.sword,
+      icon: a.isRanged ? AppIcons.bow : AppIcons.itemWeapon,
       title: name,
       original: a.originalName,
       actionKind: ActionKind.action,
@@ -109,22 +110,15 @@ class _AttackRowState extends State<AttackRow> {
       info: widget.onDetail == null
           ? null
           : DetailInfoButton(key: Key('detail-item-${a.itemId}'), onPressed: widget.onDetail!),
-      action: FilledButton(
+      action: FilledButton.icon(
         key: Key('attack-roll-${widget.index}'),
         onPressed: _rollAttack,
         onLongPress: _chooseMode,
-        child: Text(l.attacksRollAttack, maxLines: 1, overflow: TextOverflow.ellipsis),
+        icon: const AppIcon(AppIcons.dice),
+        label: Text(l.attacksRollAttack, maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       details: [
-        StatValue(
-          statKey: 'attack.${widget.index}.damage',
-          textKey: Key('attack-damage-text-${widget.index}'),
-          title: l.attacksDamageTitle(name),
-          text: a.damage.isEmpty ? l.attacksNoDamage : damageWithTypeLabel(a.damage, a.damageType),
-          totalText: a.damageBreakdown == null ? null : formatModifier(a.damageBreakdown!.total),
-          breakdown: a.damage.isEmpty ? null : a.damageBreakdown,
-          style: numericStyle(theme.textTheme.bodyMedium),
-        ),
+        AttackDamageValue(index: widget.index, attack: a, name: name),
         AttackFacts(index: widget.index, attack: a),
         AttackWarnings(index: widget.index, warnings: a.warnings),
         if (_dealt case final amount? when widget.onDealt != null)
@@ -169,7 +163,7 @@ class _AttackRowState extends State<AttackRow> {
           selected: _critical,
           onSelected: (value) => setState(() => _critical = value),
         ),
-        FilledButton.tonal(
+        FilledButton.tonalIcon(
           key: Key('attack-damage-${widget.index}'),
           style: tonalButtonStyle(context)
               .merge(FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12))),
@@ -187,7 +181,8 @@ class _AttackRowState extends State<AttackRow> {
                   ),
                   onResult: (result) => mounted ? setState(() => _dealt = result.total) : null,
                 ),
-          child: Text(l.attacksRollDamage),
+          icon: const AppIcon(AppIcons.dice),
+          label: Text(l.attacksRollDamage),
         ),
       ],
     );

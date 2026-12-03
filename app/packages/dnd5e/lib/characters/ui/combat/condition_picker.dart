@@ -7,6 +7,7 @@ import '../../../catalog/ui/catalog_detail_links.dart' show DetailInfoButton;
 import '../../../catalog/ui/condition_sheet.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/character_format.dart';
+import '../../../ui/rule_icon_widgets.dart';
 
 Future<Condition?> showConditionPicker(
   BuildContext context, {
@@ -71,6 +72,7 @@ class ConditionPicker extends ConsumerWidget {
             final (:condition, :title) = available[i];
             return ListTile(
               key: Key('pick-condition-${condition.index}'),
+              leading: conditionRowIcon(condition.index),
               title: Text(title),
               trailing: DetailInfoButton(
                 key: Key('condition-info-${condition.index}'),

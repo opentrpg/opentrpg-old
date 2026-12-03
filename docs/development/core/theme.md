@@ -75,6 +75,10 @@
   the container carries the key `row-icon-frame`.
 - `IconLabel` (icon, 6 px, text that ellipsizes) and `IconTab` (a `Tab` holding an `IconLabel`)
   put an icon before a short label; tabs keep their height.
+- Buttons that roll dice carry `AppIcons.dice` as their icon (`FilledButton.icon`, `TextButton.icon`).
+- D&D 5e rows: attacks (`itemWeapon` or `bow`), spells by school, resources and class panel rows by
+  block (`blockIconOf`), item rows by category, conditions and damage types through
+  `conditionGlyph` / `damageTypeGlyph` / `conditionRowIcon` (`ui/rule_icon_widgets.dart`).
 - `GameSystemCapabilities.itemCategoryIcon` gives the icon of an item row; the D&D 5e mapping of
   conditions, damage types, abilities and schools is `rule_icons.dart` (unknown keys give no icon,
   so the label shows alone).

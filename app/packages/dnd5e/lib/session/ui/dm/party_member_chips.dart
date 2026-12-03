@@ -9,6 +9,7 @@ import '../../../characters/domain/character_format.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../party_models.dart';
 import '../../../characters/domain/rest_descriptions.dart';
+import '../../../ui/rule_icon_widgets.dart';
 
 class PartyMemberChips extends StatelessWidget {
   const PartyMemberChips({super.key, required this.member, this.conditionNames = const {}});
@@ -79,7 +80,9 @@ class PartyMemberChips extends StatelessWidget {
         for (final c in m.conditions)
           Chip(
             key: Key('party-condition-${m.id}-${c.index}'),
-            avatar: AppIcon(AppIcons.chains, size: 16, color: tokens.boneMuted),
+            avatar:
+                conditionGlyph(c.index, color: tokens.boneMuted) ??
+                AppIcon(AppIcons.chains, size: 16, color: tokens.boneMuted),
             label: Text(conditionTitle(l, c.index, conditionNames[c.index], c.note)),
             visualDensity: VisualDensity.compact,
             padding: EdgeInsets.zero,
@@ -87,6 +90,7 @@ class PartyMemberChips extends StatelessWidget {
         if (m.exhaustionLevel > 0)
           Chip(
             key: Key('party-exhaustion-${m.id}'),
+            avatar: conditionGlyph('exhaustion', color: tokens.boneMuted),
             label: Text(l.partyMemberExhaustion(m.exhaustionLevel)),
             visualDensity: VisualDensity.compact,
             padding: EdgeInsets.zero,

@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/core/theme/icon_label.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../../catalog/domain/catalog_format.dart';
@@ -10,6 +12,7 @@ import '../models.dart';
 import 'override_mark.dart';
 import 'sheet_tab_support.dart';
 import '../../dice/d20_rolls.dart';
+import '../../ui/rule_icons.dart';
 
 class AbilityCard extends StatelessWidget {
   const AbilityCard({super.key, required this.character, required this.abilityKey});
@@ -36,7 +39,13 @@ class AbilityCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(abilityLabel(l, abilityKey), style: theme.textTheme.labelMedium),
+            IconLabel(
+              abilityIcon(abilityKey) ?? AppIcons.dice,
+              abilityLabel(l, abilityKey),
+              key: Key('ability-label-$abilityKey'),
+              size: 14,
+              style: theme.textTheme.labelMedium,
+            ),
             Text(
               formatModifier(ability.modifier),
               style: sheetNumeric(theme.textTheme.headlineSmall),

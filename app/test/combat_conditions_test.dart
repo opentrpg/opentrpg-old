@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/combat_tabs.dart';
 
 import 'combat_fixtures.dart';
+import 'helpers/icon_expect.dart';
 
 void main() {
   group('conditions', () {
@@ -27,10 +29,26 @@ void main() {
         findsOneWidget,
       );
       expect(statesCombat(tester), 'Envenenado');
+      expectIconBefore(
+        tester,
+        find.descendant(
+          of: chipCombat('condition-poisoned'),
+          matching: find.byKey(const Key('condition-icon-poisoned')),
+        ),
+        find.descendant(of: chipCombat('condition-poisoned'), matching: find.text('Envenenado')),
+        expected: AppIcons.conditionPoisoned,
+      );
 
       await tapCombat(tester, 'condition-add');
       expect(find.byKey(const Key('pick-condition-poisoned')), findsNothing);
       expect(find.byKey(const Key('pick-condition-prone')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('pick-condition-prone')),
+          matching: find.byKey(const Key('condition-row-icon-prone')),
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
 

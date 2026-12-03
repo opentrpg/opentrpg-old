@@ -15,6 +15,7 @@ import 'compendium_lists.dart';
 import 'condition_sheet.dart';
 import 'detail_widgets.dart';
 import '../../ui/measure_format.dart';
+import '../../ui/rule_icon_widgets.dart';
 
 class CompendiumClassesTab extends ConsumerWidget {
   const CompendiumClassesTab({super.key});
@@ -114,6 +115,7 @@ class CompendiumConditionsTab extends ConsumerWidget {
       emptyText: context.l5e.catalogCompendiumNoConditions,
       itemBuilder: (context, c) => ListTile(
         key: Key('condition-${c.index}'),
+        leading: conditionRowIcon(c.index),
         title: NameWithSource(c.displayName, c.source),
         subtitle: c.displayName == c.originalName
             ? null

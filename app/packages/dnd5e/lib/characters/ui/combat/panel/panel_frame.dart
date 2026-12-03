@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../../ui/action_type.dart';
 import '../combat_rows.dart';
+import '../resource_row.dart' show maxPipResource;
 import 'panel_context.dart';
 import 'panel_rows.dart';
 
@@ -10,6 +12,14 @@ ActionKind? actionKindOf(PanelActionKind? kind) => switch (kind) {
   PanelActionKind.bonus => ActionKind.bonusAction,
   PanelActionKind.reaction => ActionKind.reaction,
   null => null,
+};
+
+AppIcons? blockIconOf(PanelRow row) => switch (row) {
+  CounterRow(:final uses) => uses.max > maxPipResource ? AppIcons.blockCounter : AppIcons.blockUses,
+  PoolRow() => AppIcons.blockAmountPool,
+  DieRow() => AppIcons.blockDicePool,
+  ActionRow(:final endable) => endable ? AppIcons.blockState : null,
+  NoteRow() || ListRow() => null,
 };
 
 class PanelFrame extends StatelessWidget {
@@ -36,7 +46,7 @@ class PanelFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final feature = row.feature;
     return CombatActionRow(
-      icon: row.icon,
+      icon: row.icon ?? blockIconOf(row),
       title: title ?? panel.titleOf(row),
       actionKind: actionKindOf(row.actionKind),
       cost: cost,

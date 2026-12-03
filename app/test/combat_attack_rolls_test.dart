@@ -1,12 +1,17 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/activity/activity_repository.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/row_icon.dart';
+import 'package:opentrpg_dnd5e/characters/ui/combat/combat_action_row.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/combat_tabs.dart';
 
 import 'combat_fixtures.dart';
+import 'helpers/icon_expect.dart';
 
 void main() {
   group('attacks and dice', () {
@@ -19,6 +24,30 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('dice-breakdown'))).data, '[14] + 5');
       expect(find.text('Attack: Longsword'), findsOneWidget);
       expect(find.byKey(const Key('dice-critical')), findsNothing);
+    });
+
+    testWidgets('the attack row shows its weapon, damage type and dice icons', (tester) async {
+      await pumpCombat(tester, characters: repoCombat());
+      final row = find.ancestor(
+        of: find.byKey(const Key('attack-roll-0')),
+        matching: find.byType(CombatActionRow),
+      );
+      expect(
+        tester.widget<RowIcon>(find.descendant(of: row, matching: find.byType(RowIcon))).icon,
+        AppIcons.itemWeapon,
+      );
+      expectIconBefore(
+        tester,
+        find.byKey(const Key('damage-type-icon-slashing')),
+        find.byKey(const Key('attack-damage-text-0')),
+        expected: AppIcons.damageSlashing,
+      );
+      expectIconBefore(
+        tester,
+        find.descendant(of: find.byKey(const Key('attack-roll-0')), matching: find.byType(AppIcon)),
+        find.descendant(of: find.byKey(const Key('attack-roll-0')), matching: find.byType(Text)),
+        expected: AppIcons.dice,
+      );
     });
 
     testWidgets('the attack rolled from the Combat tab of the sheet reaches the DM', (

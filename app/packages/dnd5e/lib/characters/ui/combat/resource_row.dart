@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
@@ -49,6 +51,11 @@ class ResourceRow extends ConsumerWidget {
     final dice = r.dice;
     final timing = [?r.timing.labelOf(l), for (final a in r.allows) a.labelOf(l)];
     return CombatActionRow(
+      icon: dice != null
+          ? AppIcons.blockDicePool
+          : isPool
+          ? AppIcons.blockCounter
+          : AppIcons.blockUses,
       title: r.name,
       original: r.originalName,
       cost: isPool ? null : '$remaining / ${r.max}',
@@ -153,7 +160,7 @@ class ResourceRow extends ConsumerWidget {
             onPressed: canEdit && remaining > 0
                 ? () => _actions(ref).spendAndRoll(context, dice)
                 : null,
-            icon: const Icon(Icons.casino_outlined),
+            icon: const AppIcon(AppIcons.dice),
             label: Text(l.resourcesRollDie(dice)),
           ),
         if (r.rechargeRoll case final roll?)

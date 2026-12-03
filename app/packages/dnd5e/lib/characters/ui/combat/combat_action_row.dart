@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/row_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/detail_widgets.dart';
 
@@ -59,7 +59,7 @@ class CombatActionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-    final indent = icon == null ? 0.0 : 32.0;
+    final indent = icon == null ? 0.0 : RowIcon.extentOf(context) + 8;
     final kind = actionKind;
     final titleStyle = theme.textTheme.titleMedium?.copyWith(
       fontFamily: theme.textTheme.bodyLarge?.fontFamily,
@@ -94,10 +94,7 @@ class CombatActionRow extends StatelessWidget {
               Row(
                 children: [
                   if (icon != null)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: AppIcon(icon!, size: 24, color: theme.colorScheme.primary),
-                    ),
+                    Padding(padding: const EdgeInsets.only(right: 8), child: RowIcon(icon!)),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
@@ -94,6 +95,7 @@ class ResourcesSection extends ConsumerWidget {
             for (final item in once)
               CombatActionRow(
                 key: Key('once-${item.key}'),
+                icon: AppIcons.blockUses,
                 title: item.name,
                 cost: item.used ? l.resourcesOnceUsed : l.resourcesOncePerLongRest,
                 subtitle: l.resourcesOnceSubtitle,

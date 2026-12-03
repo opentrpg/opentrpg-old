@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/ui/requirement_chips.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/data/models.dart' show SpellDetail;
 import '../../../catalog/ui/catalog_detail_links.dart';
@@ -17,6 +19,8 @@ import 'spell_row_data.dart';
 import 'spell_row_facts.dart';
 import 'spell_row_rolls.dart';
 import 'slot_trigger_prompt.dart';
+
+import '../../../ui/rule_icons.dart';
 
 class SpellRow extends ConsumerStatefulWidget {
   const SpellRow({
@@ -78,7 +82,7 @@ class _SpellRowState extends ConsumerState<SpellRow>
         (widget.castable || widget.spell.classIndex == 'wizard');
 
     return CombatActionRow(
-      icon: null,
+      icon: schoolIcon(d.school) ?? AppIcons.spellbook,
       title: d.name,
       actionKind: d.castingTime == null ? null : timing.kind,
       actionLabel: d.castingTime == null ? null : timing.label,
@@ -153,11 +157,12 @@ class _SpellRowState extends ConsumerState<SpellRow>
       actions: [
         if (channel.isNotEmpty) SpellChannelToggle(spellIndex: spellIndex, names: channel),
         if (rolls && d.attackType != null)
-          FilledButton(
+          FilledButton.icon(
             key: Key('spell-attack-$spellIndex'),
             onPressed: rollSpellAttack,
             onLongPress: chooseSpellAttackMode,
-            child: Text(l.spellsRollAttack),
+            icon: const AppIcon(AppIcons.dice),
+            label: Text(l.spellsRollAttack),
           ),
         if (rolls && damage != null)
           FilterChip(
@@ -167,18 +172,20 @@ class _SpellRowState extends ConsumerState<SpellRow>
             onSelected: (value) => setState(() => isCritical = value),
           ),
         if (rolls && damage != null)
-          FilledButton.tonal(
+          FilledButton.tonalIcon(
             key: Key('spell-damage-$spellIndex'),
             style: tonalButtonStyle(context),
             onPressed: rollSpellDamage,
-            child: Text(l.spellsRollDamage),
+            icon: const AppIcon(AppIcons.dice),
+            label: Text(l.spellsRollDamage),
           ),
         if (rolls && heal != null)
-          FilledButton.tonal(
+          FilledButton.tonalIcon(
             key: Key('spell-heal-$spellIndex'),
             style: tonalButtonStyle(context),
             onPressed: rollSpellHeal,
-            child: Text(l.spellsRollHeal),
+            icon: const AppIcon(AppIcons.dice),
+            label: Text(l.spellsRollHeal),
           ),
         if (offerRitual)
           OutlinedButton(

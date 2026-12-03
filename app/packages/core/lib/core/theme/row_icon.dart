@@ -17,6 +17,9 @@ class RowIcon extends StatelessWidget {
   static const double padding = 4;
   static const double radius = 4;
 
+  static double extentOf(BuildContext context, {double size = 20}) =>
+      context.appStyle.rowIconFrame == RowIconFrame.none ? size : size + 2 * padding + 2;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;

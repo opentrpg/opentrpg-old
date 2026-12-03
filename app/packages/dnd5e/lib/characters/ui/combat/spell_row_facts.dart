@@ -14,6 +14,7 @@ import 'spell_row_casting.dart';
 import 'spell_row_data.dart';
 import 'spells_section.dart';
 import 'trigger_chips.dart';
+import '../../../ui/rule_icon_widgets.dart';
 
 mixin SpellRowFacts on ConsumerState<SpellRow>, SpellRowData, SpellRowCasting {
   String attackLabel(Dnd5eLocalizations l) => switch (spellDetail.attackType) {
@@ -103,19 +104,22 @@ mixin SpellRowFacts on ConsumerState<SpellRow>, SpellRowData, SpellRowCasting {
       if (source != null)
         factRow(
           l.spellsDamage,
-          StatValue(
-            statKey: 'spell.$spellIndex.damage',
-            title: l.spellsDamageTitle(d.name),
-            text: [source.dice.replaceAll(RegExp(r'\s+'), ''), ?damageType].join(' '),
-            totalText: [damage ?? source.dice, ?damageType].join(' '),
-            lines: [
-              source.byCharacterLevel
-                  ? l.spellsTableCharacterLevel(c.totalLevel, source.dice)
-                  : l.spellsTableLevel(level, source.dice),
-              if (isCritical && damage != null) l.spellsCriticalDoubled(damage),
-              l.spellsNoAbilityModifier,
-            ],
-            style: style,
+          WithGlyph(
+            glyph: damageTypeGlyph(spellDetail.damageType),
+            child: StatValue(
+              statKey: 'spell.$spellIndex.damage',
+              title: l.spellsDamageTitle(d.name),
+              text: [source.dice.replaceAll(RegExp(r'\s+'), ''), ?damageType].join(' '),
+              totalText: [damage ?? source.dice, ?damageType].join(' '),
+              lines: [
+                source.byCharacterLevel
+                    ? l.spellsTableCharacterLevel(c.totalLevel, source.dice)
+                    : l.spellsTableLevel(level, source.dice),
+                if (isCritical && damage != null) l.spellsCriticalDoubled(damage),
+                l.spellsNoAbilityModifier,
+              ],
+              style: style,
+            ),
           ),
         ),
       if (heal != null && healFormula != null)

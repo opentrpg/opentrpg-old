@@ -2,9 +2,12 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/character_tabs.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 import 'helpers/character_fakes.dart';
 import 'sheet_rules_fixtures.dart';
+import 'helpers/icon_expect.dart';
 
 void main() {
   group('Defenses', () {
@@ -43,6 +46,33 @@ void main() {
       expect(find.text('veneno · Escamado'), findsOneWidget);
       expect(find.byKey(const Key('condition-immunity-charmed')), findsOneWidget);
       expect(find.text('hechizado · Mente firme (nivel 3)'), findsOneWidget);
+      expectIconBefore(
+        tester,
+        find.byKey(const Key('damage-type-icon-cold')),
+        find.descendant(
+          of: find.byKey(const Key('resistance-cold')),
+          matching: find.textContaining('Escamado'),
+        ),
+        expected: AppIcons.damageCold,
+      );
+      expectIconBefore(
+        tester,
+        find.byKey(const Key('condition-icon-charmed')),
+        find.text('hechizado · Mente firme (nivel 3)'),
+        expected: AppIcons.conditionCharmed,
+      );
+      expectIconBefore(
+        tester,
+        find.descendant(
+          of: find.byKey(const Key('ability-label-wis')),
+          matching: find.byType(AppIcon),
+        ),
+        find.descendant(
+          of: find.byKey(const Key('ability-label-wis')),
+          matching: find.byType(Text),
+        ),
+        expected: AppIcons.abilityWisdom,
+      );
       expect(find.byKey(const Key('lost-save-wis')), findsOneWidget);
       expect(find.textContaining('Renuncia (dote inicial)'), findsOneWidget);
       expect(find.byKey(const Key('lost-skills')), findsOneWidget);

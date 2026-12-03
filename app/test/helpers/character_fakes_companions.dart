@@ -11,6 +11,9 @@ mixin FakeCompanionOps on FakeCharactersBase {
 
   final List<String> companionIdCalls = [];
   final List<({String beastIndex, String name})> companionAdds = [];
+  final List<({String? ability, String? archetype, int? hitDiceRolled})> companionChoiceDetails =
+      [];
+  final List<Map<String, int>> companionImprovements = [];
 
   Map<String, dynamic> _companion(String id, String? companionId) {
     final json = characterJson(id);
@@ -29,9 +32,17 @@ mixin FakeCompanionOps on FakeCharactersBase {
     required String beastIndex,
     required String name,
     String? companionId,
+    String? ability,
+    String? archetype,
+    int? hitDiceRolled,
   }) async {
     failIfConfigured();
     companionChoices.add((beastIndex: beastIndex, name: name));
+    companionChoiceDetails.add((
+      ability: ability,
+      archetype: archetype,
+      hitDiceRolled: hitDiceRolled,
+    ));
     final json = characterJson(id);
     final existing = companionId == null
         ? json['companion'] as Map<String, dynamic>?
@@ -62,9 +73,12 @@ mixin FakeCompanionOps on FakeCharactersBase {
     String id, {
     required String beastIndex,
     required String name,
+    String? ability,
+    String? archetype,
   }) async {
     failIfConfigured();
     companionAdds.add((beastIndex: beastIndex, name: name));
+    companionChoiceDetails.add((ability: ability, archetype: archetype, hitDiceRolled: null));
     final json = characterJson(id);
     final list = [
       ...((json['companions'] as List?) ??
@@ -77,6 +91,18 @@ mixin FakeCompanionOps on FakeCharactersBase {
     json['companions'] = list;
     json['companion'] = list.first;
     json['companionPending'] = false;
+    return get(id);
+  }
+
+  @override
+  Future<CharacterDetail> setCompanionImprovements(
+    String id,
+    String companionId,
+    Map<String, int> bonuses,
+  ) async {
+    failIfConfigured();
+    companionImprovements.add(bonuses);
+    _companion(id, companionId)['abilityBonuses'] = bonuses;
     return get(id);
   }
 

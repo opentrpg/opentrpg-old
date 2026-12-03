@@ -15,7 +15,10 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   owner of a draft change it at once; the owner of an active character asks the DM through a
   `RetrainChoice` change request.
 - Companions: several are allowed, of any catalog creature type, chosen through a subclass feature
-  with a companion rule. Only a DM removes one.
+  with a companion rule. Only a DM removes one through the single-companion route. `CompanionPlanner`
+  builds a `CompanionOwner` (character, sheet, grant) once and reuses it for every stat. Improvements
+  earned are the owner's ability score improvement choices created after the companion; a player may
+  only add points, taking them back is for a DM.
 
 ## Choice flows
 

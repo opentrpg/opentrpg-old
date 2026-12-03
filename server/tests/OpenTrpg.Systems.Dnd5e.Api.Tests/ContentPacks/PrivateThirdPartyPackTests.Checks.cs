@@ -52,12 +52,13 @@ public partial class PrivateThirdPartyPackTests
         var system = detail.System();
         if (system.CompanionPending && system.CompanionFeature is { } feature)
         {
-            var cr = Math.Min(feature.ChallengeBudget ?? feature.MaxChallengeRating, feature.MaxChallengeRating);
-            var creature = feature.Creatures.FirstOrDefault(c => c.ChallengeRating <= cr)?.Index;
-            if (creature is null && feature.CreatureIndexes.Count == 0)
+            var filter = feature.Creatures.Filter;
+            var cr = Math.Min(feature.Group.ChallengeBudget ?? filter?.MaxChallengeRating ?? 30, filter?.MaxChallengeRating ?? 30);
+            var creature = feature.Creatures.Options.FirstOrDefault(c => c.ChallengeRating <= cr)?.Index;
+            if (creature is null && filter is not null)
             {
-                var beasts = await GetAsync<List<CreatureSummaryDto>>(s.Player.Client, $"{CatalogUrl}/creatures?type=beast&maxCr={cr.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
-                creature = beasts.FirstOrDefault(b => b.ChallengeRating <= cr && (feature.Sizes.Count == 0 || feature.Sizes.Contains(b.Size, StringComparer.OrdinalIgnoreCase)))?.Index;
+                var beasts = await GetAsync<List<CreatureSummaryDto>>(s.Player.Client, $"{CatalogUrl}/creatures?type={filter.Types[0]}&maxCr={cr.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
+                creature = beasts.FirstOrDefault(b => b.ChallengeRating <= cr && (filter.Sizes.Count == 0 || filter.Sizes.Contains(b.Size, StringComparer.OrdinalIgnoreCase)))?.Index;
             }
 
             if (creature is null)
@@ -66,7 +67,13 @@ public partial class PrivateThirdPartyPackTests
                 return;
             }
 
-            var chosen = await s.Player.Client.PutAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/companion", new { beastIndex = creature, name = "Compañero" });
+            var chosen = await s.Player.Client.PutAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/companion", new
+            {
+                beastIndex = creature,
+                name = "Compañero",
+                ability = feature.AbilityChoice?.From[0],
+                archetype = feature.Archetypes.FirstOrDefault()?.Key,
+            });
             if (chosen.StatusCode != HttpStatusCode.OK)
             {
                 problems.Add($"{where}: choose companion {creature} {(int)chosen.StatusCode} {await chosen.Content.ReadAsStringAsync()}");

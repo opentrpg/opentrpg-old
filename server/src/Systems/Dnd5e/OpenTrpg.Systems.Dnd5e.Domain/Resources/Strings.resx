@@ -639,17 +639,38 @@
   <data name="SheetCompanionCharacterAbility" xml:space="preserve">
     <value>Character {0}</value>
   </data>
+  <data name="SheetCompanionCharacterArmorClass" xml:space="preserve">
+    <value>Character AC</value>
+  </data>
+  <data name="SheetCompanionCharacterHitPoints" xml:space="preserve">
+    <value>Character HP maximum</value>
+  </data>
   <data name="SheetCompanionCharacterLevel" xml:space="preserve">
     <value>Character level</value>
   </data>
   <data name="SheetCompanionCharacterProficiencyLabel" xml:space="preserve">
     <value>Character proficiency</value>
   </data>
+  <data name="SheetCompanionCharacterSpellAttack" xml:space="preserve">
+    <value>Character spell attack</value>
+  </data>
+  <data name="SheetCompanionCharacterSpellDc" xml:space="preserve">
+    <value>Character spell save DC</value>
+  </data>
   <data name="SheetCompanionClassLevel" xml:space="preserve">
     <value>{0} level</value>
   </data>
+  <data name="SheetCompanionCreatureAbility" xml:space="preserve">
+    <value>Creature {0}</value>
+  </data>
   <data name="SheetCompanionCreatureModifierLabel" xml:space="preserve">
     <value>Creature modifier</value>
+  </data>
+  <data name="SheetCompanionCreatureProficiency" xml:space="preserve">
+    <value>Creature proficiency</value>
+  </data>
+  <data name="SheetCompanionCreatureSpeed" xml:space="preserve">
+    <value>Creature speed</value>
   </data>
   <data name="SheetCompanionFeatureBonusLabel" xml:space="preserve">
     <value>Feature bonus</value>
@@ -657,26 +678,23 @@
   <data name="SheetCompanionHalfClassLevel" xml:space="preserve">
     <value>Half {0} level</value>
   </data>
+  <data name="SheetCompanionHitDiceAverage" xml:space="preserve">
+    <value>Hit dice {0} (average)</value>
+  </data>
+  <data name="SheetCompanionHitDiceRolled" xml:space="preserve">
+    <value>Hit dice {0} (rolled)</value>
+  </data>
   <data name="SheetCompanionHitPointsInput" xml:space="preserve">
     <value>Provide a change (delta) or the current value (current) of the hit points.</value>
   </data>
   <data name="SheetCompanionHitPointsRange" xml:space="preserve">
     <value>The companion's hit points must be between 0 and {0}.</value>
   </data>
-  <data name="SheetCompanionHpPerClassLevel" xml:space="preserve">
-    <value>{0} × {1} level ({2})</value>
-  </data>
   <data name="SheetCompanionNameRequired" xml:space="preserve">
     <value>Provide the companion's name.</value>
   </data>
   <data name="SheetCompanionNameTooLong" xml:space="preserve">
     <value>The companion's name cannot exceed {0} characters.</value>
-  </data>
-  <data name="SheetCompanionTerm" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
-  <data name="SheetCompanionTermFactor" xml:space="preserve">
-    <value>{0} × {1} ({2})</value>
   </data>
   <data name="SheetConcentrationAtZeroHitPoints" xml:space="preserve">
     <value>Concentration cannot be maintained at 0 hit points.</value>

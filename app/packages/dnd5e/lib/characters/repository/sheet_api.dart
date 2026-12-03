@@ -85,10 +85,19 @@ mixin CharacterSheetApi on Dnd5eRepositoryBase {
     required String beastIndex,
     required String name,
     String? companionId,
+    String? ability,
+    String? archetype,
+    int? hitDiceRolled,
   }) async {
     final response = await client.dio.put<Map<String, dynamic>>(
       companionPath(id, companionId),
-      data: {'beastIndex': beastIndex, 'name': name},
+      data: {
+        'beastIndex': beastIndex,
+        'name': name,
+        'ability': ?ability,
+        'archetype': ?archetype,
+        'hitDiceRolled': ?hitDiceRolled,
+      },
     );
     if (response.statusCode == 202) {
       return PendingApproval(ChangeRequest.fromJson(response.data!));
@@ -100,11 +109,25 @@ mixin CharacterSheetApi on Dnd5eRepositoryBase {
     String id, {
     required String beastIndex,
     required String name,
+    String? ability,
+    String? archetype,
   }) async => CharacterDetail.fromJson(
     await jsonRequest(
       'POST',
       '$dnd5eRoot/characters/$id/companions',
-      data: {'beastIndex': beastIndex, 'name': name},
+      data: {'beastIndex': beastIndex, 'name': name, 'ability': ?ability, 'archetype': ?archetype},
+    ),
+  );
+
+  Future<CharacterDetail> setCompanionImprovements(
+    String id,
+    String companionId,
+    Map<String, int> bonuses,
+  ) async => CharacterDetail.fromJson(
+    await jsonRequest(
+      'PUT',
+      '$dnd5eRoot/characters/$id/companions/$companionId/improvements',
+      data: {'bonuses': bonuses},
     ),
   );
 

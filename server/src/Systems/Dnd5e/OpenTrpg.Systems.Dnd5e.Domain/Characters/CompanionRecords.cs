@@ -1,16 +1,15 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
-using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
-using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Domain.Characters;
-using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 public sealed record CompanionDamage(string Dice, string? Type);
 
-public sealed record CompanionBeastAction(string Name, string Description, int? AttackBonus, IReadOnlyList<CompanionDamage> Damage, bool IsMultiattack);
+public sealed record CompanionSave(int Dc, string Ability);
+
+public sealed record CompanionBeastAction(string Name, string Description, int? AttackBonus, IReadOnlyList<CompanionDamage> Damage, bool IsMultiattack)
+{
+    public CompanionSave? Save { get; init; }
+}
 
 public sealed record CompanionBeast(
     string Index,
@@ -25,10 +24,20 @@ public sealed record CompanionBeast(
 {
     public IReadOnlyDictionary<string, int> Abilities { get; init; } = new Dictionary<string, int>();
 
-    public int Modifier(string ability) => (int)Math.Floor((Abilities.GetValueOrDefault(ability, 10) - 10) / 2.0);
+    public IReadOnlyDictionary<string, int> Speeds { get; init; } = new Dictionary<string, int>();
+
+    public int ProficiencyBonus { get; init; } = 2;
+
+    public int HitDie { get; init; } = 8;
+
+    public int HitDiceCount { get; init; }
+
+    public int Modifier(string ability) => Rules.AbilityRules.Modifier(Abilities.GetValueOrDefault(ability, 10));
 }
 
-public sealed record CompanionContext(int CharacterLevel, Func<string, int> Modifier);
+public sealed record CompanionHitDiceRoll(bool Roll, int? Rolled, int? RolledCount);
+
+public sealed record CompanionHitDice(string Text, int Count, int Max, bool Pending);
 
 public sealed record CompanionAttack(
     string Name,
@@ -36,11 +45,23 @@ public sealed record CompanionAttack(
     ValueBreakdown? AttackBonus,
     IReadOnlyList<CompanionDamage> Damage,
     ValueBreakdown? DamageBonus,
-    bool IsMultiattack);
+    bool IsMultiattack)
+{
+    public CompanionSave? Save { get; init; }
+}
 
 public sealed record CompanionStatBlock(
     ValueBreakdown ArmorClass,
     ValueBreakdown HitPointsMax,
     IReadOnlyDictionary<string, ValueBreakdown> SavingThrows,
     IReadOnlyDictionary<string, ValueBreakdown> Skills,
-    IReadOnlyList<CompanionAttack> Attacks);
+    IReadOnlyList<CompanionAttack> Attacks)
+{
+    public IReadOnlyDictionary<string, int> Abilities { get; init; } = new Dictionary<string, int>();
+
+    public IReadOnlyDictionary<string, ValueBreakdown> Speeds { get; init; } = new Dictionary<string, ValueBreakdown>();
+
+    public ValueBreakdown? SaveDc { get; init; }
+
+    public CompanionHitDice? HitDice { get; init; }
+}

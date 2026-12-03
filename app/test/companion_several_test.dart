@@ -20,14 +20,25 @@ void main() {
           ...makeCharacterJson(status: 'Active', combat: makeCombatJson()),
           'companionFeature': {
             ...makeCompanionFeatureJson(),
-            'maxCount': 2,
-            'challengeBudget': 1.0,
-            'challengeBudgetText': '1',
-            'creatures': [
-              creature('sequito-ejemplo-titere', 'Títere de ejemplo', 0.25, '1/4'),
-              creature('sequito-ejemplo-penumbra', 'Penumbra de ejemplo', 0.5, '1/2'),
-              creature('sequito-ejemplo-mole', 'Mole de ejemplo', 1, '1'),
-            ],
+            'creatures': {
+              'indexes': [
+                'sequito-ejemplo-titere',
+                'sequito-ejemplo-penumbra',
+                'sequito-ejemplo-mole',
+              ],
+              'filter': null,
+              'options': [
+                creature('sequito-ejemplo-titere', 'Títere de ejemplo', 0.25, '1/4'),
+                creature('sequito-ejemplo-penumbra', 'Penumbra de ejemplo', 0.5, '1/2'),
+                creature('sequito-ejemplo-mole', 'Mole de ejemplo', 1, '1'),
+              ],
+            },
+            'group': {
+              'maxCount': 2,
+              'maxCountText': 'owner:prof',
+              'challengeBudget': 1.0,
+              'challengeBudgetText': '1',
+            },
           },
           'companionPending': false,
           'companions': [
@@ -102,7 +113,7 @@ void main() {
 
       expect(characters.companionIdCalls, ['cp1']);
       expect(find.byKey(const Key('companion-pending')), findsOneWidget);
-      expect(find.text('Vínculo de ejemplo: choose a creature from the list.'), findsOneWidget);
+      expect(find.text('Familiar de ejemplo: choose a creature from the list.'), findsOneWidget);
     });
   });
 }

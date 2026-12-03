@@ -7,6 +7,7 @@ import '../../models.dart';
 import 'combat_support.dart';
 import 'companion_card_actions.dart';
 import 'companion_facts.dart';
+import 'companion_growth.dart';
 import 'companion_hp_tracker.dart';
 
 class CompanionCard extends ConsumerStatefulWidget {
@@ -78,6 +79,12 @@ class _CompanionCardState extends ConsumerState<CompanionCard> with CompanionCar
               l.companionBeastMissing,
               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
             ),
+          CompanionGrowth(
+            character: widget.character,
+            companion: p,
+            companionId: companionId,
+            canEdit: widget.canEdit,
+          ),
           CompanionHpTracker(companion: p, amount: amount, canEdit: widget.canEdit, onTrack: track),
           CompanionFacts(companion: p),
         ],

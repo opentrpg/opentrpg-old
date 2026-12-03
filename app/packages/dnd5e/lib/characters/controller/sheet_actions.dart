@@ -32,12 +32,18 @@ mixin SheetActions on CharacterControllerBase {
     required String beastIndex,
     required String name,
     String? companionId,
+    String? ability,
+    String? archetype,
+    int? hitDiceRolled,
   }) async {
     final result = await repository.setCompanion(
       id,
       beastIndex: beastIndex,
       name: name,
       companionId: companionId,
+      ability: ability,
+      archetype: archetype,
+      hitDiceRolled: hitDiceRolled,
     );
     switch (result) {
       case Saved(:final detail):
@@ -59,8 +65,23 @@ mixin SheetActions on CharacterControllerBase {
     return result;
   }
 
-  Future<void> addCompanion({required String beastIndex, required String name}) async =>
-      core.apply(await repository.addCompanion(id, beastIndex: beastIndex, name: name));
+  Future<void> addCompanion({
+    required String beastIndex,
+    required String name,
+    String? ability,
+    String? archetype,
+  }) async => core.apply(
+    await repository.addCompanion(
+      id,
+      beastIndex: beastIndex,
+      name: name,
+      ability: ability,
+      archetype: archetype,
+    ),
+  );
+
+  Future<void> setCompanionImprovements(String companionId, Map<String, int> bonuses) async =>
+      core.apply(await repository.setCompanionImprovements(id, companionId, bonuses));
 
   Future<void> trackCompanionHp({int? delta, int? current, String? companionId}) async =>
       core.apply(

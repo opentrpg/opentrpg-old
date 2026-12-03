@@ -1,197 +1,89 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
-using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Domain.Characters;
-using OpenTrpg.Systems.Dnd5e.Domain.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog.Formulas;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 public static partial class CompanionCalculator
 {
-    public static string BeastArmorClassLabel => Strings.SheetCompanionBeastArmorClassLabel;
-    public static string BeastHitPointsLabel => Strings.SheetCompanionBeastHitPointsLabel;
-    public static string BeastBonusLabel => Strings.SheetCompanionBeastBonusLabel;
-    public static string BeastAttackLabel => Strings.SheetCompanionBeastAttackLabel;
-    public static string BeastDamageLabel => Strings.SheetCompanionBeastDamageLabel;
-    public static string CharacterProficiencyLabel => Strings.SheetCompanionCharacterProficiencyLabel;
-    public static string FeatureBonusLabel => Strings.SheetCompanionFeatureBonusLabel;
-    public static string CreatureModifierLabel => Strings.SheetCompanionCreatureModifierLabel;
-
     public static CompanionStatBlock Calculate(
-        CompanionBeast beast,
         CompanionRule rule,
+        CompanionVariables variables,
         string classIndex,
-        int classLevel,
-        int proficiencyBonus,
-        int? hitPointsMaxOverride = null,
-        CompanionContext? context = null)
+        CompanionHitDiceRoll? roll = null,
+        int? hitPointsMaxOverride = null)
     {
-        ArgumentNullException.ThrowIfNull(beast);
         ArgumentNullException.ThrowIfNull(rule);
+        ArgumentNullException.ThrowIfNull(variables);
+        var beast = variables.Self;
+        var context = new Context(rule, variables, classIndex);
 
-        var addProficiency = rule.ProficiencyBonusFromCharacter;
-        var bonuses = rule.Bonuses;
-        var armor = new BreakdownBuilder().Add(BreakdownSources.Base, BeastArmorClassLabel, beast.ArmorClass);
-        if (addProficiency)
-        {
-            armor.Add(BreakdownSources.Proficiency, CharacterProficiencyLabel, proficiencyBonus);
-        }
-
-        AddBonus(armor, bonuses.ArmorClass, proficiencyBonus);
-
-        var hitPoints = rule.HitPointsTerms is { } terms
-            ? HitPointsFormula(terms, beast, classIndex, classLevel, context)
-            : new BreakdownBuilder().Add(BreakdownSources.Base, BeastHitPointsLabel, beast.HitPoints);
-        if (rule.HitPointsTerms is null && rule.HitPointsPerClassLevel is { } perLevel && perLevel * classLevel > beast.HitPoints)
-        {
-            hitPoints.SetTo(BreakdownSources.Class, string.Format(Strings.SheetCompanionHpPerClassLevel, perLevel, BreakdownLabels.Class(classIndex).ToLowerInvariant(), classLevel), perLevel * classLevel);
-        }
-
+        var armor = context.Stat(rule.Stats.ArmorClass) ?? new BreakdownBuilder().Add(BreakdownSources.Base, Strings.SheetCompanionBeastArmorClassLabel, beast.ArmorClass);
+        var (hitPoints, hitDice) = HitPoints(context, roll ?? new CompanionHitDiceRoll(false, null, null));
+        hitPoints.Clamp(1, CharacterCompanion.MaxHitPoints, BreakdownLabels.MinimumOf(1));
         if (hitPointsMaxOverride is { } maxOverride)
         {
             hitPoints.SetTo(BreakdownSources.Override, BreakdownLabels.ManualAdjustment, maxOverride);
         }
 
-        var saves = Proficient(beast.SavingThrows, addProficiency, proficiencyBonus);
-        if (bonuses.SavingThrows is { } saveBonus)
+        var saveBonus = context.Evaluate(rule.Stats.Saves);
+        var saves = new Dictionary<string, ValueBreakdown>(StringComparer.Ordinal);
+        foreach (var ability in Abilities.All)
         {
-            foreach (var ability in Abilities.All)
+            var builder = beast.SavingThrows.TryGetValue(ability, out var save)
+                ? new BreakdownBuilder().Add(BreakdownSources.Base, Strings.SheetCompanionBeastBonusLabel, save + variables.Modifier(ability) - beast.Modifier(ability))
+                : new BreakdownBuilder().Add(BreakdownSources.Ability, Strings.SheetCompanionCreatureModifierLabel, variables.Modifier(ability));
+            saves[ability] = context.AddTo(builder, saveBonus).Build();
+        }
+
+        var speeds = beast.Speeds.ToDictionary(
+            s => s.Key,
+            s => new BreakdownBuilder().Add(BreakdownSources.Base, BreakdownLabels.BaseSpeed, s.Value).Build(),
+            StringComparer.Ordinal);
+        foreach (var (mode, text) in rule.Stats.Speed)
+        {
+            if (context.Stat(text) is { } speed)
             {
-                var builder = saves.TryGetValue(ability, out var proficient)
-                    ? new BreakdownBuilder().AddAll(proficient.Parts)
-                    : new BreakdownBuilder().Add(BreakdownSources.Ability, CreatureModifierLabel, beast.Modifier(ability));
-                saves[ability] = AddBonus(builder, saveBonus, proficiencyBonus).Build();
+                speeds[mode] = speed.Clamp(0, int.MaxValue, BreakdownLabels.Minimum).Build();
             }
         }
 
+        var saveDc = context.Stat(rule.Stats.SaveDc)?.Build();
+        var damageBonus = context.Evaluate(rule.Stats.DamageBonus);
+        var attackBonus = context.Stat(rule.Stats.AttackBonus)?.Build();
         return new CompanionStatBlock(
             armor.Build(),
-            (rule.HitPointsTerms is null ? hitPoints : hitPoints.Clamp(1, CharacterCompanion.MaxHitPoints, BreakdownLabels.MinimumOf(1))).Build(),
+            hitPoints.Build(),
             saves,
-            Proficient(beast.Skills, addProficiency, proficiencyBonus),
-            beast.Actions.Select(a => Attack(a, rule.AttackBonusFromCharacter, proficiencyBonus, bonuses)).ToList());
+            beast.Skills.ToDictionary(s => s.Key, s => new BreakdownBuilder().Add(BreakdownSources.Base, Strings.SheetCompanionBeastBonusLabel, s.Value).Build(), StringComparer.Ordinal),
+            [.. beast.Actions.Select(a => Attack(context, a, attackBonus, damageBonus, saveDc))])
+        {
+            Abilities = Abilities.All.ToDictionary(a => a, variables.Score, StringComparer.Ordinal),
+            Speeds = speeds,
+            SaveDc = saveDc,
+            HitDice = hitDice,
+        };
     }
 
-    private static BreakdownBuilder AddBonus(BreakdownBuilder builder, string? bonus, int proficiencyBonus)
+    private sealed record Context(CompanionRule Rule, CompanionVariables Variables, string ClassIndex)
     {
-        if (bonus is not null)
-        {
-            builder.Add(
-                bonus == CompanionBonuses.ProficiencyBonus ? BreakdownSources.Proficiency : BreakdownSources.Feature,
-                bonus == CompanionBonuses.ProficiencyBonus ? CharacterProficiencyLabel : FeatureBonusLabel,
-                CompanionBonuses.Resolve(bonus, proficiencyBonus));
-        }
+        public Formula? Parse(string? text) => text is null ? null : Formula.Parse(text, Rule.Vocabulary).Formula;
 
-        return builder;
-    }
+        public (Formula Formula, FormulaValue Value)? Evaluate(string? text) =>
+            Parse(text) is { } formula ? (formula, formula.Evaluate(Variables)) : null;
 
-    private static BreakdownBuilder HitPointsFormula(IReadOnlyList<CompanionHitPointsTerm> terms, CompanionBeast beast, string classIndex, int classLevel, CompanionContext? context)
-    {
-        var builder = new BreakdownBuilder();
-        var className = BreakdownLabels.Class(classIndex).ToLowerInvariant();
-        foreach (var term in terms)
+        public BreakdownBuilder? Stat(string? text) =>
+            Evaluate(text) is { } evaluated ? AddTo(new BreakdownBuilder(), evaluated) : null;
+
+        public BreakdownBuilder AddTo(BreakdownBuilder builder, (Formula Formula, FormulaValue Value)? evaluated)
         {
-            string Times(string label, int value) => term.Factor == 1 ? string.Format(Strings.SheetCompanionTerm, label, value) : string.Format(Strings.SheetCompanionTermFactor, term.Factor, label, value);
-            switch (term.Symbol)
+            if (evaluated is { } value)
             {
-                case CompanionHitPointsTerm.Beast:
-                    builder.Add(BreakdownSources.Base, BeastHitPointsLabel, beast.HitPoints);
-                    break;
-                case CompanionHitPointsTerm.Constant:
-                    builder.Add(BreakdownSources.Feature, FeatureBonusLabel, term.Factor);
-                    break;
-                case "characterLevel":
-                    var level = context?.CharacterLevel ?? classLevel;
-                    builder.Add(BreakdownSources.Class, Times(Strings.SheetCompanionCharacterLevel, level), term.Factor * level);
-                    break;
-                case "classLevel":
-                    builder.Add(BreakdownSources.Class, Times(string.Format(Strings.SheetCompanionClassLevel, className), classLevel), term.Factor * classLevel);
-                    break;
-                case "halfClassLevel":
-                    builder.Add(BreakdownSources.Class, Times(string.Format(Strings.SheetCompanionHalfClassLevel, className), classLevel / 2), term.Factor * (classLevel / 2));
-                    break;
-                default:
-                    var ability = term.Symbol["mod:".Length..];
-                    var modifier = context?.Modifier(ability) ?? 0;
-                    builder.Add(BreakdownSources.Ability, Times(string.Format(Strings.SheetCompanionCharacterAbility, BreakdownLabels.Ability(ability)), modifier), term.Factor * modifier);
-                    break;
+                CompanionTermLabels.AddTerms(builder, value.Formula, value.Value, ClassIndex, Variables.Ability);
             }
-        }
 
-        return builder;
+            return builder;
+        }
     }
-
-    private static Dictionary<string, ValueBreakdown> Proficient(IReadOnlyDictionary<string, int> values, bool addProficiency, int proficiencyBonus) =>
-        values.ToDictionary(
-            v => v.Key,
-            v =>
-            {
-                var builder = new BreakdownBuilder().Add(BreakdownSources.Base, BeastBonusLabel, v.Value);
-                if (addProficiency)
-                {
-                    builder.Add(BreakdownSources.Proficiency, CharacterProficiencyLabel, proficiencyBonus);
-                }
-
-                return builder.Build();
-            },
-            StringComparer.Ordinal);
-
-    private static CompanionAttack Attack(CompanionBeastAction action, bool addProficiency, int proficiencyBonus, CompanionBonuses bonuses)
-    {
-        if (action.AttackBonus is not { } bonus)
-        {
-            return new CompanionAttack(action.Name, action.Description, null, action.Damage, null, action.IsMultiattack);
-        }
-
-        var attack = new BreakdownBuilder().Add(BreakdownSources.Base, BeastAttackLabel, bonus);
-        if (addProficiency)
-        {
-            attack.Add(BreakdownSources.Proficiency, CharacterProficiencyLabel, proficiencyBonus);
-        }
-
-        AddBonus(attack, bonuses.Attack, proficiencyBonus);
-
-        if (action.Damage.Count == 0)
-        {
-            return new CompanionAttack(action.Name, action.Description, attack.Build(), [], null, action.IsMultiattack);
-        }
-
-        var (dice, flat) = SplitDice(action.Damage[0].Dice);
-        var damageBonus = new BreakdownBuilder().Add(BreakdownSources.Base, BeastDamageLabel, flat);
-        if (addProficiency)
-        {
-            damageBonus.Add(BreakdownSources.Proficiency, CharacterProficiencyLabel, proficiencyBonus);
-        }
-
-        AddBonus(damageBonus, bonuses.Damage, proficiencyBonus);
-
-        var damage = action.Damage.ToList();
-        damage[0] = damage[0] with { Dice = JoinDice(dice, damageBonus.Total) };
-        return new CompanionAttack(action.Name, action.Description, attack.Build(), damage, damageBonus.Build(), action.IsMultiattack);
-    }
-
-    public static (string Dice, int Flat) SplitDice(string dice)
-    {
-        var compact = dice.Replace(" ", string.Empty, StringComparison.Ordinal);
-        var match = DicePattern().Match(compact);
-        if (!match.Success)
-        {
-            return (compact, 0);
-        }
-
-        var flat = match.Groups[2].Success ? int.Parse(match.Groups[2].Value, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture) : 0;
-        return (match.Groups[1].Value, flat);
-    }
-
-    private static string JoinDice(string dice, int flat) => flat switch
-    {
-        > 0 => $"{dice}+{flat}",
-        < 0 => $"{dice}{flat}",
-        _ => dice,
-    };
-
-    [GeneratedRegex(@"^(\d*d\d+)([+-]\d+)?$", RegexOptions.CultureInvariant)]
-    private static partial Regex DicePattern();
 }

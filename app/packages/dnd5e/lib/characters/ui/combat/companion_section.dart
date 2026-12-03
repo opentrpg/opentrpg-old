@@ -12,8 +12,12 @@ import 'companion_card.dart';
 export 'companion_actions.dart';
 export 'companion_attack_tile.dart';
 export 'companion_card.dart';
+export 'companion_choices_dialog.dart';
 export 'companion_fact.dart';
+export 'companion_growth.dart';
+export 'companion_improvements_dialog.dart';
 export 'companion_name_dialog.dart';
+export 'companion_number_dialog.dart';
 export 'companion_picker_page.dart';
 
 class CompanionSection extends ConsumerWidget {
@@ -83,12 +87,12 @@ class CompanionSection extends ConsumerWidget {
     final theme = Theme.of(context);
     return CombatCard(
       key: const Key('companion-pending'),
-      title: feature.creatures.isEmpty ? l.companionAnimalTitle : l.companionTitle,
+      title: feature.filter != null ? l.companionAnimalTitle : l.companionTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            feature.creatures.isEmpty
+            feature.filter != null
                 ? l.companionPickBeast(feature.featureName, feature.filterTextOf(l))
                 : l.companionPickCreature(feature.featureName),
             style: theme.textTheme.bodyMedium,

@@ -62,14 +62,13 @@ public class ScaledValueTests
     public void Item_enhancement_and_companion_tables_keep_their_scale_when_stored()
     {
         var rule = ItemEnhancementRule.Parse(new ItemEnhancementRule(["mejoras-ejemplo"], new Dictionary<int, int> { [2] = 1, [4] = 2 }) { Scale = "classLevel:ranger" }.ToJson())!;
-        var companion = CompanionRule.Parse(new CompanionRule(1, [], null, false, false)
+        var companion = CompanionRule.Parse(new CompanionRule
         {
-            ChallengeBudgetByLevel = new Dictionary<int, double> { [1] = 0.25, [12] = 1 },
-            ChallengeBudgetScale = "prof",
+            Group = new CompanionGroup { ChallengeBudget = new CompanionChallengeBudget(new Dictionary<int, double> { [1] = 0.25, [12] = 1 }, "prof") },
         }.ToJson())!;
 
         Assert.Equal(("classLevel:ranger", 2), (rule.Scale, rule.MaxPerItemAt(Hero)));
-        Assert.Equal(("prof", 0.25), (companion.ChallengeBudgetScale, companion.ChallengeBudgetAt(Hero)));
+        Assert.Equal(("prof", 0.25), (companion.Group.ChallengeBudget!.Scale, companion.ChallengeBudgetAt(Hero)));
     }
 
     [Theory]

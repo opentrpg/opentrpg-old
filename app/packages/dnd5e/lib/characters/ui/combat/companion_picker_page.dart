@@ -4,9 +4,18 @@ import 'package:opentrpg_core/core/network/api_error.dart';
 
 import '../../../catalog/data/beast_models.dart';
 import '../../../catalog/data/catalog_controllers.dart';
+import '../../../catalog/data/catalog_repository.dart' show catalogRepositoryProvider;
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
+
+typedef CompanionCandidatesQuery = ({double maxCr, String? type});
+
+final companionCandidatesProvider = FutureProvider.autoDispose
+    .family<List<BeastSummary>, CompanionCandidatesQuery>(
+      (ref, q) => ref.watch(catalogRepositoryProvider).creatures(maxCr: q.maxCr, type: q.type),
+      retry: catalogNoRetry,
+    );
 
 class CompanionPickerPage extends ConsumerWidget {
   const CompanionPickerPage({super.key, required this.feature, this.budgetLeft});
@@ -20,9 +29,13 @@ class CompanionPickerPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l5e;
-    if (feature.creatures.isNotEmpty) return _closedList(context);
-    final BeastQuery query = (maxCr: feature.maxChallengeRating, fly: null, swim: null);
-    final beasts = ref.watch(beastsProvider(query));
+    final filter = feature.filter;
+    if (filter == null) return _closedList(context);
+    final CompanionCandidatesQuery query = (
+      maxCr: filter.maxChallengeRating,
+      type: filter.types.length == 1 ? filter.types.single : null,
+    );
+    final beasts = ref.watch(companionCandidatesProvider(query));
     return Scaffold(
       appBar: AppBar(title: Text(l.companionChoose)),
       body: beasts.when(
@@ -33,14 +46,14 @@ class CompanionPickerPage extends ConsumerWidget {
             trailing: IconButton(
               tooltip: l.companionRetry,
               icon: const Icon(Icons.refresh),
-              onPressed: () => ref.invalidate(beastsProvider(query)),
+              onPressed: () => ref.invalidate(companionCandidatesProvider(query)),
             ),
           ),
         ),
         data: (list) {
           final allowed = [
             for (final b in list)
-              if (feature.allows(b.challengeRating, b.size) && _fits(b.challengeRating)) b,
+              if (feature.allows(b.challengeRating, b.size, b.type) && _fits(b.challengeRating)) b,
           ];
           return ListView(
             key: const Key('companion-picker'),

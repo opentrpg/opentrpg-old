@@ -14,14 +14,19 @@ public partial class CompanionPackTests
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
 
-    private const string Subclass = "compas-ejemplo-guardian";
+    private const string Subclass = "compas-ejemplo-hechizo";
 
     private static readonly object Companion = new
     {
-        beastFilter = new { maxChallengeRating = 0.25, sizes = new[] { "Medium", "Small" } },
-        hitPoints = "max(beast, 4*classLevel)",
-        proficiencyBonusFromCharacter = true,
-        attackBonusFromCharacter = true,
+        creatures = new { filter = new { types = new[] { "beast" }, maxChallengeRating = 0.25, sizes = new[] { "Medium", "Small" } } },
+        stats = new
+        {
+            hitPoints = "self:hp+2*owner:classLevel",
+            armorClass = "self:ac+owner:prof",
+            attackBonus = "owner:spellAttack",
+            damageBonus = "owner:prof",
+            saves = "owner:prof",
+        },
     };
 
     private static object Pack(object companion) => new
@@ -34,23 +39,23 @@ public partial class CompanionPackTests
         {
             new
             {
-                extends = "ranger",
+                extends = "wizard",
                 subclasses = new[]
                 {
                     new
                     {
                         index = Subclass,
-                        name = "Guardián de ejemplo",
-                        flavor = "Arquetipo de explorador",
+                        name = "Hechizo de ejemplo",
+                        flavor = "Tradición arcana",
                         description = new[] { "Texto de ejemplo." },
                         levels = new[]
                         {
                             new
                             {
-                                level = 3,
+                                level = 2,
                                 features = new[]
                                 {
-                                    new { index = "compas-ejemplo-vinculo", name = "Vínculo de ejemplo", description = new[] { "Texto de ejemplo: una bestia te acompaña." }, companion },
+                                    new { index = "compas-ejemplo-familiar", name = "Familiar de ejemplo", description = new[] { "Texto de ejemplo: un familiar te acompaña." }, companion },
                                 },
                             },
                         },
@@ -72,10 +77,10 @@ public partial class CompanionPackTests
         Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
     }
 
-    private static async Task<Guid> ActiveRangerWithWolfAsync(CampaignScenario s)
+    private static async Task<Guid> ActiveWizardWithWolfAsync(CampaignScenario s)
     {
-        var hero = await s.Player.CreateCharacterAsync(s.CampaignId, "Guardiana");
-        await PatchAsync(s, hero.Id, level: 3, subclass: Subclass, client: s.Player.Client);
+        var hero = await s.Player.CreateCharacterAsync(s.CampaignId, "Hechicera");
+        await PatchAsync(s, hero.Id, level: 2, subclass: Subclass, client: s.Player.Client);
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.ActivateAsync(hero.Id)).StatusCode);
         var chosen = await PutAsync(s.Player.Client, hero.Id, "wolf", "Ceniza");
         Assert.True(chosen.StatusCode == HttpStatusCode.OK, await chosen.Content.ReadAsStringAsync());
@@ -98,8 +103,8 @@ public partial class CompanionPackTests
     {
         var patch = await (client ?? s.Dm.Client).PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/sheet", new
         {
-            classes = new[] { new { classIndex = "ranger", subclassIndex = subclass, level } },
-            baseAbilities = new { str = 12, dex = 16, con = 14, @int = 10, wis = 14, cha = 8 },
+            classes = new[] { new { classIndex = "wizard", subclassIndex = subclass, level } },
+            baseAbilities = new { str = 8, dex = 14, con = 14, @int = 16, wis = 12, cha = 10 },
             applyRacialBonuses = false,
         });
         Assert.True(patch.StatusCode == HttpStatusCode.OK, await patch.Content.ReadAsStringAsync());

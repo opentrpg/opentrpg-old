@@ -21,3 +21,8 @@ List<T> companionObjects<T>(Object? value, T Function(Map<String, dynamic>) pars
     for (final e in value)
       if (e is Map) parse(Map<String, dynamic>.from(e)),
 ];
+List<String> companionStrings(Object? value) => [
+  if (value is List)
+    for (final e in value)
+      if (e is String) e,
+];

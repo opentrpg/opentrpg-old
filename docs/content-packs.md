@@ -1444,8 +1444,8 @@ statistics (with `companionOnly` and `sameAs`). Companions and forms pick them b
 | `xp`, `proficiencyBonus` | `int?` | `proficiencyBonus` defaults to the one for the challenge rating. |
 | `traits`, `actions`, `reactions`, `legendaryActions` | `Action[]?` | `{ "name", "description", "attackBonus"?, "damage"?: [{ "dice", "type" }], "save"?: { "dc", "ability" }, "multiattack"? }`. |
 | `description` | `string[]?` | Paragraphs. |
-| `companionOnly` | `bool?` | `true`: a creature only for companions and forms (a familiar's special form). The compendium list and the encounter "add creature" picker hide it, `companionOnly=true` lists only these, and adding it to an encounter gives 400 on `creatureIndex`. It is still found by index and offered by the companion features whose `creatureIndexes` name it. |
-| `sameAs` | `string?` | Not in the base pack. The index of the base creature this one is (`"homunculus"`, no pack prefix). While the base catalog has it, the pack creature is hidden from the lists and finding its index returns the base creature, with the pack index as `index` and the base index as `sameAs`; companions, forms, encounter combatants and `creatureIndexes` that name the pack index keep working on the base data. While the base catalog lacks it, the pack creature is used as is (`sameAs: null` in the API). It is decided on each read, so a later base pack that adds the creature takes over without reimporting. The index still needs the pack prefix and cannot clash with another source. |
+| `companionOnly` | `bool?` | `true`: a creature only for companions and forms (a familiar's special form). The compendium list and the encounter "add creature" picker hide it, `companionOnly=true` lists only these, and adding it to an encounter gives 400 on `creatureIndex`. It is still found by index and offered by the companion features whose `creatures.indexes` name it. |
+| `sameAs` | `string?` | Not in the base pack. The index of the base creature this one is (`"homunculus"`, no pack prefix). While the base catalog has it, the pack creature is hidden from the lists and finding its index returns the base creature, with the pack index as `index` and the base index as `sameAs`; companions, forms, encounter combatants and `creatures.indexes` that name the pack index keep working on the base data. While the base catalog lacks it, the pack creature is used as is (`sameAs: null` in the API). It is decided on each read, so a later base pack that adds the creature takes over without reimporting. The index still needs the pack prefix and cannot clash with another source. |
 
 ```json
 { "index": "menagerie-sample-homunculus", "name": "Sample Homunculus", "sameAs": "homunculus", "size": "Tiny",
@@ -1607,7 +1607,7 @@ term     := factor (("*" | "/") factor)*          "/" divides and rounds down
 factor   := number | dice | name | call | "(" sum ")"
 number   := 0–999
 dice     := count "d" sides         count: 1–20, or "(" sum ")" (evaluated, kept within 0–40)
-                                    sides: 4 6 8 10 12 20 100, or hitDie of a creature (self:hitDie)
+                                    sides: 4 6 8 10 12 20 100, or hitDie of a creature (self:hitDie or (self:hitDie))
 call     := ("min" | "max" | "ceil") "(" sum ("," sum)* ")"
 name     := [scope ":"] name
 ```
@@ -1671,7 +1671,6 @@ error. Where it lives:
 | Panel `die` row `byLevel` | `scale` of the row |
 | Panel `values.<name>` and state `modifiers[].value` | `{ "byLevel": {...}, "scale": "..." }` |
 | `itemEnhancement.maxPerItemByLevel` | `itemEnhancement.scale` |
-| `companion.crBudgetByLevel` | `companion.scale` |
 | Natural weapon and breath weapon `damageByLevel` | `scale` of the weapon |
 
 A breakdown line from a table with `scale` reads "<name>: Table by <variable> (<value>)", for example
@@ -1680,7 +1679,7 @@ arrives with counters.
 
 Examples (fictitious elements): a panel note of the class "Faroleros" `"8+prof+mod:wis"` (13 for proficiency
 3 and Wisdom +2); a heal `"1d10+classLevel"`; a recovery budget `"ceil(classLevel/2)"`; a companion "Lechuza
-de ceniza" with `"owner:prof+self:hp"` hit points or `"(self:hitDice)dself:hitDie+owner:mod:wis"`.
+de ceniza" with `"owner:prof+self:hp"` hit points or `"(self:hitDice)d(self:hitDie)+owner:mod:wis"`.
 
 ## Validation errors
 
@@ -2597,63 +2596,104 @@ Errors with a path: `...features[0].modifiers` (more than 10),
 
 ### `levels[].features[].companion`
 
-A subclass feature can grant an **animal companion**: on reaching that class level with that
-subclass, the sheet asks to choose a beast from the creature catalog that meets the filter, and stores it
-with its name and current HP. The [creatures](#creature) of type `beast` can be chosen as an animal
-companion; companion-only creatures only through a closed list (`creatureIndexes`).
+A class or subclass feature can grant **companions**: on reaching that class level (with that subclass), the
+sheet asks to choose a creature from the catalog, and stores it with its name, its current HP and the choices
+the feature asks for. Every stat is a [formula](#formulas) with `owner:` (the character, the values of the
+class that grants the feature) and `self:` (the creature's stat block).
 
 ```json
 {
-  "index": "compas-ejemplo-vinculo",
-  "name": "Vínculo de ejemplo",
-  "description": ["Texto de ejemplo: una bestia te acompaña."],
+  "index": "compas-ejemplo-familiar",
+  "name": "Familiar de ejemplo",
+  "description": ["Texto de ejemplo: un familiar te acompaña."],
   "companion": {
-    "beastFilter": { "maxChallengeRating": 0.25, "sizes": ["Medium", "Small"] },
-    "hitPoints": "max(beast, 4*classLevel)",
-    "proficiencyBonusFromCharacter": true,
-    "attackBonusFromCharacter": true
+    "creatures": { "filter": { "types": ["beast"], "maxChallengeRating": 0.25, "sizes": ["Small", "Medium"] } },
+    "abilityChoice": { "key": "foco", "from": ["int", "wis"] },
+    "stats": {
+      "hitPoints": "self:hp+2*owner:classLevel",
+      "armorClass": "self:ac+owner:prof",
+      "attackBonus": "owner:spellAttack",
+      "damageBonus": "owner:mod:$foco",
+      "saves": "owner:prof",
+      "saveDc": "8+owner:prof+owner:mod:$foco",
+      "speed": { "walk": "self:speed:walk+10" }
+    }
   }
 }
 ```
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `beastFilter.maxChallengeRating` | `number` | **Required** (except with `creatureIndexes`, see [closed-list companions](#companions-several-closed-list-and-with-formulas)). Maximum CR of the beast, between 0 and 30 (`0.25` for 1/4). |
-| `beastFilter.sizes` | `string[]?` | Allowed sizes: `Tiny`, `Small`, `Medium`, `Large`, `Huge`, `Gargantuan`. Empty or absent: any. |
-| `hitPoints` | `string?` | `"beast"` (the beast's HP, default) or `"max(beast, N*classLevel)"` with N between 1 and 20: the greater of the beast's HP and N × the level in the feature's class. |
-| `proficiencyBonusFromCharacter` | `bool?` | Adds the character's proficiency bonus to AC and to the saving throws and skills in which the beast is already proficient. |
-| `attackBonusFromCharacter` | `bool?` | Adds the character's proficiency bonus to attack rolls and damage (once per attack, on the first damage die). |
+| `creatures` | `object` | **Required**: exactly one of `indexes` or `filter`. |
+| `creatures.indexes` | `string[]` | Closed list of creatures of any type (from the base catalog, required packs or this pack; companion-only creatures only this way). Up to 50. |
+| `creatures.filter.types` | `string[]?` | Creature types allowed (`beast`, `undead`, `humanoid`...; default `["beast"]`). |
+| `creatures.filter.maxChallengeRating` | `number?` | Maximum CR, 0 to 30 (`0.25` for 1/4; default 30). |
+| `creatures.filter.sizes` | `string[]?` | `Tiny`, `Small`, `Medium`, `Large`, `Huge`, `Gargantuan`. Empty or absent: any. |
+| `abilityChoice` | `object?` | `key` (lowercase letters, digits, hyphens) and `from` (two or more abilities). The player picks one when choosing the companion; it is stored on the companion and every formula reads it as `mod:$<key>` (`owner:mod:$foco`, `self:mod:$foco`). |
+| `stats.hitPoints` | `string?` | Formula of the maximum HP (default `self:hp`). The only stat that may roll dice: see below. Minimum 1. |
+| `stats.armorClass` | `string?` | Replaces the creature's AC. |
+| `stats.attackBonus` | `string?` | Replaces the attack bonus of every creature attack. |
+| `stats.damageBonus` | `string?` | Added to every damage entry of every action. |
+| `stats.saves` | `string?` | Added to every saving throw (non-proficient ones start from the creature's modifier). |
+| `stats.saveDc` | `string?` | Replaces the DC of the creature's actions that call for a save. |
+| `stats.speed.<mode>` | `string?` | Replaces (or adds) that speed: `walk`, `swim`, `fly`, `climb`, `burrow`. |
+| `growth`, `group` | `object?` | Growth and group limits, see [companions: growth and groups](#companions-growth-and-group-limits). |
 
-Errors with a path: `...companion.beastFilter`, `...companion.beastFilter.maxChallengeRating`,
-`...companion.beastFilter.sizes[0]` and `...companion.hitPoints`.
+Every stat formula takes the names of the [formula table](#formulas) in the `owner:` and `self:` scopes, plus
+`mod:$<abilityChoice.key>`; only `stats.hitPoints` may have dice. Each stat travels with its breakdown, one line
+per top-level term ("Character proficiency", "Character spell attack", "Beast AC", a constant as "Feature
+bonus", any other term as its text).
+
+**Hit points with dice.** `"self:hp+(owner:classLevel-1)d(self:hitDie)+(owner:classLevel-1)*self:mod:con"`
+gives one more hit die of the creature per owner level after the first. The owner's hit point mode decides
+the dice part, as on level-up:
+
+- `Fixed`: each die counts as fixed level-up hit points do: half the die plus one (d8: 5).
+- `Roll`: the owner enters the rolled total of the dice part (`hitDiceRolled`) when choosing the companion
+  and again whenever the dice count grows; until then the new dice count as their average and the companion
+  shows `hitDice.pending`.
+
+Errors with a path: `...companion.creatures`, `...creatures.indexes[0]`, `...creatures.filter.types[0]`,
+`...creatures.filter.maxChallengeRating`, `...creatures.filter.sizes[0]`, `...abilityChoice.key`,
+`...abilityChoice.from`, `...stats.<stat>` and `...stats.speed.<mode>` (an unknown name, a scope the field
+does not take, or dice outside `hitPoints`).
 
 In the API:
 
 - The character detail carries `companionFeature` (the feature reached: `featureIndex`, `featureName`,
-  `classIndex`, `classLevel`, `maxChallengeRating`, `maxChallengeRatingText`, `sizes`, `hitPoints`,
-  `proficiencyBonusFromCharacter`, `attackBonusFromCharacter`), `companionPending` (feature reached and
-  no companion) and `companion`: `beastIndex`, `beastName`, `name`, `hitPointsCurrent`,
-  `hitPointsMax`, `armorClass`, `savingThrows`, `skills`, `attacks[]` (`attackBonus`,
-  `attackBreakdown`, `damage[]` with the bonus already added to the first die, `damageBreakdown`) and
-  `breakdowns` (`armorClass`, `hitPointsMax`, `save.<ability>`, `skill.<skill>`).
-- `PUT /api/v1/systems/dnd5e/characters/{id}/companion` (`{ "beastIndex": "wolf", "name": "Ceniza" }`): the owner or a
-  DM. The first companion and name changes apply directly; if a player changes the
-  beast of an active character, a `Companion` request is created (202, with `before`) that the DM
-  approves; the DM/Owner changes it directly. A beast outside the filter gives 400 on `beastIndex`; without
-  the feature, 409.
-- `POST /api/v1/systems/dnd5e/characters/{id}/companion/hp` (`{ "delta": -5 }` or `{ "current": 7 }`): self-tracking
-  without approval, between 0 and the maximum. A long rest returns it to the maximum.
-- `DELETE /api/v1/systems/dnd5e/characters/{id}/companion`: DM/Owner only.
+  `classIndex`, `classLevel`, `creatures` (`indexes`, `filter` with `maxChallengeRatingText`, `options[]`:
+  index, name, type, size and CR of the listed creatures), `abilityChoice`, `stats` (formula texts by stat:
+  `hitPoints`, `armorClass`, `attackBonus`, `damageBonus`, `saves`, `saveDc`, `speed.<mode>`),
+  `abilityImprovements`, `archetypes[]` (`key`, `name`, `features[]`), `group` (`maxCount`, `maxCountText`,
+  `challengeBudget`, `challengeBudgetText`) and `features` (common texts reached)), `companionPending`
+  (feature reached and no companion), `companions[]` (oldest first) and `companion` (the first): `beastIndex`,
+  `beastName`, `name`, `type`, `hitPointsCurrent`, `hitPointsMax`, `armorClass`, `speeds`, `abilities` (with
+  the improvements), `savingThrows`, `skills`, `attacks[]` (`attackBonus`, `attackBreakdown`, `damage[]` with
+  the bonus added, `damageBreakdown`, `save` with the DC), `ability`, `archetype`, `abilityBonuses`,
+  `hitDiceRolled`, `hitDice` (`text`, `count`, `max`, `rolled`, `rolledCount`, `pending`), `improvements`
+  (`earned`, `used`), `features` (common and archetype texts reached) and `breakdowns` (`armorClass`,
+  `hitPointsMax`, `save.<ability>`, `skill.<skill>`, `speed.<mode>`, `saveDc`).
+- `PUT /api/v1/systems/dnd5e/characters/{id}/companion` and `PUT …/companions/{companionId}`
+  (`{ "beastIndex": "wolf", "name": "Ceniza", "ability": "wis", "archetype": "guardian", "hitDiceRolled": 9 }`):
+  the owner or a DM. `ability` is required with `abilityChoice` (one of `from`), `archetype` with
+  `growth.archetypes`; `hitDiceRolled` counts only in `Roll` mode and must be between the dice count and its
+  maximum. The first companion, a rename and a new dice roll apply directly; if a player changes the creature,
+  the ability or the archetype of an active character, a `Companion` request is created (202, with `before`;
+  the payload carries the same fields) that the DM approves; the DM/Owner changes it directly. A creature
+  outside the list or filter gives 400 on `beastIndex`; without the feature, 409.
+- `POST …/companion/hp` and `POST …/companions/{companionId}/hp` (`{ "delta": -5 }` or `{ "current": 7 }`):
+  self-tracking without approval, between 0 and the maximum. A long rest returns it to the maximum.
+- `DELETE …/companion` (DM/Owner) and `DELETE …/companions/{companionId}` (the owner or a DM).
 - Each change emits `character.updated` through the campaign hub.
 
-The Combat tab (and the sheet) offers "Choose companion" with the beasts that meet the filter and
-shows the companion block with AC, HP (with damage and healing controls), saving throws,
-skills and attacks with roll buttons; each value opens its breakdown.
+The Combat tab (and the sheet) offers "Choose companion" with the creatures allowed, the ability and archetype
+pickers and the hit dice roll in `Roll` mode, and shows the companion block with AC, HP (with damage and
+healing controls), saving throws, skills and attacks with roll buttons; each value opens its breakdown.
 
 ## Extensions: resources, companions and items
 
 All the examples are fictitious. The new fields are validated on import with the exact path of the error
-(`...resource.rechargeRoll.dice`, `...companion.maxCount`, `...itemEffects.damageStep`...).
+(`...resource.rechargeRoll.dice`, `...companion.group.maxCount`, `...itemEffects.damageStep`...).
 
 ### Resource maximum with table and formula
 
@@ -2818,41 +2858,48 @@ it and the group carries `abilityOverridden: true`, which the app flags.
 { "overrides": [{ "field": "spellcastingAbility.wizard", "value": 5, "note": "Regla de mesa" }] }
 ```
 
-### Companions: several, closed-list and with formulas
+### Companions: growth and group limits
 
 `levels[].features[].companion` also accepts (all optional):
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `creatureIndexes` | `string[]?` | Closed list of creatures of **any type** (from the SRD's `creatures[]`, from required packs or from the pack). With it `beastFilter` stops being required; if both are given, the creature must be in the list and meet the filter. Up to 50. |
-| `maxCount` | `int` or `"proficiencyBonus"` | How many companions at a time (1–20; default 1). |
-| `crBudgetByLevel` | `object?` | Total CR of all companions per class level (`{ "2": 0.5, "6": 1 }`; the highest entry not above the level applies). |
-| `scale` | `string?` | The [scaling variable](#scaling-tables) of `crBudgetByLevel` (default `classLevel`). |
-| `hitPoints` | `string?` | In addition to the earlier forms, a sum of terms: `beast` (at most one), `characterLevel`, `classLevel`, `halfClassLevel`, `mod:<ability>` (the character's), with an optional factor `2*`, and integers. Minimum 1. |
-| `bonuses` | `object?` | `armorClass`, `savingThrows` (all; non-proficient ones start from the creature's modifier), `attack` and `damage`: an integer (−10 to 30) or `"proficiencyBonus"`. They appear in the breakdowns as "Feature bonus" or "Character proficiency". |
-| `featuresByLevel` | `object?` | Texts of what the companions gain per class level (`{ "6": "Text..." }`); the sheet shows the ones reached. |
+| `growth.abilityImprovements` | `"withOwner"?` | Each ability score improvement choice the owner takes after choosing the companion (taken as an improvement or a feat) gives the companion one improvement: +2 to one ability or +1 to two, chosen by the owner on the companion card. |
+| `growth.archetypes` | `object[]?` | Up to 10 `{ "key", "name", "featuresByLevel" }`. The player picks one when choosing the companion; its texts show from those owner class levels on. Keys are unique. |
+| `growth.featuresByLevel` | `object?` | Texts every companion gains per owner class level (`{ "6": "Text..." }`). |
+| `group.maxCount` | `string?` | How many companions at a time: a [formula](#formulas) with `owner:` names only, no dice (1–20; default 1). |
+| `group.challengeBudget.byLevel` | `object` | Total CR of all companions (`{ "2": 0.5, "6": 1 }`; the highest key not above the value applies, below the first key the budget is 0). |
+| `group.challengeBudget.scale` | `string?` | The owner value that picks the entry: `classLevel` (default), `level` or `prof` (keys 1–20, or 0–999 for `prof`). |
+
+`maxCount` and `challengeBudget` apply alone or together.
 
 ```json
 "companion": {
-  "creatureIndexes": ["brio-ejemplo-titere", "brio-ejemplo-penumbra"],
-  "maxCount": "proficiencyBonus",
-  "crBudgetByLevel": { "2": 0.5, "6": 1 },
-  "hitPoints": "beast+classLevel+mod:int",
-  "bonuses": { "armorClass": 1, "savingThrows": "proficiencyBonus", "attack": "proficiencyBonus", "damage": 2 },
-  "featuresByLevel": { "2": "Texto de ejemplo.", "6": "Texto de ejemplo." }
+  "creatures": { "indexes": ["brio-ejemplo-titere", "brio-ejemplo-penumbra"] },
+  "abilityChoice": { "key": "foco", "from": ["int", "wis"] },
+  "stats": { "attackBonus": "owner:prof+owner:mod:$foco", "damageBonus": "owner:mod:$foco" },
+  "growth": {
+    "abilityImprovements": "withOwner",
+    "archetypes": [{ "key": "escudero", "name": "Escudero", "featuresByLevel": { "2": "Texto de ejemplo.", "6": "Texto de ejemplo." } }],
+    "featuresByLevel": { "3": "Texto de ejemplo." }
+  },
+  "group": { "maxCount": "owner:prof", "challengeBudget": { "byLevel": { "2": 0.5, "6": 1 } } }
 }
 ```
 
-In the API, the detail carries `companions[]` (all of them, oldest first; `companion` is still the
-first) with `type` and `features`, and `companionFeature` adds `creatureIndexes`, `creatures[]` (index,
-name, type, size and CR), `maxCount` (at the current level), `challengeBudget`, `challengeBudgetText`,
-`bonuses` and `features`. Per-companion routes:
+Errors with a path: `...growth.abilityImprovements`, `...growth.archetypes[0].key`, `...growth.archetypes[0].name`,
+`...growth.featuresByLevel.21`, `...group.maxCount`, `...group.challengeBudget.byLevel`,
+`...group.challengeBudget.byLevel.0` and `...group.challengeBudget.scale`.
 
-- `POST …/characters/{id}/companions` (`{ beastIndex, name }`): adds one without approval; 409 if it already has the
-  maximum and 400 on `beastIndex` if it exceeds the total CR or the creature is not in the list.
-- `PUT …/companions/{companionId}`: like `PUT …/companion` (changing creature on an active character is a
-  request to the DM).
-- `POST …/companions/{companionId}/hp` and `DELETE …/companions/{companionId}` (the owner or a DM, without approval).
+In the API:
+
+- `POST …/characters/{id}/companions` (`{ beastIndex, name, ability?, archetype?, hitDiceRolled? }`): adds one
+  without approval; 409 if it already has `group.maxCount` and 400 on `beastIndex` if the total CR would exceed
+  the budget or the creature is not allowed.
+- `PUT …/companions/{companionId}/improvements` (`{ "bonuses": { "str": 2, "con": 1, "dex": 1 } }`): the whole set
+  of the companion's ability bonuses, positive whole numbers with an even total of at most 2 × the improvements
+  earned (`improvements.earned`). The owner adds points without approval; taking points back is for a DM (403
+  for a player). 409 without `abilityImprovements`.
 
 ### Vehicles and forms (`entity`)
 

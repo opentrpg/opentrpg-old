@@ -18,19 +18,26 @@ public sealed class CompanionsPackApiFactory : ApiFactory
 public partial class CompanionsPackTests(CompanionsPackApiFactory factory) : IClassFixture<CompanionsPackApiFactory>
 {
     [Fact]
-    public async Task A_character_keeps_several_companions_of_its_list_within_the_count_and_the_challenge_budget()
+    public async Task Thralls_count_up_to_the_owner_proficiency_within_the_challenge_budget_and_share_one_chosen_ability()
     {
         var s = await ScenarioAsync();
         var hero = await WizardAsync(s, 2);
         var feature = hero.CompanionFeature!;
-        Assert.Equal((2, 0.5, "1/2"), (feature.MaxCount, feature.ChallengeBudget, feature.ChallengeBudgetText));
-        Assert.Equal([Puppet, Shade], feature.CreatureIndexes);
-        Assert.Equal([("construct", "1/4"), ("undead", "1/2")], feature.Creatures.Select(c => (c.Type, c.ChallengeRatingText)));
-        Assert.Equal(("1", "proficiencyBonus", "proficiencyBonus", "2"), (feature.Bonuses!.ArmorClass, feature.Bonuses.SavingThrows, feature.Bonuses.Attack, feature.Bonuses.Damage));
+        Assert.Equal((2, "owner:prof", 0.5, "1/2"), (feature.Group.MaxCount, feature.Group.MaxCountText, feature.Group.ChallengeBudget, feature.Group.ChallengeBudgetText));
+        Assert.Equal([Puppet, Shade], feature.Creatures.Indexes);
+        Assert.Equal([("construct", "1/4"), ("undead", "1/2")], feature.Creatures.Options.Select(c => (c.Type, c.ChallengeRatingText)));
+        Assert.Equal("foco", feature.AbilityChoice!.Key);
+        Assert.Equal(["int", "wis"], feature.AbilityChoice.From);
         Assert.Equal(2, Assert.Single(feature.Features).Level);
         Assert.True(hero.CompanionPending);
 
         Assert.Equal(HttpStatusCode.BadRequest, (await AddAsync(s.Player.Client, hero.Id, "wolf", "Lobo")).StatusCode);
+        var noAbility = await AddAsync(s.Player.Client, hero.Id, Puppet, "Uno", ability: null);
+        Assert.Equal(HttpStatusCode.BadRequest, noAbility.StatusCode);
+        Assert.Contains("ability", await noAbility.Content.ReadAsStringAsync());
+        var wise = Assert.Single((await AddOkAsync(s.Player.Client, hero.Id, Puppet, "Sabio", "wis")).Companions);
+        Assert.Equal(("wis", 3, "1d6+2"), (wise.Ability, wise.Attacks[0].AttackBonus, wise.Attacks[0].Damage[0].Dice));
+        Assert.Equal(HttpStatusCode.NoContent, (await s.Player.Client.DeleteAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/companions/{wise.Id}")).StatusCode);
 
         var first = await AddOkAsync(s.Player.Client, hero.Id, Puppet, "Uno");
         var puppet = Assert.Single(first.Companions);
@@ -39,7 +46,8 @@ public partial class CompanionsPackTests(CompanionsPackApiFactory factory) : ICl
         Assert.Equal(6, puppet.SavingThrows.Count);
         Assert.Equal((4, -3), (puppet.SavingThrows["str"], puppet.SavingThrows["cha"]));
         var hit = Assert.Single(puppet.Attacks);
-        Assert.Equal((5, "1d6+3"), (hit.AttackBonus, hit.Damage[0].Dice));
+        Assert.Equal((5, "1d6+4"), (hit.AttackBonus, hit.Damage[0].Dice));
+        Assert.Equal(["Character proficiency", "Character Intelligence"], hit.AttackBreakdown!.Parts.Select(p => p.Label));
         Assert.Equal(2, Assert.Single(puppet.Features).Level);
         Assert.Equal((30, 40, "hover"), (puppet.Speeds["walk"].Value, puppet.Speeds["fly"].Value, Assert.Single(puppet.Speeds["fly"].Tags)));
         Assert.Empty(puppet.Speeds["walk"].Tags);
@@ -61,7 +69,7 @@ public partial class CompanionsPackTests(CompanionsPackApiFactory factory) : ICl
         Assert.Contains("beastIndex", await over.Content.ReadAsStringAsync());
 
         var sixth = await PatchAsync(s, hero.Id, 6);
-        Assert.Equal((1.0, 2), (sixth.CompanionFeature!.ChallengeBudget, sixth.CompanionFeature!.Features.Count));
+        Assert.Equal((1.0, 3, 2), (sixth.CompanionFeature!.Group.ChallengeBudget, sixth.CompanionFeature!.Group.MaxCount, sixth.CompanionFeature!.Features.Count));
         var added = await AddOkAsync(s.Player.Client, hero.Id, Shade, "Sombra");
         Assert.Equal([Puppet, Shade], added.Companions.Select(c => c.BeastIndex));
         Assert.Equal(12 + 6 + 3, added.Companions[1].HitPointsMax);
@@ -69,15 +77,11 @@ public partial class CompanionsPackTests(CompanionsPackApiFactory factory) : ICl
     }
 
     [Theory]
-    [InlineData("{\"creatureIndexes\":[\"sequito-ejemplo-nadie\"]}", "companion.creatureIndexes[0]")]
-    [InlineData("{\"creatureIndexes\":[\"sequito-ejemplo-titere\"],\"maxCount\":0}", "companion.maxCount")]
-    [InlineData("{\"creatureIndexes\":[\"sequito-ejemplo-titere\"],\"maxCount\":\"todos\"}", "companion.maxCount")]
-    [InlineData("{\"creatureIndexes\":[\"sequito-ejemplo-titere\"],\"crBudgetByLevel\":{\"0\":1}}", "companion.crBudgetByLevel.0")]
-    [InlineData("{\"creatureIndexes\":[\"sequito-ejemplo-titere\"],\"crBudgetByLevel\":{\"3\":-1}}", "companion.crBudgetByLevel.3")]
-    [InlineData("{\"creatureIndexes\":[\"sequito-ejemplo-titere\"],\"bonuses\":{\"attack\":\"mucho\"}}", "companion.bonuses.attack")]
-    [InlineData("{\"creatureIndexes\":[\"sequito-ejemplo-titere\"],\"featuresByLevel\":{\"21\":\"x\"}}", "companion.featuresByLevel.21")]
-    [InlineData("{\"creatureIndexes\":[\"sequito-ejemplo-titere\"],\"hitPoints\":\"beast+mod:suerte\"}", "companion.hitPoints")]
-    [InlineData("{\"creatureIndexes\":[\"sequito-ejemplo-titere\"],\"hitPoints\":\"beast+beast\"}", "companion.hitPoints")]
+    [InlineData("{\"creatures\":{\"indexes\":[\"sequito-ejemplo-nadie\"]}}", "companion.creatures.indexes[0]")]
+    [InlineData("{\"creatures\":{\"indexes\":[\"sequito-ejemplo-titere\"]},\"group\":{\"maxCount\":\"todos\"}}", "companion.group.maxCount")]
+    [InlineData("{\"creatures\":{\"indexes\":[\"sequito-ejemplo-titere\"]},\"group\":{\"challengeBudget\":{\"byLevel\":{\"3\":-1}}}}", "companion.group.challengeBudget.byLevel.3")]
+    [InlineData("{\"creatures\":{\"indexes\":[\"sequito-ejemplo-titere\"]},\"growth\":{\"featuresByLevel\":{\"21\":\"x\"}}}", "companion.growth.featuresByLevel.21")]
+    [InlineData("{\"creatures\":{\"indexes\":[\"sequito-ejemplo-titere\"]},\"stats\":{\"hitPoints\":\"self:hp+owner:mod:suerte\"}}", "companion.stats.hitPoints")]
     public async Task Invalid_companion_extensions_are_reported_with_their_path(string companion, string path)
     {
         var admin = await factory.CreateAdminClientAsync();
@@ -94,7 +98,7 @@ public partial class CompanionsPackTests(CompanionsPackApiFactory factory) : ICl
     public async Task Creature_speeds_take_a_number_or_a_value_with_at_most_five_tags()
     {
         var admin = await factory.CreateAdminClientAsync();
-        var pack = JsonNode.Parse(Pack(JsonNode.Parse("{\"creatureIndexes\":[\"sequito-malo-titere\"]}")!).ToJsonString().Replace(Id, "sequito-malo", StringComparison.Ordinal))!;
+        var pack = JsonNode.Parse(Pack(JsonNode.Parse("{\"creatures\":{\"indexes\":[\"sequito-malo-titere\"]}}")!).ToJsonString().Replace(Id, "sequito-malo", StringComparison.Ordinal))!;
         pack["creatures"]![0]!["speed"] = JsonNode.Parse("{\"fly\":{\"tags\":[\"hover\"]},\"swim\":{\"value\":30,\"tags\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]},\"climb\":{\"value\":20,\"tags\":[\"Solo agua\"]}}");
 
         var body = await (await admin.PostAsync(PacksUrl, Json(pack))).Content.ReadAsStringAsync();

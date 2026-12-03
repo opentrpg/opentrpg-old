@@ -101,6 +101,7 @@ public class SystemRoutesTests(CatalogApiFactory factory)
             new(HttpMethod.Put, $"{c}/companion", new { beastIndex = "wolf", name = "Lobo" }),
             new(HttpMethod.Post, $"{c}/companion/hp", new { delta = -1 }),
             new(HttpMethod.Delete, $"{c}/companion"),
+            new(HttpMethod.Put, $"{c}/companions/{resourceId}/improvements", new { bonuses = new { str = 2 } }),
             new(HttpMethod.Post, $"{c}/concentration", new { spellIndex = (string?)null }),
             new(HttpMethod.Post, $"{c}/spell-slots/1/spend", new { amount = 1 }),
             new(HttpMethod.Post, $"{c}/spell-slots/1/restore", new { amount = 1 }),

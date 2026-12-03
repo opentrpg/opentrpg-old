@@ -1,3 +1,4 @@
+using System.Text.Json;
 using OpenTrpg.Core.Domain.Common;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
@@ -10,6 +11,8 @@ public sealed class CharacterCompanion : EntityBase
     public const int NameMaxLength = 100;
     public const int BeastIndexMaxLength = 100;
     public const int MaxHitPoints = 999;
+    public const int AbilityMaxLength = 3;
+    public const int ArchetypeMaxLength = 100;
 
     private CharacterCompanion()
     {
@@ -25,17 +28,51 @@ public sealed class CharacterCompanion : EntityBase
 
     public int? HitPointsMaxOverride { get; private set; }
 
+    public string? Ability { get; private set; }
+
+    public string? Archetype { get; private set; }
+
+    public string? AbilityBonusesJson { get; private set; }
+
+    public int? HitDiceRolled { get; private set; }
+
+    public int? HitDiceCount { get; private set; }
+
     public DateTimeOffset UpdatedAt { get; private set; }
 
-    public static CharacterCompanion Create(Guid characterId, string beastIndex, string name, int maxHp, DateTimeOffset now) => new()
+    public IReadOnlyDictionary<string, int> AbilityBonuses =>
+        AbilityBonusesJson is null ? new Dictionary<string, int>() : JsonSerializer.Deserialize<Dictionary<string, int>>(AbilityBonusesJson) ?? [];
+
+    public static CharacterCompanion Create(Guid characterId, string beastIndex, string name, DateTimeOffset now) => new()
     {
         CharacterId = characterId,
         BeastIndex = NormalizeBeast(beastIndex),
         Name = NormalizeName(name),
-        HitPointsCurrent = Math.Clamp(maxHp, 0, MaxHitPoints),
         CreatedAt = now,
         UpdatedAt = now,
     };
+
+    public void Choose(string? ability, string? archetype, DateTimeOffset now)
+    {
+        Ability = ability;
+        Archetype = archetype;
+        UpdatedAt = now;
+    }
+
+    public void RecordHitDice(int? rolled, int? count, DateTimeOffset now)
+    {
+        HitDiceRolled = rolled;
+        HitDiceCount = rolled is null ? null : count;
+        UpdatedAt = now;
+    }
+
+    public void SetAbilityBonuses(IReadOnlyDictionary<string, int> bonuses, DateTimeOffset now)
+    {
+        ArgumentNullException.ThrowIfNull(bonuses);
+        var kept = bonuses.Where(b => b.Value > 0).OrderBy(b => b.Key, StringComparer.Ordinal).ToDictionary(b => b.Key, b => b.Value, StringComparer.Ordinal);
+        AbilityBonusesJson = kept.Count == 0 ? null : JsonSerializer.Serialize(kept);
+        UpdatedAt = now;
+    }
 
     public void Rename(string name, DateTimeOffset now)
     {
@@ -43,11 +80,12 @@ public sealed class CharacterCompanion : EntityBase
         UpdatedAt = now;
     }
 
-    public void ChangeBeast(string beastIndex, string name, int maxHp, DateTimeOffset now)
+    public void ChangeBeast(string beastIndex, string name, DateTimeOffset now)
     {
         BeastIndex = NormalizeBeast(beastIndex);
         Name = NormalizeName(name);
-        HitPointsCurrent = Math.Clamp(maxHp, 0, MaxHitPoints);
+        HitDiceRolled = null;
+        HitDiceCount = null;
         UpdatedAt = now;
     }
 

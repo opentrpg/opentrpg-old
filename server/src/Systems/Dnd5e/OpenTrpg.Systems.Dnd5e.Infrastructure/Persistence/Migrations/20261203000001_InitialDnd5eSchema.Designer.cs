@@ -2863,6 +2863,17 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Ability")
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.Property<string>("AbilityBonusesJson")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Archetype")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
                     b.Property<string>("BeastIndex")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -2873,6 +2884,12 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("HitDiceCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("HitDiceRolled")
+                        .HasColumnType("integer");
 
                     b.Property<int>("HitPointsCurrent")
                         .HasColumnType("integer");

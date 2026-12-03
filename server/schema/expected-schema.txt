@@ -331,9 +331,14 @@ CharacterClassLevels.Id uuid NO
 CharacterClassLevels.Level integer NO
 CharacterClassLevels.Order integer NO
 CharacterClassLevels.SubclassIndex character varying(100) YES
+CharacterCompanions.Ability character varying(3) YES
+CharacterCompanions.AbilityBonusesJson text YES
+CharacterCompanions.Archetype character varying(100) YES
 CharacterCompanions.BeastIndex character varying(100) NO
 CharacterCompanions.CharacterId uuid NO
 CharacterCompanions.CreatedAt timestamp with time zone NO
+CharacterCompanions.HitDiceCount integer YES
+CharacterCompanions.HitDiceRolled integer YES
 CharacterCompanions.HitPointsCurrent integer NO
 CharacterCompanions.HitPointsMaxOverride integer YES
 CharacterCompanions.Id uuid NO

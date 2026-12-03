@@ -26,12 +26,18 @@ public partial class CompanionsPackTests
 
     private static JsonObject Companion() => new()
     {
-        ["creatureIndexes"] = new JsonArray(Puppet, Shade),
-        ["hitPoints"] = "beast+classLevel+mod:int",
-        ["maxCount"] = "proficiencyBonus",
-        ["crBudgetByLevel"] = new JsonObject { ["2"] = 0.5, ["6"] = 1 },
-        ["bonuses"] = new JsonObject { ["armorClass"] = 1, ["savingThrows"] = "proficiencyBonus", ["attack"] = "proficiencyBonus", ["damage"] = 2 },
-        ["featuresByLevel"] = new JsonObject { ["2"] = "Texto de ejemplo: obedecen órdenes sencillas.", ["6"] = "Texto de ejemplo: actúan por su cuenta." },
+        ["creatures"] = new JsonObject { ["indexes"] = new JsonArray(Puppet, Shade) },
+        ["abilityChoice"] = new JsonObject { ["key"] = "foco", ["from"] = new JsonArray("int", "wis") },
+        ["stats"] = new JsonObject
+        {
+            ["hitPoints"] = "self:hp+owner:classLevel+owner:mod:int",
+            ["armorClass"] = "self:ac+1",
+            ["saves"] = "owner:prof",
+            ["attackBonus"] = "owner:prof+owner:mod:$foco",
+            ["damageBonus"] = "owner:mod:$foco",
+        },
+        ["growth"] = new JsonObject { ["featuresByLevel"] = new JsonObject { ["2"] = "Texto de ejemplo: obedecen órdenes sencillas.", ["6"] = "Texto de ejemplo: actúan por su cuenta." } },
+        ["group"] = new JsonObject { ["maxCount"] = "owner:prof", ["challengeBudget"] = new JsonObject { ["byLevel"] = new JsonObject { ["2"] = 0.5, ["6"] = 1 } } },
     };
 
     private static JsonObject Creature(string index, string name, string type, double cr, int hitPoints) => new()
@@ -133,12 +139,12 @@ public partial class CompanionsPackTests
         return (await patch.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
     }
 
-    private static Task<HttpResponseMessage> AddAsync(HttpClient client, Guid id, string beastIndex, string name) =>
-        client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/companions", new { beastIndex, name });
+    private static Task<HttpResponseMessage> AddAsync(HttpClient client, Guid id, string beastIndex, string name, string? ability = "int") =>
+        client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/companions", new { beastIndex, name, ability });
 
-    private static async Task<CharacterDetailDto> AddOkAsync(HttpClient client, Guid id, string beastIndex, string name)
+    private static async Task<CharacterDetailDto> AddOkAsync(HttpClient client, Guid id, string beastIndex, string name, string ability = "int")
     {
-        var response = await AddAsync(client, id, beastIndex, name);
+        var response = await AddAsync(client, id, beastIndex, name, ability);
         Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
         return (await response.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
     }

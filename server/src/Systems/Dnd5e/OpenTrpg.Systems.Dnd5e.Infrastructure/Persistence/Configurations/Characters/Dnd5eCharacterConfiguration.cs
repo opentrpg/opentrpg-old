@@ -188,6 +188,8 @@ internal sealed class CharacterCompanionConfiguration : IEntityTypeConfiguration
         builder.Property(x => x.Id).ValueGeneratedNever();
         builder.Property(x => x.BeastIndex).HasMaxLength(CharacterCompanion.BeastIndexMaxLength).IsRequired();
         builder.Property(x => x.Name).HasMaxLength(CharacterCompanion.NameMaxLength).IsRequired();
+        builder.Property(x => x.Ability).HasMaxLength(CharacterCompanion.AbilityMaxLength);
+        builder.Property(x => x.Archetype).HasMaxLength(CharacterCompanion.ArchetypeMaxLength);
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt).IsRequired();
 

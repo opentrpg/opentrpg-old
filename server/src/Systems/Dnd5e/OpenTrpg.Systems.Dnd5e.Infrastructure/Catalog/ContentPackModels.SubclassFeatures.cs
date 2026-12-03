@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed class PackSubclassJson
@@ -126,45 +124,4 @@ internal sealed class PackItemEffectsJson
 internal sealed class PackGraftJson
 {
     public string? Slot { get; set; }
-}
-
-internal sealed class PackCompanionJson
-{
-    public PackBeastFilterJson? BeastFilter { get; set; }
-
-    public string? HitPoints { get; set; }
-
-    public bool? ProficiencyBonusFromCharacter { get; set; }
-
-    public bool? AttackBonusFromCharacter { get; set; }
-
-    public List<string?>? CreatureIndexes { get; set; }
-
-    public JsonElement? MaxCount { get; set; }
-
-    public Dictionary<string, double?>? CrBudgetByLevel { get; set; }
-
-    public string? Scale { get; set; }
-
-    public PackCompanionBonusesJson? Bonuses { get; set; }
-
-    public Dictionary<string, string?>? FeaturesByLevel { get; set; }
-}
-
-internal sealed class PackCompanionBonusesJson
-{
-    public JsonElement? ArmorClass { get; set; }
-
-    public JsonElement? SavingThrows { get; set; }
-
-    public JsonElement? Attack { get; set; }
-
-    public JsonElement? Damage { get; set; }
-}
-
-internal sealed class PackBeastFilterJson
-{
-    public double? MaxChallengeRating { get; set; }
-
-    public List<string?>? Sizes { get; set; }
 }

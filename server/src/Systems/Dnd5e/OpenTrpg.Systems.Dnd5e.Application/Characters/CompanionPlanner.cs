@@ -1,51 +1,39 @@
-using System.Globalization;
-using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
-using OpenTrpg.Core.Application.Abstractions;
-using OpenTrpg.Core.Application.Abstractions.Persistence;
-using OpenTrpg.Core.Application.ChangeRequests;
 using OpenTrpg.Core.Application.Common;
-using OpenTrpg.Core.Domain.Catalog;
-using OpenTrpg.Core.Domain.Characters;
-using FluentValidation;
-using OpenTrpg.Core.Application;
-using OpenTrpg.Core.Application.Characters;
-using OpenTrpg.Systems.Dnd5e.Application;
-using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
-using OpenTrpg.Systems.Dnd5e.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
-using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
+public sealed record CompanionOwner(Dnd5eCharacter Character, CharacterSheet Sheet, CompanionGrant? Grant)
+{
+    public bool Roll => Character.HpMode == HpMode.Roll;
+
+    public CompanionVariables For(CompanionBeast beast, string? ability = null, IReadOnlyDictionary<string, int>? bonuses = null) =>
+        new(new PanelVariables(Sheet, Grant?.ClassIndex ?? string.Empty, Grant?.ClassLevel ?? 0), beast, ability)
+        {
+            AbilityBonuses = bonuses ?? new Dictionary<string, int>(),
+        };
+
+    public CompanionVariables Group => For(CompanionPlanner.EmptyBeast);
+}
+
 public sealed partial class CompanionPlanner(ICatalogRepository catalog, ICreatureCatalog beasts, ICharacterCompanionRepository companions, IServiceProvider services)
 {
-    private static readonly CompanionRule NoFeature = new(CompanionRule.MaxChallengeRatingLimit, [], null, false, false);
+    private static readonly CompanionRule NoFeature = new();
+
+    public static CompanionBeast EmptyBeast { get; } = new(string.Empty, string.Empty, string.Empty, 0, 10, 1, new Dictionary<string, int>(), new Dictionary<string, int>(), []);
 
     public static AppException NoCompanionFeature() =>
         AppException.Conflict(Strings.CharCompanionNoFeatureAtLevel);
 
     public static AppException NoCompanion() => AppException.NotFound(Strings.CharCompanionNone);
 
-    public async Task<CompanionContext> ContextAsync(Dnd5eCharacter character, CompanionGrant? grant, CancellationToken cancellationToken)
-    {
-        if (grant?.Rule.HitPointsTerms?.Any(t => t.Symbol.StartsWith("mod:", StringComparison.Ordinal)) != true)
-        {
-            return new CompanionContext(character.TotalLevel, _ => 0);
-        }
-
-        var sheet = await services.GetRequiredService<ICharacterSheetService>().CalculateAsync(character, cancellationToken);
-        return Context(character, sheet);
-    }
-
-    public static CompanionContext Context(Dnd5eCharacter character, CharacterSheet sheet)
-    {
-        var modifiers = sheet.AbilityModifiers;
-        return new CompanionContext(character.TotalLevel, a => modifiers.GetValueOrDefault(a));
-    }
+    public async Task<CompanionOwner> OwnerAsync(Dnd5eCharacter character, CompanionGrant? grant, CancellationToken cancellationToken) =>
+        new(character, await services.GetRequiredService<ICharacterSheetService>().CalculateAsync(character, cancellationToken), grant);
 
     public async Task<CompanionGrant?> GrantAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
     {
@@ -60,29 +48,49 @@ public sealed partial class CompanionPlanner(ICatalogRepository catalog, ICreatu
         var index = beastIndex.Trim();
         var beast = await BeastAsync(index, cancellationToken);
         var inScope = beast is not null && (await beasts.ListAsync(cancellationToken)).Any(b => b.Index == (beast.SameAs ?? beast.Index));
-        if (beast is null || !inScope || (rule.CreatureIndexes.Count == 0 && (!beast.IsBeast || beast.CompanionOnly)))
+        var closedList = rule.Creatures.Indexes.Count > 0;
+        if (beast is null || !inScope || (!closedList && beast.CompanionOnly))
         {
-            throw AppException.Validation("beastIndex", string.Format(Strings.CharCompanionCreatureUnknown, (rule.CreatureIndexes.Count == 0 ? Strings.CharWordBeast : Strings.CharWordCreature), index));
+            throw AppException.Validation("beastIndex", string.Format(Strings.CharCompanionCreatureUnknown, Strings.CharWordCreature, index));
         }
 
-        if (!rule.AllowsCreature(beast.Index, beast.IsBeast, beast.ChallengeRating, beast.Size))
+        if (!rule.AllowsCreature(beast.Index, beast.Type, beast.ChallengeRating, beast.Size))
         {
             throw AppException.Validation(
                 "beastIndex",
-                rule.CreatureIndexes.Count > 0
+                closedList
                     ? string.Format(Strings.CharCompanionNotInList, beast.Name)
-                    : string.Format(Strings.CharCompanionNotMatchingFilter, beast.Name, DescribeFilter(rule)));
+                    : string.Format(Strings.CharCompanionNotMatchingFilter, beast.Name, DescribeFilter(rule.Creatures.Filter ?? new CompanionCreatureFilter())));
         }
 
         return beast;
     }
 
-    public static int MaxHitPoints(CreatureDto beast, CompanionGrant? grant, int? maxOverride = null, CompanionContext? context = null) =>
-        CompanionCalculator.Calculate(ToDomain(beast), grant?.Rule ?? NoFeature, grant?.ClassIndex ?? string.Empty, grant?.ClassLevel ?? 0, 0, maxOverride, context)
-            .HitPointsMax.Total;
+    public static CompanionStatBlock Calculate(CreatureDto beast, CharacterCompanion companion, CompanionOwner owner)
+    {
+        var grant = owner.Grant;
+        var roll = new CompanionHitDiceRoll(owner.Roll, companion.HitDiceRolled, companion.HitDiceCount);
+        return CompanionCalculator.Calculate(
+            grant?.Rule ?? NoFeature,
+            owner.For(ToDomain(beast), companion.Ability, companion.AbilityBonuses),
+            grant?.ClassIndex ?? string.Empty,
+            roll,
+            companion.HitPointsMaxOverride);
+    }
 
-    public async Task<int> MaxHitPointsAsync(CharacterCompanion companion, CompanionGrant? grant, CompanionContext? context, CancellationToken cancellationToken) =>
+    public async Task<int> MaxHitPointsAsync(CharacterCompanion companion, CompanionOwner owner, CancellationToken cancellationToken) =>
         await BeastAsync(companion.BeastIndex, cancellationToken) is { } beast
-            ? MaxHitPoints(beast, grant, companion.HitPointsMaxOverride, context)
+            ? Calculate(beast, companion, owner).HitPointsMax.Total
             : companion.HitPointsMaxOverride ?? companion.HitPointsCurrent;
+
+    public Task<CreatureDto?> BeastAsync(string index, CancellationToken cancellationToken) =>
+        beasts.FindAsync(index.Trim().ToLowerInvariant(), cancellationToken);
+
+    private static string DescribeFilter(CompanionCreatureFilter filter)
+    {
+        var cr = string.Format(Strings.CharCompanionFilterCr, CreatureDto.FormatChallengeRating(filter.MaxChallengeRating));
+        var parts = new List<string> { string.Format(Strings.CharCompanionFilterTypes, string.Join(Strings.CharCompanionFilterOr, filter.Types)), cr };
+        var text = string.Join(", ", parts);
+        return filter.Sizes.Count == 0 ? text : string.Format(Strings.CharCompanionFilterCrAndSize, text, string.Join(Strings.CharCompanionFilterOr, filter.Sizes));
+    }
 }

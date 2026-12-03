@@ -19,7 +19,7 @@ void main() {
 
     expect(find.byKey(const Key('companion-pending')), findsOneWidget);
     expect(
-      find.text('Vínculo de ejemplo: choose a beast (CR 1/4 or less, size small or medium).'),
+      find.text('Familiar de ejemplo: choose a beast (CR 1/4 or less, size small or medium).'),
       findsOneWidget,
     );
 

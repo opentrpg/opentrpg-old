@@ -12,7 +12,7 @@
 Behaviour worth knowing when reading the tests:
 
 - Combat: an attack uses Dexterity for finesse and ranged weapons, Strength otherwise; thrown melee weapons use Strength. Class actions (rage, lay on hands, divine smite, arcane recovery, natural recovery) spend resources and reject impossible requests; arcane recovery restores at most half the class level (rounded up) in slot levels, never above 5th level.
-- Hit points: rolled hit points replace the average of their level; a manual maximum is a final part; a companion beast's maximum is the higher of the beast's and four per class level plus the feature bonuses.
+- Hit points: rolled hit points replace the average of their level; a manual maximum is a final part; companion stats are formulas over the owner and the creature with one breakdown part per term, and hit dice count half the die plus one (as fixed level-up hit points) or the rolled total entered for that dice count.
 - Multiclass caster level: full casters count their level, half casters half (rounded down), subclass casters a third; warlock pact slots never merge into the multiclass table.
 - Race and subrace grants are removed when the race changes or the pack that added them is uninstalled; a grant never takes over a proficiency a class already gave.
 - Level choices (feats, fighting styles, ability score improvements) are sheet breakdown parts; replaced picks stop being active.

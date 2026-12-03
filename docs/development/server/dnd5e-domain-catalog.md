@@ -74,8 +74,14 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   equipment categories (optionally only proficient ones), alternative starting wealth (dice times a
   multiplier), and fixed gold in copper pieces for backgrounds. Parsing drops entries without an index.
 - The trinket table (d100) is not SRD; entries come from packs and the latest import wins for a roll.
-- Companion rules cap counts, challenge rating and hit point multipliers with the constants on `CompanionRule`;
-  hit points are `beast`, `max(beast, N*classLevel)` or a sum of terms.
+- `CompanionRule` is stored as the pack shape (`creatures`, `abilityChoice`, `stats`, `growth`, `group`) in
+  `FeatureDefinition.CompanionJson`. Stats are `Formula` texts over `FormulaVocabulary.Companion` plus the
+  `mod:$<key>` of the ability choice; `CompanionVariables` resolves `owner:` through the owner's unscoped panel
+  variables and `self:` from the creature plus the companion's ability bonuses. `CompanionCalculator` turns each
+  stat into a breakdown, one part per top-level term (`CompanionTermLabels`); the dice of the hit points count
+  half the die plus one (as fixed level-up hit points), or the rolled total entered for that dice count in `Roll` mode (`HitDiceCount`
+  remembers the count so a larger one is pending). Group limits evaluate `maxCount` over the owner and read the
+  budget table by `classLevel`, `level` or `prof`.
 - Encounters: at most 60 combatants and 9999 rounds; turn order is initiative, then bonus, then insertion order.
   A creature added twice gets a numeric suffix.
 

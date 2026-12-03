@@ -721,6 +721,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     HitPointsCurrent = table.Column<int>(type: "integer", nullable: false),
                     HitPointsMaxOverride = table.Column<int>(type: "integer", nullable: true),
+                    Ability = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: true),
+                    Archetype = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    AbilityBonusesJson = table.Column<string>(type: "text", nullable: true),
+                    HitDiceRolled = table.Column<int>(type: "integer", nullable: true),
+                    HitDiceCount = table.Column<int>(type: "integer", nullable: true),
                     UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },

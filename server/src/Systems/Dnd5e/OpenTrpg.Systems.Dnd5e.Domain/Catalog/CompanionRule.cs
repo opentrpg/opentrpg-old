@@ -1,130 +1,91 @@
-using System.Globalization;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-using OpenTrpg.Core.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog.Formulas;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-public sealed partial record CompanionRule(
-    double MaxChallengeRating,
-    IReadOnlyList<string> Sizes,
-    int? HitPointsPerClassLevel,
-    bool ProficiencyBonusFromCharacter,
-    bool AttackBonusFromCharacter)
+public sealed partial record CompanionRule
 {
+    public const string BeastType = "beast";
     public const double MaxChallengeRatingLimit = 30;
-    public const int MinHitPointsMultiplier = 1;
-    public const int MaxHitPointsMultiplier = 20;
-
-    public const string BeastHitPoints = "beast";
+    public const int MaxCountLimit = 20;
+    public const int MaxCreatureIndexes = 50;
+    public const int MaxArchetypes = 10;
+    public const int FeatureTextMaxLength = 2000;
+    public const string WithOwner = "withOwner";
+    public const string HitPointsDefault = "self:hp";
 
     public static IReadOnlyList<string> AllSizes { get; } = ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"];
 
-    public const int MaxCountLimit = 20;
-    public const int MaxCreatureIndexes = 50;
-    public const int FeatureTextMaxLength = 2000;
+    public static IReadOnlyList<string> BudgetScales { get; } = [FormulaVocabulary.ClassLevel, "level", FormulaVocabulary.Proficiency];
 
-    public const string ProficiencyBonusCount = "proficiencyBonus";
+    public CompanionCreatures Creatures { get; init; } = new();
 
-    public IReadOnlyList<string> CreatureIndexes { get; init; } = [];
+    public CompanionAbilityChoice? AbilityChoice { get; init; }
 
-    public int MaxCount { get; init; } = 1;
+    public CompanionStats Stats { get; init; } = new();
 
-    public bool MaxCountIsProficiencyBonus { get; init; }
+    public CompanionGrowth Growth { get; init; } = new();
 
-    public IReadOnlyDictionary<int, double> ChallengeBudgetByLevel { get; init; } = new Dictionary<int, double>();
+    public CompanionGroup Group { get; init; } = new();
 
-    public string? ChallengeBudgetScale { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool ImprovesWithOwner => Growth.AbilityImprovements == WithOwner;
 
-    public IReadOnlyList<CompanionHitPointsTerm>? HitPointsTerms { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore]
+    public FormulaVocabulary Vocabulary => Vocabularies(AbilityChoice?.Key).Stats;
 
-    public CompanionBonuses Bonuses { get; init; } = CompanionBonuses.None;
+    [System.Text.Json.Serialization.JsonIgnore]
+    public FormulaVocabulary OwnerVocabulary => Vocabularies(AbilityChoice?.Key).Owner;
 
-    public IReadOnlyDictionary<int, string> FeaturesByLevel { get; init; } = new Dictionary<int, string>();
-
-    public string HitPointsText => HitPointsTerms is { } terms
-        ? string.Join("+", terms.Select(t => t.ToString()))
-        : HitPointsPerClassLevel is { } n ? $"max(beast, {n}*classLevel)" : BeastHitPoints;
-
-    public bool Allows(double challengeRating, string size) =>
-        challengeRating <= MaxChallengeRating
-        && (Sizes.Count == 0 || Sizes.Contains(size, StringComparer.OrdinalIgnoreCase));
-
-    public bool AllowsCreature(string index, bool isBeast, double challengeRating, string size) =>
-        CreatureIndexes.Count > 0
-            ? CreatureIndexes.Contains(index, StringComparer.Ordinal) && Allows(challengeRating, size)
-            : isBeast && Allows(challengeRating, size);
-
-    public int MaxCountFor(int proficiencyBonus) => Math.Clamp(MaxCountIsProficiencyBonus ? proficiencyBonus : MaxCount, 1, MaxCountLimit);
-
-    public double? ChallengeBudgetAt(Formulas.IFormulaVariables variables) =>
-        ChallengeBudgetByLevel.Count == 0
-            ? null
-            : new ScaledTable<double>(ChallengeBudgetByLevel, ChallengeBudgetScale).At(variables, ScaleVariables.ClassLevel)?.Value ?? 0;
-
-    public IReadOnlyList<(int Level, string Text)> FeaturesAt(int classLevel) =>
-        [.. FeaturesByLevel.Where(f => f.Key <= classLevel).OrderBy(f => f.Key).Select(f => (f.Key, f.Value))];
-
-    public static IReadOnlyList<CompanionHitPointsTerm>? ParseHitPointsFormula(string? text)
+    public static (FormulaVocabulary Stats, FormulaVocabulary Owner) Vocabularies(string? choiceKey)
     {
-        var parts = (text ?? string.Empty).Split('+', StringSplitOptions.TrimEntries);
-        if (parts.Length is 0 or > 10 || parts.Any(p => p.Length == 0))
+        IEnumerable<string> keys = choiceKey is null ? [] : [choiceKey];
+        return (FormulaVocabulary.Companion.WithChoiceKeys(keys), FormulaVocabulary.Empty.WithCharacter(FormulaScope.Owner).WithChoiceKeys(keys));
+    }
+
+    public bool AllowsCreature(string index, string type, double challengeRating, string size)
+    {
+        if (Creatures.Indexes.Count > 0)
+        {
+            return Creatures.Indexes.Contains(index, StringComparer.Ordinal);
+        }
+
+        var filter = Creatures.Filter ?? new CompanionCreatureFilter();
+        return filter.Types.Contains(type, StringComparer.OrdinalIgnoreCase)
+            && challengeRating <= filter.MaxChallengeRating
+            && (filter.Sizes.Count == 0 || filter.Sizes.Contains(size, StringComparer.OrdinalIgnoreCase));
+    }
+
+    public int MaxCountAt(IFormulaVariables owner)
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        if (Group.MaxCount is not { } text || Formula.Parse(text, OwnerVocabulary).Formula is not { } formula)
+        {
+            return 1;
+        }
+
+        return Math.Clamp(formula.Evaluate(owner).Min, 1, MaxCountLimit);
+    }
+
+    public double? ChallengeBudgetAt(IFormulaVariables owner)
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        if (Group.ChallengeBudget is not { ByLevel.Count: > 0 } budget)
         {
             return null;
         }
 
-        var terms = new List<CompanionHitPointsTerm>();
-        foreach (var part in parts)
-        {
-            if (int.TryParse(part, NumberStyles.None, CultureInfo.InvariantCulture, out var constant) && constant is >= 0 and <= 999)
-            {
-                terms.Add(new CompanionHitPointsTerm(CompanionHitPointsTerm.Constant, constant));
-                continue;
-            }
-
-            var match = HitPointsTermPattern().Match(part);
-            if (!match.Success)
-            {
-                return null;
-            }
-
-            var factor = match.Groups[1].Success ? int.Parse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture) : 1;
-            if (factor is < 1 or > 99)
-            {
-                return null;
-            }
-
-            terms.Add(new CompanionHitPointsTerm(match.Groups[2].Value, factor));
-        }
-
-        return terms.Count(t => t.Symbol == CompanionHitPointsTerm.Beast) > 1 ? null : terms;
+        var value = owner.Value(FormulaScope.Owner, budget.Scale ?? FormulaVocabulary.ClassLevel);
+        return new ScaledTable<double>(budget.ByLevel).Lookup(value)?.Value ?? 0;
     }
 
-    public static bool TryParseHitPoints(string? text, out int? perClassLevel)
-    {
-        perClassLevel = null;
-        var trimmed = text?.Trim() ?? string.Empty;
-        if (string.Equals(trimmed, BeastHitPoints, StringComparison.OrdinalIgnoreCase))
-        {
-            return true;
-        }
+    public CompanionArchetype? Archetype(string? key) =>
+        key is null ? null : Growth.Archetypes.FirstOrDefault(a => a.Key == key);
 
-        var match = HitPointsPattern().Match(trimmed);
-        if (!match.Success
-            || !int.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var n)
-            || n is < MinHitPointsMultiplier or > MaxHitPointsMultiplier)
-        {
-            return false;
-        }
-
-        perClassLevel = n;
-        return true;
-    }
-
-    [GeneratedRegex(@"^(?:(\d{1,2})\*)?(beast|characterLevel|classLevel|halfClassLevel|mod:(?:str|dex|con|int|wis|cha))$", RegexOptions.CultureInvariant)]
-    private static partial Regex HitPointsTermPattern();
-
-    [GeneratedRegex(@"^max\(\s*beast\s*,\s*(\d{1,2})\s*\*\s*classLevel\s*\)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex HitPointsPattern();
+    public IReadOnlyList<(int Level, string Text)> FeaturesAt(int classLevel, string? archetype = null) =>
+    [
+        .. Growth.FeaturesByLevel.Concat(Archetype(archetype)?.FeaturesByLevel ?? new Dictionary<int, string>())
+            .Where(f => f.Key <= classLevel)
+            .OrderBy(f => f.Key)
+            .Select(f => (f.Key, f.Value)),
+    ];
 }

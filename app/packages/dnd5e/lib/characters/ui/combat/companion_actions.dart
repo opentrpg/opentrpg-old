@@ -5,6 +5,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../dnd5e_characters_controller.dart';
 import '../../models.dart';
 import 'combat_support.dart';
+import 'companion_choices_dialog.dart';
 import 'companion_name_dialog.dart';
 import 'companion_picker_page.dart';
 
@@ -23,6 +24,22 @@ Future<CompanionPick?> _pickCreature(
   ),
 );
 
+Future<CompanionChoices?> _askChoices(
+  BuildContext context,
+  CompanionFeature feature, {
+  CharacterCompanion? current,
+}) async {
+  if (!feature.asksChoices) return (ability: null, archetype: null);
+  return showDialog<CompanionChoices>(
+    context: context,
+    builder: (_) => CompanionChoicesDialog(
+      feature: feature,
+      ability: current?.ability,
+      archetype: current?.archetype,
+    ),
+  );
+}
+
 Future<void> addCompanion(BuildContext context, WidgetRef ref, CharacterDetail character) async {
   final feature = character.companionFeature;
   if (feature == null) return;
@@ -38,9 +55,16 @@ Future<void> addCompanion(BuildContext context, WidgetRef ref, CharacterDetail c
     builder: (_) => CompanionNameDialog(initial: creature.name, beastName: creature.name),
   );
   if (name == null || !context.mounted) return;
+  final choices = await _askChoices(context, feature);
+  if (choices == null || !context.mounted) return;
   await runCombat(
     context,
-    () => companionController(ref, character).addCompanion(beastIndex: creature.index, name: name),
+    () => companionController(ref, character).addCompanion(
+      beastIndex: creature.index,
+      name: name,
+      ability: choices.ability,
+      archetype: choices.archetype,
+    ),
     success: l.companionJoined(name),
   );
 }
@@ -73,12 +97,17 @@ Future<void> chooseCompanion(
         CompanionNameDialog(initial: existing?.name ?? beast.name, beastName: beast.name),
   );
   if (name == null || !context.mounted) return;
+  final choices = await _askChoices(context, feature, current: existing);
+  if (choices == null || !context.mounted) return;
   SheetSaveResult? result;
   final done = await runCombat(context, () async {
-    result = await companionController(
-      ref,
-      character,
-    ).setCompanion(beastIndex: beast.index, name: name, companionId: current?.id);
+    result = await companionController(ref, character).setCompanion(
+      beastIndex: beast.index,
+      name: name,
+      companionId: current?.id,
+      ability: choices.ability,
+      archetype: choices.archetype,
+    );
   });
   if (!done || !context.mounted) return;
   showCombatMessage(context, switch (result) {

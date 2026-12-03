@@ -49,7 +49,7 @@ public partial class CreaturePackTests(CreaturePackApiFactory factory) : IClassF
 
         Assert.Equal(
             [(Gearling, "Gearling"), (Homunculus, "Homunculus"), (Cinderwing, "Cinderwing")],
-            hero.CompanionFeature!.Creatures.Select(c => (c.Index, c.Name)));
+            hero.CompanionFeature!.Creatures.Options.Select(c => (c.Index, c.Name)));
         var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/companions";
         foreach (var index in new[] { Gearling, Homunculus })
         {

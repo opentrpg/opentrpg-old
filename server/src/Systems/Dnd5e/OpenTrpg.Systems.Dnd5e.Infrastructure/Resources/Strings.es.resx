@@ -108,9 +108,6 @@
   <data name="PackBetween" xml:space="preserve">
     <value>Debe estar entre {0} y {1}.</value>
   </data>
-  <data name="PackBonusRange" xml:space="preserve">
-    <value>Debe ser un entero entre -10 y 30 o "{0}".</value>
-  </data>
   <data name="PackCannotBeEmpty" xml:space="preserve">
     <value>No puede estar vacío.</value>
   </data>
@@ -156,11 +153,14 @@
   <data name="PackClassSpecificKeyMissing" xml:space="preserve">
     <value>Ningún nivel de la clase tiene el valor numérico classSpecific "{0}".</value>
   </data>
-  <data name="PackCompanionCount" xml:space="preserve">
-    <value>Debe ser un entero entre 1 y {0} o "{1}".</value>
+  <data name="PackCompanionAbilityChoiceFrom" xml:space="preserve">
+    <value>Elige entre al menos dos características distintas.</value>
   </data>
-  <data name="PackCompanionHitPointsFormula" xml:space="preserve">
-    <value>Debe ser "{0}", "max(beast, N*classLevel)" con N entre {1} y {2}, o una suma de términos ("beast", "characterLevel", "classLevel", "halfClassLevel", "mod:con" con factor opcional "2*", y enteros): "beast+2*classLevel".</value>
+  <data name="PackCompanionArchetypeRepeated" xml:space="preserve">
+    <value>Clave de arquetipo repetida.</value>
+  </data>
+  <data name="PackCompanionCreaturesOneOf" xml:space="preserve">
+    <value>Indica "indexes" o "filter".</value>
   </data>
   <data name="PackComponentUnknown" xml:space="preserve">
     <value>Componente desconocido (V, S o M).</value>
@@ -794,9 +794,6 @@
   </data>
   <data name="PackRequiredOptionsPerItem" xml:space="preserve">
     <value>Campo obligatorio: opciones por objeto según el nivel de la clase.</value>
-  </data>
-  <data name="PackRequiredOrCreatureIndexes" xml:space="preserve">
-    <value>Campo obligatorio (o indica creatureIndexes).</value>
   </data>
   <data name="PackRequiredOtherSystem" xml:space="preserve">
     <value>El paquete '{0}' es de otro sistema.</value>

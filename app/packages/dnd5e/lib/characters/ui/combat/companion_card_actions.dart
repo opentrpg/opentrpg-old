@@ -65,6 +65,8 @@ mixin CompanionCardActions on ConsumerState<CompanionCard> {
             beastIndex: widget.companion.beastIndex,
             name: name,
             companionId: companionId,
+            ability: widget.companion.ability,
+            archetype: widget.companion.archetype,
           ),
           success: l.companionRenamed,
         );

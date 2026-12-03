@@ -38,6 +38,16 @@ class CompanionFacts extends StatelessWidget {
               ),
             ),
             CompanionFact(label: l.companionPassivePerception, text: '${p.passivePerception}'),
+            if (p.breakdowns['saveDc'] case final dc?)
+              CompanionFact(
+                label: l.companionSaveDcShort,
+                value: StatValue(
+                  statKey: 'companion.saveDc',
+                  text: '${dc.total}',
+                  title: l.companionSaveDcOf(p.name),
+                  breakdown: dc,
+                ),
+              ),
           ],
         ),
         if (p.savingThrows.isNotEmpty) ...[

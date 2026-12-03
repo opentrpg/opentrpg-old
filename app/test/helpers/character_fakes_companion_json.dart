@@ -3,16 +3,37 @@ Map<String, dynamic> makeCompanionFeatureJson({
   String maxChallengeRatingText = '1/4',
   List<String> sizes = const ['Small', 'Medium'],
 }) => {
-  'featureIndex': 'compas-ejemplo-vinculo',
-  'featureName': 'Vínculo de ejemplo',
-  'classIndex': 'ranger',
-  'classLevel': 3,
-  'maxChallengeRating': maxChallengeRating,
-  'maxChallengeRatingText': maxChallengeRatingText,
-  'sizes': sizes,
-  'hitPoints': 'max(beast, 4*classLevel)',
-  'proficiencyBonusFromCharacter': true,
-  'attackBonusFromCharacter': true,
+  'featureIndex': 'compas-ejemplo-familiar',
+  'featureName': 'Familiar de ejemplo',
+  'classIndex': 'wizard',
+  'classLevel': 2,
+  'creatures': {
+    'indexes': <String>[],
+    'filter': {
+      'types': ['beast'],
+      'maxChallengeRating': maxChallengeRating,
+      'maxChallengeRatingText': maxChallengeRatingText,
+      'sizes': sizes,
+    },
+    'options': <Object>[],
+  },
+  'abilityChoice': null,
+  'stats': {
+    'hitPoints': 'self:hp+2*owner:classLevel',
+    'armorClass': 'self:ac+owner:prof',
+    'attackBonus': 'owner:spellAttack',
+    'damageBonus': 'owner:prof',
+    'saves': 'owner:prof',
+  },
+  'abilityImprovements': false,
+  'archetypes': <Object>[],
+  'group': {
+    'maxCount': 1,
+    'maxCountText': null,
+    'challengeBudget': null,
+    'challengeBudgetText': null,
+  },
+  'features': <Object>[],
 };
 
 Map<String, dynamic> makeCompanionJson({

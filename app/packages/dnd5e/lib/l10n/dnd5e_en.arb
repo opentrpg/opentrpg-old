@@ -6712,5 +6712,112 @@
         "type": "String"
       }
     }
-  }
+  },
+  "companionChoicesTitle": "Companion choices",
+  "companionAbilityLabel": "Ability",
+  "companionArchetypeLabel": "Archetype",
+  "companionAbilityChosen": "Ability: {ability}",
+  "@companionAbilityChosen": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "companionArchetypeChosen": "Archetype: {archetype}",
+  "@companionArchetypeChosen": {
+    "placeholders": {
+      "archetype": {
+        "type": "String"
+      }
+    }
+  },
+  "companionHitDiceShort": "Hit dice {dice}",
+  "@companionHitDiceShort": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "companionHitDiceButton": "Roll the new hit dice",
+  "companionHitDiceTitle": "Hit dice roll ({dice})",
+  "@companionHitDiceTitle": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "companionHitDiceLabel": "Total rolled ({min}–{max})",
+  "@companionHitDiceLabel": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "companionHitDiceInvalid": "Enter a total between {min} and {max}.",
+  "@companionHitDiceInvalid": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "companionImprovementsButton": "Ability improvements ({count})",
+  "@companionImprovementsButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionImprovementsTitle": "Improvements of {name}",
+  "@companionImprovementsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionImprovementsLeft": "{points} points left (+2 to one ability or +1 to two per improvement)",
+  "@companionImprovementsLeft": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "companionImprovementsLess": "Remove a point",
+  "companionImprovementsMore": "Add a point",
+  "companionSaveDcShort": "Save DC",
+  "companionSaveDcOf": "Save DC of {name}",
+  "@companionSaveDcOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionAttackSave": "Save DC {dc} {ability}",
+  "@companionAttackSave": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "changeDetailsCompanionAbility": "Ability",
+  "changeDetailsCompanionArchetype": "Archetype",
+  "changeDetailsCompanionHitDice": "Hit dice roll"
 }

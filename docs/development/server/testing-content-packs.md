@@ -39,9 +39,10 @@ and built from JSON in a `*Pack` helper; each test imports it into its own datab
   applied again. With two packs overriding the same item the latest installed wins; deleting it brings the first back.
 - Unknown JSON properties are reported with their path; indexes already used by another source and reserved ids are
   rejected. Racial fields are rejected outside races.
-- Companions: a closed beast filter (by challenge rating and size) or a closed creature list; hit points, armor class
-  and bonuses derive from the character (level, ability modifier, proficiency); a long rest restores them; a player
-  change request needs DM approval, the DM acts directly.
+- Companions: a creature filter (types, challenge rating, size) or a closed creature list; every stat is a formula
+  over the owner and the creature (familiar, thralls and cohort packs); hit dice follow the owner's hit point mode;
+  improvements follow the owner's ability score improvement choices; a long rest restores them; a player change of
+  creature, ability or archetype needs DM approval, the DM acts directly.
 - Resource spending through the usual endpoint needs no approval; a resource info button opens the feature that grants it.
 - Expertise choices must refer to skills the character has; a language choice without `from` lists the catalog
   languages the character does not speak.

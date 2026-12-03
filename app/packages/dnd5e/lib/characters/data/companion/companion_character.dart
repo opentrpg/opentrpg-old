@@ -3,6 +3,9 @@ import 'package:opentrpg_core/core/ui/breakdown.dart' show ValueBreakdown;
 import '../../../catalog/data/beast_json.dart' show beastSpeedMap, beastSpeedTags;
 import 'companion_feature.dart';
 import 'companion_json.dart';
+import 'companion_progress.dart';
+
+export 'companion_progress.dart';
 
 class CompanionDamage {
   const CompanionDamage({required this.dice, this.type});
@@ -21,6 +24,7 @@ class CompanionAttack {
     this.damage = const [],
     this.damageBreakdown,
     this.isMultiattack = false,
+    this.save,
   });
   factory CompanionAttack.fromJson(Map<String, dynamic> json) => CompanionAttack(
     name: companionStr(json['name']),
@@ -30,6 +34,7 @@ class CompanionAttack {
     damage: companionObjects(json['damage'], CompanionDamage.fromJson),
     damageBreakdown: ValueBreakdown.maybeFromJson(json['damageBreakdown']),
     isMultiattack: json['isMultiattack'] == true,
+    save: companionObject(json['save'], CompanionSave.fromJson),
   );
   final String name;
   final String description;
@@ -38,6 +43,7 @@ class CompanionAttack {
   final List<CompanionDamage> damage;
   final ValueBreakdown? damageBreakdown;
   final bool isMultiattack;
+  final CompanionSave? save;
   String? get damageExpression =>
       damage.isEmpty ? null : damage.map((d) => d.dice).join('+').replaceAll('+-', '-');
 }
@@ -66,8 +72,20 @@ class CharacterCompanion {
     this.beastMissing = false,
     this.type = 'beast',
     this.features = const [],
+    this.ability,
+    this.archetype,
+    this.abilityBonuses = const {},
+    this.hitDiceRolled,
+    this.hitDice,
+    this.improvements,
   });
   factory CharacterCompanion.fromJson(Map<String, dynamic> json) => CharacterCompanion(
+    ability: companionStrOrNull(json['ability']),
+    archetype: companionStrOrNull(json['archetype']),
+    abilityBonuses: companionIntMap(json['abilityBonuses']),
+    hitDiceRolled: companionInt(json['hitDiceRolled']),
+    hitDice: companionObject(json['hitDice'], CompanionHitDice.fromJson),
+    improvements: companionObject(json['improvements'], CompanionImprovements.fromJson),
     type: companionStr(json['type'], 'beast'),
     features: companionObjects(json['features'], CompanionFeatureText.fromJson),
     id: companionStr(json['id']),
@@ -119,4 +137,10 @@ class CharacterCompanion {
   final bool beastMissing;
   final String type;
   final List<CompanionFeatureText> features;
+  final String? ability;
+  final String? archetype;
+  final Map<String, int> abilityBonuses;
+  final int? hitDiceRolled;
+  final CompanionHitDice? hitDice;
+  final CompanionImprovements? improvements;
 }

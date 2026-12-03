@@ -1,6 +1,7 @@
 using System.Globalization;
-using System.Text.Json;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog.Formulas;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
@@ -27,149 +28,119 @@ internal sealed partial class ContentPackValidator
             return null;
         }
 
-        var valid = true;
-        double maxCr = CompanionRule.MaxChallengeRatingLimit;
-        var sizes = new List<string>();
-        var creatures = new List<string>();
-        ForEachText($"{path}.creatureIndexes", companion.CreatureIndexes, (creaturePath, value) =>
+        var errors = _errors.Count;
+        var creatures = CompanionCreaturesOf($"{path}.creatures", companion.Creatures);
+        var choice = CompanionAbilityChoiceOf($"{path}.abilityChoice", companion.AbilityChoice);
+        var (statsVocabulary, ownerVocabulary) = CompanionRule.Vocabularies(choice?.Key);
+        var rule = new CompanionRule
         {
-            if (Reference(creaturePath, value) is { } index && !creatures.Contains(index))
+            Creatures = creatures,
+            AbilityChoice = choice,
+            Stats = CompanionStatsOf($"{path}.stats", companion.Stats, statsVocabulary),
+            Growth = CompanionGrowthOf($"{path}.growth", companion.Growth),
+            Group = CompanionGroupOf($"{path}.group", companion.Group, ownerVocabulary),
+        };
+        return _errors.Count == errors ? rule.ToJson() : null;
+    }
+
+    private CompanionCreatures CompanionCreaturesOf(string path, PackCompanionCreaturesJson? creatures)
+    {
+        if (creatures is null || (creatures.Indexes is null) == (creatures.Filter is null))
+        {
+            AddError(path, Strings.PackCompanionCreaturesOneOf);
+            return new CompanionCreatures();
+        }
+
+        var indexes = new List<string>();
+        ForEachText($"{path}.indexes", creatures.Indexes, (creaturePath, value) =>
+        {
+            if (Reference(creaturePath, value) is { } index && !indexes.Contains(index))
             {
-                creatures.Add(index);
+                indexes.Add(index);
                 _companionCreatureReferences.Add((creaturePath, index));
             }
         });
-        if (creatures.Count > CompanionRule.MaxCreatureIndexes)
+        if (indexes.Count > CompanionRule.MaxCreatureIndexes)
         {
-            AddError($"{path}.creatureIndexes", string.Format(Strings.PackMaxCreatures, CompanionRule.MaxCreatureIndexes));
-            valid = false;
+            AddError($"{path}.indexes", string.Format(Strings.PackMaxCreatures, CompanionRule.MaxCreatureIndexes));
         }
 
-        if (companion.BeastFilter is not { } filter)
-        {
-            if (creatures.Count == 0)
-            {
-                AddError($"{path}.beastFilter", Strings.PackRequiredOrCreatureIndexes);
-                valid = false;
-            }
-        }
-        else
-        {
-            if (filter.MaxChallengeRating is not { } cr)
-            {
-                AddError($"{path}.beastFilter.maxChallengeRating", Strings.PackRequiredField);
-                valid = false;
-            }
-            else if (cr is < 0 or > CompanionRule.MaxChallengeRatingLimit || double.IsNaN(cr))
-            {
-                AddError($"{path}.beastFilter.maxChallengeRating", string.Format(Strings.PackChallengeRatingMax, CompanionRule.MaxChallengeRatingLimit.ToString(CultureInfo.InvariantCulture)));
-                valid = false;
-            }
-            else
-            {
-                maxCr = cr;
-            }
+        return new CompanionCreatures { Indexes = indexes, Filter = creatures.Filter is { } filter ? CompanionFilterOf($"{path}.filter", filter) : null };
+    }
 
-            for (var i = 0; i < (filter.Sizes?.Count ?? 0); i++)
+    private CompanionCreatureFilter CompanionFilterOf(string path, PackCompanionFilterJson filter)
+    {
+        var types = new List<string>();
+        ForEachText($"{path}.types", filter.Types, (typePath, value) =>
+        {
+            if (Closed(typePath, value.ToLowerInvariant(), EntityControlValues.CreatureTypes, required: true) is { } type && !types.Contains(type))
             {
-                var size = filter.Sizes![i]?.Trim();
-                var known = CompanionRule.AllSizes.FirstOrDefault(s => string.Equals(s, size, StringComparison.OrdinalIgnoreCase));
-                if (known is null)
-                {
-                    AddError($"{path}.beastFilter.sizes[{i}]", string.Format(Strings.PackSizeUnknown, string.Join(", ", CompanionRule.AllSizes)));
-                    valid = false;
-                }
-                else if (!sizes.Contains(known))
-                {
-                    sizes.Add(known);
-                }
+                types.Add(type);
             }
+        });
+        var maxCr = filter.MaxChallengeRating ?? CompanionRule.MaxChallengeRatingLimit;
+        if (maxCr is < 0 or > CompanionRule.MaxChallengeRatingLimit || double.IsNaN(maxCr))
+        {
+            AddError($"{path}.maxChallengeRating", string.Format(Strings.PackChallengeRatingMax, CompanionRule.MaxChallengeRatingLimit.ToString(CultureInfo.InvariantCulture)));
         }
 
-        int? perLevel = null;
-        IReadOnlyList<CompanionHitPointsTerm>? terms = null;
-        if (companion.HitPoints is not null && !CompanionRule.TryParseHitPoints(companion.HitPoints, out perLevel))
+        var sizes = new List<string>();
+        ForEachText($"{path}.sizes", filter.Sizes, (sizePath, value) =>
         {
-            terms = CompanionRule.ParseHitPointsFormula(companion.HitPoints);
-            if (terms is null)
+            if (CompanionRule.AllSizes.FirstOrDefault(s => string.Equals(s, value, StringComparison.OrdinalIgnoreCase)) is not { } size)
             {
-                AddError(
-                    $"{path}.hitPoints",
-                    string.Format(Strings.PackCompanionHitPointsFormula, CompanionRule.BeastHitPoints, CompanionRule.MinHitPointsMultiplier, CompanionRule.MaxHitPointsMultiplier));
-                valid = false;
+                AddError(sizePath, string.Format(Strings.PackSizeUnknown, string.Join(", ", CompanionRule.AllSizes)));
             }
-        }
-
-        var maxCount = 1;
-        var byProficiency = false;
-        if (companion.MaxCount is { } count && count.ValueKind != JsonValueKind.Null)
+            else if (!sizes.Contains(size))
+            {
+                sizes.Add(size);
+            }
+        });
+        return new CompanionCreatureFilter
         {
-            if (count.ValueKind == JsonValueKind.String && count.GetString() == CompanionRule.ProficiencyBonusCount)
-            {
-                byProficiency = true;
-            }
-            else if (count.ValueKind == JsonValueKind.Number && count.TryGetInt32(out var number) && number is >= 1 and <= CompanionRule.MaxCountLimit)
-            {
-                maxCount = number;
-            }
-            else
-            {
-                AddError($"{path}.maxCount", string.Format(Strings.PackCompanionCount, CompanionRule.MaxCountLimit, CompanionRule.ProficiencyBonusCount));
-                valid = false;
-            }
-        }
+            Types = types.Count == 0 ? [CompanionRule.BeastType] : types,
+            MaxChallengeRating = maxCr,
+            Sizes = [.. CompanionRule.AllSizes.Where(sizes.Contains)],
+        };
+    }
 
-        var (budget, budgetScale) = ChallengeBudget(path, companion, ref valid);
-
-        var bonuses = CompanionBonuses.None;
-        if (companion.Bonuses is { } bonusJson)
-        {
-            if (CompanionBonusValues(path, bonusJson) is { } parsedBonuses)
-            {
-                bonuses = parsedBonuses;
-            }
-            else
-            {
-                valid = false;
-            }
-        }
-
-        var features = new Dictionary<int, string>();
-        foreach (var (levelText, text) in companion.FeaturesByLevel ?? [])
-        {
-            var entryPath = $"{path}.featuresByLevel.{levelText}";
-            if (!int.TryParse(levelText, NumberStyles.None, CultureInfo.InvariantCulture, out var level) || level is < 1 or > 20)
-            {
-                AddError(entryPath, Strings.PackKeyMustBeLevel1To20);
-                valid = false;
-            }
-            else if (NullableText(entryPath, text, CompanionRule.FeatureTextMaxLength) is { } feature)
-            {
-                features[level] = feature;
-            }
-        }
-
-        if (!valid)
+    private CompanionAbilityChoice? CompanionAbilityChoiceOf(string path, PackCompanionAbilityChoiceJson? choice)
+    {
+        if (choice is null)
         {
             return null;
         }
 
-        sizes = [.. CompanionRule.AllSizes.Where(sizes.Contains)];
-        return new CompanionRule(
-            maxCr,
-            sizes,
-            perLevel,
-            companion.ProficiencyBonusFromCharacter ?? false,
-            companion.AttackBonusFromCharacter ?? false)
+        var key = ModeKey($"{path}.key", choice.Key);
+        var from = new List<string>();
+        ForEachText($"{path}.from", choice.From, (abilityPath, value) =>
         {
-            CreatureIndexes = creatures,
-            MaxCount = maxCount,
-            MaxCountIsProficiencyBonus = byProficiency,
-            ChallengeBudgetByLevel = budget,
-            ChallengeBudgetScale = budgetScale,
-            HitPointsTerms = terms,
-            Bonuses = bonuses,
-            FeaturesByLevel = features,
-        }.ToJson();
+            if (Closed(abilityPath, value, Abilities.All, required: true) is { } ability && !from.Contains(ability))
+            {
+                from.Add(ability);
+            }
+        });
+        if (from.Count < 2)
+        {
+            AddError($"{path}.from", Strings.PackCompanionAbilityChoiceFrom);
+        }
+
+        return key is null ? null : new CompanionAbilityChoice(key, from);
+    }
+
+    private string? CompanionFormula(string path, string? value, FormulaVocabulary vocabulary, bool dice = false)
+    {
+        if (value is null || FormulaText(path, value, vocabulary) is not { } formula)
+        {
+            return null;
+        }
+
+        if (!dice && formula.Terms.Any(t => t.Node is FormulaDice))
+        {
+            AddError(path, Strings.PackFormulaNoDice);
+            return null;
+        }
+
+        return formula.Text;
     }
 }

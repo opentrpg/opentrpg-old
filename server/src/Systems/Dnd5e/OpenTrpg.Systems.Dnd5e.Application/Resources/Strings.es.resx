@@ -117,6 +117,27 @@
   <data name="CharAbilityTextWis" xml:space="preserve">
     <value>Mide la percepción y la intuición: lo atento que estás al mundo que te rodea.</value>
   </data>
+  <data name="CharCompanionAbilityInvalid" xml:space="preserve">
+    <value>Elige la característica del compañero entre: {0}.</value>
+  </data>
+  <data name="CharCompanionArchetypeInvalid" xml:space="preserve">
+    <value>Elige el arquetipo del compañero entre: {0}.</value>
+  </data>
+  <data name="CharCompanionFilterTypes" xml:space="preserve">
+    <value>tipo {0}</value>
+  </data>
+  <data name="CharCompanionHitDiceRange" xml:space="preserve">
+    <value>La tirada de dados de golpe debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="CharCompanionImprovementsDmOnly" xml:space="preserve">
+    <value>Solo un DM puede quitar mejoras ya dadas a un compañero.</value>
+  </data>
+  <data name="CharCompanionImprovementsShape" xml:space="preserve">
+    <value>Cada mejora suma 2 puntos (+2 a una característica o +1 a dos): usa números enteros positivos con un total par de {0} puntos como máximo.</value>
+  </data>
+  <data name="CharCompanionNoImprovements" xml:space="preserve">
+    <value>Este compañero no gana mejoras de característica.</value>
+  </data>
   <data name="CharacterItemNotEquippable" xml:space="preserve">
     <value>Solo se pueden equipar armas, armaduras, escudos, objetos mágicos y objetos con efectos o modificadores.</value>
   </data>
@@ -1268,9 +1289,6 @@
   </data>
   <data name="CharWordAny" xml:space="preserve">
     <value>cualquiera</value>
-  </data>
-  <data name="CharWordBeast" xml:space="preserve">
-    <value>bestia</value>
   </data>
   <data name="CharWordCreature" xml:space="preserve">
     <value>criatura</value>

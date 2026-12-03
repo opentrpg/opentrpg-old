@@ -60,6 +60,24 @@ List<FieldChange> _companionFields(
       before: text(before?['name']),
       after: text(payload['name']) ?? '—',
     ),
+    if (payload['ability'] != null || before?['ability'] != null)
+      (
+        label: l.changeDetailsCompanionAbility,
+        before: text(before?['ability'])?.toUpperCase(),
+        after: text(payload['ability'])?.toUpperCase() ?? '—',
+      ),
+    if (payload['archetype'] != null || before?['archetype'] != null)
+      (
+        label: l.changeDetailsCompanionArchetype,
+        before: text(before?['archetype']),
+        after: text(payload['archetype']) ?? '—',
+      ),
+    if (payload['hitDiceRolled'] != null)
+      (
+        label: l.changeDetailsCompanionHitDice,
+        before: before?['hitDiceRolled']?.toString(),
+        after: '${payload['hitDiceRolled']}',
+      ),
   ];
 }
 

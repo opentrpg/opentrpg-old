@@ -91,11 +91,11 @@ public sealed partial class CharacterSheetService
         var backgroundMissing = character.BackgroundIndex is not null && sheetCatalog.Background(character.BackgroundIndex) is null;
         var companionGrant = sheetCatalog.Companion(character);
         var companionList = await companions.ListByCharacterAsync(character.Id, cancellationToken);
-        var companionContext = CompanionPlanner.Context(character, sheet);
+        var companionOwner = new CompanionOwner(character, sheet, companionGrant);
         var companionDtos = new List<CharacterCompanionDto>();
         foreach (var each in companionList)
         {
-            companionDtos.Add(await companionPlanner.BuildDtoAsync(each, companionGrant, sheet.ProficiencyBonus, cancellationToken, companionContext));
+            companionDtos.Add(await companionPlanner.BuildDtoAsync(each, companionOwner, cancellationToken));
         }
 
         var enhancementGrant = sheetCatalog.ItemEnhancement(character);
@@ -190,7 +190,7 @@ public sealed partial class CharacterSheetService
             OptionCosts = optionCosts,
             Companion = companionDtos.FirstOrDefault(),
             Companions = companionDtos,
-            CompanionFeature = companionGrant is null ? null : await companionPlanner.FeatureDtoAsync(companionGrant, sheet.ProficiencyBonus, cancellationToken),
+            CompanionFeature = companionGrant is null ? null : await companionPlanner.FeatureDtoAsync(companionOwner, cancellationToken),
             CompanionPending = companionGrant is not null && companionDtos.Count == 0,
             Entities = entityParts.Entities,
             EntityGrants = entityParts.Grants,

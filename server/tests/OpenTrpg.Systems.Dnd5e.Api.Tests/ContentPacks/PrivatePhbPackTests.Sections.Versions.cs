@@ -114,7 +114,7 @@ public partial class PrivatePhbPackTests
         Assert.Equal(HttpStatusCode.OK, rangerPatch.StatusCode);
         var rangerSheet = (await rangerPatch.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
         Assert.True(rangerSheet.CompanionPending);
-        Assert.Equal(0.25, (double)rangerSheet.CompanionFeature!.MaxChallengeRating, 3);
+        Assert.Equal(0.25, (double)rangerSheet.CompanionFeature!.Creatures.Filter!.MaxChallengeRating, 3);
         var choose = await s.Player.Client.PutAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(ranger.Id)}/companion", new { beastIndex = "wolf", name = "Sombra" });
         Assert.Equal(HttpStatusCode.OK, choose.StatusCode);
         var withCompanion = (await choose.Content.ReadFromJsonAsync<CharacterDetailDto>())!;

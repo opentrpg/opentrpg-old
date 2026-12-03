@@ -7756,4 +7756,89 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String restRequestEntityRepair(String name) {
     return 'Repair $name with hit dice';
   }
+
+  @override
+  String get companionChoicesTitle => 'Companion choices';
+
+  @override
+  String get companionAbilityLabel => 'Ability';
+
+  @override
+  String get companionArchetypeLabel => 'Archetype';
+
+  @override
+  String companionAbilityChosen(String ability) {
+    return 'Ability: $ability';
+  }
+
+  @override
+  String companionArchetypeChosen(String archetype) {
+    return 'Archetype: $archetype';
+  }
+
+  @override
+  String companionHitDiceShort(String dice) {
+    return 'Hit dice $dice';
+  }
+
+  @override
+  String get companionHitDiceButton => 'Roll the new hit dice';
+
+  @override
+  String companionHitDiceTitle(String dice) {
+    return 'Hit dice roll ($dice)';
+  }
+
+  @override
+  String companionHitDiceLabel(int min, int max) {
+    return 'Total rolled ($min–$max)';
+  }
+
+  @override
+  String companionHitDiceInvalid(int min, int max) {
+    return 'Enter a total between $min and $max.';
+  }
+
+  @override
+  String companionImprovementsButton(int count) {
+    return 'Ability improvements ($count)';
+  }
+
+  @override
+  String companionImprovementsTitle(String name) {
+    return 'Improvements of $name';
+  }
+
+  @override
+  String companionImprovementsLeft(int points) {
+    return '$points points left (+2 to one ability or +1 to two per improvement)';
+  }
+
+  @override
+  String get companionImprovementsLess => 'Remove a point';
+
+  @override
+  String get companionImprovementsMore => 'Add a point';
+
+  @override
+  String get companionSaveDcShort => 'Save DC';
+
+  @override
+  String companionSaveDcOf(String name) {
+    return 'Save DC of $name';
+  }
+
+  @override
+  String companionAttackSave(int dc, String ability) {
+    return 'Save DC $dc $ability';
+  }
+
+  @override
+  String get changeDetailsCompanionAbility => 'Ability';
+
+  @override
+  String get changeDetailsCompanionArchetype => 'Archetype';
+
+  @override
+  String get changeDetailsCompanionHitDice => 'Hit dice roll';
 }

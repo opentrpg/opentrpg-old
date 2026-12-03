@@ -117,6 +117,27 @@
   <data name="CharAbilityTextWis" xml:space="preserve">
     <value>Measures perception and intuition: how attuned you are to the world around you.</value>
   </data>
+  <data name="CharCompanionAbilityInvalid" xml:space="preserve">
+    <value>Choose the companion's ability among: {0}.</value>
+  </data>
+  <data name="CharCompanionArchetypeInvalid" xml:space="preserve">
+    <value>Choose the companion's archetype among: {0}.</value>
+  </data>
+  <data name="CharCompanionFilterTypes" xml:space="preserve">
+    <value>type {0}</value>
+  </data>
+  <data name="CharCompanionHitDiceRange" xml:space="preserve">
+    <value>The hit dice roll must be between {0} and {1}.</value>
+  </data>
+  <data name="CharCompanionImprovementsDmOnly" xml:space="preserve">
+    <value>Only a DM can take back improvements already given to a companion.</value>
+  </data>
+  <data name="CharCompanionImprovementsShape" xml:space="preserve">
+    <value>Each improvement adds 2 points (+2 to one ability or +1 to two): use positive whole numbers that add up to an even total of {0} points at most.</value>
+  </data>
+  <data name="CharCompanionNoImprovements" xml:space="preserve">
+    <value>This companion does not gain ability score improvements.</value>
+  </data>
   <data name="CharacterItemNotEquippable" xml:space="preserve">
     <value>Only weapons, armor, shields, magic items and items with effects or modifiers can be equipped.</value>
   </data>
@@ -1268,9 +1289,6 @@
   </data>
   <data name="CharWordAny" xml:space="preserve">
     <value>any</value>
-  </data>
-  <data name="CharWordBeast" xml:space="preserve">
-    <value>beast</value>
   </data>
   <data name="CharWordCreature" xml:space="preserve">
     <value>creature</value>

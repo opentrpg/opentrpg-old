@@ -18,50 +18,46 @@ public sealed class CompanionPackApiFactory : ApiFactory
 public partial class CompanionPackTests(CompanionPackApiFactory factory) : IClassFixture<CompanionPackApiFactory>
 {
     [Fact]
-    public async Task A_ranger_reaching_the_feature_chooses_a_beast_within_the_filter_with_its_recalculated_statblock()
+    public async Task A_familiar_takes_the_owner_proficiency_spell_attack_and_twice_the_class_level_in_hit_points()
     {
         await ImportAsync();
         var s = await factory.CreateCampaignScenarioAsync();
         await s.EnablePacksAsync();
-        var hero = await s.Player.CreateCharacterAsync(s.CampaignId, "Rastreadora");
+        var hero = await s.Player.CreateCharacterAsync(s.CampaignId, "Hechicera");
 
-        var second = await PatchAsync(s, hero.Id, level: 2, subclass: null);
-        Assert.Null(second.CompanionFeature);
-        Assert.False(second.CompanionPending);
+        var first = await PatchAsync(s, hero.Id, level: 1, subclass: null);
+        Assert.Null(first.CompanionFeature);
         Assert.Equal(HttpStatusCode.Conflict, (await PutAsync(s.Player.Client, hero.Id, "wolf", "Ceniza")).StatusCode);
 
-        var third = await PatchAsync(s, hero.Id, level: 3, subclass: Subclass);
-        Assert.True(third.CompanionPending);
-        Assert.Null(third.Companion);
-        var feature = third.CompanionFeature!;
-        Assert.Equal(("compas-ejemplo-vinculo", "ranger", 3, 0.25, "1/4", "max(beast, 4*classLevel)"),
-            (feature.FeatureIndex, feature.ClassIndex, feature.ClassLevel, feature.MaxChallengeRating, feature.MaxChallengeRatingText, feature.HitPoints));
-        Assert.Equal(["Small", "Medium"], feature.Sizes);
+        var second = await PatchAsync(s, hero.Id, level: 2, subclass: Subclass);
+        Assert.True(second.CompanionPending);
+        var feature = second.CompanionFeature!;
+        var filter = feature.Creatures.Filter!;
+        Assert.Equal(("compas-ejemplo-familiar", "wizard", 2, 0.25, "1/4"), (feature.FeatureIndex, feature.ClassIndex, feature.ClassLevel, filter.MaxChallengeRating, filter.MaxChallengeRatingText));
+        Assert.Equal(["beast"], filter.Types);
+        Assert.Equal(["Small", "Medium"], filter.Sizes);
+        Assert.Equal("owner:spellAttack", feature.Stats["attackBonus"]);
+        Assert.Equal((1, null as string), (feature.Group.MaxCount, feature.Group.MaxCountText));
 
         var bear = await PutAsync(s.Player.Client, hero.Id, "brown-bear", "Oso");
         Assert.Equal(HttpStatusCode.BadRequest, bear.StatusCode);
         Assert.Contains("beastIndex", await bear.Content.ReadAsStringAsync());
-        Assert.Equal(HttpStatusCode.BadRequest, (await PutAsync(s.Player.Client, hero.Id, "dragon-de-ejemplo", "Nada")).StatusCode);
 
         var chosen = await PutAsync(s.Player.Client, hero.Id, "wolf", "Ceniza");
         Assert.True(chosen.StatusCode == HttpStatusCode.OK, await chosen.Content.ReadAsStringAsync());
-        var detail = (await chosen.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
-        Assert.False(detail.CompanionPending);
-        var wolf = detail.Companion!;
-
-        Assert.Equal(("wolf", "Wolf", "Ceniza", false), (wolf.BeastIndex, wolf.BeastName, wolf.Name, wolf.BeastMissing));
-        Assert.Equal((15, 12, 12), (wolf.ArmorClass, wolf.HitPointsMax, wolf.HitPointsCurrent));
-        Assert.Equal([13, 2], wolf.Breakdowns["armorClass"].Parts.Select(p => p.Value));
-        Assert.Equal([("base", 11), ("class", 1)], wolf.Breakdowns["hitPointsMax"].Parts.Select(p => (p.Source, p.Value)));
-        Assert.Equal((5, 6), (wolf.Skills["perception"], wolf.Skills["stealth"]));
-        Assert.Equal(5, wolf.Breakdowns["skill.perception"].Total);
+        var wolf = (await chosen.Content.ReadFromJsonAsync<CharacterDetailDto>())!.Companion!;
+        Assert.Equal((15, 15, 15), (wolf.ArmorClass, wolf.HitPointsMax, wolf.HitPointsCurrent));
+        Assert.Equal([("base", 13), ("proficiency", 2)], wolf.Breakdowns["armorClass"].Parts.Select(p => (p.Source, p.Value)));
+        Assert.Equal([11, 4], wolf.Breakdowns["hitPointsMax"].Parts.Select(p => p.Value));
+        Assert.Equal((4, 2), (wolf.SavingThrows["dex"], wolf.Breakdowns["save.dex"].Parts[1].Value));
         var bite = Assert.Single(wolf.Attacks, a => a.Name == "Bite");
-        Assert.Equal((6, "2d4+4"), (bite.AttackBonus, bite.Damage[0].Dice));
-        Assert.Equal([4, 2], bite.AttackBreakdown!.Parts.Select(p => p.Value));
+        Assert.Equal((5, "2d4+4"), (bite.AttackBonus, bite.Damage[0].Dice));
+        Assert.Equal("Character spell attack", Assert.Single(bite.AttackBreakdown!.Parts).Label);
         Assert.Equal([2, 2], bite.DamageBreakdown!.Parts.Select(p => p.Value));
+        Assert.Null(wolf.HitDice);
 
         var sixth = await PatchAsync(s, hero.Id, level: 6, subclass: Subclass);
-        Assert.Equal((24, 16), (sixth.Companion!.HitPointsMax, sixth.Companion!.ArmorClass));
+        Assert.Equal((23, 16, 6), (sixth.Companion!.HitPointsMax, sixth.Companion!.ArmorClass, sixth.Companion!.Attacks.Single(a => a.Name == "Bite").AttackBonus));
     }
 
     [Fact]
@@ -70,23 +66,23 @@ public partial class CompanionPackTests(CompanionPackApiFactory factory) : IClas
         await ImportAsync();
         var s = await factory.CreateCampaignScenarioAsync();
         await s.EnablePacksAsync();
-        var hero = await ActiveRangerWithWolfAsync(s);
+        var hero = await ActiveWizardWithWolfAsync(s);
 
         var hurt = await HpAsync(s.Player.Client, hero, new { delta = -5 });
-        Assert.Equal(7, hurt.Companion!.HitPointsCurrent);
+        Assert.Equal(10, hurt.Companion!.HitPointsCurrent);
         Assert.Equal(0, (await HpAsync(s.Player.Client, hero, new { delta = -50 })).Companion!.HitPointsCurrent);
-        Assert.Equal(12, (await HpAsync(s.Player.Client, hero, new { delta = 40 })).Companion!.HitPointsCurrent);
+        Assert.Equal(15, (await HpAsync(s.Player.Client, hero, new { delta = 40 })).Companion!.HitPointsCurrent);
         Assert.Equal(9, (await HpAsync(s.Dm.Client, hero, new { current = 9 })).Companion!.HitPointsCurrent);
 
         var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(hero)}/companion/hp";
-        Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync(url, new { current = 13 })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync(url, new { current = 16 })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync(url, new { delta = 1, current = 1 })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync(url, new { })).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await s.Outsider.Client.PostAsJsonAsync(url, new { delta = -1 })).StatusCode);
 
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PostAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero)}/rest/long", null)).StatusCode);
         var rested = await s.Player.Client.GetFromJsonAsync<CharacterDetailDto>(ItemTestHelpers.CharacterUrl(hero));
-        Assert.Equal(12, rested!.Companion!.HitPointsCurrent);
+        Assert.Equal(15, rested!.Companion!.HitPointsCurrent);
     }
 
     [Fact]
@@ -95,7 +91,7 @@ public partial class CompanionPackTests(CompanionPackApiFactory factory) : IClas
         await ImportAsync();
         var s = await factory.CreateCampaignScenarioAsync();
         await s.EnablePacksAsync();
-        var hero = await ActiveRangerWithWolfAsync(s);
+        var hero = await ActiveWizardWithWolfAsync(s);
 
         var renamed = await PutAsync(s.Player.Client, hero, "wolf", "Brasa");
         Assert.Equal(HttpStatusCode.OK, renamed.StatusCode);
@@ -115,7 +111,7 @@ public partial class CompanionPackTests(CompanionPackApiFactory factory) : IClas
         var approved = await s.Dm.Client.PostAsJsonAsync($"/api/v1/change-requests/{request.Id}/approve", new { });
         Assert.True(approved.StatusCode == HttpStatusCode.OK, await approved.Content.ReadAsStringAsync());
         var panther = (await s.Player.Client.GetFromJsonAsync<CharacterDetailDto>(ItemTestHelpers.CharacterUrl(hero)))!.Companion!;
-        Assert.Equal(("panther", "Sombra", 13, 13), (panther.BeastIndex, panther.Name, panther.HitPointsMax, panther.HitPointsCurrent));
+        Assert.Equal(("panther", "Sombra", 17, 17), (panther.BeastIndex, panther.Name, panther.HitPointsMax, panther.HitPointsCurrent));
 
         var direct = await PutAsync(s.Dm.Client, hero, "boar", "Colmillo");
         Assert.Equal(HttpStatusCode.OK, direct.StatusCode);
@@ -129,20 +125,29 @@ public partial class CompanionPackTests(CompanionPackApiFactory factory) : IClas
     }
 
     [Theory]
-    [InlineData("{\"hitPoints\":\"beast\"}", "companion.beastFilter")]
-    [InlineData("{\"beastFilter\":{\"maxChallengeRating\":31}}", "companion.beastFilter.maxChallengeRating")]
-    [InlineData("{\"beastFilter\":{\"maxChallengeRating\":-1}}", "companion.beastFilter.maxChallengeRating")]
-    [InlineData("{\"beastFilter\":{\"sizes\":[\"Medium\"]}}", "companion.beastFilter.maxChallengeRating")]
-    [InlineData("{\"beastFilter\":{\"maxChallengeRating\":1,\"sizes\":[\"Enorme\"]}}", "companion.beastFilter.sizes[0]")]
-    [InlineData("{\"beastFilter\":{\"maxChallengeRating\":1},\"hitPoints\":\"max(beast, 21*classLevel)\"}", "companion.hitPoints")]
-    [InlineData("{\"beastFilter\":{\"maxChallengeRating\":1},\"hitPoints\":\"4*nivel\"}", "companion.hitPoints")]
+    [InlineData("{}", "companion.creatures")]
+    [InlineData("{\"creatures\":{\"indexes\":[\"wolf\"],\"filter\":{}}}", "companion.creatures")]
+    [InlineData("{\"creatures\":{\"filter\":{\"maxChallengeRating\":31}}}", "companion.creatures.filter.maxChallengeRating")]
+    [InlineData("{\"creatures\":{\"filter\":{\"types\":[\"dragonish\"]}}}", "companion.creatures.filter.types[0]")]
+    [InlineData("{\"creatures\":{\"filter\":{\"sizes\":[\"Enorme\"]}}}", "companion.creatures.filter.sizes[0]")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"stats\":{\"hitPoints\":\"4*nivel\"}}", "companion.stats.hitPoints")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"stats\":{\"armorClass\":\"1d4+self:ac\"}}", "companion.stats.armorClass")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"stats\":{\"saveDc\":\"8+owner:mod:$foco\"}}", "companion.stats.saveDc")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"stats\":{\"speed\":{\"teleport\":\"30\"}}}", "companion.stats.speed.teleport")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"abilityChoice\":{\"key\":\"foco\",\"from\":[\"int\"]}}", "companion.abilityChoice.from")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"growth\":{\"abilityImprovements\":\"always\"}}", "companion.growth.abilityImprovements")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"growth\":{\"archetypes\":[{\"key\":\"a\",\"name\":\"A\"},{\"key\":\"a\",\"name\":\"B\"}]}}", "companion.growth.archetypes[1].key")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"group\":{\"maxCount\":\"self:hp\"}}", "companion.group.maxCount")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"group\":{\"challengeBudget\":{\"byLevel\":{\"1\":1},\"scale\":\"proficiencyBonus\"}}}", "companion.group.challengeBudget.scale")]
+    [InlineData("{\"creatures\":{\"filter\":{}},\"group\":{\"challengeBudget\":{\"byLevel\":{\"0\":1}}}}", "companion.group.challengeBudget.byLevel.0")]
     public async Task Invalid_companions_are_reported_with_their_path(string companion, string path)
     {
         var admin = await factory.CreateAdminClientAsync();
 
         var response = await admin.PostAsync(PacksUrl, Json(Pack(JsonSerializer.Deserialize<JsonElement>(companion))));
 
+        var body = await response.Content.ReadAsStringAsync();
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Contains($"features[0].{path}", await response.Content.ReadAsStringAsync());
+        Assert.True(body.Contains($"features[0].{path}:", StringComparison.Ordinal), body);
     }
 }

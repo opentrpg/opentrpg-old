@@ -617,35 +617,6 @@
       },
       "additionalProperties": false
     },
-    "BeastFilter": {
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "maxChallengeRating": {
-          "type": [
-            "string",
-            "number",
-            "null"
-          ],
-          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$"
-        },
-        "sizes": {
-          "type": [
-            "array",
-            "null"
-          ],
-          "items": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        }
-      },
-      "additionalProperties": false
-    },
     "BreathWeapon": {
       "type": [
         "object",
@@ -1568,28 +1539,37 @@
         "null"
       ],
       "properties": {
-        "beastFilter": {
-          "$ref": "#/$defs/BeastFilter"
+        "creatures": {
+          "$ref": "#/$defs/CompanionCreatures"
         },
-        "hitPoints": {
+        "abilityChoice": {
+          "$ref": "#/$defs/CompanionAbilityChoice"
+        },
+        "stats": {
+          "$ref": "#/$defs/CompanionStats"
+        },
+        "growth": {
+          "$ref": "#/$defs/CompanionGrowth"
+        },
+        "group": {
+          "$ref": "#/$defs/CompanionGroup"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionAbilityChoice": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
           "type": [
             "string",
             "null"
           ]
         },
-        "proficiencyBonusFromCharacter": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "attackBonusFromCharacter": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "creatureIndexes": {
+        "from": {
           "type": [
             "array",
             "null"
@@ -1600,9 +1580,50 @@
               "null"
             ]
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionArchetype": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
-        "maxCount": true,
-        "crBudgetByLevel": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "featuresByLevel": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionBudget": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "byLevel": {
           "type": [
             "object",
             "null"
@@ -1621,9 +1642,113 @@
             "string",
             "null"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionCreatures": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "indexes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         },
-        "bonuses": {
-          "$ref": "#/$defs/CompanionBonuses"
+        "filter": {
+          "$ref": "#/$defs/CompanionFilter"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionFilter": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "types": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "maxChallengeRating": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$"
+        },
+        "sizes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionGroup": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "maxCount": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "challengeBudget": {
+          "$ref": "#/$defs/CompanionBudget"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionGrowth": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "abilityImprovements": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "archetypes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/CompanionArchetype"
+          }
         },
         "featuresByLevel": {
           "type": [
@@ -1640,16 +1765,60 @@
       },
       "additionalProperties": false
     },
-    "CompanionBonuses": {
+    "CompanionStats": {
       "type": [
         "object",
         "null"
       ],
       "properties": {
-        "armorClass": true,
-        "savingThrows": true,
-        "attack": true,
-        "damage": true
+        "hitPoints": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "armorClass": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attackBonus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "damageBonus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "saves": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "saveDc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speed": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
       },
       "additionalProperties": false
     },

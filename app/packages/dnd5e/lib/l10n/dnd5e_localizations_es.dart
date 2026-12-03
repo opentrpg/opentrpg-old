@@ -7768,4 +7768,89 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String restRequestEntityRepair(String name) {
     return 'Reparar $name con dados de golpe';
   }
+
+  @override
+  String get companionChoicesTitle => 'Elecciones del compañero';
+
+  @override
+  String get companionAbilityLabel => 'Característica';
+
+  @override
+  String get companionArchetypeLabel => 'Arquetipo';
+
+  @override
+  String companionAbilityChosen(String ability) {
+    return 'Característica: $ability';
+  }
+
+  @override
+  String companionArchetypeChosen(String archetype) {
+    return 'Arquetipo: $archetype';
+  }
+
+  @override
+  String companionHitDiceShort(String dice) {
+    return 'Dados de golpe $dice';
+  }
+
+  @override
+  String get companionHitDiceButton => 'Tirar los dados de golpe nuevos';
+
+  @override
+  String companionHitDiceTitle(String dice) {
+    return 'Tirada de dados de golpe ($dice)';
+  }
+
+  @override
+  String companionHitDiceLabel(int min, int max) {
+    return 'Total tirado ($min–$max)';
+  }
+
+  @override
+  String companionHitDiceInvalid(int min, int max) {
+    return 'Indica un total entre $min y $max.';
+  }
+
+  @override
+  String companionImprovementsButton(int count) {
+    return 'Mejoras de característica ($count)';
+  }
+
+  @override
+  String companionImprovementsTitle(String name) {
+    return 'Mejoras de $name';
+  }
+
+  @override
+  String companionImprovementsLeft(int points) {
+    return '$points puntos por repartir (+2 a una característica o +1 a dos por mejora)';
+  }
+
+  @override
+  String get companionImprovementsLess => 'Quitar un punto';
+
+  @override
+  String get companionImprovementsMore => 'Añadir un punto';
+
+  @override
+  String get companionSaveDcShort => 'CD';
+
+  @override
+  String companionSaveDcOf(String name) {
+    return 'CD de $name';
+  }
+
+  @override
+  String companionAttackSave(int dc, String ability) {
+    return 'Salvación CD $dc de $ability';
+  }
+
+  @override
+  String get changeDetailsCompanionAbility => 'Característica';
+
+  @override
+  String get changeDetailsCompanionArchetype => 'Arquetipo';
+
+  @override
+  String get changeDetailsCompanionHitDice => 'Tirada de dados de golpe';
 }

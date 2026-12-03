@@ -32,9 +32,20 @@ internal sealed partial class FormulaParser
             return FormulaLimits.DiceSides.Contains(number.Value) ? number : throw Fail(FormulaErrorKind.DiceSides, text[start.._position], start);
         }
 
+        var grouped = !AtEnd && Current == '(';
+        if (grouped)
+        {
+            _position++;
+        }
+
         if (!AtEnd && char.IsAsciiLetter(Current) && Name() is FormulaName { Name: FormulaVocabulary.HitDie } name)
         {
             _terms--;
+            if (grouped)
+            {
+                Expect(')');
+            }
+
             return name;
         }
 

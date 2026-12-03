@@ -84,8 +84,8 @@ public partial class CreaturePackTests
                         ["description"] = new JsonArray("Sample text: a familiar of a closed list."),
                         ["companion"] = new JsonObject
                         {
-                            ["creatureIndexes"] = new JsonArray(Gearling, Homunculus, Cinderwing),
-                            ["maxCount"] = 3,
+                            ["creatures"] = new JsonObject { ["indexes"] = new JsonArray(Gearling, Homunculus, Cinderwing) },
+                            ["group"] = new JsonObject { ["maxCount"] = "3" },
                         },
                     }),
                 }),

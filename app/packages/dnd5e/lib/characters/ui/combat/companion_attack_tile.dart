@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 
+import '../../../catalog/domain/catalog_format.dart' show abilityLabel;
 import '../../../catalog/ui/beast_page.dart' show BeastRollChips;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/character_format.dart' show formatModifier;
@@ -46,6 +47,12 @@ class CompanionAttackTile extends StatelessWidget {
               ],
             ],
           ),
+          if (a.save case final save?)
+            Text(
+              l.companionAttackSave(save.dc, abilityLabel(l, save.ability.toLowerCase())),
+              key: Key('companion-action-save-$position'),
+              style: theme.textTheme.bodySmall,
+            ),
           if (a.attackBonus == null && a.description.isNotEmpty)
             ClampedDescription(a.description, title: a.name),
           if (a.attackBonus != null || a.damageExpression != null)

@@ -22,7 +22,7 @@ public static partial class Dnd5eCharacterEndpoints
                     : TypedResults.Ok(result.Character!);
             })
             .WithName("SetCharacterCompanion")
-            .WithSummary("Chooses or renames the animal companion ({ beastIndex, name }) among the beasts the reached feature allows. 200 if applied (the first one, a rename, or a DM); 202 with the created request if a player changes the beast.")
+            .WithSummary("Chooses or renames the companion ({ beastIndex, name, ability?, archetype?, hitDiceRolled? }) among the creatures the reached feature allows. 200 if applied (the first one, a rename, or a DM); 202 with the created request if a player changes the beast.")
             .ProducesValidationProblem();
 
         group.MapPost("/companion/hp", async (Guid id, CompanionHpRequest request, ClaimsPrincipal user, CompanionTrackingHandler handler, CancellationToken ct) =>
@@ -42,7 +42,7 @@ public static partial class Dnd5eCharacterEndpoints
         group.MapPost("/companions", async (Guid id, SetCompanionRequest request, ClaimsPrincipal user, SetCompanionHandler handler, CancellationToken ct) =>
                 TypedResults.Ok((await handler.HandleAsync(user.GetUserId(), id, request, ct, add: true)).Character!))
             .WithName("AddCharacterCompanion")
-            .WithSummary("Adds a companion ({ beastIndex, name }) without approval, within the maximum (maxCount) and the total CR (crBudgetByLevel) of the feature. 409 if it already has the maximum.")
+            .WithSummary("Adds a companion ({ beastIndex, name, ability?, archetype?, hitDiceRolled? }) without approval, within group.maxCount and group.challengeBudget of the feature. 409 if it already has the maximum.")
             .ProducesValidationProblem();
 
         group.MapPut("/companions/{companionId:guid}", async Task<Results<Ok<CharacterDetailDto>, Accepted<ChangeRequestDto>>> (
@@ -54,13 +54,19 @@ public static partial class Dnd5eCharacterEndpoints
                     : TypedResults.Ok(result.Character!);
             })
             .WithName("SetCharacterCompanionById")
-            .WithSummary("Renames a companion or changes its creature; like PUT /companion (202 if a player changes the creature of an active character).")
+            .WithSummary("Renames a companion, enters its hit dice roll or changes its creature, ability or archetype; like PUT /companion (202 if a player changes the creature, ability or archetype of an active character).")
             .ProducesValidationProblem();
 
         group.MapPost("/companions/{companionId:guid}/hp", async (Guid id, Guid companionId, CompanionHpRequest request, ClaimsPrincipal user, CompanionTrackingHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.TrackHitPointsAsync(user.GetUserId(), id, request, ct, companionId)))
             .WithName("TrackCompanionHitPointsById")
             .WithSummary("HP of a companion without approval: { delta } or { current }, between 0 and the maximum.")
+            .ProducesValidationProblem();
+
+        group.MapPut("/companions/{companionId:guid}/improvements", async (Guid id, Guid companionId, CompanionImprovementsRequest request, ClaimsPrincipal user, CompanionTrackingHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.ImproveAsync(user.GetUserId(), id, companionId, request, ct)))
+            .WithName("SetCompanionImprovements")
+            .WithSummary("Companion ability score improvements ({ bonuses: { str: 2 } }): 2 points per improvement the owner gained since the companion was chosen (growth.abilityImprovements withOwner). The owner adds them without approval; taking points back is for a DM.")
             .ProducesValidationProblem();
 
         group.MapDelete("/companions/{companionId:guid}", async (Guid id, Guid companionId, ClaimsPrincipal user, CompanionTrackingHandler handler, CancellationToken ct) =>

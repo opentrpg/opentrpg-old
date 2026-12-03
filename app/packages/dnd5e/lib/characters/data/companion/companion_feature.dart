@@ -1,6 +1,9 @@
 import '../../../l10n/dnd5e_l10n.dart';
 import 'companion_character.dart';
+import 'companion_feature_parts.dart';
 import 'companion_json.dart';
+
+export 'companion_feature_parts.dart';
 
 String companionSizeLabel(Dnd5eLocalizations l, String size) => switch (size) {
   'Tiny' => l.companionModelsSizeTiny,
@@ -18,56 +21,60 @@ class CompanionFeature {
     required this.featureName,
     this.classIndex = '',
     this.classLevel = 0,
-    this.maxChallengeRating = 0,
-    this.maxChallengeRatingText = '0',
-    this.sizes = const [],
-    this.hitPoints = 'beast',
-    this.proficiencyBonusFromCharacter = false,
-    this.attackBonusFromCharacter = false,
+    this.indexes = const [],
+    this.filter,
     this.creatures = const [],
-    this.maxCount = 1,
-    this.challengeBudget,
-    this.challengeBudgetText,
+    this.abilityChoice,
+    this.stats = const {},
+    this.abilityImprovements = false,
+    this.archetypes = const [],
+    this.group = const CompanionGroup(),
     this.features = const [],
   });
-  factory CompanionFeature.fromJson(Map<String, dynamic> json) => CompanionFeature(
-    creatures: companionObjects(json['creatures'], CompanionCreature.fromJson),
-    maxCount: companionInt(json['maxCount']) ?? 1,
-    challengeBudget: json['challengeBudget'] == null
-        ? null
-        : companionDouble(json['challengeBudget']),
-    challengeBudgetText: companionStrOrNull(json['challengeBudgetText']),
-    features: companionObjects(json['features'], CompanionFeatureText.fromJson),
-    featureIndex: companionStr(json['featureIndex']),
-    featureName: companionStr(json['featureName']),
-    classIndex: companionStr(json['classIndex']),
-    classLevel: companionInt(json['classLevel']) ?? 0,
-    maxChallengeRating: companionDouble(json['maxChallengeRating']),
-    maxChallengeRatingText: companionStr(json['maxChallengeRatingText'], '0'),
-    sizes: [
-      if (json['sizes'] is List)
-        for (final s in json['sizes'] as List)
-          if (s is String) s,
-    ],
-    hitPoints: companionStr(json['hitPoints'], 'beast'),
-    proficiencyBonusFromCharacter: json['proficiencyBonusFromCharacter'] == true,
-    attackBonusFromCharacter: json['attackBonusFromCharacter'] == true,
-  );
+  factory CompanionFeature.fromJson(Map<String, dynamic> json) {
+    final creatures = companionMap(json['creatures']);
+    final filter = creatures['filter'];
+    final choice = json['abilityChoice'];
+    return CompanionFeature(
+      featureIndex: companionStr(json['featureIndex']),
+      featureName: companionStr(json['featureName']),
+      classIndex: companionStr(json['classIndex']),
+      classLevel: companionInt(json['classLevel']) ?? 0,
+      indexes: companionStrings(creatures['indexes']),
+      filter: filter is Map ? CompanionFilter.fromJson(Map<String, dynamic>.from(filter)) : null,
+      creatures: companionObjects(creatures['options'], CompanionCreature.fromJson),
+      abilityChoice: choice is Map
+          ? CompanionAbilityChoice.fromJson(Map<String, dynamic>.from(choice))
+          : null,
+      stats: {
+        for (final e in companionMap(json['stats']).entries)
+          if (e.value is String) e.key: e.value as String,
+      },
+      abilityImprovements: json['abilityImprovements'] == true,
+      archetypes: companionObjects(json['archetypes'], CompanionArchetype.fromJson),
+      group: CompanionGroup.fromJson(companionMap(json['group'])),
+      features: companionObjects(json['features'], CompanionFeatureText.fromJson),
+    );
+  }
   final String featureIndex;
   final String featureName;
   final String classIndex;
   final int classLevel;
-  final double maxChallengeRating;
-  final String maxChallengeRatingText;
-  final List<String> sizes;
-  final String hitPoints;
-  final bool proficiencyBonusFromCharacter;
-  final bool attackBonusFromCharacter;
+  final List<String> indexes;
+  final CompanionFilter? filter;
   final List<CompanionCreature> creatures;
-  final int maxCount;
-  final double? challengeBudget;
-  final String? challengeBudgetText;
+  final CompanionAbilityChoice? abilityChoice;
+  final Map<String, String> stats;
+  final bool abilityImprovements;
+  final List<CompanionArchetype> archetypes;
+  final CompanionGroup group;
   final List<CompanionFeatureText> features;
+
+  int get maxCount => group.maxCount;
+  double? get challengeBudget => group.challengeBudget;
+  String? get challengeBudgetText => group.challengeBudgetText;
+  bool get asksChoices => abilityChoice != null || archetypes.isNotEmpty;
+
   double? budgetLeft(Iterable<CharacterCompanion> companions) {
     final budget = challengeBudget;
     if (budget == null) return null;
@@ -78,49 +85,24 @@ class CompanionFeature {
     return budget - used;
   }
 
-  bool allows(double challengeRating, String size) =>
-      challengeRating <= maxChallengeRating &&
-      (sizes.isEmpty || sizes.any((s) => s.toLowerCase() == size.toLowerCase()));
-  String filterTextOf(Dnd5eLocalizations l) => [
-    l.companionModelsFilterRating(maxChallengeRatingText),
-    if (sizes.isNotEmpty)
-      l.companionModelsFilterSize(
-        sizes.map((s) => companionSizeLabel(l, s).toLowerCase()).join(l.companionModelsFilterOr),
-      ),
-  ].join(', ');
-}
+  bool allows(double challengeRating, String size, String type) {
+    final f = filter ?? const CompanionFilter();
+    return challengeRating <= f.maxChallengeRating &&
+        f.types.any((t) => t.toLowerCase() == type.toLowerCase()) &&
+        (f.sizes.isEmpty || f.sizes.any((s) => s.toLowerCase() == size.toLowerCase()));
+  }
 
-class CompanionCreature {
-  const CompanionCreature({
-    required this.index,
-    required this.name,
-    this.type = '',
-    this.size = '',
-    this.challengeRating = 0,
-    this.challengeRatingText = '0',
-  });
-  factory CompanionCreature.fromJson(Map<String, dynamic> json) => CompanionCreature(
-    index: companionStr(json['index']),
-    name: companionStr(json['name'], companionStr(json['index'])),
-    type: companionStr(json['type']),
-    size: companionStr(json['size']),
-    challengeRating: companionDouble(json['challengeRating']),
-    challengeRatingText: companionStr(json['challengeRatingText'], '0'),
-  );
-  final String index;
-  final String name;
-  final String type;
-  final String size;
-  final double challengeRating;
-  final String challengeRatingText;
-}
-
-class CompanionFeatureText {
-  const CompanionFeatureText({required this.level, required this.text});
-  factory CompanionFeatureText.fromJson(Map<String, dynamic> json) => CompanionFeatureText(
-    level: companionInt(json['level']) ?? 0,
-    text: companionStr(json['text']),
-  );
-  final int level;
-  final String text;
+  String filterTextOf(Dnd5eLocalizations l) {
+    final f = filter ?? const CompanionFilter();
+    return [
+      if (f.types.length != 1 || f.types.single != 'beast') f.types.join(l.companionModelsFilterOr),
+      l.companionModelsFilterRating(f.maxChallengeRatingText),
+      if (f.sizes.isNotEmpty)
+        l.companionModelsFilterSize(
+          f.sizes
+              .map((s) => companionSizeLabel(l, s).toLowerCase())
+              .join(l.companionModelsFilterOr),
+        ),
+    ].join(', ');
+  }
 }

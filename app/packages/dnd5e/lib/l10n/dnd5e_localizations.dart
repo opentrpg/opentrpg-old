@@ -12381,6 +12381,132 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Repair {name} with hit dice'**
   String restRequestEntityRepair(String name);
+
+  /// No description provided for @companionChoicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion choices'**
+  String get companionChoicesTitle;
+
+  /// No description provided for @companionAbilityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability'**
+  String get companionAbilityLabel;
+
+  /// No description provided for @companionArchetypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Archetype'**
+  String get companionArchetypeLabel;
+
+  /// No description provided for @companionAbilityChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability: {ability}'**
+  String companionAbilityChosen(String ability);
+
+  /// No description provided for @companionArchetypeChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Archetype: {archetype}'**
+  String companionArchetypeChosen(String archetype);
+
+  /// No description provided for @companionHitDiceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit dice {dice}'**
+  String companionHitDiceShort(String dice);
+
+  /// No description provided for @companionHitDiceButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the new hit dice'**
+  String get companionHitDiceButton;
+
+  /// No description provided for @companionHitDiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit dice roll ({dice})'**
+  String companionHitDiceTitle(String dice);
+
+  /// No description provided for @companionHitDiceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total rolled ({min}–{max})'**
+  String companionHitDiceLabel(int min, int max);
+
+  /// No description provided for @companionHitDiceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a total between {min} and {max}.'**
+  String companionHitDiceInvalid(int min, int max);
+
+  /// No description provided for @companionImprovementsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability improvements ({count})'**
+  String companionImprovementsButton(int count);
+
+  /// No description provided for @companionImprovementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvements of {name}'**
+  String companionImprovementsTitle(String name);
+
+  /// No description provided for @companionImprovementsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points left (+2 to one ability or +1 to two per improvement)'**
+  String companionImprovementsLeft(int points);
+
+  /// No description provided for @companionImprovementsLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a point'**
+  String get companionImprovementsLess;
+
+  /// No description provided for @companionImprovementsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a point'**
+  String get companionImprovementsMore;
+
+  /// No description provided for @companionSaveDcShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Save DC'**
+  String get companionSaveDcShort;
+
+  /// No description provided for @companionSaveDcOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Save DC of {name}'**
+  String companionSaveDcOf(String name);
+
+  /// No description provided for @companionAttackSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save DC {dc} {ability}'**
+  String companionAttackSave(int dc, String ability);
+
+  /// No description provided for @changeDetailsCompanionAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability'**
+  String get changeDetailsCompanionAbility;
+
+  /// No description provided for @changeDetailsCompanionArchetype.
+  ///
+  /// In en, this message translates to:
+  /// **'Archetype'**
+  String get changeDetailsCompanionArchetype;
+
+  /// No description provided for @changeDetailsCompanionHitDice.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit dice roll'**
+  String get changeDetailsCompanionHitDice;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

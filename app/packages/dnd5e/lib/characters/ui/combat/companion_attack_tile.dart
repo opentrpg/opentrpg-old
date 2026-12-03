@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel;
+import '../../../catalog/ui/beast_labels.dart' show beastNameWithUsage;
 import '../../../catalog/ui/beast_page.dart' show BeastRollChips;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/character_format.dart' show formatModifier;
@@ -27,7 +29,12 @@ class CompanionAttackTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(a.name, style: theme.textTheme.titleSmall)),
+              Expanded(
+                child: Text(
+                  beastNameWithUsage(l, context.l10n, a.name, a.usage),
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
               if (a.attackBonus != null)
                 StatValue(
                   statKey: 'companion.attack.$position',

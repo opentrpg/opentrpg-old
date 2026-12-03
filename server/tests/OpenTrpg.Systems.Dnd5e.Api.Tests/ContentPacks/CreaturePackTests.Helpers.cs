@@ -95,7 +95,7 @@ public partial class CreaturePackTests
     };
 
     private static JsonArray Creatures() => new(
-        With(Creature(Gearling, "Gearling", "construct", 0.25), "companionOnly", true),
+        With(GearlingWithUsage(), "companionOnly", true),
         With(Creature(Homunculus, "Sample Homunculus", "construct", 0.5), "sameAs", "homunculus"),
         With(Creature(Cinderwing, "Cinderwing", "elemental", 0.25), "sameAs", "cinderwing"),
         Creature(Mossback, "Mossback", "plant", 0.125));

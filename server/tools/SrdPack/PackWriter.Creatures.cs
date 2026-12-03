@@ -38,6 +38,7 @@ internal sealed partial class PackWriter
         {
             var trait = Obj(("name", t.Name), ("description", t.Description));
             Put(trait, "save", CreatureSave(t.Save));
+            Put(trait, "usage", CreatureUsage(t.Usage));
             return trait;
         })));
         Put(json, "actions", CreatureActions(b.Actions));
@@ -59,8 +60,23 @@ internal sealed partial class PackWriter
         })));
         Put(action, "save", CreatureSave(a.Save));
         Put(action, "multiattack", a.IsMultiattack ? true : null);
+        Put(action, "usage", CreatureUsage(a.Usage));
         return (JsonNode)action;
     }));
+
+    private static JsonObject? CreatureUsage(CreatureUsageDto? usage)
+    {
+        if (usage is null)
+        {
+            return null;
+        }
+
+        var json = new JsonObject();
+        Put(json, "max", usage.Max);
+        Put(json, "recharge", usage.Recharge);
+        Put(json, "rechargeRoll", usage.RechargeRoll is { } roll ? Obj(("dice", roll.Dice), ("min", roll.Min)) : null);
+        return json;
+    }
 
     private static JsonObject? CreatureSave(CreatureSaveDto? save) => save is null ? null : Obj(("dc", save.Dc), ("ability", save.Ability));
 }

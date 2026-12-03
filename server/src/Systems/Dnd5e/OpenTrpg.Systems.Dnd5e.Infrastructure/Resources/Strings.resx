@@ -192,6 +192,9 @@
   <data name="PackCreatureNotFound" xml:space="preserve">
     <value>The creature '{0}' does not exist in the SRD, in the required packs or in the pack.</value>
   </data>
+  <data name="PackCreatureUsageShape" xml:space="preserve">
+    <value>Use rechargeRoll alone, or max with recharge.</value>
+  </data>
   <data name="PackCriticalRange" xml:space="preserve">
     <value>The critical must start on a roll between 2 and 19.</value>
   </data>

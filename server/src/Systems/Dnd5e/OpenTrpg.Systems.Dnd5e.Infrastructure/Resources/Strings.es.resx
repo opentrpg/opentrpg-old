@@ -192,6 +192,9 @@
   <data name="PackCreatureNotFound" xml:space="preserve">
     <value>La criatura '{0}' no existe en el SRD, en los paquetes requeridos ni en el paquete.</value>
   </data>
+  <data name="PackCreatureUsageShape" xml:space="preserve">
+    <value>Usa rechargeRoll solo, o max con recharge.</value>
+  </data>
   <data name="PackCriticalRange" xml:space="preserve">
     <value>El crítico debe empezar en una tirada entre 2 y 19.</value>
   </data>

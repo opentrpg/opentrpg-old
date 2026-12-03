@@ -65,7 +65,7 @@ public static partial class CompanionCalculator
             : attackBonus ?? new BreakdownBuilder().Add(BreakdownSources.Base, Strings.SheetCompanionBeastAttackLabel, bonus).Build();
         if (action.Damage.Count == 0)
         {
-            return new CompanionAttack(action.Name, action.Description, attack, [], null, action.IsMultiattack) { Save = save };
+            return new CompanionAttack(action.Name, action.Description, attack, [], null, action.IsMultiattack) { Save = save, Usage = action.Usage };
         }
 
         var (_, firstFlat) = SplitDice(action.Damage[0].Dice);
@@ -74,7 +74,7 @@ public static partial class CompanionCalculator
         var damage = action.Damage
             .Select(d => SplitDice(d.Dice) is var (dice, flat) ? d with { Dice = JoinDice(dice, flat + extra.Total) } : d)
             .ToList();
-        return new CompanionAttack(action.Name, action.Description, attack, damage, breakdown, action.IsMultiattack) { Save = save };
+        return new CompanionAttack(action.Name, action.Description, attack, damage, breakdown, action.IsMultiattack) { Save = save, Usage = action.Usage };
     }
 
     public static (string Dice, int Flat) SplitDice(string dice)

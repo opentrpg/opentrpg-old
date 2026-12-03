@@ -1,6 +1,8 @@
 import 'beast_json.dart';
+import 'beast_usage.dart';
 
 export 'beast_detail.dart';
+export 'beast_usage.dart';
 export 'beast_json.dart' show beastSpeedOrder, formatBeastSpeeds, withSpeedTags;
 
 class BeastSummary {
@@ -77,17 +79,19 @@ class BeastSave {
 }
 
 class BeastTrait {
-  const BeastTrait({required this.name, this.description = '', this.save});
+  const BeastTrait({required this.name, this.description = '', this.save, this.usage});
 
   factory BeastTrait.fromJson(Map<String, dynamic> json) => BeastTrait(
     name: beastStr(json['name']),
     description: beastStr(json['description']),
     save: json['save'] is Map ? BeastSave.fromJson(beastMap(json['save'])) : null,
+    usage: BeastUsage.maybeFromJson(json['usage']),
   );
 
   final String name;
   final String description;
   final BeastSave? save;
+  final BeastUsage? usage;
 }
 
 class BeastAction {
@@ -98,6 +102,7 @@ class BeastAction {
     this.damage = const [],
     this.save,
     this.isMultiattack = false,
+    this.usage,
   });
 
   factory BeastAction.fromJson(Map<String, dynamic> json) => BeastAction(
@@ -107,6 +112,7 @@ class BeastAction {
     damage: beastObjects(json['damage'], BeastDamage.fromJson),
     save: json['save'] is Map ? BeastSave.fromJson(beastMap(json['save'])) : null,
     isMultiattack: json['isMultiattack'] == true,
+    usage: BeastUsage.maybeFromJson(json['usage']),
   );
 
   final String name;
@@ -115,6 +121,7 @@ class BeastAction {
   final List<BeastDamage> damage;
   final BeastSave? save;
   final bool isMultiattack;
+  final BeastUsage? usage;
 
   String? get damageExpression =>
       damage.isEmpty ? null : damage.map((d) => d.dice).join('+').replaceAll('+-', '-');

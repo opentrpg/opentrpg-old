@@ -66,6 +66,8 @@ public sealed record CompanionAttackDto(
     bool IsMultiattack)
 {
     public CompanionSaveDto? Save { get; init; }
+
+    public Catalog.CreatureUsageDto? Usage { get; init; }
 }
 
 public sealed record CompanionHitDiceDto(string Text, int Count, int Max, int? Rolled, int? RolledCount, bool Pending);

@@ -68,6 +68,9 @@ repositories and the EF configuration of the module.
   out of the list, and a lookup of its index returns the base creature with the pack index (and `sameAs` set). The
   list keeps companion-only creatures; the search handler hides them unless asked, the wild shape list and the
   encounter leave them out, and companion closed lists offer them.
+- Creature `usage` (recharge on a roll, or `max` with a recharge value) is validated in
+  `ContentPackValidator.CreatureUsage` and kept inside the creature `DataJson`; companions copy it from the creature
+  action onto their attacks. Nothing spends or recovers it.
 - Companions are ordered in memory (SQLite cannot order by `DateTimeOffset`).
 
 ## Persistence

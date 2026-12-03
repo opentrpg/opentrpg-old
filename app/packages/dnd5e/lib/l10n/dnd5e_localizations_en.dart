@@ -8074,4 +8074,57 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String counterActionTooltip(String amount, String counter) {
     return 'Adds $amount to $counter';
   }
+
+  @override
+  String catalogBeastNameWithUsage(String name, String usage) {
+    return '$name ($usage)';
+  }
+
+  @override
+  String catalogBeastUsageRechargeRange(int min, int sides) {
+    return 'Recharge $min–$sides';
+  }
+
+  @override
+  String catalogBeastUsageRechargeOn(int value) {
+    return 'Recharge $value';
+  }
+
+  @override
+  String catalogBeastUsagePerDay(int max) {
+    return '$max/Day';
+  }
+
+  @override
+  String catalogBeastUsageShortRest(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max uses, recharge after a short or long rest',
+      one: 'Recharges after a short or long rest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogBeastUsageLongRest(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max uses, recharge after a long rest',
+      one: 'Recharges after a long rest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogBeastUsageOther(int max, String recharge) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max uses ($recharge)',
+      one: '1 use ($recharge)',
+    );
+    return '$_temp0';
+  }
 }

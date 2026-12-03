@@ -83,7 +83,7 @@ internal static partial class SrdCreatures
             DamageImmunities: Names(m, "damage_immunities"),
             ConditionImmunities: Names(m, "condition_immunities"),
             Traits: Array(m, "special_abilities")
-                .Select(t => new CreatureTraitDto(Text(t, "name") ?? string.Empty, Text(t, "desc") ?? string.Empty, Save(t)))
+                .Select(t => new CreatureTraitDto(Text(t, "name") ?? string.Empty, Text(t, "desc") ?? string.Empty, Save(t)) { Usage = Usage(t) })
                 .ToList(),
             Actions: Array(m, "actions").Select(MapAction).ToList(),
             Description: Text(m, "desc"))
@@ -110,7 +110,10 @@ internal static partial class SrdCreatures
             bonus is null ? null : (int)bonus,
             damage,
             Save(a),
-            a.TryGetProperty("multiattack_type", out _));
+            a.TryGetProperty("multiattack_type", out _))
+        {
+            Usage = Usage(a),
+        };
     }
 
     private static CreatureSaveDto? Save(JsonElement e)

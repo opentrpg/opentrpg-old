@@ -49,6 +49,27 @@ internal static partial class SrdSnapshot
     private const string Monsters = "The base pack carries every SRD 5.1 monster (the 2014 monsters file of 5e-database) "
         + "instead of its 87 beasts: the 247 other monsters are new rows, and the 87 beasts stay identical.";
 
+    private const string CreatureUsage = "The SRD creatures carry the usage of their traits and actions (recharge on a roll, uses per "
+        + "day or per rest, B3.creature-usage); the capture predates the field, so only the added usage keys are left out.";
+
+    private static readonly string[] CreatureActionLists = ["traits", "actions", "reactions", "legendaryActions"];
+
+    private static readonly Dictionary<string, string> AcceptedCreatureEntryFields = new(StringComparer.Ordinal)
+    {
+        ["usage"] = CreatureUsage,
+    };
+
+    private static void WithoutAcceptedCreatureFields(JsonObject creature)
+    {
+        foreach (var entry in CreatureActionLists.SelectMany(list => creature[list] as JsonArray ?? []).OfType<JsonObject>())
+        {
+            foreach (var field in AcceptedCreatureEntryFields.Keys)
+            {
+                entry.Remove(field);
+            }
+        }
+    }
+
     private static readonly HashSet<string> AcceptedAdditions = new(StringComparer.Ordinal)
     {
         "ConditionDefinition/concentration",

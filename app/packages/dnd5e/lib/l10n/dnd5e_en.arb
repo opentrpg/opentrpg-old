@@ -7071,5 +7071,70 @@
         "type": "String"
       }
     }
+  },
+  "catalogBeastNameWithUsage": "{name} ({usage})",
+  "@catalogBeastNameWithUsage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "usage": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogBeastUsageRechargeRange": "Recharge {min}–{sides}",
+  "@catalogBeastUsageRechargeRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "sides": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastUsageRechargeOn": "Recharge {value}",
+  "@catalogBeastUsageRechargeOn": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastUsagePerDay": "{max}/Day",
+  "@catalogBeastUsagePerDay": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastUsageShortRest": "{max, plural, =1{Recharges after a short or long rest} other{{max} uses, recharge after a short or long rest}}",
+  "@catalogBeastUsageShortRest": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastUsageLongRest": "{max, plural, =1{Recharges after a long rest} other{{max} uses, recharge after a long rest}}",
+  "@catalogBeastUsageLongRest": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogBeastUsageOther": "{max, plural, =1{1 use ({recharge})} other{{max} uses ({recharge})}}",
+  "@catalogBeastUsageOther": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "recharge": {
+        "type": "String"
+      }
+    }
   }
 }

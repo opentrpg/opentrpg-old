@@ -2839,6 +2839,9 @@
             "boolean",
             "null"
           ]
+        },
+        "usage": {
+          "$ref": "#/$defs/CreatureUsage"
         }
       },
       "additionalProperties": false
@@ -2883,6 +2886,32 @@
             "string",
             "null"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreatureUsage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "max": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "recharge": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rechargeRoll": {
+          "$ref": "#/$defs/RechargeRoll"
         }
       },
       "additionalProperties": false

@@ -53,6 +53,11 @@ internal static partial class SrdSnapshot
                 WithPlainSpeeds(speeds);
             }
 
+            if (entityType.ClrType == typeof(CreatureDefinition) && row["DataJson"] is JsonObject creature)
+            {
+                WithoutAcceptedCreatureFields(creature);
+            }
+
             if (row["Source"] is { } source && source.GetValue<string>() != Dnd5eCatalogSources.Srd)
             {
                 continue;

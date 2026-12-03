@@ -83,6 +83,17 @@ internal sealed class PackCreatureActionJson
     public PackCreatureSaveJson? Save { get; set; }
 
     public bool? Multiattack { get; set; }
+
+    public PackCreatureUsageJson? Usage { get; set; }
+}
+
+internal sealed class PackCreatureUsageJson
+{
+    public int? Max { get; set; }
+
+    public string? Recharge { get; set; }
+
+    public PackRechargeRollJson? RechargeRoll { get; set; }
 }
 
 internal sealed class PackCreatureDamageJson

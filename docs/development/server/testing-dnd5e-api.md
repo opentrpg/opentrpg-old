@@ -27,6 +27,8 @@ Integration tests of `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests`. Large test
 - Deliberate differences are listed with their reason in `SrdSnapshot.AcceptedDifferences`; rows added on purpose in
   `AcceptedAdditions`, and whole tables that grew on purpose in `AcceptedTableAdditions` (the count of new rows; the
   rows the capture has are still compared: the 247 SRD monsters beyond the 87 beasts).
+- Keys added on purpose inside creature traits and actions (`usage`) are left out of every creature row before the
+  digest by `AcceptedCreatureEntryFields`, with their reason; every other byte of the beasts is still compared.
 - `UPDATE_API_FIXTURES=1` rewrites the fixture; `SRD_SNAPSHOT_DUMP=<file>` writes every row in full to diff two captures.
 - The factory used loads the SRD only; no pack is imported into it.
 

@@ -86,6 +86,9 @@ public sealed partial class CompanionPlanner
         a.IsMultiattack)
     {
         Save = a.Save is { } save ? new CompanionSaveDto(save.Dc, save.Ability) : null,
+        Usage = a.Usage is { } usage
+            ? new CreatureUsageDto(usage.Max, usage.Recharge, usage.RechargeRoll is { } roll ? new CreatureRechargeRollDto(roll.Dice, roll.Min) : null)
+            : null,
     };
 
     private static CompanionBeast ToDomain(CreatureDto beast)
@@ -96,6 +99,9 @@ public sealed partial class CompanionPlanner
             [.. beast.Actions.Select(a => new CompanionBeastAction(a.Name, a.Description, a.AttackBonus, [.. a.Damage.Select(d => new CompanionDamage(d.Dice, d.Type))], a.IsMultiattack)
             {
                 Save = a.Save is { } save ? new CompanionSave(save.Dc, save.Ability) : null,
+                Usage = a.Usage is { } usage
+                    ? new CompanionUsage(usage.Max, usage.Recharge, usage.RechargeRoll is { } roll ? new CompanionRechargeRoll(roll.Dice, roll.Min) : null)
+                    : null,
             })])
         {
             Abilities = beast.Abilities,

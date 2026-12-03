@@ -1,6 +1,7 @@
 import 'package:opentrpg_core/core/ui/breakdown.dart' show ValueBreakdown;
 
 import '../../../catalog/data/beast_json.dart' show beastSpeedMap, beastSpeedTags;
+import '../../../catalog/data/beast_usage.dart';
 import 'companion_feature.dart';
 import 'companion_json.dart';
 import 'companion_progress.dart';
@@ -25,6 +26,7 @@ class CompanionAttack {
     this.damageBreakdown,
     this.isMultiattack = false,
     this.save,
+    this.usage,
   });
   factory CompanionAttack.fromJson(Map<String, dynamic> json) => CompanionAttack(
     name: companionStr(json['name']),
@@ -35,6 +37,7 @@ class CompanionAttack {
     damageBreakdown: ValueBreakdown.maybeFromJson(json['damageBreakdown']),
     isMultiattack: json['isMultiattack'] == true,
     save: companionObject(json['save'], CompanionSave.fromJson),
+    usage: BeastUsage.maybeFromJson(json['usage']),
   );
   final String name;
   final String description;
@@ -44,6 +47,7 @@ class CompanionAttack {
   final ValueBreakdown? damageBreakdown;
   final bool isMultiattack;
   final CompanionSave? save;
+  final BeastUsage? usage;
   String? get damageExpression =>
       damage.isEmpty ? null : damage.map((d) => d.dice).join('+').replaceAll('+-', '-');
 }

@@ -43,6 +43,9 @@
 - The statblock shows type, challenge, defenses, abilities, traits and actions whose attack and
   damage can be rolled (`BeastRollChips`, keys `<prefix>-attack-<n>` and `<prefix>-damage-<n>`).
   Reactions and legendary actions number after the actions so every roll chip has its own key.
+- A trait or action with `usage` shows it after its name (`beastNameWithUsage`: "Web (Recharge 5–6)",
+  "Glow (3/Day)", "Recharges after a short or long rest"); other recharge values reuse `rechargeLabel`. Companion
+  attack tiles show the same label. It is a label only: nothing counts or recovers the uses.
 - Inside the sheet of a combatant (`inSheet`) the type, armor class, hit points and walking speed
   go: the sheet already shows them. The speed stays when the creature also swims, climbs or flies.
 - `shrinkWrap` lays the statblock out as a plain column for use inside another scrollable.

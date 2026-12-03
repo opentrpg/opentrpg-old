@@ -29,7 +29,14 @@ public sealed record CreatureDamageDto(string Dice, string? Type);
 
 public sealed record CreatureSaveDto(int Dc, string Ability);
 
-public sealed record CreatureTraitDto(string Name, string Description, CreatureSaveDto? Save);
+public sealed record CreatureRechargeRollDto(string Dice, int Min);
+
+public sealed record CreatureUsageDto(int? Max, string? Recharge, CreatureRechargeRollDto? RechargeRoll);
+
+public sealed record CreatureTraitDto(string Name, string Description, CreatureSaveDto? Save)
+{
+    public CreatureUsageDto? Usage { get; init; }
+}
 
 public sealed record CreatureActionDto(
     string Name,
@@ -37,7 +44,10 @@ public sealed record CreatureActionDto(
     int? AttackBonus,
     IReadOnlyList<CreatureDamageDto> Damage,
     CreatureSaveDto? Save,
-    bool IsMultiattack);
+    bool IsMultiattack)
+{
+    public CreatureUsageDto? Usage { get; init; }
+}
 
 public sealed record CreatureDto(
     string Index,

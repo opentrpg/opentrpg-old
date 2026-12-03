@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/beast_models.dart';
@@ -58,7 +59,10 @@ class BeastActionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(action.name, style: theme.textTheme.titleSmall),
+            Text(
+              beastNameWithUsage(context.l5e, context.l10n, action.name, action.usage),
+              style: theme.textTheme.titleSmall,
+            ),
             const SizedBox(height: 4),
             Text(action.description, style: theme.textTheme.bodySmall),
             if (bonus != null || damage != null || save != null) ...[

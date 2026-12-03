@@ -2839,12 +2839,14 @@
         {
           "name": "Keen Hearing and Smell",
           "description": "The wolf has advantage on Wisdom (Perception) checks that rely on hearing or smell.",
-          "save": null
+          "save": null,
+          "usage": null
         },
         {
           "name": "Pack Tactics",
           "description": "The wolf has advantage on an attack roll against a creature if at least one of the wolf's allies is within 5 ft. of the creature and the ally isn't incapacitated.",
-          "save": null
+          "save": null,
+          "usage": null
         }
       ],
       "actions": [
@@ -2862,7 +2864,8 @@
             "dc": 11,
             "ability": "str"
           },
-          "isMultiattack": false
+          "isMultiattack": false,
+          "usage": null
         }
       ],
       "description": null,

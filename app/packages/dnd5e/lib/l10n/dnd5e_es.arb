@@ -2122,5 +2122,12 @@
   "counterActionFree": "Gratuita",
   "counterActionUses": "{current}/{max} usos",
   "counterActionResult": "{name}: +{value} a {counter} ({total})",
-  "counterActionTooltip": "Suma {amount} a {counter}"
+  "counterActionTooltip": "Suma {amount} a {counter}",
+  "catalogBeastNameWithUsage": "{name} ({usage})",
+  "catalogBeastUsageRechargeRange": "Recarga {min}–{sides}",
+  "catalogBeastUsageRechargeOn": "Recarga {value}",
+  "catalogBeastUsagePerDay": "{max}/día",
+  "catalogBeastUsageShortRest": "{max, plural, =1{Se recarga tras un descanso corto o largo} other{{max} usos, se recargan tras un descanso corto o largo}}",
+  "catalogBeastUsageLongRest": "{max, plural, =1{Se recarga tras un descanso largo} other{{max} usos, se recargan tras un descanso largo}}",
+  "catalogBeastUsageOther": "{max, plural, =1{1 uso ({recharge})} other{{max} usos ({recharge})}}"
 }

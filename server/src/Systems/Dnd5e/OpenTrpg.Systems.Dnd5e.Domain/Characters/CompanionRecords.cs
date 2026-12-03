@@ -6,9 +6,15 @@ public sealed record CompanionDamage(string Dice, string? Type);
 
 public sealed record CompanionSave(int Dc, string Ability);
 
+public sealed record CompanionRechargeRoll(string Dice, int Min);
+
+public sealed record CompanionUsage(int? Max, string? Recharge, CompanionRechargeRoll? RechargeRoll);
+
 public sealed record CompanionBeastAction(string Name, string Description, int? AttackBonus, IReadOnlyList<CompanionDamage> Damage, bool IsMultiattack)
 {
     public CompanionSave? Save { get; init; }
+
+    public CompanionUsage? Usage { get; init; }
 }
 
 public sealed record CompanionBeast(
@@ -48,6 +54,8 @@ public sealed record CompanionAttack(
     bool IsMultiattack)
 {
     public CompanionSave? Save { get; init; }
+
+    public CompanionUsage? Usage { get; init; }
 }
 
 public sealed record CompanionStatBlock(

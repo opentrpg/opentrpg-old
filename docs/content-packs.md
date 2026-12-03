@@ -1444,10 +1444,36 @@ statistics (with `companionOnly` and `sameAs`). Companions and forms pick them b
 | `languages` | `string?` | Text. |
 | `challengeRating` | `number` | **Required**, 0–30 (`0.125`, `0.25` and `0.5` for 1/8, 1/4 and 1/2). |
 | `xp`, `proficiencyBonus` | `int?` | `proficiencyBonus` defaults to the one for the challenge rating. |
-| `traits`, `actions`, `reactions`, `legendaryActions` | `Action[]?` | `{ "name", "description", "attackBonus"?, "damage"?: [{ "dice", "type" }], "save"?: { "dc", "ability" }, "multiattack"? }`. |
+| `traits`, `actions`, `reactions`, `legendaryActions` | `Action[]?` | `{ "name", "description", "attackBonus"?, "damage"?: [{ "dice", "type" }], "save"?: { "dc", "ability" }, "multiattack"?, "usage"? }`. |
 | `description` | `string[]?` | Paragraphs. |
 | `companionOnly` | `bool?` | `true`: a creature only for companions and forms (a familiar's special form). The compendium list and the encounter "add creature" picker hide it, `companionOnly=true` lists only these, and adding it to an encounter gives 400 on `creatureIndex`. It is still found by index and offered by the companion features whose `creatures.indexes` name it. |
 | `sameAs` | `string?` | Not in the base pack. The index of the base creature this one is (`"homunculus"`, no pack prefix). While the base catalog has it, the pack creature is hidden from the lists and finding its index returns the base creature, with the pack index as `index` and the base index as `sameAs`; companions, forms, encounter combatants and `creatures.indexes` that name the pack index keep working on the base data. While the base catalog lacks it, the pack creature is used as is (`sameAs: null` in the API). It is decided on each read, so a later base pack that adds the creature takes over without reimporting. The index still needs the pack prefix and cannot clash with another source. |
+
+`usage` on an action or trait says how often it can be used. It is a label for the stat block: nothing counts or
+recovers it.
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `rechargeRoll` | `{ "dice", "min" }?` | Recharge on a roll: `dice` is one die (`1d4`, `1d6`, `1d8`, `1d10`, `1d12`, `1d20` or `1d100`; `d6` is read as `1d6`), `min` 2 to the die's faces. The app shows "Recharge 5–6" (or "Recharge 6" when `min` is the faces). Only alone. |
+| `max` | `int?` | Uses, 1–20. **Required** without `rechargeRoll`. |
+| `recharge` | `string?` | When the uses come back: a [recharge value](#recharge-values) except `Custom`. **Required** with `max`. The app shows "3/Day" for `Day`, "Recharges after a short or long rest" for `ShortRest`, "Recharges after a long rest" for `LongRest`, and "N uses (recharge)" for the rest. |
+
+The API returns `usage: { max, recharge, rechargeRoll: { dice, min } }` (or `usage: null`) on every trait and action of
+`GET .../creatures/{index}` and on companion attacks. The base pack maps the SRD usage: recharge on a roll, uses per day
+(`recharge: "Day"`) and recharge after a rest (`max: 1` with `ShortRest`, or `LongRest` when only a long rest counts).
+
+```json
+{ "index": "menagerie-sample-ember-newt", "name": "Sample Ember Newt", "size": "Small", "type": "beast",
+  "armorClass": 12, "hitPoints": 9, "challengeRating": 0.5,
+  "traits": [{ "name": "Stubborn Spark", "description": "Stays at 1 hit point once.", "usage": { "max": 1, "recharge": "ShortRest" } }],
+  "actions": [
+    { "name": "Cinder Puff", "description": "A puff of warm ash.", "usage": { "rechargeRoll": { "dice": "1d6", "min": 5 } } },
+    { "name": "Glow", "description": "Sheds dim light.", "usage": { "max": 3, "recharge": "Day" } }
+  ] }
+```
+
+Errors with a path: `creatures[0].actions[0].usage.max` and `.recharge` (with `rechargeRoll`, or missing without it;
+`Custom`), `.usage.rechargeRoll.dice` (not one allowed die) and `.usage.rechargeRoll.min` (outside 2 to the faces).
 
 ```json
 { "index": "menagerie-sample-homunculus", "name": "Sample Homunculus", "sameAs": "homunculus", "size": "Tiny",

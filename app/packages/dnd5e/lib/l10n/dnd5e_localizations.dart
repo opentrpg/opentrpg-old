@@ -12837,6 +12837,48 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Adds {amount} to {counter}'**
   String counterActionTooltip(String amount, String counter);
+
+  /// No description provided for @catalogBeastNameWithUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({usage})'**
+  String catalogBeastNameWithUsage(String name, String usage);
+
+  /// No description provided for @catalogBeastUsageRechargeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Recharge {min}–{sides}'**
+  String catalogBeastUsageRechargeRange(int min, int sides);
+
+  /// No description provided for @catalogBeastUsageRechargeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Recharge {value}'**
+  String catalogBeastUsageRechargeOn(int value);
+
+  /// No description provided for @catalogBeastUsagePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{max}/Day'**
+  String catalogBeastUsagePerDay(int max);
+
+  /// No description provided for @catalogBeastUsageShortRest.
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, =1{Recharges after a short or long rest} other{{max} uses, recharge after a short or long rest}}'**
+  String catalogBeastUsageShortRest(int max);
+
+  /// No description provided for @catalogBeastUsageLongRest.
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, =1{Recharges after a long rest} other{{max} uses, recharge after a long rest}}'**
+  String catalogBeastUsageLongRest(int max);
+
+  /// No description provided for @catalogBeastUsageOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, =1{1 use ({recharge})} other{{max} uses ({recharge})}}'**
+  String catalogBeastUsageOther(int max, String recharge);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

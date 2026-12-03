@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../characters/domain/character_format.dart' show sizeLabel, skillLabel;
 import '../../l10n/dnd5e_l10n.dart';
@@ -90,7 +91,7 @@ class BeastStatblock extends StatelessWidget {
         for (final t in b.traits)
           ExpandableEntry(
             key: Key('beast-trait-${t.name}'),
-            title: t.name,
+            title: beastNameWithUsage(l, context.l10n, t.name, t.usage),
             subtitle: t.save == null
                 ? null
                 : l.catalogBeastSaveDc(t.save!.dc, abilityLabel(l, t.save!.ability)),

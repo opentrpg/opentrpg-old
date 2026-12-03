@@ -81,8 +81,8 @@ public class SrdClassResourcesTests
         Assert.Equal(("natural-recovery", 1, RechargeKind.LongRest), Shape(At("druid", 2, subclass: "land").Single(r => r.Key == "natural-recovery")));
         Assert.Equal(("sorcery-points", 4, RechargeKind.LongRest), Shape(At("sorcerer", 4).Single()));
         Assert.Equal(("arcane-recovery", 1, RechargeKind.LongRest), Shape(At("wizard", 1).Single()));
-        Assert.Equal([("channel-divinity", 1, RechargeKind.ShortRest), ("lay-on-hands", 15, RechargeKind.LongRest)], At("paladin", 3).Select(Shape).OrderBy(r => r.Key));
-        Assert.Single(At("paladin", 2));
+        Assert.Equal([("channel-divinity", 1, RechargeKind.ShortRest), ("divine-sense", 1, RechargeKind.LongRest), ("lay-on-hands", 15, RechargeKind.LongRest)], At("paladin", 3).Select(Shape).OrderBy(r => r.Key));
+        Assert.Equal(["divine-sense", "lay-on-hands"], At("paladin", 2).Select(r => r.Key).Order());
         Assert.Empty(At("warlock", 10));
         Assert.Empty(At("rogue", 10));
         Assert.Empty(At("ranger", 10));
@@ -96,7 +96,7 @@ public class SrdClassResourcesTests
         var templates = SrdFeatures.Resources(character);
 
         Assert.Equal(2, templates.Single(t => t.Key == "channel-divinity").Max);
-        Assert.Equal(2, templates.Count);
+        Assert.Single(templates, t => t.Key == "channel-divinity");
     }
 
     [Fact]

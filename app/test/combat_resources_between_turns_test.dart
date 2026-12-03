@@ -52,7 +52,7 @@ void main() {
 
     Finder inGroup(String group, String row) =>
         find.descendant(of: find.byKey(Key(group)), matching: find.byKey(Key(row)));
-    expect(find.text('Between turns'), findsOneWidget);
+    expect(find.text('BETWEEN TURNS'), findsOneWidget);
     expect(inGroup('combat-between-turns', 'resource-r2'), findsOneWidget);
     expect(inGroup('combat-between-turns', 'resource-r3'), findsOneWidget);
     expect(inGroup('combat-between-turns', 'resource-r1'), findsNothing);
@@ -76,7 +76,7 @@ void main() {
     );
     await pumpCombat(tester, characters: repo);
     await openCombatSection(tester, 'resources');
-    expect(find.text('Between turns'), findsNothing);
+    expect(find.text('BETWEEN TURNS'), findsNothing);
     expect(find.byKey(const Key('resource-r1')), findsOneWidget);
   });
 }

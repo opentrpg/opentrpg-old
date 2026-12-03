@@ -95,7 +95,7 @@ void main() {
     ) async {
       await pumpRealApp(tester, location: '/', fakes: _homeFakes());
 
-      expect(find.text('Your campaigns'), findsOneWidget);
+      expect(find.text('YOUR CAMPAIGNS'), findsOneWidget);
       expect(find.text('You run it · 2 players'), findsOneWidget);
       expect(find.text('Thorin'), findsOneWidget);
       final tokens = tester.element(find.byKey(const Key('campaign-c1'))).tokens;

@@ -22,8 +22,8 @@ public sealed partial class RealtimeTests(ApiFactory factory) : IClassFixture<Ap
         var other = await factory.CreateCampaignScenarioAsync();
         await using var connection = await ConnectAsync(s.Player);
 
-        await connection.InvokeAsync("JoinCampaign", s.CampaignId);
-        var exception = await Assert.ThrowsAsync<HubException>(() => connection.InvokeAsync("JoinCampaign", other.CampaignId));
+        await connection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
+        var exception = await Assert.ThrowsAsync<HubException>(() => connection.InvokeAsync<long>("JoinCampaign", other.CampaignId, null));
         await connection.InvokeAsync("LeaveCampaign", s.CampaignId);
 
         Assert.Contains("You do not belong to this campaign.", exception.Message);
@@ -36,7 +36,7 @@ public sealed partial class RealtimeTests(ApiFactory factory) : IClassFixture<Ap
         var hero = await s.Player.CreateCharacterAsync(s.CampaignId);
         await using var connection = await ConnectAsync(s.Player);
         var received = Expect(connection, CampaignEventTypes.MessageReceived);
-        await connection.InvokeAsync("JoinCampaign", s.CampaignId);
+        await connection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         var response = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/messages", new { characterIds = new[] { hero.Id }, body = "Psst." });
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
@@ -81,8 +81,8 @@ public sealed partial class RealtimeTests(ApiFactory factory) : IClassFixture<Ap
         var dmEvents = new List<CampaignEvent>();
         dmConnection.On<CampaignEvent>("campaignEvent", e => { lock (dmEvents) { dmEvents.Add(e); } });
         var received = Expect(playerConnection, CampaignEventTypes.MessageReceived);
-        await dmConnection.InvokeAsync("JoinCampaign", s.CampaignId);
-        await playerConnection.InvokeAsync("JoinCampaign", s.CampaignId);
+        await dmConnection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
+        await playerConnection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/messages", new { characterIds = new[] { hero.Id }, body = "Solo para ti." });
         await received.WaitAsync(EventTimeout);
@@ -100,7 +100,7 @@ public sealed partial class RealtimeTests(ApiFactory factory) : IClassFixture<Ap
         await s.Player.CreateActiveCharacterAsync(s.Dm, s.CampaignId);
         await using var connection = await ConnectAsync(s.Player);
         var rest = Expect(connection, Dnd5eEventTypes.PartyRest);
-        await connection.InvokeAsync("JoinCampaign", s.CampaignId);
+        await connection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         var response = await s.Dm.Client.PostAsJsonAsync($"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/party/rest", new { kind = "long" });
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);

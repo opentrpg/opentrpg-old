@@ -3,23 +3,95 @@ using Microsoft.AspNetCore.SignalR;
 
 namespace OpenTrpg.Core.Api.Realtime;
 
-internal sealed class SignalRCampaignNotifier(IHubContext<CampaignHub> hub, ILogger<SignalRCampaignNotifier> logger) : ICampaignNotifier
+public sealed class SignalRCampaignNotifier(
+    IHubContext<CampaignHub> hub,
+    CampaignEventLog log,
+    ConnectionTracker tracker,
+    IDateTimeProvider clock,
+    ILogger<SignalRCampaignNotifier> logger) : ICampaignNotifier
 {
-    public Task NotifyAsync(CampaignEvent e, CancellationToken cancellationToken = default) =>
-        SendAsync(CampaignGroups.Campaign(e.CampaignId), e, cancellationToken);
+    public async Task PublishAsync(CampaignEvent e, CampaignAudience audience, CancellationToken cancellationToken = default)
+    {
+        var stream = log.Stream(e.CampaignId);
+        await stream.Gate.WaitAsync(CancellationToken.None);
+        try
+        {
+            var seq = log.Append(stream, e, audience);
+            var joined = tracker.JoinedTo(e.CampaignId);
+            var sent = new Dictionary<string, long>();
+            foreach (var (connectionId, userId) in joined)
+            {
+                long? prev = stream.Sent.TryGetValue(connectionId, out var last) ? last : null;
+                if (audience.Reaches(userId))
+                {
+                    await SendAsync(connectionId, HubEvent.From(e, seq, prev));
+                    sent[connectionId] = seq;
+                }
+                else if (prev is { } kept)
+                {
+                    sent[connectionId] = kept;
+                }
+            }
 
-    public Task NotifyUserAsync(Guid userId, CampaignEvent e, CancellationToken cancellationToken = default) =>
-        SendAsync(CampaignGroups.User(userId), e, cancellationToken);
+            stream.Sent = sent;
+            var elsewhere = audience.Users.SelectMany(tracker.ConnectionsOf).Where(id => !sent.ContainsKey(id)).Distinct();
+            foreach (var connectionId in elsewhere)
+            {
+                await SendAsync(connectionId, HubEvent.From(e, seq, null));
+            }
+        }
+        finally
+        {
+            stream.Gate.Release();
+        }
+    }
 
-    private async Task SendAsync(string group, CampaignEvent e, CancellationToken cancellationToken)
+    public async Task<long> JoinAsync(Guid campaignId, Guid userId, string connectionId, long? lastSeq, CancellationToken cancellationToken)
+    {
+        var stream = log.Stream(campaignId);
+        await stream.Gate.WaitAsync(cancellationToken);
+        try
+        {
+            if (lastSeq is { } since)
+            {
+                await ReplayAsync(stream, campaignId, userId, connectionId, since);
+            }
+
+            tracker.MarkJoined(userId, connectionId, campaignId);
+            stream.Sent[connectionId] = stream.Seq;
+            return stream.Seq;
+        }
+        finally
+        {
+            stream.Gate.Release();
+        }
+    }
+
+    private async Task ReplayAsync(CampaignStream stream, Guid campaignId, Guid userId, string connectionId, long since)
+    {
+        if (log.Replay(stream, since, userId) is not { } missed)
+        {
+            await SendAsync(connectionId, HubEvent.Gap(campaignId, stream.Seq, clock.UtcNow));
+            return;
+        }
+
+        var prev = since;
+        foreach (var logged in missed)
+        {
+            await SendAsync(connectionId, HubEvent.From(logged.Event, logged.Seq, prev));
+            prev = logged.Seq;
+        }
+    }
+
+    private async Task SendAsync(string connectionId, HubEvent e)
     {
         try
         {
-            await hub.Clients.Group(group).SendAsync(CampaignGroups.EventMethod, e, cancellationToken);
+            await hub.Clients.Client(connectionId).SendAsync(CampaignGroups.EventMethod, e);
         }
         catch (Exception exception)
         {
-            logger.LogWarning(exception, "Could not send the realtime event {EventType} to {Group}.", e.Type, group);
+            logger.LogWarning(exception, "Could not send the realtime event {EventType} to the connection {ConnectionId}.", e.Type, connectionId);
         }
     }
 }

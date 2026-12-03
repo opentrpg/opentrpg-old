@@ -110,10 +110,11 @@ public sealed class LogActivityHandler(
         feed.Add(entry);
         var members = await campaigns.ListMembersAsync(campaignId, cancellationToken);
         var e = new CampaignEvent(CampaignEventTypes.ActivityLogged, campaignId, request.CharacterId, entry.Id, now);
-        foreach (var dm in members.Where(m => Enum.TryParse<CampaignRole>(m.Role, out var r) && r.IsAtLeast(CampaignRole.DM) && m.UserId != currentUserId))
-        {
-            await notifier.NotifyUserAsync(dm.UserId, e, cancellationToken);
-        }
+        var dms = members
+            .Where(m => Enum.TryParse<CampaignRole>(m.Role, out var r) && r.IsAtLeast(CampaignRole.DM) && m.UserId != currentUserId)
+            .Select(m => m.UserId)
+            .ToList();
+        await notifier.NotifyUsersAsync(dms, e, cancellationToken);
     }
 }
 

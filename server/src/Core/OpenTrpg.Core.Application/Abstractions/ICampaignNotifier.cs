@@ -39,20 +39,25 @@ public static class CampaignEventTypes
 
 public interface ICampaignNotifier
 {
-    Task NotifyAsync(CampaignEvent e, CancellationToken cancellationToken = default);
-
-    Task NotifyUserAsync(Guid userId, CampaignEvent e, CancellationToken cancellationToken = default);
+    Task PublishAsync(CampaignEvent e, CampaignAudience audience, CancellationToken cancellationToken = default);
 }
 
 public sealed class NoopCampaignNotifier : ICampaignNotifier
 {
-    public Task NotifyAsync(CampaignEvent e, CancellationToken cancellationToken = default) => Task.CompletedTask;
-
-    public Task NotifyUserAsync(Guid userId, CampaignEvent e, CancellationToken cancellationToken = default) => Task.CompletedTask;
+    public Task PublishAsync(CampaignEvent e, CampaignAudience audience, CancellationToken cancellationToken = default) => Task.CompletedTask;
 }
 
 public static class CampaignNotifierExtensions
 {
+    public static Task NotifyAsync(this ICampaignNotifier notifier, CampaignEvent e, CancellationToken cancellationToken = default) =>
+        notifier.PublishAsync(e, CampaignAudience.Campaign, cancellationToken);
+
+    public static Task NotifyUserAsync(this ICampaignNotifier notifier, Guid userId, CampaignEvent e, CancellationToken cancellationToken = default) =>
+        notifier.PublishAsync(e, CampaignAudience.Only([userId]), cancellationToken);
+
+    public static Task NotifyUsersAsync(this ICampaignNotifier notifier, IReadOnlyCollection<Guid> userIds, CampaignEvent e, CancellationToken cancellationToken = default) =>
+        userIds.Count == 0 ? Task.CompletedTask : notifier.PublishAsync(e, CampaignAudience.Only(userIds), cancellationToken);
+
     public static Task CharacterUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, Guid characterId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.CharacterUpdated, campaignId, characterId, null, at), cancellationToken);
 
@@ -86,18 +91,9 @@ public static class CampaignNotifierExtensions
     public static Task StashUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.PartyStashUpdated, campaignId, null, null, at), cancellationToken);
 
-    private static async Task MapEventAsync(this ICampaignNotifier notifier, string type, Guid campaignId, Guid mapId, IReadOnlyCollection<Guid>? onlyUserIds, DateTimeOffset at, CancellationToken cancellationToken)
+    private static Task MapEventAsync(this ICampaignNotifier notifier, string type, Guid campaignId, Guid mapId, IReadOnlyCollection<Guid>? onlyUserIds, DateTimeOffset at, CancellationToken cancellationToken)
     {
         var e = new CampaignEvent(type, campaignId, null, mapId, at);
-        if (onlyUserIds is null)
-        {
-            await notifier.NotifyAsync(e, cancellationToken);
-            return;
-        }
-
-        foreach (var userId in onlyUserIds)
-        {
-            await notifier.NotifyUserAsync(userId, e, cancellationToken);
-        }
+        return onlyUserIds is null ? notifier.NotifyAsync(e, cancellationToken) : notifier.NotifyUsersAsync(onlyUserIds, e, cancellationToken);
     }
 }

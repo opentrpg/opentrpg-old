@@ -112,11 +112,8 @@ public sealed class PartyLevelHandler(
         foreach (var character in granted)
         {
             var e = new CampaignEvent(Dnd5eEventTypes.LevelUpGranted, campaignId, character.Id, null, now);
-            await notifier.NotifyAsync(e, cancellationToken);
-            if (character.OwnerUserId is { } ownerId)
-            {
-                await notifier.NotifyUserAsync(ownerId, e, cancellationToken);
-            }
+            var owners = character.OwnerUserId is { } ownerId ? new[] { ownerId } : [];
+            await notifier.PublishAsync(e, CampaignAudience.CampaignAnd(owners), cancellationToken);
         }
 
         return new PartyDto(await sheets.BuildPartyAsync(party, cancellationToken));

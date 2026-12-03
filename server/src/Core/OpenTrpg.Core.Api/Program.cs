@@ -49,7 +49,9 @@ builder.Services.AddSignalR(options =>
     options.KeepAliveInterval = TimeSpan.FromSeconds(15);
     options.EnableDetailedErrors = builder.Environment.IsDevelopment();
 });
-builder.Services.Replace(ServiceDescriptor.Singleton<ICampaignNotifier, SignalRCampaignNotifier>());
+builder.Services.AddSingleton<CampaignEventLog>();
+builder.Services.AddSingleton<SignalRCampaignNotifier>();
+builder.Services.Replace(ServiceDescriptor.Singleton<ICampaignNotifier>(sp => sp.GetRequiredService<SignalRCampaignNotifier>()));
 builder.Services.AddHttpContextAccessor();
 builder.Services.Replace(ServiceDescriptor.Singleton<IRequestLanguage, HttpRequestLanguage>());
 builder.Services.Replace(ServiceDescriptor.Singleton<IContentLanguages, HttpContentLanguages>());
@@ -57,6 +59,7 @@ builder.Services.Replace(ServiceDescriptor.Singleton<IContentLanguages, HttpCont
 builder.Services.AddOptions<RealtimeOptions>()
     .Bind(builder.Configuration.GetSection(RealtimeOptions.SectionName))
     .Validate(o => o.MaxConnectionsPerUser >= 1, "Realtime:MaxConnectionsPerUser must be at least 1.")
+    .Validate(o => o.ReplayEvents >= 0 && o.ReplayMinutes >= 0, "Realtime:ReplayEvents and Realtime:ReplayMinutes cannot be negative.")
     .ValidateOnStart();
 builder.Services.AddSingleton<ConnectionTracker>();
 builder.Services.Replace(ServiceDescriptor.Singleton<IRealtimeConnections>(sp => sp.GetRequiredService<ConnectionTracker>()));

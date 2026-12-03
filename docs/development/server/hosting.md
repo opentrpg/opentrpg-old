@@ -59,3 +59,5 @@ Startup and middleware of `OpenTrpg.Core.Api` (`Program.cs`, `Hosting/`).
   `Reminders:Enabled=false`, as in tests). A failed tick is logged and the loop goes on.
 - Open hub connections per user are capped by `Realtime:MaxConnectionsPerUser`; the tracker is also
   how removed members and deactivated users lose their connections.
+- The replay ring keeps per campaign the last `Realtime:ReplayEvents` events (256) for at most
+  `Realtime:ReplayMinutes` (60), in memory only: a restart empties it and clients refresh fully.

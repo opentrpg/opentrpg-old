@@ -18,7 +18,7 @@ public sealed partial class RealtimeTests
         await using var connection = await ConnectAsync(s.Player);
         var updated = Expect(connection, CampaignEventTypes.CharacterUpdated);
         var stash = Expect(connection, CampaignEventTypes.PartyStashUpdated);
-        await connection.InvokeAsync("JoinCampaign", s.CampaignId);
+        await connection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/combat", new { inspiration = true })).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/money", new { delta = 10 })).StatusCode);
@@ -37,7 +37,7 @@ public sealed partial class RealtimeTests
         await using var newcomerConnection = await ConnectAsync(newcomer);
         var resolved = Expect(connection, CampaignEventTypes.ChangeRequestResolved);
         var invited = Expect(newcomerConnection, CampaignEventTypes.InvitationReceived);
-        await connection.InvokeAsync("JoinCampaign", s.CampaignId);
+        await connection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         var pending = await s.Player.Client.PatchAsJsonAsync($"/api/v1/systems/dnd5e/characters/{hero.Id}/sheet", new { name = "Otro nombre" });
         Assert.Equal(HttpStatusCode.Accepted, pending.StatusCode);
@@ -61,7 +61,7 @@ public sealed partial class RealtimeTests
         var npc = (await created.Content.ReadFromJsonAsync<OpenTrpg.Core.Application.Characters.CharacterDetailDto>())!;
         await using var connection = await ConnectAsync(s.Player);
         var updated = Expect(connection, CampaignEventTypes.CharacterUpdated);
-        await connection.InvokeAsync("JoinCampaign", s.CampaignId);
+        await connection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PutAsJsonAsync($"/api/v1/characters/{npc.Id}/owner", new { ownerUserId = s.Player.Id })).StatusCode);
 
@@ -89,7 +89,7 @@ public sealed partial class RealtimeTests
         var hero = await s.Player.CreateActiveCharacterAsync(s.Dm, s.CampaignId);
         await using var connection = await ConnectAsync(s.Dm);
         var updated = Expect(connection, CampaignEventTypes.RestRequestUpdated);
-        await connection.InvokeAsync("JoinCampaign", s.CampaignId);
+        await connection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         var response = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.CharacterUrl(hero.Id)}/rest-requests", new { kind = "long" });
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);

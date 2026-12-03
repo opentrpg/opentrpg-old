@@ -11,14 +11,10 @@ namespace OpenTrpg.Core.Api.Realtime;
 public static class CampaignGroups
 {
     public const string EventMethod = "campaignEvent";
-
-    public static string Campaign(Guid campaignId) => $"campaign:{campaignId}";
-
-    public static string User(Guid userId) => $"user:{userId}";
 }
 
 [Authorize]
-public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, ConnectionTracker tracker) : Hub
+public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, ConnectionTracker tracker, SignalRCampaignNotifier notifier) : Hub
 {
     public const string Path = "/hubs/campaign";
 
@@ -42,7 +38,6 @@ public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, C
 
         try
         {
-            await Groups.AddToGroupAsync(Context.ConnectionId, CampaignGroups.User(userId));
             await base.OnConnectedAsync();
         }
         catch
@@ -62,13 +57,12 @@ public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, C
         return base.OnDisconnectedAsync(exception);
     }
 
-    public async Task JoinCampaign(Guid campaignId)
+    public async Task<long> JoinCampaign(Guid campaignId, long? lastSeq)
     {
         var userId = CurrentUserId();
         await EnsureMemberAsync(campaignId, userId);
 
-        tracker.MarkJoined(userId, Context.ConnectionId, campaignId);
-        await Groups.AddToGroupAsync(Context.ConnectionId, CampaignGroups.Campaign(campaignId), Context.ConnectionAborted);
+        var seq = await notifier.JoinAsync(campaignId, userId, Context.ConnectionId, lastSeq, Context.ConnectionAborted);
         try
         {
             await EnsureMemberAsync(campaignId, userId);
@@ -78,12 +72,14 @@ public sealed class CampaignHub(ICampaignAccess access, IUserRepository users, C
             await LeaveCampaign(campaignId);
             throw;
         }
+
+        return seq;
     }
 
     public Task LeaveCampaign(Guid campaignId)
     {
         tracker.MarkLeft(CurrentUserId(), Context.ConnectionId, campaignId);
-        return Groups.RemoveFromGroupAsync(Context.ConnectionId, CampaignGroups.Campaign(campaignId), Context.ConnectionAborted);
+        return Task.CompletedTask;
     }
 
     private async Task EnsureMemberAsync(Guid campaignId, Guid userId)

@@ -170,7 +170,9 @@ point `proxy_pass` at the host's IP.
 `/hubs/campaign`. The `Upgrade`/`Connection` headers above allow WebSocket; if the proxy does not
 negotiate it, SignalR falls back on its own to Server-Sent Events or long polling, which work without
 changing anything but with more latency and more requests. Caddy forwards WebSocket with no extra
-configuration.
+configuration. After a dropped connection the server replays to the app what it missed from the last
+256 events of the campaign within 60 minutes (`Realtime__ReplayEvents`, `Realtime__ReplayMinutes`);
+older or across an API restart, the app reloads the campaign.
 
 **Request limits and diagnostics**: each user can have 5 open connections to the hub at once
 (`Realtime__MaxConnectionsPerUser`) and 30 connection attempts per minute (`RateLimits__Hub__PermitLimit`,

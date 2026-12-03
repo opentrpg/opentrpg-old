@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using OpenTrpg.Core.Api.Realtime;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http.Connections;
+using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +18,16 @@ public sealed class NotifierFailureTests(BrokenHubApiFactory factory) : IClassFi
     public async Task A_failed_notification_is_logged_and_the_change_is_kept()
     {
         var s = await factory.CreateCampaignScenarioAsync();
+        await using var connection = new HubConnectionBuilder()
+            .WithUrl(new Uri(factory.Server.BaseAddress, "hubs/campaign"), options =>
+            {
+                options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler();
+                options.Transports = HttpTransportType.LongPolling;
+                options.AccessTokenProvider = () => Task.FromResult(s.Dm.Client.DefaultRequestHeaders.Authorization!.Parameter);
+            })
+            .Build();
+        await connection.StartAsync();
+        await connection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         var response = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/money", new { delta = 25 });
 

@@ -94,8 +94,8 @@ public sealed partial class RealtimeTests
         playerConnection.On<CampaignEvent>("campaignEvent", e => { lock (playerEvents) { playerEvents.Add(e); } });
         var removed = Expect(playerConnection, CampaignEventTypes.MembershipRemoved);
         var dmStash = Expect(dmConnection, CampaignEventTypes.PartyStashUpdated);
-        await playerConnection.InvokeAsync("JoinCampaign", s.CampaignId);
-        await dmConnection.InvokeAsync("JoinCampaign", s.CampaignId);
+        await playerConnection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
+        await dmConnection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         Assert.Equal(HttpStatusCode.NoContent, (await s.Owner.Client.DeleteAsync($"/api/v1/campaigns/{s.CampaignId}/members/{s.Player.Id}")).StatusCode);
         Assert.Equal(s.CampaignId, (await removed.WaitAsync(EventTimeout)).CampaignId);
@@ -109,7 +109,7 @@ public sealed partial class RealtimeTests
             Assert.DoesNotContain(playerEvents, e => e.Type == CampaignEventTypes.PartyStashUpdated);
         }
 
-        var rejoin = await Assert.ThrowsAsync<HubException>(() => playerConnection.InvokeAsync("JoinCampaign", s.CampaignId));
+        var rejoin = await Assert.ThrowsAsync<HubException>(() => playerConnection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null));
         Assert.Contains("You do not belong to this campaign.", rejoin.Message);
     }
 

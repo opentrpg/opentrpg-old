@@ -8,7 +8,6 @@ public sealed record RealtimeStatusDto(int Connections, string? Transport);
 
 public sealed class ConnectionTracker(
     IOptions<RealtimeOptions> options,
-    IHubContext<CampaignHub> hub,
     ILogger<ConnectionTracker> logger) : IRealtimeConnections
 {
     private readonly Lock _gate = new();
@@ -86,26 +85,37 @@ public sealed class ConnectionTracker(
         }
     }
 
-    public async Task RemoveFromCampaignAsync(Guid userId, Guid campaignId, CancellationToken cancellationToken = default)
+    public Task RemoveFromCampaignAsync(Guid userId, Guid campaignId, CancellationToken cancellationToken = default)
     {
-        List<string> connectionIds;
         lock (_gate)
         {
-            connectionIds = _byUser.TryGetValue(userId, out var connections)
-                ? connections.Values.Where(c => c.Campaigns.Remove(campaignId)).Select(c => c.Context.ConnectionId).ToList()
-                : [];
+            if (_byUser.TryGetValue(userId, out var connections))
+            {
+                foreach (var connection in connections.Values)
+                {
+                    connection.Campaigns.Remove(campaignId);
+                }
+            }
         }
 
-        foreach (var connectionId in connectionIds)
+        return Task.CompletedTask;
+    }
+
+    public IReadOnlyList<(string ConnectionId, Guid UserId)> JoinedTo(Guid campaignId)
+    {
+        lock (_gate)
         {
-            try
-            {
-                await hub.Groups.RemoveFromGroupAsync(connectionId, CampaignGroups.Campaign(campaignId), cancellationToken);
-            }
-            catch (Exception exception)
-            {
-                logger.LogWarning(exception, "Could not remove the connection {ConnectionId} from the campaign {CampaignId}.", connectionId, campaignId);
-            }
+            return _byUser
+                .SelectMany(u => u.Value.Values.Where(c => c.Campaigns.Contains(campaignId)).Select(c => (c.Context.ConnectionId, u.Key)))
+                .ToList();
+        }
+    }
+
+    public IReadOnlyList<string> ConnectionsOf(Guid userId)
+    {
+        lock (_gate)
+        {
+            return _byUser.TryGetValue(userId, out var connections) ? connections.Keys.ToList() : [];
         }
     }
 

@@ -130,21 +130,16 @@ public sealed class RecordingCampaignNotifier : ICampaignNotifier
         }
     }
 
-    public Task NotifyAsync(CampaignEvent e, CancellationToken cancellationToken = default)
+    public Task PublishAsync(CampaignEvent e, CampaignAudience audience, CancellationToken cancellationToken = default)
     {
         lock (_events)
         {
-            _events.Add(new RecordedEvent(null, e));
-        }
+            if (audience.Members)
+            {
+                _events.Add(new RecordedEvent(null, e));
+            }
 
-        return Task.CompletedTask;
-    }
-
-    public Task NotifyUserAsync(Guid userId, CampaignEvent e, CancellationToken cancellationToken = default)
-    {
-        lock (_events)
-        {
-            _events.Add(new RecordedEvent(userId, e));
+            _events.AddRange(audience.Users.Select(userId => new RecordedEvent(userId, e)));
         }
 
         return Task.CompletedTask;

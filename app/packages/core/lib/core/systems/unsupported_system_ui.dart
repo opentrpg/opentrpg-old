@@ -29,6 +29,9 @@ class UnsupportedSystemUi extends GameSystemUi
   Widget _notice() => UnsupportedSystemNotice(systemId: id);
 
   @override
+  String characterClassLevel(CharacterSummary summary) => '';
+
+  @override
   Widget combatView(
     BuildContext context,
     CharacterDetail character, {

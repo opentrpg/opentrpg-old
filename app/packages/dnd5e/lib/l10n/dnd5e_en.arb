@@ -830,22 +830,22 @@
       }
     }
   },
-  "addCharacterNpcLevel": "NPC · Level {level}",
-  "@addCharacterNpcLevel": {
+  "addCharacterNpcClasses": "NPC · {classes}",
+  "@addCharacterNpcClasses": {
     "placeholders": {
-      "level": {
-        "type": "int"
+      "classes": {
+        "type": "String"
       }
     }
   },
-  "addCharacterPlayerLevel": "{player} · Level {level}",
-  "@addCharacterPlayerLevel": {
+  "addCharacterPlayerClasses": "{player} · {classes}",
+  "@addCharacterPlayerClasses": {
     "placeholders": {
       "player": {
         "type": "String"
       },
-      "level": {
-        "type": "int"
+      "classes": {
+        "type": "String"
       }
     }
   },

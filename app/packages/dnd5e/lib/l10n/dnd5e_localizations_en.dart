@@ -1019,13 +1019,13 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String addCharacterNpcLevel(int level) {
-    return 'NPC · Level $level';
+  String addCharacterNpcClasses(String classes) {
+    return 'NPC · $classes';
   }
 
   @override
-  String addCharacterPlayerLevel(String player, int level) {
-    return '$player · Level $level';
+  String addCharacterPlayerClasses(String player, String classes) {
+    return '$player · $classes';
   }
 
   @override

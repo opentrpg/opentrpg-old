@@ -7,7 +7,6 @@ import 'package:opentrpg_core/core/theme/typography.dart';
 
 import '../../../characters/domain/character_format.dart';
 import '../../../characters/domain/class_theme.dart';
-import '../../../characters/models.dart' show classesLabel;
 import '../../../characters/ui/character_tabs.dart' show titleFromSpellIndex;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../party_models.dart';
@@ -40,7 +39,7 @@ class PartyMemberRow extends StatelessWidget {
     final classTheme = classThemeOf(mainClassIndexOf(m.classes));
     final accent = classAccentOf(context, mainClassIndexOf(m.classes));
     final low = HpBar.isLow(m);
-    final classes = m.classes.isEmpty ? l.partyMemberNoClass : classesLabel(m.classes);
+    final classes = memberClassesLabel(m, l);
     final hpText = m.temporaryHitPoints > 0
         ? l.partyMemberHpWithTemp(m.hitPointsCurrent, m.hitPointsMax, m.temporaryHitPoints)
         : l.partyMemberHp(m.hitPointsCurrent, m.hitPointsMax);

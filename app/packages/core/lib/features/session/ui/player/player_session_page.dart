@@ -5,6 +5,8 @@ import '../../../../core/auth/auth_controller.dart';
 import '../../../../core/auth/auth_state.dart';
 import '../../../../core/characters/models.dart';
 import '../../../../core/network/api_error.dart';
+import '../../../../core/systems/system_registry.dart';
+import '../../../../core/systems/system_ui_types.dart' show characterOptionLabel;
 import '../../../../core/theme/components.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../campaigns/data/campaigns_controller.dart';
@@ -63,6 +65,7 @@ class _PlayerSessionPageState extends ConsumerState<PlayerSessionPage> {
         }
         final selected = active.firstWhere((c) => c.id == lastId, orElse: () => active.first);
         final theme = Theme.of(context);
+        final system = ref.watch(campaignSystemUiProvider(widget.campaignId));
         return Column(
           children: [
             Padding(
@@ -86,7 +89,10 @@ class _PlayerSessionPageState extends ConsumerState<PlayerSessionPage> {
                                 for (final c in active)
                                   DropdownMenuItem(
                                     value: c.id,
-                                    child: Text(c.name, overflow: TextOverflow.ellipsis),
+                                    child: Text(
+                                      characterOptionLabel(c.name, system.characterClassLevel(c)),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                               ],
                               onChanged: (id) {

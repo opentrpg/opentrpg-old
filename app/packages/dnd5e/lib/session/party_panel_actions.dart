@@ -115,7 +115,10 @@ mixin PartyPanelActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     ];
     final message = await showMessageComposer(
       context,
-      characters: [for (final m in players) (id: m.id, name: m.name)],
+      characters: [
+        for (final m in players)
+          (id: m.id, name: m.name, detail: memberClassesLabel(m, context.l5e)),
+      ],
       initial: {
         for (final m in players)
           if (selected.contains(m.id)) m.id,

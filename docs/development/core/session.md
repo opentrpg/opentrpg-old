@@ -20,6 +20,11 @@
 - `describeTableError` shows the server's reason for a 400 or 409 when it sends one; 403 and 404 use the
   `sessionError*` texts. `runTableAction` is `runAction` with those texts. `pickCharacters` lets the DM
   choose several characters (all checked by default) or exactly one.
+- Every character picker shows class and level with the name: under it in a list (stash, secret
+  messages, adding to a fight; the shop's buyer shows the roster line), after it in a drop-down
+  (the player's active character).
+  `TableCharacter.detail` carries it for the table; `GameSystemUi.characterClassLevel` gives it for
+  a `CharacterSummary`; `characterOptionLabel` joins name and detail.
 - DM table, top to bottom: pending approvals (only with something waiting; the first 3 rows, the rest
   unfold in place; approving a rest plays its celebration), the party panel, roll history, stash, shops
   with their open/closed switch and the next session. From 1200 dp it is two columns: what waits and the

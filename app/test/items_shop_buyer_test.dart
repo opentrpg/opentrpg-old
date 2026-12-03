@@ -39,7 +39,7 @@ void main() {
         ),
       );
       await tapAndSettle(tester, find.byKey(const Key('player-character-select')));
-      await tapAndSettle(tester, find.text('Brom').last);
+      await tapAndSettle(tester, find.text('Brom · Fighter 3').last);
       await openDetailView(tester);
       await tapAndSettle(tester, find.byKey(const Key('player-shop-s1')));
 

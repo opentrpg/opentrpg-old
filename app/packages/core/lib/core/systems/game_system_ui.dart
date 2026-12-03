@@ -134,6 +134,8 @@ abstract class GameSystemUi with GameSystemCapabilities, GameSystemSounds {
 
   String? rosterStatus(CharacterSummary summary);
 
+  String characterClassLevel(CharacterSummary summary);
+
   ChangeDetail? describeChangeRequest(ChangeRequest request);
 
   String? staleScope(String campaignId);

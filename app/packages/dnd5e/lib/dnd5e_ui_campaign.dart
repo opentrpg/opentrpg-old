@@ -36,7 +36,14 @@ mixin Dnd5eCampaignUi on GameSystemUi {
   @override
   ProviderListenable<List<TableCharacter>> tableCharacters(String campaignId) =>
       partyControllerProvider(campaignId).select(
-        (party) => [for (final m in party.value ?? const <PartyMember>[]) (id: m.id, name: m.name)],
+        (party) => [
+          for (final m in party.value ?? const <PartyMember>[])
+            (
+              id: m.id,
+              name: m.name,
+              detail: memberClassesLabel(m, lookupDnd5eLocalizations(deviceLocale())),
+            ),
+        ],
       );
 
   @override
@@ -51,6 +58,14 @@ mixin Dnd5eCampaignUi on GameSystemUi {
       line.classes.isEmpty ? l.partyMemberNoClass : classesLabel(line.classes),
       if (line.classes.isNotEmpty) l.catalogLevelNumber(line.level),
     ].join(' · ');
+  }
+
+  @override
+  String characterClassLevel(CharacterSummary summary) {
+    final classes = Dnd5eRosterLine.of(summary).classes;
+    return classes.isEmpty
+        ? lookupDnd5eLocalizations(deviceLocale()).partyMemberNoClass
+        : classesLabel(classes);
   }
 
   @override

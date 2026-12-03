@@ -1695,17 +1695,17 @@ abstract class Dnd5eLocalizations {
   /// **'{kind, select, npc{No active NPCs are left outside the combat. NPCs are the characters of the campaign without a player.} other{All the active characters are already in the combat.}}'**
   String addCharacterEmpty(String kind);
 
-  /// No description provided for @addCharacterNpcLevel.
+  /// No description provided for @addCharacterNpcClasses.
   ///
   /// In en, this message translates to:
-  /// **'NPC · Level {level}'**
-  String addCharacterNpcLevel(int level);
+  /// **'NPC · {classes}'**
+  String addCharacterNpcClasses(String classes);
 
-  /// No description provided for @addCharacterPlayerLevel.
+  /// No description provided for @addCharacterPlayerClasses.
   ///
   /// In en, this message translates to:
-  /// **'{player} · Level {level}'**
-  String addCharacterPlayerLevel(String player, int level);
+  /// **'{player} · {classes}'**
+  String addCharacterPlayerClasses(String player, String classes);
 
   /// No description provided for @addCharacterPlayer.
   ///

@@ -50,10 +50,10 @@ class _CharacterDialog extends ConsumerWidget {
                         title: Text(m.name),
                         subtitle: Text(
                           npcs
-                              ? l.addCharacterNpcLevel(m.level)
-                              : l.addCharacterPlayerLevel(
+                              ? l.addCharacterNpcClasses(memberClassesLabel(m, l))
+                              : l.addCharacterPlayerClasses(
                                   m.ownerDisplayName ?? l.addCharacterPlayer,
-                                  m.level,
+                                  memberClassesLabel(m, l),
                                 ),
                         ),
                         onTap: () => Navigator.pop(context, m.id),

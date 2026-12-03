@@ -80,6 +80,9 @@ mixin StressBasics on GameSystemUi {
   String? rosterStatus(CharacterSummary summary) => null;
 
   @override
+  String characterClassLevel(CharacterSummary summary) => '';
+
+  @override
   ChangeDetail? describeChangeRequest(ChangeRequest request) => null;
 
   @override

@@ -62,7 +62,13 @@ void main() {
     await tapAndSettle(tester, find.byKey(const Key('party-select-ch2')));
     await tapAndSettle(tester, find.byKey(const Key('dm-message')));
 
-    expect(find.byKey(const Key('message-target-ch1')), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('message-target-ch2')),
+        matching: find.text('Wizard 3'),
+      ),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('message-target-npc1')), findsNothing);
     expect(find.byKey(const Key('message-target-npc2')), findsNothing);
     await tester.enterText(find.byKey(const Key('message-body')), 'Algo se mueve.');

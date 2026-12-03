@@ -65,6 +65,7 @@ class _CharacterPickerState extends State<_CharacterPicker> {
                                   : Icons.radio_button_off,
                             ),
                             title: Text(c.name),
+                            subtitle: c.detail.isEmpty ? null : Text(c.detail),
                             onTap: () => setState(
                               () => _chosen
                                 ..clear()
@@ -75,6 +76,7 @@ class _CharacterPickerState extends State<_CharacterPicker> {
                             key: Key('pick-character-${c.id}'),
                             value: _chosen.contains(c.id),
                             title: Text(c.name),
+                            subtitle: c.detail.isEmpty ? null : Text(c.detail),
                             onChanged: (checked) => setState(
                               () => checked == true ? _chosen.add(c.id) : _chosen.remove(c.id),
                             ),

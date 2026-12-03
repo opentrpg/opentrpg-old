@@ -1,5 +1,12 @@
 import '../characters/models.dart'
-    show CharacterClass, CharacterCondition, PendingRest, SpellPreparationReason, SpellSlot;
+    show
+        CharacterClass,
+        CharacterCondition,
+        PendingRest,
+        SpellPreparationReason,
+        SpellSlot,
+        classesLabel;
+import '../l10n/dnd5e_localizations.dart';
 
 Map<String, dynamic>? _map(Object? value) => value is Map ? Map<String, dynamic>.from(value) : null;
 
@@ -137,3 +144,6 @@ class PartyMember {
 
   bool get isDown => hitPointsCurrent <= 0;
 }
+
+String memberClassesLabel(PartyMember m, Dnd5eLocalizations l) =>
+    m.classes.isEmpty ? l.partyMemberNoClass : classesLabel(m.classes);

@@ -95,7 +95,10 @@ typedef ItemFact = ({String label, String? value, List<String> fields});
 
 typedef ItemModifiersView = ({Widget? view, List<String> fields});
 
-typedef TableCharacter = ({String id, String name});
+typedef TableCharacter = ({String id, String name, String detail});
+
+String characterOptionLabel(String name, String detail) =>
+    detail.isEmpty ? name : '$name · $detail';
 
 @immutable
 class CampaignEventNotice {

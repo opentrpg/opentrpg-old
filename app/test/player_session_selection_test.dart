@@ -26,9 +26,9 @@ void main() {
       expect(find.byKey(const Key('player-character-select')), findsOneWidget);
       await tapAndSettle(tester, find.byKey(const Key('player-character-select')));
       expect(find.text('Elara'), findsNothing);
-      await tapAndSettle(tester, find.text('Brom').last);
-      expect(find.text('Brom'), findsOneWidget);
-      expect(find.text('Thorin'), findsNothing);
+      await tapAndSettle(tester, find.text('Brom · Fighter 3').last);
+      expect(find.text('Brom · Fighter 3'), findsOneWidget);
+      expect(find.text('Thorin · Fighter 3'), findsNothing);
       expect(find.byKey(const Key('player-combat')), findsOneWidget);
     });
 

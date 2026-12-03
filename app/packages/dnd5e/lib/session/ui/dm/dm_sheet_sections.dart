@@ -10,7 +10,6 @@ import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 
 import '../../../characters/domain/character_format.dart' show conditionTitle;
-import '../../../characters/models.dart' show classesLabel;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../party_models.dart';
 
@@ -25,7 +24,7 @@ class DmSheetHeader extends StatelessWidget {
     final m = member;
     final theme = Theme.of(context);
     final l = context.l5e;
-    final classes = m.classes.isEmpty ? l.partyMemberNoClass : classesLabel(m.classes);
+    final classes = memberClassesLabel(m, l);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

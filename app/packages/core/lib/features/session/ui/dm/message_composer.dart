@@ -59,6 +59,7 @@ class _MessageComposerState extends State<_MessageComposer> {
                   dense: true,
                   value: _targets.contains(c.id),
                   title: Text(c.name),
+                  subtitle: c.detail.isEmpty ? null : Text(c.detail),
                   onChanged: (checked) =>
                       setState(() => checked == true ? _targets.add(c.id) : _targets.remove(c.id)),
                 ),

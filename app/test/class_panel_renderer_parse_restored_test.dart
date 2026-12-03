@@ -16,7 +16,7 @@ void main() {
     expect((rage.costUses!.max, rage.costUses!.remaining), (4, 3));
     final modifier = rage.effects.single.modifiers.single;
     expect(modifier.kind, PanelModifierKind.damageBonus);
-    expect((modifier.value, modifier.condition), (3, 'meleeStrength'));
+    expect((modifier.value, modifier.condition), (3, 'in melee and using Strength'));
     expect((parsePanels([fighterJson()]).single.rows.first as ActionRow).costUses, isNull);
   });
 

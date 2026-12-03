@@ -53,6 +53,21 @@ public class PackValidatorMessagesTests(ContentPackApiFactory factory) : IClassF
             errors.Order(StringComparer.Ordinal));
     }
 
+    [Theory]
+    [InlineData("\"spellPreparation\": \"prepared\"", "classes[0].multiclassSpellcasting: Required field.")]
+    [InlineData("\"multiclassSpellcasting\": \"full\"", "classes[0].spellPreparation: Required field.")]
+    public async Task A_caster_class_missing_a_spellcasting_field_gets_only_that_error(string field, string error)
+    {
+        var levels = string.Join(", ", Enumerable.Range(2, 19).Select(l => $$"""{ "level": {{l}} }"""));
+        var errors = await ValidateAsync($$"""
+            { {{Head}} "classes": [ { "index": "sample-lamps-lamplighter", "name": "Lamplighter", "hitDie": 8,
+              "multiclassing": {}, "spellcastingAbility": "wis", {{field}},
+              "levels": [ { "level": 1, "cantripsKnown": 2 }, {{levels}} ] } ] }
+            """);
+
+        Assert.Equal([error], errors);
+    }
+
     private static string BeastsSubclass(string rowId) => $$"""
         { {{Head}} "classes": [ { "extends": "druid", "subclasses": [ {
           "index": "sample-lamps-circle-of-lamps", "name": "Circle of Lamps",

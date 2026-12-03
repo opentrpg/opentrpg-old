@@ -7,7 +7,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed partial class ContentPackValidator
 {
-    private (int[] Slots, int? Cantrips, int? Spells) LevelSpellcasting(string path, PackClassLevelJson level, bool allowed)
+    private (int[] Slots, int? Cantrips, int? Spells) LevelSpellcasting(string path, PackClassLevelJson level, bool? allowed)
     {
         var slots = new int[ClassLevel.SpellSlotLevels];
         if (level.SpellSlots is null && level.CantripsKnown is null && level.SpellsKnown is null)
@@ -15,9 +15,13 @@ internal sealed partial class ContentPackValidator
             return (slots, null, null);
         }
 
-        if (!allowed)
+        if (allowed != true)
         {
-            AddError(path, Strings.PackSpellTablesNeedAbility);
+            if (allowed == false)
+            {
+                AddError(path, Strings.PackSpellTablesNeedAbility);
+            }
+
             return (slots, null, null);
         }
 

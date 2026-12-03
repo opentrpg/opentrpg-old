@@ -107,7 +107,7 @@ internal sealed partial class ContentPackValidator
                 asiSoFar++;
             }
 
-            var (tableSlots, tableCantrips, tableSpells) = LevelSpellcasting(levelPath, level, table is not null);
+            var (tableSlots, tableCantrips, tableSpells) = LevelSpellcasting(levelPath, level, table is not null ? true : definition.SpellcastingAbility is null ? false : null);
             rows.ClassLevels.Add(new ClassLevel
             {
                 Index = $"{index}-{number}",

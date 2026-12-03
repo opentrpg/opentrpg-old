@@ -28,8 +28,8 @@
 ## DM party panel
 - "Party" lists the roster; "Party actions" holds forced rests, level grants, secret messages,
   the fight screen and dice. Rests, levels and messages apply to the characters selected in the
-  roster, or to the whole party when none is selected; the selection clears after a rest or a
-  grant.
+  roster, or to every player character when none is selected (the server skips NPCs then); the
+  selection clears after a rest or a grant.
 - With a `PartyColumnsBuilder` (desktop table) the roster and the actions go to two columns and
   keep sharing the selection.
 - The fight opens on the map table with the last map shown, or on the encounter page when the

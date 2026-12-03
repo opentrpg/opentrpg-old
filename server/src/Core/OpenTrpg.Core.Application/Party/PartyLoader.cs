@@ -20,13 +20,17 @@ public sealed class PartyLoader(ICampaignAccess access, ICharacterRepository cha
     }
 
     public static IReadOnlyList<Character> Select(IReadOnlyList<Character> party, IReadOnlyCollection<Guid>? ids) =>
-        Select(party, ids, c => c.Id);
+        Select(party, ids, c => c.Id, c => c.IsPlayerCharacter);
 
-    public static IReadOnlyList<T> Select<T>(IReadOnlyList<T> party, IReadOnlyCollection<Guid>? ids, Func<T, Guid> idOf)
+    public static IReadOnlyList<T> Select<T>(
+        IReadOnlyList<T> party,
+        IReadOnlyCollection<Guid>? ids,
+        Func<T, Guid> idOf,
+        Func<T, bool> isPlayerCharacter)
     {
         if (ids is null || ids.Count == 0)
         {
-            return party;
+            return party.Where(isPlayerCharacter).ToList();
         }
 
         var byId = party.ToDictionary(idOf);

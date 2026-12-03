@@ -63,7 +63,11 @@ Rules for anyone changing this repository. How a change reaches `master` is in
   creates a `ChangeRequest` that the DM approves or rejects. **The DM or Owner applies directly
   and never goes through approval in their campaign**; they also have party actions
   (`/systems/dnd5e/campaigns/{id}/party/*`) and secret messages to specific characters.
-- A player only sees the sheets of their own characters.
+- A player only sees the sheets of their own characters. Their character list holds their own
+  characters (drafts included) and the active characters of the other players; never NPCs (no
+  owner) or other players' drafts. The server enforces it.
+- Party actions without a selection (rests, levels, a new day, splitting the stash money) apply
+  to the active player characters; an NPC only when the DM selects it.
 - Campaign views: General (everyone), DM table (DM and Owner only) and My session (Player only).
 
 ## UI and design

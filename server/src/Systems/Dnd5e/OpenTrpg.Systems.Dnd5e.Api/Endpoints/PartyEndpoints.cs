@@ -31,7 +31,7 @@ public static class PartyEndpoints
         group.MapPost("/rest", async (Guid campaignId, PartyRestRequest request, ClaimsPrincipal user, PartyRestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("PartyRest")
-            .WithSummary("Forced short or long rest for all active characters or the given ones (a short rest does not spend hit dice). Cancels their pending rest requests. Requires at least DM.")
+            .WithSummary("Forced short or long rest for all active player characters or the given ones (a short rest does not spend hit dice). Cancels their pending rest requests. Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapPost("/adjust", async (Guid campaignId, List<PartyAdjustment> request, ClaimsPrincipal user, PartyAdjustHandler handler, CancellationToken ct) =>
@@ -43,19 +43,19 @@ public static class PartyEndpoints
         group.MapPost("/new-day", async (Guid campaignId, PartyNewDayRequest? request, ClaimsPrincipal user, PartyNewDayHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("PartyNewDay")
-            .WithSummary("A new day starts for all active characters or the given ones ({ characterIds? }): resources that recharge at Dawn or each Day recover. Emits party.newDay. Requires at least DM.")
+            .WithSummary("A new day starts for all active player characters or the given ones ({ characterIds? }): resources that recharge at Dawn or each Day recover. Emits party.newDay. Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapPost("/grant-level", async (Guid campaignId, PartyLevelRequest? request, ClaimsPrincipal user, PartyLevelHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.GrantAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("PartyGrantLevel")
-            .WithSummary("Grants the next level ({ characterIds? }; without a list, to all active ones): pendingLevelUpTo = level + 1. It does not stack and does not go past 20. Requires at least DM.")
+            .WithSummary("Grants the next level ({ characterIds? }; without a list, to all active player characters): pendingLevelUpTo = level + 1. It does not stack and does not go past 20. Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapDelete("/grant-level", async (Guid campaignId, [FromBody] PartyLevelRequest? request, ClaimsPrincipal user, PartyLevelHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.RevokeAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("PartyRevokeLevel")
-            .WithSummary("Withdraws the granted level that is not completed yet ({ characterIds? } optional; without a list, from all). Requires at least DM.")
+            .WithSummary("Withdraws the granted level that is not completed yet ({ characterIds? } optional; without a list, from all active player characters). Requires at least DM.")
             .ProducesValidationProblem();
 
         var rules = app.MapGroup("/campaigns/{campaignId:guid}/rules")

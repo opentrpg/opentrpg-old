@@ -69,7 +69,7 @@ public static class PartyStashEndpoints
         group.MapPost("/money/split", async (Guid campaignId, SplitStashMoneyRequest? request, ClaimsPrincipal user, SplitStashMoneyHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request ?? new SplitStashMoneyRequest(), ct)))
             .WithName("SplitPartyStashMoney")
-            .WithSummary("Splits the shared money equally (in the system's smallest money unit) among the active or given characters; the remainder stays in the stash. Requires at least DM.")
+            .WithSummary("Splits the shared money equally (in the system's smallest money unit) among the active player characters or the given ones; the remainder stays in the stash. Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

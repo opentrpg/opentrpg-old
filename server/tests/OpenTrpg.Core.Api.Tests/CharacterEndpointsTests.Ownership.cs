@@ -105,12 +105,12 @@ public partial class CharacterEndpointsTests
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Bruna" });
         await PatchSheetAsync(s.Player, character.Id, new
         {
-            raceIndex = "dwarf",
-            subraceIndex = "hill-dwarf",
+            raceIndex = "human",
             classes = new[] { new { classIndex = "barbarian", level = 1 } },
             baseAbilities = new { str = 16, dex = 12, con = 14, @int = 8, wis = 10, cha = 10 },
             applyRacialBonuses = false,
         });
+        await ActivateAsync(s.Dm, character.Id);
 
         var asOther = Assert.Single(await ListAsync(other, s.CampaignId));
         var asOwner = Assert.Single(await ListAsync(s.Player, s.CampaignId));
@@ -118,7 +118,7 @@ public partial class CharacterEndpointsTests
 
         Assert.Null(asOther.HitPointsCurrent);
         Assert.Null(asOther.HitPointsMax);
-        Assert.Equal("Dwarf", asOther.RaceName);
+        Assert.Equal("Human", asOther.RaceName);
         var characterClass = Assert.Single(asOther.Classes);
         Assert.Equal("Barbarian", characterClass.ClassName);
         Assert.Equal(1, asOther.Level);

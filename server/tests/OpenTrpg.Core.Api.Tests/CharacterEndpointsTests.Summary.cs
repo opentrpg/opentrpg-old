@@ -17,10 +17,12 @@ public partial class CharacterEndpointsTests
         await PatchSheetAsync(s.Player, own.Id, new { classes = new[] { new { classIndex = "barbarian", level = 1 } } });
         var npc = await CreateAsync(s.Dm, s.CampaignId, new { name = "Posadero", ownerUserId = (Guid?)null });
 
-        foreach (var viewer in new[] { s.Player, other, s.Dm })
+        await ActivateAsync(s.Dm, own.Id);
+
+        foreach (var (viewer, ids) in new[] { (s.Player, new[] { own.Id }), (other, new[] { own.Id }), (s.Dm, new[] { own.Id, npc.Id }) })
         {
             var list = JsonNode.Parse(await viewer.Client.GetStringAsync(CharactersUrl(s.CampaignId)))!.AsArray();
-            foreach (var id in new[] { own.Id, npc.Id })
+            foreach (var id in ids)
             {
                 var entry = JsonNode.Parse(await viewer.Client.GetStringAsync(SummaryUrl(s.CampaignId, id)));
                 var listed = list.Single(c => c!["id"]!.GetValue<Guid>() == id);

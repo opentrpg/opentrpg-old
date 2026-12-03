@@ -130,7 +130,7 @@ public partial class CharacterEndpointsTests(CatalogApiFactory factory)
     }
 
     [Fact]
-    public async Task Explicit_null_owner_creates_an_npc_only_the_dm_sees_in_full()
+    public async Task Explicit_null_owner_creates_an_npc_only_the_dm_sees()
     {
         var s = await factory.CreateCampaignScenarioAsync();
 
@@ -142,9 +142,8 @@ public partial class CharacterEndpointsTests(CatalogApiFactory factory)
         Assert.Equal(HttpStatusCode.OK, (await s.Owner.Client.GetAsync(CharacterUrl(npc.Id))).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.GetAsync(CharacterUrl(npc.Id))).StatusCode);
 
-        var summary = Assert.Single(await ListAsync(s.Player, s.CampaignId), c => c.Id == npc.Id);
-        Assert.Null(summary.HitPointsCurrent);
-        Assert.Null(summary.HitPointsMax);
+        Assert.DoesNotContain(await ListAsync(s.Player, s.CampaignId), c => c.Id == npc.Id);
+        Assert.Contains(await ListAsync(s.Dm, s.CampaignId), c => c.Id == npc.Id);
     }
 
     [Fact]

@@ -23,7 +23,7 @@ public sealed class Dnd5ePartyLoader(PartyLoader party, IDnd5eCharacterRepositor
     }
 
     public static IReadOnlyList<Dnd5eCharacter> Select(IReadOnlyList<Dnd5eCharacter> party, IReadOnlyCollection<Guid>? ids) =>
-        PartyLoader.Select(party, ids, c => c.Id);
+        PartyLoader.Select(party, ids, c => c.Id, c => c.OwnerUserId is not null);
 }
 
 public sealed class GetPartyHandler(Dnd5ePartyLoader loader, ICharacterSheetService sheets)

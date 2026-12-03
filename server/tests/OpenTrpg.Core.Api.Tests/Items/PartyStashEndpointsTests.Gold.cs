@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Items;
 
@@ -51,6 +52,9 @@ public partial class PartyStashEndpointsTests
             await ItemTestHelpers.ActiveFighterAsync(s.Player, s.Dm, s.CampaignId, "C"),
         };
         await s.Player.CreateCharacterAsync(s.CampaignId, "Borrador sin parte");
+        var npc = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/characters", new { name = "Villain", ownerUserId = (Guid?)null });
+        var npcId = (await npc.Content.ReadFromJsonAsync<CharacterDetailDto>())!.Id;
+        Assert.Equal(HttpStatusCode.OK, (await s.Dm.ActivateAsync(npcId)).StatusCode);
         await GoldAsync(s.Dm, s.CampaignId, 1000);
 
         var response = await s.Dm.Client.PostAsJsonAsync($"{StashUrl(s.CampaignId)}/money/split", new { });
@@ -65,6 +69,7 @@ public partial class PartyStashEndpointsTests
         var splits = (await TransactionsAsync(s.Dm, s.CampaignId)).Items.Where(t => t.Type == "StashMoneySplit").ToList();
         Assert.Equal(3, splits.Count);
         Assert.All(splits, t => Assert.Equal(333, t.TotalCp));
+        Assert.Equal(0, (await s.Dm.GetInventoryAsync(npcId)).CopperPieces);
     }
 
     [Fact]

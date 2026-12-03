@@ -5,6 +5,11 @@ namespace OpenTrpg.Core.Domain.Characters;
 
 public sealed partial class Character : EntityBase
 {
+    public bool IsPlayerCharacter => OwnerUserId is not null;
+
+    public bool IsListedFor(Guid viewerUserId, bool viewerIsDm) =>
+        viewerIsDm || IsOwnedBy(viewerUserId) || (IsPlayerCharacter && Status == CharacterStatus.Active);
+
     public SheetEditMode ResolveSheetEdit(Guid actorUserId, bool actorIsDm)
     {
         if (actorIsDm)

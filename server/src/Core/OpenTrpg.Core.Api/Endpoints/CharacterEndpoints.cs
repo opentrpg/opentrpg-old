@@ -20,12 +20,12 @@ public static class CharacterEndpoints
         campaigns.MapGet("", async (Guid campaignId, ClaimsPrincipal user, ListCharactersHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, ct)))
             .WithName("ListCampaignCharacters")
-            .WithSummary("Summary of the campaign's characters. NPCs are only shown to the owner and the DMs.");
+            .WithSummary("Summary of the campaign's characters. The DMs see all; a player sees their own characters (drafts included) and the active characters of the other players, never NPCs or other players' drafts.");
 
         campaigns.MapGet("/{characterId:guid}", async (Guid campaignId, Guid characterId, ClaimsPrincipal user, GetCharacterSummaryHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, characterId, ct)))
             .WithName("GetCampaignCharacterSummary")
-            .WithSummary("One entry of the campaign's character list, exactly as the list shows it to the caller. 404 if the character is not in the campaign.");
+            .WithSummary("One entry of the campaign's character list, exactly as the list shows it to the caller. 404 if the character is not in the campaign or the list does not show it to the caller.");
 
         campaigns.MapPost("", async (Guid campaignId, CreateCharacterRequest request, ClaimsPrincipal user, CreateCharacterHandler handler, CancellationToken ct) =>
             {

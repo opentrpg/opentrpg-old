@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.31",
+  "version": "5.1.32",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -20374,7 +20374,12 @@
       "weightLb": 8,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Suministros de alquimista"
+        }
+      }
     },
     {
       "index": "brewers-supplies",
@@ -20385,7 +20390,12 @@
       "weightLb": 9,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Suministros de cervecero"
+        }
+      }
     },
     {
       "index": "calligraphers-supplies",
@@ -20396,7 +20406,12 @@
       "weightLb": 5,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Suministros de calígrafo"
+        }
+      }
     },
     {
       "index": "carpenters-tools",
@@ -20407,7 +20422,12 @@
       "weightLb": 6,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de carpintero"
+        }
+      }
     },
     {
       "index": "cartographers-tools",
@@ -20418,7 +20438,12 @@
       "weightLb": 6,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de cartógrafo"
+        }
+      }
     },
     {
       "index": "cobblers-tools",
@@ -20429,7 +20454,12 @@
       "weightLb": 5,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de zapatero"
+        }
+      }
     },
     {
       "index": "cooks-utensils",
@@ -20440,7 +20470,12 @@
       "weightLb": 8,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Utensilios de cocinero"
+        }
+      }
     },
     {
       "index": "glassblowers-tools",
@@ -20451,7 +20486,12 @@
       "weightLb": 5,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de soplador de vidrio"
+        }
+      }
     },
     {
       "index": "jewelers-tools",
@@ -20462,7 +20502,12 @@
       "weightLb": 2,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de joyero"
+        }
+      }
     },
     {
       "index": "leatherworkers-tools",
@@ -20473,7 +20518,12 @@
       "weightLb": 5,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de peletero"
+        }
+      }
     },
     {
       "index": "masons-tools",
@@ -20484,7 +20534,12 @@
       "weightLb": 8,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de albañil"
+        }
+      }
     },
     {
       "index": "painters-supplies",
@@ -20495,7 +20550,12 @@
       "weightLb": 5,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Suministros de pintor"
+        }
+      }
     },
     {
       "index": "potters-tools",
@@ -20506,7 +20566,12 @@
       "weightLb": 3,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de alfarero"
+        }
+      }
     },
     {
       "index": "smiths-tools",
@@ -20517,7 +20582,12 @@
       "weightLb": 8,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de herrero"
+        }
+      }
     },
     {
       "index": "tinkers-tools",
@@ -20528,7 +20598,12 @@
       "weightLb": 10,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de hojalatero"
+        }
+      }
     },
     {
       "index": "weavers-tools",
@@ -20539,7 +20614,12 @@
       "weightLb": 5,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de tejedor"
+        }
+      }
     },
     {
       "index": "woodcarvers-tools",
@@ -20550,7 +20630,12 @@
       "weightLb": 5,
       "description": [
         "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de tallista"
+        }
+      }
     },
     {
       "index": "dice-set",
@@ -20561,7 +20646,12 @@
       "weightLb": 0,
       "description": [
         "This item encompasses a wide range of game pieces, including dice and decks of cards (for games such as Three-Dragon Ante). A few common examples appear on the Tools table, but other kinds of gaming sets exist. If you are proficient with a gaming set, you can add your proficiency bonus to ability checks you make to play a game with that set. Each type of gaming set requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Juego de dados"
+        }
+      }
     },
     {
       "index": "playing-card-set",
@@ -20572,7 +20662,12 @@
       "weightLb": 0,
       "description": [
         "This item encompasses a wide range of game pieces, including dice and decks of cards (for games such as Three-Dragon Ante). A few common examples appear on the Tools table, but other kinds of gaming sets exist. If you are proficient with a gaming set, you can add your proficiency bonus to ability checks you make to play a game with that set. Each type of gaming set requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Baraja de cartas"
+        }
+      }
     },
     {
       "index": "bagpipes",
@@ -20583,7 +20678,12 @@
       "weightLb": 6,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Gaita"
+        }
+      }
     },
     {
       "index": "drum",
@@ -20594,7 +20694,12 @@
       "weightLb": 3,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Tambor"
+        }
+      }
     },
     {
       "index": "dulcimer",
@@ -20605,7 +20710,12 @@
       "weightLb": 10,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Dulcémele"
+        }
+      }
     },
     {
       "index": "flute",
@@ -20616,7 +20726,12 @@
       "weightLb": 1,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Flauta"
+        }
+      }
     },
     {
       "index": "lute",
@@ -20627,7 +20742,12 @@
       "weightLb": 2,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Laúd"
+        }
+      }
     },
     {
       "index": "lyre",
@@ -20638,7 +20758,12 @@
       "weightLb": 2,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Lira"
+        }
+      }
     },
     {
       "index": "horn",
@@ -20649,7 +20774,12 @@
       "weightLb": 2,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Cuerno"
+        }
+      }
     },
     {
       "index": "pan-flute",
@@ -20660,7 +20790,12 @@
       "weightLb": 2,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Flauta de pan"
+        }
+      }
     },
     {
       "index": "shawm",
@@ -20671,7 +20806,12 @@
       "weightLb": 1,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Chirimía"
+        }
+      }
     },
     {
       "index": "viol",
@@ -20682,7 +20822,12 @@
       "weightLb": 1,
       "description": [
         "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Viola"
+        }
+      }
     },
     {
       "index": "navigators-tools",
@@ -20693,7 +20838,12 @@
       "weightLb": 2,
       "description": [
         "This set of instruments is used for navigation at sea. Proficiency with navigator's tools lets you chart a ship's course and follow navigation charts. In addition, these tools allow you to add your proficiency bonus to any ability check you make to avoid getting lost at sea."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de navegante"
+        }
+      }
     },
     {
       "index": "thieves-tools",
@@ -20704,7 +20854,12 @@
       "weightLb": 1,
       "description": [
         "This set of tools includes a small file, a set of lock picks, a small mirror mounted on a metal handle, a set of narrow-bladed scissors, and a pair of pliers. Proficiency with these tools lets you add your proficiency bonus to any ability checks you make to disarm traps or open locks."
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Herramientas de ladrón"
+        }
+      }
     },
     {
       "index": "camel",

@@ -50217,7 +50217,7 @@
         {
           "id": "<id82>",
           "index": "alchemists-supplies",
-          "name": "Alchemist's Supplies",
+          "name": "Suministros de alquimista",
           "category": "Tool",
           "subcategory": "Artisan's Tools",
           "cost": 5000,
@@ -50227,8 +50227,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "language": "en",
-          "original": null,
+          "language": "es",
+          "original": {
+            "language": "en",
+            "name": "Alchemist's Supplies",
+            "subcategory": "Artisan's Tools"
+          },
           "provenance": {
             "book": "System Reference Document 5.1",
             "edition": null,
@@ -50868,7 +50872,7 @@
         {
           "id": "<id112>",
           "index": "bagpipes",
-          "name": "Bagpipes",
+          "name": "Gaita",
           "category": "Tool",
           "subcategory": "Musical Instrument",
           "cost": 3000,
@@ -50878,8 +50882,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "language": "en",
-          "original": null,
+          "language": "es",
+          "original": {
+            "language": "en",
+            "name": "Bagpipes",
+            "subcategory": "Musical Instrument"
+          },
           "provenance": {
             "book": "System Reference Document 5.1",
             "edition": null,

@@ -43,6 +43,7 @@ internal sealed partial class PackWriter
             return modifier;
         })));
         Put(json, "contents", Array((SrdDataset.PackContents.GetValueOrDefault(index) ?? []).Select(StartingItem)));
+        Put(json, "localized", data.Category.ToString() == "Tool" ? SrdToolNames.Localized(index) : null);
         return json;
     }
 

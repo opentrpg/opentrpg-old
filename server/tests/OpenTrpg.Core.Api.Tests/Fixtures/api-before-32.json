@@ -1340,7 +1340,18 @@
       "auxiliary": false,
       "prerequisitesText": null,
       "countsAsCasterLevel": false,
-      "multiclassing": null,
+      "multiclassing": {
+        "prerequisites": {
+          "int": 13
+        },
+        "armor": [],
+        "weapons": [],
+        "tools": [],
+        "skills": 0,
+        "anyOf": [],
+        "proficienciesByLevel": {},
+        "prerequisitesText": "Inteligencia 13"
+      },
       "resources": []
     }
   },

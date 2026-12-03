@@ -1506,5 +1506,8 @@
   "alertsOpenAction": "Abrir",
   "alertsChannelAlerts": "Avisos de sesión",
   "alertsChannelStill": "Avisos de sesión sin vibración",
-  "alertsChannelQuiet": "Avisos de sesión silenciosos"
+  "alertsChannelQuiet": "Avisos de sesión silenciosos",
+  "backgroundConnectionChannel": "Conexión de sesión",
+  "backgroundConnectionText": "Conectado a {campaign}",
+  "backgroundConnectionDisconnect": "Desconectar"
 }

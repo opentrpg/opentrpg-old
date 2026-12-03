@@ -3558,5 +3558,15 @@
   "alertsOpenAction": "Open",
   "alertsChannelAlerts": "Session alerts",
   "alertsChannelStill": "Session alerts without vibration",
-  "alertsChannelQuiet": "Quiet session alerts"
+  "alertsChannelQuiet": "Quiet session alerts",
+  "backgroundConnectionChannel": "Session connection",
+  "backgroundConnectionText": "Connected to {campaign}",
+  "@backgroundConnectionText": {
+    "placeholders": {
+      "campaign": {
+        "type": "String"
+      }
+    }
+  },
+  "backgroundConnectionDisconnect": "Disconnect"
 }

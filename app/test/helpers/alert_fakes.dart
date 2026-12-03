@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:opentrpg_core/core/alerts/session_alerts.dart';
+import 'package:opentrpg_core/core/realtime/background_connection.dart';
 
 typedef ShownNotification = ({
   int id,
@@ -67,4 +70,27 @@ class AlertProbe {
     appInForegroundProvider.overrideWithValue(() => foreground),
     alertClockProvider.overrideWithValue(() => now),
   ];
+}
+
+class RecordingBackgroundConnection implements BackgroundConnection {
+  final List<String> started = [];
+  final _requests = StreamController<void>.broadcast();
+  bool _running = false;
+
+  @override
+  Future<void> start(String campaignName) async {
+    started.add(campaignName);
+    _running = true;
+  }
+
+  @override
+  Future<void> stop() async => _running = false;
+
+  @override
+  bool get isRunning => _running;
+
+  @override
+  Stream<void> get disconnectRequests => _requests.stream;
+
+  void pressDisconnect() => _requests.add(null);
 }

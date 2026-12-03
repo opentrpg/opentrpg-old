@@ -9134,6 +9134,24 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Quiet session alerts'**
   String get alertsChannelQuiet;
+
+  /// No description provided for @backgroundConnectionChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Session connection'**
+  String get backgroundConnectionChannel;
+
+  /// No description provided for @backgroundConnectionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {campaign}'**
+  String backgroundConnectionText(String campaign);
+
+  /// No description provided for @backgroundConnectionDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get backgroundConnectionDisconnect;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

@@ -1,16 +1,20 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../alerts/session_alerts.dart';
 import '../auth/auth_controller.dart';
 import '../auth/auth_state.dart';
 import '../network/connectivity.dart';
+import 'background_connection.dart';
 import 'campaign_refresher.dart';
 import 'realtime_events.dart';
 import 'realtime_hub.dart';
 import 'realtime_hub_provider.dart';
 import 'realtime_state.dart';
 
+export 'background_connection.dart';
 export 'realtime_hub_provider.dart';
 export 'realtime_state.dart';
 
@@ -30,6 +34,8 @@ class CampaignRealtime extends Notifier<RealtimeState> {
   final String campaignId;
 
   _Connection? _link;
+  bool _refreshOnConnect = false;
+  bool _mapsStale = false;
 
   CampaignRefresher get _refresher => CampaignRefresher(ref, campaignId);
 
@@ -45,14 +51,20 @@ class CampaignRealtime extends Notifier<RealtimeState> {
   RealtimeState build() {
     final hasNetwork = ref.watch(connectivityProvider.select((s) => s.hasNetwork));
     final signedIn = ref.watch(authControllerProvider.select((s) => s is AuthSignedIn));
+    final suspended = ref.watch(realtimeSuspendedProvider);
     _link = null;
-    if (!hasNetwork || !signedIn) return const RealtimeState(status: RealtimeStatus.offline);
+    if (suspended) _refreshOnConnect = true;
+    if (!hasNetwork || !signedIn || suspended) {
+      return const RealtimeState(status: RealtimeStatus.offline);
+    }
 
     final link = _Connection(ref.watch(realtimeHubProvider));
     _link = link;
     final events = link.hub.events.listen((event) => _onEvent(link, event));
     final statuses = link.hub.statusChanges.listen((status) => _onStatus(link, status));
+    final lifecycle = AppLifecycleListener(onResume: _refreshStaleMaps);
     ref.onDispose(() {
+      lifecycle.dispose();
       link.alive = false;
       link.retry?.cancel();
       unawaited(events.cancel());
@@ -124,8 +136,9 @@ class CampaignRealtime extends Notifier<RealtimeState> {
         link.retry = null;
         link.attempt = 0;
         next = next.copyWith(nextRetryAt: () => null, lastConnectedAt: DateTime.now());
-        if (link.wasConnected) _refresher.refreshAll();
+        if (link.wasConnected || _refreshOnConnect) _refresher.refreshAll();
         link.wasConnected = true;
+        _refreshOnConnect = false;
       case RealtimeStatus.disconnected:
         state = next;
         _scheduleRetry(link);
@@ -138,7 +151,17 @@ class CampaignRealtime extends Notifier<RealtimeState> {
 
   void _onEvent(_Connection link, CampaignEvent event) {
     if (!link.alive || !event.isFor(campaignId)) return;
+    if ((event is MapUpdated || event is MapFogUpdated) && !ref.read(appInForegroundProvider)()) {
+      _mapsStale = true;
+      return;
+    }
     _refresher.handle(event);
+  }
+
+  void _refreshStaleMaps() {
+    if (!_mapsStale) return;
+    _mapsStale = false;
+    _refresher.refreshMaps();
   }
 }
 

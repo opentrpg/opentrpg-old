@@ -1,5 +1,3 @@
-import '../../../core/systems/system_terms_ref.dart';
-
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +12,7 @@ import '../../../core/realtime/realtime_events.dart';
 import '../../../core/realtime/realtime_provider.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/tokens.dart';
@@ -21,25 +20,30 @@ import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../characters/data/characters_controller.dart';
 import '../../characters/data/characters_repository.dart';
+import '../data/campaign_background.dart';
 import '../data/campaigns_controller.dart';
 import 'campaign_alert.dart';
 import 'campaign_shell.dart';
 
 mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
-  ProviderSubscription<Object?>? _realtime;
+  final List<ProviderSubscription<Object?>> _listened = [];
   StreamSubscription<CampaignEvent>? _notices;
 
   String get campaignId => widget.campaignId;
   StatefulNavigationShell get navigationShell => widget.navigationShell;
 
   void listenRealtime() {
-    _realtime = ref.listenManual(campaignRealtimeProvider(campaignId), (_, _) {});
+    _listened
+      ..add(ref.listenManual(campaignRealtimeProvider(campaignId), (_, _) {}))
+      ..add(ref.listenManual(campaignBackgroundProvider(campaignId), (_, _) {}));
     _notices = ref.read(realtimeHubProvider).events.listen(_onRealtimeEvent);
   }
 
   void stopRealtime() {
-    _realtime?.close();
-    _realtime = null;
+    for (final subscription in _listened) {
+      subscription.close();
+    }
+    _listened.clear();
     unawaited(_notices?.cancel());
     _notices = null;
   }

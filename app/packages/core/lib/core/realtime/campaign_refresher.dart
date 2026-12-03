@@ -57,7 +57,7 @@ class CampaignRefresher {
       case CampaignUpdated():
         _refreshContentPacks();
       case MapUpdated():
-        _refreshMaps();
+        refreshMaps();
       case MapFogUpdated(:final entityId):
         ref.invalidate(mapsControllerProvider(campaignId));
         entityId == null
@@ -78,7 +78,7 @@ class CampaignRefresher {
     _refreshCharacters(null);
   }
 
-  void _refreshMaps() {
+  void refreshMaps() {
     ref.invalidate(mapsControllerProvider(campaignId));
     ref.invalidate(mapDetailControllerProvider);
   }
@@ -105,7 +105,7 @@ class CampaignRefresher {
     ref.invalidate(messagesControllerProvider(campaignId));
     ref.invalidate(unreadMessagesCountProvider(campaignId));
     _refreshSessions(null);
-    _refreshMaps();
+    refreshMaps();
     ref.invalidate(campaignContentPacksControllerProvider(campaignId));
     ref.read(campaignCatalogRevisionProvider(campaignId).notifier).bump();
   }

@@ -5237,4 +5237,15 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get alertsChannelQuiet => 'Quiet session alerts';
+
+  @override
+  String get backgroundConnectionChannel => 'Session connection';
+
+  @override
+  String backgroundConnectionText(String campaign) {
+    return 'Connected to $campaign';
+  }
+
+  @override
+  String get backgroundConnectionDisconnect => 'Disconnect';
 }

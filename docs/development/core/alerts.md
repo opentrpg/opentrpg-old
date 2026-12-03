@@ -47,7 +47,42 @@ wording and any settings screen belong to block 5.
   (`desugar_jdk_libs` 2.1.4). `minSdk` stays Flutter's default (24); the plugins need 24
   (notifications) and 19 (audio). The plugin merges `POST_NOTIFICATIONS` and `VIBRATE`.
 
+## Background connection (Android)
+Keeps the campaign hub open while the Android app is in the background, so the alerts above
+still fire. Technical only: no screen, setting or permission prompt of its own.
+- `BackgroundConnection` (`core/realtime/background_connection.dart`): `start(campaignName)`,
+  `stop()`, `isRunning`, `disconnectRequests`. Default `NoopBackgroundConnection` (desktop,
+  tests); `app/lib/main.dart` injects `ForegroundServiceConnection.create()`, which is the no-op
+  outside Android or if the plugin cannot start.
+- `ForegroundServiceConnection` uses `flutter_foreground_task` 11.0.3: service type `specialUse`,
+  channel `session_connection` (low importance, no sound or vibration, private on the lock
+  screen), title = campaign name, text `backgroundConnectionText`, one `Disconnect` button. Its
+  task handler only forwards the button to the main isolate and stops the service; the hub keeps
+  running in the main isolate. No auto-restart, no start on boot (the plugin's boot receiver and
+  `RECEIVE_BOOT_COMPLETED` are removed in the manifest), stops when the task is removed.
+- `campaignBackgroundProvider(campaignId)` is listened by the campaign shell next to
+  `campaignRealtimeProvider`. It starts the service while signed in, with alerts enabled and the
+  campaign name loaded; leaving the campaign, signing out, turning alerts off or Disconnect stop it.
+- Disconnect sets `realtimeSuspendedProvider`: `CampaignRealtime` reports offline and drops the hub
+  (no retries). The next resume clears it; the shell reconnects and runs `refreshAll` once.
+- Nothing stops the hub on pause. The resume after more than 30 s hidden still restarts it
+  (`AppResumeWatcher` -> `networkGeneration`).
+- While not in the foreground, `map.updated` and `map.fog.updated` only mark the maps stale; they
+  are refetched on resume. Every other event refreshes as before.
+- The service cannot be started from the background (Android 12+); it is started on entering the
+  campaign, while the app is visible. Android 13+ without `POST_NOTIFICATIONS`: the service still
+  runs, but its notification only appears in the Task Manager, not in the drawer.
+- Manifest: `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, the plugin's
+  `ForegroundService` with `foregroundServiceType="specialUse"` and the
+  `PROPERTY_SPECIAL_USE_FGS_SUBTYPE` justification. The plugin also merges `WAKE_LOCK` (partial
+  wake lock while running) and `POST_NOTIFICATIONS`. `minSdk` unchanged (plugin: 21).
+
 ## Manual checks (CI cannot)
 - Real D-Bus delivery on a Linux desktop and inside the Flatpak; real Opus playback once the
   files exist; the Android 13+ permission dialog; lock-screen rendering of a secret message;
   that a notification appears only when the window loses focus or the app is in the background.
+- Background connection, on a real phone: the service survives screen off and Doze for a long
+  session; the ongoing notification shows the campaign name and Disconnect; Disconnect drops the
+  hub and the app reconnects on resume; alerts arrive with the app in the background; Android 14
+  and 15 (`specialUse`, Task Manager stop), Android 10 to 13 start with the manifest type;
+  battery use during a long session; behaviour with notifications denied.

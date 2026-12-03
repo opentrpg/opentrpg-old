@@ -68,7 +68,7 @@ changing anything; decisions are in [docs/ADR](docs/ADR).
 
 ## Licenses and attribution
 
-The code is published under the license in `LICENSE`. Rules content comes from the **System
+The code is published under the MIT license ([LICENSE](LICENSE)). Rules content comes from the **System
 Reference Document 5.1** by Wizards of the Coast, licensed under
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). This
 project is not affiliated with Wizards of the Coast and includes no copyrighted material outside

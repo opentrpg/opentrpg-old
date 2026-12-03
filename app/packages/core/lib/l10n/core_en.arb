@@ -141,6 +141,11 @@
       }
     }
   },
+  "connectionBannerReadOnly": "Offline · read only",
+  "sessionEndedTitle": "Your session ended",
+  "sessionEndedBody": "Sign in again to keep playing. What you see is not lost.",
+  "sessionEndedSignIn": "Sign in again",
+  "sessionEndedViewOffline": "View offline",
   "diagnosticStepHealth": "API reachable",
   "diagnosticStepSession": "Session",
   "diagnosticStepNegotiate": "Hub negotiation",

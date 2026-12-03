@@ -6,6 +6,7 @@ import '../motion/motion_settings.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
 import '../update/update_gate.dart';
+import '../../features/auth/ui/session_ended_gate.dart';
 import '../../features/desktop/data/desktop_workspace.dart';
 import '../../features/desktop/ui/desktop_shell.dart';
 import '../../features/dice/three_d/dice_throw.dart';
@@ -36,10 +37,7 @@ class OpenTrpgApp extends ConsumerWidget {
       ),
       themeMode: appearance.themeMode,
       supportedLocales: CoreLocalizations.supportedLocales,
-      localizationsDelegates: [
-        ...coreLocalizationsDelegates,
-        ...localizationsDelegates,
-      ],
+      localizationsDelegates: [...coreLocalizationsDelegates, ...localizationsDelegates],
       routerConfig: router,
       builder: (context, child) {
         final media = MediaQuery.of(context);
@@ -54,7 +52,12 @@ class OpenTrpgApp extends ConsumerWidget {
               child: UpdateGate(
                 navigatorKey: router.routerDelegate.navigatorKey,
                 frontNavigator: () => ref.read(desktopNavigatorSlotProvider).key,
-                child: DesktopGate(child: child ?? const SizedBox.shrink()),
+                child: SessionEndedGate(
+                  navigatorKey: router.routerDelegate.navigatorKey,
+                  frontNavigator: () => ref.read(desktopNavigatorSlotProvider).key,
+                  location: () => router.routerDelegate.currentConfiguration.uri.toString(),
+                  child: DesktopGate(child: child ?? const SizedBox.shrink()),
+                ),
               ),
             ),
           ),

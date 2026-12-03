@@ -55,6 +55,8 @@ class TokenStorage {
 
   bool _accessLoaded = false;
   String? _accessCache;
+  bool _expiryLoaded = false;
+  DateTime? _expiryCache;
 
   Future<String?> readAccessToken() async {
     if (!_accessLoaded) {
@@ -67,13 +69,19 @@ class TokenStorage {
   Future<String?> readRefreshToken() => _storage.read(key: _refreshKey);
 
   Future<DateTime?> readAccessTokenExpiry() async {
-    final raw = await _storage.read(key: _expiryKey);
-    return raw == null ? null : DateTime.tryParse(raw);
+    if (!_expiryLoaded) {
+      final raw = await _storage.read(key: _expiryKey);
+      _expiryCache = raw == null ? null : DateTime.tryParse(raw);
+      _expiryLoaded = true;
+    }
+    return _expiryCache;
   }
 
   Future<void> save(AuthResponse response) async {
     _accessCache = response.accessToken;
     _accessLoaded = true;
+    _expiryCache = response.accessTokenExpiresAt;
+    _expiryLoaded = true;
     await _storage.write(key: _accessKey, value: response.accessToken);
     await _storage.write(key: _refreshKey, value: response.refreshToken);
     await _storage.write(key: _expiryKey, value: response.accessTokenExpiresAt.toIso8601String());
@@ -82,6 +90,8 @@ class TokenStorage {
   Future<void> clear() async {
     _accessCache = null;
     _accessLoaded = true;
+    _expiryCache = null;
+    _expiryLoaded = true;
     await _storage.delete(key: _accessKey);
     await _storage.delete(key: _refreshKey);
     await _storage.delete(key: _expiryKey);

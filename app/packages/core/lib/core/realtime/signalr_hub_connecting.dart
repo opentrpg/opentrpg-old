@@ -32,6 +32,7 @@ extension _HubConnecting on SignalRRealtimeHub {
           debugPrint('Realtime: could not connect: $error');
           _detach();
           _setStatus(RealtimeStatus.disconnected);
+          if (SignalRRealtimeHub.isUnauthorized(error)) await onUnauthorized?.call();
           rethrow;
         }
       case HubConnectionState.Reconnecting:

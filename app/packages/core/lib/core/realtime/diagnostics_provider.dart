@@ -69,7 +69,6 @@ final diagnosticsProvider = Provider<ConnectionDiagnostics>((ref) {
       return l10n.diagnosticsSessionValid(user.displayName);
     },
     negotiate: (l10n) async {
-      await freshAccessToken(ref);
       final response = await dio.post<Object?>(
         '/hubs/campaign/negotiate',
         queryParameters: const {'negotiateVersion': 1},

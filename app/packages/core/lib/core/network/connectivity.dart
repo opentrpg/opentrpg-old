@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../auth/session_end.dart';
 import 'app_resume_watcher.dart';
 import 'connectivity_source.dart';
 import 'network_interfaces.dart';
@@ -108,4 +109,6 @@ final connectivityProvider = NotifierProvider<ConnectivityController, Connectivi
   ConnectivityController.new,
 );
 
-final canWriteProvider = Provider<bool>((ref) => !ref.watch(connectivityProvider).isOffline);
+final canWriteProvider = Provider<bool>(
+  (ref) => !ref.watch(connectivityProvider).isOffline && !ref.watch(sessionEndedProvider),
+);

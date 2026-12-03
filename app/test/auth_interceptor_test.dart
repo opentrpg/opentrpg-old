@@ -5,7 +5,9 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/auth/auth_interceptor.dart';
+import 'package:opentrpg_core/core/auth/auth_repository.dart';
 import 'package:opentrpg_core/core/auth/auth_response.dart';
+import 'package:opentrpg_core/core/auth/session_renewal.dart';
 
 import 'helpers/fakes.dart';
 
@@ -60,9 +62,12 @@ void main() {
     dio.interceptors.add(
       AuthInterceptor(
         dio: dio,
-        storage: storage,
-        refresh: () => refreshImpl(),
-        onSessionExpired: () => expiredCalls++,
+        renewal: SessionRenewal(
+          storage: storage,
+          refresh: () => refreshImpl(),
+          onRenewed: (_) {},
+          onEnded: () => expiredCalls++,
+        ),
       ),
     );
   });
@@ -87,7 +92,7 @@ void main() {
     expect(adapter.requests, hasLength(6));
   });
 
-  test('if the refresh is rejected it clears the session and propagates the 401', () async {
+  test('if the refresh is rejected it clears the session and reports it ended', () async {
     refreshImpl = () async {
       refreshCalls++;
       throw dioError(401);
@@ -95,7 +100,7 @@ void main() {
 
     await expectLater(
       dio.get<dynamic>('/api/v1/auth/me'),
-      throwsA(isA<DioException>().having((e) => e.response?.statusCode, 'status', 401)),
+      throwsA(isA<DioException>().having((e) => e.error, 'error', isA<SessionExpiredException>())),
     );
     expect(refreshCalls, 1);
     expect(expiredCalls, 1);

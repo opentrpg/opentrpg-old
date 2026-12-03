@@ -90,7 +90,7 @@ class ApiClient {
     try {
       response = await dio.get<Object?>(path, queryParameters: params.isEmpty ? null : params);
     } on DioException catch (error, stack) {
-      if (!isNetworkFailure(error)) rethrow;
+      if (!isNetworkFailure(error) && !isSessionEnded(error)) rethrow;
       final stale = await _readStale(key, parse);
       if (stale == null) Error.throwWithStackTrace(error, stack);
       onFreshness?.call(key, stale.fetchedAt);

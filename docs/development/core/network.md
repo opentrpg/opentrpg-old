@@ -4,8 +4,10 @@
 - One shared `ApiClient` per server URL and pinned certificate; `apiClientProvider` rebuilds it
   (and every repository watching it) only when one of those changes.
 - Interceptors, in order: require a configured server (fails before sending, with
-  `ServerNotConfiguredException`), `Accept-Language`, authentication (bearer plus refresh; its
-  callbacks read other providers at request time to avoid a build-time cycle) and connectivity.
+  `ServerNotConfiguredException`), `Accept-Language`, authentication (bearer plus renewal, see
+  [auth-and-cache.md](auth-and-cache.md); the renewal calls the refresh endpoint through this same
+  client and only reads the auth controller, which does not depend on the client) and
+  connectivity.
 - `Accept-Language` carries every device language in order (`PlatformDispatcher.instance.locales`)
   with q-values, each region followed by its base language: `es-AR, es;q=0.9, en;q=0.8`
   (`acceptLanguageHeader`). The server picks its UI texts among the languages it supports and

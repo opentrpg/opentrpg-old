@@ -4,10 +4,10 @@
 - `RealtimeHub` is the connection to `/hubs/campaign`, one per app, following one campaign at a
   time. `SignalRRealtimeHub` implements it; tests use a fake. `campaignId` is set synchronously by
   `connect`, before the connection completes.
-- The JWT goes in the `access_token` query parameter; `freshAccessToken` first makes an
-  authenticated request when the stored token is about to expire, so the HTTP client's
-  `AuthInterceptor` refreshes it with its shared lock (refreshing here could race with it and reuse
-  a rotated refresh token).
+- The JWT goes in the `access_token` query parameter. Negotiate and every reconnection take it from
+  `SessionRenewal.validToken`, the same renewal the HTTP client uses, so a token about to expire is
+  renewed first. A `401` from the hub (`HttpError` 401) calls `onUnauthorized`, which renews the
+  session before the next attempt; the retry then connects by itself.
 - Nothing can leave the hub stuck: `start` and the join give up after `startTimeout`, a
   reconnection longer than `reconnectingTimeout` is abandoned (the package's attempts have no
   timeout and may hang on a dead route) and `restart` (network change) throws the connection away
@@ -44,8 +44,8 @@
 - Replayed events reach the same stream as live ones, so notices fire for them too.
 
 ## Campaign link (`realtime_provider.dart`)
-- `CampaignRealtime` lives while the campaign shell is mounted. Without network or session it does
-  not try and reports `offline`; everything else comes from the hub, never from the outcome of HTTP
+- `CampaignRealtime` lives while the campaign shell is mounted. Without network or session, or
+  once the session ended, it does not try and reports `offline`; everything else comes from the hub, never from the outcome of HTTP
   requests. A failed connection is retried with `retryDelays` (the last repeats) or at once with
   `retryNow`.
 - A change of `networkGeneration` restarts the connection at once.
@@ -85,9 +85,12 @@
 ## UI
 - `RealtimeStatusIcon`: rune seal in the app bar (pulsing green when connected, still grey
   otherwise); the banner explains why.
-- `ConnectionBanner`: arcane blue strip with a countdown while connecting or a retry is scheduled,
-  red strip with the age of the data otherwise, invisible when connected. The age comes from the
-  oldest stale scope of the campaign (and of its game system) or the last connection.
+- `ConnectionBanner`: a thin `stoneRaised` band with `boneMuted` text, never an accent colour.
+  "Offline · read only" when writes are disabled (no network, or the session ended, then with a
+  "Sign in again" action that reopens the session ended sheet); otherwise a countdown while
+  connecting or a retry is scheduled, or the age of the data; invisible when connected. The age
+  comes from the oldest stale scope of the campaign (and of its game system) or the last
+  connection.
 
 ## Connection diagnostics
 - Four steps: `/health`, session (`/auth/me`), hub negotiate, a real hub connection and its

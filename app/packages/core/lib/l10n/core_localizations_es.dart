@@ -321,6 +321,21 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
+  String get connectionBannerReadOnly => 'Sin conexión · solo lectura';
+
+  @override
+  String get sessionEndedTitle => 'Tu sesión terminó';
+
+  @override
+  String get sessionEndedBody => 'Entra de nuevo para seguir jugando. Lo que ves no se pierde.';
+
+  @override
+  String get sessionEndedSignIn => 'Entrar de nuevo';
+
+  @override
+  String get sessionEndedViewOffline => 'Ver sin conexión';
+
+  @override
   String get diagnosticStepHealth => 'API alcanzable';
 
   @override

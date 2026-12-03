@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:signalr_netcore/errors.dart';
 import 'package:signalr_netcore/signalr_client.dart';
 
 import 'event_sequence.dart';
@@ -18,6 +19,7 @@ class SignalRRealtimeHub implements RealtimeHub {
   SignalRRealtimeHub({
     required this.endpoint,
     required this.accessToken,
+    this.onUnauthorized,
     HubLinkFactory? linkFactory,
     this.startTimeout = const Duration(seconds: 15),
     this.reconnectingTimeout = const Duration(seconds: 45),
@@ -27,6 +29,8 @@ class SignalRRealtimeHub implements RealtimeHub {
   final RealtimeEndpoint Function() endpoint;
 
   final Future<String?> Function() accessToken;
+
+  final Future<void> Function()? onUnauthorized;
 
   final Duration startTimeout;
 
@@ -106,6 +110,8 @@ class SignalRRealtimeHub implements RealtimeHub {
     _setStatus(RealtimeStatus.connecting);
     return _serial(() => _connect(campaignId));
   }
+
+  static bool isUnauthorized(Object error) => error is HttpError && error.statusCode == 401;
 
   static HubLink _signalRLink(String url, Future<String> Function() accessToken) {
     final connection = HubConnectionBuilder()

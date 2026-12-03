@@ -1,22 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../auth/auth_repository.dart';
-import '../auth/token_storage.dart';
+import '../network/api_client.dart';
 import '../server/server_config_controller.dart';
 import '../server/server_url.dart';
 import 'realtime_hub.dart';
 import 'signalr_realtime_hub.dart';
-
-Future<String?> freshAccessToken(Ref ref) async {
-  final storage = ref.read(tokenStorageProvider);
-  try {
-    final expiry = await storage.readAccessTokenExpiry();
-    if (expiry != null && expiry.isBefore(DateTime.now().add(const Duration(seconds: 30)))) {
-      await ref.read(authRepositoryProvider).me();
-    }
-  } catch (_) {}
-  return storage.readAccessToken();
-}
 
 final realtimeHubProvider = Provider<RealtimeHub>((ref) {
   final hub = SignalRRealtimeHub(
@@ -28,7 +16,13 @@ final realtimeHubProvider = Provider<RealtimeHub>((ref) {
         pinnedFingerprint: host == null ? null : config.trustedFingerprints[host],
       );
     },
-    accessToken: () => freshAccessToken(ref),
+    accessToken: () => ref.read(sessionRenewalProvider).validToken(),
+    onUnauthorized: () async {
+      final renewal = ref.read(sessionRenewalProvider);
+      try {
+        await renewal.renew(await renewal.storage.readAccessToken());
+      } catch (_) {}
+    },
   );
   ref.onDispose(hub.dispose);
   return hub;

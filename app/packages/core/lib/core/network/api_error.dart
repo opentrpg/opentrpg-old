@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 
 import '../../l10n/core_localizations.dart';
 import '../../l10n/device_locale.dart';
+import '../auth/auth_repository.dart' show SessionExpiredException;
 import 'problem_details.dart';
 import 'require_server_interceptor.dart';
 
@@ -24,10 +25,14 @@ const _networkTypes = {
 bool isNetworkFailure(Object error) =>
     error is DioException && (_networkTypes.contains(error.type) || error.error is SocketException);
 
+bool isSessionEnded(Object error) =>
+    error is DioException && error.error is SessionExpiredException;
+
 String describeApiError(Object error, {Map<int, String> byStatus = const {}}) {
   final strings = _strings();
   if (error is! DioException) return strings.apiErrorUnexpected;
   if (error.error is ServerNotConfiguredException) return strings.apiErrorServerNotConfigured;
+  if (isSessionEnded(error)) return strings.apiErrorSessionExpired;
 
   final status = error.response?.statusCode;
   if (status != null && byStatus.containsKey(status)) {

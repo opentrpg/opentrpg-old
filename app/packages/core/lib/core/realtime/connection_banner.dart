@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../auth/session_end.dart';
 import '../cache/stale_data.dart';
 import '../../features/campaigns/data/campaigns_repository.dart';
 import '../systems/system_registry.dart';
 import '../theme/stripe.dart';
 import '../theme/tokens.dart';
 import '../../l10n/core_l10n.dart';
+import '../network/connectivity.dart';
 import '../ui/offline_widgets.dart';
 import 'realtime_hub.dart';
 import 'realtime_provider.dart';
@@ -24,14 +26,39 @@ class ConnectionBanner extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final state = ref.watch(campaignRealtimeProvider(campaignId));
-    if (state.status == RealtimeStatus.connected) return const SizedBox.shrink();
+    final ended = ref.watch(sessionEndedProvider);
+    if (state.status == RealtimeStatus.connected && !ended) return const SizedBox.shrink();
 
-    Widget retryButton(Color color) => TextButton(
-      key: const Key('realtime-retry'),
-      style: TextButton.styleFrom(foregroundColor: color),
-      onPressed: () => ref.read(campaignRealtimeProvider(campaignId).notifier).retryNow(),
-      child: Text(l10n.connectionBannerRetry),
+    Widget action(String label, VoidCallback onPressed, Key key) => TextButton(
+      key: key,
+      style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+      onPressed: onPressed,
+      child: Text(label),
     );
+    Widget retryButton() => action(
+      l10n.connectionBannerRetry,
+      () => ref.read(campaignRealtimeProvider(campaignId).notifier).retryNow(),
+      const Key('realtime-retry'),
+    );
+
+    if (ended || !ref.watch(canWriteProvider)) {
+      return _Strip(
+        key: const Key('connection-banner-offline'),
+        retrying: false,
+        ticking: false,
+        builder: (context) => [
+          Expanded(child: Text(l10n.connectionBannerReadOnly)),
+          if (ended)
+            action(
+              l10n.sessionEndedSignIn,
+              ref.read(sessionEndProvider.notifier).remind,
+              const Key('connection-banner-sign-in'),
+            )
+          else
+            retryButton(),
+        ],
+      );
+    }
 
     final retrying =
         state.status == RealtimeStatus.connecting ||
@@ -41,7 +68,7 @@ class ConnectionBanner extends ConsumerWidget {
       return _Strip(
         key: const Key('connection-banner-reconnecting'),
         retrying: true,
-        builder: (context, foreground) {
+        builder: (context) {
           final next = state.nextRetryAt;
           final seconds = next == null
               ? null
@@ -49,7 +76,7 @@ class ConnectionBanner extends ConsumerWidget {
           final text = seconds == null
               ? l10n.connectionBannerReconnecting
               : l10n.connectionBannerReconnectingIn(seconds < 0 ? 0 : seconds);
-          return [Expanded(child: Text(text)), if (next != null) retryButton(foreground)];
+          return [Expanded(child: Text(text)), if (next != null) retryButton()];
         },
         ticking: state.nextRetryAt != null,
       );
@@ -71,7 +98,7 @@ class ConnectionBanner extends ConsumerWidget {
       key: const Key('connection-banner-offline'),
       retrying: false,
       ticking: false,
-      builder: (context, foreground) => [Expanded(child: Text(text)), retryButton(foreground)],
+      builder: (context) => [Expanded(child: Text(text)), retryButton()],
     );
   }
 }
@@ -82,7 +109,7 @@ class _Strip extends StatefulWidget {
   final bool retrying;
   final bool ticking;
 
-  final List<Widget> Function(BuildContext context, Color foreground) builder;
+  final List<Widget> Function(BuildContext context) builder;
 
   @override
   State<_Strip> createState() => _StripState();
@@ -128,12 +155,12 @@ class _StripState extends State<_Strip> {
     return StripeBand(
       stripe: stripe,
       child: DefaultTextStyle.merge(
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: tokens.bone),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
         child: Row(
           children: [
-            Icon(widget.retrying ? Icons.sync : Icons.cloud_off_outlined, size: 18, color: icon),
+            Icon(widget.retrying ? Icons.sync : Icons.cloud_off_outlined, size: 16, color: icon),
             const SizedBox(width: 8),
-            ...widget.builder(context, tokens.emberText),
+            ...widget.builder(context),
           ],
         ),
       ),

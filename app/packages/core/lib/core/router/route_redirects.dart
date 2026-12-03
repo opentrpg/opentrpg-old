@@ -1,8 +1,14 @@
 import '../../features/campaigns/domain/campaign_models.dart';
 import '../auth/auth_state.dart';
+import '../auth/session_end.dart';
 import 'app_routes.dart';
 
-String? authRedirect(AuthState auth, String location, {bool hasServer = true}) {
+String? authRedirect(
+  AuthState auth,
+  String location, {
+  bool hasServer = true,
+  SignInReturn? returnTo,
+}) {
   if (!hasServer) return location == AppRoutes.server ? null : AppRoutes.server;
   if (location == AppRoutes.server) return null;
   switch (auth) {
@@ -13,7 +19,10 @@ String? authRedirect(AuthState auth, String location, {bool hasServer = true}) {
       return open.contains(location) ? null : AppRoutes.login;
     case AuthSignedIn(:final user):
       const guestOnly = {AppRoutes.splash, AppRoutes.login, AppRoutes.forgotPassword};
-      if (guestOnly.contains(location)) return AppRoutes.home;
+      if (guestOnly.contains(location)) {
+        final back = returnTo?.userId == user.id ? returnTo?.location : null;
+        return back ?? AppRoutes.home;
+      }
       if (location.startsWith('/admin') && !user.isAdmin) return AppRoutes.home;
       return null;
   }

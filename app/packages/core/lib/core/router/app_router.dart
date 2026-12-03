@@ -7,6 +7,7 @@ import '../../features/campaigns/data/campaigns_controller.dart';
 import '../../features/campaigns/domain/campaign_models.dart';
 import '../auth/auth_controller.dart';
 import '../auth/auth_state.dart';
+import '../auth/session_end.dart';
 import '../server/server_config_controller.dart';
 import '../systems/game_system_ui.dart';
 import '../systems/system_registry.dart';
@@ -63,7 +64,12 @@ GoRouter createAppRouter({
     refreshListenable: refresh,
     redirect: (context, state) {
       final location = state.uri.path;
-      final auth = authRedirect(read(authControllerProvider), location, hasServer: hasServer());
+      final auth = authRedirect(
+        read(authControllerProvider),
+        location,
+        hasServer: hasServer(),
+        returnTo: read(signInReturnProvider),
+      );
       if (auth != null) return auth;
       final campaignId = campaignIdOf(location);
       if (campaignId == null) return null;

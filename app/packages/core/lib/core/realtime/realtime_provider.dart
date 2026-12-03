@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../alerts/session_alerts.dart';
 import '../auth/auth_controller.dart';
 import '../auth/auth_state.dart';
+import '../auth/session_end.dart';
 import '../network/connectivity.dart';
 import 'background_connection.dart';
 import 'campaign_refresher.dart';
@@ -50,8 +51,9 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     final hasNetwork = ref.watch(connectivityProvider.select((s) => s.hasNetwork));
     final signedIn = ref.watch(authControllerProvider.select((s) => s is AuthSignedIn));
     final suspended = ref.watch(realtimeSuspendedProvider);
+    final ended = ref.watch(sessionEndedProvider);
     _link = null;
-    if (!hasNetwork || !signedIn || suspended) {
+    if (!hasNetwork || !signedIn || suspended || ended) {
       return const RealtimeState(status: RealtimeStatus.offline);
     }
 

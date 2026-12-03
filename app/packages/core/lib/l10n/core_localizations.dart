@@ -669,6 +669,36 @@ abstract class CoreLocalizations {
   /// **'No live connection · data from {age}'**
   String connectionBannerOfflineAge(String age);
 
+  /// No description provided for @connectionBannerReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · read only'**
+  String get connectionBannerReadOnly;
+
+  /// No description provided for @sessionEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended'**
+  String get sessionEndedTitle;
+
+  /// No description provided for @sessionEndedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to keep playing. What you see is not lost.'**
+  String get sessionEndedBody;
+
+  /// No description provided for @sessionEndedSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get sessionEndedSignIn;
+
+  /// No description provided for @sessionEndedViewOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'View offline'**
+  String get sessionEndedViewOffline;
+
   /// No description provided for @diagnosticStepHealth.
   ///
   /// In en, this message translates to:

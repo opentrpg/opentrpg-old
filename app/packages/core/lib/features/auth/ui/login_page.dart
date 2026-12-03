@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/auth/session_end.dart';
 import '../../../core/theme/brand.dart';
 import '../../../core/server/server_config_controller.dart';
 import '../../../core/network/api_error.dart';
@@ -26,6 +27,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   String? _error;
 
   @override
+  void initState() {
+    super.initState();
+    _emailController.text = ref.read(signInReturnProvider)?.email ?? '';
+  }
+
+  @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
@@ -46,10 +53,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       if (!mounted) return;
       setState(() {
         _submitting = false;
-        _error = describeApiError(
-          error,
-          byStatus: {401: context.l10n.loginWrongCredentials},
-        );
+        _error = describeApiError(error, byStatus: {401: context.l10n.loginWrongCredentials});
       });
     }
   }

@@ -9,6 +9,7 @@ import 'auth_repository.dart';
 import 'auth_state.dart';
 import 'cached_user_store.dart';
 import 'device_language.dart';
+import 'session_end.dart';
 import 'token_storage.dart';
 import 'user_dto.dart';
 
@@ -62,6 +63,7 @@ class AuthController extends Notifier<AuthState> {
   Future<void> login(String email, String password) async {
     final auth = await _repository.login(email, password);
     await _cachedUser.save(auth.user);
+    ref.read(sessionEndProvider.notifier).clear();
     state = AuthSignedIn(auth.user);
     unawaited(_syncLanguage(auth.user));
   }
@@ -76,6 +78,7 @@ class AuthController extends Notifier<AuthState> {
 
   Future<void> logout() async {
     await _repository.logout();
+    ref.read(signInReturnProvider.notifier).clear();
     await _forgetSessionData();
     if (ref.mounted) state = const AuthSignedOut();
   }
@@ -87,8 +90,24 @@ class AuthController extends Notifier<AuthState> {
   }
 
   void onSessionExpired() {
+    if (!ref.mounted) return;
+    final current = state;
+    if (current is AuthSignedIn) return ref.read(sessionEndProvider.notifier).end(current.user);
     unawaited(_forgetSessionData());
-    if (ref.mounted) state = const AuthSignedOut();
+    state = const AuthSignedOut();
+  }
+
+  Future<void> signInAgain({String? location}) async {
+    final ended = ref.read(sessionEndProvider);
+    if (ended != null) {
+      ref.read(signInReturnProvider.notifier).remember((
+        userId: ended.userId,
+        email: ended.email,
+        location: location,
+      ));
+    }
+    ref.read(sessionEndProvider.notifier).clear();
+    await signOutLocally();
   }
 
   Future<void> _forgetSessionData() async {

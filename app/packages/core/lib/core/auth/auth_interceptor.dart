@@ -1,23 +1,15 @@
 import 'package:dio/dio.dart';
 
+import '../network/api_error.dart';
 import 'auth_repository.dart';
-import 'auth_response.dart';
-import 'token_storage.dart';
+import 'session_renewal.dart';
 
 class AuthInterceptor extends Interceptor {
-  AuthInterceptor({
-    required this.dio,
-    required this.storage,
-    required this.refresh,
-    required this.onSessionExpired,
-  });
+  AuthInterceptor({required this.dio, required this.renewal});
 
   final Dio dio;
-  final TokenStorage storage;
 
-  final Future<AuthResponse> Function() refresh;
-
-  final void Function() onSessionExpired;
+  final SessionRenewal renewal;
 
   static const _retriedKey = 'auth_retried';
   static const _publicPaths = {
@@ -27,16 +19,20 @@ class AuthInterceptor extends Interceptor {
     '/api/v1/auth/password/set',
   };
 
-  Future<String?>? _refreshInFlight;
-
   bool _isPublic(RequestOptions options) => _publicPaths.contains(options.path);
+
+  static DioException sessionEnded(RequestOptions options) =>
+      DioException(requestOptions: options, error: const SessionExpiredException());
 
   @override
   Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
-    if (!_isPublic(options)) {
-      final token = await storage.readAccessToken();
-      if (token != null) options.headers['Authorization'] = 'Bearer $token';
+    if (_isPublic(options)) return handler.next(options);
+    final token = await renewal.validToken();
+    if (token == null && renewal.ended) {
+      if (options.method.toUpperCase() != 'GET') renewal.onEnded();
+      return handler.reject(sessionEnded(options));
     }
+    if (token != null) options.headers['Authorization'] = 'Bearer $token';
     handler.next(options);
   }
 
@@ -49,17 +45,18 @@ class AuthInterceptor extends Interceptor {
       return handler.next(err);
     }
 
-    final String? newToken;
+    final sent = request.headers['Authorization'];
+    final String? token;
     try {
-      newToken = await _refreshedToken(request.headers['Authorization']);
-    } on DioException {
-      return handler.next(err);
+      token = await renewal.renew(sent is String ? sent.replaceFirst('Bearer ', '') : null);
+    } on DioException catch (error) {
+      return handler.next(_unreachable(request, error));
     }
-    if (newToken == null) return handler.next(err);
+    if (token == null) return handler.next(sessionEnded(request));
 
     try {
       final retry = request.copyWith(
-        headers: {...request.headers, 'Authorization': 'Bearer $newToken'},
+        headers: {...request.headers, 'Authorization': 'Bearer $token'},
         extra: {...request.extra, _retriedKey: true},
       );
       handler.resolve(await dio.fetch<dynamic>(retry));
@@ -68,32 +65,9 @@ class AuthInterceptor extends Interceptor {
     }
   }
 
-  Future<String?> _refreshedToken(Object? sentAuthorization) async {
-    final current = await storage.readAccessToken();
-    if (current != null && 'Bearer $current' != sentAuthorization) {
-      return current;
-    }
-    return _refreshInFlight ??= _doRefresh().whenComplete(() => _refreshInFlight = null);
-  }
-
-  Future<String?> _doRefresh() async {
-    try {
-      return (await refresh()).accessToken;
-    } on SessionExpiredException {
-      await _expire();
-    } on DioException catch (e) {
-      final status = e.response?.statusCode;
-      if (status != null && status >= 400 && status < 500) {
-        await _expire();
-      } else {
-        rethrow;
-      }
-    }
-    return null;
-  }
-
-  Future<void> _expire() async {
-    await storage.clear();
-    onSessionExpired();
-  }
+  DioException _unreachable(RequestOptions request, DioException cause) => DioException(
+    requestOptions: request,
+    type: isNetworkFailure(cause) ? cause.type : DioExceptionType.connectionError,
+    error: cause.error ?? cause,
+  );
 }

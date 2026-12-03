@@ -6,6 +6,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
+import '../../../core/theme/row_icon.dart';
 
 class ShopItemTile extends StatelessWidget {
   const ShopItemTile({
@@ -71,6 +72,11 @@ class ShopItemTile extends StatelessWidget {
     return ListTile(
       key: Key('shop-item-${item.id}'),
       onTap: () => onOpenDetail(item),
+      leading: faded(
+        RowIcon(
+          system.itemCategoryIcon(item.effective.category, subcategory: item.effective.subcategory),
+        ),
+      ),
       title: faded(
         Text(
           system.itemDisplayName(

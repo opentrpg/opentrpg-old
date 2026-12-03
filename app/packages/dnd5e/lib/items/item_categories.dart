@@ -1,3 +1,4 @@
+import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
 
 import '../l10n/dnd5e_l10n.dart';
@@ -38,4 +39,21 @@ String itemCategoryLabel(String? category, [Dnd5eLocalizations? l]) {
     'other': t.itemCategoryOther,
   };
   return names[_normalizeCategory(category)] ?? category;
+}
+
+const _categoryIcons = {
+  'weapon': AppIcons.itemWeapon,
+  'armor': AppIcons.itemArmor,
+  'shield': AppIcons.itemShield,
+  'adventuringgear': AppIcons.itemGear,
+  'tool': AppIcons.itemTool,
+  'mount': AppIcons.itemMount,
+  'consumable': AppIcons.itemConsumable,
+  'magicitem': AppIcons.itemMagic,
+};
+
+AppIcons itemCategoryIcon(String? category, {String? subcategory}) {
+  final ammunition = _normalizeCategory(subcategory ?? '').startsWith('ammunition');
+  if (ammunition) return AppIcons.itemAmmunition;
+  return _categoryIcons[_normalizeCategory(category ?? '')] ?? AppIcons.itemOther;
 }

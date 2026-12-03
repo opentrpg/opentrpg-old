@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:opentrpg_core/core/characters/models.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 
@@ -81,6 +82,9 @@ mixin StressRules on GameSystemUi {
   @override
   String itemCategoryLabel(String category, {bool plural = false}) =>
       category == 'gear' ? 'Gear' : category;
+
+  @override
+  AppIcons itemCategoryIcon(String? category, {String? subcategory}) => AppIcons.itemOther;
 
   @override
   List<ShopPreset> get shopPresets => const [];

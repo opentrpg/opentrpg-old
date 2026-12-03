@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import '../../features/dice/domain/dice_expression.dart';
 import '../../features/items/data/models.dart' show CharacterItem;
 import '../characters/rest_models.dart';
+import '../theme/icons.dart';
 import '../../l10n/core_l10n.dart';
 import 'game_system_ui.dart';
 
@@ -52,6 +53,9 @@ mixin UnsupportedSystemCapabilities on GameSystemUi {
 
   @override
   String itemCategoryLabel(String category, {bool plural = false}) => category;
+
+  @override
+  AppIcons itemCategoryIcon(String? category, {String? subcategory}) => AppIcons.itemOther;
 
   @override
   List<ShopPreset> get shopPresets => const [];

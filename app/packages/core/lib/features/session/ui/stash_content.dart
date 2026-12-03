@@ -10,6 +10,7 @@ import '../../../core/ui/money_tap.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
 import 'stash_items_list.dart';
+import '../../../core/theme/row_icon.dart';
 
 enum _StashAction { edit, giveTo, remove }
 
@@ -130,6 +131,9 @@ class StashContent extends StatelessWidget {
     return ListTile(
       key: Key('stash-item-${item.id}'),
       contentPadding: EdgeInsets.zero,
+      leading: RowIcon(
+        system.itemCategoryIcon(item.item.category, subcategory: item.item.subcategory),
+      ),
       title: Text(item.item.name),
       subtitle: Text(details),
       trailing: Row(

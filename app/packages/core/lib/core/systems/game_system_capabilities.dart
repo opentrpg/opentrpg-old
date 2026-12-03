@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import '../../features/dice/domain/dice_expression.dart';
 import '../../features/items/data/models.dart' show CharacterItem;
 import '../characters/rest_models.dart';
+import '../theme/icons.dart';
 import 'binding_text.dart';
 import 'party_meter.dart';
 import 'rest_option.dart';
@@ -50,6 +51,8 @@ mixin GameSystemCapabilities {
   String? itemLock(CharacterItem item);
 
   String itemCategoryLabel(String category, {bool plural = false});
+
+  AppIcons itemCategoryIcon(String? category, {String? subcategory});
 
   List<ShopPreset> get shopPresets;
 

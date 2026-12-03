@@ -1,7 +1,7 @@
-import '../../../core/systems/game_system_ui.dart';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/systems/game_system_ui.dart';
 
 import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/systems/system_registry.dart';
@@ -13,6 +13,7 @@ import '../data/models.dart';
 import '../domain/items_format.dart';
 import 'effective_item_page.dart';
 import 'inventory_item_actions.dart';
+import '../../../core/theme/row_icon.dart';
 
 class InventoryItemTile extends ConsumerWidget {
   const InventoryItemTile({super.key, required this.character, required this.item});
@@ -52,6 +53,7 @@ class InventoryItemTile extends ConsumerWidget {
       key: Key('inv-item-${item.id}'),
       contentPadding: EdgeInsets.zero,
       onTap: () => _act(context, ref, InventoryItemAction.detail),
+      leading: RowIcon(system.itemCategoryIcon(e.category, subcategory: e.subcategory)),
       title: Row(
         children: [
           Flexible(child: Text(system.itemDisplayName(e.name), overflow: TextOverflow.ellipsis)),

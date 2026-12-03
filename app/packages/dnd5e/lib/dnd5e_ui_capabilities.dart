@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:opentrpg_core/core/characters/rest_models.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
 
 import 'catalog/domain/content_types.dart';
@@ -63,6 +64,10 @@ mixin Dnd5eCapabilitiesUi on GameSystemUi {
   String itemCategoryLabel(String category, {bool plural = false}) => plural
       ? categories.itemCategoryPlurals(_l)[category] ?? category
       : categories.itemCategoryLabel(category, _l);
+
+  @override
+  AppIcons itemCategoryIcon(String? category, {String? subcategory}) =>
+      categories.itemCategoryIcon(category, subcategory: subcategory);
 
   @override
   List<ShopPreset> get shopPresets => dnd5eShopPresets(_l);

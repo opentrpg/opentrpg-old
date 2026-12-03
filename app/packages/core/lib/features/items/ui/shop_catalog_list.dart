@@ -7,6 +7,7 @@ import '../../../core/ui/source_chip.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
 import 'item_feedback.dart';
+import '../../../core/theme/row_icon.dart';
 
 class CatalogSelection {
   CatalogSelection(this.item, this.price);
@@ -65,6 +66,9 @@ class ShopCatalogList extends StatelessWidget {
                 key: Key('shop-catalog-item-${item.id}'),
                 value: selection != null,
                 onChanged: (_) => onToggle(item),
+                secondary: RowIcon(
+                  system.itemCategoryIcon(item.category, subcategory: item.subcategory),
+                ),
                 title: NameWithSource(
                   system.itemDisplayName(item.name, index: item.index, raw: item.raw),
                   item.source,

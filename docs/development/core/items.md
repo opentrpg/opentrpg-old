@@ -29,6 +29,9 @@
   their enums to catalog keys (`item_labels.dart`, `item_category_labels.dart`,
   `shop_catalog_labels.dart`). `itemCategoryLabel` without a catalog uses the device locale, for
   code without context.
+- Every item row (inventory, search results, shop, shop catalog, stash, compendium, combat items)
+  starts with `RowIcon(system.itemCategoryIcon(category, subcategory: ...))`; D&D 5e maps the nine
+  categories and ammunition (by subcategory), anything else is `itemOther`.
 - Item search filters come from the server (`GET /systems`, `items` block, read through
   `campaignSystemItemsProvider`): category chips in the server order (plural label from
   `itemCategoryLabel`, as the server only gives the singular); a filter with one value is a toggle

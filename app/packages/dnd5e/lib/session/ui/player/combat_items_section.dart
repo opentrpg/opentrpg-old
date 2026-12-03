@@ -1,14 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
-import 'package:opentrpg_core/core/theme/icons.dart';
-import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/features/items/data/items_controllers.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
 import 'package:opentrpg_core/features/items/domain/items_format.dart';
+import 'package:opentrpg_core/core/theme/row_icon.dart';
 
 import '../../../characters/models.dart' show CharacterDetail;
 import '../../../characters/ui/combat/combat_support.dart';
@@ -59,9 +57,11 @@ class CombatItemsSection extends ConsumerWidget {
                 ListTile(
                   key: Key('combat-item-${item.id}'),
                   contentPadding: EdgeInsets.zero,
-                  leading: AppIcon(
-                    item.charges != null ? AppIcons.staff : AppIcons.potion,
-                    color: context.tokens.boneMuted,
+                  leading: RowIcon(
+                    itemCategoryIcon(
+                      item.effective.category,
+                      subcategory: item.effective.subcategory,
+                    ),
                   ),
                   title: Text(item.effective.name),
                   subtitle: Text(

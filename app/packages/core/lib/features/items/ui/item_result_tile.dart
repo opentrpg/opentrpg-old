@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/ui/source_chip.dart';
 import '../data/models.dart' show ItemSummary;
+import '../../../core/theme/row_icon.dart';
 
 class ItemResultTile extends StatelessWidget {
   const ItemResultTile({
@@ -27,6 +28,7 @@ class ItemResultTile extends StatelessWidget {
     return ListTile(
       key: Key('item-${item.id}'),
       selected: selected,
+      leading: RowIcon(system.itemCategoryIcon(item.category, subcategory: item.subcategory)),
       title: NameWithSource(
         system.itemDisplayName(item.name, index: item.index, raw: item.raw),
         item.source,

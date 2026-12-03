@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 import 'package:opentrpg_core/core/ui/source_chip.dart' show NameWithSource;
+import 'package:opentrpg_core/core/theme/row_icon.dart';
 
 import '../../dnd5e_routes.dart';
+import '../../items/item_categories.dart' show itemCategoryIcon;
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/catalog_controllers.dart';
 import '../data/models.dart';
@@ -75,6 +77,7 @@ class CompendiumItemsTab extends ConsumerWidget {
             emptyText: l.catalogCompendiumNoItems,
             itemBuilder: (context, item) => ListTile(
               key: Key('item-${item.id}'),
+              leading: RowIcon(itemCategoryIcon(item.category, subcategory: item.subcategory)),
               title: NameWithSource(item.displayName, item.source),
               subtitle: compendiumSubtitle(
                 shown: item.displayName,

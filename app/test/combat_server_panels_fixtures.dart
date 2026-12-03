@@ -92,6 +92,7 @@ RunPanelsRepository panelsRepo(
   List<Object?> panels, {
   List<Map<String, dynamic>>? spellSlots,
   List<Map<String, dynamic>> spellcasting = const [],
+  List<Map<String, dynamic>> spells = const [],
   bool ally = false,
   String ownerUserId = 'u1',
 }) => RunPanelsRepository(
@@ -101,6 +102,7 @@ RunPanelsRepository panelsRepo(
       ownerUserId: ownerUserId,
       classes: classes,
       spellcasting: spellcasting,
+      spells: spells,
       combat: {
         ...makeCombatJson(spellSlots: spellSlots),
         'panels': panels,

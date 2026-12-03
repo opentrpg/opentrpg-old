@@ -20,6 +20,12 @@ bool isCastable(CharacterDetail character, CharacterSpell spell, int level) {
   return casting == null || casting.preparedMax == null;
 }
 
+int countedPreparedSpells(CharacterDetail character, String classIndex) => {
+  for (final s in character.spells)
+    if (s.classIndex == classIndex && s.isPrepared && !s.alwaysPrepared && (s.level ?? 0) > 0)
+      s.spellIndex,
+}.length;
+
 Spellcasting? spellcastingFor(CharacterDetail character, CharacterSpell spell) {
   final all = character.sheet.spellcasting;
   return all.where((s) => s.classIndex == spell.classIndex).firstOrNull ?? all.firstOrNull;

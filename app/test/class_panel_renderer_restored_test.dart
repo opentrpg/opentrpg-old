@@ -45,7 +45,7 @@ void main() {
     testWidgets('the spellbook marks the prepared spells and counts them against the maximum', (
       tester,
     ) async {
-      await pumpPanel(tester, wizardJson(), FakeRunner(), preparedMax: 6);
+      await pumpPanel(tester, wizardJson(), FakeRunner(), preparedMax: 6, preparedCount: 1);
       expect(_text(tester, 'spellbook-prepared-count'), '1 of 6 prepared');
       expect(
         tester.widget<Icon>(find.byKey(const Key('spellbook-prepared-light'))).icon,

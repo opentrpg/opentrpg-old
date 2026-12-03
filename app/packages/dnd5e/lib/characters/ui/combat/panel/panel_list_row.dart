@@ -82,6 +82,7 @@ class ListRowView extends StatelessWidget {
       return row.items.isEmpty ? const SizedBox.shrink() : _rollTables(context);
     }
     final max = panel.preparedMax;
+    final count = panel.preparedCount;
     return PanelFrame(
       row: row,
       panel: panel,
@@ -91,11 +92,8 @@ class ListRowView extends StatelessWidget {
             '${row.valueLabels?[entry.key] ?? entry.key}: ${entry.value}',
             key: Key('${row.id}-value-${entry.key}'),
           ),
-        if (row.source == PanelListSource.spellbook && max != null)
-          Text(
-            context.l5e.panelPreparedCount(row.preparedCount, max),
-            key: Key('${row.id}-prepared-count'),
-          ),
+        if (row.source == PanelListSource.spellbook && max != null && count != null)
+          Text(context.l5e.panelPreparedCount(count, max), key: Key('${row.id}-prepared-count')),
         for (final item in row.items) _tile(context, item),
       ],
     );

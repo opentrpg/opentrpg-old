@@ -103,7 +103,8 @@ reads no providers. `PanelView(rows:, panel:)` draws one widget per kind with ke
   attack rows draw nothing about them: the server applies them to `combat.attacks` (bonus, damage
   and a breakdown line labelled with the row), so the client has no rage rule.
 - A `spellbook` list marks each item `prepared` and, when `preparedMax` is known, shows "x of max
-  prepared". A `classFeatures` item with a `description` is an expandable tile.
+  prepared". The host counts x as the prepare screen does: the class's prepared spells of level 1 or
+  more, without cantrips or always-prepared (granted) spells. A `classFeatures` item with a `description` is an expandable tile.
 - A `rollTables` list draws one button per item; the host opens the existing roll table sheet with
   the table's entries from the catalog (by the item id, the table key), or an entry-less table
   with the item's dice when the catalog has none.

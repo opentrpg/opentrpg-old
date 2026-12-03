@@ -162,8 +162,6 @@ class ListRow extends PanelRow {
   final Map<String, String>? values;
   final Map<String, String>? valueLabels;
   final List<PanelItem> items;
-
-  int get preparedCount => items.where((i) => i.prepared).length;
 }
 
 class PanelData {

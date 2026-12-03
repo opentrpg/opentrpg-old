@@ -13,6 +13,7 @@ class PanelContext {
     this.featureInfo,
     this.spellInfo,
     this.preparedMax,
+    this.preparedCount,
     this.slots = const [],
     this.openItem,
     this.uses = const {},
@@ -31,6 +32,7 @@ class PanelContext {
   final Widget? Function(String feature)? featureInfo;
   final Widget? Function(String spell)? spellInfo;
   final int? preparedMax;
+  final int? preparedCount;
   final List<SpellSlot> slots;
   final void Function(BuildContext context, ListRow row, PanelItem item)? openItem;
   final Map<String, PanelUses> uses;

@@ -9,6 +9,7 @@ import '../../../../dnd5e_routes.dart';
 import '../../../../i18n/glossary.dart';
 import '../../../../l10n/dnd5e_l10n.dart';
 import '../../../domain/class_theme.dart';
+import '../../../domain/spell_combat.dart' show countedPreparedSpells;
 import '../../../models.dart';
 import '../../../../catalog/data/catalog_providers.dart' show rollTablesProvider;
 import '../../../../catalog/data/models.dart' show RollTable;
@@ -86,6 +87,7 @@ class ServerPanelGroup extends ConsumerWidget {
         .where((s) => s.classIndex == classIndex)
         .firstOrNull
         ?.preparedMax,
+    preparedCount: countedPreparedSpells(character, classIndex),
     slots: regularSlots(character),
     openItem: (context, row, item) => switch (row.source) {
       PanelListSource.beasts => context.push(Dnd5eRoutes.beast(item.id)),

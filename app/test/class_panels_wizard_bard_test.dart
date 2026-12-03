@@ -42,12 +42,33 @@ void main() {
       });
     });
 
-    testWidgets('the spellbook counts the prepared spells against the sheet maximum', (
+    testWidgets('the spellbook counts the prepared spells as the prepare screen does', (
       tester,
     ) async {
+      Map<String, dynamic> spell(
+        String index,
+        int level, {
+        bool prepared = true,
+        bool always = false,
+      }) => {
+        'spellIndex': index,
+        'classIndex': 'wizard',
+        'spellName': index,
+        'spellLevel': level,
+        'isPrepared': prepared,
+        'alwaysPrepared': always,
+      };
       final repo = panelsRepo(
         wizardClasses,
         [wizardJson()],
+        spells: [
+          spell('light', 0),
+          spell('fire-bolt', 0),
+          spell('magic-missile', 1),
+          spell('shield', 1),
+          spell('detect-magic', 1, prepared: false),
+          spell('bless', 1, always: true),
+        ],
         spellcasting: const [
           {
             'classIndex': 'wizard',
@@ -59,7 +80,7 @@ void main() {
         ],
       );
       await pumpClassPanels(tester, characters: repo);
-      expect(textClassPanels(tester, 'spellbook-prepared-count'), '1 of 6 prepared');
+      expect(textClassPanels(tester, 'spellbook-prepared-count'), '2 of 6 prepared');
       expect(find.byKey(const Key('spellbook-prepared-magic-missile')), findsOneWidget);
     });
 

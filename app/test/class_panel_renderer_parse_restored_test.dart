@@ -58,7 +58,6 @@ void main() {
   test('list items parse prepared and the description paragraphs', () {
     final book = parsePanels([wizardJson()]).single.rows[1] as ListRow;
     expect(book.items.map((i) => i.prepared), [true, false]);
-    expect(book.preparedCount, 1);
     final json = warlockJson();
     (_rows(json).first['items']! as List).cast<Map<String, Object?>>().first['description'] = [
       'First.',

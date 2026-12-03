@@ -53,6 +53,7 @@ PanelContext makeContext(
   Map<String, PanelUses> uses = const {},
   Future<bool> Function(BuildContext, String)? confirmConcentration,
   int? preparedMax,
+  int? preparedCount,
   void Function(BuildContext, ListRow, PanelItem)? openItem,
 }) => PanelContext(
   classIndex: classIndex,
@@ -63,6 +64,7 @@ PanelContext makeContext(
   confirmConcentration: confirmConcentration,
   featureTitle: (feature) => 'Feature $feature',
   preparedMax: preparedMax,
+  preparedCount: preparedCount,
   openItem: openItem,
   spellInfo: (spell) => Text('info $spell', key: Key('spell-info-$spell')),
 );
@@ -75,6 +77,7 @@ Future<void> pumpPanel(
   List<SpellSlot> slots = slotsFixture,
   Future<bool> Function(BuildContext, String)? confirmConcentration,
   int? preparedMax,
+  int? preparedCount,
   void Function(BuildContext, ListRow, PanelItem)? openItem,
 }) async {
   final data = parsePanels([json]).single;
@@ -94,6 +97,7 @@ Future<void> pumpPanel(
                 uses: panelUsesByResource(data.rows),
                 confirmConcentration: confirmConcentration,
                 preparedMax: preparedMax,
+                preparedCount: preparedCount,
                 openItem: openItem,
               ),
             ),

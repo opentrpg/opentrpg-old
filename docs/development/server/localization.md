@@ -134,3 +134,5 @@
   resource name.
 - Sheet skills (`sheet.skills[].name`) come in the request language: `SheetCatalog.InputFor` renames the
   `SkillInfo` it hands the calculator with the skill's `localized` name.
+- The origin choices of the catalog race, subrace and background details name their skill, tool and
+  cantrip options in the request language (`OriginOptionNames`).

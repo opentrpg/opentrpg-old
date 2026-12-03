@@ -30,7 +30,7 @@ public sealed record BackgroundDto(
 
     public IReadOnlyDictionary<string, object?>? Original { get; init; }
 
-    public static BackgroundDto From(BackgroundDefinition b, StartingEquipmentDto? startingEquipment, ContentTexts texts)
+    public static BackgroundDto From(BackgroundDefinition b, StartingEquipmentDto? startingEquipment, ContentTexts texts, Func<string, OriginOption, string>? names = null)
     {
         var t = texts.For(b.Source, b.LocalizedJson);
         IReadOnlyList<BackgroundTableEntryDto> Entries(IReadOnlyList<BackgroundTableEntry> entries) => BackgroundTableEntryDto.From(entries, texts, b.Source);
@@ -38,7 +38,7 @@ public sealed record BackgroundDto(
             b.Index, t.Text("name", b.Name), t.Text("featureName", b.FeatureName), t.Paragraphs("featureDescription", b.FeatureDescription),
             t.Text("startingEquipmentText", b.StartingEquipmentText), startingEquipment, b.Source)
         {
-            Choices = RaceChoicesDto.From(b.Choices, texts, b.Source),
+            Choices = RaceChoicesDto.From(b.Choices, texts, b.Source, names),
             Personality = b.Personality is { } p
                 ? new BackgroundPersonalityDto(Entries(p.Traits), Entries(p.Ideals), Entries(p.Bonds), Entries(p.Flaws))
                 : null,

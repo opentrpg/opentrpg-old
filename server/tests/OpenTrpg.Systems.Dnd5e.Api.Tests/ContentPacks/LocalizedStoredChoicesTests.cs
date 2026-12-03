@@ -50,6 +50,8 @@ public class LocalizedStoredChoicesTests(CatalogApiFactory factory) : IClassFixt
         Assert.Equal("Athletics", en.GetProperty("selected")[0].GetProperty("name").GetString());
         var spanish = Choice(await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(folk.Id), "es"), "race.skills.keen");
         Assert.Equal("Atletismo", spanish.GetProperty("selected")[0].GetProperty("name").GetString());
+        var race = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, "/api/v1/systems/dnd5e/catalog/races/example-stored-folk", "es");
+        Assert.Equal("Atletismo", race.GetProperty("choices").GetProperty("skills")[0].GetProperty("from")[0].GetProperty("name").GetString());
         var originPlan = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, $"{ItemTestHelpers.Dnd5eCharacterUrl(folk.Id)}/origin-choices", "es");
         Assert.Equal("Atletismo", Choice(originPlan, "race.skills.keen").GetProperty("selected")[0].GetProperty("name").GetString());
     }

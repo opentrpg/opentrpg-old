@@ -22,6 +22,7 @@ public sealed class GetRaceHandler(ICatalogRepository catalog, IContentTextSourc
         var traits = (await catalog.ListTraitsAsync(traitIndexes, cancellationToken)).ToDictionary(t => t.Index);
         var resolved = await texts.GetAsync(cancellationToken);
         var t = resolved.For(race.Source, race.LocalizedJson);
+        var names = await OriginOptionNames.LoadAsync(catalog, subraces.Select(s => s.Choices).Append(race.Choices), resolved, cancellationToken);
 
         return new RaceDetailDto(
             race.Index,
@@ -34,10 +35,10 @@ public sealed class GetRaceHandler(ICatalogRepository catalog, IContentTextSourc
             t.Text("age", race.Age),
             t.Text("alignment", race.Alignment),
             Traits(raceTraits, traits, resolved),
-            subraces.Select(s => Subrace(s, traits, resolved)).ToList(),
+            subraces.Select(s => Subrace(s, traits, resolved, names)).ToList(),
             race.Source)
         {
-            Choices = RaceChoicesDto.From(race.Choices, resolved, race.Source),
+            Choices = RaceChoicesDto.From(race.Choices, resolved, race.Source, names),
             Resistances = race.Resistances,
             Grants = OriginGrantsDto.From(grants, resolved, race.Source),
             HeightWeight = HeightWeightDto.From(heightWeight),
@@ -47,13 +48,13 @@ public sealed class GetRaceHandler(ICatalogRepository catalog, IContentTextSourc
         };
     }
 
-    private static SubraceDto Subrace(SubraceDefinition s, IReadOnlyDictionary<string, TraitDefinition> traits, ContentTexts resolved)
+    private static SubraceDto Subrace(SubraceDefinition s, IReadOnlyDictionary<string, TraitDefinition> traits, ContentTexts resolved, Func<string, OriginOption, string> names)
     {
         var t = resolved.For(s.Source, s.LocalizedJson);
         return new SubraceDto(
             s.Index, t.Text("name", s.Name), t.Text("description", s.Description), CatalogJson.AbilityBonuses(s.AbilityBonusesJson), Traits(s.TraitIndexes, traits, resolved))
         {
-            Choices = RaceChoicesDto.From(s.Choices, resolved, s.Source),
+            Choices = RaceChoicesDto.From(s.Choices, resolved, s.Source, names),
             Resistances = s.Resistances,
             Speed = s.Speed,
             Grants = OriginGrantsDto.From(s.Grants, resolved, s.Source),

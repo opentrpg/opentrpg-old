@@ -45,7 +45,7 @@ public sealed record RaceChoicesDto(
     FeatChoiceDto? Feats,
     IReadOnlyList<TraitOptionChoiceDto> TraitOptions)
 {
-    public static RaceChoicesDto? From(RaceChoices choices, ContentTexts texts, string? source)
+    public static RaceChoicesDto? From(RaceChoices choices, ContentTexts texts, string? source, Func<string, OriginOption, string>? names = null)
     {
         ArgumentNullException.ThrowIfNull(choices);
         ArgumentNullException.ThrowIfNull(texts);
@@ -54,23 +54,24 @@ public sealed record RaceChoicesDto(
             return null;
         }
 
-        static IReadOnlyList<OriginOptionDto> Options(IReadOnlyList<OriginOption> options) => options.Select(o => new OriginOptionDto(o.Index, o.Name)).ToList();
-        IReadOnlyList<GrantGroupDto> Groups(IReadOnlyList<GrantGroup> groups) =>
+        IReadOnlyList<OriginOptionDto> Options(IReadOnlyList<OriginOption> options, string? kind = null) =>
+            options.Select(o => new OriginOptionDto(o.Index, kind is null || names is null ? o.Name : names(kind, o))).ToList();
+        IReadOnlyList<GrantGroupDto> Groups(IReadOnlyList<GrantGroup> groups, string? kind = null) =>
             groups.Select(g => new GrantGroupDto(
                     g.Key,
                     g.Label is null ? null : texts.For(source, g.Localized).Text("label", g.Label),
-                    Options(g.Fixed),
+                    Options(g.Fixed, kind),
                     g.Choose,
-                    Options(g.From),
+                    Options(g.From, kind),
                     g.FromCategory is { } c ? new ItemCategoryFilterDto(c.Category, c.Subcategory) : null))
                 .ToList();
 
         return new RaceChoicesDto(
             choices.AbilityBonuses is { } a ? new AbilityBonusChoiceDto(a.Choose, a.Amount, Options(a.From)) : null,
-            Groups(choices.Skills),
+            Groups(choices.Skills, OriginOptionNames.Skill),
             Groups(choices.Languages),
-            Groups(choices.Tools),
-            choices.Cantrip is { } c ? new CantripChoiceDto(c.Choose, c.SpellList, Options(c.From)) : null,
+            Groups(choices.Tools, OriginOptionNames.Tool),
+            choices.Cantrip is { } c ? new CantripChoiceDto(c.Choose, c.SpellList, Options(c.From, OriginOptionNames.Spell)) : null,
             choices.Feats is { } f ? new FeatChoiceDto(f.Choose, f.SetId) : null,
             [.. choices.TraitOptions.Select(t => TraitOptionChoices(t, texts, source))]);
     }

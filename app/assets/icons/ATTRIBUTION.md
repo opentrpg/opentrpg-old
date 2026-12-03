@@ -14,3 +14,16 @@ Common format:
 
 To add an icon: draw it with the same rules, save it here as `<name>.svg` and add the matching member
 to `AppIcons` with a Material fallback icon.
+
+Families (the file name starts with the family):
+
+- `condition*`: the 15 SRD conditions, exhaustion included.
+- `damage*`: the 13 SRD damage types.
+- `ability*`: the six abilities.
+- `school*`: the eight schools of magic.
+- `item*`: item categories (weapon, armor, shield, gear, tool, mount, consumable, magic item,
+  ammunition, other).
+- `action*`: action types (action, bonus action, reaction, free, long casting time).
+- `block*`: the class panel resource blocks (dice pool, uses, counter, amount pool, state, target,
+  stored rolls, cast paying hit points).
+- The rest are general glyphs: classes, navigation, dice, items and events.

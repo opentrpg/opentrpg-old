@@ -45,30 +45,38 @@ enum AppIcons {
   flame('flame', Icons.whatshot),
   bolt('bolt', Icons.bolt),
   eye('eye', Icons.visibility),
-
   chains('chains', Icons.link),
-
   seal('seal', Icons.verified),
   rune('rune', Icons.token),
   levelUp('levelUp', Icons.arrow_upward),
-
   arrowRight('arrowRight', Icons.arrow_forward),
-
   drop('drop', Icons.water_drop),
-
   splash('splash', Icons.bloodtype),
   gear('gear', Icons.settings),
-
   anchor('anchor', Icons.anchor),
   clock('clock', Icons.schedule),
-
   screen('screen', Icons.tv),
   cast('cast', Icons.cast),
   hand('hand', Icons.pan_tool_outlined),
   pin('pin', Icons.add_location_alt_outlined),
   fog('fog', Icons.cloud_outlined),
   undo('undo', Icons.undo),
-  bell('bell', Icons.notifications_none);
+  bell('bell', Icons.notifications_none),
+  conditionBlinded('conditionBlinded', Icons.visibility_off),
+  conditionCharmed('conditionCharmed', Icons.favorite_border),
+  conditionDeafened('conditionDeafened', Icons.hearing_disabled),
+  conditionFrightened('conditionFrightened', Icons.sentiment_very_dissatisfied),
+  conditionGrappled('conditionGrappled', Icons.back_hand),
+  conditionIncapacitated('conditionIncapacitated', Icons.block),
+  conditionInvisible('conditionInvisible', Icons.blur_on),
+  conditionParalyzed('conditionParalyzed', Icons.accessibility),
+  conditionPetrified('conditionPetrified', Icons.landscape),
+  conditionPoisoned('conditionPoisoned', Icons.science),
+  conditionProne('conditionProne', Icons.airline_seat_flat),
+  conditionRestrained('conditionRestrained', Icons.link),
+  conditionStunned('conditionStunned', Icons.flare),
+  conditionUnconscious('conditionUnconscious', Icons.bedtime),
+  conditionExhaustion('conditionExhaustion', Icons.battery_alert);
 
   const AppIcons(this.file, this.fallback);
 

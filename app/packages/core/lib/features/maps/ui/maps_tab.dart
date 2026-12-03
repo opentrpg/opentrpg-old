@@ -41,6 +41,7 @@ class MapsTab extends ConsumerWidget {
         title: context.l10n.mapsTabNewTitle,
         initialName: stored.fileName.replaceFirst(RegExp(r'\.[^.]*$'), ''),
         gm: ref.readGm(context, campaign.id),
+        offerStartCovered: true,
       ),
     );
     if (data == null || !context.mounted) return;
@@ -48,7 +49,12 @@ class MapsTab extends ConsumerWidget {
       context,
       () => ref
           .read(mapsControllerProvider(campaign.id).notifier)
-          .create(name: data.name, fileId: stored.id, visibility: data.visibility),
+          .create(
+            name: data.name,
+            fileId: stored.id,
+            visibility: data.visibility,
+            startCovered: data.startCovered,
+          ),
       success: context.l10n.mapsTabCreated,
       describe: describeContentError,
     );

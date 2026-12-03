@@ -64,11 +64,37 @@ void main() {
       expect(files.uploads.single.kind, FileKind.mapImage);
       expect(files.uploads.single.campaignId, 'c1');
       await tester.enterText(find.byKey(const Key('map-field-name')), 'Isla Calavera');
+      expect(find.text('Start covered'), findsOneWidget);
+      final startCovered = find.byKey(const Key('map-field-start-covered'));
+      expect(tester.widget<SwitchListTile>(startCovered).value, isTrue);
       await tester.tap(find.byKey(const Key('map-form-submit')));
       await tester.pumpAndSettle();
 
-      expect(repository.created, [(name: 'Isla Calavera', fileId: 'up1', visibility: 'Players')]);
+      expect(repository.created, [
+        (name: 'Isla Calavera', fileId: 'up1', visibility: 'Players', startCovered: true),
+      ]);
       expect(find.text('Isla Calavera'), findsOneWidget);
+    });
+
+    testWidgets('the DM can upload a map uncovered by turning off "Start covered"', (tester) async {
+      final repository = FakeMapsRepository(isDm: true);
+      await pumpLoreMapsLibraryApp(
+        tester,
+        location: '/campaigns/c1',
+        role: CampaignRole.dm,
+        maps: repository,
+        files: FakeFilesRepository(),
+        overrides: [imagePickerProvider.overrideWithValue(FakeImagePicker())],
+      );
+      await openGeneralSection(tester, 'maps');
+      await tester.tap(find.byKey(const Key('maps-new')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('map-field-start-covered')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('map-form-submit')));
+      await tester.pumpAndSettle();
+
+      expect(repository.created.single.startCovered, isFalse);
     });
 
     testWidgets('the player sees neither the DmOnly pin nor the create pin button', (tester) async {

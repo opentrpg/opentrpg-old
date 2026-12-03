@@ -5,10 +5,11 @@ import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../l10n/core_l10n.dart';
 
 class MapFormData {
-  const MapFormData({required this.name, required this.visibility});
+  const MapFormData({required this.name, required this.visibility, this.startCovered = false});
 
   final String name;
   final ContentVisibility visibility;
+  final bool startCovered;
 }
 
 class MapFormDialog extends StatefulWidget {
@@ -18,12 +19,14 @@ class MapFormDialog extends StatefulWidget {
     this.initialName = '',
     this.initialVisibility = ContentVisibility.players,
     required this.gm,
+    this.offerStartCovered = false,
   });
 
   final String title;
   final String initialName;
   final ContentVisibility initialVisibility;
   final String gm;
+  final bool offerStartCovered;
 
   @override
   State<MapFormDialog> createState() => _MapFormDialogState();
@@ -33,6 +36,7 @@ class _MapFormDialogState extends State<MapFormDialog> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _name = TextEditingController(text: widget.initialName);
   late ContentVisibility _visibility = widget.initialVisibility;
+  bool _startCovered = true;
 
   @override
   void dispose() {
@@ -42,7 +46,13 @@ class _MapFormDialogState extends State<MapFormDialog> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    Navigator.of(context).pop(MapFormData(name: _name.text.trim(), visibility: _visibility));
+    Navigator.of(context).pop(
+      MapFormData(
+        name: _name.text.trim(),
+        visibility: _visibility,
+        startCovered: widget.offerStartCovered && _startCovered,
+      ),
+    );
   }
 
   @override
@@ -75,6 +85,15 @@ class _MapFormDialogState extends State<MapFormDialog> {
               ],
               onChanged: (v) => setState(() => _visibility = v ?? _visibility),
             ),
+            if (widget.offerStartCovered)
+              SwitchListTile(
+                key: const Key('map-field-start-covered'),
+                contentPadding: EdgeInsets.zero,
+                value: _startCovered,
+                title: Text(l10n.mapsFormStartCovered),
+                subtitle: Text(l10n.mapsFormStartCoveredHint),
+                onChanged: (v) => setState(() => _startCovered = v),
+              ),
           ],
         ),
       ),

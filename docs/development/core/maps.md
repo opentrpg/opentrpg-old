@@ -21,6 +21,9 @@
   uncovered. It is decoded lazily, only "view as players" and the brush need it.
 - The DM sees the fog at half opacity, players at full. While a new revision loads the previous
   mask stays on screen, so the map is never shown uncovered in between.
+- New maps start covered: the upload dialog (`MapFormDialog` with `offerStartCovered`) shows
+  "Start covered", on by default, and sends `startCovered` with the create request. Turned off, the
+  map is created without fog.
 - `FogBrush` paints the mask in memory: Cover or Reveal, nine brush sizes (`[` and `]` step
   through), 30 undo steps. A dab has a soft edge of 2.5 px that crosses the threshold exactly at
   the radius; revealing only lowers coverage and covering only raises it, so repeating a stroke

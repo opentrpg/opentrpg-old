@@ -1073,6 +1073,12 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get mapsFormSave => 'Guardar';
 
   @override
+  String get mapsFormStartCovered => 'Empezar tapado';
+
+  @override
+  String get mapsFormStartCoveredHint => 'Los jugadores no ven nada hasta que reveles partes.';
+
+  @override
   String get mapsTableLoadError => 'No se pudieron cargar los mapas';
 
   @override

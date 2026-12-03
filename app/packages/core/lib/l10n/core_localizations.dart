@@ -1941,6 +1941,18 @@ abstract class CoreLocalizations {
   /// **'Save'**
   String get mapsFormSave;
 
+  /// No description provided for @mapsFormStartCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Start covered'**
+  String get mapsFormStartCovered;
+
+  /// No description provided for @mapsFormStartCoveredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Players see nothing until you reveal parts of it.'**
+  String get mapsFormStartCoveredHint;
+
   /// No description provided for @mapsTableLoadError.
   ///
   /// In en, this message translates to:

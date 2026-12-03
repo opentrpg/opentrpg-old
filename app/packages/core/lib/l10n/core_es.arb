@@ -308,6 +308,8 @@
   "mapsFormVisibility": "Visibilidad",
   "mapsFormCancel": "Cancelar",
   "mapsFormSave": "Guardar",
+  "mapsFormStartCovered": "Empezar tapado",
+  "mapsFormStartCoveredHint": "Los jugadores no ven nada hasta que reveles partes.",
   "mapsTableLoadError": "No se pudieron cargar los mapas",
   "mapsTableRetry": "Reintentar",
   "mapsTableTitle": "Mesa",

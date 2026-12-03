@@ -70,7 +70,7 @@ class FakeMapsRepository implements MapsRepository {
   final List<({double x, double y, PinDraft draft})> createdPins = [];
   final List<({String pinId, double x, double y})> movedPins = [];
   final List<String> deletedPins = [];
-  final List<({String name, String fileId, String visibility})> created = [];
+  final List<({String name, String fileId, String visibility, bool startCovered})> created = [];
 
   MapDetail _visible(MapDetail m) => m.withPins([
     for (final p in m.pins)
@@ -138,8 +138,14 @@ class FakeMapsRepository implements MapsRepository {
     required String name,
     required String fileId,
     required ContentVisibility visibility,
+    bool startCovered = false,
   }) async {
-    created.add((name: name, fileId: fileId, visibility: visibility.apiValue));
+    created.add((
+      name: name,
+      fileId: fileId,
+      visibility: visibility.apiValue,
+      startCovered: startCovered,
+    ));
     final map = makeMap(id: 'new${created.length}', name: name, visibility: visibility);
     maps.add(map);
     return map;

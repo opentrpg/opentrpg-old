@@ -29,12 +29,14 @@ class MapsController extends AsyncNotifier<List<MapSummary>> {
     required String name,
     required String fileId,
     required ContentVisibility visibility,
+    bool startCovered = false,
   }) async {
     final created = await _repository.create(
       campaignId,
       name: name,
       fileId: fileId,
       visibility: visibility,
+      startCovered: startCovered,
     );
     await reload();
     return created;

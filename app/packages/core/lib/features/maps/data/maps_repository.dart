@@ -33,10 +33,16 @@ class MapsRepository {
     required String name,
     required String fileId,
     required ContentVisibility visibility,
+    bool startCovered = false,
   }) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
       '$_api/campaigns/$campaignId/maps',
-      data: {'name': name, 'fileId': fileId, 'visibility': visibility.apiValue},
+      data: {
+        'name': name,
+        'fileId': fileId,
+        'visibility': visibility.apiValue,
+        'startCovered': startCovered,
+      },
     );
     return MapDetail.fromJson(response.data!);
   }

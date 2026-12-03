@@ -649,6 +649,8 @@
   "mapsFormVisibility": "Visibility",
   "mapsFormCancel": "Cancel",
   "mapsFormSave": "Save",
+  "mapsFormStartCovered": "Start covered",
+  "mapsFormStartCoveredHint": "Players see nothing until you reveal parts of it.",
   "mapsTableLoadError": "The maps could not be loaded",
   "mapsTableRetry": "Retry",
   "mapsTableTitle": "Table",

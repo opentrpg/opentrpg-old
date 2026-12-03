@@ -1422,6 +1422,12 @@
               "null"
             ]
           }
+        },
+        "rechargeText": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -2388,13 +2394,8 @@
           ],
           "pattern": "^-?(?:0|[1-9]\\d*)$"
         },
-        "usesPerLongRest": {
-          "type": [
-            "string",
-            "integer",
-            "null"
-          ],
-          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        "uses": {
+          "$ref": "#/$defs/Uses"
         }
       },
       "additionalProperties": false
@@ -3371,6 +3372,9 @@
             "null"
           ],
           "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "uses": {
+          "$ref": "#/$defs/Uses"
         }
       },
       "additionalProperties": false
@@ -4882,6 +4886,12 @@
               "null"
             ]
           }
+        },
+        "rechargeText": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -5996,6 +6006,35 @@
           "pattern": "^-?(?:0|[1-9]\\d*)$"
         },
         "item": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Uses": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "max": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "recharge": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rechargeText": {
           "type": [
             "string",
             "null"

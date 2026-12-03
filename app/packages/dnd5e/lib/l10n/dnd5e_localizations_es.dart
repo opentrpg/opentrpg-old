@@ -221,4 +221,130 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get dmSheetOpenFull => 'Ver hoja completa';
+
+  @override
+  String get campaignRulesStarterFeatsOn => 'Dotes iniciales activadas.';
+
+  @override
+  String get campaignRulesStarterFeatsOff => 'Dotes iniciales desactivadas.';
+
+  @override
+  String get campaignRulesForbidden =>
+      'Solo el dueño o un DM pueden cambiar las reglas de la campaña.';
+
+  @override
+  String get campaignRulesStarterFeats => 'Dotes iniciales';
+
+  @override
+  String get campaignRulesStarterFeatsHint =>
+      'Al crear un personaje, ofrece elegir una dote inicial de los paquetes activos (opcional, solo a nivel 1).';
+
+  @override
+  String levelUpCardTitle(String level) {
+    return '¡Puedes subir a nivel $level!';
+  }
+
+  @override
+  String get levelUpCardGranted => 'El DM te ha concedido un nivel.';
+
+  @override
+  String get levelUpCardOpen => 'Subir de nivel';
+
+  @override
+  String get partyWhoAll => 'todo el grupo';
+
+  @override
+  String partyWhoCount(int count) {
+    return '$count personajes';
+  }
+
+  @override
+  String partyRestTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'short': 'Descanso corto',
+      'other': 'Descanso largo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String partyRestConfirm(String kind, String who) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'short': 'descanso corto',
+      'other': 'descanso largo',
+    });
+    return '¿Declarar un $_temp0 para $who?';
+  }
+
+  @override
+  String get partyRestConfirmButton => 'Descansar';
+
+  @override
+  String partyRestApplied(String kind, String who) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'short': 'Descanso corto',
+      'other': 'Descanso largo',
+    });
+    return '$_temp0 aplicado a $who.';
+  }
+
+  @override
+  String get partyGrantLevelTitle => 'Conceder nivel';
+
+  @override
+  String partyGrantLevelConfirm(String who) {
+    return '¿Conceder el siguiente nivel a $who? Cada jugador lo elegirá desde su sesión; quien ya tenga un nivel pendiente no acumula otro.';
+  }
+
+  @override
+  String get partyGrantLevelConfirmButton => 'Conceder';
+
+  @override
+  String partyGrantLevelDone(String who) {
+    return 'Nivel concedido a $who.';
+  }
+
+  @override
+  String get partyMessageSent => 'Mensaje enviado.';
+
+  @override
+  String get partyMessagesSent => 'Mensajes enviados.';
+
+  @override
+  String get partyTitle => 'Grupo';
+
+  @override
+  String get partyRetry => 'Reintentar';
+
+  @override
+  String get partyActionsTitle => 'Acciones de grupo';
+
+  @override
+  String get partyActionShortRest => 'Descanso corto';
+
+  @override
+  String get partyActionLongRest => 'Descanso largo';
+
+  @override
+  String get partyActionGrantLevel => 'Conceder nivel';
+
+  @override
+  String get partyActionMessage => 'Mensaje secreto';
+
+  @override
+  String get partyActionCombat => 'Combate';
+
+  @override
+  String get partyActionDice => 'Dados';
+
+  @override
+  String partyClearSelection(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seleccionados · Quitar selección',
+      one: '1 seleccionado · Quitar selección',
+    );
+    return '$_temp0';
+  }
 }

@@ -4,11 +4,9 @@ import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 
+import '../l10n/dnd5e_l10n.dart';
 import 'campaign_rules.dart';
 
-/// The D&D 5e rules of a campaign under its content packs (Owner/DM): the
-/// "Dotes iniciales" switch, only while some enabled pack brings starter
-/// feats. Nothing while loading or when the rules cannot be read.
 class CampaignRulesSection extends ConsumerStatefulWidget {
   const CampaignRulesSection({super.key, required this.campaignId});
 
@@ -23,6 +21,7 @@ class _CampaignRulesSectionState extends ConsumerState<CampaignRulesSection> {
 
   Future<void> _set(bool enabled) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l = context.l5e;
     setState(() => _saving = true);
     try {
       await ref
@@ -30,15 +29,12 @@ class _CampaignRulesSectionState extends ConsumerState<CampaignRulesSection> {
           .setStarterFeats(enabled);
       showAppMessageWith(
         messenger,
-        enabled ? 'Dotes iniciales activadas.' : 'Dotes iniciales desactivadas.',
+        enabled ? l.campaignRulesStarterFeatsOn : l.campaignRulesStarterFeatsOff,
       );
     } catch (error) {
       showAppMessageWith(
         messenger,
-        describeApiError(
-          error,
-          byStatus: const {403: 'Solo el dueño o un DM pueden cambiar las reglas de la campaña.'},
-        ),
+        describeApiError(error, byStatus: {403: l.campaignRulesForbidden}),
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -54,11 +50,8 @@ class _CampaignRulesSectionState extends ConsumerState<CampaignRulesSection> {
         key: const Key('campaign-rules-starter-feats'),
         value: rules.starterFeatsEnabled,
         onChanged: canWrite && !_saving ? _set : null,
-        title: const Text('Dotes iniciales'),
-        subtitle: const Text(
-          'Al crear un personaje, ofrece elegir una dote inicial de los paquetes activos '
-          '(opcional, solo a nivel 1).',
-        ),
+        title: Text(context.l5e.campaignRulesStarterFeats),
+        subtitle: Text(context.l5e.campaignRulesStarterFeatsHint),
       ),
     );
   }

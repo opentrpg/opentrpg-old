@@ -10,9 +10,8 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../characters/models.dart';
 import '../dnd5e_routes.dart';
+import '../l10n/dnd5e_l10n.dart';
 
-/// "¡Puedes subir a nivel N!": a DM granted the next level, with the level-up
-/// glyph beating softly ([PulseSeal]). Its button opens the level-up wizard.
 class LevelUpCard extends StatelessWidget {
   const LevelUpCard({super.key, required this.character});
 
@@ -22,13 +21,13 @@ class LevelUpCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final level = character.pendingLevelUpTo;
+    final l = context.l5e;
     return ParchmentCard(
       key: const Key('level-up-card'),
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.all(12),
       child: Row(
         children: [
-          // The level waits for the player's choices.
           ReservedGold(
             reason: GoldReason.pending,
             child: PulseSeal(
@@ -41,8 +40,8 @@ class LevelUpCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('¡Puedes subir a nivel $level!', style: theme.textTheme.titleMedium),
-                Text('El DM te ha concedido un nivel.', style: theme.textTheme.bodySmall),
+                Text(l.levelUpCardTitle('$level'), style: theme.textTheme.titleMedium),
+                Text(l.levelUpCardGranted, style: theme.textTheme.bodySmall),
               ],
             ),
           ),
@@ -50,7 +49,7 @@ class LevelUpCard extends StatelessWidget {
           FilledButton(
             key: const Key('level-up-open'),
             onPressed: () => context.push(Dnd5eRoutes.levelUp(character.id)),
-            child: const Text('Subir de nivel'),
+            child: Text(l.levelUpCardOpen),
           ),
         ],
       ),

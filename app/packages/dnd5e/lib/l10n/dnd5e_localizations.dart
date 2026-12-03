@@ -422,6 +422,186 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'View full sheet'**
   String get dmSheetOpenFull;
+
+  /// No description provided for @campaignRulesStarterFeatsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter feats enabled.'**
+  String get campaignRulesStarterFeatsOn;
+
+  /// No description provided for @campaignRulesStarterFeatsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter feats disabled.'**
+  String get campaignRulesStarterFeatsOff;
+
+  /// No description provided for @campaignRulesForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or a DM can change the campaign rules.'**
+  String get campaignRulesForbidden;
+
+  /// No description provided for @campaignRulesStarterFeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter feats'**
+  String get campaignRulesStarterFeats;
+
+  /// No description provided for @campaignRulesStarterFeatsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When a character is created, offers to choose a starter feat from the active packs (optional, level 1 only).'**
+  String get campaignRulesStarterFeatsHint;
+
+  /// No description provided for @levelUpCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can go up to level {level}!'**
+  String levelUpCardTitle(String level);
+
+  /// No description provided for @levelUpCardGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM has granted you a level.'**
+  String get levelUpCardGranted;
+
+  /// No description provided for @levelUpCardOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get levelUpCardOpen;
+
+  /// No description provided for @partyWhoAll.
+  ///
+  /// In en, this message translates to:
+  /// **'the whole party'**
+  String get partyWhoAll;
+
+  /// No description provided for @partyWhoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} characters'**
+  String partyWhoCount(int count);
+
+  /// No description provided for @partyRestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, short{Short rest} other{Long rest}}'**
+  String partyRestTitle(String kind);
+
+  /// No description provided for @partyRestConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare a {kind, select, short{short rest} other{long rest}} for {who}?'**
+  String partyRestConfirm(String kind, String who);
+
+  /// No description provided for @partyRestConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get partyRestConfirmButton;
+
+  /// No description provided for @partyRestApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, short{Short rest} other{Long rest}} applied to {who}.'**
+  String partyRestApplied(String kind, String who);
+
+  /// No description provided for @partyGrantLevelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant level'**
+  String get partyGrantLevelTitle;
+
+  /// No description provided for @partyGrantLevelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant the next level to {who}? Each player will choose it from their session; anyone who already has a pending level does not get another.'**
+  String partyGrantLevelConfirm(String who);
+
+  /// No description provided for @partyGrantLevelConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant'**
+  String get partyGrantLevelConfirmButton;
+
+  /// No description provided for @partyGrantLevelDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Level granted to {who}.'**
+  String partyGrantLevelDone(String who);
+
+  /// No description provided for @partyMessageSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent.'**
+  String get partyMessageSent;
+
+  /// No description provided for @partyMessagesSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages sent.'**
+  String get partyMessagesSent;
+
+  /// No description provided for @partyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Party'**
+  String get partyTitle;
+
+  /// No description provided for @partyRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get partyRetry;
+
+  /// No description provided for @partyActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Party actions'**
+  String get partyActionsTitle;
+
+  /// No description provided for @partyActionShortRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rest'**
+  String get partyActionShortRest;
+
+  /// No description provided for @partyActionLongRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest'**
+  String get partyActionLongRest;
+
+  /// No description provided for @partyActionGrantLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant level'**
+  String get partyActionGrantLevel;
+
+  /// No description provided for @partyActionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret message'**
+  String get partyActionMessage;
+
+  /// No description provided for @partyActionCombat.
+  ///
+  /// In en, this message translates to:
+  /// **'Combat'**
+  String get partyActionCombat;
+
+  /// No description provided for @partyActionDice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice'**
+  String get partyActionDice;
+
+  /// No description provided for @partyClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 selected · Clear selection} other{{count} selected · Clear selection}}'**
+  String partyClearSelection(int count);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

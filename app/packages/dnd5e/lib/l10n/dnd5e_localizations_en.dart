@@ -221,4 +221,120 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get dmSheetOpenFull => 'View full sheet';
+
+  @override
+  String get campaignRulesStarterFeatsOn => 'Starter feats enabled.';
+
+  @override
+  String get campaignRulesStarterFeatsOff => 'Starter feats disabled.';
+
+  @override
+  String get campaignRulesForbidden => 'Only the owner or a DM can change the campaign rules.';
+
+  @override
+  String get campaignRulesStarterFeats => 'Starter feats';
+
+  @override
+  String get campaignRulesStarterFeatsHint =>
+      'When a character is created, offers to choose a starter feat from the active packs (optional, level 1 only).';
+
+  @override
+  String levelUpCardTitle(String level) {
+    return 'You can go up to level $level!';
+  }
+
+  @override
+  String get levelUpCardGranted => 'The DM has granted you a level.';
+
+  @override
+  String get levelUpCardOpen => 'Level up';
+
+  @override
+  String get partyWhoAll => 'the whole party';
+
+  @override
+  String partyWhoCount(int count) {
+    return '$count characters';
+  }
+
+  @override
+  String partyRestTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'short': 'Short rest', 'other': 'Long rest'});
+    return '$_temp0';
+  }
+
+  @override
+  String partyRestConfirm(String kind, String who) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'short': 'short rest', 'other': 'long rest'});
+    return 'Declare a $_temp0 for $who?';
+  }
+
+  @override
+  String get partyRestConfirmButton => 'Rest';
+
+  @override
+  String partyRestApplied(String kind, String who) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'short': 'Short rest', 'other': 'Long rest'});
+    return '$_temp0 applied to $who.';
+  }
+
+  @override
+  String get partyGrantLevelTitle => 'Grant level';
+
+  @override
+  String partyGrantLevelConfirm(String who) {
+    return 'Grant the next level to $who? Each player will choose it from their session; anyone who already has a pending level does not get another.';
+  }
+
+  @override
+  String get partyGrantLevelConfirmButton => 'Grant';
+
+  @override
+  String partyGrantLevelDone(String who) {
+    return 'Level granted to $who.';
+  }
+
+  @override
+  String get partyMessageSent => 'Message sent.';
+
+  @override
+  String get partyMessagesSent => 'Messages sent.';
+
+  @override
+  String get partyTitle => 'Party';
+
+  @override
+  String get partyRetry => 'Retry';
+
+  @override
+  String get partyActionsTitle => 'Party actions';
+
+  @override
+  String get partyActionShortRest => 'Short rest';
+
+  @override
+  String get partyActionLongRest => 'Long rest';
+
+  @override
+  String get partyActionGrantLevel => 'Grant level';
+
+  @override
+  String get partyActionMessage => 'Secret message';
+
+  @override
+  String get partyActionCombat => 'Combat';
+
+  @override
+  String get partyActionDice => 'Dice';
+
+  @override
+  String partyClearSelection(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected · Clear selection',
+      one: '1 selected · Clear selection',
+    );
+    return '$_temp0';
+  }
 }

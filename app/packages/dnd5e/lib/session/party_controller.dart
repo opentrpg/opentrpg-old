@@ -7,15 +7,8 @@ import '../characters/models.dart' show DamageOutcome;
 import 'data/party_repository.dart';
 import 'party_models.dart';
 
-/// Errors are shown with a retry button instead of being retried silently.
 Duration? _noRetry(int retryCount, Object error) => null;
 
-// ---------------------------------------------------------------------------
-// Party
-// ---------------------------------------------------------------------------
-
-/// The active characters of a campaign as the DM sees them. Every mutation
-/// rethrows errors for the UI and refreshes the sheets it touched.
 class PartyController extends AsyncNotifier<List<PartyMember>> {
   PartyController(this.campaignId);
 
@@ -25,8 +18,6 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
 
   @override
   Future<List<PartyMember>> build() {
-    // Refreshed with the characters of the campaign (realtime events,
-    // resolved rest requests...).
     ref.watch(campaignCharactersChangedProvider(campaignId));
     return _repository.party(campaignId);
   }
@@ -40,7 +31,6 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
     ref.invalidate(campaignCharactersControllerProvider(campaignId));
   }
 
-  /// Forced rest for every active character, or only [characterIds] when given.
   Future<void> rest(PartyRestKind kind, {List<String>? characterIds}) async {
     state = AsyncData(
       await _repository.rest(
@@ -52,8 +42,6 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
     _refreshSheets();
   }
 
-  /// Applies the adjustments and returns the damage outcomes (what each
-  /// damage meant for the concentration of its character).
   Future<List<DamageOutcome>> adjust(List<PartyAdjustment> adjustments) async {
     final result = await _repository.adjust(campaignId, adjustments);
     state = AsyncData(result.members);
@@ -61,14 +49,12 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
     return result.damage;
   }
 
-  /// Hands [characterId] to the player [ownerUserId], or makes it an NPC with null.
   Future<void> setOwner(String characterId, String? ownerUserId) async {
     await ref.read(charactersRepositoryProvider).setOwner(characterId, ownerUserId);
     _refreshSheets();
     await reload();
   }
 
-  /// Grants the next level to every active character, or only [characterIds].
   Future<void> grantLevel({List<String>? characterIds}) async {
     state = AsyncData(
       await _repository.grantLevel(
@@ -79,7 +65,6 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
     _refreshSheets();
   }
 
-  /// Withdraws the level granted and not taken yet.
   Future<void> revokeLevel({List<String>? characterIds}) async {
     state = AsyncData(
       await _repository.revokeLevel(

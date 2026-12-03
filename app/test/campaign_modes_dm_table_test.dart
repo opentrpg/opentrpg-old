@@ -95,7 +95,7 @@ void main() {
       expect(party.rests.single.kind, PartyRestKind.long);
       expect(party.rests.single.characterIds, isNull);
       expect(find.text('HP 28 / 28'), findsOneWidget);
-      expect(find.text('Descanso largo aplicado a todo el grupo.'), findsOneWidget);
+      expect(find.text('Long rest applied to the whole party.'), findsOneWidget);
     });
 
     testWidgets('the short rest applies only to the selected members', (tester) async {
@@ -107,13 +107,13 @@ void main() {
       );
 
       await tapAndSettle(tester, find.byKey(const Key('party-select-ch2')));
-      expect(find.text('Descanso corto (1)'), findsOneWidget);
+      expect(find.text('Short rest (1)'), findsOneWidget);
       await tapAndSettle(tester, find.byKey(const Key('dm-short-rest')));
       await tapAndSettle(tester, find.byKey(const Key('confirm-action')));
 
       expect(party.rests.single.kind, PartyRestKind.short);
       expect(party.rests.single.characterIds, ['ch2']);
-      expect(find.text('Descanso corto (1)'), findsNothing);
+      expect(find.text('Short rest (1)'), findsNothing);
     });
   });
 }

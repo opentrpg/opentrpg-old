@@ -105,9 +105,5 @@ packages/dnd5e/lib/items/item_extras.dart
 packages/dnd5e/lib/items/item_facts.dart
 packages/dnd5e/lib/items/ui/attunement_dialog.dart
 packages/dnd5e/lib/items/ui/item_fields_form.dart
-packages/dnd5e/lib/session/campaign_rules_section.dart
-packages/dnd5e/lib/session/level_up_card.dart
-packages/dnd5e/lib/session/party_panel.dart
-packages/dnd5e/lib/session/player_combat.dart
 packages/dnd5e/lib/ui/action_type.dart
 packages/dnd5e/lib/ui/spell_category.dart

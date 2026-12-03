@@ -3,8 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_dnd5e/session/party_models.dart';
 
-// The fakes and the real-app pump of the Android host's tests: the desktop
-// shares them instead of copying them.
 import '../../app/test/helpers/app_pump.dart';
 import '../../app/test/helpers/fakes.dart';
 import '../../app/test/helpers/party_fakes.dart';
@@ -27,13 +25,10 @@ FakePartyRepository _party() => FakePartyRepository(
 Finder _inColumn(String column, Finder finder) =>
     find.descendant(of: find.byKey(Key(column)), matching: finder);
 
-/// Phase 42: the "Mesa del DM" of the desktop is the same screen in two
-/// columns. "Por aprobar" and "Grupo" on the left; the party actions, the loot
-/// and the shops on the right, still sharing the selection of the roster.
 void main() {
   const desktop = Size(1400, 900);
 
-  testWidgets('a 1400 dp la mesa del DM va en dos columnas', (tester) async {
+  testWidgets('at 1400 dp the DM table goes in two columns', (tester) async {
     await pumpRealApp(tester, location: '/campaigns/c1/dm', size: desktop, fakes: _fakes(_party()));
 
     expect(find.byKey(const Key('campaign-mode-rail')), findsOneWidget);
@@ -45,9 +40,7 @@ void main() {
     expect(_inColumn('dm-column-left', find.byKey(const Key('dm-shops'))), findsNothing);
   });
 
-  testWidgets('"Próxima sesión" se alinea con las demás tarjetas de la columna derecha', (
-    tester,
-  ) async {
+  testWidgets('"Next session" aligns with the other cards of the right column', (tester) async {
     await pumpRealApp(
       tester,
       location: '/campaigns/c1/dm',
@@ -60,7 +53,6 @@ void main() {
     final card = _inColumn('dm-column-right', find.byKey(const Key('next-session-card')));
     await tester.scrollUntilVisible(card, 200, scrollable: find.byType(Scrollable).last);
     await tester.pumpAndSettle();
-    // The surfaces, without the margins of the cards.
     Rect surface(Finder of) =>
         tester.getRect(find.descendant(of: of, matching: find.byType(Material)).first);
     final next = surface(card);
@@ -70,13 +62,13 @@ void main() {
     expect(next.top - shops.bottom, inInclusiveRange(0, 16));
   });
 
-  testWidgets('la selección del grupo vale para las acciones de la otra columna', (tester) async {
+  testWidgets('the party selection applies to the actions of the other column', (tester) async {
     final party = _party();
     await pumpRealApp(tester, location: '/campaigns/c1/dm', size: desktop, fakes: _fakes(party));
 
     await tester.tap(find.byKey(const Key('party-select-ch2')));
     await tester.pumpAndSettle();
-    expect(_inColumn('dm-column-right', find.text('Descanso corto (1)')), findsOneWidget);
+    expect(_inColumn('dm-column-right', find.text('Short rest (1)')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('dm-short-rest')));
     await tester.pumpAndSettle();
@@ -86,7 +78,7 @@ void main() {
     expect(party.rests.single.characterIds, ['ch2']);
   });
 
-  testWidgets('a 900 dp sigue siendo una sola columna', (tester) async {
+  testWidgets('at 900 dp it is still a single column', (tester) async {
     await pumpRealApp(
       tester,
       location: '/campaigns/c1/dm',

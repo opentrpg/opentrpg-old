@@ -154,7 +154,7 @@ void main() {
 
       expect(messages.sent.single.characterIds, ['ch2']);
       expect(messages.sent.single.body, 'Notas un frío extraño.');
-      expect(find.text('Mensaje enviado.'), findsOneWidget);
+      expect(find.text('Message sent.'), findsOneWidget);
     });
   });
 }

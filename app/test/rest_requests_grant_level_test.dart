@@ -19,9 +19,9 @@ void main() {
       await pumpDmTable(tester, party: party);
 
       await tapKeyAndSettle(tester, 'party-select-ch1');
-      expect(find.text('Conceder nivel (1)'), findsOneWidget);
+      expect(find.text('Grant level (1)'), findsOneWidget);
       await tapKeyAndSettle(tester, 'party-grant-level');
-      expect(find.textContaining('¿Conceder el siguiente nivel a Thorin?'), findsOneWidget);
+      expect(find.textContaining('Grant the next level to Thorin?'), findsOneWidget);
       expect(party.grants, isEmpty);
       await tapKeyAndSettle(tester, 'confirm-action');
 
@@ -50,7 +50,7 @@ void main() {
       expect(party.grants, isEmpty);
 
       await tapKeyAndSettle(tester, 'party-grant-level');
-      expect(find.textContaining('¿Conceder el siguiente nivel a todo el grupo?'), findsOneWidget);
+      expect(find.textContaining('Grant the next level to the whole party?'), findsOneWidget);
       await tapKeyAndSettle(tester, 'confirm-action');
 
       expect(party.grants, [null]);

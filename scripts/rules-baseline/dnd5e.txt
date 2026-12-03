@@ -126,14 +126,6 @@ comments app/packages/dnd5e/lib/items/item_facts.dart
 comments app/packages/dnd5e/lib/items/money_format.dart
 comments app/packages/dnd5e/lib/items/ui/attunement_dialog.dart
 comments app/packages/dnd5e/lib/items/ui/item_fields_form.dart
-comments app/packages/dnd5e/lib/session/campaign_rules.dart
-comments app/packages/dnd5e/lib/session/campaign_rules_section.dart
-comments app/packages/dnd5e/lib/session/data/party_repository.dart
-comments app/packages/dnd5e/lib/session/level_up_card.dart
-comments app/packages/dnd5e/lib/session/party_controller.dart
-comments app/packages/dnd5e/lib/session/party_models.dart
-comments app/packages/dnd5e/lib/session/party_panel.dart
-comments app/packages/dnd5e/lib/session/player_combat.dart
 comments app/packages/dnd5e/lib/ui/action_type.dart
 comments app/packages/dnd5e/lib/ui/spell_category.dart
 length app/packages/dnd5e/lib/catalog/data/beast_models.dart
@@ -202,6 +194,4 @@ length app/packages/dnd5e/lib/i18n/glossary.dart
 length app/packages/dnd5e/lib/i18n/magic_items_glossary.dart
 length app/packages/dnd5e/lib/items/dnd5e_item.dart
 length app/packages/dnd5e/lib/items/ui/item_fields_form.dart
-length app/packages/dnd5e/lib/session/party_models.dart
-length app/packages/dnd5e/lib/session/party_panel.dart
 length app/packages/dnd5e/lib/ui/action_type.dart

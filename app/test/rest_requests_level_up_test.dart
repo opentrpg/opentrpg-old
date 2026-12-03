@@ -17,7 +17,7 @@ void main() {
         character: makeCharacterJson(status: 'Active', pendingLevelUpTo: 4),
       );
       expect(find.byKey(const Key('level-up-card'), skipOffstage: false), findsOneWidget);
-      expect(find.text('¡Puedes subir a nivel 4!', skipOffstage: false), findsOneWidget);
+      expect(find.text('You can go up to level 4!', skipOffstage: false), findsOneWidget);
       expect(locationOf(router), '/characters/ch1/level-up');
     });
 

@@ -36,7 +36,8 @@ public sealed class CreateInitialAdminHandler(
     IUserRepository users,
     IPasswordHasher passwordHasher,
     IUnitOfWork unitOfWork,
-    IDateTimeProvider clock)
+    IDateTimeProvider clock,
+    IRequestLanguage language)
 {
     private static readonly SemaphoreSlim Gate = new(1, 1);
 
@@ -52,6 +53,7 @@ public sealed class CreateInitialAdminHandler(
 
             var admin = User.Create(request.Email, request.DisplayName, UserRole.Admin, clock.UtcNow);
             admin.SetPasswordHash(passwordHasher.Hash(admin, request.Password));
+            admin.SetPreferredLanguage(language.Current);
             users.Add(admin);
             await unitOfWork.SaveChangesAsync(cancellationToken);
             return UserDto.From(admin);

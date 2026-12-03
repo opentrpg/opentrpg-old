@@ -1,4 +1,5 @@
 using OpenTrpg.Core.Application.Resources;
+using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Users;
@@ -21,7 +22,7 @@ public sealed class UpdateProfileRequestValidator : AbstractValidator<UpdateProf
     }
 }
 
-public sealed class UpdateProfileHandler(IUserRepository users, IUnitOfWork unitOfWork)
+public sealed class UpdateProfileHandler(IUserRepository users, IUnitOfWork unitOfWork, IRequestLanguage language)
 {
     public async Task<UserDto> HandleAsync(Guid currentUserId, UpdateProfileRequest request, CancellationToken cancellationToken = default)
     {
@@ -38,6 +39,7 @@ public sealed class UpdateProfileHandler(IUserRepository users, IUnitOfWork unit
             user.SetNotificationsEnabled(enabled);
         }
 
+        user.SetPreferredLanguage(language.Current);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return UserDto.From(user);
     }

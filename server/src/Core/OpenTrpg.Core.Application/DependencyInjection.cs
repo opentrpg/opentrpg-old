@@ -82,6 +82,7 @@ public static partial class DependencyInjection
         services.AddScoped<DeleteContentPackHandler>();
 
         services.AddSingleton<ICampaignNotifier, NoopCampaignNotifier>();
+        services.AddSingleton<IRequestLanguage, NoRequestLanguage>();
         services.AddSingleton<IRealtimeConnections, NoopRealtimeConnections>();
 
         AddGameplayServices(services);

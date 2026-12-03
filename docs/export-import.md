@@ -6,7 +6,7 @@ in [ADR 0012](ADR/0012-export-import-between-servers.md).
 ## Users
 
 1. On the source server, as administrator: **Admin › Users › Export users** (all of them or only the
-   members of a campaign). The app saves `opentrpg-usuarios-YYYYMMDD.json`.
+   members of a campaign). The app saves `opentrpg-users-YYYYMMDD.json`.
    API: `GET /api/v1/admin/users/export[?campaignId=…]`.
 2. On the destination, as administrator: **Import users**, choose the JSON and review the preview:
    - *Will be created*: new accounts;

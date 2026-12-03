@@ -50,6 +50,8 @@ builder.Services.AddSignalR(options =>
     options.EnableDetailedErrors = builder.Environment.IsDevelopment();
 });
 builder.Services.Replace(ServiceDescriptor.Singleton<ICampaignNotifier, SignalRCampaignNotifier>());
+builder.Services.AddHttpContextAccessor();
+builder.Services.Replace(ServiceDescriptor.Singleton<IRequestLanguage, HttpRequestLanguage>());
 
 builder.Services.AddOptions<RealtimeOptions>()
     .Bind(builder.Configuration.GetSection(RealtimeOptions.SectionName))

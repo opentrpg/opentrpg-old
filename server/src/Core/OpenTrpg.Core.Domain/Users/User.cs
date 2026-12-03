@@ -6,6 +6,7 @@ public sealed class User : EntityBase
 {
     public const int EmailMaxLength = 254;
     public const int DisplayNameMaxLength = 100;
+    public const int LanguageMaxLength = 8;
 
     private User()
     {
@@ -24,6 +25,8 @@ public sealed class User : EntityBase
     public DateTimeOffset? LastLoginAt { get; private set; }
 
     public bool NotificationsEnabled { get; private set; } = true;
+
+    public string? PreferredLanguage { get; private set; }
 
     public bool HasPassword => PasswordHash is not null;
 
@@ -49,4 +52,13 @@ public sealed class User : EntityBase
     public void SetActive(bool isActive) => IsActive = isActive;
 
     public void SetNotificationsEnabled(bool enabled) => NotificationsEnabled = enabled;
+
+    public void SetPreferredLanguage(string? language)
+    {
+        var trimmed = language?.Trim().ToLowerInvariant();
+        if (!string.IsNullOrEmpty(trimmed) && trimmed.Length <= LanguageMaxLength)
+        {
+            PreferredLanguage = trimmed;
+        }
+    }
 }

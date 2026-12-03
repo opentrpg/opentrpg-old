@@ -71,14 +71,14 @@ internal sealed class CampaignRepository(AppDbContext db) : ICampaignRepository
                 from member in db.CampaignMembers
                 where campaignIds.Contains(member.CampaignId)
                 join user in db.Users on member.UserId equals user.Id
-                select new { member.CampaignId, user.Id, member.Role, user.DisplayName, user.Email, user.NotificationsEnabled, user.IsActive })
+                select new { member.CampaignId, user.Id, member.Role, user.DisplayName, user.Email, user.NotificationsEnabled, user.IsActive, user.PreferredLanguage })
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
         return rows
             .OrderBy(r => r.DisplayName, StringComparer.InvariantCultureIgnoreCase)
             .ThenBy(r => r.Email, StringComparer.Ordinal)
-            .Select(r => new MemberContact(r.CampaignId, r.Id, r.Role, r.DisplayName, r.Email, r.NotificationsEnabled, r.IsActive))
+            .Select(r => new MemberContact(r.CampaignId, r.Id, r.Role, r.DisplayName, r.Email, r.NotificationsEnabled, r.IsActive, r.PreferredLanguage))
             .ToList();
     }
 

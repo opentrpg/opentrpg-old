@@ -13,7 +13,7 @@ public sealed record SessionEmailContext(
     string? Location,
     string? Notes);
 
-public sealed record EmailRecipient(Guid UserId, string Email, string DisplayName);
+public sealed record EmailRecipient(Guid UserId, string Email, string DisplayName, string? Language = null);
 
 public interface ISessionEmailService
 {

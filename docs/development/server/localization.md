@@ -17,3 +17,11 @@
   both files hold the same keys; a test checks both, and that fixed files keep no loose text.
 - FluentValidation's own messages follow the request UI culture too (no fixed language manager
   culture).
+- The server pages (`/admin`, `/set-password`, `/sessions/{id}`) are templates in `wwwroot`:
+  `{{name}}` placeholders get HTML-encoded catalog text and the script reads its texts from the
+  `/*texts*/{}` object, both filled per request from the browser's `Accept-Language`
+  (`Endpoints/PageTexts.cs` maps each name to a `Strings` key).
+- Every user stores a preferred language (`Users.PreferredLanguage`), taken from `Accept-Language`
+  on initial setup, set-password, login and profile updates, and only when the header named a
+  supported language. Mails render in the recipient's language; without one, in the request
+  language, and outside a request (reminders) in English.

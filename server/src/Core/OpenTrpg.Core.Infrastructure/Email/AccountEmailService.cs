@@ -9,13 +9,27 @@ internal sealed class AccountEmailService(IEmailSender sender, PublicLinkBuilder
     public Task<string> BuildSetPasswordLinkAsync(string token, CancellationToken cancellationToken = default) =>
         links.BuildAsync($"/set-password?token={Uri.EscapeDataString(token)}", cancellationToken);
 
-    public async Task SendSetupEmailAsync(User user, string token, CancellationToken cancellationToken = default) =>
-        await sender.SendAsync(
-            AccountEmailTemplates.Setup(user.Email, user.DisplayName, await BuildSetPasswordLinkAsync(token, cancellationToken)),
-            cancellationToken);
+    public async Task SendSetupEmailAsync(User user, string token, CancellationToken cancellationToken = default)
+    {
+        var link = await BuildSetPasswordLinkAsync(token, cancellationToken);
+        EmailMessage message;
+        using (EmailCulture.For(user.PreferredLanguage))
+        {
+            message = AccountEmailTemplates.Setup(user.Email, user.DisplayName, link);
+        }
 
-    public async Task SendResetEmailAsync(User user, string token, CancellationToken cancellationToken = default) =>
-        await sender.SendAsync(
-            AccountEmailTemplates.Reset(user.Email, user.DisplayName, await BuildSetPasswordLinkAsync(token, cancellationToken)),
-            cancellationToken);
+        await sender.SendAsync(message, cancellationToken);
+    }
+
+    public async Task SendResetEmailAsync(User user, string token, CancellationToken cancellationToken = default)
+    {
+        var link = await BuildSetPasswordLinkAsync(token, cancellationToken);
+        EmailMessage message;
+        using (EmailCulture.For(user.PreferredLanguage))
+        {
+            message = AccountEmailTemplates.Reset(user.Email, user.DisplayName, link);
+        }
+
+        await sender.SendAsync(message, cancellationToken);
+    }
 }

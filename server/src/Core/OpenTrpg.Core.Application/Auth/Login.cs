@@ -23,7 +23,8 @@ public sealed class LoginHandler(
     IPasswordHasher passwordHasher,
     AuthSessionIssuer sessions,
     IUnitOfWork unitOfWork,
-    IDateTimeProvider clock)
+    IDateTimeProvider clock,
+    IRequestLanguage language)
 {
     public async Task<AuthResponse> HandleAsync(LoginRequest request, CancellationToken cancellationToken = default)
     {
@@ -45,6 +46,7 @@ public sealed class LoginHandler(
         }
 
         user.RecordLogin(clock.UtcNow);
+        user.SetPreferredLanguage(language.Current);
         var (response, _) = sessions.Issue(user);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return response;

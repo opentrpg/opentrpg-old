@@ -1,3 +1,4 @@
+using System.Globalization;
 using OpenTrpg.Core.Application.Sessions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -13,6 +14,7 @@ internal sealed class ReminderDispatcher(
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
         var settings = options.Value;
         if (!settings.Enabled)
         {

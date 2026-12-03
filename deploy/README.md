@@ -1,112 +1,112 @@
-# Despliegue y operación
+# Deployment and operations
 
-Guía para alojar tu propia instancia del servidor con Docker Compose: `postgres` (datos) y `api`
-(ASP.NET Core). La API escucha directamente en un puerto del host y **tú pones delante tu propio
-reverse proxy** (nginx, Caddy, Traefik...) con TLS; el Compose no levanta ninguno. Todos los dominios y correos de los ejemplos
-(`dnd.example.com`, `admin@example.com`) son ficticios: sustitúyelos por los tuyos en `deploy/.env`,
-que está en `.gitignore` y nunca debe subirse al repositorio.
+Guide to hosting your own server instance with Docker Compose: `postgres` (data) and `api`
+(ASP.NET Core). The API listens directly on a host port and **you put your own reverse proxy in
+front of it** (nginx, Caddy, Traefik...) with TLS; the Compose file does not start one. All the
+domains and emails in the examples (`dnd.example.com`, `admin@example.com`) are fictitious: replace
+them with your own in `deploy/.env`, which is in `.gitignore` and must never be committed to the
+repository.
 
-## Requisitos
+## Requirements
 
-- Un host Linux con **Docker Engine 24+** y el plugin **Docker Compose v2** (`docker compose version`).
-- 1 vCPU, 1 GB de RAM y espacio para la base de datos, los ficheros subidos (mapas, PDF, APK) y las copias.
-- Un reverse proxy propio con TLS (ver [Reverse proxy](#reverse-proxy)) o una LAN/VPN de
-  confianza donde sirvas la API por HTTP.
-- Un servidor SMTP para los correos de alta, recuperación de contraseña y recordatorios de sesión
-  (cualquiera: tu proveedor de correo, un relay propio...).
+- A Linux host with **Docker Engine 24+** and the **Docker Compose v2** plugin (`docker compose version`).
+- 1 vCPU, 1 GB of RAM and space for the database, the uploaded files (maps, PDFs, APK) and the backups.
+- Your own reverse proxy with TLS (see [Reverse proxy](#reverse-proxy)) or a trusted LAN/VPN where
+  you serve the API over HTTP.
+- An SMTP server for the sign-up emails, password recovery and session reminders (any: your email
+  provider, your own relay...).
 
-## Primer arranque
+## First start
 
 ```bash
 cd deploy
-cp .env.sample .env      # rellenar todas las variables (ninguna tiene valor por defecto)
-docker compose pull      # descarga la imagen de la API indicada en API_IMAGE
+cp .env.sample .env      # fill in every variable (none has a default value)
+docker compose pull      # downloads the API image named in API_IMAGE
 docker compose up -d
-docker compose ps        # api y postgres deben quedar "healthy"
+docker compose ps        # api and postgres must end up "healthy"
 curl http://127.0.0.1:8080/health/ready
 ```
 
-- `JWT_SECRET`: genera uno con `openssl rand -base64 48`. Debe tener al menos 32 caracteres.
-- `PUBLIC_URL` (obligatoria): la URL pública con la que tus usuarios llegan a la API a través del
-  reverse proxy, por ejemplo `https://dnd.example.com` (esquema `http` o `https`, sin ruta ni barra
-  final). Es la que llevan los enlaces de los correos (alta, contraseña, recordatorios). La API no
-  arranca sin ella.
-- **Administrador inicial**: cuando la base de datos no tiene usuarios, abre
-  `https://dnd.example.com/admin` (tu `PUBLIC_URL` más `/admin`), rellena correo, nombre y contraseña
-  y pulsa «Crear administrador». Solo funciona **la primera vez**: en cuanto existe un usuario, la
-  página indica que la instancia ya está configurada. Después inicia sesión en la app con esos datos y
-  crea al resto de usuarios desde ella. Hazlo nada más arrancar la instancia: hasta que exista el primer
-  usuario, esa página está abierta a quien llegue a la URL.
-- Las **migraciones de base de datos se aplican solas** al arrancar la API
-  (`Database__AutoMigrate=true`), igual que la importación del catálogo SRD.
+- `JWT_SECRET`: generate one with `openssl rand -base64 48`. It must be at least 32 characters long.
+- `PUBLIC_URL` (required): the public URL your users use to reach the API through the reverse proxy,
+  for example `https://dnd.example.com` (`http` or `https` scheme, no path and no trailing slash). It
+  is the one used in the links of the emails (sign-up, password, reminders). The API does not start
+  without it.
+- **Initial administrator**: when the database has no users, open `https://dnd.example.com/admin`
+  (your `PUBLIC_URL` plus `/admin`), fill in email, name and password and click «Create
+  administrator». It only works **the first time**: as soon as a user exists, the page says the
+  instance is already set up. Then sign in to the app with those details and create the rest of the
+  users from there. Do it right after starting the instance: until the first user exists, that page is
+  open to anyone who reaches the URL.
+- **Database migrations are applied automatically** when the API starts
+  (`Database__AutoMigrate=true`), as is the import of the SRD catalogue.
 
-## Variables de `.env`
+## `.env` variables
 
-| Variable | Para qué sirve |
+| Variable | Purpose |
 |----------|----------------|
-| `API_IMAGE` | Imagen de la API en GitHub Packages (`:latest` o una versión fija `:X.Y.Z`, ambas publicadas por la CI en cada push a `master`). Para una compilada en local: `docker build -t opentrpg-api:local ../server` y `API_IMAGE=opentrpg-api:local` |
-| `API_BIND`, `API_PORT` | Dirección y puerto del host en los que escucha la API (`127.0.0.1` solo para un proxy local; `0.0.0.0` para exponerla en la LAN/VPN) |
-| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Base de datos |
-| `DB_AUTO_MIGRATE` | Aplicar las migraciones al arrancar la API (`true`) |
-| `ASPNETCORE_ENVIRONMENT` | `Production` (logs JSON) o `Development` (logs legibles, más detalle) |
-| `HTTP_LOGGING` | `true` registra cada petición y respuesta HTTP con sus cuerpos JSON; solo para diagnosticar (ver [Logs y salud](#logs-y-salud)) |
-| `PUBLIC_URL` | URL pública de la API tras tu reverse proxy (obligatoria, sin ruta ni barra final). Se usa en los enlaces de los correos |
-| `JWT_SECRET` | Firma de los tokens y de los enlaces de asistencia (mínimo 32 caracteres) |
-| `DEFAULT_TIME_ZONE` | Zona horaria IANA de las campañas nuevas (cada campaña puede cambiarla en sus ajustes) |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM_ADDRESS` | Correo saliente. Puerto `465` = TLS implícito, `587` = STARTTLS (se detecta por el puerto). El remitente debe estar autorizado para la cuenta |
-| `SMTP_CHECK_REVOCATION` | Comprobar revocación (CRL/OCSP) del certificado del SMTP. `false` con una CA propia que no publica CRL (si no, el envío falla con `unable to get certificate CRL`); la cadena y el host se validan siempre |
-| `CA_BUNDLE_HOST_PATH`, `SSL_CERT_FILE` | Fichero PEM del host con tu CA propia y la ruta donde se monta en el contenedor, a la que apunta `SSL_CERT_FILE` (deja el bundle del sistema si no tienes CA propia) |
+| `API_IMAGE` | API image in GitHub Packages (`:latest` or a fixed version `:<version>`, both published only by the tag release workflow). For one built locally: `docker build -t opentrpg-api:local ../server` and `API_IMAGE=opentrpg-api:local` |
+| `API_BIND`, `API_PORT` | Host address and port the API listens on (`127.0.0.1` only for a local proxy; `0.0.0.0` to expose it on the LAN/VPN) |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Database |
+| `DB_AUTO_MIGRATE` | Apply the migrations when the API starts (`true`) |
+| `ASPNETCORE_ENVIRONMENT` | `Production` (JSON logs) or `Development` (readable logs, more detail) |
+| `HTTP_LOGGING` | `true` logs every HTTP request and response with its JSON bodies; for diagnostics only (see [Logs and health](#logs-and-health)) |
+| `PUBLIC_URL` | Public URL of the API behind your reverse proxy (required, no path and no trailing slash). Used in the links of the emails |
+| `JWT_SECRET` | Signs the tokens and the attendance links (minimum 32 characters) |
+| `DEFAULT_TIME_ZONE` | IANA time zone of new campaigns (each campaign can change it in its settings) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM_ADDRESS` | Outgoing email. Port `465` = implicit TLS, `587` = STARTTLS (detected from the port). The sender must be authorised for the account |
+| `SMTP_CHECK_REVOCATION` | Check revocation (CRL/OCSP) of the SMTP certificate. `false` with your own CA that does not publish a CRL (otherwise sending fails with `unable to get certificate CRL`); the chain and the host are always validated |
+| `CA_BUNDLE_HOST_PATH`, `SSL_CERT_FILE` | PEM file on the host with your own CA and the path where it is mounted in the container, which `SSL_CERT_FILE` points to (leave the system bundle if you have no CA of your own) |
 
-### Ajustes opcionales
+### Optional settings
 
-Tienen un valor razonable dentro de la imagen. Para cambiarlos, añade la variable de entorno al
-servicio `api` del `docker-compose.yml`:
+They have a sensible value inside the image. To change them, add the environment variable to the
+`api` service in `docker-compose.yml`:
 
-| Variable de entorno | Por defecto | Para qué sirve |
+| Environment variable | Default | Purpose |
 |---------------------|-------------|----------------|
-| `Logging__LogLevel__Default` | `Information` | Nivel mínimo de logs: `Trace`, `Debug`, `Information`, `Warning`, `Error` |
-| `FileStorage__MaxUploadMegabytes` | `200` | Tamaño máximo de subida (ver [Límites de subida](#límites-de-subida)) |
-| `Reminders__Enabled`, `Reminders__PollSeconds` | `true`, `60` | Envío de recordatorios de sesión y frecuencia de comprobación |
-| `Smtp__Security` | `Auto` | `Auto`, `SslOnConnect`, `StartTls` o `None` |
-| `Smtp__FromName` | `OpenTRPG` | Nombre del remitente |
-| `SSL_CERT_DIR` | — | Alternativa a `SSL_CERT_FILE`: directorio de PEM procesado con `openssl rehash` |
-| `BACKUP_RETENTION_DAYS` (en `.env`) | `14` | Días que `backup.sh` conserva las copias |
+| `Logging__LogLevel__Default` | `Information` | Minimum log level: `Trace`, `Debug`, `Information`, `Warning`, `Error` |
+| `FileStorage__MaxUploadMegabytes` | `200` | Maximum upload size (see [Upload limits](#upload-limits)) |
+| `Reminders__Enabled`, `Reminders__PollSeconds` | `true`, `60` | Sending of session reminders and how often they are checked |
+| `Smtp__Security` | `Auto` | `Auto`, `SslOnConnect`, `StartTls` or `None` |
+| `Smtp__FromName` | `OpenTRPG` | Sender name |
+| `SSL_CERT_DIR` | — | Alternative to `SSL_CERT_FILE`: PEM directory processed with `openssl rehash` |
+| `BACKUP_RETENTION_DAYS` (in `.env`) | `14` | Days `backup.sh` keeps the backups |
 
-Cada recordatorio se calcula en la zona horaria de su campaña y los avisos (24 h y 2 h antes por
-defecto) los ajusta el DM en los ajustes de la campaña.
+Each reminder is computed in its campaign's time zone, and the DM adjusts the notice times (24 h and
+2 h before by default) in the campaign settings.
 
-## Correo con tu propio SMTP
+## Email with your own SMTP
 
-La API envía los correos de alta, recuperación de contraseña y recordatorios con MailKit. Con
-`SMTP_PORT=465` conecta con TLS implícito; con `587` usa STARTTLS.
+The API sends the sign-up, password recovery and reminder emails with MailKit. With
+`SMTP_PORT=465` it connects with implicit TLS; with `587` it uses STARTTLS.
 
-Si tu servidor de correo presenta un certificado firmado por **tu propia CA**, el contenedor debe
-confiar en ella. .NET en Linux respeta las variables estándar de OpenSSL, así que basta con montar
-el fichero y apuntar la variable:
+If your mail server presents a certificate signed by **your own CA**, the container must trust it.
+.NET on Linux honours the standard OpenSSL variables, so it is enough to mount the file and point
+the variable at it:
 
 ```bash
 # .env
-CA_BUNDLE_HOST_PATH=/ruta/a/tu/ca.pem
+CA_BUNDLE_HOST_PATH=/path/to/your/ca.pem
 ```
 
-El Compose lo monta en la ruta de `SSL_CERT_FILE`.
+The Compose file mounts it at the path in `SSL_CERT_FILE`.
 
-Alternativa con directorio: `SSL_CERT_DIR=/certs` con los PEM procesados por `openssl rehash /certs`
-(los nombres deben ser los hashes que genera ese comando). Nunca se desactiva la validación del
-certificado.
+Alternative with a directory: `SSL_CERT_DIR=/certs` with the PEMs processed by `openssl rehash /certs`
+(the names must be the hashes that command generates). Certificate validation is never disabled.
 
-Prueba rápida tras arrancar: crea un usuario desde la app o pide «He olvidado mi contraseña»; si el
-envío falla, `docker compose logs api | grep -i smtp` muestra el motivo.
+Quick test after starting: create a user from the app or request a password recovery email («Recover
+password»); if sending fails, `docker compose logs api | grep -i smtp` shows the reason.
 
 ## Reverse proxy
 
-La API escucha en `http://API_BIND:API_PORT` (por defecto `127.0.0.1:8080`). Un solo bloque en tu
-nginx la expone con TLS; los certificados los gestionas tú como con cualquier otro sitio (certbot,
-tu CA interna, etc.):
+The API listens on `http://API_BIND:API_PORT` (`127.0.0.1:8080` by default). A single block in your
+nginx exposes it with TLS; you manage the certificates as with any other site (certbot, your
+internal CA, etc.):
 
 ```nginx
-# En el bloque http (p. ej. /etc/nginx/conf.d/websocket-map.conf): "upgrade" solo cuando el cliente
-# lo pide, para que el resto de peticiones sigan cerrando la conexión con normalidad.
+# In the http block (e.g. /etc/nginx/conf.d/websocket-map.conf): "upgrade" only when the client
+# asks for it, so that the remaining requests keep closing the connection normally.
 map $http_upgrade $connection_upgrade {
     default upgrade;
     ''      close;
@@ -117,17 +117,17 @@ server {
     http2 on;
     server_name dnd.example.com;
 
-    ssl_certificate     /ruta/a/fullchain.pem;
-    ssl_certificate_key /ruta/a/privkey.pem;
+    ssl_certificate     /path/to/fullchain.pem;
+    ssl_certificate_key /path/to/privkey.pem;
 
-    # Igual o mayor que el límite de subida de la API (200 MB por defecto).
+    # Equal to or greater than the API upload limit (200 MB by default).
     client_max_body_size 200m;
 
     location / {
         proxy_pass         http://127.0.0.1:8080;
         proxy_http_version 1.1;
-        # La API usa Host y X-Forwarded-* para el esquema y el host correctos en sus logs;
-        # los enlaces de los correos salen de PUBLIC_URL.
+        # The API uses Host and X-Forwarded-* for the right scheme and host in its logs;
+        # the links in the emails come from PUBLIC_URL.
         proxy_set_header   Host              $http_host;
         proxy_set_header   X-Forwarded-Host  $http_host;
         proxy_set_header   X-Forwarded-Proto $scheme;
@@ -137,9 +137,9 @@ server {
         proxy_send_timeout 300s;
     }
 
-    # Hub de tiempo real (SignalR) en su propia ruta: WebSocket con tiempos de espera largos.
-    # Si tu nginx es anterior a 1.25 y no soporta WebSocket sobre HTTP/2, no pasa nada: el cliente
-    # negocia HTTP/1.1 para esta ruta.
+    # Real-time hub (SignalR) on its own path: WebSocket with long timeouts.
+    # If your nginx is older than 1.25 and does not support WebSocket over HTTP/2, it does not matter:
+    # the client negotiates HTTP/1.1 for this path.
     location /hubs/ {
         proxy_pass         http://127.0.0.1:8080;
         proxy_http_version 1.1;
@@ -157,259 +157,260 @@ server {
 }
 ```
 
-Todo va bajo `location /`: además de `/api`, la API sirve en la raíz las páginas de contraseña
-(`/set-password`), de asistencia (`/sessions/{id}`) y de creación del primer administrador (`/admin`), y Swagger (`/swagger`). Si el proxy corre en otra
-máquina, pon `API_BIND=0.0.0.0` y apunta `proxy_pass` a la IP del host.
+Everything goes under `location /`: besides `/api`, the API serves at the root the password pages
+(`/set-password`), the attendance pages (`/sessions/{id}`), the first-administrator creation page
+(`/admin`) and Swagger (`/swagger`). If the proxy runs on another machine, set `API_BIND=0.0.0.0` and
+point `proxy_pass` at the host's IP.
 
-**Tiempo real**: la app recibe los eventos de la campaña (descansos, daño, mensajes del DM...) por
-SignalR en `/hubs/campaign`. Las cabeceras `Upgrade`/`Connection` de arriba permiten WebSocket; si el
-proxy no lo negocia, SignalR cae solo a Server-Sent Events o long polling, que funcionan sin tocar
-nada pero con más latencia y peticiones. Caddy reenvía WebSocket sin configuración extra.
+**Real time**: the app receives the campaign events (rests, damage, DM messages...) over SignalR at
+`/hubs/campaign`. The `Upgrade`/`Connection` headers above allow WebSocket; if the proxy does not
+negotiate it, SignalR falls back on its own to Server-Sent Events or long polling, which work without
+changing anything but with more latency and more requests. Caddy forwards WebSocket with no extra
+configuration.
 
-**Límites de peticiones y diagnóstico**: cada usuario puede tener 5 conexiones abiertas al hub a la
-vez (`Realtime__MaxConnectionsPerUser`) y 30 intentos de conexión por minuto (`RateLimits__Hub__PermitLimit`,
-por usuario o por IP si no hay sesión; los sondeos de una conexión ya abierta no cuentan). El login
-admite 10 intentos por minuto por IP (`RateLimits__Login__PermitLimit`) y otros 10 por cuenta, sea cual
-sea la IP (`RateLimits__LoginAccount__PermitLimit`); la ventana se cambia con `…__WindowSeconds`. Al
-superarlos la API responde `429` con `Retry-After`. El límite por IP usa la IP que manda el proxy en
-`X-Forwarded-For` (sin esa cabecera todos los clientes compartirían la IP del proxy); como esa cabecera
-se puede falsear, el límite por cuenta es el que protege de verdad cada contraseña. Para cambiar un
-valor, añade la variable al bloque `environment` de `api` en `docker-compose.yml`. La pantalla
-«Servidor → Probar conexión» de la app comprueba la API, la sesión, el hub a través del proxy y el
-transporte usado (`GET /api/v1/realtime/status`); si no es WebSockets, revisa `Upgrade`/`Connection`.
+**Request limits and diagnostics**: each user can have 5 open connections to the hub at once
+(`Realtime__MaxConnectionsPerUser`) and 30 connection attempts per minute (`RateLimits__Hub__PermitLimit`,
+per user or per IP if there is no session; polls on an already open connection do not count). Login
+allows 10 attempts per minute per IP (`RateLimits__Login__PermitLimit`) and another 10 per account,
+whatever the IP (`RateLimits__LoginAccount__PermitLimit`); the window is changed with
+`…__WindowSeconds`. When exceeded, the API answers `429` with `Retry-After`. The per-IP limit uses the
+IP the proxy sends in `X-Forwarded-For` (without that header all clients would share the proxy's IP);
+since that header can be forged, the per-account limit is the one that really protects each password.
+To change a value, add the variable to the `environment` block of `api` in `docker-compose.yml`. The
+app's «Server → Test connection» screen checks the API, the session, the hub through the proxy and the
+transport used (`GET /api/v1/realtime/status`); if it is not WebSockets, check `Upgrade`/`Connection`.
 
-**CA propia o certificado autofirmado**: la app Android confía en los certificados de usuario del
-dispositivo. Instala tu CA en Ajustes → Seguridad → Credenciales de usuario (o fija la huella del
-certificado desde la pantalla «Servidor» de la app). Con Caddy basta `reverse_proxy 127.0.0.1:8080`
-dentro de su bloque de sitio.
+**Own CA or self-signed certificate**: the Android app trusts the user certificates on the device.
+Install your CA in Settings → Security → User credentials (or pin the certificate fingerprint from
+the app's «Server» screen). With Caddy, `reverse_proxy 127.0.0.1:8080` inside its site block is
+enough.
 
-**LAN o VPN sin TLS**: puedes prescindir del proxy y exponer la API directamente con
-`API_BIND=0.0.0.0`; sin proxy, pon en `PUBLIC_URL` esa dirección (p. ej. `http://192.168.1.50:8080`)
-para los enlaces. No lo hagas en Internet: contraseñas y
-tokens viajarían en claro.
+**LAN or VPN without TLS**: you can do without the proxy and expose the API directly with
+`API_BIND=0.0.0.0`; without a proxy, set that address in `PUBLIC_URL` (e.g. `http://192.168.1.50:8080`)
+for the links. Do not do this on the Internet: passwords and tokens would travel in clear text.
 
-## Actualización
+## Updating
 
 ```bash
 cd deploy
-./backup.sh                         # siempre antes de actualizar: las migraciones no son reversibles
+./backup.sh                         # always before updating: migrations are not reversible
 git pull
 
-# Imagen publicada en GitHub Packages (ghcr.io/<propietario>/opentrpg-api):
-#   - :latest, :X.Y.Z y :sha-<commit> → la CI las publica en cada push a master
-#     (X.Y.Z es la versión semántica que calcula GitVersion; ver "Versionado")
-# Cambia API_IMAGE en .env si quieres otra etiqueta y luego:
+# Image published in GitHub Packages (ghcr.io/<owner>/opentrpg-api):
+#   - :latest and :<version> → published only by the release workflow, when a v* tag is pushed
+#     (<version> is the contents of the VERSION file; see "Versioning")
+# Change API_IMAGE in .env if you want another tag, and then:
 docker compose pull api
 docker compose up -d
 ```
 
-La API aplica las **migraciones automáticamente** al arrancar; `docker compose logs api` muestra el
-resultado y `docker compose ps` debe volver a indicar `healthy`. Si el paquete de GHCR es privado,
-haz `docker login ghcr.io` antes con un token de acceso personal con permiso `read:packages`.
+The API applies the **migrations automatically** on start; `docker compose logs api` shows the
+result and `docker compose ps` must report `healthy` again. If the GHCR package is private, run
+`docker login ghcr.io` first with a personal access token with the `read:packages` scope.
 
-## Nombre anterior
+## Previous name
 
-El proyecto se llamaba antes `dnd-companion`. La imagen antigua ya no se publica y el proyecto de
-Compose (y con él los volúmenes) se llama `opentrpg`; una instalación con el nombre antiguo se vuelve
-a crear desde cero.
+The project used to be called `dnd-companion`. The old image is no longer published and the Compose
+project (and with it the volumes) is called `opentrpg`; an installation under the old name is
+recreated from scratch.
 
-## Logs y salud
+## Logs and health
 
-- Los logs de la API salen por consola en **JSON compacto** (un evento por línea) con `RequestId`
-  y `TraceId` en cada evento de una petición; las peticiones se resumen en una línea
-  (`RequestMethod`, `RequestPath`, `StatusCode`, `Elapsed`). Las sondas `/health*` no se registran.
-  Se ven con `docker compose logs -f api`, por ejemplo con `jq`:
+- The API logs go to the console as **compact JSON** (one event per line) with `RequestId` and
+  `TraceId` on every event of a request; requests are summarised in one line (`RequestMethod`,
+  `RequestPath`, `StatusCode`, `Elapsed`). The `/health*` probes are not logged. You can see them with
+  `docker compose logs -f api`, for example with `jq`:
 
   ```bash
   docker compose logs --no-log-prefix api | jq -c 'select(.StatusCode >= 500)'
   docker compose logs --no-log-prefix api | jq -c 'select(.RequestId == "0HNXXXXXXXXXX")'
   ```
 
-  El nivel se controla con `Logging__LogLevel__Default` en el servicio `api`; tras cambiarlo,
-  `docker compose up -d api`.
-- Para ver **cada petición y respuesta completas** (método, ruta, consulta, estado y cuerpos JSON,
-  hasta 64 KB por cuerpo), pon `HTTP_LOGGING=true` en `.env`, aplica con `docker compose up -d api` y
-  sigue los logs con `docker compose logs -f api`. Las cabeceras no se registran (el token de
-  `Authorization` nunca sale en los logs). Es un modo de diagnóstico: multiplica el volumen de logs y
-  deja en ellos los datos que envían los jugadores, así que vuelve a `false` en cuanto termines.
-- `GET /health`: la API responde (liveness). `GET /health/ready`: además PostgreSQL responde
-  (readiness); es el `healthcheck` del servicio `api` en el compose.
-- Estadísticas para el administrador: `GET /api/v1/admin/stats` devuelve la versión de la API, nº de
-  usuarios (activos y totales), campañas, personajes, sesiones programadas, ficheros (cantidad y
-  bytes) y la última release del APK:
+  The level is controlled with `Logging__LogLevel__Default` in the `api` service; after changing it,
+  run `docker compose up -d api`.
+- To see **every request and response in full** (method, path, query, status and JSON bodies, up to
+  64 KB per body), set `HTTP_LOGGING=true` in `.env`, apply it with `docker compose up -d api` and
+  follow the logs with `docker compose logs -f api`. Headers are not logged (the `Authorization` token
+  never appears in the logs). It is a diagnostic mode: it multiplies the log volume and leaves in
+  them the data players send, so set it back to `false` as soon as you are done.
+- `GET /health`: the API responds (liveness). `GET /health/ready`: PostgreSQL also responds
+  (readiness); it is the `healthcheck` of the `api` service in the compose file.
+- Statistics for the administrator: `GET /api/v1/admin/stats` returns the API version, number of
+  users (active and total), campaigns, characters, scheduled sessions, files (count and bytes) and
+  the latest APK release:
 
   ```bash
   curl -fsS -H "Authorization: Bearer $TOKEN" https://dnd.example.com/api/v1/admin/stats
   ```
 
-  (`$TOKEN` se obtiene como se explica en [Publicar una versión del APK](#publicar-una-versión-del-apk).)
+  (`$TOKEN` is obtained as explained in [Publishing an APK release](#publishing-an-apk-release).)
 
-## Copias de seguridad
+## Backups
 
-`./backup.sh` guarda en `deploy/backups/`:
+`./backup.sh` saves to `deploy/backups/`:
 
-- `dnd-<fecha>.sql.gz`: volcado de PostgreSQL (`pg_dump`).
-- `files-<fecha>.tgz`: contenido del volumen de ficheros (mapas, retratos, PDF, APK), con
-  `docker run --rm -v opentrpg_files:/data ... tar czf`. El volumen se llama
-  `<proyecto>_files` y el proyecto es `opentrpg` (campo `name` del compose); si lo has
-  renombrado, exporta `FILES_VOLUME=<nombre>` (consulta `docker volume ls`).
+- `dnd-<date>.sql.gz`: PostgreSQL dump (`pg_dump`).
+- `files-<date>.tgz`: contents of the files volume (maps, portraits, PDFs, APK), with
+  `docker run --rm -v opentrpg_files:/data ... tar czf`. The volume is called
+  `<project>_files` and the project is `opentrpg` (the `name` field of the compose file); if you have
+  renamed it, export `FILES_VOLUME=<name>` (check `docker volume ls`).
 
-Borra las copias de más de 14 días (`BACKUP_RETENTION_DAYS`). Prográmalo en el cron del host y copia
-`backups/` fuera de la máquina (otro disco, `rsync`, almacenamiento de objetos):
+It deletes backups older than 14 days (`BACKUP_RETENTION_DAYS`). Schedule it in the host's cron and
+copy `backups/` off the machine (another disk, `rsync`, object storage):
 
 ```cron
-0 4 * * * /ruta/al/repo/deploy/backup.sh >> /var/log/dnd-backup.log 2>&1
+0 4 * * * /path/to/repo/deploy/backup.sh >> /var/log/dnd-backup.log 2>&1
 ```
 
-### Restauración
+### Restore
 
-Elige una pareja de copias (`dnd-X.sql.gz` y `files-X.tgz`, de la misma fecha). Para volver al
-estado de la copia sobre una instalación en marcha:
+Pick a pair of backups (`dnd-X.sql.gz` and `files-X.tgz`, from the same date). To go back to the
+state of the backup on a running installation:
 
 ```bash
 cd deploy
-POSTGRES_USER=dnd POSTGRES_DB=dnd        # los valores de tu .env
+POSTGRES_USER=dnd POSTGRES_DB=dnd        # the values from your .env
 docker compose stop api
 
-# Base de datos: recrearla y cargar el volcado
+# Database: recreate it and load the dump
 docker compose exec -T postgres psql -U "$POSTGRES_USER" -d postgres \
   -c "DROP DATABASE IF EXISTS $POSTGRES_DB" -c "CREATE DATABASE $POSTGRES_DB"
 gunzip -c backups/dnd-X.sql.gz | docker compose exec -T postgres psql -U "$POSTGRES_USER" "$POSTGRES_DB"
 
-# Ficheros: vaciar el volumen y extraer la copia (como root; la imagen usa el UID 1654)
+# Files: empty the volume and extract the backup (as root; the image uses UID 1654)
 docker run --rm -v opentrpg_files:/data -v "$PWD/backups:/backup" alpine:3.20 \
   sh -c 'find /data -mindepth 1 -delete && tar xzf /backup/files-X.tgz -C /data && chown -R 1654:1654 /data'
 
 docker compose up -d
 ```
 
-En una máquina nueva: haz primero el [primer arranque](#primer-arranque) hasta `docker compose up -d`,
-restaura con los comandos anteriores y comprueba con `docker compose ps` y `GET /health/ready`. Usa la
-misma `JWT_SECRET` que la instalación original si quieres conservar los enlaces de asistencia ya
-enviados por correo.
+On a new machine: first do the [first start](#first-start) up to `docker compose up -d`, restore
+with the commands above and check with `docker compose ps` and `GET /health/ready`. Use the same
+`JWT_SECRET` as the original installation if you want to keep the attendance links already sent by
+email.
 
-## Rotación de `JWT_SECRET`
+## Rotating `JWT_SECRET`
 
 ```bash
-openssl rand -base64 48            # copiar el valor a JWT_SECRET en .env
-docker compose up -d api           # recrea la API con el secreto nuevo
+openssl rand -base64 48            # copy the value to JWT_SECRET in .env
+docker compose up -d api           # recreates the API with the new secret
 ```
 
-Con el secreto nuevo dejan de valer los tokens de acceso emitidos (15 minutos de vida; la app
-obtiene otros automáticamente con su token de refresco) y los **enlaces de asistencia de los
-correos ya enviados** (los recordatorios nuevos llevarán enlaces válidos). Para cerrar además todas
-las sesiones y obligar a iniciar sesión de nuevo:
+With the new secret, the access tokens already issued stop being valid (15-minute lifetime; the app
+obtains new ones automatically with its refresh token), and so do the **attendance links in the
+emails already sent** (new reminders will carry valid links). To also close all sessions and force
+everyone to sign in again:
 
 ```bash
 docker compose exec -T postgres psql -U dnd dnd -c 'DELETE FROM "RefreshTokens"'
 ```
 
-Rota el secreto si sospechas que se ha filtrado y, de forma periódica, en las fechas que decidas.
+Rotate the secret if you suspect it has leaked and, periodically, on the dates you decide.
 
-## Límites de subida
+## Upload limits
 
-El tamaño máximo de un fichero (mapa, PDF, APK) es de 200 MB por defecto y se aplica
-en dos sitios que deben coincidir:
+The maximum size of a file (map, PDF, APK) is 200 MB by default and is enforced in two places that
+must match:
 
-1. **API**: `FileStorage__MaxUploadMegabytes` en el servicio `api` del Compose (200 por defecto). Responde `413` por encima.
-2. **Tu reverse proxy**: `client_max_body_size` en nginx (Caddy no limita por defecto). El proxy
-   responde `413` antes de que la petición llegue a la API.
+1. **API**: `FileStorage__MaxUploadMegabytes` in the `api` service of the Compose file (200 by default). It answers `413` above it.
+2. **Your reverse proxy**: `client_max_body_size` in nginx (Caddy does not limit by default). The proxy
+   answers `413` before the request reaches the API.
 
-Para cambiarlo, edita ambos y aplica: `docker compose up -d` y recarga tu proxy. Deja siempre el
-proxy con el mismo valor o más que la API.
+To change it, edit both and apply: `docker compose up -d` and reload your proxy. Always leave the
+proxy at the same value as the API or higher.
 
-## Mudar usuarios y campañas a otro servidor
+## Moving users and campaigns to another server
 
-Los usuarios se exportan e importan desde Admin › Usuarios (sin contraseñas: reciben de nuevo el
-correo de alta) y cada campaña como archivo `.otrpg` desde sus Ajustes, para importarla desde Inicio
-en el otro servidor. El tamaño de los archivos de campaña se limita con `Import__MaxCampaignArchiveMb`
-(512 por defecto), `Import__MaxCampaignArchiveUncompressedMb` (2048) e
-`Import__MaxCampaignArchiveJsonMb` (64); si los cambias, ajusta también `client_max_body_size` de tu
-proxy para `/api/v1/campaigns/import`. Guía completa en
+Users are exported and imported from Admin › Users (without passwords: they receive the sign-up
+email again) and each campaign as an `.otrpg` file from its Settings, to be imported from Home on the
+other server. The size of campaign files is limited by `Import__MaxCampaignArchiveMb` (512 by
+default), `Import__MaxCampaignArchiveUncompressedMb` (2048) and `Import__MaxCampaignArchiveJsonMb`
+(64); if you change them, also adjust your proxy's `client_max_body_size` for
+`/api/v1/campaigns/import`. Full guide in
 [`docs/export-import.md`](../docs/export-import.md).
 
-## SRD en PDF para la biblioteca
+## SRD PDF for the library
 
-El PDF del SRD 5.1 (CC-BY 4.0) no se incluye en el repositorio. Para que aparezca como documento del
-sistema en la biblioteca, descárgalo de la fuente oficial, nómbralo `SRD_CC_v5.1.pdf` y cópialo al
-volumen de ficheros, dentro de `system/`:
+The SRD 5.1 PDF (CC-BY 4.0) is not included in the repository. For it to appear as a system document
+in the library, download it from the official source, name it `SRD_CC_v5.1.pdf` and copy it to the
+files volume, inside `system/`:
 
 ```bash
 docker compose exec api mkdir -p /data/files/system
 docker compose cp ./SRD_CC_v5.1.pdf api:/data/files/system/SRD_CC_v5.1.pdf
-docker compose restart api          # se registra al arrancar; es idempotente
+docker compose restart api          # it is registered on start; it is idempotent
 ```
 
-El archivo debe ser legible por todos (`chmod 644` antes de copiarlo). Los documentos del sistema no se
-pueden borrar desde la app.
+The file must be readable by everyone (`chmod 644` before copying it). System documents cannot be
+deleted from the app.
 
-## Paquetes de contenido
+## Content packs
 
-El repositorio y la imagen solo traen el SRD 5.1. Para usar en tu instancia subclases, objetos,
-conjuros, razas o trasfondos de material que poseas, crea un **paquete de contenido** JSON con el
-formato de [`docs/content-packs.md`](../docs/content-packs.md) e impórtalo como administrador:
+The repository and the image only ship the SRD 5.1. To use subclasses, items, spells, races or
+backgrounds from material you own in your instance, create a JSON **content pack** with the format of
+[`docs/content-packs.md`](../docs/content-packs.md) and import it as an administrator:
 
-- **Desde la app**: Administración → Contenido → "Importar paquete". La lista muestra la versión, la
-  fecha y los recuentos; si el paquete tiene errores, se listan con su ruta
-  (`items[3].modifiers[0].kind: ...`) y no se importa nada.
-- **Con `curl`** (con `$URL` y `$TOKEN` como en [Publicar una versión del APK](#publicar-una-versión-del-apk)):
+- **From the app**: Administration → Content → "Import pack". The list shows the version, the date
+  and the counts; if the pack has errors, they are listed with their path
+  (`items[3].modifiers[0].kind: ...`) and nothing is imported.
+- **With `curl`** (with `$URL` and `$TOKEN` as in [Publishing an APK release](#publishing-an-apk-release)):
 
   ```bash
   curl --fail-with-body -X POST "$URL/api/v1/admin/content-packs" \
-    -H "Authorization: Bearer $TOKEN" -F "file=@reinos-ejemplo.json;type=application/json"
+    -H "Authorization: Bearer $TOKEN" -F "file=@example-realms.json;type=application/json"
   ```
 
-Reimportar un paquete con el mismo `id` reemplaza su contenido (los objetos conservan su
-identificador, así que los inventarios no se rompen). Borrarlo quita su contenido del catálogo; los
-personajes que lo usaban siguen cargando y la ficha lo marca como "contenido no disponible".
+Re-importing a pack with the same `id` replaces its content (items keep their identifier, so
+inventories do not break). Deleting it removes its content from the catalogue; the characters that
+used it still load and the sheet marks it as "content unavailable".
 
-Los paquetes viven en la base de datos: la [copia de seguridad](#copias-de-seguridad) los incluye y
-se restauran con ella. Guarda los ficheros JSON fuera del repositorio (la carpeta `content-packs/`
-está en `.gitignore`) y **no los subas nunca** a un repositorio público: su contenido suele tener
-copyright.
+Packs live in the database: the [backup](#backups) includes them and they are restored with it. Keep
+the JSON files outside the repository (the `content-packs/` folder is in `.gitignore`) and **never
+upload them** to a public repository: their content is usually copyrighted.
 
-## Publicar una versión del APK
+## Publishing an APK release
 
-La app avisa de las versiones nuevas leyendo las releases públicas del repositorio en GitHub
-(`GET https://api.github.com/repos/opentrpg/opentrpg/releases`, anónimo): si la más alta es mayor
-que la instalada, ofrece descargar el APK (Android) o el AppImage (Linux) en el navegador. Solo
-consulta cuando el usuario lo pide en **Perfil → Buscar actualizaciones** o, si encendió
-**Avisar de versiones nuevas**, al abrir la app como mucho una vez al día. No hace falta ningún
-*secret* ni subir nada al servidor.
+The app announces new versions by reading the repository's public releases on GitHub
+(`GET https://api.github.com/repos/opentrpg/opentrpg/releases`, anonymous): if the highest one is
+greater than the installed one, it offers to download the APK (Android) or the AppImage (Linux) in
+the browser. It only checks when the user asks for it in **Profile → Check for updates** or, if they
+turned on **Notify about new versions**, when opening the app at most once a day. No *secret* is
+needed and nothing has to be uploaded to the server.
 
-Cada push a `master` produce, con la misma versión `X.Y.Z`:
+Each `v*` tag pushed to the repository produces, with the same version `X.Y.Z`:
 
-- la release de GitHub **`vX.Y.Z`** (pestaña **Releases**) con el APK firmado con el keystore de los
-  *secrets* (sin keystore, firma de depuración y marcada como prerelease); el mismo APK queda como
-  artefacto de la ejecución;
-- la imagen `ghcr.io/<propietario>/opentrpg-api:X.Y.Z` (y `:latest`), que responde esa versión
-  en `GET /api/v1/app/info`.
+- the GitHub release **`vX.Y.Z`** (**Releases** tab) with the APK signed with the keystore from the
+  *secrets* (without a keystore, signed with the debug key and marked as a prerelease); the same APK
+  is kept as an artifact of the run;
+- the image `ghcr.io/<owner>/opentrpg-api:X.Y.Z` (and `:latest`), which reports that version in
+  `GET /api/v1/app/info`.
 
-### Versionado
+### Versioning
 
-Versión semántica (`MAYOR.MENOR.PARCHE`) calculada por **GitVersion** con `GitVersion.yml` en la
-raíz del repositorio:
+The version is maintained by hand in the `VERSION` file at the repository root, in semantic
+versioning (`MAJOR.MINOR.PATCH`):
 
-- Cada push a `master` sube el **parche** respecto a la última etiqueta `vX.Y.Z` (la crea la propia
-  CI al publicar la release): `0.2.0` → `0.2.1` → `0.2.2`.
-- Para subir la **menor** o la **mayor**, incluye en el mensaje de algún commit del push
-  `+semver: minor` (o `feature`) o `+semver: major` (o `breaking`). `+semver: none` no incrementa.
-- Las otras ramas calculan una pre-release con el nombre de la rama (`0.2.1-mi-rama.3`) y no publican.
-- En local: `dotnet tool install -g GitVersion.Tool` y `dotnet-gitversion` desde la raíz.
+- To release, edit `VERSION`, merge the change, and push a tag `vX.Y.Z` that matches it exactly
+  (`git tag v1.0.1 && git push origin v1.0.1`). The release workflow
+  (`.github/workflows/release.yml`) refuses to publish if the tag and `VERSION` differ.
+- Images and release assets are published only by that tag workflow. Pull requests run the full
+  validation and pushes to `master` only build (`.github/workflows/ci.yml`); neither publishes
+  anything.
+- Image tags are `:<version>` (for example `:1.0.1`) and `:latest`.
 
-En el APK, `versionName` es la versión semántica y `versionCode` (`buildNumber`) el número de
-ejecución de la CI, que siempre crece; la app compara `versionName` con la etiqueta de la release
-para avisar de actualizaciones.
+In the APK, `versionName` is the semantic version and `versionCode` (`buildNumber`) is derived from
+it, so it always grows with the version; the app compares `versionName` with the release tag to
+announce updates.
 
-Android no actualiza una app instalada con un APK firmado con otra clave: al pasar de la clave de
-depuración a tu keystore (o viceversa) hay que desinstalar antes.
+Android does not update an installed app with an APK signed with a different key: when switching from
+the debug key to your keystore (or vice versa) you must uninstall first.
 
-Para servir un APK desde tu propio servidor (por ejemplo, una instancia sin salida a internet),
-la API sigue aceptando releases; la app ya no las consulta:
+To serve an APK from your own server (for example, an instance with no internet access), the API
+still accepts releases; the app no longer queries them:
 
 ```bash
 URL=https://dnd.example.com
-# El token de acceso dura 15 minutos: pídelo justo antes de usarlo.
+# The access token lasts 15 minutes: request it right before using it.
 TOKEN=$(curl -fsS -X POST "$URL/api/v1/auth/login" \
   -H 'Content-Type: application/json' \
   -d '{"email":"admin@example.com","password":"..."}' | jq -r .accessToken)
@@ -419,42 +420,42 @@ curl --fail-with-body -X POST "$URL/api/v1/admin/releases" \
   -F "file=@opentrpg-1.2.0.apk;type=application/vnd.android.package-archive" \
   --form-string "version=1.2.0" \
   --form-string "buildNumber=12" \
-  --form-string "notes=Mejoras en la hoja de personaje" \
+  --form-string "notes=Character sheet improvements" \
   --form-string "isMandatory=false"
 ```
 
-- `version` es semver simple (`1.2.0`) y `buildNumber` un entero que crece con cada compilación
-  (la CI usa el número de ejecución). Ambos deben ser únicos: si se repiten, responde `409`.
-- También se acepta JSON con el `fileId` de un APK subido antes con `kind=AppRelease` a
-  `POST /api/v1/files`.
-- `GET /api/v1/admin/releases` lista las releases y `DELETE /api/v1/admin/releases/{id}` borra una
-  (con su APK). `GET /api/v1/app/latest` responde `204` si no hay ninguna.
-- El límite de subida de la sección anterior también afecta al APK.
+- `version` is plain semver (`1.2.0`) and `buildNumber` an integer that grows with every build
+  (the CI derives it from `VERSION`). Both must be unique: if repeated, it answers `409`.
+- JSON with the `fileId` of an APK previously uploaded with `kind=AppRelease` to
+  `POST /api/v1/files` is also accepted.
+- `GET /api/v1/admin/releases` lists the releases and `DELETE /api/v1/admin/releases/{id}` deletes one
+  (with its APK). `GET /api/v1/app/latest` answers `204` if there are none.
+- The upload limit from the previous section also applies to the APK.
 
-### Secrets del repositorio para la CI
+### Repository secrets for the CI
 
-| Secret | Contenido |
+| Secret | Content |
 |--------|-----------|
-| `ANDROID_KEYSTORE_BASE64` | (recomendado) Keystore de firma en base64 (`base64 -w0 upload-keystore.jks`). Sin él se firma con la clave de depuración |
-| `ANDROID_KEYSTORE_PASSWORD` | Contraseña del keystore |
-| `ANDROID_KEY_ALIAS` | Alias de la clave |
-| `ANDROID_KEY_PASSWORD` | Contraseña de la clave |
+| `ANDROID_KEYSTORE_BASE64` | (recommended) Signing keystore in base64 (`base64 -w0 upload-keystore.jks`). Without it the APK is signed with the debug key |
+| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
+| `ANDROID_KEY_ALIAS` | Key alias |
+| `ANDROID_KEY_PASSWORD` | Key password |
 
-Crear el keystore una sola vez:
+Create the keystore only once:
 
 ```bash
 keytool -genkeypair -v -keystore upload-keystore.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
-base64 -w0 upload-keystore.jks   # valor de ANDROID_KEYSTORE_BASE64
+base64 -w0 upload-keystore.jks   # value of ANDROID_KEYSTORE_BASE64
 ```
 
-Guarda el keystore y sus contraseñas fuera del repositorio: si lo pierdes no podrás publicar
-actualizaciones que Android acepte sobre la app ya instalada.
+Keep the keystore and its passwords outside the repository: if you lose it you will not be able to
+publish updates that Android accepts over the already installed app.
 
-### Firma del APK en Gradle
+### APK signing in Gradle
 
-La CI escribe `app/android/key.properties` (ignorado por git) y el keystore en
-`app/android/app/upload-keystore.jks`, y falla si `app/android/app/build.gradle.kts` no lee ese
-fichero. La configuración de firma `release` de ese fichero debe ser:
+The CI writes `app/android/key.properties` (ignored by git) and the keystore to
+`app/android/app/upload-keystore.jks`, and fails if `app/android/app/build.gradle.kts` does not read
+that file. The `release` signing configuration in that file must be:
 
 ```kotlin
 import java.io.FileInputStream
@@ -478,7 +479,7 @@ android {
     }
     buildTypes {
         release {
-            // Sin key.properties (compilaciones locales) se firma con la clave de depuración.
+            // Without key.properties (local builds) it is signed with the debug key.
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
             } else {
@@ -489,6 +490,6 @@ android {
 }
 ```
 
-(`import` va al principio del fichero, antes de `plugins { ... }`.) Para generar un keystore:
+(`import` goes at the top of the file, before `plugins { ... }`.) To generate a keystore:
 `keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`.
 

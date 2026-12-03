@@ -1,9 +1,9 @@
 name: opentrpg
 
-# Toda la configuración viene de .env (copia de .env.sample): sin valores fijos ni por defecto aquí.
-# Ajustes menos habituales (nivel de log, límite de subida, recordatorios, seguridad SMTP...) tienen
-# un valor razonable dentro de la imagen; se pueden añadir aquí como variables de entorno si hace falta
-# (ver deploy/README.md, "Ajustes opcionales").
+# All configuration comes from .env (a copy of .env.sample): no fixed or default values here.
+# Less common settings (log level, upload limit, reminders, SMTP security...) have a sensible value
+# inside the image; they can be added here as environment variables if needed
+# (see deploy/README.md, "Optional settings").
 
 services:
   postgres:
@@ -41,7 +41,7 @@ services:
       Smtp__Password: ${SMTP_PASSWORD}
       Smtp__FromAddress: ${SMTP_FROM_ADDRESS}
       Smtp__CheckCertificateRevocation: ${SMTP_CHECK_REVOCATION}
-      # CA propia para el SMTP u otras conexiones TLS salientes (OpenSSL la carga junto a las públicas).
+      # Own CA for the SMTP or other outgoing TLS connections (OpenSSL loads it along with the public ones).
       SSL_CERT_FILE: ${SSL_CERT_FILE}
     ports:
       - "${API_BIND}:${API_PORT}:8080"

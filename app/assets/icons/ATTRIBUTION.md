@@ -1,16 +1,16 @@
-# Iconos
+# Icons
 
-Los iconos de esta carpeta son **obra original de este proyecto**, dibujados a mano para la app,
-y se distribuyen bajo la misma licencia que el resto del repositorio. No proceden de ninguna
-colección de terceros, por lo que no requieren atribución adicional.
+The icons in this folder are **original work of this project**, drawn by hand for the app, and are
+distributed under the same licence as the rest of the repository. They do not come from any
+third-party collection, so they require no additional attribution.
 
-Formato común:
+Common format:
 
-- SVG con `viewBox="0 0 24 24"`, solo trazo (`fill="none"`), `stroke="currentColor"`,
-  `stroke-width="2"`, extremos y uniones redondeados.
-- Estilo "talla en piedra": segmentos rectos y esquinas marcadas, legibles a 20 px.
-- El nombre del fichero coincide con el miembro de `AppIcons` (`lib/core/theme/icons.dart`); la
-  app los tiñe con `ColorFilter.mode(color, BlendMode.srcIn)`.
+- SVG with `viewBox="0 0 24 24"`, stroke only (`fill="none"`), `stroke="currentColor"`,
+  `stroke-width="2"`, rounded caps and joins.
+- "Stone carving" style: straight segments and sharp corners, legible at 20 px.
+- The file name matches the `AppIcons` member (`lib/core/theme/icons.dart`); the app tints them with
+  `ColorFilter.mode(color, BlendMode.srcIn)`.
 
-Para añadir un icono: dibujarlo con las mismas reglas, guardarlo aquí como `<nombre>.svg` y
-añadir el miembro correspondiente a `AppIcons` con un icono Material de respaldo.
+To add an icon: draw it with the same rules, save it here as `<name>.svg` and add the matching member
+to `AppIcons` with a Material fallback icon.

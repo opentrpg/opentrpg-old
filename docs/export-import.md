@@ -1,65 +1,65 @@
-# Exportar e importar entre servidores
+# Exporting and importing between servers
 
-Guía del operador para mudar usuarios y campañas de una instancia de OpenTRPG a otra. Las decisiones
-están en [ADR 0012](ADR/0012-exportar-importar-entre-servidores.md).
+Operator guide to move users and campaigns from one OpenTRPG instance to another. The decisions are
+in [ADR 0012](ADR/0012-exportar-importar-entre-servidores.md).
 
-## Usuarios
+## Users
 
-1. En el servidor de origen, como administrador: **Admin › Usuarios › Exportar usuarios**
-   (todos o solo los miembros de una campaña). La app guarda `opentrpg-usuarios-AAAAMMDD.json`.
+1. On the source server, as administrator: **Admin › Users › Export users** (all of them or only the
+   members of a campaign). The app saves `opentrpg-users-YYYYMMDD.json`.
    API: `GET /api/v1/admin/users/export[?campaignId=…]`.
-2. En el destino, como administrador: **Importar usuarios**, elige el JSON y revisa la vista previa:
-   - *Se crearán*: cuentas nuevas;
-   - *Se omiten*: el correo ya existe (no se modifica) o está repetido en el archivo;
-   - *No válidos*: con el motivo.
-3. Marca o desmarca **Enviar los correos de alta** y confirma. Cada persona elige su contraseña con el
-   correo. Si el SMTP falla, las cuentas quedan creadas: reenvía el correo desde la lista
-   ("Reenviar correo de alta"). Las cuentas inactivas no reciben correo hasta que las actives.
+2. On the destination, as administrator: **Import users**, choose the JSON and review the preview:
+   - *Will be created*: new accounts;
+   - *Skipped*: the email already exists (it is not modified) or is repeated in the file;
+   - *Invalid*: with the reason.
+3. Check or uncheck **Send sign-up emails** and confirm. Each person chooses their password with the
+   email. If the SMTP fails, the accounts are still created: resend the email from the list
+   ("Resend sign-up email"). Inactive accounts do not receive an email until you activate them.
 
-El archivo **no contiene contraseñas ni tokens**; aun así lleva correos: trátalo como dato personal y
-bórralo después de importarlo. Límites: 5 MB y 10.000 usuarios.
+The file **contains no passwords or tokens**; even so it contains emails: treat it as personal data
+and delete it after importing. Limits: 5 MB and 10,000 users.
 
-## Campañas
+## Campaigns
 
-1. Importa antes en el destino los **paquetes de contenido** que use la campaña (no viajan en el
-   archivo; el manifiesto solo los nombra).
-2. En el origen, el propietario de la campaña (o un administrador): **Campaña › Ajustes › Exportar
-   campaña**. La app descarga el `.otrpg` con su progreso y lo guarda o comparte.
+1. First import on the destination the **content packs** the campaign uses (they do not travel in the
+   archive; the manifest only names them).
+2. On the source, the campaign owner (or an administrator): **Campaign › Settings › Export
+   campaign**. The app downloads the `.otrpg` with its progress and saves or shares it.
    API: `GET /api/v1/campaigns/{id}/export`.
-3. En el destino, cualquier usuario activo: **Inicio › Importar campaña**, elige el `.otrpg`. La vista
-   previa muestra recuentos, tamaño, avisos y los paquetes que faltan (en dorado). Si faltan, puedes
-   importarla igualmente: lo elegido de esos paquetes aparece como inválido para sustituirlo y sus
-   objetos quedan como objetos hechos a mano con su nombre.
-   API: `POST /api/v1/campaigns/import?dryRun=true` y después sin `dryRun` (y
-   `allowMissingPacks=true` si hace falta), `multipart/form-data` con el campo `file`.
-4. Se crea una **campaña nueva** de quien importa. Invita a los jugadores con el flujo normal y abre
-   **Asignar personajes** (también desde el aviso "N personajes sin asignar"): cada personaje muestra
-   quién lo llevaba y un selector de jugador. Al asignarlo, sus mensajes secretos pasan al jugador.
+3. On the destination, any active user: **Home › Import campaign**, choose the `.otrpg`. The preview
+   shows counts, size, warnings and the missing packs (in gold). If any are missing, you can still
+   import it: what was chosen from those packs appears as invalid so it can be replaced, and their
+   items remain as hand-made items with their name.
+   API: `POST /api/v1/campaigns/import?dryRun=true` and then without `dryRun` (and
+   `allowMissingPacks=true` if needed), `multipart/form-data` with the `file` field.
+4. A **new campaign** owned by the importer is created. Invite the players with the normal flow and
+   open **Assign characters** (also from the "N unassigned characters" notice): each character shows
+   who played it and a player selector. When assigned, their secret messages pass to the player.
 
-### Qué viaja
+### What travels
 
-Campaña y ajustes, personajes con su hoja del sistema, inventarios, objetos propios (homebrew),
-tiendas, alijo, transacciones, lore con adjuntos, mapas con puntos y niebla, sesiones (con resumen),
-mensajes secretos, documentos recomendados, solicitudes de cambio y de descanso **resueltas** y los
-ficheros que usan.
+Campaign and settings, characters with their system sheet, inventories, custom (homebrew) items,
+shops, stash, transactions, lore with attachments, maps with points and fog, sessions (with summary),
+secret messages, recommended documents, **resolved** change and rest requests, and the files they
+use.
 
-### Qué no viaja
+### What does not travel
 
-Usuarios, contraseñas y correos; invitaciones y transferencias de propiedad; recordatorios (se
-regeneran) y RSVP; solicitudes pendientes; el contenido de los paquetes de contenido. Un documento de
-la biblioteca que no exista ya en el destino solo se importa si quien importa es administrador.
+Users, passwords and emails; invitations and ownership transfers; reminders (they are regenerated)
+and RSVPs; pending requests; the content of the content packs. A library document that does not
+already exist on the destination is only imported if the importer is an administrator.
 
-### Límites
+### Limits
 
-| Variable | Por defecto | Qué limita |
+| Variable | Default | What it limits |
 |---|---|---|
-| `Import__MaxCampaignArchiveMb` | 512 | tamaño del `.otrpg` subido |
-| `Import__MaxCampaignArchiveUncompressedMb` | 2048 | total de sus entradas descomprimidas |
-| `Import__MaxCampaignArchiveJsonMb` | 64 | cada JSON descomprimido |
-| `FileStorage__MaxUploadMegabytes` | 200 | cada fichero del archivo |
+| `Import__MaxCampaignArchiveMb` | 512 | size of the uploaded `.otrpg` |
+| `Import__MaxCampaignArchiveUncompressedMb` | 2048 | total of its uncompressed entries |
+| `Import__MaxCampaignArchiveJsonMb` | 64 | each uncompressed JSON |
+| `FileStorage__MaxUploadMegabytes` | 200 | each file in the archive |
 
-El reverse proxy debe aceptar cuerpos del tamaño del archivo (`client_max_body_size` en nginx) en
+The reverse proxy must accept bodies the size of the archive (`client_max_body_size` in nginx) on
 `/api/v1/campaigns/import`.
 
-Un archivo dañado o manipulado (rutas fuera del archivo, enlaces, bomba de compresión, hash que no
-coincide, imagen falsa, referencias rotas) se rechaza con 400 y su motivo, sin crear nada.
+A damaged or tampered archive (paths outside the archive, links, compression bomb, hash mismatch,
+fake image, broken references) is rejected with 400 and its reason, without creating anything.

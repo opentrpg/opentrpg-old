@@ -1,6 +1,6 @@
 ---
 name: OpenTRPG
-description: Companion de rol de mesa presencial con la identidad "dados de resina" sobre una noche violeta.
+description: In-person tabletop RPG companion with a "resin dice" identity over a violet night.
 colors:
   ember: "#B77CFF"
   old-gold: "#F3C55A"
@@ -215,26 +215,26 @@ Colors: primary: ember #B77CFF; secondary: old-gold #F3C55A; tertiary: arcane #6
 Fonts: Cinzel (display, headline, title, title-section); Atkinson Hyperlegible Next (hp-figure, numeric, body, body-small, label, tab, nav-label, badge)
 Spacing: xs 4px, sm 8px, md 16px, lg 20px, touch 48px, fab-clearance 96px, list-pane 420px
 Radius: field 4px, tab-indicator 3px, hp-bar 6px, chip 8px, control 10px, card 12px, resin 16px, dialog 20px, full 9999px
-North Star: "El set de dados de resina sobre la mesa de noche"
+North Star: "The resin dice set on the night table"
 Rules:
-- The Color-Works Rule. Cada acento tiene un oficio: `ember` actúa, `blood` hiere, `moss` cura, `arcane` es magia, `old-gold` es lo que espera tu decisión o tu turno.
+- The Color-Works Rule. Each accent has a job: `ember` acts, `blood` hurts, `moss` heals, `arcane` is magic, `old-gold` is whatever awaits your decision or your turn.
 - (+9 more)
 Elevation:
-- FAB estándar (elevación 3; 4 al pasar, 2 al pulsar): el FAB genérico de Material.
+- Standard FAB (elevation 3; 4 on hover, 2 on press): the generic Material FAB.
 - (+1 more)
 Don't:
-- Don't usar el dorado (`old-gold`) como borde, filete, icono de sección u ornamento; está reservado para lo que espera tu decisión o tu turno, dentro de un `ReservedGold`.
-- Don't poner más de una acción con icono en la barra de una campaña; el resto, al menú con texto.
-- Don't usar la resina (`ResinSurface`) fuera de la barra de PG, el botón de dados, el aro del retrato y el logo.
-- Don't escribir un color fijo (`Color(0x…)`) en una pantalla; ningún color fuera de los tokens.
-- Don't volver a la piel de obsidiana, brasa y pergamino con borde rúnico en todas las tarjetas.
-- Don't caer en la hoja gris de app de banco con un acento tímido.
-- Don't poner sombra ni anillo al botón de dados.
-- Don't usar Cinzel en pestañas, botones o chips.
-- Don't añadir una paleta o variante sin que pase el test de contraste AA.
-- Don't pintar el dinero de dorado ni usar "gp"/"sp" en la interfaz.
-- Don't escribir el carácter `→` en un `Text` suelto: cae a otra fuente.
-- Don't dejar crecer la letra de la barra inferior o del rail por encima de 1.15x.
+- Don't use gold (`old-gold`) as a border, rule, section icon or ornament; it is reserved for whatever awaits your decision or your turn, inside a `ReservedGold`.
+- Don't put more than one icon action in a campaign's bar; the rest go in the menu with text.
+- Don't use resin (`ResinSurface`) outside the HP bar, the dice button, the portrait ring and the logo.
+- Don't write a fixed colour (`Color(0x…)`) in a screen; no colour outside the tokens.
+- Don't go back to the obsidian, ember and parchment skin with a runic border on every card.
+- Don't fall into the grey banking-app sheet with a timid accent.
+- Don't put a shadow or ring on the dice button.
+- Don't use Cinzel in tabs, buttons or chips.
+- Don't add a palette or variant without it passing the AA contrast test.
+- Don't paint money in gold or use "gp"/"sp" in the interface.
+- Don't write the `→` character in a bare `Text`: it falls back to another font.
+- Don't let the bottom bar or rail text grow above 1.15x.
 - (+1 more)
 Map: .impeccable/design.json
 Map: app/packages/core/lib/core/theme/palettes.dart

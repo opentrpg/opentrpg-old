@@ -6,13 +6,16 @@ import '../characters/rest_models.dart';
 import 'binding_text.dart';
 import 'party_meter.dart';
 import 'rest_option.dart';
+import 'roll_context.dart';
 import 'roll_types.dart';
 import 'shop_preset.dart';
 import 'system_terms.dart';
 
 export 'binding_text.dart';
+export 'change_request_type_label.dart';
 export 'party_meter.dart';
 export 'rest_option.dart';
+export 'roll_context.dart';
 export 'roll_types.dart';
 export 'shop_preset.dart';
 export 'system_terms.dart';
@@ -20,9 +23,9 @@ export 'system_terms.dart';
 mixin GameSystemCapabilities {
   List<RollOutcome> get rollOutcomes;
 
-  RollOutcome? rollOutcome(DiceResult result, {String? kind, int? criticalRange});
+  RollOutcome? rollOutcome(DiceResult result, RollContext context);
 
-  List<RollBadge> rollBadges(DiceResult result, {String? kind, int? criticalRange});
+  List<RollBadge> rollBadges(DiceResult result, RollContext context);
 
   String rollBadgeLabel(RollBadgeData badge);
 
@@ -67,4 +70,6 @@ mixin GameSystemCapabilities {
   CurrencyTerm currencyTerm(BuildContext context);
 
   AccentColorTexts? accentColorTexts(BuildContext context);
+
+  String? changeRequestTypeLabel(BuildContext context, String apiValue);
 }

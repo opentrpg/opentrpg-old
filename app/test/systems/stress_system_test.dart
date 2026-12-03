@@ -13,16 +13,19 @@ void main() {
 
   test('a d6 showing 5 or 6 is a success', () {
     final result = _roll('3d6', [6, 2, 5]);
-    expect(system.rollOutcome(result)?.key, 'success');
-    expect(system.rollOutcome(result)?.tone, RollTone.success);
-    expect(system.rollBadges(result).single.values, {'count': 2});
-    expect(system.rollBadgeLabel(system.rollBadges(result).single.data), 'Successes: 2');
+    expect(system.rollOutcome(result, const RollContext())?.key, 'success');
+    expect(system.rollOutcome(result, const RollContext())?.tone, RollTone.success);
+    expect(system.rollBadges(result, const RollContext()).single.values, {'count': 2});
+    expect(
+      system.rollBadgeLabel(system.rollBadges(result, const RollContext()).single.data),
+      'Successes: 2',
+    );
   });
 
   test('a pool without fives or sixes has no outcome', () {
     final result = _roll('3d6', [1, 2, 4]);
-    expect(system.rollOutcome(result), isNull);
-    expect(system.rollBadges(result).single.label, 'Successes: 0');
+    expect(system.rollOutcome(result, const RollContext()), isNull);
+    expect(system.rollBadges(result, const RollContext()).single.label, 'Successes: 0');
   });
 
   test('declares a plain system without money, rests or advantage', () {

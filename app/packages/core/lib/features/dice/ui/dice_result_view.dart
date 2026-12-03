@@ -12,22 +12,24 @@ class DiceResultView extends StatelessWidget {
     required this.result,
     required this.system,
     this.label,
-    this.kind = plainRollKind,
-    this.criticalRange,
+    this.rollContext,
   });
 
   final DiceResult result;
   final GameSystemUi system;
   final String? label;
-  final String kind;
-  final int? criticalRange;
+  final RollContext? rollContext;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final tokens = context.tokens;
-    final tone = system.rollOutcome(result, kind: kind, criticalRange: criticalRange)?.tone;
+    final roll = RollContext(
+      kind: rollContext?.kind ?? plainRollKind,
+      system: rollContext?.system ?? const {},
+    );
+    final tone = system.rollOutcome(result, roll)?.tone;
     final color = switch (tone) {
       RollTone.success => tokens.mossText,
       RollTone.failure => scheme.error,
@@ -59,7 +61,7 @@ class DiceResultView extends StatelessWidget {
         KeyedSubtree(
           key: ObjectKey(result),
           child: _maybeGlitter(
-            system.rollOutcome(result)?.tone == RollTone.success,
+            system.rollOutcome(result, const RollContext())?.tone == RollTone.success,
             TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: 1),
               duration: const Duration(milliseconds: 450),
@@ -79,8 +81,7 @@ class DiceResultView extends StatelessWidget {
             ),
           ),
         ),
-        for (final b in system.rollBadges(result, kind: kind, criticalRange: criticalRange))
-          badge(b),
+        for (final b in system.rollBadges(result, roll)) badge(b),
         const SizedBox(height: 8),
         Text(
           result.breakdown,
@@ -95,9 +96,9 @@ class DiceResultView extends StatelessWidget {
 
 Widget _maybeGlitter(bool glitter, Widget child) => glitter
     ? ClipRect(
-        key: const Key('dice-natural-20-clip'),
+        key: const Key('dice-success-clip'),
         child: GlitterBurst(
-          key: const Key('dice-natural-20-glitter'),
+          key: const Key('dice-success-glitter'),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 6),
             child: child,

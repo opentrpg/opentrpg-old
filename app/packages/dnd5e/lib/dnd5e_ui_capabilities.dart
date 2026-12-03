@@ -6,6 +6,7 @@ import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
 
 import 'catalog/domain/content_types.dart';
+import 'characters/domain/dnd5e_change_request_types.dart';
 import 'characters/domain/rest_descriptions.dart';
 import 'items/item_categories.dart' as categories;
 import 'items/shop_presets.dart';
@@ -105,4 +106,8 @@ mixin Dnd5eCapabilitiesUi on GameSystemUi {
     hint: context.l5e.appearanceClassColorsHint,
     hintWithPalette: context.l5e.appearanceClassColorsHintPalette,
   );
+
+  @override
+  String? changeRequestTypeLabel(BuildContext context, String apiValue) =>
+      dnd5eChangeRequestTypeLabel(context.l5e, apiValue);
 }

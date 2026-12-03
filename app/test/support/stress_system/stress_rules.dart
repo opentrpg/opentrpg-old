@@ -21,11 +21,11 @@ mixin StressRules on GameSystemUi {
   List<RollOutcome> get rollOutcomes => const [stressSuccess];
 
   @override
-  RollOutcome? rollOutcome(DiceResult result, {String? kind, int? criticalRange}) =>
+  RollOutcome? rollOutcome(DiceResult result, RollContext context) =>
       stressSuccesses(result) > 0 ? stressSuccess : null;
 
   @override
-  List<RollBadge> rollBadges(DiceResult result, {String? kind, int? criticalRange}) {
+  List<RollBadge> rollBadges(DiceResult result, RollContext context) {
     final values = {'count': stressSuccesses(result)};
     return [
       RollBadge(
@@ -119,4 +119,7 @@ mixin StressRules on GameSystemUi {
 
   @override
   AccentColorTexts? accentColorTexts(BuildContext context) => null;
+
+  @override
+  String? changeRequestTypeLabel(BuildContext context, String apiValue) => null;
 }

@@ -7087,4 +7087,13 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get currencyCapitalized => 'Gold';
+
+  @override
+  String get changeRequestTypeCompanion => 'Animal companion';
+
+  @override
+  String get changeRequestTypeItemEnhancement => 'Item enhancement';
+
+  @override
+  String get changeRequestTypeRetrainChoice => 'Enhancement or feat change';
 }

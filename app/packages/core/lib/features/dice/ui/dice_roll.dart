@@ -11,6 +11,8 @@ import '../domain/dice_expression.dart';
 import '../domain/roll_detail.dart';
 import 'dice_result_view.dart';
 
+export '../../../core/systems/roll_context.dart';
+
 String? rollCampaignOf(BuildContext context) =>
     context.getInheritedWidgetOfExactType<ActivityScope>()?.campaignId;
 
@@ -26,11 +28,12 @@ Future<DiceResult?> rollAndShow(
   BuildContext context,
   String expression, {
   String? label,
-  String kind = plainRollKind,
-  int? criticalRange,
+  RollContext? rollContext,
   void Function(DiceResult result)? onResult,
 }) async {
   final container = ProviderScope.containerOf(context);
+  final kind = rollContext?.kind ?? plainRollKind;
+  final rollSystem = rollContext?.system ?? const <String, Object?>{};
   final system = rollSystemOf(context);
   final DiceResult result;
   try {
@@ -52,7 +55,7 @@ Future<DiceResult?> rollAndShow(
     detail: RollDetail.build(
       total: result.total,
       breakdown: '${result.expression} → ${result.breakdown}',
-      outcome: system.rollOutcome(result, criticalRange: criticalRange)?.key,
+      outcome: system.rollOutcome(result, RollContext(system: rollSystem))?.key,
     ),
   );
   onResult?.call(result);
@@ -68,8 +71,7 @@ Future<DiceResult?> rollAndShow(
           result: result,
           system: system,
           label: label,
-          kind: kind,
-          criticalRange: criticalRange,
+          rollContext: RollContext(kind: kind, system: rollSystem),
         ),
       ),
     ),

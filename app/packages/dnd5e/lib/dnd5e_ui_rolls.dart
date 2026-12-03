@@ -16,11 +16,15 @@ mixin Dnd5eRollsUi on GameSystemUi {
   ];
 
   @override
-  RollOutcome? rollOutcome(DiceResult result, {String? kind, int? criticalRange}) {
+  RollOutcome? rollOutcome(DiceResult result, RollContext context) {
+    final kind = context.kind;
+    final criticalRange = context.system[Dnd5eRollSystem.criticalRange];
     if (kind != null && kind != Dnd5eRollKind.attack && kind != Dnd5eRollKind.deathSave) {
       return null;
     }
-    final range = kind == Dnd5eRollKind.deathSave ? 20 : criticalRange ?? 20;
+    final range = kind == Dnd5eRollKind.deathSave
+        ? 20
+        : (criticalRange is int ? criticalRange : 20);
     final outcomes = rollOutcomes;
     if (isNaturalCritical(result, range)) return outcomes.first;
     if (isNaturalFumble(result)) return outcomes.last;
@@ -28,9 +32,10 @@ mixin Dnd5eRollsUi on GameSystemUi {
   }
 
   @override
-  List<RollBadge> rollBadges(DiceResult result, {String? kind, int? criticalRange}) {
+  List<RollBadge> rollBadges(DiceResult result, RollContext context) {
+    final kind = context.kind;
     final natural = naturalD20(result);
-    final outcome = rollOutcome(result, kind: kind, criticalRange: criticalRange);
+    final outcome = rollOutcome(result, context);
     final high = outcome?.tone == RollTone.success;
     final low = outcome?.tone == RollTone.failure;
     RollBadge badge(

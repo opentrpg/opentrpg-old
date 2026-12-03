@@ -915,24 +915,6 @@ abstract class CoreLocalizations {
   /// **'Other'**
   String get changeRequestTypeOther;
 
-  /// No description provided for @changeRequestTypeCompanion.
-  ///
-  /// In en, this message translates to:
-  /// **'Animal companion'**
-  String get changeRequestTypeCompanion;
-
-  /// No description provided for @changeRequestTypeItemEnhancement.
-  ///
-  /// In en, this message translates to:
-  /// **'Item enhancement'**
-  String get changeRequestTypeItemEnhancement;
-
-  /// No description provided for @changeRequestTypeRetrainChoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Enhancement or feat change'**
-  String get changeRequestTypeRetrainChoice;
-
   /// No description provided for @changeRequestStatusPending.
   ///
   /// In en, this message translates to:

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show immutable;
+
 import 'character_strings.dart';
 import 'json_parsing.dart';
 
@@ -21,40 +23,63 @@ enum CharacterStatus {
       enumFromApi(values, (e) => e.apiValue, value, CharacterStatus.draft);
 }
 
-enum ChangeRequestType {
-  activate('Activate'),
-  editSheet('EditSheet'),
-  addItem('AddItem'),
-  removeItem('RemoveItem'),
-  customItem('CustomItem'),
-  adjustMoney('AdjustMoney'),
-  other('Other'),
-  companion('Companion'),
-  itemEnhancement('ItemEnhancement'),
-  retrainChoice('RetrainChoice');
-
+@immutable
+class ChangeRequestType {
   const ChangeRequestType(this.apiValue);
+
+  static const activate = ChangeRequestType('Activate');
+  static const editSheet = ChangeRequestType('EditSheet');
+  static const addItem = ChangeRequestType('AddItem');
+  static const removeItem = ChangeRequestType('RemoveItem');
+  static const customItem = ChangeRequestType('CustomItem');
+  static const adjustMoney = ChangeRequestType('AdjustMoney');
+  static const other = ChangeRequestType('Other');
+
+  static const coreTypes = [
+    activate,
+    editSheet,
+    addItem,
+    removeItem,
+    customItem,
+    adjustMoney,
+    other,
+  ];
 
   final String apiValue;
 
-  String get label {
+  bool get isCore => coreTypes.contains(this);
+
+  String? get coreLabel {
     final s = characterStrings();
     return switch (this) {
-      ChangeRequestType.activate => s.changeRequestTypeActivate,
-      ChangeRequestType.editSheet => s.changeRequestTypeEditSheet,
-      ChangeRequestType.addItem => s.changeRequestTypeAddItem,
-      ChangeRequestType.removeItem => s.changeRequestTypeRemoveItem,
-      ChangeRequestType.customItem => s.changeRequestTypeCustomItem,
-      ChangeRequestType.adjustMoney => s.changeRequestTypeAdjustMoney,
-      ChangeRequestType.other => s.changeRequestTypeOther,
-      ChangeRequestType.companion => s.changeRequestTypeCompanion,
-      ChangeRequestType.itemEnhancement => s.changeRequestTypeItemEnhancement,
-      ChangeRequestType.retrainChoice => s.changeRequestTypeRetrainChoice,
+      activate => s.changeRequestTypeActivate,
+      editSheet => s.changeRequestTypeEditSheet,
+      addItem => s.changeRequestTypeAddItem,
+      removeItem => s.changeRequestTypeRemoveItem,
+      customItem => s.changeRequestTypeCustomItem,
+      adjustMoney => s.changeRequestTypeAdjustMoney,
+      other => s.changeRequestTypeOther,
+      _ => null,
     };
   }
 
-  static ChangeRequestType fromApi(Object? value) =>
-      enumFromApi(values, (e) => e.apiValue, value, ChangeRequestType.other);
+  static ChangeRequestType fromApi(Object? value) {
+    final text = jsonStr(value);
+    if (text.isEmpty) return other;
+    for (final type in coreTypes) {
+      if (type.apiValue.toLowerCase() == text.toLowerCase()) return type;
+    }
+    return ChangeRequestType(text);
+  }
+
+  @override
+  bool operator ==(Object other) => other is ChangeRequestType && other.apiValue == apiValue;
+
+  @override
+  int get hashCode => apiValue.hashCode;
+
+  @override
+  String toString() => 'ChangeRequestType($apiValue)';
 }
 
 enum ChangeRequestStatus {

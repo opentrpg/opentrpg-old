@@ -85,6 +85,7 @@ ChangeDetail? describeCoreChange(ChangeRequest request) {
 String changeSummary(
   ChangeDetail detail, {
   required ChangeRequestType type,
+  required String typeLabel,
   required String Function(int minorUnits) formatMoney,
 }) {
   final s = characterStrings();
@@ -113,7 +114,7 @@ String changeSummary(
           : s.changeSummaryGive(formatMoney(-delta)),
     PlainChangeDetail(:final lines) when lines.isNotEmpty =>
       '${lines.first.label}: ${lines.first.value}',
-    _ => type == ChangeRequestType.activate ? s.changeSummaryActivate : type.label,
+    _ => type == ChangeRequestType.activate ? s.changeSummaryActivate : typeLabel,
   };
 }
 

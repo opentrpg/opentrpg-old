@@ -36,7 +36,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
   final _controller = TextEditingController();
   AdvantageMode _mode = AdvantageMode.normal;
   DiceResult? _last;
-  String _lastKind = plainRollKind;
+  RollContext _lastRoll = const RollContext(kind: plainRollKind);
   String? _error;
 
   @override
@@ -68,7 +68,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
           .record(result, label: label, kind: kind, campaignId: rollCampaignOf(context));
       setState(() {
         _last = result;
-        _lastKind = kind;
+        _lastRoll = RollContext(kind: kind);
         _error = null;
       });
     } on FormatException catch (error) {
@@ -189,7 +189,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
       if (_last != null)
         Padding(
           padding: const EdgeInsets.only(top: 16),
-          child: DiceResultView(result: _last!, system: system, kind: _lastKind),
+          child: DiceResultView(result: _last!, system: system, rollContext: _lastRoll),
         ),
       ...diceHistoryChildren(context, state: state, controller: controller, onRoll: _roll),
     ];

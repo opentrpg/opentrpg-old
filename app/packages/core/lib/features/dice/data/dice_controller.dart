@@ -151,7 +151,7 @@ class DiceController extends Notifier<DiceState> {
         ? ref.read(defaultGameSystemUiProvider)
         : ref.read(campaignSystemUiProvider(campaignId));
     final badges = [
-      for (final badge in system.rollBadges(result, kind: kind))
+      for (final badge in system.rollBadges(result, RollContext(kind: kind)))
         if (badge.tone == null) badge.data,
     ];
     state = DiceState(
@@ -160,7 +160,7 @@ class DiceController extends Notifier<DiceState> {
           result,
           label: label,
           kind: kind,
-          outcome: system.rollOutcome(result, kind: kind),
+          outcome: system.rollOutcome(result, RollContext(kind: kind)),
           system: system.id,
           badges: badges,
         ),

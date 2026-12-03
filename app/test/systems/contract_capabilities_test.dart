@@ -10,6 +10,9 @@ import '../helpers/dice_helpers.dart';
 
 DiceResult _d20(int face) => DiceExpression.parse('1d20+3').roll(SequenceRandom.always(face));
 
+RollContext _context(String kind, int criticalRange) =>
+    RollContext(kind: kind, system: {Dnd5eRollSystem.criticalRange: criticalRange});
+
 void main() {
   group('the unsupported system', () {
     const system = UnsupportedSystemUi('stress');
@@ -26,9 +29,9 @@ void main() {
     });
 
     test('gives no outcome nor badge to a roll', () {
-      expect(system.rollOutcome(_d20(20)), isNull);
-      expect(system.rollOutcome(_d20(1), kind: plainRollKind), isNull);
-      expect(system.rollBadges(_d20(20)), isEmpty);
+      expect(system.rollOutcome(_d20(20), const RollContext()), isNull);
+      expect(system.rollOutcome(_d20(1), const RollContext(kind: plainRollKind)), isNull);
+      expect(system.rollBadges(_d20(20), const RollContext()), isEmpty);
       expect(system.rollOutcomes, isEmpty);
     });
   });
@@ -37,31 +40,30 @@ void main() {
     const system = Dnd5eUi();
 
     test('a natural 20 is critical and a natural 1 a fumble', () {
-      expect(system.rollOutcome(_d20(20))?.key, 'critical');
-      expect(system.rollOutcome(_d20(20))?.tone, RollTone.success);
-      expect(system.rollOutcome(_d20(1))?.key, 'fumble');
-      expect(system.rollOutcome(_d20(1))?.tone, RollTone.failure);
-      expect(system.rollOutcome(_d20(10)), isNull);
+      expect(system.rollOutcome(_d20(20), const RollContext())?.key, 'critical');
+      expect(system.rollOutcome(_d20(20), const RollContext())?.tone, RollTone.success);
+      expect(system.rollOutcome(_d20(1), const RollContext())?.key, 'fumble');
+      expect(system.rollOutcome(_d20(1), const RollContext())?.tone, RollTone.failure);
+      expect(system.rollOutcome(_d20(10), const RollContext()), isNull);
     });
 
     test('only attacks and death saves highlight the natural roll', () {
-      expect(system.rollOutcome(_d20(20), kind: Dnd5eRollKind.check), isNull);
+      expect(system.rollOutcome(_d20(20), const RollContext(kind: Dnd5eRollKind.check)), isNull);
+      expect(system.rollOutcome(_d20(19), _context(Dnd5eRollKind.attack, 19))?.key, 'critical');
+      expect(system.rollOutcome(_d20(19), _context(Dnd5eRollKind.deathSave, 19)), isNull);
+      expect(system.rollOutcome(_d20(19), const RollContext(kind: Dnd5eRollKind.attack)), isNull);
       expect(
-        system.rollOutcome(_d20(19), kind: Dnd5eRollKind.attack, criticalRange: 19)?.key,
-        'critical',
+        system
+            .rollBadges(_d20(20), const RollContext(kind: Dnd5eRollKind.attack))
+            .map((b) => b.key),
+        ['dice-natural', 'dice-critical'],
       );
       expect(
-        system.rollOutcome(_d20(19), kind: Dnd5eRollKind.deathSave, criticalRange: 19),
-        isNull,
+        system
+            .rollBadges(_d20(1), const RollContext(kind: Dnd5eRollKind.deathSave))
+            .map((b) => b.key),
+        ['dice-natural', 'dice-death-save-double-failure'],
       );
-      expect(system.rollBadges(_d20(20), kind: Dnd5eRollKind.attack).map((b) => b.key), [
-        'dice-natural',
-        'dice-critical',
-      ]);
-      expect(system.rollBadges(_d20(1), kind: Dnd5eRollKind.deathSave).map((b) => b.key), [
-        'dice-natural',
-        'dice-death-save-double-failure',
-      ]);
     });
 
     test('renders a stored badge from its data in the current language', () {

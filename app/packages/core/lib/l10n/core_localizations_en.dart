@@ -470,15 +470,6 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get changeRequestTypeOther => 'Other';
 
   @override
-  String get changeRequestTypeCompanion => 'Animal companion';
-
-  @override
-  String get changeRequestTypeItemEnhancement => 'Item enhancement';
-
-  @override
-  String get changeRequestTypeRetrainChoice => 'Enhancement or feat change';
-
-  @override
   String get changeRequestStatusPending => 'Pending';
 
   @override

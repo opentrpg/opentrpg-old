@@ -11421,6 +11421,24 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Gold'**
   String get currencyCapitalized;
+
+  /// No description provided for @changeRequestTypeCompanion.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal companion'**
+  String get changeRequestTypeCompanion;
+
+  /// No description provided for @changeRequestTypeItemEnhancement.
+  ///
+  /// In en, this message translates to:
+  /// **'Item enhancement'**
+  String get changeRequestTypeItemEnhancement;
+
+  /// No description provided for @changeRequestTypeRetrainChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhancement or feat change'**
+  String get changeRequestTypeRetrainChoice;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

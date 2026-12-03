@@ -11,10 +11,10 @@ mixin UnsupportedSystemCapabilities on GameSystemUi {
   List<RollOutcome> get rollOutcomes => const [];
 
   @override
-  RollOutcome? rollOutcome(DiceResult result, {String? kind, int? criticalRange}) => null;
+  RollOutcome? rollOutcome(DiceResult result, RollContext context) => null;
 
   @override
-  List<RollBadge> rollBadges(DiceResult result, {String? kind, int? criticalRange}) => const [];
+  List<RollBadge> rollBadges(DiceResult result, RollContext context) => const [];
 
   @override
   String rollBadgeLabel(RollBadgeData badge) => '';
@@ -87,4 +87,7 @@ mixin UnsupportedSystemCapabilities on GameSystemUi {
 
   @override
   AccentColorTexts? accentColorTexts(BuildContext context) => null;
+
+  @override
+  String? changeRequestTypeLabel(BuildContext context, String apiValue) => null;
 }

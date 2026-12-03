@@ -118,13 +118,14 @@ class DmPendingApprovalsCard extends ConsumerWidget {
           icon: AppIcons.quill,
           title: [
             if (request.characterName.isNotEmpty) request.characterName,
-            request.type.label,
+            system.requestTypeLabel(context, request.type),
           ].join(' · '),
           summary: changeSummary(
             system.describeChangeRequest(request) ??
                 describeCoreChange(request) ??
                 PlainChangeDetail(genericPayloadLines(request.payload)),
             type: request.type,
+            typeLabel: system.requestTypeLabel(context, request.type),
             formatMoney: system.formatMoney,
           ),
           reviewKey: Key('pending-review-${request.id}'),

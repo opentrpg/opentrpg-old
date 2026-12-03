@@ -63,7 +63,6 @@ abstract class GameSystemUi with GameSystemCapabilities {
 
   Widget? sheetEditorSection(SheetEditorScope scope);
 
-
   Future<void> openCreationWizard(BuildContext context, String campaignId, {String? ownerUserId});
 
   List<CompendiumTab> compendiumTabs();
@@ -105,6 +104,8 @@ abstract class GameSystemUi with GameSystemCapabilities {
   bool requiresAttunement(EffectiveItem item);
 
   bool isBound(CharacterItem item);
+
+  Map<String, Object?> bindingPatch({required bool bound, String? replaceItemId});
 
   InventoryLimits inventoryLimits(Inventory inventory);
 

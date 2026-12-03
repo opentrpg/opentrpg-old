@@ -57,7 +57,7 @@ Future<bool> attuneWithReplacement(
   final messenger = ScaffoldMessenger.of(context);
   void show(String message) => showAppMessageWith(messenger, message);
   try {
-    await write(const InventoryPatch(attuned: true));
+    await write(const InventoryPatch(system: {'attuned': true}));
     show(success ?? l.attunementAttuned);
     return true;
   } catch (error) {
@@ -78,7 +78,7 @@ Future<bool> attuneWithReplacement(
   if (dropped == null || !context.mounted) return false;
   return runAction(
     context,
-    () => write(InventoryPatch(attuned: true, replaceAttunedItemId: dropped.id)),
+    () => write(InventoryPatch(system: {'attuned': true, 'replaceAttunedItemId': dropped.id})),
     success: l.attunementReplaced(item.effective.name, dropped.effective.name),
     describe: describeItemError,
   );

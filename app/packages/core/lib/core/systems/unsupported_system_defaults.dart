@@ -128,6 +128,9 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   bool isBound(CharacterItem item) => false;
 
   @override
+  Map<String, Object?> bindingPatch({required bool bound, String? replaceItemId}) => const {};
+
+  @override
   InventoryLimits inventoryLimits(Inventory inventory) => const InventoryLimits();
 
   @override

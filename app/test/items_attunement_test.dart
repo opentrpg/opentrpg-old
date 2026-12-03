@@ -48,8 +48,8 @@ void main() {
 
           await menuItems(tester, 'ring', 'Attune');
 
-          expect(inventory.patches.first.patch.attuned, isTrue);
-          expect(inventory.patches.first.patch.replaceAttunedItemId, isNull);
+          expect(inventory.patches.first.patch.system?['attuned'], isTrue);
+          expect(inventory.patches.first.patch.system?['replaceAttunedItemId'], isNull);
           expect(find.byKey(const Key('attunement-dialog')), findsOneWidget);
           expect(find.text('Choose which to drop'), findsOneWidget);
           for (final id in ['a', 'b', 'c']) {
@@ -60,9 +60,11 @@ void main() {
           await tapItems(tester, find.byKey(const Key('attunement-drop-b')));
 
           final retry = inventory.patches.last.patch;
-          expect(retry.attuned, isTrue);
-          expect(retry.replaceAttunedItemId, 'b');
-          expect(retry.toJson(), {'attuned': true, 'replaceAttunedItemId': 'b'});
+          expect(retry.system?['attuned'], isTrue);
+          expect(retry.system?['replaceAttunedItemId'], 'b');
+          expect(retry.toJson(), {
+            'system': {'attuned': true, 'replaceAttunedItemId': 'b'},
+          });
           expect(find.byKey(const Key('attunement-dialog')), findsNothing);
           expect(find.text('Attuned 3/3'), findsOneWidget);
           expect(find.textContaining('Anillo attuned; you dropped Amuleto b.'), findsOneWidget);

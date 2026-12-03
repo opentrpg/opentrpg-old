@@ -40,7 +40,10 @@ Future<void> handleInventoryItemAction(
       if (system.isBound(item)) {
         await runItemAction(
           context,
-          () => controller().patch(item.id, const InventoryPatch(attuned: false)),
+          () => controller().patch(
+            item.id,
+            InventoryPatch(system: system.bindingPatch(bound: false)),
+          ),
           success: system.bindingLabel(BindingText.unbound),
         );
       } else {

@@ -25,30 +25,20 @@ class Inventory {
 }
 
 class InventoryPatch {
-  const InventoryPatch({
-    this.equipped,
-    this.attuned,
-    this.replaceAttunedItemId,
-    this.notes,
-    this.sortOrder,
-    this.charges,
-  });
+  const InventoryPatch({this.equipped, this.notes, this.sortOrder, this.charges, this.system});
 
   final bool? equipped;
-  final bool? attuned;
-
-  final String? replaceAttunedItemId;
   final String? notes;
   final int? sortOrder;
   final int? charges;
+  final Map<String, Object?>? system;
 
   Map<String, dynamic> toJson() => {
     'equipped': ?equipped,
-    'attuned': ?attuned,
-    'replaceAttunedItemId': ?replaceAttunedItemId,
     'notes': ?notes,
     'sortOrder': ?sortOrder,
     'charges': ?charges,
+    'system': ?system,
   };
 }
 

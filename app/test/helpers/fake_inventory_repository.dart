@@ -91,10 +91,11 @@ class FakeInventoryRepository implements InventoryRepository {
     final list = _of(characterId);
     final index = list.indexWhere((i) => i.id == itemId);
     if (index < 0) throw dioError(404);
-    if (patch.attuned == true &&
+    final attuned = patch.system?['attuned'] as bool?;
+    if (attuned == true &&
         !_attuned(list[index]) &&
         list.where(_attuned).length >= maxAttunedItems) {
-      final drop = patch.replaceAttunedItemId;
+      final drop = patch.system?['replaceAttunedItemId'] as String?;
       if (drop == null) {
         throw dioError(
           409,
@@ -107,7 +108,7 @@ class FakeInventoryRepository implements InventoryRepository {
     }
     list[index] = _withAttuned(
       list[index].copyWith(equipped: patch.equipped, notes: patch.notes),
-      patch.attuned,
+      attuned,
     );
     return list[index];
   }

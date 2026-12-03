@@ -128,6 +128,12 @@ mixin Dnd5eItemsUi on GameSystemUi {
   bool isBound(CharacterItem item) => item.system['attuned'] == true;
 
   @override
+  Map<String, Object?> bindingPatch({required bool bound, String? replaceItemId}) => {
+    'attuned': bound,
+    'replaceAttunedItemId': ?replaceItemId,
+  };
+
+  @override
   InventoryLimits inventoryLimits(Inventory inventory) => InventoryLimits(
     carryCapacity: jsonDouble(inventory.system['carryCapacity']),
     boundCount: jsonInt(inventory.system['attunedCount']) ?? inventory.items.where(isBound).length,

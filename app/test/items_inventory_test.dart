@@ -109,7 +109,7 @@ void main() {
       expect(find.text('Equipped (1)'), findsOneWidget);
 
       await menuItems(tester, 'ring', 'Attune');
-      expect(inventory.patches.last.patch.attuned, isTrue);
+      expect(inventory.patches.last.patch.system?['attuned'], isTrue);
       expect(find.text('Attuned 1/3'), findsOneWidget);
 
       await menuItems(tester, 'pot', 'Use');

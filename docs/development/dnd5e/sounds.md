@@ -1,6 +1,6 @@
 # D&D 5e module: pack sounds
 
-Client side of the pack sounds (server: B4.6, see `docs/content-packs.md`, "Sounds"). It loads
+Client side of the pack sounds (server: see `docs/content-packs.md`, "Sounds"). It loads
 and caches the sounds; what plays and when stays in core alerts
 ([../core/alerts.md](../core/alerts.md)).
 

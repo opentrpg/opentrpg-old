@@ -1,8 +1,8 @@
 # Session alerts (`core/alerts`)
 
-Infrastructure only (B4.4): today's in-app notices are unchanged; when the app is in the
-background they can also raise a system notification and a sound. Which events alert, the
-wording and any settings screen belong to block 5.
+Infrastructure only: today's in-app notices are unchanged; when the app is in the background
+they can also raise a system notification and a sound. Which events alert, the wording and any
+settings screen are not settled here.
 
 ## Pieces
 - `NotificationSink`: `show(id, title, body, {secret, quiet, vibrate})`, `requestPermission()`,
@@ -14,8 +14,8 @@ wording and any settings screen belong to block 5.
   asset manifest lists it, so a cue without a file stays silent. Cue ids are fixed (`AlertCue.id`):
   `level-up`, `rest`, `message`, `request`, `approved`, `rejected`, `turn`, `shop`, `activation`,
   `dice`, `spend`, `recover`, `damage`, `heal`, `down`, `concentration`.
-- The `.opus` files and the `assets/sounds/` declaration in both pubspecs come with the built-in
-  sounds delivery (B4.5); the player only reads the asset manifest, so a missing file is silent.
+- The `.opus` files and the `assets/sounds/` declaration in both pubspecs are described in
+  [sounds](sounds.md); the player only reads the asset manifest, so a missing file is silent.
 - `AlertSettings` (`alerts.*` preferences): enabled, sound, vibration, volume 0.7 and one flag
   per `AlertKind`; the defaults are the single `alertDefaults` map. No screen edits them yet.
 - `SessionAlerts.deliver(alert, {inApp})` always runs `inApp` first (the existing notice), then,
@@ -27,7 +27,7 @@ wording and any settings screen belong to block 5.
   overridden.
 - Dedupe: the same alert key within `dedupeWindow` (10 s) raises nothing more (the server sends
   `levelUp.granted` twice to the owner; several desktop tabs share one `SessionAlerts`). Event
-  `seq` (B4.1) replaces the window later.
+  `seq` replaces the window later.
 - Secret messages: the notification body is always the generic `alertsSecretBody` and Android
   visibility is `secret` (nothing on the lock screen).
 - Android channels: `session_alerts`, `session_alerts_still` (no vibration) and
@@ -47,7 +47,7 @@ wording and any settings screen belong to block 5.
   (`desugar_jdk_libs` 2.1.4). `minSdk` stays Flutter's default (24); the plugins need 24
   (notifications) and 19 (audio). The plugin merges `POST_NOTIFICATIONS` and `VIBRATE`.
 
-## Pack sounds (B4.9)
+## Pack sounds
 Technical only: the same cues at the same moments, with a pack's sound in place of the built-in
 file when the campaign has one. No new trigger, screen or setting.
 - Contract: `GameSystemSounds` (mixed into `GameSystemUi`, defaults do nothing) has
@@ -63,7 +63,7 @@ file when the campaign has one. No new trigger, screen or setting.
   already played the cue (background, alert on, sound on); a null path or a file that does not
   play falls back to `play(cue)`. Resolver errors are swallowed.
 - `SessionAlerts.playElementSound(campaignId, index, {cue})`: element sound, then the cue's pack
-  sound, then the built-in cue; needs alerts and sound on. Unused until block 5.
+  sound, then the built-in cue; needs alerts and sound on. Nothing calls it yet.
 - `campaignSoundsProvider(campaignId)` (`features/campaigns/data/campaign_sounds.dart`) is
   listened by `CampaignShell.build` while the campaign is open; it loads only while alerts and
   sound are on.
@@ -103,8 +103,8 @@ still fire. Technical only: no screen, setting or permission prompt of its own.
 ## Manual checks (CI cannot)
 - Pack sounds: real decoding and playback of a pack's Ogg Opus file from the cache on Android
   and Linux (GStreamer), and the fallback to the built-in cue when the file is corrupt.
-- Real D-Bus delivery on a Linux desktop and inside the Flatpak; real Opus playback once the
-  files exist; the Android 13+ permission dialog; lock-screen rendering of a secret message;
+- Real D-Bus delivery on a Linux desktop and inside the Flatpak; real playback of the built-in
+  Opus cues; the Android 13+ permission dialog; lock-screen rendering of a secret message;
   that a notification appears only when the window loses focus or the app is in the background.
 - Background connection, on a real phone: the service survives screen off and Doze for a long
   session; the ongoing notification shows the campaign name and Disconnect; Disconnect drops the

@@ -110,7 +110,10 @@ public sealed class SessionViewBuilder(ICampaignRepository campaigns)
             session.FindRsvp(currentUserId) is { } mine && names.ContainsKey(currentUserId) ? mine.Status.ToString() : null,
             rsvps,
             counts,
-            reminders);
+            reminders)
+        {
+            StartedAt = session.StartedAt,
+        };
     }
 
     public async Task<SessionDto> BuildOneAsync(GameSession session, Guid currentUserId, CancellationToken cancellationToken) =>

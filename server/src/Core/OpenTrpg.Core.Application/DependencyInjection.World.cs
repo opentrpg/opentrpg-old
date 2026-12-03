@@ -84,6 +84,7 @@ public static partial class DependencyInjection
         services.AddScoped<DeleteSessionHandler>();
         services.AddScoped<RespondToSessionHandler>();
         services.AddScoped<SetSessionSummaryHandler>();
+        services.AddScoped<StartSessionHandler>();
         services.AddScoped<GetJournalHandler>();
         services.AddScoped<ListMySessionsHandler>();
         services.AddScoped<NotifySessionHandler>();

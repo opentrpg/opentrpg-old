@@ -44,6 +44,8 @@ public sealed partial class GameSession : EntityBase
 
     public DateTimeOffset UpdatedAt { get; private set; }
 
+    public DateTimeOffset? StartedAt { get; private set; }
+
     public IReadOnlyCollection<SessionRsvp> Rsvps => _rsvps;
 
     public IReadOnlyCollection<Reminder> Reminders => _reminders;
@@ -108,6 +110,23 @@ public sealed partial class GameSession : EntityBase
     {
         Status = status;
         UpdatedAt = now;
+    }
+
+    public bool Start(DateTimeOffset now)
+    {
+        if (Status == SessionStatus.Cancelled)
+        {
+            throw DomainException.Conflict(Strings.SessionCancelled);
+        }
+
+        if (StartedAt is not null)
+        {
+            return false;
+        }
+
+        StartedAt = now;
+        UpdatedAt = now;
+        return true;
     }
 
     public void SetSummary(string? markdown, DateTimeOffset now)

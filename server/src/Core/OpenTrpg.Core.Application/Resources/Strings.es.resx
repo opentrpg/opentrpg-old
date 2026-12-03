@@ -906,6 +906,9 @@
   <data name="SessionOnlyDmCanNotify" xml:space="preserve">
     <value>Solo un DM puede enviar avisos.</value>
   </data>
+  <data name="SessionOnlyDmCanStart" xml:space="preserve">
+    <value>Solo un DM puede empezar la sesión.</value>
+  </data>
   <data name="SessionOnlyDmCanWriteSummary" xml:space="preserve">
     <value>Solo un DM puede escribir el resumen de la sesión.</value>
   </data>

@@ -79,6 +79,12 @@ public static class SessionEndpoints
             .WithSummary("Writes the session summary (markdown) for the journal; empty deletes it. Requires at least DM.")
             .ProducesValidationProblem();
 
+        group.MapPost("/start", async (Guid id, ClaimsPrincipal user, StartSessionHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
+            .WithName("StartSession")
+            .WithSummary("Marks the session as started (startedAt). The first start recovers the active characters' resources that recharge each session; starting it again changes nothing. 409 if it is cancelled. Requires at least DM.")
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
         group.MapPost("/notify", async (Guid id, NotifySessionRequest request, ClaimsPrincipal user, NotifySessionHandler handler, CancellationToken ct) =>
             {
                 await handler.HandleAsync(user.GetUserId(), id, request, ct);

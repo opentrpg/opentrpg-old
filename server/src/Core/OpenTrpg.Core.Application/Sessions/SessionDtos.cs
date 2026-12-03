@@ -24,7 +24,10 @@ public sealed record SessionDto(
     string? MyRsvp,
     IReadOnlyList<RsvpDto> Rsvps,
     RsvpCountsDto Counts,
-    IReadOnlyList<ReminderDto>? Reminders);
+    IReadOnlyList<ReminderDto>? Reminders)
+{
+    public DateTimeOffset? StartedAt { get; init; }
+}
 
 public sealed record SessionSummaryDto(
     Guid Id,

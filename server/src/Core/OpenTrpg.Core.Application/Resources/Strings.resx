@@ -906,6 +906,9 @@
   <data name="SessionOnlyDmCanNotify" xml:space="preserve">
     <value>Only a DM can send notices.</value>
   </data>
+  <data name="SessionOnlyDmCanStart" xml:space="preserve">
+    <value>Only a DM can start the session.</value>
+  </data>
   <data name="SessionOnlyDmCanWriteSummary" xml:space="preserve">
     <value>Only a DM can write the session summary.</value>
   </data>

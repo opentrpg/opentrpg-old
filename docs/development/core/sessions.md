@@ -10,6 +10,10 @@
   forward). Dates are formatted with the Spanish date symbols regardless of the device language.
 - A session without duration is assumed to last `assumedSessionMinutes` (240), mirroring
   `GameSession.AssumedDurationMinutes` on the server; `hasEnded` and the upcoming/past split use it.
+- "Start session" (DM menu, scheduled sessions without `startedAt`) posts `/sessions/{id}/start`. The
+  server sets `startedAt` and, only on the first start, asks the campaign's system to recover the
+  active characters' `Session` resources (`IPartySystem.RechargeAsync`); a second start changes
+  nothing and a cancelled session answers 409.
 - `SessionPatch` sends only the fields that are set. `Clearable` tells an explicit `null` (clears the
   field on the server) from an absent field (leaves it unchanged).
 - Controllers never retry silently: errors show a retry button. Every mutation of `SessionController`

@@ -141,6 +141,15 @@ public sealed class Dnd5ePartySystem(
         return Dnd5eCharacterParts.ToJsonObject(new PartyDto(await sheets.BuildPartyAsync(loaded, cancellationToken)));
     }
 
+    public async Task RechargeAsync(IReadOnlyList<CharacterRef> characters, string kind, DateTimeOffset now, CancellationToken cancellationToken = default)
+    {
+        var scope = RechargeScopes.For(EnumNames.Parse<RechargeKind>(kind));
+        foreach (var character in await parts.LoadManyAsync(characters, cancellationToken))
+        {
+            character.Recharge(scope, now);
+        }
+    }
+
     public async Task<JsonObject> AdjustAsync(IReadOnlyList<CharacterRef> characters, JsonElement adjustments, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadManyAsync(characters, cancellationToken);

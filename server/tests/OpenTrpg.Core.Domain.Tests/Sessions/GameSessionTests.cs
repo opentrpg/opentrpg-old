@@ -23,6 +23,20 @@ public class GameSessionTests
         Assert.Null(session.SummaryMarkdown);
     }
 
+    [Fact]
+    public void Only_the_first_start_counts_and_a_cancelled_session_cannot_start()
+    {
+        var session = NewSession();
+        Assert.True(session.Start(Now));
+        Assert.False(session.Start(Now.AddHours(1)));
+        Assert.Equal((Now, Now), (session.StartedAt, session.UpdatedAt));
+
+        var cancelled = NewSession();
+        cancelled.SetStatus(SessionStatus.Cancelled, Now);
+        Assert.Equal(DomainErrorKind.Conflict, Assert.Throws<DomainException>(() => cancelled.Start(Now)).Kind);
+        Assert.Null(cancelled.StartedAt);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("   ")]

@@ -505,6 +505,7 @@ GameSessions.Id uuid NO
 GameSessions.Location character varying(200) YES
 GameSessions.Notes text YES
 GameSessions.Number integer NO
+GameSessions.StartedAt timestamp with time zone YES
 GameSessions.StartsAt timestamp with time zone NO
 GameSessions.Status character varying(16) NO
 GameSessions.SummaryMarkdown text YES

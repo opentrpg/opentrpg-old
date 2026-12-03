@@ -61,17 +61,26 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
         var entry = request.ClassIndex is { } classIndex
             ? entries.FirstOrDefault(s => s.ClassIndex == classIndex)
                 ?? throw AppException.Validation("classIndex", Strings.CharCastSpellNotOwnedForClass)
-            : entries.FirstOrDefault(s => sheet.IsAtWill(s.ClassIndex, spellIndex)) ?? entries.FirstOrDefault(s => UsesOf(s) is not null) ?? entries[0];
+            : entries.FirstOrDefault(s => sheet.IsAtWill(s.ClassIndex, spellIndex))
+                ?? entries.FirstOrDefault(s => UsesOf(s) is not null)
+                ?? entries.FirstOrDefault(s => s.IsPrepared || s.AlwaysPrepared)
+                ?? entries[0];
+        var classDefinition = await catalog.GetClassAsync(entry.ClassIndex, cancellationToken);
+        var prepared = entry.IsPrepared || entry.AlwaysPrepared || classDefinition?.PreparesSpells != true;
         var casting = sheet.Spellcasting.FirstOrDefault(s => s.ClassIndex == entry.ClassIndex);
         var now = clock.UtcNow;
 
         if (request.Ritual)
         {
-            var classInfo = (await catalog.GetClassAsync(entry.ClassIndex, cancellationToken))?.Spellcasting;
-            var ritual = classInfo?.CastsAsRitual(spellIndex, definition.Ritual) ?? definition.Ritual;
+            var ritual = classDefinition?.Spellcasting?.CastsAsRitual(spellIndex, definition.Ritual) ?? definition.Ritual;
             if (!ritual)
             {
                 throw AppException.Validation("ritual", string.Format(Strings.CharCastNotRitual, definition.Name));
+            }
+
+            if (!prepared && definition.Level > 0 && classDefinition?.UsesSpellbook != true)
+            {
+                throw AppException.Validation("spellIndex", string.Format(Strings.CharCastRitualNotPrepared, definition.Name));
             }
 
             return await ResultAsync(SpellCastCosts.Ritual, definition.Level == 0 ? null : definition.Level);
@@ -96,6 +105,11 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
 
             character.SpendResource(uses.Id, 1, now);
             return await ResultAsync(SpellCastCosts.Use, definition.Level, usesLeft: uses.Max - uses.Used);
+        }
+
+        if (!prepared)
+        {
+            throw AppException.Validation("spellIndex", string.Format(Strings.CharCastNotPrepared, definition.Name));
         }
 
         var level = request.Level ?? definition.Level;

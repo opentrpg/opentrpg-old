@@ -1776,4 +1776,10 @@
   <data name="CharReviveDmOnly" xml:space="preserve">
     <value>Only the DM can return a character to life.</value>
   </data>
+  <data name="CharCastNotPrepared" xml:space="preserve">
+    <value>{0} is not prepared. Prepare it before casting it with a spell slot.</value>
+  </data>
+  <data name="CharCastRitualNotPrepared" xml:space="preserve">
+    <value>{0} is not prepared. This class casts rituals only from its prepared spells.</value>
+  </data>
 </root>

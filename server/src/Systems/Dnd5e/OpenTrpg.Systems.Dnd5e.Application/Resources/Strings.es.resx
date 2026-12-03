@@ -1776,4 +1776,10 @@
   <data name="CharReviveDmOnly" xml:space="preserve">
     <value>Solo el DM puede devolver a la vida a un personaje.</value>
   </data>
+  <data name="CharCastNotPrepared" xml:space="preserve">
+    <value>{0} no está preparado. Prepáralo antes de lanzarlo con un espacio de conjuro.</value>
+  </data>
+  <data name="CharCastRitualNotPrepared" xml:space="preserve">
+    <value>{0} no está preparado. Esta clase solo lanza como ritual sus conjuros preparados.</value>
+  </data>
 </root>

@@ -34,7 +34,7 @@ public static partial class Dnd5eCharacterEndpoints
         group.MapPost("/spells/{spellIndex}/cast", async (Guid id, string spellIndex, CastSpellRequest? request, ClaimsPrincipal user, CastSpellHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, spellIndex, request, ct)))
             .WithName("CastCharacterSpell")
-            .WithSummary("Casts a spell of the character ({ classIndex?, level?, ritual? }) and decides the cost: ritual or cantrip, nothing; granted spell with long-rest uses, one use of its resource; class that casts with HP, one use and its HP; otherwise, a slot of the requested level or a pact slot of that level. Returns { character, cost, slotLevel, usesLeft, hitPointsLost }; 400 if there is nothing to pay it with.")
+            .WithSummary("Casts a spell of the character ({ classIndex?, level?, ritual? }) and decides the cost: ritual or cantrip, nothing; granted spell with long-rest uses, one use of its resource; class that casts with HP, one use and its HP; otherwise, a slot of the requested level or a pact slot of that level. A class that prepares spells casts only prepared leveled spells; unprepared rituals only from a spellbook. Returns { character, cost, slotLevel, usesLeft, hitPointsLost }; 400 if there is nothing to pay it with.")
             .ProducesValidationProblem();
 
         group.MapPost("/resources", async (Guid id, AddResourceRequest request, ClaimsPrincipal user, ResourceHandler handler, CancellationToken ct) =>

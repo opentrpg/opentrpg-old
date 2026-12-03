@@ -87,6 +87,10 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   Cantrips are neither part of the spellbook nor counted as prepared. Wizard spellbook spells are
   known, not prepared.
 - Resources and modifiers of subclass features reached join those of the chosen options.
+- Casting (`CastSpellHandler`): a class that prepares spells casts a leveled spell only when it is prepared or
+  always prepared; as a ritual, a spellbook class (SRD wizard) casts any ritual of its book unprepared, other
+  preparing classes (SRD cleric, druid) only prepared ones. Cantrips, known casters and spells granted with their
+  own uses are not affected. Without a class index the cast prefers an entry with uses, then a prepared one.
 
 ## Vehicles and forms
 

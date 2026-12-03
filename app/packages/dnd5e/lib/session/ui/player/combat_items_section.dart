@@ -13,11 +13,8 @@ import 'package:opentrpg_core/features/items/domain/items_format.dart';
 import '../../../characters/models.dart' show CharacterDetail;
 import '../../../characters/ui/combat/combat_support.dart';
 import '../../../items/domain/combat_usable.dart';
+import '../../../l10n/dnd5e_l10n.dart';
 
-/// The consumables of the combat view of "Mi sesión": the inventory items that
-/// matter in a fight (see [isCombatUsable]: weapons, shields, armor,
-/// consumables, items with charges or attack and damage bonuses), with a
-/// "Usar" button for the ones that can be spent.
 class CombatItemsSection extends ConsumerWidget {
   const CombatItemsSection({super.key, required this.character, required this.canEdit});
 
@@ -30,14 +27,15 @@ class CombatItemsSection extends ConsumerWidget {
     await runCombat(context, () async {
       await inventory.use(item.id);
       await sheet.reload();
-    }, success: 'Usado: ${item.effective.name}.');
+    }, success: context.l5e.combatItemsUsed(item.effective.name));
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final inventory = ref.watch(inventoryControllerProvider(character.id));
+    final l = context.l5e;
     return CombatCard(
-      title: 'Objetos de combate',
+      title: l.combatItemsTitle,
       child: inventory.when(
         skipLoadingOnReload: true,
         loading: () => const Padding(
@@ -46,12 +44,12 @@ class CombatItemsSection extends ConsumerWidget {
         ),
         error: (_, _) => TextButton(
           onPressed: () => ref.invalidate(inventoryControllerProvider(character.id)),
-          child: const Text('No se pudo cargar el inventario. Reintentar'),
+          child: Text(l.combatItemsLoadError),
         ),
         data: (data) {
           final items = data.items.where(isCombatUsableItem).toList();
           if (items.isEmpty) {
-            return const Text('Sin objetos de combate.', key: Key('combat-items-empty'));
+            return Text(l.combatItemsEmpty, key: const Key('combat-items-empty'));
           }
           return Column(
             key: const Key('combat-items'),
@@ -68,10 +66,10 @@ class CombatItemsSection extends ConsumerWidget {
                   subtitle: Text(
                     [
                       itemCategoryLabel(item.effective.category),
-                      if (item.equipped) 'Equipado',
+                      if (item.equipped) l.combatItemsEquipped,
                       if (item.charges != null)
-                        'Cargas ${item.charges}/${item.chargesMax ?? item.charges}',
-                      if (item.quantity > 1) 'Cantidad ${item.quantity}',
+                        l.combatItemsCharges(item.charges!, item.chargesMax ?? item.charges!),
+                      if (item.quantity > 1) l.combatItemsQuantity(item.quantity),
                     ].join(' · '),
                   ),
                   trailing: canUse(item)
@@ -80,7 +78,7 @@ class CombatItemsSection extends ConsumerWidget {
                             key: Key('combat-item-use-${item.id}'),
                             style: tonalButtonStyle(context),
                             onPressed: canEdit && canWrite ? () => _use(context, ref, item) : null,
-                            child: const Text('Usar'),
+                            child: Text(l.combatItemsUse),
                           ),
                         )
                       : null,

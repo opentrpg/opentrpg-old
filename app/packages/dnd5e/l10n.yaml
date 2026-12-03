@@ -1,0 +1,5 @@
+arb-dir: lib/l10n
+template-arb-file: dnd5e_en.arb
+output-localization-file: dnd5e_localizations.dart
+output-class: Dnd5eLocalizations
+nullable-getter: true

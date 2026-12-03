@@ -1,0 +1,265 @@
+{
+  "@@locale": "en",
+  "combatItemsTitle": "Combat items",
+  "combatItemsLoadError": "Could not load the inventory. Retry",
+  "combatItemsEmpty": "No combat items.",
+  "combatItemsUsed": "Used: {name}.",
+  "@combatItemsUsed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "combatItemsEquipped": "Equipped",
+  "combatItemsCharges": "Charges {charges}/{max}",
+  "@combatItemsCharges": {
+    "placeholders": {
+      "charges": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "combatItemsQuantity": "Quantity {quantity}",
+  "@combatItemsQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "combatItemsUse": "Use",
+  "partyRosterEmpty": "There are no active characters in the campaign.",
+  "partyMemberNoClass": "No class",
+  "partyMemberHp": "HP {current} / {max}",
+  "@partyMemberHp": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "partyMemberHpWithTemp": "HP {current} / {max} (+{temp} temp.)",
+  "@partyMemberHpWithTemp": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "temp": {
+        "type": "int"
+      }
+    }
+  },
+  "partyMemberConcentration": "Concentration: {spell}",
+  "@partyMemberConcentration": {
+    "placeholders": {
+      "spell": {
+        "type": "String"
+      }
+    }
+  },
+  "partyMemberInspiration": "Inspiration",
+  "partyMemberClassLevel": "{classes} · Level {level}",
+  "@partyMemberClassLevel": {
+    "placeholders": {
+      "classes": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "partyMemberStats": "AC {armorClass} · Init. {initiative} · Perc. {perception}",
+  "@partyMemberStats": {
+    "placeholders": {
+      "armorClass": {
+        "type": "int"
+      },
+      "initiative": {
+        "type": "String"
+      },
+      "perception": {
+        "type": "int"
+      }
+    }
+  },
+  "partyMemberDeathSaves": "Death saves: {successes} successes · {failures} failures",
+  "@partyMemberDeathSaves": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
+  "partyMemberLevelUpTooltip": "Level granted: goes up to level {level}",
+  "@partyMemberLevelUpTooltip": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "partyMemberLevelUp": "Level {level}",
+  "@partyMemberLevelUp": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "partyMemberPreparingTooltip": "Preparing spells",
+  "partyMemberPreparing": "Prepares",
+  "partyMemberRestTooltip": "Asks for a {rest}",
+  "@partyMemberRestTooltip": {
+    "placeholders": {
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
+  "partyMemberShortRest": "Short rest",
+  "partyMemberLongRest": "Long rest",
+  "partyMemberExhaustion": "Exhaustion {level}",
+  "@partyMemberExhaustion": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "hpBarLabel": "HP bar",
+  "hpBarValue": "{current} of {max}",
+  "@hpBarValue": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "dmSheetDamaged": "{name} takes {amount} damage.",
+  "@dmSheetDamaged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "dmSheetHealed": "{name} regains {amount} HP.",
+  "@dmSheetHealed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "dmSheetTemporarySet": "Temporary HP of {name}: {amount}.",
+  "@dmSheetTemporarySet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "dmSheetMaxTitle": "Maximum HP of {name}",
+  "@dmSheetMaxTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dmSheetMaxLabel": "Maximum HP (0 = back to the calculation)",
+  "dmSheetSave": "Save",
+  "dmSheetMaxReset": "Maximum HP calculated again.",
+  "dmSheetMaxUpdated": "Maximum HP updated.",
+  "dmSheetConditionAdded": "Condition added: {name}.",
+  "@dmSheetConditionAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dmSheetConditionRemoved": "Condition removed: {name}.",
+  "@dmSheetConditionRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dmSheetNowNpc": "{name} is now an NPC.",
+  "@dmSheetNowNpc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dmSheetNowOwnedBy": "{name} now belongs to {player}.",
+  "@dmSheetNowOwnedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "dmSheetGone": "This character is no longer in the party.",
+  "dmSheetNpc": "NPC",
+  "dmSheetPlayer": "Player: {name}",
+  "@dmSheetPlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dmSheetUnknownPlayer": "Unknown",
+  "dmSheetChangePlayer": "Change player",
+  "dmSheetTemporarySuffix": " · {temp} temporary",
+  "@dmSheetTemporarySuffix": {
+    "placeholders": {
+      "temp": {
+        "type": "int"
+      }
+    }
+  },
+  "dmSheetMaxButton": "Max HP",
+  "dmSheetAmount": "Amount",
+  "dmSheetDamage": "Damage",
+  "dmSheetHeal": "Heal",
+  "dmSheetSetTemporary": "Set temporary",
+  "dmSheetConditions": "Conditions",
+  "dmSheetRemove": "Remove",
+  "dmSheetNoConditions": "No conditions.",
+  "dmSheetAdd": "Add",
+  "dmSheetOpenFull": "View full sheet"
+}

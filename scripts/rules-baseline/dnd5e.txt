@@ -134,9 +134,6 @@ comments app/packages/dnd5e/lib/session/party_controller.dart
 comments app/packages/dnd5e/lib/session/party_models.dart
 comments app/packages/dnd5e/lib/session/party_panel.dart
 comments app/packages/dnd5e/lib/session/player_combat.dart
-comments app/packages/dnd5e/lib/session/ui/dm/dm_character_sheet.dart
-comments app/packages/dnd5e/lib/session/ui/dm/party_roster.dart
-comments app/packages/dnd5e/lib/session/ui/player/combat_items_section.dart
 comments app/packages/dnd5e/lib/ui/action_type.dart
 comments app/packages/dnd5e/lib/ui/spell_category.dart
 length app/packages/dnd5e/lib/catalog/data/beast_models.dart
@@ -207,6 +204,4 @@ length app/packages/dnd5e/lib/items/dnd5e_item.dart
 length app/packages/dnd5e/lib/items/ui/item_fields_form.dart
 length app/packages/dnd5e/lib/session/party_models.dart
 length app/packages/dnd5e/lib/session/party_panel.dart
-length app/packages/dnd5e/lib/session/ui/dm/dm_character_sheet.dart
-length app/packages/dnd5e/lib/session/ui/dm/party_roster.dart
 length app/packages/dnd5e/lib/ui/action_type.dart

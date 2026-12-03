@@ -1,0 +1,156 @@
+using System.Text.Json;
+using OpenTrpg.Core.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
+
+namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
+
+public static partial class LevelChoiceAnswers
+{
+    public static ChoiceSelection? ResolvePicks(PlannedChoice choice, Answer answer)
+    {
+        var rule = choice.Rule;
+        if (answer.Asi is not null || answer.Feat is not null)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceExpectsList, rule.Name));
+        }
+
+        if (answer.Replaced.Count > 0 && !rule.Replaces)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceNoReplace, rule.Name));
+        }
+
+        if (answer.Replaced.Count > 1)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceOneReplacePerLevel, rule.Name));
+        }
+
+        var replaced = new List<ChoiceItem>();
+        foreach (var index in answer.Replaced)
+        {
+            replaced.Add(choice.Known.FirstOrDefault(k => k.Index == index)
+                ?? throw AppException.Validation("choices", string.Format(Strings.CharChoiceCannotReplaceNotOwned, index, rule.Name)));
+        }
+
+        if (answer.Selected.Distinct(StringComparer.Ordinal).Count() != answer.Selected.Count)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, rule.Name));
+        }
+
+        var expected = choice.Required + replaced.Count;
+        if (answer.Selected.Count != expected)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceNeedsExactly, rule.Name, expected, (expected == 1 ? Strings.CharWordOption : Strings.CharWordOptions)));
+        }
+
+        var selected = new List<ChoiceItem>();
+        foreach (var index in answer.Selected)
+        {
+            if (choice.FreeText)
+            {
+                if (index.Length > Dnd5eCharacter.IndexMaxLength)
+                {
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceValueTooLong, rule.Name, Dnd5eCharacter.IndexMaxLength));
+                }
+
+                selected.Add(new ChoiceItem(index, index));
+                continue;
+            }
+
+            var option = choice.Option(index)
+                ?? throw AppException.Validation("choices", string.Format(Strings.CharChoiceNotAnOption, index, rule.Name));
+            if (!option.Eligible)
+            {
+                throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, option.Name, option.Reason));
+            }
+
+            if (replaced.Any(r => r.Index == index))
+            {
+                throw AppException.Validation("choices", string.Format(Strings.CharChoiceCannotReplaceSelf, option.Name));
+            }
+
+            selected.Add(new ChoiceItem(option.Index, option.Name));
+        }
+
+        return selected.Count == 0 && replaced.Count == 0
+            ? null
+            : new ChoiceSelection { Kind = rule.Kind.ToString(), Name = rule.Name, SetId = rule.SetId, Selected = selected, Replaced = replaced };
+    }
+
+    public static ChoiceSelection ResolveImprovement(CharacterSheet sheet, PlannedChoice choice, Answer answer)
+    {
+        var rule = choice.Rule;
+        int Natural(string ability) => sheet.Breakdowns.TryGetValue($"ability.{ability}", out var breakdown)
+            ? breakdown.Parts.Where(p => p.Source is not (BreakdownSources.Item or BreakdownSources.Override)).Sum(p => p.Value)
+            : sheet.Abilities[ability].Score;
+
+        void EnsureLimit(string ability, int amount)
+        {
+            var max = sheet.AbilityMaxScores.GetValueOrDefault(ability, SheetCalculator.ImprovementMaxScore);
+            if (Natural(ability) + amount > max)
+            {
+                throw AppException.Validation("choices", string.Format(Strings.CharChoiceAsiCap, BreakdownLabels.Ability(ability), max));
+            }
+        }
+
+        if (answer.Selected.Count > 0 || answer.Replaced.Count > 0 || (answer.Asi is null) == (answer.Feat is null))
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceAsiOrFeatShape, rule.Name));
+        }
+
+        if (answer.Asi is { } asi)
+        {
+            var increases = asi.Where(a => a.Value != 0).ToDictionary(a => a.Key, a => a.Value, StringComparer.Ordinal);
+            if (increases.Keys.Any(a => !Abilities.IsValid(a)) || increases.Values.Any(v => v is < 1 or > 2) || increases.Values.Sum() != 2)
+            {
+                throw AppException.Validation("choices", Strings.CharChoiceAsiPoints);
+            }
+
+            foreach (var (ability, amount) in increases)
+            {
+                EnsureLimit(ability, amount);
+            }
+
+            return new ChoiceSelection { Kind = rule.Kind.ToString(), Name = rule.Name, Asi = increases };
+        }
+
+        var feat = choice.Option(answer.Feat!)
+            ?? throw AppException.Validation("choices", string.Format(Strings.CharFeatUnavailable, answer.Feat));
+        if (!feat.Eligible)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, feat.Name, feat.Reason));
+        }
+
+        string? raised = null;
+        if (feat.Definition?.AbilityIncrease is { } increase)
+        {
+            raised = answer.Ability ?? (increase.From.Count == 1 ? increase.From[0] : null);
+            if (raised is null || !Abilities.IsValid(raised) || (increase.From.Count > 0 && !increase.From.Contains(raised, StringComparer.Ordinal)))
+            {
+                throw AppException.Validation("choices", string.Format(Strings.CharFeatPickAbility, feat.Name, (increase.From.Count == 0 ? Strings.CharWordAny : string.Join(", ", increase.From))));
+            }
+
+            EnsureLimit(raised, increase.Amount);
+        }
+        else if (answer.Ability is not null)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharFeatNoAbility, feat.Name));
+        }
+
+        return new ChoiceSelection
+        {
+            Kind = rule.Kind.ToString(),
+            Name = rule.Name,
+            SetId = feat.Definition?.SetId ?? OptionSets.Feats,
+            Feat = new ChoiceItem(feat.Index, feat.Name),
+            Ability = raised,
+            RemovedSavingThrows = OriginChoicesHandler.RemovedSavingThrowsOf(feat, answer.RemovedSavingThrows),
+        };
+    }
+}

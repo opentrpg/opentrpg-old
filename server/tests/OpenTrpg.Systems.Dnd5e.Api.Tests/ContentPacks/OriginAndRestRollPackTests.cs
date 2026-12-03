@@ -126,7 +126,7 @@ public class OriginAndRestRollPackTests(OriginPackApiFactory factory) : IClassFi
         Assert.Contains(Assert.Single(plan.Choices, c => c.Key == "race.feat").Options, o => o.Index == "augurios-ejemplo-presagio");
         // Background tools are catalog items: name, own description and itemId per option; what the proficiency gives, once on the choice.
         var tools = Assert.Single(plan.Choices, c => c.Key == "background.tools");
-        Assert.StartsWith("Eliges competencia con una de estas herramientas:", tools.Note, StringComparison.Ordinal);
+        Assert.StartsWith("You choose proficiency with one of these tools:", tools.Note, StringComparison.Ordinal);
         var navigators = Assert.Single(tools.Options, o => o.Index == "navigators-tools");
         Assert.Equal("Navigator's Tools", navigators.Name);
         Assert.Contains("navigation", Assert.Single(navigators.Description), StringComparison.OrdinalIgnoreCase);

@@ -264,7 +264,7 @@ public class LevelUpWalkthroughTests(CatalogApiFactory factory)
         Assert.Equal((4, 0), (expertise.Choose, expertise.Required));
         Assert.Empty(expertise.Options);
         Assert.NotNull(expertise.Warning);
-        Assert.Contains("ninguna", expertise.Warning, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("No option meets", expertise.Warning, StringComparison.OrdinalIgnoreCase);
     }
 
     // ---- Helpers ---------------------------------------------------------------------------------------

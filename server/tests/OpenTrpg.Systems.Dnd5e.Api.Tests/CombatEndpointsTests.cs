@@ -155,7 +155,7 @@ public class CombatEndpointsTests(CatalogApiFactory factory)
         var url = CastUrl(wizard.Id, "magic-missile");
         var empty = await s.Player.Client.PostAsJsonAsync(url, new { level = 3 });
         Assert.Equal(HttpStatusCode.BadRequest, empty.StatusCode);
-        Assert.Contains("No quedan espacios de nivel 3.", await empty.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.Contains("No level 3 slots left.", await empty.Content.ReadAsStringAsync(), StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync(url, new { ritual = true })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync(CastUrl(wizard.Id, "fireball"), new { level = 3 })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync(url, new { level = 12 })).StatusCode);

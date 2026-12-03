@@ -263,16 +263,16 @@ public class OriginChoicesEndpointsTests(CatalogApiFactory factory)
 
         var languages = Assert.Single(plan.Choices, c => c.Key == "background.languages");
         var common = Assert.Single(languages.Options, o => o.Index == "Common");
-        Assert.Equal("Idioma estándar. Hablantes típicos: humanos. Escritura común.", common.Description[0]);
+        Assert.Equal("Standard language. Typical speakers: humans. Common script.", common.Description[0]);
         var deep = Assert.Single(languages.Options, o => o.Index == "Deep Speech");
-        Assert.StartsWith("Idioma exótico.", deep.Description[0]);
-        Assert.EndsWith("Sin escritura.", deep.Description[0]);
+        Assert.StartsWith("Exotic language.", deep.Description[0]);
+        Assert.EndsWith("No script.", deep.Description[0]);
         var cantrip = Assert.Single(plan.Choices, c => c.Key == "race.subrace.cantrip");
         Assert.Single(Assert.Single(cantrip.Options, o => o.Index == "mage-hand").Description);
 
         var dwarf = await DraftAsync(s, "dwarf", "hill-dwarf", "barbarian");
         var tools = Assert.Single((await OriginAsync(s.Player, dwarf.Id)).Choices, c => c.Key == "race.tools");
-        Assert.Equal("Eliges competencia con una de estas herramientas: sumas tu bonificador de competencia a las pruebas que hagas con ellas.", tools.Note);
+        Assert.Equal("You choose proficiency with one of these tools: you add your proficiency bonus to the checks you make with them.", tools.Note);
         var smiths = Assert.Single(tools.Options, o => o.Index == "smiths-tools");
         Assert.Equal("Smith's Tools", smiths.Name);
         Assert.Contains("artisan's tools", Assert.Single(smiths.Description), StringComparison.OrdinalIgnoreCase);
@@ -298,7 +298,7 @@ public class OriginChoicesEndpointsTests(CatalogApiFactory factory)
             Description = ["Texto de ejemplo."],
         }, now);
         Assert.Equal(
-            ["Arma marcial a distancia · 1d8 perforante · alcance 150/600", "Propiedades: ammunition, heavy, two-handed.", "Texto de ejemplo."],
+            ["Weapon (martial ranged) · 1d8 piercing · range 150/600", "Properties: ammunition, heavy, two-handed.", "Texto de ejemplo."],
             OriginOptionDescriptions.Weapon(bow));
 
         var sword = ItemTemplate.CreateCatalog("srd", "espada-ejemplo", new ItemTemplateData
@@ -311,10 +311,10 @@ public class OriginChoicesEndpointsTests(CatalogApiFactory factory)
             VersatileDice = "1d8",
             Properties = ["versatile"],
         }, now);
-        Assert.Equal(["Arma sencilla cuerpo a cuerpo · 1d6 cortante · versátil (1d8)", "Propiedades: versatile."], OriginOptionDescriptions.Weapon(sword));
+        Assert.Equal(["Weapon (simple melee) · 1d6 slashing · versatile (1d8)", "Properties: versatile."], OriginOptionDescriptions.Weapon(sword));
 
         var wand = ItemTemplate.CreateCatalog("srd", "varita-ejemplo", new ItemTemplateData { Name = "Varita de ejemplo", Category = ItemCategory.Weapon, Subcategory = "Weapon" }, now);
-        Assert.Equal(["Arma"], OriginOptionDescriptions.Weapon(wand));
+        Assert.Equal(["Weapon"], OriginOptionDescriptions.Weapon(wand));
 
         var picks = ItemTemplate.CreateCatalog("srd", "ganzuas-ejemplo", new ItemTemplateData
         {
@@ -328,8 +328,8 @@ public class OriginChoicesEndpointsTests(CatalogApiFactory factory)
         var lute = ItemTemplate.CreateCatalog("srd", "laud-ejemplo", new ItemTemplateData { Name = "Laúd de ejemplo", Category = ItemCategory.Tool, Subcategory = "Musical Instrument" }, now);
         Assert.Empty(OriginOptionDescriptions.Tool(lute));
         Assert.Empty(OriginOptionDescriptions.Tool(null));
-        Assert.Equal("Eliges competencia con una de estas herramientas: sumas tu bonificador de competencia a las pruebas que hagas con ellas.", OriginOptionDescriptions.ToolChoiceNote(1));
-        Assert.StartsWith("Eliges competencia con 2 de estas herramientas:", OriginOptionDescriptions.ToolChoiceNote(2), StringComparison.Ordinal);
+        Assert.Equal("You choose proficiency with one of these tools: you add your proficiency bonus to the checks you make with them.", OriginOptionDescriptions.ToolChoiceNote(1));
+        Assert.StartsWith("You choose proficiency with 2 of these tools:", OriginOptionDescriptions.ToolChoiceNote(2), StringComparison.Ordinal);
     }
 
     [Fact]

@@ -12,13 +12,10 @@ using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-/// <summary>
-/// The level-up plan of a character for a class (<c>?classIndex=</c>, the main class by default). The owner
-/// needs a level granted by a DM (409 otherwise); DMs can always look. Other players get 403.
-/// </summary>
 public sealed class GetLevelUpPlanHandler(Dnd5eCharacterLoader characters, LevelUpPlanner planner)
 {
     public async Task<LevelUpPlanDto> HandleAsync(Guid currentUserId, Guid characterId, string? classIndex, CancellationToken cancellationToken = default)
@@ -30,12 +27,6 @@ public sealed class GetLevelUpPlanHandler(Dnd5eCharacterLoader characters, Level
     }
 }
 
-/// <summary>
-/// Applies a level-up: validates the class (multiclassing prerequisites), the hit points rolled (1..die) and the
-/// answers to every choice of the plan, then in one transaction adds the class level, records the choices and the
-/// roll, applies their effects (subclass, expertise, proficiencies, spells, grants), recalculates the sheet (the
-/// hit points grow by the roll + Con, at least 1) and clears the pending level. Owner with a granted level, or DMs.
-/// </summary>
 public sealed class ApplyLevelUpHandler(
     Dnd5eCharacterLoader characters,
     LevelUpPlanner planner,
@@ -60,7 +51,6 @@ public sealed class ApplyLevelUpHandler(
         return await sheets.BuildDetailAsync(character, cancellationToken);
     }
 
-    /// <summary>Applies the level-up (checked against the plan) and recalculates the sheet; the caller saves.</summary>
     public async Task ApplyAsync(Dnd5eCharacter character, LevelUpRequest request, DateTimeOffset now, CancellationToken cancellationToken)
     {
         var answers = LevelChoiceAnswers.Parse(request.Choices ?? []);
@@ -68,21 +58,19 @@ public sealed class ApplyLevelUpHandler(
 
         if (!plan.SelectedClass.Allowed)
         {
-            throw AppException.Validation("classIndex", plan.SelectedClass.Reason ?? "No puedes subir de nivel en esta clase.");
+            throw AppException.Validation("classIndex", plan.SelectedClass.Reason ?? Strings.CharLevelUpNotAllowed);
         }
 
         if (request.HitPointsRolled < 1 || request.HitPointsRolled > plan.Class.HitDie)
         {
-            throw AppException.Validation("hitPointsRolled", $"La tirada de puntos de golpe debe estar entre 1 y {plan.Class.HitDie} (d{plan.Class.HitDie}).");
+            throw AppException.Validation("hitPointsRolled", string.Format(Strings.CharLevelUpHitPointsRange, plan.Class.HitDie));
         }
 
         var resolved = Resolve(plan, answers);
 
-        // ---- Apply (one SaveChanges: one transaction) -------------------------------------------------
         var oldMax = plan.Sheet.HitPointsMax;
         var classIndex = plan.Class.Index;
 
-        // Invalid options and feats are swapped first, at the class levels they had.
         if (plan.Replacements.Count > 0)
         {
             await invalidChoices.ApplyAsync(character, plan.Replacements, request.Choices ?? [], now, cancellationToken);
@@ -97,7 +85,6 @@ public sealed class ApplyLevelUpHandler(
             }
         }
 
-        // Proficiencies that grow with the levels of a class taken as a new class (never the first class).
         if (entry.Order > 0 && plan.Class.Multiclassing is { ProficienciesByLevel.Count: > 0 } growing)
         {
             foreach (var (_, gained) in growing.ProficienciesByLevel.Where(p => p.Key <= entry.Level))
@@ -116,14 +103,13 @@ public sealed class ApplyLevelUpHandler(
             entry.Level,
             classIndex,
             CharacterChoice.HitPointsKey,
-            new ChoiceSelection { Kind = ChoiceSelection.HitPointsKind, Name = "Puntos de golpe", Roll = request.HitPointsRolled },
+            new ChoiceSelection { Kind = ChoiceSelection.HitPointsKind, Name = Strings.CharWordHitPoints, Roll = request.HitPointsRolled },
             now);
         if (character.HpMode == HpMode.Manual)
         {
             character.RaiseHitPointsMaxOverride(Math.Max(1, request.HitPointsRolled + plan.ConModifier));
         }
 
-        // Expertise goes last: it doubles skills picked or granted (subclass, options) in this same level-up.
         foreach (var (choice, selection) in resolved)
         {
             character.RecordChoice(entry.Level, classIndex, choice.Rule.Key, selection, now);
@@ -134,17 +120,12 @@ public sealed class ApplyLevelUpHandler(
         var sheet = await sheets.RecalculateAsync(character, cancellationToken);
         character.GainHitPoints(sheet.HitPointsMax - oldMax, sheet.HitPointsMax, now);
 
-        // A level in a class that prepares spells (the first one with slots included, e.g. paladin 2) lets the
-        // character change its preparation: the app forces the preparation screen.
         if (sheet.PreparingClasses.Any(s => s.ClassIndex == classIndex))
         {
             character.RequireSpellPreparation(SpellPreparationReason.LevelUp, now);
         }
     }
 
-    // ---- Validation ----------------------------------------------------------------------------------
-
-    /// <summary>Validates every answer against the plan and turns it into the selection to record.</summary>
     private static List<(PlannedChoice Choice, ChoiceSelection Selection)> Resolve(LevelUpPlan plan, Dictionary<string, LevelChoiceAnswers.Answer> answers)
     {
         var subclassChoice = plan.Choices.FirstOrDefault(c => c.Rule.Kind == LevelChoiceKind.Subclass);
@@ -164,8 +145,6 @@ public sealed class ApplyLevelUpHandler(
                 continue;
             }
 
-            // A choice of an option only applies when that option is picked in this same level-up (an answer left over
-            // from another pick is ignored).
             if (choice.Requires is { } requires
                 && !(answers.TryGetValue(requires.ChoiceKey, out var parent) && (parent.Selected.Contains(requires.Index, StringComparer.Ordinal) || parent.Feat == requires.Index)))
             {
@@ -177,7 +156,7 @@ public sealed class ApplyLevelUpHandler(
             {
                 if (choice.Required > 0)
                 {
-                    throw AppException.Validation("choices", $"Falta la elección «{rule.Name}».");
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceMissing, rule.Name));
                 }
 
                 continue;
@@ -193,25 +172,22 @@ public sealed class ApplyLevelUpHandler(
 
         if (answers.Keys.FirstOrDefault(k => !used.Contains(k)) is { } unknown)
         {
-            throw AppException.Validation("choices", $"La elección '{unknown}' no corresponde a esta subida de nivel.");
+            throw AppException.Validation("choices", string.Format(Strings.CharLevelUpChoiceUnknown, unknown));
         }
 
         LevelChoiceAnswers.EnsureOptionsPickedOnce(result, answers);
         return result;
     }
-
 }
 
-/// <summary>Who may level a character up.</summary>
 public static class LevelUpRules
 {
-    /// <summary>The owner (with a level granted by a DM) and DMs; 403 for other players, 409 without a grant or at level 20.</summary>
     public static void EnsureCanLevelUp(LoadedDnd5eCharacter loaded, Guid actorUserId)
     {
         ArgumentNullException.ThrowIfNull(loaded);
         if (!loaded.Character.CanViewSheet(actorUserId, loaded.IsDm))
         {
-            throw AppException.Forbidden("Solo el dueño del personaje o un DM pueden subirlo de nivel.");
+            throw AppException.Forbidden(Strings.CharLevelUpForbidden);
         }
 
         loaded.Character.LevelUpTarget(loaded.IsDm);

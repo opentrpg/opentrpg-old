@@ -1,0 +1,107 @@
+using System.Text.Json;
+using OpenTrpg.Core.Application.Abstractions;
+using OpenTrpg.Core.Application.Abstractions.Persistence;
+using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Characters;
+using FluentValidation;
+using OpenTrpg.Core.Application;
+using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Campaigns;
+using OpenTrpg.Systems.Dnd5e.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
+
+namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
+
+public sealed partial class OriginChoicesHandler
+{
+    private static IEnumerable<string> OptionIndexes(ChoiceSelection selection) =>
+        selection.SetId is null && selection.Feat is null ? [] : LevelUpPlanner.PickedIndexes(selection);
+
+    private static ChoiceSelection? Resolve(PlannedOriginChoice choice, LevelUpChoiceAnswer answer)
+    {
+        var selected = answer.Selected;
+        if (selected.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null
+            || (selected.ValueKind == JsonValueKind.Array && selected.GetArrayLength() == 0))
+        {
+            return null;
+        }
+
+        if (choice.Kind == OriginChoiceKeys.FeatKind)
+        {
+            return ResolveFeat(choice, selected);
+        }
+
+        if (selected.ValueKind != JsonValueKind.Array)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceExpectsList, choice.Name));
+        }
+
+        var picks = new List<string>();
+        foreach (var element in selected.EnumerateArray())
+        {
+            if (element.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(element.GetString()))
+            {
+                throw AppException.Validation("choices", string.Format(Strings.CharChoiceOnlyTextsNamed, choice.Name));
+            }
+
+            picks.Add(element.GetString()!.Trim());
+        }
+
+        if (picks.Distinct(StringComparer.OrdinalIgnoreCase).Count() != picks.Count)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, choice.Name));
+        }
+
+        if (choice.Kind == OriginChoiceKeys.LanguageKind && picks.Count > choice.Choose)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceAtMost, choice.Name, choice.Choose, (choice.Choose == 1 ? Strings.CharWordOption : Strings.CharWordOptions)));
+        }
+
+        if (choice.Kind != OriginChoiceKeys.LanguageKind && picks.Count != choice.Choose)
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceNeedsExactly, choice.Name, choice.Choose, (choice.Choose == 1 ? Strings.CharWordOption : Strings.CharWordOptions)));
+        }
+
+        var items = new List<ChoiceItem>();
+        foreach (var pick in picks)
+        {
+            var option = choice.Option(pick) ?? choice.Options.FirstOrDefault(o => string.Equals(o.Index, pick, StringComparison.OrdinalIgnoreCase));
+            if (option is null)
+            {
+                if (!choice.FreeText)
+                {
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceNotAnOption, pick, choice.Name));
+                }
+
+                if (pick.Length > Dnd5eCharacter.IndexMaxLength)
+                {
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceValueTooLong, choice.Name, Dnd5eCharacter.IndexMaxLength));
+                }
+
+                items.Add(new ChoiceItem(pick, pick));
+                continue;
+            }
+
+            if (!option.Eligible)
+            {
+                throw AppException.Validation("choices", string.Format(Strings.CharOriginOptionNotPickable, option.Name, option.Reason));
+            }
+
+            items.Add(new ChoiceItem(option.Index, option.Name));
+        }
+
+        return new ChoiceSelection
+        {
+            Kind = choice.Kind,
+            Name = choice.Name,
+            Selected = items,
+            Asi = choice.Kind == OriginChoiceKeys.AbilityBonusKind ? items.ToDictionary(i => i.Index, _ => choice.Amount ?? 1, StringComparer.Ordinal) : null,
+        };
+    }
+}

@@ -1,0 +1,142 @@
+using OpenTrpg.Core.Application.Abstractions;
+using OpenTrpg.Core.Application.Abstractions.Persistence;
+using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Domain.Characters;
+using FluentValidation;
+using OpenTrpg.Core.Domain.Rules;
+using OpenTrpg.Core.Application;
+using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Rules;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
+
+namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
+
+public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+{
+    public static string AutoResourceRestoreForbidden => Strings.CharTrackAutoResourceRestoreForbidden;
+
+    public const string TidesOfChaosSuffix = "tides-of-chaos";
+
+    public static bool PlayerMayRestore(string? key) =>
+        key == ClassResourceRules.SorceryPoints || (key is not null && key.EndsWith(TidesOfChaosSuffix, StringComparison.Ordinal));
+
+    public async Task<CharacterDetailDto> SpendAsync(Guid currentUserId, Guid characterId, Guid resourceId, AmountRequest? request, CancellationToken cancellationToken = default)
+    {
+        var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
+        character.SpendResource(resourceId, request?.Amount ?? 1, clock.UtcNow);
+        return await tracker.SaveAsync(character, cancellationToken);
+    }
+
+    public async Task<CharacterDetailDto> RestoreAsync(Guid currentUserId, Guid characterId, Guid resourceId, AmountRequest? request, CancellationToken cancellationToken = default)
+    {
+        var loaded = await tracker.LoadWithRoleAsync(currentUserId, characterId, cancellationToken);
+        var character = loaded.Character;
+        var resource = character.Resources.FirstOrDefault(r => r.Id == resourceId);
+        if (resource is { IsAuto: true } && !PlayerMayRestore(resource.Key) && !loaded.IsDm)
+        {
+            throw AppException.Forbidden(AutoResourceRestoreForbidden);
+        }
+
+        character.RestoreResource(resourceId, request?.Amount ?? 1, clock.UtcNow);
+        return await tracker.SaveAsync(character, cancellationToken);
+    }
+
+    public async Task<CharacterResourceDto> AddAsync(Guid currentUserId, Guid characterId, AddResourceRequest request, CancellationToken cancellationToken = default)
+    {
+        var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
+        var resource = character.AddManualResource(request.Name, request.Max, EnumNames.Parse<ResourceRecharge>(request.Recharge), clock.UtcNow);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await tracker.NotifyAsync(character, cancellationToken);
+        return CharacterResourceDto.From(resource);
+    }
+
+    public async Task<CharacterDetailDto> RechargeOnInitiativeAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken = default)
+    {
+        var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
+        character.RechargeOnInitiative(clock.UtcNow);
+        return await tracker.SaveAsync(character, cancellationToken);
+    }
+
+    public async Task<RechargeRollResultDto> RollRechargeAsync(Guid currentUserId, Guid characterId, Guid resourceId, RechargeRollRequest request, CancellationToken cancellationToken = default)
+    {
+        var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
+        var resource = character.Resources.FirstOrDefault(r => r.Id == resourceId)
+            ?? throw AppException.NotFound(Strings.CharTrackResourceNotFound);
+        var sheet = await tracker.SheetAsync(character, cancellationToken);
+        var roll = CharacterSheetService.AutoResourceTemplates(character, sheet)
+            .FirstOrDefault(t => resource.IsAuto && t.Key == resource.Key && t.RechargeRoll is not null)?.RechargeRoll
+            ?? throw AppException.Validation("resourceId", string.Format(Strings.CharTrackNoRechargeRoll, resource.Name));
+        var recharged = character.RollResourceRecharge(resourceId, roll, request.Value, clock.UtcNow);
+        return new RechargeRollResultDto(await tracker.SaveAsync(character, cancellationToken), recharged);
+    }
+
+    public async Task<CharacterDetailDto> RecordRollsAsync(Guid currentUserId, Guid characterId, Guid resourceId, ResourceRollsRequest request, CancellationToken cancellationToken = default)
+    {
+        var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
+        character.RecordResourceRolls(resourceId, request.Values ?? [], clock.UtcNow);
+        return await tracker.SaveAsync(character, cancellationToken);
+    }
+
+    public async Task DeleteAsync(Guid currentUserId, Guid characterId, Guid resourceId, CancellationToken cancellationToken = default)
+    {
+        var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
+        character.RemoveManualResource(resourceId, clock.UtcNow);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await tracker.NotifyAsync(character, cancellationToken);
+    }
+}
+
+public sealed class RestHandler(
+    Dnd5eCharacterLoader loader,
+    CharacterTracker tracker,
+    RestRequestLoader restRequests,
+    ICampaignNotifier notifier,
+    IDiceRoller dice,
+    CompanionPlanner companions,
+    IDateTimeProvider clock)
+{
+    public async Task<CharacterDetailDto> ShortRestAsync(Guid currentUserId, Guid characterId, ShortRestRequest? request, CancellationToken cancellationToken = default)
+    {
+        var character = await LoadForDmAsync(currentUserId, characterId, cancellationToken);
+        var sheet = await tracker.SheetAsync(character, cancellationToken);
+        var hitDice = request?.HitDice?.ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal)
+            ?? new Dictionary<string, int>(StringComparer.Ordinal);
+        var now = clock.UtcNow;
+        character.ShortRest(hitDice, sheet, dice, now);
+        return await SaveAsync(currentUserId, character, now, cancellationToken);
+    }
+
+    public async Task<CharacterDetailDto> LongRestAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken = default)
+    {
+        var character = await LoadForDmAsync(currentUserId, characterId, cancellationToken);
+        var sheet = await tracker.SheetAsync(character, cancellationToken);
+        var now = clock.UtcNow;
+        character.LongRest(sheet, now);
+        await companions.RestoreAfterLongRestAsync([character], now, cancellationToken);
+        return await SaveAsync(currentUserId, character, now, cancellationToken);
+    }
+
+    private async Task<Dnd5eCharacter> LoadForDmAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken)
+    {
+        var loaded = await loader.LoadAsync(characterId, currentUserId, cancellationToken);
+        if (!loaded.IsDm)
+        {
+            throw AppException.Forbidden(RestRequestErrors.AskTheDm);
+        }
+
+        return loaded.Character;
+    }
+
+    private async Task<CharacterDetailDto> SaveAsync(Guid currentUserId, Dnd5eCharacter character, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var cancelled = await restRequests.CancelPendingAsync([character.Id], currentUserId, now, cancellationToken);
+        var detail = await tracker.SaveAsync(character, cancellationToken);
+        await RestRequestLoader.NotifyAsync(notifier, cancelled, now, cancellationToken);
+        return detail;
+    }
+}

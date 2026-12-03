@@ -75,6 +75,963 @@
   <data name="CatalogTagInvalid" xml:space="preserve">
     <value>La etiqueta no es válida.</value>
   </data>
+  <data name="CharAbilityDefault" xml:space="preserve">
+    <value>Característica del personaje.</value>
+  </data>
+  <data name="CharAbilityTextCha" xml:space="preserve">
+    <value>Mide la capacidad de relacionarte con los demás: seguridad, elocuencia y presencia.</value>
+  </data>
+  <data name="CharAbilityTextCon" xml:space="preserve">
+    <value>Mide la salud, el aguante y la fuerza vital.</value>
+  </data>
+  <data name="CharAbilityTextDex" xml:space="preserve">
+    <value>Mide la agilidad, los reflejos y el equilibrio.</value>
+  </data>
+  <data name="CharAbilityTextInt" xml:space="preserve">
+    <value>Mide la agudeza mental, la memoria y la capacidad de razonar.</value>
+  </data>
+  <data name="CharAbilityTextStr" xml:space="preserve">
+    <value>Mide la potencia física, el entrenamiento atlético y la fuerza bruta que puedes ejercer.</value>
+  </data>
+  <data name="CharAbilityTextWis" xml:space="preserve">
+    <value>Mide la percepción y la intuición: lo atento que estás al mundo que te rodea.</value>
+  </data>
+  <data name="CharActionAmountRange" xml:space="preserve">
+    <value>La cantidad debe estar entre 1 y {0}.</value>
+  </data>
+  <data name="CharActionCastingClassRequired" xml:space="preserve">
+    <value>Indica la clase que lanza el conjuro.</value>
+  </data>
+  <data name="CharActionNoHitPointCasting" xml:space="preserve">
+    <value>Esa clase del personaje no lanza conjuros con puntos de golpe.</value>
+  </data>
+  <data name="CharActionNoteTooLong" xml:space="preserve">
+    <value>La nota no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharActionSlotLevelRange" xml:space="preserve">
+    <value>El nivel del espacio de conjuro debe estar entre 1 y 9.</value>
+  </data>
+  <data name="CharActionSlotsRequired" xml:space="preserve">
+    <value>Indica al menos un espacio de conjuro que recuperar.</value>
+  </data>
+  <data name="CharActionSlotsTooMany" xml:space="preserve">
+    <value>Se pueden recuperar como máximo {0} espacios.</value>
+  </data>
+  <data name="CharActionSpellLevelRange" xml:space="preserve">
+    <value>El nivel del conjuro debe estar entre 1 y 9.</value>
+  </data>
+  <data name="CharActionUnknown" xml:space="preserve">
+    <value>La acción de clase '{0}' no existe.</value>
+  </data>
+  <data name="CharCastLevelRange" xml:space="preserve">
+    <value>El nivel de lanzamiento debe estar entre 1 y 9.</value>
+  </data>
+  <data name="CharCastLevelTooLow" xml:space="preserve">
+    <value>{0} es de nivel {1}: no se puede lanzar a nivel {2}.</value>
+  </data>
+  <data name="CharCastNoSlots" xml:space="preserve">
+    <value>No quedan espacios de nivel {0}.</value>
+  </data>
+  <data name="CharCastNotRitual" xml:space="preserve">
+    <value>{0} no se puede lanzar como ritual.</value>
+  </data>
+  <data name="CharCastNoUses" xml:space="preserve">
+    <value>Sin usos de {0} hasta el descanso largo.</value>
+  </data>
+  <data name="CharCastRitualOnly" xml:space="preserve">
+    <value>Esta clase solo lanza conjuros como rituales.</value>
+  </data>
+  <data name="CharCastSpellNotOwned" xml:space="preserve">
+    <value>El personaje no tiene ese conjuro.</value>
+  </data>
+  <data name="CharCastSpellNotOwnedForClass" xml:space="preserve">
+    <value>El personaje no tiene ese conjuro de esa clase u origen.</value>
+  </data>
+  <data name="CharChoiceAsiCap" xml:space="preserve">
+    <value>La mejora no puede subir {0} por encima de {1}.</value>
+  </data>
+  <data name="CharChoiceAsiOnlyNumbers" xml:space="preserve">
+    <value>La mejora de característica solo admite números.</value>
+  </data>
+  <data name="CharChoiceAsiOrFeatShape" xml:space="preserve">
+    <value>«{0}»: envía {{ "asi": {{...}} }} o {{ "feat": "..." }}.</value>
+  </data>
+  <data name="CharChoiceAsiPoints" xml:space="preserve">
+    <value>La mejora de característica es +2 a una característica o +1 a dos.</value>
+  </data>
+  <data name="CharChoiceAtMost" xml:space="preserve">
+    <value>La elección «{0}» admite como máximo {1} {2}.</value>
+  </data>
+  <data name="CharChoiceCannotReplaceNotOwned" xml:space="preserve">
+    <value>«{0}» no se puede sustituir en «{1}»: no lo tienes.</value>
+  </data>
+  <data name="CharChoiceCannotReplaceSelf" xml:space="preserve">
+    <value>«{0}» no puede sustituirse por sí misma.</value>
+  </data>
+  <data name="CharChoiceDuplicate" xml:space="preserve">
+    <value>La elección '{0}' está repetida.</value>
+  </data>
+  <data name="CharChoiceExpectsList" xml:space="preserve">
+    <value>La elección «{0}» espera una lista en selected.</value>
+  </data>
+  <data name="CharChoiceKeyRequired" xml:space="preserve">
+    <value>Cada elección necesita su key.</value>
+  </data>
+  <data name="CharChoiceMissing" xml:space="preserve">
+    <value>Falta la elección «{0}».</value>
+  </data>
+  <data name="CharChoiceNeedsExactly" xml:space="preserve">
+    <value>La elección «{0}» necesita exactamente {1} {2}.</value>
+  </data>
+  <data name="CharChoiceNoReplace" xml:space="preserve">
+    <value>La elección «{0}» no permite sustituir.</value>
+  </data>
+  <data name="CharChoiceNotAnOption" xml:space="preserve">
+    <value>«{0}» no es una opción de «{1}».</value>
+  </data>
+  <data name="CharChoiceOneReplacePerLevel" xml:space="preserve">
+    <value>En «{0}» solo se puede sustituir una elección por nivel.</value>
+  </data>
+  <data name="CharChoiceOnlyTexts" xml:space="preserve">
+    <value>La elección '{0}' solo admite textos en selected.</value>
+  </data>
+  <data name="CharChoiceOnlyTextsNamed" xml:space="preserve">
+    <value>La elección «{0}» solo admite textos en selected.</value>
+  </data>
+  <data name="CharChoiceOptionOnce" xml:space="preserve">
+    <value>«{0}» solo puede elegirse una vez en esta subida de nivel.</value>
+  </data>
+  <data name="CharChoiceRepeatsOption" xml:space="preserve">
+    <value>La elección «{0}» repite una opción.</value>
+  </data>
+  <data name="CharChoiceSelectedInvalid" xml:space="preserve">
+    <value>La elección '{0}' tiene un selected no válido.</value>
+  </data>
+  <data name="CharChoicesTooMany" xml:space="preserve">
+    <value>No se admiten más de {0} elecciones.</value>
+  </data>
+  <data name="CharChoiceUnknownField" xml:space="preserve">
+    <value>La elección '{0}' tiene un campo desconocido: {1}.</value>
+  </data>
+  <data name="CharChoiceUnknownFieldNamed" xml:space="preserve">
+    <value>La elección «{0}» tiene un campo desconocido: {1}.</value>
+  </data>
+  <data name="CharChoiceValueTooLong" xml:space="preserve">
+    <value>«{0}»: cada valor admite como máximo {1} caracteres.</value>
+  </data>
+  <data name="CharClassAtMaxLevel" xml:space="preserve">
+    <value>La clase ya está en el nivel 20.</value>
+  </data>
+  <data name="CharCompanionAlreadyHasMax" xml:space="preserve">
+    <value>El personaje ya tiene {0} compañeros, el máximo de su rasgo.</value>
+  </data>
+  <data name="CharCompanionAlreadyHasOne" xml:space="preserve">
+    <value>El personaje ya tiene su compañero.</value>
+  </data>
+  <data name="CharCompanionBeastInvalid" xml:space="preserve">
+    <value>La bestia no es válida.</value>
+  </data>
+  <data name="CharCompanionBeastRequired" xml:space="preserve">
+    <value>Indica la bestia del compañero.</value>
+  </data>
+  <data name="CharCompanionBudgetExceeded" xml:space="preserve">
+    <value>El VD total de tus compañeros ({0}) superaría el máximo de {1} a tu nivel.</value>
+  </data>
+  <data name="CharCompanionCreatureUnknown" xml:space="preserve">
+    <value>La {0} '{1}' no existe en el catálogo.</value>
+  </data>
+  <data name="CharCompanionDeltaRange" xml:space="preserve">
+    <value>El cambio debe estar entre -{0} y {0}.</value>
+  </data>
+  <data name="CharCompanionDmOnlyRemove" xml:space="preserve">
+    <value>Solo un DM puede quitar el compañero animal.</value>
+  </data>
+  <data name="CharCompanionFilterCr" xml:space="preserve">
+    <value>VD {0} o menos</value>
+  </data>
+  <data name="CharCompanionFilterCrAndSize" xml:space="preserve">
+    <value>{0} y tamaño {1}</value>
+  </data>
+  <data name="CharCompanionFilterOr" xml:space="preserve">
+    <value> o </value>
+  </data>
+  <data name="CharCompanionHitPointsChangeRequired" xml:space="preserve">
+    <value>Indica un cambio (delta) o el valor actual (current) de los puntos de golpe.</value>
+  </data>
+  <data name="CharCompanionHitPointsRange" xml:space="preserve">
+    <value>Los puntos de golpe deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="CharCompanionNameRequired" xml:space="preserve">
+    <value>Indica el nombre del compañero.</value>
+  </data>
+  <data name="CharCompanionNameTooLong" xml:space="preserve">
+    <value>El nombre del compañero no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharCompanionNoFeatureAtLevel" xml:space="preserve">
+    <value>El personaje no tiene un rasgo de compañero animal a su nivel.</value>
+  </data>
+  <data name="CharCompanionNone" xml:space="preserve">
+    <value>El personaje no tiene compañero animal.</value>
+  </data>
+  <data name="CharCompanionNotInList" xml:space="preserve">
+    <value>{0} no puede ser tu compañero: no está en la lista del rasgo.</value>
+  </data>
+  <data name="CharCompanionNotMatchingFilter" xml:space="preserve">
+    <value>{0} no puede ser tu compañero: {1}.</value>
+  </data>
+  <data name="CharCompanionPayloadInvalid" xml:space="preserve">
+    <value>El contenido de la solicitud no es un compañero válido.</value>
+  </data>
+  <data name="CharDefaultFeatName" xml:space="preserve">
+    <value>Dote</value>
+  </data>
+  <data name="CharFeatNoAbility" xml:space="preserve">
+    <value>«{0}» no sube ninguna característica.</value>
+  </data>
+  <data name="CharFeatPickAbility" xml:space="preserve">
+    <value>«{0}»: elige la característica que sube ({1}).</value>
+  </data>
+  <data name="CharFeatUnavailable" xml:space="preserve">
+    <value>«{0}» no es una dote disponible.</value>
+  </data>
+  <data name="CharInvalidNoPendingReplacement" xml:space="preserve">
+    <value>La elección '{0}' no corresponde a ninguna sustitución pendiente.</value>
+  </data>
+  <data name="CharInvalidNothingToReplace" xml:space="preserve">
+    <value>No hay elecciones que sustituir.</value>
+  </data>
+  <data name="CharInvalidReplaceName" xml:space="preserve">
+    <value>Sustituir «{0}»</value>
+  </data>
+  <data name="CharInvalidReplaceNotePack" xml:space="preserve">
+    <value>{0} Elige otra opción.</value>
+  </data>
+  <data name="CharInvalidReplaceNoteRequirements" xml:space="preserve">
+    <value>Ya no cumples sus requisitos: {0} Elige otra opción.</value>
+  </data>
+  <data name="CharInvalidSingleSelected" xml:space="preserve">
+    <value>«{0}»: envía una sola opción en selected.</value>
+  </data>
+  <data name="CharLangDefault" xml:space="preserve">
+    <value>Idioma adicional que el personaje sabe hablar, leer y escribir.</value>
+  </data>
+  <data name="CharLangNoScript" xml:space="preserve">
+    <value>Sin escritura.</value>
+  </data>
+  <data name="CharLangScriptCelestial" xml:space="preserve">
+    <value>celestial</value>
+  </data>
+  <data name="CharLangScriptCommon" xml:space="preserve">
+    <value>común</value>
+  </data>
+  <data name="CharLangScriptDraconic" xml:space="preserve">
+    <value>dracónica</value>
+  </data>
+  <data name="CharLangScriptDwarvish" xml:space="preserve">
+    <value>enana</value>
+  </data>
+  <data name="CharLangScriptElvish" xml:space="preserve">
+    <value>élfica</value>
+  </data>
+  <data name="CharLangScriptInfernal" xml:space="preserve">
+    <value>infernal</value>
+  </data>
+  <data name="CharLangScriptLine" xml:space="preserve">
+    <value>Escritura {0}.</value>
+  </data>
+  <data name="CharLangSpeakersAboleths" xml:space="preserve">
+    <value>aboleths y capas acechadoras</value>
+  </data>
+  <data name="CharLangSpeakersCelestials" xml:space="preserve">
+    <value>celestiales</value>
+  </data>
+  <data name="CharLangSpeakersDemons" xml:space="preserve">
+    <value>demonios</value>
+  </data>
+  <data name="CharLangSpeakersDevils" xml:space="preserve">
+    <value>diablos</value>
+  </data>
+  <data name="CharLangSpeakersDragons" xml:space="preserve">
+    <value>dragones y dracónidos</value>
+  </data>
+  <data name="CharLangSpeakersDwarves" xml:space="preserve">
+    <value>enanos</value>
+  </data>
+  <data name="CharLangSpeakersElementals" xml:space="preserve">
+    <value>elementales</value>
+  </data>
+  <data name="CharLangSpeakersElves" xml:space="preserve">
+    <value>elfos</value>
+  </data>
+  <data name="CharLangSpeakersFey" xml:space="preserve">
+    <value>criaturas feéricas</value>
+  </data>
+  <data name="CharLangSpeakersGnomes" xml:space="preserve">
+    <value>gnomos</value>
+  </data>
+  <data name="CharLangSpeakersGoblinoids" xml:space="preserve">
+    <value>goblinoides</value>
+  </data>
+  <data name="CharLangSpeakersHalflings" xml:space="preserve">
+    <value>medianos</value>
+  </data>
+  <data name="CharLangSpeakersHumans" xml:space="preserve">
+    <value>humanos</value>
+  </data>
+  <data name="CharLangSpeakersOgresGiants" xml:space="preserve">
+    <value>ogros y gigantes</value>
+  </data>
+  <data name="CharLangSpeakersOrcs" xml:space="preserve">
+    <value>orcos</value>
+  </data>
+  <data name="CharLangSpeakersUnderdark" xml:space="preserve">
+    <value>comerciantes de la Infraoscuridad</value>
+  </data>
+  <data name="CharLangSummary" xml:space="preserve">
+    <value>Idioma {0}. Hablantes típicos: {1}. </value>
+  </data>
+  <data name="CharLevelUpChoiceUnknown" xml:space="preserve">
+    <value>La elección '{0}' no corresponde a esta subida de nivel.</value>
+  </data>
+  <data name="CharLevelUpClassIndexTooLong" xml:space="preserve">
+    <value>El índice de clase no puede superar los 100 caracteres.</value>
+  </data>
+  <data name="CharLevelUpForbidden" xml:space="preserve">
+    <value>Solo el dueño del personaje o un DM pueden subirlo de nivel.</value>
+  </data>
+  <data name="CharLevelUpHitPointsMin" xml:space="preserve">
+    <value>La tirada de puntos de golpe debe ser al menos 1.</value>
+  </data>
+  <data name="CharLevelUpHitPointsRange" xml:space="preserve">
+    <value>La tirada de puntos de golpe debe estar entre 1 y {0} (d{0}).</value>
+  </data>
+  <data name="CharLevelUpNotAllowed" xml:space="preserve">
+    <value>No puedes subir de nivel en esta clase.</value>
+  </data>
+  <data name="CharMaxSpellLevel" xml:space="preserve">
+    <value>Con tu nivel solo lanzas conjuros hasta nivel {0}.</value>
+  </data>
+  <data name="CharOptionRequirementsNotMet" xml:space="preserve">
+    <value>«{0}» no cumple los requisitos: {1}</value>
+  </data>
+  <data name="CharOriginAbilityBonusName" xml:space="preserve">
+    <value>Mejora de característica ({0})</value>
+  </data>
+  <data name="CharOriginAbilityBonusNote" xml:space="preserve">
+    <value>+{0} a {1} características distintas.</value>
+  </data>
+  <data name="CharOriginActiveDmOnly" xml:space="preserve">
+    <value>Las elecciones de raza y trasfondo de un personaje activo solo las cambia un DM.</value>
+  </data>
+  <data name="CharOriginAlwaysPrepared" xml:space="preserve">
+    <value>Siempre preparado.</value>
+  </data>
+  <data name="CharOriginAlwaysPreparedFromList" xml:space="preserve">
+    <value>De la lista de {0}; siempre preparado.</value>
+  </data>
+  <data name="CharOriginCantripName" xml:space="preserve">
+    <value>Truco ({0})</value>
+  </data>
+  <data name="CharOriginChangeForbidden" xml:space="preserve">
+    <value>Solo el dueño del personaje o un DM pueden cambiar sus elecciones.</value>
+  </data>
+  <data name="CharOriginChoiceNotForClass" xml:space="preserve">
+    <value>La elección '{0}{1}' no corresponde a la clase del personaje.</value>
+  </data>
+  <data name="CharOriginChoiceNotForOrigin" xml:space="preserve">
+    <value>La elección '{0}' no corresponde a la raza ni al trasfondo del personaje.</value>
+  </data>
+  <data name="CharOriginChoicesMissing" xml:space="preserve">
+    <value>Faltan elecciones de raza, trasfondo o clase: {0}.</value>
+  </data>
+  <data name="CharOriginChoicesRequired" xml:space="preserve">
+    <value>Indica las elecciones.</value>
+  </data>
+  <data name="CharOriginFeatAlreadyHave" xml:space="preserve">
+    <value>Ya tienes esta dote.</value>
+  </data>
+  <data name="CharOriginFeatName" xml:space="preserve">
+    <value>Dote ({0})</value>
+  </data>
+  <data name="CharOriginFeatShape" xml:space="preserve">
+    <value>«{0}»: envía {{ "feat": "...", "ability": "..." }}.</value>
+  </data>
+  <data name="CharOriginLanguagesName" xml:space="preserve">
+    <value>Idiomas ({0})</value>
+  </data>
+  <data name="CharOriginLanguagesOptional" xml:space="preserve">
+    <value>Opcional: el asistente de creación ya pide los idiomas en su propio paso.</value>
+  </data>
+  <data name="CharOriginNoReplaceAtCreation" xml:space="preserve">
+    <value>En «{0}» no se sustituye nada al crear el personaje.</value>
+  </data>
+  <data name="CharOriginNoSavesToLose" xml:space="preserve">
+    <value>«{0}» no pide elegir salvaciones que perder.</value>
+  </data>
+  <data name="CharOriginOptionNotPickable" xml:space="preserve">
+    <value>«{0}» no se puede elegir: {1}</value>
+  </data>
+  <data name="CharOriginRequiresChoice" xml:space="preserve">
+    <value>«{0}» solo se elige con «{1}» en '{2}{3}'.</value>
+  </data>
+  <data name="CharOriginSavesToLose" xml:space="preserve">
+    <value>«{0}»: elige {1} salvación(es) que pierdes en "removedSavingThrows" ({2}).</value>
+  </data>
+  <data name="CharOriginSkillsName" xml:space="preserve">
+    <value>Habilidades ({0})</value>
+  </data>
+  <data name="CharOriginStarterFeatLevelOne" xml:space="preserve">
+    <value>La dote inicial solo se elige a nivel 1 y si la campaña tiene activadas las dotes iniciales.</value>
+  </data>
+  <data name="CharOriginStarterFeatName" xml:space="preserve">
+    <value>Dote inicial</value>
+  </data>
+  <data name="CharOriginStarterFeatNotAllowed" xml:space="preserve">
+    <value>Solo se elige a nivel 1 con las dotes iniciales activadas en la campaña.</value>
+  </data>
+  <data name="CharOriginStarterFeatOptional" xml:space="preserve">
+    <value>Opcional: una dote inicial que la campaña permite a nivel 1, además de todo lo demás.</value>
+  </data>
+  <data name="CharOriginToolsName" xml:space="preserve">
+    <value>Herramientas ({0})</value>
+  </data>
+  <data name="CharOriginViewForbidden" xml:space="preserve">
+    <value>Solo el dueño del personaje o un DM pueden ver sus elecciones.</value>
+  </data>
+  <data name="CharPatchBackgroundDetailTooLong" xml:space="preserve">
+    <value>El detalle del trasfondo no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharPatchClassDuplicate" xml:space="preserve">
+    <value>Una clase no puede repetirse.</value>
+  </data>
+  <data name="CharPatchClassesTooMany" xml:space="preserve">
+    <value>No se admiten más de {0} clases.</value>
+  </data>
+  <data name="CharPatchClassIndexTooLong" xml:space="preserve">
+    <value>El índice de clase no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharPatchClassLevelRange" xml:space="preserve">
+    <value>El nivel de clase debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="CharPatchClassNull" xml:space="preserve">
+    <value>La clase no puede ser nula.</value>
+  </data>
+  <data name="CharPatchClassRequired" xml:space="preserve">
+    <value>Indica la clase.</value>
+  </data>
+  <data name="CharPatchExpertiseOnlySkillsTools" xml:space="preserve">
+    <value>Solo las habilidades y herramientas admiten pericia.</value>
+  </data>
+  <data name="CharPatchHpModeInvalid" xml:space="preserve">
+    <value>El modo de puntos de golpe debe ser {0}.</value>
+  </data>
+  <data name="CharPatchIndexTooLong" xml:space="preserve">
+    <value>{0} no puede superar los {1} caracteres.</value>
+  </data>
+  <data name="CharPatchLabelAlignment" xml:space="preserve">
+    <value>El alineamiento</value>
+  </data>
+  <data name="CharPatchLabelBackground" xml:space="preserve">
+    <value>El trasfondo</value>
+  </data>
+  <data name="CharPatchLabelRace" xml:space="preserve">
+    <value>La raza</value>
+  </data>
+  <data name="CharPatchLabelSubrace" xml:space="preserve">
+    <value>La subraza</value>
+  </data>
+  <data name="CharPatchNoteTooLong" xml:space="preserve">
+    <value>La nota no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharPatchOverrideDuplicate" xml:space="preserve">
+    <value>Un campo no puede sobrescribirse más de una vez.</value>
+  </data>
+  <data name="CharPatchOverrideNotAllowed" xml:space="preserve">
+    <value>El campo '{0}' no admite sobrescritura.</value>
+  </data>
+  <data name="CharPatchOverrideNull" xml:space="preserve">
+    <value>El valor sobrescrito no puede ser nulo.</value>
+  </data>
+  <data name="CharPatchOverrideRange" xml:space="preserve">
+    <value>El valor de '{0}' debe estar entre {1} y {2}.</value>
+  </data>
+  <data name="CharPatchOverridesTooMany" xml:space="preserve">
+    <value>No se admiten más de {0} valores sobrescritos.</value>
+  </data>
+  <data name="CharPatchProficienciesTooMany" xml:space="preserve">
+    <value>No se admiten más de {0} competencias.</value>
+  </data>
+  <data name="CharPatchProficiencyDuplicate" xml:space="preserve">
+    <value>Una competencia no puede repetirse.</value>
+  </data>
+  <data name="CharPatchProficiencyNull" xml:space="preserve">
+    <value>La competencia no puede ser nula.</value>
+  </data>
+  <data name="CharPatchProficiencyRequired" xml:space="preserve">
+    <value>Indica la competencia.</value>
+  </data>
+  <data name="CharPatchProficiencySourceInvalid" xml:space="preserve">
+    <value>El origen de la competencia debe ser {0}.</value>
+  </data>
+  <data name="CharPatchProficiencyTooLong" xml:space="preserve">
+    <value>La competencia no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharPatchProficiencyTypeInvalid" xml:space="preserve">
+    <value>El tipo de competencia debe ser {0}.</value>
+  </data>
+  <data name="CharPatchScoreRange" xml:space="preserve">
+    <value>Las puntuaciones de característica deben estar entre {0} y {1}.</value>
+  </data>
+  <data name="CharPatchSpellClassRequired" xml:space="preserve">
+    <value>Indica la clase del conjuro.</value>
+  </data>
+  <data name="CharPatchSpellDuplicate" xml:space="preserve">
+    <value>Un conjuro no puede repetirse para la misma clase.</value>
+  </data>
+  <data name="CharPatchSpellIndexTooLong" xml:space="preserve">
+    <value>El índice de conjuro no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharPatchSpellNull" xml:space="preserve">
+    <value>El conjuro no puede ser nulo.</value>
+  </data>
+  <data name="CharPatchSpellRequired" xml:space="preserve">
+    <value>Indica el conjuro.</value>
+  </data>
+  <data name="CharPatchSpellsTooMany" xml:space="preserve">
+    <value>No se admiten más de {0} conjuros.</value>
+  </data>
+  <data name="CharPatchSubclassIndexTooLong" xml:space="preserve">
+    <value>El índice de subclase no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharPatchTotalLevelMax" xml:space="preserve">
+    <value>El nivel total no puede superar {0}.</value>
+  </data>
+  <data name="CharPlanAuxiliaryNotAtCreation" xml:space="preserve">
+    <value>Un nivel auxiliar no se toma al crear el personaje.</value>
+  </data>
+  <data name="CharPlanAuxiliaryOnce" xml:space="preserve">
+    <value>Un nivel auxiliar se toma una sola vez.</value>
+  </data>
+  <data name="CharPlanClassNotInCatalog" xml:space="preserve">
+    <value>La clase ya no está en el catálogo.</value>
+  </data>
+  <data name="CharPlanClassRequired" xml:space="preserve">
+    <value>Indica la clase en la que sube de nivel.</value>
+  </data>
+  <data name="CharPlanLanguageAlreadyKnown" xml:space="preserve">
+    <value>Ya conoces este idioma.</value>
+  </data>
+  <data name="CharPlanMulticlassCantrips" xml:space="preserve">
+    <value>Al entrar en {0} como multiclase conoces sus trucos de nivel 1.</value>
+  </data>
+  <data name="CharPlanMulticlassSkillAny" xml:space="preserve">
+    <value>Al entrar en {0} como multiclase ganas una habilidad cualquiera.</value>
+  </data>
+  <data name="CharPlanMulticlassSkillFromList" xml:space="preserve">
+    <value>Al entrar en {0} como multiclase ganas una habilidad de su lista.</value>
+  </data>
+  <data name="CharPlanMulticlassSkillName" xml:space="preserve">
+    <value>Habilidad de multiclase</value>
+  </data>
+  <data name="CharPlanMulticlassSpellsKnown" xml:space="preserve">
+    <value>Al entrar en {0} como multiclase conoces sus conjuros de nivel 1.</value>
+  </data>
+  <data name="CharPlanNoOptionEligible" xml:space="preserve">
+    <value>Ninguna opción cumple los requisitos ahora mismo, así que esta elección no se pide en este nivel.</value>
+  </data>
+  <data name="CharPlanProficiencyAlreadyHave" xml:space="preserve">
+    <value>Ya tienes esta competencia.</value>
+  </data>
+  <data name="CharPlanResistanceAlreadyHave" xml:space="preserve">
+    <value>Ya tienes esta resistencia.</value>
+  </data>
+  <data name="CharPlanSomeOptionsEligible" xml:space="preserve">
+    <value>Solo {0} de las {1} opciones que da este nivel cumplen los requisitos ahora mismo.</value>
+  </data>
+  <data name="CharPlanStartingSpellbook" xml:space="preserve">
+    <value>Tu libro de conjuros empieza con seis conjuros de nivel 1 de la lista del mago.</value>
+  </data>
+  <data name="CharPlanWeaponProficiencyAlreadyHave" xml:space="preserve">
+    <value>Ya tienes competencia con esta arma.</value>
+  </data>
+  <data name="CharPrepAlwaysPrepared" xml:space="preserve">
+    <value>{0} ya está siempre preparado y no cuenta.</value>
+  </data>
+  <data name="CharPrepCantripsNotPrepared" xml:space="preserve">
+    <value>Los trucos no se preparan: {0}.</value>
+  </data>
+  <data name="CharPrepClassesRequired" xml:space="preserve">
+    <value>Indica los conjuros preparados de cada clase.</value>
+  </data>
+  <data name="CharPrepClassIndexRequired" xml:space="preserve">
+    <value>Cada clase necesita su classIndex.</value>
+  </data>
+  <data name="CharPrepClassNotPreparing" xml:space="preserve">
+    <value>La clase '{0}' no prepara conjuros (o el personaje no la tiene).</value>
+  </data>
+  <data name="CharPrepClassRepeated" xml:space="preserve">
+    <value>La clase '{0}' está repetida.</value>
+  </data>
+  <data name="CharPrepForbidden" xml:space="preserve">
+    <value>Solo el dueño del personaje o un DM pueden preparar sus conjuros.</value>
+  </data>
+  <data name="CharPrepMaxForClass" xml:space="preserve">
+    <value>Puedes preparar como máximo {0} conjuros de {1}.</value>
+  </data>
+  <data name="CharPrepNoLongerPreparable" xml:space="preserve">
+    <value>{0} ya no se puede preparar como {1}.</value>
+  </data>
+  <data name="CharPrepNonePrepared" xml:space="preserve">
+    <value>No tienes conjuros de {0} preparados de antes.</value>
+  </data>
+  <data name="CharPrepNoPreparation" xml:space="preserve">
+    <value>El personaje no prepara conjuros.</value>
+  </data>
+  <data name="CharPrepNoSlotsYet" xml:space="preserve">
+    <value>{0} es de nivel {1} y aún no tienes espacios de ese nivel como {2}.</value>
+  </data>
+  <data name="CharPrepNotInSpellbook" xml:space="preserve">
+    <value>{0} no está en tu libro de conjuros o es de un nivel sin espacios.</value>
+  </data>
+  <data name="CharPrepNotNow" xml:space="preserve">
+    <value>No es momento de preparar conjuros.</value>
+  </data>
+  <data name="CharPrepNotOnClassList" xml:space="preserve">
+    <value>{0} no está en la lista de conjuros de {1}.</value>
+  </data>
+  <data name="CharPrepOverMax" xml:space="preserve">
+    <value>Ahora puedes preparar como máximo {0} conjuros de {1} y tienes {2}.</value>
+  </data>
+  <data name="CharPrepSpellListRequired" xml:space="preserve">
+    <value>Cada clase necesita su lista de conjuros (spells).</value>
+  </data>
+  <data name="CharPrepSpellRepeated" xml:space="preserve">
+    <value>El conjuro '{0}' está repetido.</value>
+  </data>
+  <data name="CharPrepSpellsPerClassRange" xml:space="preserve">
+    <value>Cada clase admite como máximo {0} conjuros, sin índices vacíos.</value>
+  </data>
+  <data name="CharPreviewAbilityMax" xml:space="preserve">
+    <value>Máximo de {0}</value>
+  </data>
+  <data name="CharPreviewArmorClass" xml:space="preserve">
+    <value>CA</value>
+  </data>
+  <data name="CharPreviewArmorClassFormula" xml:space="preserve">
+    <value>CA alternativa (base)</value>
+  </data>
+  <data name="CharPreviewAttack" xml:space="preserve">
+    <value>Ataque</value>
+  </data>
+  <data name="CharPreviewCriticalRange" xml:space="preserve">
+    <value>Crítico desde</value>
+  </data>
+  <data name="CharPreviewDamage" xml:space="preserve">
+    <value>Daño</value>
+  </data>
+  <data name="CharPreviewDeathSaveFailures" xml:space="preserve">
+    <value>Fallos de salvación contra muerte para morir</value>
+  </data>
+  <data name="CharPreviewHitDiceRecovery" xml:space="preserve">
+    <value>Recupera todos los dados de golpe en descanso largo</value>
+  </data>
+  <data name="CharPreviewHitPointsMax" xml:space="preserve">
+    <value>PG máximos</value>
+  </data>
+  <data name="CharPreviewInitiative" xml:space="preserve">
+    <value>Iniciativa</value>
+  </data>
+  <data name="CharPreviewPassiveInsight" xml:space="preserve">
+    <value>Perspicacia pasiva</value>
+  </data>
+  <data name="CharPreviewPassiveInvestigation" xml:space="preserve">
+    <value>Investigación pasiva</value>
+  </data>
+  <data name="CharPreviewPassivePerception" xml:space="preserve">
+    <value>Percepción pasiva</value>
+  </data>
+  <data name="CharPreviewPowerAttackHeavy" xml:space="preserve">
+    <value>Ataque poderoso con armas pesadas (−ataque, +doble de daño)</value>
+  </data>
+  <data name="CharPreviewPowerAttackRanged" xml:space="preserve">
+    <value>Ataque poderoso con armas a distancia (−ataque, +doble de daño)</value>
+  </data>
+  <data name="CharPreviewResourceMax" xml:space="preserve">
+    <value>Usos máximos de {0}</value>
+  </data>
+  <data name="CharPreviewSave" xml:space="preserve">
+    <value>Salvación de {0}</value>
+  </data>
+  <data name="CharPreviewSaves" xml:space="preserve">
+    <value>Salvaciones</value>
+  </data>
+  <data name="CharPreviewSkills" xml:space="preserve">
+    <value>Habilidades</value>
+  </data>
+  <data name="CharPreviewSpeed" xml:space="preserve">
+    <value>Velocidad</value>
+  </data>
+  <data name="CharPreviewSpeedOf" xml:space="preserve">
+    <value>Velocidad de {0}</value>
+  </data>
+  <data name="CharPreviewSpellAttack" xml:space="preserve">
+    <value>Ataque de conjuro</value>
+  </data>
+  <data name="CharPreviewSpellSaveDc" xml:space="preserve">
+    <value>CD de conjuros</value>
+  </data>
+  <data name="CharReplacementName" xml:space="preserve">
+    <value>Sustitución</value>
+  </data>
+  <data name="CharReqClassLevel" xml:space="preserve">
+    <value>Nivel {0} de {1}</value>
+  </data>
+  <data name="CharReqHave" xml:space="preserve">
+    <value>Tienes {0}</value>
+  </data>
+  <data name="CharReqNotPrepared" xml:space="preserve">
+    <value>No lo tienes preparado</value>
+  </data>
+  <data name="CharReqPrepared" xml:space="preserve">
+    <value>Preparado</value>
+  </data>
+  <data name="CharRetrainAbilityCap" xml:space="preserve">
+    <value>{0} no puede pasar de {1}.</value>
+  </data>
+  <data name="CharRetrainAsiPoints" xml:space="preserve">
+    <value>La mejora reparte 2 puntos: +2 a una característica o +1 a dos.</value>
+  </data>
+  <data name="CharRetrainChooseAsiOrFeat" xml:space="preserve">
+    <value>Elige una mejora de característica o una dote.</value>
+  </data>
+  <data name="CharRetrainFeat" xml:space="preserve">
+    <value>Dote: {0}</value>
+  </data>
+  <data name="CharRetrainFeatCannotChoose" xml:space="preserve">
+    <value>«{0}» no se puede elegir: {1}</value>
+  </data>
+  <data name="CharRetrainFeatHasChoices" xml:space="preserve">
+    <value>Tiene elecciones propias: elígela al subir de nivel.</value>
+  </data>
+  <data name="CharRetrainFeatNotPickable" xml:space="preserve">
+    <value>«{0}» no es una dote que se pueda elegir.</value>
+  </data>
+  <data name="CharRetrainFeatPlusOne" xml:space="preserve">
+    <value>Dote: {0} (+1 {1})</value>
+  </data>
+  <data name="CharRetrainFeatWithAbility" xml:space="preserve">
+    <value>Dote: {0} (+{1} {2})</value>
+  </data>
+  <data name="CharRetrainLabel" xml:space="preserve">
+    <value>Nivel {0} de {1}</value>
+  </data>
+  <data name="CharRetrainNotFound" xml:space="preserve">
+    <value>No hay una mejora o dote con ese identificador.</value>
+  </data>
+  <data name="CharRetrainRequestInvalid" xml:space="preserve">
+    <value>La solicitud no es válida.</value>
+  </data>
+  <data name="CharSheetAuxiliaryNotStarting" xml:space="preserve">
+    <value>'{0}' es un nivel auxiliar: no puede ser la clase inicial.</value>
+  </data>
+  <data name="CharSheetAuxiliaryOneLevel" xml:space="preserve">
+    <value>'{0}' es un nivel auxiliar: solo tiene un nivel.</value>
+  </data>
+  <data name="CharSheetBackgroundDisabled" xml:space="preserve">
+    <value>El trasfondo '{0}' {1}.</value>
+  </data>
+  <data name="CharSheetBackgroundUnknown" xml:space="preserve">
+    <value>El trasfondo '{0}' no existe en el catálogo.</value>
+  </data>
+  <data name="CharSheetClassDisabled" xml:space="preserve">
+    <value>La clase '{0}' {1}.</value>
+  </data>
+  <data name="CharSheetClassUnknown" xml:space="preserve">
+    <value>La clase '{0}' no existe en el catálogo.</value>
+  </data>
+  <data name="CharSheetDisabledPack" xml:space="preserve">
+    <value>pertenece a un paquete desactivado en la campaña</value>
+  </data>
+  <data name="CharSheetRaceDisabled" xml:space="preserve">
+    <value>La raza '{0}' {1}.</value>
+  </data>
+  <data name="CharSheetRaceUnknown" xml:space="preserve">
+    <value>La raza '{0}' no existe en el catálogo.</value>
+  </data>
+  <data name="CharSheetSpellDisabled" xml:space="preserve">
+    <value>El conjuro '{0}' {1}.</value>
+  </data>
+  <data name="CharSheetSubclassDisabled" xml:space="preserve">
+    <value>La subclase '{0}' {1}.</value>
+  </data>
+  <data name="CharSheetSubclassUnknown" xml:space="preserve">
+    <value>La subclase '{0}' no existe para la clase '{1}'.</value>
+  </data>
+  <data name="CharSheetSubraceDisabled" xml:space="preserve">
+    <value>La subraza '{0}' {1}.</value>
+  </data>
+  <data name="CharSheetSubraceUnknown" xml:space="preserve">
+    <value>La subraza '{0}' no existe para la raza elegida.</value>
+  </data>
+  <data name="CharSkillBasedOn" xml:space="preserve">
+    <value>Habilidad basada en {0}.</value>
+  </data>
+  <data name="CharSkillNamed" xml:space="preserve">
+    <value>Habilidad: {0}.</value>
+  </data>
+  <data name="CharSpellNotInCatalog" xml:space="preserve">
+    <value>El conjuro '{0}' no existe en el catálogo.</value>
+  </data>
+  <data name="CharToolChoiceNote" xml:space="preserve">
+    <value>Eliges competencia con {0} de estas herramientas: sumas tu bonificador de competencia a las pruebas que hagas con ellas.</value>
+  </data>
+  <data name="CharTrackAutoResourceRestoreForbidden" xml:space="preserve">
+    <value>Este recurso solo se recupera descansando o por decisión del DM.</value>
+  </data>
+  <data name="CharTrackConditionNull" xml:space="preserve">
+    <value>La condición no puede ser nula.</value>
+  </data>
+  <data name="CharTrackConditionRequired" xml:space="preserve">
+    <value>Indica la condición.</value>
+  </data>
+  <data name="CharTrackConditionsTooMany" xml:space="preserve">
+    <value>Un personaje no puede tener más de {0} condiciones.</value>
+  </data>
+  <data name="CharTrackConditionTooLong" xml:space="preserve">
+    <value>La condición no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharTrackDamageRange" xml:space="preserve">
+    <value>El daño debe estar entre 1 y {0}.</value>
+  </data>
+  <data name="CharTrackDeathSaveFailuresRange" xml:space="preserve">
+    <value>Los fallos de salvación contra muerte deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="CharTrackDeathSavesRange" xml:space="preserve">
+    <value>Las salvaciones contra muerte deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="CharTrackDesperationDmOnly" xml:space="preserve">
+    <value>Solo el DM da o quita puntos de desesperación.</value>
+  </data>
+  <data name="CharTrackDesperationRange" xml:space="preserve">
+    <value>Los puntos de desesperación deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="CharTrackExhaustionRange" xml:space="preserve">
+    <value>El nivel de agotamiento debe estar entre 0 y {0}.</value>
+  </data>
+  <data name="CharTrackHitDiceRange" xml:space="preserve">
+    <value>Cada clase debe indicar entre 0 y 20 dados de golpe.</value>
+  </data>
+  <data name="CharTrackHitPointsNegative" xml:space="preserve">
+    <value>Los puntos de golpe no pueden ser negativos.</value>
+  </data>
+  <data name="CharTrackInspirationDmOnly" xml:space="preserve">
+    <value>Solo el DM da puntos de inspiración.</value>
+  </data>
+  <data name="CharTrackInspirationRange" xml:space="preserve">
+    <value>Los puntos de inspiración deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="CharTrackNoRechargeRoll" xml:space="preserve">
+    <value>{0} no se recupera con una tirada.</value>
+  </data>
+  <data name="CharTrackNoteTooLong" xml:space="preserve">
+    <value>La nota no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharTrackRechargeInvalid" xml:space="preserve">
+    <value>La recarga debe ser {0}.</value>
+  </data>
+  <data name="CharTrackResourceMaxRange" xml:space="preserve">
+    <value>Los usos máximos deben estar entre 1 y {0}.</value>
+  </data>
+  <data name="CharTrackResourceNameRequired" xml:space="preserve">
+    <value>Indica el nombre del recurso.</value>
+  </data>
+  <data name="CharTrackResourceNameTooLong" xml:space="preserve">
+    <value>El nombre del recurso no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharTrackResourceNotFound" xml:space="preserve">
+    <value>El recurso no existe.</value>
+  </data>
+  <data name="CharTrackRollsTooMany" xml:space="preserve">
+    <value>Como máximo {0} tiradas.</value>
+  </data>
+  <data name="CharTrackRollValuesRequired" xml:space="preserve">
+    <value>Indica los valores de las tiradas.</value>
+  </data>
+  <data name="CharTrackSpellIndexTooLong" xml:space="preserve">
+    <value>El índice de conjuro no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="CharTrackTempHitPointsRange" xml:space="preserve">
+    <value>Los puntos de golpe temporales deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="CharTraitLabel" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="CharWeaponAdjExotic" xml:space="preserve">
+    <value>exótica</value>
+  </data>
+  <data name="CharWeaponAdjMartial" xml:space="preserve">
+    <value>marcial</value>
+  </data>
+  <data name="CharWeaponAdjMelee" xml:space="preserve">
+    <value>cuerpo a cuerpo</value>
+  </data>
+  <data name="CharWeaponAdjRanged" xml:space="preserve">
+    <value>a distancia</value>
+  </data>
+  <data name="CharWeaponAdjSimple" xml:space="preserve">
+    <value>sencilla</value>
+  </data>
+  <data name="CharWeaponKind" xml:space="preserve">
+    <value>Arma {0}</value>
+  </data>
+  <data name="CharWeaponProperties" xml:space="preserve">
+    <value>Propiedades: {0}.</value>
+  </data>
+  <data name="CharWeaponRangeNormal" xml:space="preserve">
+    <value>alcance {0}</value>
+  </data>
+  <data name="CharWeaponRangeNormalLong" xml:space="preserve">
+    <value>alcance {0}/{1}</value>
+  </data>
+  <data name="CharWeaponVersatile" xml:space="preserve">
+    <value>versátil ({0})</value>
+  </data>
+  <data name="CharWeaponWord" xml:space="preserve">
+    <value>Arma</value>
+  </data>
+  <data name="CharWordAny" xml:space="preserve">
+    <value>cualquiera</value>
+  </data>
+  <data name="CharWordBeast" xml:space="preserve">
+    <value>bestia</value>
+  </data>
+  <data name="CharWordCreature" xml:space="preserve">
+    <value>criatura</value>
+  </data>
+  <data name="CharWordExotic" xml:space="preserve">
+    <value>exótico</value>
+  </data>
+  <data name="CharWordHitPoints" xml:space="preserve">
+    <value>Puntos de golpe</value>
+  </data>
+  <data name="CharWordOneFeminine" xml:space="preserve">
+    <value>una</value>
+  </data>
+  <data name="CharWordOption" xml:space="preserve">
+    <value>opción</value>
+  </data>
+  <data name="CharWordOptions" xml:space="preserve">
+    <value>opciones</value>
+  </data>
+  <data name="CharWordRace" xml:space="preserve">
+    <value>raza</value>
+  </data>
+  <data name="CharWordStandard" xml:space="preserve">
+    <value>estándar</value>
+  </data>
+  <data name="CharWordSubrace" xml:space="preserve">
+    <value>subraza</value>
+  </data>
   <data name="Dnd5eAdjustmentsInvalid" xml:space="preserve">
     <value>Los ajustes no son válidos.</value>
   </data>

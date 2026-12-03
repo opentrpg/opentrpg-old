@@ -115,7 +115,7 @@ public class ResourcesPackTests(ResourcesPackApiFactory factory) : IClassFixture
 
         var tenacity = Resource(hero, I("tenacidad"));
         Assert.Equal(3, tenacity.Max);
-        Assert.Equal("Tenacidad (raza)", tenacity.Source);
+        Assert.Equal("Tenacidad (race)", tenacity.Source);
         Assert.Equal(("trait", I("tenacidad"), "Rasgo ficticio."), (tenacity.SourceKind, tenacity.SourceIndex, tenacity.SourceDescription));
         Assert.False(hero.Sheet.Skills.Single(k => k.Index == "athletics").Proficient);
         Assert.True(hero.Sheet.Skills.Single(k => k.Index == "perception").Proficient);
@@ -160,7 +160,7 @@ public class ResourcesPackTests(ResourcesPackApiFactory factory) : IClassFixture
 
         var again = await s.Player.Client.PostAsJsonAsync(url, new { classIndex = I("chispa") });
         Assert.Equal(HttpStatusCode.BadRequest, again.StatusCode);
-        Assert.Contains("Sin usos de Magic Missile hasta el descanso largo.", await again.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.Contains("No uses of Magic Missile left until the long rest.", await again.Content.ReadAsStringAsync(), StringComparison.Ordinal);
     }
 
     [Fact]

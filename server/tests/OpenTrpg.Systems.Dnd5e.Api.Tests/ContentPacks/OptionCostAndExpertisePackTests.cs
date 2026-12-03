@@ -219,11 +219,11 @@ public class OptionCostAndExpertisePackTests(OptionCostPackApiFactory factory) :
         Assert.False(language.FreeText);
         Assert.Contains(fighter.Proficiencies, p => p.Type == "Language" && p.Key == "Common");
         var common = Assert.Single(language.Options, o => o.Index == "Common");
-        Assert.Equal((false, "Ya conoces este idioma."), (common.Eligible, common.Reason));
+        Assert.Equal((false, "You already know this language."), (common.Eligible, common.Reason));
         var elvish = Assert.Single(language.Options, o => o.Index == "Elvish");
         Assert.True(elvish.Eligible);
         Assert.Equal("Elvish", elvish.Name);
-        Assert.StartsWith("Idioma estándar.", elvish.Description[0], StringComparison.Ordinal);
+        Assert.StartsWith("Standard language.", elvish.Description[0], StringComparison.Ordinal);
         Assert.Contains(language.Options, o => o.Index == "Draconic");
         Assert.True(language.Options.Count >= 16);
 
@@ -266,7 +266,7 @@ public class OptionCostAndExpertisePackTests(OptionCostPackApiFactory factory) :
         Assert.False(choice.FreeText);
         Assert.Equal(["thieves-tools", "lute"], choice.Options.Select(o => o.Index));
         // What the proficiency gives is said once, on the choice, before the pack's own note.
-        Assert.Equal("Eliges competencia con una de estas herramientas: sumas tu bonificador de competencia a las pruebas que hagas con ellas. Nota del paquete.", choice.Note);
+        Assert.Equal("You choose proficiency with one of these tools: you add your proficiency bonus to the checks you make with them. Nota del paquete.", choice.Note);
 
         var thieves = choice.Options[0];
         Assert.Equal("Thieves' Tools", thieves.Name);

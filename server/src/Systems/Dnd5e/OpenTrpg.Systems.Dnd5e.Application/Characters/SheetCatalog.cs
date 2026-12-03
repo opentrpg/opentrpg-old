@@ -10,16 +10,12 @@ using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-/// <summary>
-/// Catalog data needed to calculate and describe a set of characters, loaded with one query per
-/// catalog table. Lookups of indexes missing from the catalog return null.
-/// </summary>
-public sealed class SheetCatalog
+public sealed partial class SheetCatalog
 {
-    /// <summary>Hit die assumed for a class missing from the catalog (indexes are validated on edit, but the catalog can change).</summary>
     private const int FallbackHitDie = 8;
 
     private readonly Dictionary<string, ClassDefinition> _classes;
@@ -69,8 +65,6 @@ public sealed class SheetCatalog
         _traitResources = traitResources;
     }
 
-    /// <summary>Loads what the given characters reference (plus the extra indexes, e.g. those of a pending edit).</summary>
-    /// <param name="includeSpells">Whether to load the spells known by the characters (only the detail shows them).</param>
     public static async Task<SheetCatalog> LoadAsync(
         ICatalogRepository catalog,
         IReadOnlyCollection<Dnd5eCharacter> characters,
@@ -92,13 +86,10 @@ public sealed class SheetCatalog
         var subraces = await catalog.ListSubracesByIndexAsync(Distinct(characters.Select(c => c.SubraceIndex)), cancellationToken);
         var raceExtensions = await catalog.ListRaceExtensionsAsync(raceIndexes, cancellationToken);
 
-        // Options picked in level choices (fighting styles, invocations, feats...): their effects enter the sheet.
-        // Plus the enhancement options applied to inventory entries (phase 35B3).
         var options = await catalog.ListOptionsByIndexAsync(
             Distinct(characters.SelectMany(ChoiceEffects.OptionIndexes).Concat(characters.SelectMany(c => c.ItemEnhancements.Values.SelectMany(v => v)))),
             cancellationToken);
 
-        // Spells cast a number of times per long rest (races, options, subclass levels) name their resource after the spell.
         var grantedSpellIndexes = Distinct(races.Select(r => r.Grants)
             .Concat(subraces.Select(s => s.Grants))
             .Concat(raceExtensions.Select(e => e.Grants))
@@ -127,11 +118,9 @@ public sealed class SheetCatalog
 
     public SubraceDefinition? Subrace(string? index) => index is null ? null : _subraces.GetValueOrDefault(index);
 
-    /// <summary>Fixed grants of the race with those of the packs that extend it; null when the race is not in the catalog.</summary>
     public OptionGrants? RaceGrants(string? raceIndex) =>
         Race(raceIndex) is { } race ? RaceExtensions(race.Index).Aggregate(race.Grants, (grants, extension) => grants.Merge(extension.Grants)) : null;
 
-    /// <summary>What content packs add to the race (traits and grants).</summary>
     public IReadOnlyList<RaceExtensionDefinition> RaceExtensions(string? raceIndex) => raceIndex is null ? [] : [.. _raceExtensions[raceIndex]];
 
     public BackgroundDefinition? Background(string? index) => index is null ? null : _backgrounds.GetValueOrDefault(index);
@@ -140,99 +129,9 @@ public sealed class SheetCatalog
 
     public OptionDefinition? Option(string index) => _options.GetValueOrDefault(index);
 
-    /// <summary>The enhancements of each inventory entry of the character, with the options of this catalog.</summary>
     public Func<CharacterItem, IReadOnlyList<AppliedEnhancement>> Enhancements(Dnd5eCharacter character) => ItemEnhancementEffects.For(character, Option);
 
-    /// <summary>The item enhancement feature the character has reached (content packs), or null.</summary>
     public ItemEnhancementGrant? ItemEnhancement(Dnd5eCharacter character) => ItemEnhancementGrants.Find(character, _featureResources);
 
-    /// <summary>The companion feature the character has reached (content packs), or null.</summary>
     public CompanionGrant? Companion(Dnd5eCharacter character) => CompanionGrants.Find(character, _featureResources);
-
-    /// <summary>
-    /// Resources of the racial traits of the character's race and subrace (content packs), labelled "Trait (raza)" and
-    /// counted with the character level.
-    /// </summary>
-    private IEnumerable<ChoiceResourceEffect> TraitResources(Dnd5eCharacter character)
-    {
-        foreach (var trait in _traitResources.OrderBy(t => t.Index, StringComparer.Ordinal))
-        {
-            var ofRace = character.RaceIndex is { } race && trait.RaceIndexes.Contains(race, StringComparer.Ordinal);
-            var ofSubrace = character.SubraceIndex is { } subrace && trait.SubraceIndexes.Contains(subrace, StringComparer.Ordinal);
-            if ((ofRace || ofSubrace) && trait.Resource is { } resource)
-            {
-                yield return new ChoiceResourceEffect(null, resource)
-                {
-                    Label = $"{trait.Name} ({(ofSubrace ? "subraza" : "raza")})",
-                    SourceKind = ResourceSourceKinds.Trait,
-                    SourceIndex = trait.Index,
-                    SourceDescription = ChoiceEffects.Describe(trait.Description),
-                };
-            }
-        }
-    }
-
-    /// <summary>Input of <see cref="SheetCalculator.Calculate"/> for a character covered by this catalog.</summary>
-    public SheetInput InputFor(Dnd5eCharacter character, EquippedGear gear)
-    {
-        var classes = character.Classes
-            .Select(c => (_classInfos.GetValueOrDefault(c.ClassIndex) ?? new ClassInfo { Index = c.ClassIndex, HitDie = FallbackHitDie })
-                .WithSubclassSpellcasting(Subclass(c.SubclassIndex)?.Spellcasting))
-            .ToList();
-        var race = Race(character.RaceIndex);
-        var subrace = Subrace(character.SubraceIndex);
-
-        // Resources and modifiers of the subclass features reached (content packs) join those of the chosen options.
-        var choices = character.Choices.Count == 0 ? null : ChoiceEffects.Build(character, Option, _grantedSpellNames.GetValueOrDefault);
-        var featureResources = ChoiceEffects.ClassResources(character, Class)
-            .Concat(ChoiceEffects.FeatureResources(character, _featureResources))
-            .Concat(TraitResources(character))
-            .ToList();
-        var featureModifiers = ChoiceEffects.FeatureModifiers(character, _featureResources);
-        var subclassGrants = ChoiceEffects.SubclassLevelGrants(character, _subclassLevels, i => Subclass(i)?.Name);
-
-        // Subclass levels reached that grant spells with their own ability or with casts per long rest.
-        var subclassCasting = new List<GrantedSpellcasting>();
-        foreach (var level in _subclassLevels.Where(l => l.Grants.HasSpells).OrderBy(l => l.Level))
-        {
-            if (character.Classes.FirstOrDefault(c => c.SubclassIndex == level.SubclassIndex && level.Level <= c.Level) is not { } owner)
-            {
-                continue;
-            }
-
-            var name = Subclass(level.SubclassIndex)?.Name ?? level.SubclassIndex;
-            if (level.Grants.SpellcastingAbility is { } ability && subclassCasting.All(g => g.Key != level.SubclassIndex))
-            {
-                subclassCasting.Add(new GrantedSpellcasting(level.SubclassIndex, name, ability));
-            }
-
-            featureResources.AddRange(ChoiceEffects.SpellUseResources(
-                level.Grants,
-                ChoiceEffects.SpellClassIndex(level.Grants, level.SubclassIndex, owner.ClassIndex),
-                owner.ClassIndex,
-                ChoiceEffects.Label(name, level.Level),
-                _grantedSpellNames.GetValueOrDefault));
-        }
-
-        if (featureResources.Count > 0 || featureModifiers.Count > 0 || subclassGrants.Count > 0 || subclassCasting.Count > 0)
-        {
-            var current = choices ?? ChoiceEffects.None;
-            choices = current with
-            {
-                Resources = [.. current.Resources, .. featureResources],
-                Modifiers = [.. current.Modifiers, .. featureModifiers],
-                Grants = [.. current.Grants, .. subclassGrants],
-                GrantedSpellcasting = [.. current.GrantedSpellcasting, .. subclassCasting],
-            };
-        }
-
-        return new SheetInput(
-            character,
-            classes,
-            race is null ? null : RaceInfo.From(race, RaceExtensions(race.Index)) with { SpellNames = _grantedSpellNames },
-            subrace is null ? null : SubraceInfo.From(subrace) with { SpellNames = _grantedSpellNames },
-            _skills,
-            gear,
-            choices);
-    }
 }

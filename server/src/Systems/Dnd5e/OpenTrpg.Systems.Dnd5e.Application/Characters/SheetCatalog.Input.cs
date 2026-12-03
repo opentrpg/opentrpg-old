@@ -1,0 +1,98 @@
+using OpenTrpg.Core.Application.Abstractions.Persistence;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Systems.Dnd5e.Application.Items;
+using OpenTrpg.Core.Application;
+using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
+
+namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
+
+public sealed partial class SheetCatalog
+{
+    private IEnumerable<ChoiceResourceEffect> TraitResources(Dnd5eCharacter character)
+    {
+        foreach (var trait in _traitResources.OrderBy(t => t.Index, StringComparer.Ordinal))
+        {
+            var ofRace = character.RaceIndex is { } race && trait.RaceIndexes.Contains(race, StringComparer.Ordinal);
+            var ofSubrace = character.SubraceIndex is { } subrace && trait.SubraceIndexes.Contains(subrace, StringComparer.Ordinal);
+            if ((ofRace || ofSubrace) && trait.Resource is { } resource)
+            {
+                yield return new ChoiceResourceEffect(null, resource)
+                {
+                    Label = string.Format(Strings.CharTraitLabel, trait.Name, (ofSubrace ? Strings.CharWordSubrace : Strings.CharWordRace)),
+                    SourceKind = ResourceSourceKinds.Trait,
+                    SourceIndex = trait.Index,
+                    SourceDescription = ChoiceEffects.Describe(trait.Description),
+                };
+            }
+        }
+    }
+
+    public SheetInput InputFor(Dnd5eCharacter character, EquippedGear gear)
+    {
+        var classes = character.Classes
+            .Select(c => (_classInfos.GetValueOrDefault(c.ClassIndex) ?? new ClassInfo { Index = c.ClassIndex, HitDie = FallbackHitDie })
+                .WithSubclassSpellcasting(Subclass(c.SubclassIndex)?.Spellcasting))
+            .ToList();
+        var race = Race(character.RaceIndex);
+        var subrace = Subrace(character.SubraceIndex);
+
+        var choices = character.Choices.Count == 0 ? null : ChoiceEffects.Build(character, Option, _grantedSpellNames.GetValueOrDefault);
+        var featureResources = ChoiceEffects.ClassResources(character, Class)
+            .Concat(ChoiceEffects.FeatureResources(character, _featureResources))
+            .Concat(TraitResources(character))
+            .ToList();
+        var featureModifiers = ChoiceEffects.FeatureModifiers(character, _featureResources);
+        var subclassGrants = ChoiceEffects.SubclassLevelGrants(character, _subclassLevels, i => Subclass(i)?.Name);
+
+        var subclassCasting = new List<GrantedSpellcasting>();
+        foreach (var level in _subclassLevels.Where(l => l.Grants.HasSpells).OrderBy(l => l.Level))
+        {
+            if (character.Classes.FirstOrDefault(c => c.SubclassIndex == level.SubclassIndex && level.Level <= c.Level) is not { } owner)
+            {
+                continue;
+            }
+
+            var name = Subclass(level.SubclassIndex)?.Name ?? level.SubclassIndex;
+            if (level.Grants.SpellcastingAbility is { } ability && subclassCasting.All(g => g.Key != level.SubclassIndex))
+            {
+                subclassCasting.Add(new GrantedSpellcasting(level.SubclassIndex, name, ability));
+            }
+
+            featureResources.AddRange(ChoiceEffects.SpellUseResources(
+                level.Grants,
+                ChoiceEffects.SpellClassIndex(level.Grants, level.SubclassIndex, owner.ClassIndex),
+                owner.ClassIndex,
+                ChoiceEffects.Label(name, level.Level),
+                _grantedSpellNames.GetValueOrDefault));
+        }
+
+        if (featureResources.Count > 0 || featureModifiers.Count > 0 || subclassGrants.Count > 0 || subclassCasting.Count > 0)
+        {
+            var current = choices ?? ChoiceEffects.None;
+            choices = current with
+            {
+                Resources = [.. current.Resources, .. featureResources],
+                Modifiers = [.. current.Modifiers, .. featureModifiers],
+                Grants = [.. current.Grants, .. subclassGrants],
+                GrantedSpellcasting = [.. current.GrantedSpellcasting, .. subclassCasting],
+            };
+        }
+
+        return new SheetInput(
+            character,
+            classes,
+            race is null ? null : RaceInfo.From(race, RaceExtensions(race.Index)) with { SpellNames = _grantedSpellNames },
+            subrace is null ? null : SubraceInfo.From(subrace) with { SpellNames = _grantedSpellNames },
+            _skills,
+            gear,
+            choices);
+    }
+}

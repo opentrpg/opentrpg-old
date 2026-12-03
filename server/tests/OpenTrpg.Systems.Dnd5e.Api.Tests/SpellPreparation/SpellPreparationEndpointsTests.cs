@@ -50,7 +50,7 @@ public class SpellPreparationEndpointsTests(CatalogApiFactory factory, ITestOutp
 
         var tooMany = await PostAsync(s.Player, cleric.Id, Prepare("cleric", "bless", "cure-wounds", "guiding-bolt", "healing-word", "command"));
         Assert.Equal(HttpStatusCode.BadRequest, tooMany.StatusCode);
-        Assert.Contains("como máximo 4", await DetailAsync(tooMany));
+        Assert.Contains("at most 4", await DetailAsync(tooMany));
 
         var prepared = await PrepareAsync(s.Player, cleric.Id, Prepare("cleric", "bless", "cure-wounds", "guiding-bolt", "healing-word"));
 
@@ -91,10 +91,10 @@ public class SpellPreparationEndpointsTests(CatalogApiFactory factory, ITestOutp
         var wrongClass = await PostAsync(s.Player, cleric.Id, Prepare("wizard", "magic-missile"));
 
         Assert.Equal(HttpStatusCode.BadRequest, cantrip.StatusCode);
-        Assert.Contains("Los trucos no se preparan", await DetailAsync(cantrip));
-        Assert.Contains("ya está siempre preparado", await DetailAsync(always));
-        Assert.Contains("no está en la lista de conjuros de Cleric", await DetailAsync(otherList));
-        Assert.Contains("aún no tienes espacios de ese nivel", await DetailAsync(tooHigh));
+        Assert.Contains("Cantrips are not prepared", await DetailAsync(cantrip));
+        Assert.Contains("is always prepared", await DetailAsync(always));
+        Assert.Contains("is not on the Cleric spell list", await DetailAsync(otherList));
+        Assert.Contains("you do not have slots of that level yet", await DetailAsync(tooHigh));
         Assert.Equal(HttpStatusCode.BadRequest, wrongClass.StatusCode);
         Assert.True((await s.Player.GetCharacterAsync(cleric.Id)).SpellPreparationPending);
     }
@@ -111,7 +111,7 @@ public class SpellPreparationEndpointsTests(CatalogApiFactory factory, ITestOutp
         var outsider = await s.Outsider.Client.GetAsync(Url(cleric.Id));
 
         Assert.Equal(HttpStatusCode.Conflict, owner.StatusCode);
-        Assert.Equal("No es momento de preparar conjuros.", await DetailAsync(owner));
+        Assert.Equal("It is not time to prepare spells.", await DetailAsync(owner));
         Assert.Equal(HttpStatusCode.Conflict, keep.StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, outsider.StatusCode);
 
@@ -156,9 +156,9 @@ public class SpellPreparationEndpointsTests(CatalogApiFactory factory, ITestOutp
         var keep = await s.Player.Client.PostAsync($"{Url(cleric.Id)}/keep", null);
 
         Assert.Equal((1, false), (preparation.Classes.Single().Max, preparation.CanKeep));
-        Assert.Contains("como máximo 1", preparation.KeepProblem);
+        Assert.Contains("at most 1", preparation.KeepProblem);
         Assert.Equal(HttpStatusCode.BadRequest, keep.StatusCode);
-        Assert.Contains("como máximo 1 conjuros de Cleric y tienes 3", await DetailAsync(keep));
+        Assert.Contains("at most 1 Cleric spells and you have 3", await DetailAsync(keep));
         Assert.True((await s.Player.GetCharacterAsync(cleric.Id)).SpellPreparationPending);
 
         var prepared = await PrepareAsync(s.Player, cleric.Id, Prepare("cleric", "cure-wounds"));
@@ -180,7 +180,7 @@ public class SpellPreparationEndpointsTests(CatalogApiFactory factory, ITestOutp
         Assert.Equal(book, c.Candidates.Select(sp => sp.Index).Order(StringComparer.Ordinal));
         Assert.Equal("Defense", c.Candidates.Single(sp => sp.Index == "shield").Category);
         var notInBook = await PostAsync(s.Player, wizard.Id, Prepare("wizard", "charm-person"));
-        Assert.Contains("no está en tu libro de conjuros", await DetailAsync(notInBook));
+        Assert.Contains("is not in your spellbook", await DetailAsync(notInBook));
 
         var prepared = await PrepareAsync(s.Player, wizard.Id, Prepare("wizard", "magic-missile", "shield"));
 

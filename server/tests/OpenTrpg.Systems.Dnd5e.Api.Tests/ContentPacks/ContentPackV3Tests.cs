@@ -185,7 +185,7 @@ public class ContentPackV3Tests(ContentPackV3ApiFactory factory) : IClassFixture
         var draft = await s.Player.CreateCharacterAsync(s.CampaignId, "Sin paquete");
         var refused = await s.Player.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(draft.Id)}/sheet", new { classes = new[] { new { classIndex = Weaver, level = 1 } } });
         Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
-        Assert.Contains("paquete desactivado", await refused.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.Contains("content pack that is disabled", await refused.Content.ReadAsStringAsync(), StringComparison.Ordinal);
 
         // Only the DM enables packs.
         Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PutAsJsonAsync($"{s.Url}/content-packs", new { packIds = new[] { PackId } })).StatusCode);

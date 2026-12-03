@@ -8,10 +8,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-/// <summary>
-/// The current values of the fields a <see cref="SheetPatch"/> changes, in the same shape, so a
-/// change request can show "before → after" for each field.
-/// </summary>
 public static class SheetPatchSnapshot
 {
     public static SheetPatch Before(Dnd5eCharacter character, SheetPatch patch) => new()

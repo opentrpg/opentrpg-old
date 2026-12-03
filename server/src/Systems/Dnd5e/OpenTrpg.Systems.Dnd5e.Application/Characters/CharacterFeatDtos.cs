@@ -1,0 +1,102 @@
+using OpenTrpg.Core.Application.Requirements;
+using OpenTrpg.Core.Application.Systems;
+using OpenTrpg.Core.Application.ChangeRequests;
+using OpenTrpg.Core.Application.Items;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Core.Application;
+using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application;
+using OpenTrpg.Systems.Dnd5e.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Items;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+
+namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
+
+public sealed record CharacterFeatDto(
+    string Index,
+    string Name,
+    IReadOnlyList<string> Description,
+    string? PrerequisitesText,
+    string? Ability,
+    int Level,
+    string? ClassIndex) : IConditionedElement
+{
+    public IReadOnlyList<RequirementDto> Requirements { get; init; } = [];
+
+    public string? Trigger { get; init; }
+
+    public ElementUsesDto? Uses { get; init; }
+
+    public static CharacterFeatDto From(CharacterChoice choice, OptionDefinition? definition)
+    {
+        var feat = choice.Selection.Feat!;
+        return new CharacterFeatDto(
+            feat.Index,
+            definition?.Name ?? feat.Name,
+            definition?.Description ?? [],
+            definition?.PrerequisitesText,
+            choice.Selection.Ability,
+            choice.Level,
+            choice.ClassIndex)
+        {
+            Trigger = ElementConditions.Trigger(definition?.Trigger),
+        };
+    }
+}
+
+public sealed record CharacterFeatureDto(
+    string Index,
+    string Name,
+    string ClassIndex,
+    string ClassName,
+    string? SubclassIndex,
+    string? SubclassName,
+    int Level,
+    string Source) : IConditionedElement
+{
+    public IReadOnlyList<RequirementDto> Requirements { get; init; } = [];
+
+    public string? Trigger { get; init; }
+
+    public ElementUsesDto? Uses { get; init; }
+}
+
+public sealed record ChoiceItemDto(string Index, string Name)
+{
+    public static ChoiceItemDto From(ChoiceItem item) => new(item.Index, item.Name);
+}
+
+public sealed record CharacterChoiceDto(
+    Guid Id,
+    int Level,
+    string? ClassIndex,
+    string Key,
+    string Name,
+    string Kind,
+    IReadOnlyList<ChoiceItemDto> Selected,
+    IReadOnlyList<ChoiceItemDto> Replaced,
+    IReadOnlyDictionary<string, int>? Asi,
+    ChoiceItemDto? Feat,
+    string? Ability,
+    DateTimeOffset CreatedAt)
+{
+    public static CharacterChoiceDto From(CharacterChoice choice)
+    {
+        var selection = choice.Selection;
+        return new CharacterChoiceDto(
+            choice.Id,
+            choice.Level,
+            choice.ClassIndex,
+            choice.Key,
+            selection.Name,
+            selection.Kind,
+            selection.Selected.Select(ChoiceItemDto.From).ToList(),
+            selection.Replaced.Select(ChoiceItemDto.From).ToList(),
+            selection.Asi,
+            selection.Feat is null ? null : ChoiceItemDto.From(selection.Feat),
+            selection.Ability,
+            choice.CreatedAt);
+    }
+}

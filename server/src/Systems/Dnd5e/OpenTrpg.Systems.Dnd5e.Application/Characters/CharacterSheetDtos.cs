@@ -1,0 +1,78 @@
+using OpenTrpg.Core.Application.Requirements;
+using OpenTrpg.Core.Application.Systems;
+using OpenTrpg.Core.Application.ChangeRequests;
+using OpenTrpg.Core.Application.Items;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Core.Application;
+using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application;
+using OpenTrpg.Systems.Dnd5e.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Items;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+
+namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
+
+public sealed record ItemEffectDto(string ItemName, string Kind, string? Target, int Value);
+
+public sealed record CharacterSheetDto(
+    IReadOnlyDictionary<string, AbilityDto> Abilities,
+    int TotalLevel,
+    int ProficiencyBonus,
+    IReadOnlyDictionary<string, SavingThrowDto> SavingThrows,
+    IReadOnlyList<SheetSkillDto> Skills,
+    int PassivePerception,
+    int Initiative,
+    int ArmorClass,
+    int Speed,
+    int HitPointsMax,
+    IReadOnlyList<HitDiceDto> HitDice,
+    IReadOnlyList<SpellcastingDto> Spellcasting,
+    int? PactSlotLevel,
+    IReadOnlyList<string> OverriddenFields,
+    IReadOnlyList<ItemEffectDto> ItemEffects,
+    IReadOnlyDictionary<string, ValueBreakdownDto> Breakdowns)
+{
+    public IReadOnlyList<ResistanceDto> Resistances { get; init; } = [];
+
+    public BreathWeaponValueDto? BreathWeapon { get; init; }
+
+    public IReadOnlyList<DefenseDto> Immunities { get; init; } = [];
+
+    public IReadOnlyList<DefenseDto> ConditionImmunities { get; init; } = [];
+
+    public IReadOnlyList<DefenseDto> LostSavingThrows { get; init; } = [];
+
+    public IReadOnlyList<DefenseDto> LostSkills { get; init; } = [];
+
+    public IReadOnlyList<ClassSaveDcDto> ClassSaveDcs { get; init; } = [];
+
+    public int PassiveInvestigation { get; init; }
+
+    public int PassiveInsight { get; init; }
+
+    public IReadOnlyDictionary<string, int> AbilityMaxScores { get; init; } = new Dictionary<string, int>();
+
+    public string Size { get; init; } = string.Empty;
+
+    public string? SizeSource { get; init; }
+
+    public IReadOnlyDictionary<string, int> Speeds { get; init; } = new Dictionary<string, int>();
+
+    public int DeathSaveFailuresToDie { get; init; } = 3;
+
+    public string? DeathSaveFailuresSource { get; init; }
+
+    public bool RecoversAllHitDice { get; init; }
+
+    public string? HitDiceRecoverySource { get; init; }
+}
+
+public sealed record DefenseDto(string Type, string Source, string Label);
+
+public sealed record ClassSaveDcDto(string ClassIndex, string Name, string Ability, int Dc, string BreakdownKey);
+
+public sealed record ResistanceDto(string DamageType, string Source, string Label);
+
+public sealed record BreathWeaponValueDto(string Name, string Source, string DamageType, string Dice, string SaveAbility, string Area, int Dc);

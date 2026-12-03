@@ -12,7 +12,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-/// <summary>Builds the <see cref="CombatSummaryDto"/> of a character from its calculated sheet and inventory.</summary>
 public static class CombatSummaryBuilder
 {
     private const string Barbarian = "barbarian";
@@ -20,11 +19,8 @@ public static class CombatSummaryBuilder
     private const string Druid = "druid";
     private const string Paladin = "paladin";
 
-    /// <summary>Reckless Attack is gained at barbarian level 2.</summary>
     private const int RecklessAttackLevel = 2;
 
-    /// <param name="catalog">Catalog with the character's spells loaded (spell levels for the wizard panel).</param>
-    /// <param name="templates">Templates of the character's inventory entries.</param>
     public static CombatSummaryDto Build(
         Dnd5eCharacter character,
         CharacterSheet sheet,
@@ -120,7 +116,6 @@ public static class CombatSummaryBuilder
 
     private static WizardPanelData WizardPanel(Dnd5eCharacter character, CharacterSheet sheet, SheetCatalog catalog, int level)
     {
-        // Cantrips are not part of the spellbook nor count as prepared spells.
         var spells = character.Spells
             .Where(s => s.ClassIndex == Wizard && catalog.Spell(s.SpellIndex)?.Level != 0)
             .OrderBy(s => catalog.Spell(s.SpellIndex)?.Level ?? int.MaxValue)
@@ -135,7 +130,6 @@ public static class CombatSummaryBuilder
             new ArcaneRecoveryPanelDto(arcaneRecovery is { } r && r.Used >= r.Max, CombatCalculator.ArcaneRecoveryLevels(level)));
     }
 
-    /// <summary>Circle of the Land druids: Natural Recovery (null for other druids).</summary>
     private static DruidPanelData? DruidPanel(Dnd5eCharacter character, int level)
     {
         var naturalRecovery = character.Resources.FirstOrDefault(r => r.IsAuto && r.Key == ClassResourceRules.NaturalRecovery);

@@ -1,0 +1,53 @@
+# D&D 5e character application layer
+
+Notes for `OpenTrpg.Systems.Dnd5e.Application/Characters`. Large classes are split into partial
+classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `CharacterSheetService.*`).
+
+## Who may act
+
+- Combat tracking and class actions (rage, lay on hands, smite, arcane recovery...) are open to the
+  owner and the DMs, with no approval and in any status. The DM alone gives inspiration and handles
+  desperation points; players only spend inspiration.
+- Spell preparation is a game operation like resources: no DM approval. Saving it clears
+  `Character.SpellPreparationPending`. A level in a class that prepares spells (the first one with
+  slots included, such as paladin 2) makes the app force the preparation screen.
+- Retraining (changing an ability score improvement or feat taken at an earlier level): DMs and the
+  owner of a draft change it at once; the owner of an active character asks the DM through a
+  `RetrainChoice` change request.
+- Companions: several are allowed, of any catalog creature type, chosen through a subclass feature
+  with a companion rule. Only a DM removes one.
+
+## Choice flows
+
+- Origin choices (race, subrace, background and the level-1 choices of the first class, source
+  `class`) travel in one flow. The starter feat is offered at level 1 when the campaign enables it;
+  an answer already given stays visible. Every option carries a description: the catalog text or one
+  built by `OriginOptionDescriptions`.
+- A proficiency the character already has from elsewhere cannot be picked again, but the picks of the
+  same choice stay valid. Feats that stop being picked lose their granted spells (`ChoiceGrants`);
+  choices of an option that is no longer picked stop applying.
+- Level-up: `GET /characters/{id}/level-up` returns the plan for one class and `POST` applies it with
+  the rolled hit points and the answers. Invalid options and feats are swapped first, at the class
+  levels they had. Expertise is applied last because it doubles skills picked or granted in the same
+  level-up. A choice of an option only applies when that option is picked in the same level-up.
+- Invalid choices (options and feats whose prerequisites no longer hold) must be replaced; this is a
+  forced step of the session screen and of every level-up.
+- Multiclassing: the creation wizard only covers the first class, so the level-1 choices of a new
+  caster class (cantrips, spells known, spellbook) are asked at level-up. Auxiliary levels (content
+  packs) are taken once, never as the starting class, and use their own prerequisites.
+- A class already on the character stays available when its pack is no longer enabled.
+
+## Sheet
+
+- New catalog references must be in the campaign catalog scope; what the character already has stays
+  valid. Changing the race without a subrace clears the subrace.
+- Spells granted with their own ability are cast as the source (option or subclass), not as the class.
+  Cantrips are neither part of the spellbook nor counted as prepared. Wizard spellbook spells are
+  known, not prepared.
+- Resources and modifiers of subclass features reached join those of the chosen options.
+
+## Localization notes
+
+- `Dnd5eRequirements.TextPrefixes` keeps the Spanish prefixes it parses from catalog text.
+- `OriginOptionDescriptions.Languages` and the ability texts are built per call so the UI culture
+  applies.

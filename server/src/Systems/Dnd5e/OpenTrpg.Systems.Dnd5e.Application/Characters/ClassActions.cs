@@ -8,14 +8,10 @@ using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-// Class actions of the combat view: owner and DMs, without approval, in any status.
-
-/// <param name="Amount">Points of the pool to spend.</param>
-/// <param name="TargetSelf">True: the character heals itself; false: only the pool is spent (another creature is healed).</param>
-/// <param name="Note">Free note of the action (e.g. "Curar a Thorin"); not stored, only logged with the action.</param>
 public sealed record LayOnHandsRequest(int Amount, bool TargetSelf = true, string? Note = null);
 
 public sealed class LayOnHandsRequestValidator : AbstractValidator<LayOnHandsRequest>
@@ -25,9 +21,9 @@ public sealed class LayOnHandsRequestValidator : AbstractValidator<LayOnHandsReq
     public LayOnHandsRequestValidator()
     {
         RuleFor(x => x.Amount).InclusiveBetween(1, AmountRequestValidator.MaxAmount)
-            .WithMessage($"La cantidad debe estar entre 1 y {AmountRequestValidator.MaxAmount}.");
+            .WithMessage(_ => string.Format(Strings.CharActionAmountRange, AmountRequestValidator.MaxAmount));
         RuleFor(x => x.Note).MaximumLength(NoteMaxLength)
-            .WithMessage($"La nota no puede superar los {NoteMaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.CharActionNoteTooLong, NoteMaxLength));
     }
 }
 
@@ -37,43 +33,37 @@ public sealed class DivineSmiteRequestValidator : AbstractValidator<DivineSmiteR
 {
     public DivineSmiteRequestValidator()
     {
-        RuleFor(x => x.SlotLevel).InclusiveBetween(1, 9).WithMessage("El nivel del espacio de conjuro debe estar entre 1 y 9.");
+        RuleFor(x => x.SlotLevel).InclusiveBetween(1, 9).WithMessage(_ => Strings.CharActionSlotLevelRange);
     }
 }
 
-/// <summary>Body of the hit-point cast: the class that casts (a pack class with <c>"progression": "hitPoints"</c>) and the spell level.</summary>
 public sealed record HitPointCastRequest(string ClassIndex, int SpellLevel);
 
 public sealed class HitPointCastRequestValidator : AbstractValidator<HitPointCastRequest>
 {
     public HitPointCastRequestValidator()
     {
-        RuleFor(x => x.ClassIndex).NotEmpty().WithMessage("Indica la clase que lanza el conjuro.");
-        RuleFor(x => x.SpellLevel).InclusiveBetween(1, 9).WithMessage("El nivel del conjuro debe estar entre 1 y 9.");
+        RuleFor(x => x.ClassIndex).NotEmpty().WithMessage(_ => Strings.CharActionCastingClassRequired);
+        RuleFor(x => x.SpellLevel).InclusiveBetween(1, 9).WithMessage(_ => Strings.CharActionSpellLevelRange);
     }
 }
 
-/// <param name="Character">The character after the cast.</param>
-/// <param name="HitPointsLost">Hit points the cast cost.</param>
 public sealed record HitPointCastResultDto(CharacterDetailDto Character, int HitPointsLost);
 
-/// <param name="SlotLevels">One entry per slot to recover (e.g. [2, 1]).</param>
 public sealed record ArcaneRecoveryRequest(IReadOnlyList<int>? SlotLevels);
 
 public sealed class ArcaneRecoveryRequestValidator : AbstractValidator<ArcaneRecoveryRequest>
 {
-    /// <summary>More slots than this can never be valid (a wizard 20 recovers at most 10 slot levels).</summary>
     public const int MaxSlots = 10;
 
     public ArcaneRecoveryRequestValidator()
     {
         RuleFor(x => x.SlotLevels)
-            .NotEmpty().WithMessage("Indica al menos un espacio de conjuro que recuperar.")
-            .Must(l => l is null || l.Count <= MaxSlots).WithMessage($"Se pueden recuperar como máximo {MaxSlots} espacios.");
+            .NotEmpty().WithMessage(_ => Strings.CharActionSlotsRequired)
+            .Must(l => l is null || l.Count <= MaxSlots).WithMessage(_ => string.Format(Strings.CharActionSlotsTooMany, MaxSlots));
     }
 }
 
-/// <summary>Rage, Lay on Hands, Divine Smite, Arcane Recovery and Natural Recovery. 400 when the class does not apply or no uses remain.</summary>
 public sealed class ClassActionHandler(CharacterTracker tracker, IDateTimeProvider clock, ILogger<ClassActionHandler> logger)
 {
     public const string Rage = "rage";
@@ -83,7 +73,7 @@ public sealed class ClassActionHandler(CharacterTracker tracker, IDateTimeProvid
     public const string NaturalRecovery = "natural-recovery";
     public const string HitPointCast = "hit-point-cast";
 
-    public static AppException UnknownAction(string action) => AppException.NotFound($"La acción de clase '{action}' no existe.");
+    public static AppException UnknownAction(string action) => AppException.NotFound(string.Format(Strings.CharActionUnknown, action));
 
     public async Task<CharacterDetailDto> RageAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken = default)
     {
@@ -122,19 +112,15 @@ public sealed class ClassActionHandler(CharacterTracker tracker, IDateTimeProvid
         return await tracker.SaveAsync(character, cancellationToken);
     }
 
-    /// <summary>
-    /// Casts a spell with hit points (pack class with <c>"progression": "hitPoints"</c>): one use of its resource and the
-    /// hit points of its cost table, for a spell level up to the class's maximum.
-    /// </summary>
     public async Task<HitPointCastResultDto> HitPointCastAsync(Guid currentUserId, Guid characterId, HitPointCastRequest request, CancellationToken cancellationToken = default)
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
         var sheet = await tracker.SheetAsync(character, cancellationToken);
         var casting = sheet.Spellcasting.FirstOrDefault(s => s.ClassIndex == request.ClassIndex && s.Progression == ClassSpellcastingInfo.HitPoints)
-            ?? throw AppException.Validation("classIndex", "Esa clase del personaje no lanza conjuros con puntos de golpe.");
+            ?? throw AppException.Validation("classIndex", Strings.CharActionNoHitPointCasting);
         if (request.SpellLevel > casting.MaxSpellLevel || request.SpellLevel > casting.HitPointCost.Count)
         {
-            throw AppException.Validation("spellLevel", $"Con tu nivel solo lanzas conjuros hasta nivel {casting.MaxSpellLevel}.");
+            throw AppException.Validation("spellLevel", string.Format(Strings.CharMaxSpellLevel, casting.MaxSpellLevel));
         }
 
         var resource = character.Resources.FirstOrDefault(r => r.IsAuto && r.Key == casting.UsesResource);
@@ -142,7 +128,6 @@ public sealed class ClassActionHandler(CharacterTracker tracker, IDateTimeProvid
         return new HitPointCastResultDto(await tracker.SaveAsync(character, cancellationToken), lost);
     }
 
-    /// <summary>Druid (Circle of the Land) Natural Recovery: same body and rules as Arcane Recovery (no slot of 6th level or higher).</summary>
     public async Task<CharacterDetailDto> NaturalRecoveryAsync(Guid currentUserId, Guid characterId, ArcaneRecoveryRequest request, CancellationToken cancellationToken = default)
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);

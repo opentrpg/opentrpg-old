@@ -9,14 +9,8 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-/// <summary>Applies the grants of the options and feats a character has (level-ups and forced replacements).</summary>
 public static class ChoiceGrants
 {
-    /// <summary>
-    /// Grants of the current picks (options and feats) and of the subclass levels reached: proficiencies (source
-    /// Class) and always-prepared spells, from the level in the class they require. Always-prepared spells granted
-    /// by replaced options are removed first (and given back if another pick still grants them).
-    /// </summary>
     public static async Task ApplyAsync(ICatalogRepository catalog, Dnd5eCharacter character, IReadOnlyList<string> replacedOptions, DateTimeOffset now, CancellationToken cancellationToken)
     {
         await SyncGrantedOptionsAsync(catalog, character, now, cancellationToken);
@@ -61,7 +55,6 @@ public static class ChoiceGrants
 
         foreach (var (classIndex, source, granted) in grants)
         {
-            // Spells granted with their own ability are cast as the source (the option or subclass), not as the class.
             var spellClass = ChoiceEffects.SpellClassIndex(granted, source, classIndex);
             var level = classIndex == CharacterSpell.OriginClassIndex ? character.TotalLevel : levels.GetValueOrDefault(classIndex);
             foreach (var skill in granted.Skills)
@@ -93,11 +86,6 @@ public static class ChoiceGrants
         }
     }
 
-    /// <summary>
-    /// Options granted by the options, feats and subclass levels the character has (<c>grants.options</c>): the missing
-    /// ones are recorded as granted picks of the class of their source, and those whose source is gone are removed.
-    /// Granted options may grant further options (a few rounds at most).
-    /// </summary>
     private static async Task SyncGrantedOptionsAsync(ICatalogRepository catalog, Dnd5eCharacter character, DateTimeOffset now, CancellationToken cancellationToken)
     {
         var firstClass = character.OrderedClasses.FirstOrDefault()?.ClassIndex;

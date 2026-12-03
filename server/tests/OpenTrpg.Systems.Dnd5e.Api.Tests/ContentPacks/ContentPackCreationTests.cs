@@ -373,7 +373,7 @@ public class ContentPackCreationTests(ContentPackCreationApiFactory factory) : I
         Assert.Equal("Weapon", weapon.Kind);
         var scythe = Assert.Single(weapon.Options);
         Assert.Equal((I("guadana-doble"), "Guadaña doble"), (scythe.Index, scythe.Name));
-        Assert.Equal(["Arma exótica cuerpo a cuerpo · 1d10 cortante", "Propiedades: two-handed."], scythe.Description);
+        Assert.Equal(["Weapon (exotic melee) · 1d10 slashing", "Properties: two-handed."], scythe.Description);
         Assert.True(Guid.TryParse(scythe.ItemId, out _), $"itemId: {scythe.ItemId}");
         var save = fourth.Choices.Single(c => c.Key == $"{I("vigia-del-eco")}/salvacion");
         Assert.Equal(6, save.Options.Count);
@@ -497,7 +497,7 @@ public class ContentPackCreationTests(ContentPackCreationApiFactory factory) : I
 
         var choices = await GetAsync<OriginChoicesDto>(s.Player.Client, OriginUrl(draft.Id));
         var choice = choices.Choices.Single(c => c.Key == "campaign.starterFeat");
-        Assert.Equal(("Dote inicial", "Feat", "campaign", 0), (choice.Name, choice.Kind, choice.Source, choice.Required));
+        Assert.Equal(("Starter feat", "Feat", "campaign", 0), (choice.Name, choice.Kind, choice.Source, choice.Required));
         Assert.Equal([I("chispa-temprana")], choice.Options.Select(o => o.Index).ToList());
         Assert.True(choices.Complete);
 
@@ -694,7 +694,7 @@ public class ContentPackCreationTests(ContentPackCreationApiFactory factory) : I
 
         await GrantAsync(s, wizard.Id);
         var again = (await PlanAsync(s.Player, wizard.Id)).Classes.Single(c => c.ClassIndex == veil);
-        Assert.Equal((false, "Un nivel auxiliar se toma una sola vez."), (again.Allowed, again.Reason));
+        Assert.Equal((false, "An auxiliary level is taken only once."), (again.Allowed, again.Reason));
     }
 
     [Fact]

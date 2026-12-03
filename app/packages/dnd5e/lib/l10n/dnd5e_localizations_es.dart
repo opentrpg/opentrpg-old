@@ -1734,7 +1734,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get catalogRuleTitle => 'Regla';
 
   @override
-  String get catalogSpellTitle => 'Hechizo';
+  String get catalogSpellTitle => 'Conjuro';
 
   @override
   String catalogSpellReaction(String note) {
@@ -1834,7 +1834,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get catalogCompendiumGroupBomb => 'Bombas';
 
   @override
-  String get catalogCompendiumNoSpells => 'No se encontraron hechizos.';
+  String get catalogCompendiumNoSpells => 'No se encontraron conjuros.';
 
   @override
   String get catalogCompendiumNoItems => 'No se encontraron objetos.';
@@ -2403,7 +2403,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardStepEquipment => 'Equipo';
 
   @override
-  String get wizardStepSpells => 'Hechizos';
+  String get wizardStepSpells => 'Conjuros';
 
   @override
   String get wizardStepReview => 'Revisión';
@@ -2592,10 +2592,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardSpellsPickCantrips => 'Elegir trucos';
 
   @override
-  String get wizardSpellsPickBook => 'Elegir hechizos del libro';
+  String get wizardSpellsPickBook => 'Elegir conjuros del libro';
 
   @override
-  String get wizardSpellsPick => 'Elegir hechizos';
+  String get wizardSpellsPick => 'Elegir conjuros';
 
   @override
   String wizardSpellsCounter(String title, int count, int max) {
@@ -2609,14 +2609,14 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardSpellsCantrips => 'Trucos';
 
   @override
-  String get wizardSpellsBook => 'Libro de hechizos';
+  String get wizardSpellsBook => 'Libro de conjuros';
 
   @override
-  String get wizardSpellsSpells => 'Hechizos';
+  String get wizardSpellsSpells => 'Conjuros';
 
   @override
   String get wizardSpellsBookHint =>
-      'Copias estos hechizos a tu libro; de ellos preparas solo algunos.';
+      'Copias estos conjuros a tu libro; de ellos preparas solo algunos.';
 
   @override
   String wizardSpellsPrepared(int count, int max) {
@@ -2628,7 +2628,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'Nivel de mago + modificador de Inteligencia (mínimo 1).';
 
   @override
-  String get wizardSpellsPickFirst => 'Elige primero los hechizos del libro.';
+  String get wizardSpellsPickFirst => 'Elige primero los conjuros del libro.';
 
   @override
   String get wizardPersonalityWrite =>
@@ -2783,7 +2783,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardReviewNoSpells => 'Sin hechizos elegidos';
+  String get wizardReviewNoSpells => 'Sin conjuros elegidos';
 
   @override
   String wizardReviewInBook(String name) {
@@ -4817,7 +4817,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get proficienciesKindLanguage => 'Idioma';
 
   @override
-  String get spellPickerTitle => 'Añadir hechizos';
+  String get spellPickerTitle => 'Añadir conjuros';
 
   @override
   String get spellPickerDone => 'Listo';
@@ -4841,7 +4841,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get spellPickerClass => 'Clase';
 
   @override
-  String get spellPickerSearch => 'Buscar hechizo';
+  String get spellPickerSearch => 'Buscar conjuro';
 
   @override
   String get spellPickerLevel => 'Nivel';
@@ -4853,7 +4853,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get spellPickerRetry => 'Reintentar';
 
   @override
-  String get spellPickerNoMatch => 'Ningún hechizo coincide con la búsqueda.';
+  String get spellPickerNoMatch => 'Ningún conjuro coincide con la búsqueda.';
 
   @override
   String get spellPickerConcentration => 'Concentración';
@@ -5340,10 +5340,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get sheetSpellsTitle => 'Hechizos';
+  String get sheetSpellsTitle => 'Conjuros';
 
   @override
-  String get sheetSpellsNone => 'Este personaje no tiene hechizos.';
+  String get sheetSpellsNone => 'Este personaje no tiene conjuros.';
 
   @override
   String get sheetSpellsRace => 'Raza';
@@ -5519,7 +5519,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get sheetEditorLevelHint =>
-      'Subir el nivel desde aquí no pide los rasgos, dotes, hechizos ni puntos de golpe del nivel nuevo. Para eso, usa \"Subir de nivel\" en la hoja.';
+      'Subir el nivel desde aquí no pide los rasgos, dotes, conjuros ni puntos de golpe del nivel nuevo. Para eso, usa \"Subir de nivel\" en la hoja.';
 
   @override
   String get sheetEditorClass => 'Clase';
@@ -5580,10 +5580,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get sheetEditorExpertise => 'Pericia';
 
   @override
-  String get sheetEditorSpells => 'Hechizos';
+  String get sheetEditorSpells => 'Conjuros';
 
   @override
-  String get sheetEditorNoSpells => 'Sin hechizos.';
+  String get sheetEditorNoSpells => 'Sin conjuros.';
 
   @override
   String get sheetEditorAlways => 'Siempre';
@@ -5595,10 +5595,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get sheetEditorNotPrepared => 'No preparado';
 
   @override
-  String get sheetEditorRemoveSpell => 'Quitar hechizo';
+  String get sheetEditorRemoveSpell => 'Quitar conjuro';
 
   @override
-  String get sheetEditorFindSpells => 'Buscar hechizos';
+  String get sheetEditorFindSpells => 'Buscar conjuros';
 
   @override
   String get sheetEditorAddCasterFirst =>
@@ -5684,10 +5684,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get dnd5eTabTraits => 'Rasgos';
 
   @override
-  String get dnd5eTabSpells => 'Hechizos';
+  String get dnd5eTabSpells => 'Conjuros';
 
   @override
-  String get dnd5eCompendiumTabSpells => 'Hechizos';
+  String get dnd5eCompendiumTabSpells => 'Conjuros';
 
   @override
   String get dnd5eCompendiumTabItems => 'Objetos';
@@ -6407,7 +6407,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get payloadFormatProficiencies => 'Competencias';
 
   @override
-  String get payloadFormatSpells => 'Hechizos';
+  String get payloadFormatSpells => 'Conjuros';
 
   @override
   String get payloadFormatOverrides => 'Valores modificados';
@@ -6750,8 +6750,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Como máximo $count hechizos',
-      one: 'Como máximo 1 hechizo',
+      other: 'Como máximo $count conjuros',
+      one: 'Como máximo 1 conjuro',
     );
     return '$_temp0';
   }
@@ -6761,8 +6761,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Prepara como máximo $count hechizos',
-      one: 'Prepara como máximo 1 hechizo',
+      other: 'Prepara como máximo $count conjuros',
+      one: 'Prepara como máximo 1 conjuro',
     );
     return '$_temp0';
   }

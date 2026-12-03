@@ -37,6 +37,15 @@ Future<Dnd5eLocalizations> _fromContext(
 }
 
 void main() {
+  test('Spanish names spells "conjuros", never "hechizos"', () {
+    final spanish = _catalog('es');
+    final mixed = [
+      for (final id in _ids(spanish))
+        if (RegExp(r'\bhechizos?\b', caseSensitive: false).hasMatch('${spanish[id]}')) id,
+    ];
+    expect(mixed, isEmpty);
+  });
+
   test('Spanish loads and translates the D&D 5e catalog', () async {
     final es = await Dnd5eLocalizations.delegate.load(const Locale('es'));
     expect(es.combatItemsUse, 'Usar');

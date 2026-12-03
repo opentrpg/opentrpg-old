@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using OpenTrpg.Core.Api.Tests;
 using OpenTrpg.Core.Api.Tests.Items;
 using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 using OpenTrpg.Systems.Dnd5e.Application.Characters.Entities;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.Entities;
@@ -105,6 +106,9 @@ public partial class EntitySlotEndpointsTests(EntitySlotApiFactory factory) : IC
         var inside = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Equal(17, inside.Sheet.ArmorClass);
         Assert.Contains(inside.Sheet.Breakdowns["armorClass"].Parts, p => p.Label == "Cabina de ejemplo (level 3)" && p.Value == 1);
+        var spanish = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero.Id), "es");
+        Assert.Contains(spanish.GetProperty("sheet").GetProperty("breakdowns").GetProperty("armorClass").GetProperty("parts").EnumerateArray(),
+            p => p.GetProperty("label").GetString() == "Cabina de ejemplo traducida (nivel 3)");
         Assert.Equal(HttpStatusCode.Conflict, (await s.Player.Client.PutAsJsonAsync($"{Url(hero.Id)}/{vehicle.Id}/toggles/plegado", new { on = true })).StatusCode);
         Assert.Contains("Plegado traducido", await SpanishErrorAsync(s.Player, HttpMethod.Put, $"{Url(hero.Id)}/{vehicle.Id}/toggles/plegado", new { on = true }));
         Assert.Equal(HttpStatusCode.OK, (await s.Player.Client.PostAsync($"{Url(hero.Id)}/exit", null)).StatusCode);

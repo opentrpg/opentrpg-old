@@ -146,7 +146,7 @@ public sealed partial class SheetCatalog
 
     public OptionDefinition? Option(string index) => _options.GetValueOrDefault(index);
 
-    public Func<CharacterItem, IReadOnlyList<AppliedEnhancement>> Enhancements(Dnd5eCharacter character) => ItemEnhancementEffects.For(character, Option);
+    public Func<CharacterItem, IReadOnlyList<AppliedEnhancement>> Enhancements(Dnd5eCharacter character) => ItemEnhancementEffects.For(character, Option, o => Texts.Name(o.Source, o.LocalizedJson, o.Name));
 
     public string? ResourceName(string key) =>
         _featureResources.Select(f => f.Resource).Concat(_traitResources.Select(t => t.Resource)).FirstOrDefault(r => r?.Key == key)?.Name;

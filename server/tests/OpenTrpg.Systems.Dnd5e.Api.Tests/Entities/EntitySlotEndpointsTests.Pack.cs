@@ -67,7 +67,11 @@ public partial class EntitySlotEndpointsTests
     private static JsonObject Upgrade(string index, string name, JsonObject upgrade)
     {
         upgrade["entity"] = Vehicle;
-        return new JsonObject { ["index"] = index, ["name"] = name, ["description"] = new JsonArray("Texto de ejemplo."), ["entityUpgrade"] = upgrade };
+        return new JsonObject
+        {
+            ["index"] = index, ["name"] = name, ["description"] = new JsonArray("Texto de ejemplo."), ["entityUpgrade"] = upgrade,
+            ["localized"] = new JsonObject { ["es"] = new JsonObject { ["name"] = name + " traducida" } },
+        };
     }
 
     private static JsonObject Pack(JsonObject vehicle) => new()

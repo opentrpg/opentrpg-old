@@ -126,3 +126,6 @@
   slot and toggle names; a slot without a name falls back to its key.
 - The campaign content pack list and its "requires" error name packs in the request language (the
   pack's `localized` name, as in the catalog sources).
+- Applied item enhancements ("<enhancement> (<item>)" bonus parts, the item's enhancement list) and
+  entity upgrades ("<upgrade> (level 3)" parts, the upgrade list) carry the option name in the request
+  language (`ItemEnhancementEffects.For` and `EntityUpgrades.Collect` take a name resolver).

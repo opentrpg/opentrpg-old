@@ -5,7 +5,7 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 public static class EntityUpgrades
 {
-    public static IReadOnlyList<AppliedEntityUpgrade> Collect(Dnd5eCharacter character, IEnumerable<OptionDefinition> options, string entityKey)
+    public static IReadOnlyList<AppliedEntityUpgrade> Collect(Dnd5eCharacter character, IEnumerable<OptionDefinition> options, string entityKey, Func<OptionDefinition, string>? name = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(options);
@@ -19,7 +19,7 @@ public static class EntityUpgrades
             .DistinctBy(o => o.Index, StringComparer.Ordinal)
             .Select(o => (Option: o, Upgrade: o.EntityUpgrade))
             .Where(o => o.Upgrade is not null && o.Upgrade.Entity == entityKey)
-            .Select(o => new AppliedEntityUpgrade(o.Option.Index, o.Option.Name, levels.GetValueOrDefault(o.Option.Index, character.TotalLevel), o.Upgrade!)
+            .Select(o => new AppliedEntityUpgrade(o.Option.Index, name?.Invoke(o.Option) ?? o.Option.Name, levels.GetValueOrDefault(o.Option.Index, character.TotalLevel), o.Upgrade!)
             {
                 Resource = o.Option.Resource,
             })

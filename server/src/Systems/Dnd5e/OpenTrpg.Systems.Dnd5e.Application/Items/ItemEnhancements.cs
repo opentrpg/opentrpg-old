@@ -18,12 +18,12 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Items;
 
 public static class ItemEnhancementEffects
 {
-    public static IReadOnlyList<AppliedEnhancement> Applied(IEnumerable<string> indexes, Func<string, OptionDefinition?> option) =>
+    public static IReadOnlyList<AppliedEnhancement> Applied(IEnumerable<string> indexes, Func<string, OptionDefinition?> option, Func<OptionDefinition, string>? name = null) =>
         indexes
             .Select(option)
             .OfType<OptionDefinition>()
             .Where(o => o.ItemEffects is not null)
-            .Select(o => new AppliedEnhancement(o.Index, o.Name, o.ItemEffects!, ItemModifiersOf(o)))
+            .Select(o => new AppliedEnhancement(o.Index, name?.Invoke(o) ?? o.Name, o.ItemEffects!, ItemModifiersOf(o)))
             .ToList();
 
     public static IReadOnlyList<ItemModifier> ItemModifiersOf(OptionDefinition option) =>
@@ -32,10 +32,10 @@ public static class ItemEnhancementEffects
             .Select(m => new ItemModifier(m.Kind, m.Target, m.Value))
             .ToList();
 
-    public static Func<CharacterItem, IReadOnlyList<AppliedEnhancement>> For(Dnd5eCharacter character, Func<string, OptionDefinition?> option)
+    public static Func<CharacterItem, IReadOnlyList<AppliedEnhancement>> For(Dnd5eCharacter character, Func<string, OptionDefinition?> option, Func<OptionDefinition, string>? name = null)
     {
         var stored = character.ItemEnhancements;
-        return item => stored.TryGetValue(item.Id, out var indexes) ? Applied(indexes, option) : [];
+        return item => stored.TryGetValue(item.Id, out var indexes) ? Applied(indexes, option, name) : [];
     }
 }
 

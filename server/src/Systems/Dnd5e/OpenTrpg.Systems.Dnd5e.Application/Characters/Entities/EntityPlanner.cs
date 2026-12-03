@@ -25,8 +25,15 @@ public sealed class EntityPlanner(
         var features = await catalog.ListFeatureEffectsAsync(classes, subclasses, cancellationToken);
         var optionIndexes = ChoiceEffects.OptionIndexes(character).Distinct(StringComparer.Ordinal).ToList();
         var options = await catalog.ListOptionsByIndexAsync(optionIndexes, cancellationToken);
+        var name = await OptionNameAsync(cancellationToken);
         return [.. EntityGrants.Find(character, features, options)
-            .Select(g => g with { Rule = EntityUpgrades.Apply(g.Rule, EntityUpgrades.Collect(character, options, g.Rule.Key), []) })];
+            .Select(g => g with { Rule = EntityUpgrades.Apply(g.Rule, EntityUpgrades.Collect(character, options, g.Rule.Key, name), []) })];
+    }
+
+    private async Task<Func<OptionDefinition, string>> OptionNameAsync(CancellationToken cancellationToken)
+    {
+        var texts = await services.GetRequiredService<IContentTextSource>().GetAsync(cancellationToken);
+        return o => texts.Name(o.Source, o.LocalizedJson, o.Name);
     }
 
     public async Task<string> ShownNameAsync(CharacterEntity entity, EntityRule? rule, CancellationToken cancellationToken) =>
@@ -50,7 +57,7 @@ public sealed class EntityPlanner(
 
         owner ??= await characters.GetWithDetailsAsync(entity.CharacterId, cancellationToken);
         var options = owner is null ? [] : await catalog.ListOptionsByIndexAsync([.. ChoiceEffects.OptionIndexes(owner).Distinct(StringComparer.Ordinal)], cancellationToken);
-        return EntityUpgrades.Apply(rule, owner is null ? [] : EntityUpgrades.Collect(owner, options, rule.Key), entity.TogglesOn);
+        return EntityUpgrades.Apply(rule, owner is null ? [] : EntityUpgrades.Collect(owner, options, rule.Key, await OptionNameAsync(cancellationToken)), entity.TogglesOn);
     }
 
     public async Task<Dnd5eCharacter> OwnerAsync(CharacterEntity entity, CancellationToken cancellationToken) =>

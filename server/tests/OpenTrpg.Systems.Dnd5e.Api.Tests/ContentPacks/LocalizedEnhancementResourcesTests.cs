@@ -36,6 +36,8 @@ public class LocalizedEnhancementResourcesTests(CatalogApiFactory factory) : ICl
 
         Assert.Equal(("Acople", "Acople"), await ResourceAsync(s.Player, hero.Id, "es"));
         Assert.Equal(("Coupling", "Coupling"), await ResourceAsync(s.Player, hero.Id, null));
+        var spanish = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero.Id), "es");
+        Assert.Contains("\"Acople (Longsword)\"", spanish.GetRawText(), StringComparison.Ordinal);
     }
 
     [Fact]

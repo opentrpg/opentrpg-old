@@ -7638,7 +7638,7 @@
       "classes": [
         {
           "classIndex": "wizard",
-          "className": "Wizard",
+          "className": "Mago",
           "max": 3,
           "maxSpellLevel": 1,
           "alwaysPrepared": [],
@@ -33550,7 +33550,7 @@
       "classes": [
         {
           "classIndex": "wizard",
-          "className": "Wizard",
+          "className": "Mago",
           "max": 3,
           "maxSpellLevel": 1,
           "alwaysPrepared": [],

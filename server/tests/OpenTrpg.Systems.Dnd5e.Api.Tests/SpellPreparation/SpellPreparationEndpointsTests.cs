@@ -41,6 +41,9 @@ public partial class SpellPreparationEndpointsTests(CatalogApiFactory factory, I
         Assert.False(preparation.CanKeep);
         var c = Assert.Single(preparation.Classes);
         Assert.Equal(("cleric", "Cleric", 4, 1), (c.ClassIndex, c.ClassName, c.Max, c.MaxSpellLevel));
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("es");
+        Assert.Equal("Clérigo", Assert.Single((await GetAsync(s.Player, cleric.Id)).Classes).ClassName);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.Clear();
         Assert.Empty(c.Prepared);
         Assert.All(c.Candidates, spell => Assert.Equal(1, spell.Level));
         Assert.Contains(c.Candidates, spell => spell.Index == "cure-wounds" && spell.Category == "Healing" && spell.School == "Evocation");

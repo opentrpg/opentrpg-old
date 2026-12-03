@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using FluentValidation;
@@ -131,7 +132,7 @@ public sealed record PreparationPlan(CharacterSheet Sheet, IReadOnlyDictionary<s
     }
 }
 
-public sealed class SpellPreparationPlanner(ICatalogRepository catalog, ICharacterSheetService sheets)
+public sealed class SpellPreparationPlanner(ICatalogRepository catalog, ICharacterSheetService sheets, IContentTextSource texts)
 {
     public async Task<PreparationPlan> BuildAsync(Dnd5eCharacter character, CancellationToken cancellationToken = default)
     {
@@ -148,6 +149,7 @@ public sealed class SpellPreparationPlanner(ICatalogRepository catalog, ICharact
             .ToDictionary(c => c.Index, StringComparer.Ordinal);
         var subclassIndexes = character.Classes.Select(c => c.SubclassIndex).OfType<string>().ToList();
         var subclasses = await catalog.ListSubclassesByIndexAsync(subclassIndexes, cancellationToken);
+        var resolved = await texts.GetAsync(cancellationToken);
 
         var classes = preparing
             .Select(casting =>
@@ -166,7 +168,7 @@ public sealed class SpellPreparationPlanner(ICatalogRepository catalog, ICharact
 
                 return new PreparationClass(
                     casting,
-                    definitions.GetValueOrDefault(classIndex)?.Name ?? classIndex,
+                    definitions.GetValueOrDefault(classIndex) is { } definition ? SheetCatalog.NameOf(definition, resolved) : classIndex,
                     Sorted(always.Select(spells.GetValueOrDefault).OfType<SpellDefinition>().Where(s => s.Level >= 1)),
                     own.Where(s => !s.AlwaysPrepared && s.IsPrepared && Leveled(s.SpellIndex, int.MaxValue))
                         .Select(s => s.SpellIndex)

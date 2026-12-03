@@ -132,3 +132,5 @@
 - Option costs (`optionCosts` of the sheet, `cost` of plan options) name the option and the resource
   in the request language: the automatic resource template's translation first, then the stored
   resource name.
+- Sheet skills (`sheet.skills[].name`) come in the request language: `SheetCatalog.InputFor` renames the
+  `SkillInfo` it hands the calculator with the skill's `localized` name.

@@ -124,7 +124,7 @@ public sealed partial class SheetCatalog
             classes,
             race is null ? null : RaceInfo.From(race, RaceExtensions(race.Index)) with { Name = RaceName(race.Index)!, SpellNames = _grantedSpellNames },
             subrace is null ? null : SubraceInfo.From(subrace) with { Name = SubraceName(subrace.Index)!, SpellNames = _grantedSpellNames },
-            _skills,
+            [.. _skills.Select(k => _skillTexts.GetValueOrDefault(k.Index) is { } skill ? k with { Name = Texts.Name(Dnd5eCatalogSources.Srd, skill.LocalizedJson, k.Name) } : k)],
             gear,
             choices);
     }

@@ -54,6 +54,17 @@ public class LocalizedStoredChoicesTests(CatalogApiFactory factory) : IClassFixt
         Assert.Equal("Atletismo", Choice(originPlan, "race.skills.keen").GetProperty("selected")[0].GetProperty("name").GetString());
     }
 
+    [Fact]
+    public async Task Sheet_skills_are_named_in_the_request_language()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var hero = await ContentPackCreationTests.DraftAsync(s, "fighter", 1, new { str = 14, dex = 12, con = 14, @int = 10, wis = 10, cha = 8 });
+        string? Athletics(JsonElement detail) => detail.GetProperty("sheet").GetProperty("skills").EnumerateArray()
+            .Single(k => k.GetProperty("index").GetString() == "athletics").GetProperty("name").GetString();
+        Assert.Equal("Atletismo", Athletics(await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero.Id), "es")));
+        Assert.Equal("Athletics", Athletics(await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero.Id), null)));
+    }
+
     private static JsonElement Choice(JsonElement detail, string key) =>
         detail.GetProperty("choices").EnumerateArray().Single(c => c.GetProperty("key").GetString() == key);
 }

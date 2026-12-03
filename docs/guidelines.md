@@ -21,8 +21,9 @@ Rules for anyone changing this repository. How a change reaches `master` is in
   the sheet, `attackBreakdown` and `damageBreakdown` in attacks) and the UI shows it with a tap
   (`StatValue`). A `+X` is never shown without a way to explain it.
 - **Real time only for campaign events** ([ADR 0006](ADR/0006-signalr-real-time.md)): SignalR hub
-  at `/hubs/campaign` that notifies ids (`character.updated`, `party.rest`, `message.received`...);
-  the client fetches again over HTTP. Private dice with local history.
+  at `/hubs/campaign` that notifies ids (`character.updated`, `party.rest`, `message.received`...),
+  plus a small versioned delta for HP, temporary HP and resource uses that the client patches in place;
+  anything else, and any version gap, is fetched again over HTTP. Private dice with local history.
 - **Offline is read-only**: the app caches the last state; writes are disabled without network.
 - Short and long rests are **requested** by the player and approved by the DM; levels are
   **granted** by the DM and the player completes the level-up wizard (HP by physical roll; feats

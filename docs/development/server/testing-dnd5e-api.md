@@ -80,11 +80,16 @@ Integration tests of `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests`. Large test
   as the baseline; `LineRefetch` is the app's current policy (`CharacterListEntries`): an event about one character
   fetches that character's list line (`GET /campaigns/{id}/characters/{characterId}`) and patches the held list, and
   falls back to the whole list when several characters (or a full refresh) share the frame, the list is still loading,
-  the line is not listed or was renamed. Each mode is its own test and writes `realtime-<mode>.md`.
+  the line is not listed or was renamed. `Delta` is the app's policy with tracking deltas: a `character.updated` with a
+  `delta` patches the party member, the list line and the own sheet (`Dnd5eDeltaPatch`, the same rule the server
+  verifies) when the held version is the delta's `base` and nothing for that resource is scheduled or loading, and falls
+  back to `LineRefetch` for that resource otherwise. Each mode is its own test, runs on its own factory (the two
+  baselines remove `ICharacterDeltaSource`, so their hub messages carry no delta) and writes `realtime-<mode>.md`.
+- `DeltaSessionTests` (not skipped) plays a short delta session: HP and resource changes cost no request, a condition
+  still refetches, an outdated held version refetches the line, sheet, inventory and party, and nothing diverges.
 - The .NET client runs event handlers after the join's completion even though the replay comes first on the wire, so
   the emulated client takes the join's `seq` only on a fresh join.
 - Latency of an event: from the start of the action that caused it to the end of the last request it triggered (or its
   arrival when it triggers none). Reconnect and gap latencies start when the reconnection starts.
 - Correctness: after the session every client compares each resource it holds with a fresh GET (as JSON, since a
-  patched list is re-serialized); the test fails on any difference. A later delta mode adds a `MeasurementMode` value,
-  its branch in `RefetchPolicy.Invalidated` and its test.
+  patched list is re-serialized); the test fails on any difference.

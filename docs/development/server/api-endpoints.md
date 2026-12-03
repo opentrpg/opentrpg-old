@@ -62,7 +62,8 @@ as `?access_token=`, accepted only on the hub paths.
 - Delivery is per connection from `ConnectionTracker`, no SignalR groups: joined connections of the
   campaign whose user the audience reaches get the event with `prev`; connections of listed users that
   have not joined that campaign get it with `prev: null`.
-- Envelope (`HubEvent`): `type`, `campaignId`, `characterId`, `entityId`, `at`, `seq`, `prev`.
+- Envelope (`HubEvent`): `type`, `campaignId`, `characterId`, `entityId`, `at`, `seq`, `prev`, and `delta` only on a
+  `character.updated` that changed nothing but tracking values (absent otherwise).
   `CampaignEventLog` keeps per campaign a counter and a ring of the last `Realtime:ReplayEvents`
   events (256) younger than `Realtime:ReplayMinutes` (60), with their audience. The counter starts at
   the server start time in microseconds, so a `seq` from a previous run is always older than the ring.
@@ -72,6 +73,24 @@ as `?access_token=`, accepted only on the hub paths.
   still covered by the ring replays to the caller, in order and with `prev` chained from `lastSeq`,
   only the events whose audience reaches the user; otherwise (too old, evicted, from before a restart
   or ahead of the counter) one `sync.gap` event with the current `seq` is sent instead.
+- Tracking delta: `CharacterDeltaNotifier` (scoped `ICampaignNotifier`) asks the `ICharacterDeltaSource`s for a delta of
+  each `character.updated` and attaches it to the event; the ring keeps it, so a replay sends the same delta to the same
+  recipient. `CharacterDelta.For(userId)` picks per connection: the character's owner and the campaign's DMs get the
+  full delta (`version`, `base`, `updatedAt`, `hitPointsCurrent` and `temporaryHitPoints` when they changed, `resources`
+  as `{id, key, used}` of the uses that changed); everyone else gets `{version, base}`, since the list hides the hit
+  points of other players' characters. `version` is `Character.Version` after the save and `base` its value before:
+  a client patches only when it holds exactly `base`.
+- D&D 5e source: `TrackingChangeCapture` reads the change tracker on `SavingChanges`. A character qualifies only when the
+  save modified its `Character` row in `Version`/`UpdatedAt` alone (the version must move), its `Dnd5eCharacter` row
+  in `HitPointsCurrent`/`TemporaryHitPoints` alone and its `CharacterResource` rows in `Used` alone; any other added,
+  deleted or modified row with that `CharacterId` disqualifies it, and a row of the save that belongs to no character
+  disqualifies every character. Conditions, death saves, exhaustion, spell slots, rests, levels and inventory always
+  go without a delta. `Dnd5eDeltaSource` then builds the sheet, the party member and the owner's list line after the
+  change and again with the tracking values put back, applies `Dnd5eDeltaPatch` to the second set and sends a delta
+  only if the result equals the first: a value computed from hit points or uses that the patch does not cover (a
+  formula, a companion rule) means no delta. `Character.Touch` keeps `UpdatedAt` to whole microseconds, the precision
+  PostgreSQL stores, so the delta's `updatedAt` equals a later read.
+- `version` is in the character detail, each roster entry and each 5e party member.
 - Publishing and joining hold the campaign's gate, so `seq`, the ring, the replay and the per
   connection `prev` stay in one order; sends are awaited inside it.
 - Inactive users are refused. Each user may keep at most `RealtimeOptions.MaxConnectionsPerUser`

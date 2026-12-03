@@ -66,7 +66,20 @@
   last one asked for, or one that arrives after the list was rebuilt, is dropped. The offline cache
   keeps the last full list. The inventory is still reloaded on every `character.updated` of the
   character: inventory operations raise the same event, with nothing to tell them apart.
-- Events only carry ids; the app fetches again over HTTP whatever changed. `CampaignEvent.fromJson`
+- Tracking deltas (`character_delta.dart`): a `character.updated` may carry `delta` (`version`, `base`, and for the owner
+  and DMs `updatedAt`, `hitPointsCurrent`, `temporaryHitPoints`, `resources` `{id, key, used}`). An unknown field, a
+  wrong type or `version <= base` drops the delta and the event works as an id-only one. With a delta,
+  `applyCharacterDelta` patches instead of refetching: the list line (`CharacterListEntries.applyDelta`), the sheet
+  (`CharacterController.applyDelta`) and, through `characterDeltaFeedProvider`, the 5e party member; the inventory is
+  not touched. Each one patches only when it holds exactly `base` and nothing is loading for it (for the list also no
+  line request pending); a held version at or after `version` already has the change; anything else (a gap, a list or
+  sheet still loading, a shared delta on a view that shows hit points, a system without `GameSystemUi.deltaPatch`)
+  falls back to the refetch above for that view. The encounter reloads on every delta. The JSON patch is the system's
+  (`Dnd5eDeltaPatch`): hit points, temporary hit points, `updatedAt`, `version`, and for each resource its `used` in
+  `resources` and `combat.resources`, the `uses.current` of the feature, feat or counter action it backs, the panel
+  rows that show or cost it (`uses`, `costUses`, `available`) and `combat.onceSinceLongRest`; it mirrors the server's
+  rule, so the patched sheet is the one the server would send.
+- Apart from deltas, events only carry ids; the app fetches again over HTTP whatever changed. `CampaignEvent.fromJson`
   matches keys ignoring case and gives `UnknownCampaignEvent` for a type the core does not know.
 
 ## UI

@@ -1,7 +1,7 @@
-using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR.Client;
 using OpenTrpg.Core.Api.Realtime;
+using OpenTrpg.Core.Application.Abstractions;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.Measurement;
 
@@ -66,26 +66,6 @@ public sealed partial class MeasuredClient(MeasurementApiFactory factory, string
         }
     }
 
-    public async Task<IReadOnlyList<string>> DivergentAsync()
-    {
-        List<KeyValuePair<string, (int Version, string Body)>> state;
-        lock (_state)
-        {
-            state = [.. _state];
-        }
-
-        var divergent = new List<string>();
-        foreach (var (path, (_, body)) in state)
-        {
-            if (!SameJson(await Http.GetStringAsync(path), body))
-            {
-                divergent.Add($"{Name} {path}");
-            }
-        }
-
-        return divergent;
-    }
-
     public async ValueTask DisposeAsync()
     {
         if (_hub is not null)
@@ -95,9 +75,6 @@ public sealed partial class MeasuredClient(MeasurementApiFactory factory, string
 
         Http.Dispose();
     }
-
-    private static bool SameJson(string fresh, string held) =>
-        fresh == held || JsonNode.DeepEquals(JsonNode.Parse(fresh), JsonNode.Parse(held));
 
     private static HttpClient Authorized(HttpClient client, string token)
     {
@@ -118,7 +95,11 @@ public sealed partial class MeasuredClient(MeasurementApiFactory factory, string
 
         var gap = e.Type == HubEvent.SyncGap || (e.Prev is { } prev && LastSeq is { } previous && prev != previous);
         LastSeq = e.Seq;
-        var invalidations = gap ? [.. RefetchPolicy.Invalidated(mode, e), .. RefetchPolicy.FullRefresh] : RefetchPolicy.Invalidated(mode, e);
+        var invalidations = gap
+            ? [.. RefetchPolicy.Invalidated(mode, e), .. RefetchPolicy.FullRefresh]
+            : mode == MeasurementMode.Delta && e is { Type: CampaignEventTypes.CharacterUpdated, CharacterId: { } id, Delta: { } delta }
+                ? Patched(id, delta)
+                : RefetchPolicy.Invalidated(mode, e);
         var fetches = invalidations.Where(Applies).Select(i => Schedule(i, e.Type)).Distinct().ToList();
         var receivedAt = _lastEventAt;
         var done = Task.Run(async () =>
@@ -173,6 +154,7 @@ public sealed partial class MeasuredClient(MeasurementApiFactory factory, string
             version = _versions[path] = _versions.GetValueOrDefault(path) + 1;
         }
 
+        Loading(path, 1);
         var body = await GetAsync(path, trigger);
         lock (_state)
         {
@@ -181,6 +163,8 @@ public sealed partial class MeasuredClient(MeasurementApiFactory factory, string
                 _state[path] = (version, body);
             }
         }
+
+        Loading(path, -1);
 
         return ledger.Clock.Now;
     }

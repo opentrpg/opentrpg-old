@@ -3,7 +3,7 @@ using Xunit.Abstractions;
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.Measurement;
 
 [Trait("Category", "Measurement")]
-public sealed class RealtimeMeasurementTests(MeasurementApiFactory factory, ITestOutputHelper output) : IClassFixture<MeasurementApiFactory>
+public sealed class RealtimeMeasurementTests(ITestOutputHelper output)
 {
     public const string OutputVariable = "MEASUREMENTS_OUT";
 
@@ -13,8 +13,12 @@ public sealed class RealtimeMeasurementTests(MeasurementApiFactory factory, ITes
     [MeasurementFact]
     public Task A_scripted_session_refetching_one_list_line_per_character_event() => MeasureAsync(MeasurementMode.LineRefetch);
 
+    [MeasurementFact]
+    public Task A_scripted_session_patching_tracking_deltas() => MeasureAsync(MeasurementMode.Delta);
+
     private async Task MeasureAsync(MeasurementMode mode)
     {
+        await using var factory = new MeasurementApiFactory { Deltas = mode == MeasurementMode.Delta };
         await using var table = await MeasurementTable.CreateAsync(factory, mode);
         var clock = table.Ledger.Clock;
         clock.Segment = MeasurementSegments.Session;

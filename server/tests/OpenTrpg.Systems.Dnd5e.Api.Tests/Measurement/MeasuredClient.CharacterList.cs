@@ -52,7 +52,9 @@ public sealed partial class MeasuredClient
             request = _lineRequests[line.Value] = _lineRequests.GetValueOrDefault(line.Value) + 1;
         }
 
+        Loading(ListPath, 1);
         var body = await GetAsync(RefetchPolicy.Path(Resource.CharacterLine, CampaignId, line), trigger);
+        Loading(ListPath, -1);
         lock (_lines)
         {
             if (_lineRequests[line.Value] != request || Patch(line.Value, body, listVersion.Value))

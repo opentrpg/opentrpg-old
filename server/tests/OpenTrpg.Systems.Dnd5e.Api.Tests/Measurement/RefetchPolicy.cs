@@ -8,6 +8,7 @@ public enum MeasurementMode
 {
     Refetch,
     LineRefetch,
+    Delta,
 }
 
 public enum Resource
@@ -44,7 +45,7 @@ public static class RefetchPolicy
     public static IReadOnlyList<Invalidation> Invalidated(MeasurementMode mode, HubEvent e) => mode switch
     {
         MeasurementMode.Refetch => Refetched(e, false),
-        MeasurementMode.LineRefetch => Refetched(e, true),
+        MeasurementMode.LineRefetch or MeasurementMode.Delta => Refetched(e, true),
         _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, null),
     };
 

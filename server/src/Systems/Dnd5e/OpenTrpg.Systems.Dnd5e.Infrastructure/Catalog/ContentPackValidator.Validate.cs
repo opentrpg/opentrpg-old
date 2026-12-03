@@ -43,7 +43,7 @@ internal sealed partial class ContentPackValidator
                 AddError("id", string.Format(Strings.PackBaseIdMismatch, baseId));
             }
         }
-        else if (Dnd5eCatalogSources.IsReserved(id) && id != _context.BundledId)
+        else if (Dnd5eCatalogSources.IsReserved(id))
         {
             AddError("id", string.Format(Strings.PackIdReserved, id));
         }

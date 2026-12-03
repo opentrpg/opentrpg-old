@@ -39,7 +39,6 @@ public sealed class Dnd5eSystem(IServiceProvider services) : IGameSystem
         [new SystemDocumentInfo(SrdFileName, SrdTitle, SrdDescription)])
     {
         BaseCatalogSources = [Dnd5eCatalogSources.Srd],
-        BundledPacks = [Dnd5eCatalogSources.Extras],
     };
 
     public string Id => SystemId;

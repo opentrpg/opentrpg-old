@@ -2796,13 +2796,6 @@
         "version": null,
         "isBase": true,
         "enabled": null
-      },
-      {
-        "id": "opentrpg-extras",
-        "name": "OpenTRPG extras",
-        "version": "1.0.0",
-        "isBase": false,
-        "enabled": null
       }
     ]
   },

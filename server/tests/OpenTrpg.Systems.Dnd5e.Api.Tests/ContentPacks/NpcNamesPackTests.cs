@@ -12,26 +12,43 @@ namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 public class NpcNamesPackTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
-    private const string Extras = "opentrpg-extras";
+    private const string NamesPack = "nombres-de-prueba";
+
+    private const string Pack = """
+        {
+          "formatVersion": 3, "system": "dnd5e", "id": "nombres-de-prueba", "name": "Nombres de prueba", "version": "1.0.0",
+          "npcNames": [
+            { "index": "nombres-de-prueba-general", "starts": ["zor", "mel"], "ends": ["ix", "ul"] },
+            { "index": "nombres-de-prueba-humanos", "races": ["human"], "starts": ["bra"], "middles": ["", "do"], "ends": ["vin"], "families": ["Ventisca"] }
+          ]
+        }
+        """;
 
     [Fact]
-    public async Task The_bundled_extras_pack_brings_name_tables_to_new_campaigns_and_the_dm_can_switch_it_off()
+    public async Task Name_tables_import_like_any_pack_and_reach_only_the_campaigns_that_enable_them()
     {
         var admin = await factory.CreateAdminClientAsync();
         var s = await factory.CreateCampaignScenarioAsync();
         var url = $"/api/v1/systems/dnd5e/catalog/npc-names?campaignId={s.CampaignId}";
+        Assert.Empty((await s.Player.Client.GetFromJsonAsync<List<NpcNameTableDto>>(url))!);
 
-        Assert.Contains((await admin.GetFromJsonAsync<List<ContentPackDto>>(PacksUrl))!, p => p is { Id: Extras, IsBase: false });
-        Assert.Contains((await s.Player.Client.GetFromJsonAsync<List<CampaignContentPackDto>>($"{s.Url}/content-packs"))!, p => p is { Id: Extras, Enabled: true });
+        var imported = await admin.PostAsync(PacksUrl, new StringContent(Pack, Encoding.UTF8, "application/json"));
+
+        Assert.Equal(HttpStatusCode.Created, imported.StatusCode);
+        Assert.Contains((await s.Player.Client.GetFromJsonAsync<List<CampaignContentPackDto>>($"{s.Url}/content-packs"))!, p => p is { Id: NamesPack, IsBase: false, Enabled: false });
+        Assert.Empty((await s.Player.Client.GetFromJsonAsync<List<NpcNameTableDto>>(url))!);
+
+        Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PutAsJsonAsync($"{s.Url}/content-packs", new { packIds = new[] { NamesPack } })).StatusCode);
         var tables = (await s.Player.Client.GetFromJsonAsync<List<NpcNameTableDto>>(url))!;
-        Assert.Equal(10, tables.Count);
+        Assert.Equal(2, tables.Count);
         var human = tables.Single(t => t.Races.Contains("human"));
-        Assert.True(human.Starts.Count > 0 && human.Ends.Count > 0 && human.Families.Count > 0);
-        Assert.Contains(string.Empty, human.Middles);
-        Assert.Contains(tables, t => t.Races.Count == 0);
-        Assert.Equal(HttpStatusCode.Conflict, (await admin.DeleteAsync($"{PacksUrl}/{Extras}")).StatusCode);
+        Assert.Equal(["bra"], human.Starts.ToArray());
+        Assert.Equal(["", "do"], human.Middles.ToArray());
+        Assert.Equal(["vin"], human.Ends.ToArray());
+        Assert.Equal(["Ventisca"], human.Families.ToArray());
+        Assert.Equal([string.Empty], tables.Single(t => t.Races.Count == 0).Middles.ToArray());
 
-        Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PutAsJsonAsync($"{s.Url}/content-packs", new { packIds = Array.Empty<string>() })).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync($"{PacksUrl}/{NamesPack}")).StatusCode);
         Assert.Empty((await s.Player.Client.GetFromJsonAsync<List<NpcNameTableDto>>(url))!);
     }
 

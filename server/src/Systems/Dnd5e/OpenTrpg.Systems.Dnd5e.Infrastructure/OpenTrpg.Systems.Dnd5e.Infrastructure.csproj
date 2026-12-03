@@ -15,7 +15,6 @@
       generated from seed/srd (5e-database, CC-BY 4.0) with tools/SrdPack.
     -->
     <EmbeddedResource Include="../seed/srd-5.1.pack.json" LogicalName="OpenTrpg.Systems.Dnd5e.srd-5.1.pack.json" />
-    <EmbeddedResource Include="../seed/opentrpg-extras.pack.json" LogicalName="OpenTrpg.Systems.Dnd5e.opentrpg-extras.pack.json" />
   </ItemGroup>
 
   <Target Name="EnsureSrdPackEmbedded" BeforeTargets="BeforeBuild">

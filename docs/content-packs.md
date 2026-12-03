@@ -19,10 +19,9 @@ convert it (the differences are in [Changes from format 2](#changes-from-format-
 - **Base pack.** The SRD is the base pack of the D&D 5e system (`id` `srd`): it is always active in
   every campaign and cannot be deleted or replaced. It is a format 3 pack like the others,
   embedded in the server ([see below](#the-srd-as-base-pack)).
-- **Bundled pack.** `opentrpg-extras` is the project's own content (project licence, never SRD or
-  third-party text; today the NPC name tables). It is embedded in the server, imported and updated at
-  startup, cannot be deleted or replaced, and is **active in every new campaign**; the DM can switch it off
-  like any pack.
+- **Other packs.** Every other pack, the project's own included, is an ordinary pack: an administrator
+  imports it and a DM enables it per campaign. Without name tables (`npcNames`) in the campaign the app
+  does not offer the NPC name generator.
 - **Per-campaign activation.** An imported pack is **not active in any campaign**. The Owner or
   a DM of each campaign chooses which packs it uses (`PUT /api/v1/campaigns/{id}/content-packs`). Within
   a campaign, the creation wizard, origin choices, level-up, spell preparation, substitutions, the

@@ -33,6 +33,4 @@ internal sealed record ContentPackContext(
     public IReadOnlyDictionary<string, IReadOnlyList<StartingItem>>? ItemContents { get; init; }
 
     public string? BaseId { get; init; }
-
-    public string? BundledId { get; init; }
 }

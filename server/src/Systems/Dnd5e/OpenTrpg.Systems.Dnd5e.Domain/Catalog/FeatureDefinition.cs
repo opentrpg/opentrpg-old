@@ -6,7 +6,9 @@ public sealed class FeatureDefinition
 {
     public required string Index { get; init; }
 
-    public required string Name { get; init; }
+    private string _name = string.Empty;
+
+    public required string Name { get => _name; init => _name = value; }
 
     public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
@@ -53,4 +55,16 @@ public sealed class FeatureDefinition
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 
     public string? ProvenanceJson { get; init; }
+
+    public FeatureDefinition Named(string name)
+    {
+        if (name == Name)
+        {
+            return this;
+        }
+
+        var copy = (FeatureDefinition)MemberwiseClone();
+        copy._name = name;
+        return copy;
+    }
 }

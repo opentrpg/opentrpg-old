@@ -30,7 +30,7 @@ public sealed partial class CharacterSheetService
     public async Task<Dnd5eCharacterDetailDto> BuildSystemDetailAsync(Dnd5eCharacter character, CancellationToken cancellationToken = default)
     {
         await scope.UseCampaignAsync(character.CampaignId, cancellationToken);
-        var sheetCatalog = await SheetCatalog.LoadAsync(catalog, [character], includeSpells: true, cancellationToken);
+        var sheetCatalog = await LoadCatalogAsync([character], includeSpells: true, cancellationToken);
         var sheet = await CalculateAsync(character, sheetCatalog, cancellationToken);
         var occupied = await inside.ForAsync(character, cancellationToken);
         var merged = occupied is null ? sheet : await CalculateAsync(character, sheetCatalog, cancellationToken, occupied);
@@ -45,7 +45,7 @@ public sealed partial class CharacterSheetService
             .GroupBy(t => t.Key, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.MaxBy(t => t.Max)!, StringComparer.Ordinal);
         var optionCosts = OptionCosts.ForCharacter(character, sheetCatalog.Option, sheetCatalog.ResourceName);
-        var resolved = sheetCatalog.Texts = await texts.GetAsync(cancellationToken);
+        var resolved = sheetCatalog.Texts;
         var resources = character.Resources
             .OrderBy(r => r.IsAuto ? 0 : 1)
             .ThenBy(r => r.Name, StringComparer.Ordinal)

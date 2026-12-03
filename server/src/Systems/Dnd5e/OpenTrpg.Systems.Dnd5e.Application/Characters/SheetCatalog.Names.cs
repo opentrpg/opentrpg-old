@@ -30,4 +30,7 @@ public sealed partial class SheetCatalog
         ArgumentNullException.ThrowIfNull(item);
         return Option(item.Index) is { } o ? Texts.Name(o.Source, o.LocalizedJson, o.Name) : item.Name;
     }
+
+    private IReadOnlyList<FeatureDefinition> NamedFeatures() =>
+        [.. _featureResources.Select(f => f.Named(Texts.Name(f.Source, f.LocalizedJson, f.Name)))];
 }

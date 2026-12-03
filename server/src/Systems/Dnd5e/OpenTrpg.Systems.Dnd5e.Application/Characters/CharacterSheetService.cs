@@ -64,20 +64,19 @@ public sealed partial class CharacterSheetService(
 
     public async Task<CharacterSheet> CalculateAsync(Dnd5eCharacter character, CancellationToken cancellationToken = default)
     {
-        var sheetCatalog = await SheetCatalog.LoadAsync(catalog, [character], includeSpells: false, cancellationToken);
+        var sheetCatalog = await LoadCatalogAsync([character], includeSpells: false, cancellationToken);
         return await CalculateAsync(character, sheetCatalog, cancellationToken);
     }
 
     public async Task<IReadOnlyDictionary<Guid, CharacterSheet>> CalculateManyAsync(IReadOnlyList<Dnd5eCharacter> characters, CancellationToken cancellationToken = default)
     {
-        var sheetCatalog = await SheetCatalog.LoadAsync(catalog, characters, includeSpells: false, cancellationToken);
+        var sheetCatalog = await LoadCatalogAsync(characters, includeSpells: false, cancellationToken);
         return await CalculateManyAsync(characters, sheetCatalog, cancellationToken);
     }
 
     public async Task<IReadOnlyList<PartyMemberDto>> BuildPartyAsync(IReadOnlyList<Dnd5eCharacter> characters, CancellationToken cancellationToken = default)
     {
-        var sheetCatalog = await SheetCatalog.LoadAsync(catalog, characters, includeSpells: false, cancellationToken);
-        sheetCatalog.Texts = await texts.GetAsync(cancellationToken);
+        var sheetCatalog = await LoadCatalogAsync(characters, includeSpells: false, cancellationToken);
         var sheetsById = await MergedAsync(characters, sheetCatalog, await CalculateManyAsync(characters, sheetCatalog, cancellationToken), cancellationToken);
         var owners = await users.GetDisplayNamesAsync(characters.Select(c => c.OwnerUserId).OfType<Guid>().Distinct().ToList(), cancellationToken);
         var pendingRests = (await restRequests.ListPendingAsync(characters.Select(c => c.Id).ToList(), cancellationToken))
@@ -138,7 +137,7 @@ public sealed partial class CharacterSheetService(
 
     public async Task<CharacterSheet> RecalculateAsync(Dnd5eCharacter character, CancellationToken cancellationToken = default)
     {
-        var sheetCatalog = await SheetCatalog.LoadAsync(catalog, [character], includeSpells: false, cancellationToken);
+        var sheetCatalog = await LoadCatalogAsync([character], includeSpells: false, cancellationToken);
 
         var subrace = sheetCatalog.Subrace(character.SubraceIndex);
         character.SyncRaceGrants(
@@ -155,5 +154,12 @@ public sealed partial class CharacterSheetService(
         character.SyncAutoResources(AutoResourceTemplates(character, sheet));
         character.RefreshHitPoints(sheet.HitPointsMax);
         return sheet;
+    }
+
+    private async Task<SheetCatalog> LoadCatalogAsync(IReadOnlyCollection<Dnd5eCharacter> characters, bool includeSpells, CancellationToken cancellationToken)
+    {
+        var sheetCatalog = await SheetCatalog.LoadAsync(catalog, characters, includeSpells, cancellationToken);
+        sheetCatalog.Texts = await texts.GetAsync(cancellationToken);
+        return sheetCatalog;
     }
 }

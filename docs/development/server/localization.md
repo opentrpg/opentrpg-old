@@ -35,3 +35,7 @@
   original: `CharacterTracker.SheetAsync` (and `LabelResourcesAsync`) fills the transient
   `Dnd5eCharacter.ResourceLabels` from the resource templates, and the "no uses left" errors read
   `LabelOf(resource)`.
+- Sheet labels that name a class feature ("<feature> (level 9)" in breakdowns, resource sources,
+  triggers and counters) use the feature's name in the request language: `CharacterSheetService`
+  loads the `SheetCatalog` with the request texts before calculating, and `SheetCatalog.InputFor`
+  hands the domain copies of the feature definitions renamed through `FeatureDefinition.Named`.

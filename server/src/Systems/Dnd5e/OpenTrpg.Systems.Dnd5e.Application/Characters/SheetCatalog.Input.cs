@@ -53,20 +53,21 @@ public sealed partial class SheetCatalog
         var race = Race(character.RaceIndex);
         var subrace = Subrace(character.SubraceIndex);
 
+        var features = NamedFeatures();
         var choices = character.Choices.Count == 0 ? null : ChoiceEffects.Build(character, Option, _grantedSpellNames.GetValueOrDefault);
         var featureResources = ChoiceEffects.ClassResources(character, Class)
-            .Concat(ChoiceEffects.FeatureResources(character, _featureResources))
-            .Concat(CompanionGrants.SharedResources(Companion(character)))
+            .Concat(ChoiceEffects.FeatureResources(character, features))
+            .Concat(CompanionGrants.SharedResources(CompanionGrants.Find(character, features)))
             .Concat(TraitResources(character))
             .Concat(ChoiceEffects.EnhancementResources(character, Option))
             .ToList();
-        var featureModifiers = ChoiceEffects.FeatureModifiers(character, _featureResources);
-        var triggers = ChoiceEffects.FeatureTriggers(character, _featureResources).Concat(TraitTriggers(character)).ToList();
+        var featureModifiers = ChoiceEffects.FeatureModifiers(character, features);
+        var triggers = ChoiceEffects.FeatureTriggers(character, features).Concat(TraitTriggers(character)).ToList();
         var subclassGrants = ChoiceEffects.SubclassLevelGrants(character, _subclassLevels, i => Subclass(i)?.Name);
-        var (featureCounters, featureCounterSources) = ChoiceEffects.FeatureCounters(character, _featureResources);
+        var (featureCounters, featureCounterSources) = ChoiceEffects.FeatureCounters(character, features);
         var counters = featureCounters.Concat(TraitsOf(character).SelectMany(t => t.Counters.Counters.Select(c => new CounterEffect(t.Name, null, c)))).ToList();
         var counterSources = featureCounterSources.Concat(TraitsOf(character).SelectMany(t => t.Counters.Sources.Select(c => new CounterSourceEffect(t.Name, c)))).ToList();
-        var counterActions = ChoiceEffects.FeatureCounterActions(character, _featureResources)
+        var counterActions = ChoiceEffects.FeatureCounterActions(character, features)
             .Concat(TraitsOf(character).SelectMany(t => t.Counters.Actions.Select(a => new CounterActionEffect(t.Name, null, a))))
             .ToList();
 

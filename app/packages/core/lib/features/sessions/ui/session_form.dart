@@ -12,6 +12,7 @@ import '../domain/sessions_format.dart';
 import 'session_form_fields.dart';
 import 'session_form_preview.dart';
 import 'session_widgets.dart';
+import '../../../core/theme/icon_label.dart';
 
 class SessionForm extends ConsumerStatefulWidget {
   const SessionForm({super.key, required this.campaignId, required this.timeZoneId, this.session});
@@ -169,10 +170,7 @@ class _SessionFormState extends ConsumerState<SessionForm> {
             ),
           ],
           bottom: TabBar(
-            tabs: [
-              Tab(key: const Key('session-tab-edit'), text: strings.sessionsEdit),
-              Tab(key: const Key('session-tab-preview'), text: strings.sessionsPreview),
-            ],
+            tabs: editPreviewTabs('session', strings.sessionsEdit, strings.sessionsPreview),
           ),
         ),
         body: TabBarView(

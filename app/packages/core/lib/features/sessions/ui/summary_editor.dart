@@ -9,6 +9,7 @@ import '../../campaigns/ui/feedback.dart';
 import '../data/models.dart';
 import '../data/sessions_controllers.dart';
 import 'session_widgets.dart';
+import '../../../core/theme/icon_label.dart';
 
 class SummaryEditor extends ConsumerStatefulWidget {
   const SummaryEditor({super.key, required this.session});
@@ -71,10 +72,7 @@ class _SummaryEditorState extends ConsumerState<SummaryEditor> {
             ),
           ],
           bottom: TabBar(
-            tabs: [
-              Tab(key: const Key('summary-tab-edit'), text: strings.sessionsEdit),
-              Tab(key: const Key('summary-tab-preview'), text: strings.sessionsPreview),
-            ],
+            tabs: editPreviewTabs('summary', strings.sessionsEdit, strings.sessionsPreview),
           ),
         ),
         body: TabBarView(

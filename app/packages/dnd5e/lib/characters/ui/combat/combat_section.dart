@@ -1,6 +1,8 @@
+import 'package:opentrpg_core/core/theme/icons.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
 import 'resources_section.dart';
+
 
 enum CombatSection {
   actions,
@@ -15,6 +17,14 @@ enum CombatSection {
     resources => l.combatSectionResources,
     status => l.combatSectionStatus,
     more => l.combatSectionMore,
+  };
+
+  AppIcons get icon => switch (this) {
+    actions => AppIcons.sword,
+    spells => AppIcons.spellbook,
+    resources => AppIcons.blockUses,
+    status => AppIcons.heart,
+    more => AppIcons.rune,
   };
 }
 

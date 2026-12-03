@@ -24,6 +24,8 @@ import 'character_detail_tabs.dart';
 import 'character_header.dart';
 import 'character_page_actions.dart';
 import 'dice_widgets.dart';
+import '../../../core/theme/icon_label.dart';
+import '../../../core/theme/icons.dart';
 
 class CharacterPageBody extends ConsumerStatefulWidget {
   const CharacterPageBody({super.key, required this.character});
@@ -99,8 +101,16 @@ class CharacterPageBodyState extends ConsumerState<CharacterPageBody>
       isScrollable: inDetailPane,
       tabAlignment: inDetailPane ? TabAlignment.start : null,
       tabs: [
-        Tab(key: const Key('tab-combat'), text: l10n.characterPageTabCombat),
-        Tab(key: const Key('tab-detail'), text: l10n.characterPageTabDetail),
+        IconTab(
+          key: const Key('tab-combat'),
+          icon: AppIcons.sword,
+          text: l10n.characterPageTabCombat,
+        ),
+        IconTab(
+          key: const Key('tab-detail'),
+          icon: AppIcons.scroll,
+          text: l10n.characterPageTabDetail,
+        ),
       ],
     );
     final detailHeader = SliverToBoxAdapter(

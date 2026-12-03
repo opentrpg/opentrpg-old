@@ -10,6 +10,7 @@ import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import 'compendium_page_parts.dart';
 import 'compendium_scope_bar.dart';
+import '../../../core/theme/icon_label.dart';
 
 const searchDebounce = Duration(milliseconds: 300);
 
@@ -84,7 +85,9 @@ class _CompendiumPageState extends ConsumerState<CompendiumPage> {
           bottom: TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
-            tabs: [for (final tab in tabs) Tab(key: tab.tabKey, text: tab.label)],
+            tabs: [
+              for (final tab in tabs) IconTab(key: tab.tabKey, icon: tab.icon, text: tab.label),
+            ],
           ),
         ),
         body: Column(

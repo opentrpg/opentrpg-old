@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/icon_label.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import 'combat_section.dart';
 import 'combat_view.dart';
+
 
 class CombatSectionBar extends StatefulWidget {
   const CombatSectionBar({
@@ -63,10 +65,11 @@ class _SectionBarState extends State<CombatSectionBar> with TickerProviderStateM
           onTap: (index) => widget.onSelected(widget.sections[index]),
           tabs: [
             for (final section in widget.sections)
-              Tab(
+              IconTab(
                 key: Key('combat-tab-${section.name}'),
                 height: sectionBarHeight,
-                child: Text(section.labelOf(context.l5e), maxLines: 1, softWrap: false),
+                icon: section.icon,
+                text: section.labelOf(context.l5e),
               ),
           ],
         ),

@@ -9,6 +9,7 @@ import 'game_system_ui.dart';
 import 'unsupported_system_capabilities.dart';
 import 'unsupported_system_defaults.dart';
 import 'unsupported_system_notice.dart';
+import '../theme/icons.dart';
 
 export 'unsupported_system_notice.dart';
 
@@ -62,12 +63,17 @@ class UnsupportedSystemUi extends GameSystemUi
     required bool canEdit,
     bool isDm = false,
   }) => [
-    SheetTab(id: 'sheet', label: _strings.unsupportedSystemSheetTab, builder: (_) => _notice()),
+    SheetTab(
+      id: 'sheet',
+      icon: AppIcons.scroll,
+      label: _strings.unsupportedSystemSheetTab,
+      builder: (_) => _notice(),
+    ),
   ];
 
   @override
   List<CompendiumTab> compendiumTabs() => [
-    CompendiumTab(id: 'unsupported', label: name, builder: (_) => _notice()),
+    CompendiumTab(id: 'unsupported', icon: AppIcons.book, label: name, builder: (_) => _notice()),
   ];
 
   @override

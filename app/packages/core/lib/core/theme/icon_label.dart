@@ -50,3 +50,8 @@ class IconTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Tab(height: height, child: IconLabel(icon, text));
 }
+
+List<Widget> editPreviewTabs(String prefix, String edit, String preview) => [
+  IconTab(key: Key('$prefix-tab-edit'), icon: AppIcons.quill, text: edit),
+  IconTab(key: Key('$prefix-tab-preview'), icon: AppIcons.eye, text: preview),
+];

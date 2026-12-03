@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/characters/models.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 import 'stress_basics.dart';
 import 'stress_items.dart';
 import 'stress_rules.dart';
 import 'stress_track.dart';
+
 
 export 'stress_track.dart';
 
@@ -44,6 +46,7 @@ class StressSystem extends GameSystemUi with StressBasics, StressItems, StressRu
   }) => [
     SheetTab(
       id: 'track',
+      icon: AppIcons.heart,
       label: 'Track',
       builder: (_) => StressTrack(character: character),
     ),
@@ -51,7 +54,12 @@ class StressSystem extends GameSystemUi with StressBasics, StressItems, StressRu
 
   @override
   List<CompendiumTab> compendiumTabs() => [
-    CompendiumTab(id: 'stress', label: 'Stress', builder: (_) => const Text('No entries')),
+    CompendiumTab(
+      id: 'stress',
+      icon: AppIcons.book,
+      label: 'Stress',
+      builder: (_) => const Text('No entries'),
+    ),
   ];
 
   @override

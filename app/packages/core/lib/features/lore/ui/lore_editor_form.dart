@@ -15,6 +15,7 @@ import '../data/models.dart';
 import 'lore_attachments_editor.dart';
 import 'lore_editor_fields.dart';
 import 'lore_editor_preview.dart';
+import '../../../core/theme/icon_label.dart';
 
 class LoreEditorForm extends ConsumerStatefulWidget {
   const LoreEditorForm({super.key, required this.campaignId, this.entry, this.initialParentId});
@@ -147,10 +148,7 @@ class _LoreEditorFormState extends ConsumerState<LoreEditorForm> {
             ),
           ],
           bottom: TabBar(
-            tabs: [
-              Tab(key: const Key('lore-tab-edit'), text: l10n.loreEditorTabEdit),
-              Tab(key: const Key('lore-tab-preview'), text: l10n.loreEditorTabPreview),
-            ],
+            tabs: editPreviewTabs('lore', l10n.loreEditorTabEdit, l10n.loreEditorTabPreview),
           ),
         ),
         body: TabBarView(

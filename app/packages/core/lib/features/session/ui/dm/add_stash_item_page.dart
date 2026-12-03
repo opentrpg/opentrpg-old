@@ -7,6 +7,8 @@ import '../../../items/ui/item_composer.dart';
 import '../../../items/ui/item_search_list.dart';
 import '../../data/session_controllers.dart';
 import '../session_feedback.dart';
+import '../../../../core/theme/icon_label.dart';
+import '../../../../core/theme/icons.dart';
 
 class AddStashItemPage extends ConsumerStatefulWidget {
   const AddStashItemPage({super.key, required this.campaignId});
@@ -69,8 +71,16 @@ class _AddStashItemPageState extends ConsumerState<AddStashItemPage> {
           title: Text(strings.sessionStashAddTitle),
           bottom: TabBar(
             tabs: [
-              Tab(key: const Key('stash-add-catalog'), text: strings.sessionStashCatalog),
-              Tab(key: const Key('stash-add-custom'), text: strings.sessionStashCustom),
+              IconTab(
+                key: const Key('stash-add-catalog'),
+                icon: AppIcons.book,
+                text: strings.sessionStashCatalog,
+              ),
+              IconTab(
+                key: const Key('stash-add-custom'),
+                icon: AppIcons.quill,
+                text: strings.sessionStashCustom,
+              ),
             ],
           ),
         ),

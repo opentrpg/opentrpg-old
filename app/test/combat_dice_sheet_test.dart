@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:opentrpg_core/core/theme/icon_label.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/combat_tabs.dart';
@@ -111,7 +112,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       await pumpCombat(tester, characters: repo, prefs: prefs);
       final tabs = tester.widget<TabBar>(find.byKey(const Key('character-tabs')));
-      expect((tabs.tabs.first as Tab).text, 'Combat');
+      expect((tabs.tabs.first as IconTab).text, 'Combat');
       expect(tabs.tabs, hasLength(2));
       expect(find.byKey(const Key('combat-view')), findsNothing);
       expect(find.byKey(const Key('view-mode')), findsNothing);

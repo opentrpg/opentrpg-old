@@ -11,7 +11,14 @@ typedef ProviderReader = T Function<T>(ProviderListenable<T> provider);
 
 @immutable
 class SheetTab {
-  const SheetTab({required this.id, required this.label, required this.builder});
+  const SheetTab({
+    required this.id,
+    required this.label,
+    required this.icon,
+    required this.builder,
+  });
+
+  final AppIcons icon;
 
   final String id;
 
@@ -23,7 +30,14 @@ class SheetTab {
 
 @immutable
 class CompendiumTab {
-  const CompendiumTab({required this.id, required this.label, required this.builder});
+  const CompendiumTab({
+    required this.id,
+    required this.label,
+    required this.icon,
+    required this.builder,
+  });
+
+  final AppIcons icon;
 
   final String id;
   final String label;

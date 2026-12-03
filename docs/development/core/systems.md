@@ -32,6 +32,7 @@
   the DM table show a notice, the rest of the campaign works as usual. Its members without a
   `BuildContext` resolve texts with the device language.
 - `SheetTab.id` is remembered as the last sub-tab of a character and gives the key `tab-<id>`.
+  `SheetTab.icon` and `CompendiumTab.icon` are drawn before the label (`IconTab`).
   `CampaignEventNotice.id` gives the keys `realtime-notice-<id>` and `realtime-notice-<id>-icon`.
 - `SystemAttribution.id` gives the text key `attributions-<id>`; the license tile key is
   `attributions-license-<licenseId>`.

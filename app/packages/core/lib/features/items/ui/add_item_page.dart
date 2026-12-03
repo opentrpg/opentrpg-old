@@ -8,6 +8,8 @@ import '../data/models.dart';
 import 'item_composer.dart';
 import 'item_feedback.dart';
 import 'item_search_list.dart';
+import '../../../core/theme/icon_label.dart';
+import '../../../core/theme/icons.dart';
 
 class AddItemPage extends ConsumerStatefulWidget {
   const AddItemPage({super.key, required this.characterId, required this.campaignId});
@@ -72,8 +74,16 @@ class _AddItemPageState extends ConsumerState<AddItemPage> {
           title: Text(l.addItemTitle),
           bottom: TabBar(
             tabs: [
-              Tab(key: const Key('tab-add-quick'), text: l.addItemTabQuick),
-              Tab(key: const Key('tab-add-advanced'), text: l.addItemTabAdvanced),
+              IconTab(
+                key: const Key('tab-add-quick'),
+                icon: AppIcons.bolt,
+                text: l.addItemTabQuick,
+              ),
+              IconTab(
+                key: const Key('tab-add-advanced'),
+                icon: AppIcons.gear,
+                text: l.addItemTabAdvanced,
+              ),
             ],
           ),
         ),

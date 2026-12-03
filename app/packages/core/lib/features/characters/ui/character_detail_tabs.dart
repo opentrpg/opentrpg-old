@@ -10,6 +10,8 @@ import '../../items/ui/inventory_tab.dart';
 import '../data/view_mode_controller.dart';
 import '../domain/character_permissions.dart';
 import 'notes_tab.dart';
+import '../../../core/theme/icon_label.dart';
+import '../../../core/theme/icons.dart';
 
 class CharacterDetailTabs extends ConsumerStatefulWidget {
   const CharacterDetailTabs({
@@ -52,11 +54,13 @@ class _CharacterDetailTabsState extends ConsumerState<CharacterDetailTabs>
       ),
       SheetTab(
         id: 'inventory',
+        icon: AppIcons.backpack,
         label: l10n.characterDetailInventory,
         builder: (_) => InventoryTab(character: character),
       ),
       SheetTab(
         id: 'notes',
+        icon: AppIcons.quill,
         label: l10n.characterDetailNotes,
         builder: (_) => NotesTab(character: character),
       ),
@@ -115,8 +119,12 @@ class _CharacterDetailTabsState extends ConsumerState<CharacterDetailTabs>
               tabAlignment: TabAlignment.start,
               tabs: [
                 if (session != null)
-                  Tab(key: const Key('tab-session'), text: context.l10n.characterDetailSession),
-                for (final tab in tabs) Tab(key: tab.tabKey, text: tab.label),
+                  IconTab(
+                    key: const Key('tab-session'),
+                    icon: AppIcons.campfire,
+                    text: context.l10n.characterDetailSession,
+                  ),
+                for (final tab in tabs) IconTab(key: tab.tabKey, icon: tab.icon, text: tab.label),
               ],
             ),
             Expanded(

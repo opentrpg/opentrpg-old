@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/character_tab.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_core/core/theme/icon_label.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
@@ -92,14 +94,25 @@ void main() {
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
       final main = tester.widget<TabBar>(find.byKey(const Key('character-tabs')));
-      expect([for (final t in main.tabs) (t as Tab).text], ['Combat', 'Detail']);
+      expect([for (final t in main.tabs) (t as IconTab).text], ['Combat', 'Detail']);
       final detail = tester.widget<TabBar>(find.byKey(const Key('character-detail-tabs')));
       expect(
-        [for (final t in detail.tabs) (t as Tab).text],
+        [for (final t in detail.tabs) (t as IconTab).text],
         ['Summary', 'Skills', 'Traits', 'Spells', 'Inventory', 'Notes'],
       );
       expect(detail.controller!.index, 0);
       expect(find.byKey(const Key('tab-session')), findsNothing);
+      for (final (key, text) in [
+        ('tab-combat', 'Combat'),
+        ('tab-detail', 'Detail'),
+        ('tab-summary', 'Summary'),
+        ('tab-inventory', 'Inventory'),
+      ]) {
+        final tab = find.byKey(Key(key));
+        final icon = find.descendant(of: tab, matching: find.byType(AppIcon));
+        final label = find.descendant(of: tab, matching: find.text(text));
+        expect(tester.getRect(icon).right, lessThan(tester.getRect(label).left), reason: key);
+      }
     });
 
     testWidgets('detail remembers the subtab when going through combat and back', (tester) async {

@@ -42,21 +42,25 @@ mixin Dnd5eSheetUi on GameSystemUi {
     return [
       SheetTab(
         id: 'summary',
+        icon: AppIcons.hood,
         label: l.dnd5eTabSummary,
         builder: (_) => SummaryTab(character: character, canEdit: canEdit, isDm: isDm),
       ),
       SheetTab(
         id: 'skills',
+        icon: AppIcons.abilityDexterity,
         label: l.dnd5eTabSkills,
         builder: (_) => SkillsTab(character: character),
       ),
       SheetTab(
         id: 'traits',
+        icon: AppIcons.seal,
         label: l.dnd5eTabTraits,
         builder: (_) => TraitsTab(character: character),
       ),
       SheetTab(
         id: 'spells',
+        icon: AppIcons.spellbook,
         label: l.dnd5eTabSpells,
         builder: (_) => SpellsTab(character: character),
       ),

@@ -3,12 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/core/ui/arrow_text.dart';
+import 'package:opentrpg_core/core/theme/icon_label.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../models.dart';
 import 'level_up_feat_panel.dart';
+
 
 class LevelUpImprovementPicker extends ConsumerWidget {
   const LevelUpImprovementPicker({super.key, required this.characterId, required this.choice});
@@ -31,9 +34,14 @@ class LevelUpImprovementPicker extends ConsumerWidget {
           TabBar(
             onTap: (i) => controller.setImprovementMode(choice, ImprovementMode.values[i]),
             tabs: [
-              Tab(key: const Key('levelup-tab-asi'), text: l.levelUpImprovementTab),
-              Tab(
+              IconTab(
+                key: const Key('levelup-tab-asi'),
+                icon: AppIcons.levelUp,
+                text: l.levelUpImprovementTab,
+              ),
+              IconTab(
                 key: const Key('levelup-tab-feat'),
+                icon: AppIcons.seal,
                 text: choice.alsoFrom.isEmpty ? l.levelUpFeatTab : l.levelUpFeatOrOptionTab,
               ),
             ],

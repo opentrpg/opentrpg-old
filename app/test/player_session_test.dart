@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/items/dnd5e_item.dart';
 import 'package:opentrpg_dnd5e/items/domain/combat_usable.dart';
+import 'package:opentrpg_core/core/theme/icon_label.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/combat_tabs.dart';
@@ -82,7 +83,7 @@ void main() {
       expect(find.text('Thorin'), findsOneWidget);
       final tabs = tester.widget<TabBar>(find.byKey(const Key('character-detail-tabs')));
       expect(
-        [for (final t in tabs.tabs) (t as Tab).text],
+        [for (final t in tabs.tabs) (t as IconTab).text],
         ['Session', 'Summary', 'Skills', 'Traits', 'Spells', 'Inventory', 'Notes'],
       );
       expect(tabs.controller!.index, 0);

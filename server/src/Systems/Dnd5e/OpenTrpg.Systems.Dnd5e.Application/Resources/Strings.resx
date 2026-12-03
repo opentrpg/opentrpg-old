@@ -516,6 +516,9 @@
   <data name="CharPanelSlotLevelRequired" xml:space="preserve">
     <value>Give the slot level.</value>
   </data>
+  <data name="CharPanelTargetCharacterInvalid" xml:space="preserve">
+    <value>The target character is not in this campaign.</value>
+  </data>
   <data name="CharPanelTargetNotAllowed" xml:space="preserve">
     <value>This row does not allow that target.</value>
   </data>

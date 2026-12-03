@@ -10,6 +10,7 @@ public class PanelExprTests
     [InlineData("8+prof+mod:wis", 13, 13, "13")]
     [InlineData("1d10+classLevel", 6, 15, "1d10+5")]
     [InlineData("2*classLevel+halfClassLevel", 12, 12, "12")]
+    [InlineData("halfClassLevelUp+halfClassLevel", 5, 5, "5")]
     [InlineData("mod:max(str,dex)", 3, 3, "3")]
     [InlineData("2d6+1d8+characterLevel", 10, 27, "2d6+1d8+7")]
     public void Expressions_evaluate_to_their_range_and_text(string expr, int min, int max, string text) =>

@@ -578,6 +578,7 @@ row kinds and effect kinds below are a closed set; anything else is a validation
 | `kind` | all | **Required**: `counter`, `pool`, `die`, `action`, `note` or `list`. |
 | `feature` | all | Index of the class or subclass feature the row explains (title and info button). |
 | `minLevel` | all | 1–20: class level from which the row shows (default 1). |
+| `maxLevel` | all | `minLevel`–20: last class level at which the row shows (default 20). |
 | `actionKind` | all | `action`, `bonus` or `reaction`. |
 | `icon` | all | One of `rage`, `heal`, `shield`, `sword`, `fist`, `wind`, `star`, `book`, `flame`, `moon`, `eye`, `music`, `paw`, `bolt`, `dice`, `clock`. |
 | `resource` | `counter`, `pool`, `die` | **Required** in `counter` and `pool`: key of an automatic resource of the character. In `die`, the die comes from the resource's `dice`/`diceByLevel`. |
@@ -590,15 +591,16 @@ row kinds and effect kinds below are a closed set; anything else is a validation
 | `cost` | `action` | `{ "resource", "amount": 1-20 }`: spent before the effects; the row is unavailable without it. |
 | `effects` | `action` | 1–5 `Effect`s, run in order. May be left out when there is a `cost` (the action only spends). |
 | `text`, `localizedText` | `note` | **Required** `text` (≤ 500) and its translations. |
-| `values` | `note` | Up to 10 named values: an `Expr` string or `{ "byLevel": { "<level>": value } }`. |
-| `source` | `list` | **Required**: `classFeatures` (the character's options of the set named in `filter`), `spellbook` (the character's spells of the class), `rollTables` or `beasts` (the app opens the catalog). |
+| `values` | `note`, `list` | Up to 10 named values: an `Expr` string or `{ "byLevel": { "<level>": value } }` (a number or a short text such as `"1/4"`). A `list` with `source: beasts` **requires** `max-cr` (highest challenge rating, `"1/4"`), `swim` and `fly` (`1` allowed, `0` not). Value names are indexes (lowercase, digits, hyphens). |
+| `source` | `list` | **Required**: `classFeatures` (the character's options of the set named in `filter`), `spellbook` (the character's spells of the class), `rollTables` or `beasts` (the app opens the catalog of beasts within the row's `values`). |
 | `filter` | `list` | Index that narrows `source` (option set, table). |
 
 A field that does not belong to the row's kind is an error at its path.
 
 **`Expr`**: terms joined with `+`: integers (0–999), dice `NdM` (`d4`…`d20`, `d100`), and `[n*]symbol` with
-`prof` (or `proficiencyBonus`), `classLevel`, `halfClassLevel`, `characterLevel`, `mod:<ability>` and
-`mod:max(<ability>,<ability>…)`. Example: `"8+prof+mod:wis"`, `"1d10+classLevel"`.
+`prof` (or `proficiencyBonus`), `classLevel`, `halfClassLevel` (rounded down), `halfClassLevelUp` (rounded up),
+`characterLevel`, `mod:<ability>` and `mod:max(<ability>,<ability>…)`. Example: `"8+prof+mod:wis"`,
+`"1d10+classLevel"`, `"5*classLevel"`.
 
 **`Effect`** (`kind` **required**):
 
@@ -621,21 +623,33 @@ A field that does not belong to the row's kind is an error at its path.
     "values": { "bonus": { "byLevel": { "1": 2, "9": 3, "16": 4 } } } },
   { "id": "ki", "kind": "counter", "feature": "ki", "minLevel": 2, "resource": "ki" },
   { "id": "martial-arts", "kind": "die", "feature": "martial-arts", "byLevel": { "1": "d4", "5": "d6" }, "bonus": "mod:max(str,dex)" },
-  { "id": "lay-on-hands", "kind": "pool", "feature": "lay-on-hands", "resource": "lay-on-hands", "spend": "slider", "targets": ["self", "other"] }
+  { "id": "lay-on-hands", "kind": "pool", "feature": "lay-on-hands", "resource": "lay-on-hands", "spend": "slider", "targets": ["self", "other"] },
+  { "id": "divine-intervention", "kind": "action", "minLevel": 10, "maxLevel": 19, "label": "Divine Intervention",
+    "effects": [{ "kind": "roll", "expr": "1d100", "compare": { "op": "<=", "value": "classLevel" } }] },
+  { "id": "wild-shape-forms", "kind": "list", "minLevel": 2, "source": "beasts",
+    "values": { "max-cr": { "byLevel": { "2": "1/4", "4": "1/2", "8": "1" } }, "swim": { "byLevel": { "2": 0, "4": 1 } }, "fly": { "byLevel": { "2": 0, "8": 1 } } } }
 ]
 ```
 
 **Server.** The class detail (`/catalog/classes/{index}`) returns the raw `panel` (also per subclass).
 The character's combat summary returns `panels`: one per class, with the class rows and then the
-subclass's, only those whose `minLevel` the class level reaches, resolved for the character:
-`label`/`text` in the request language, `uses` (`{ max, used }`) of the row's resource, `die`, `bonus` and
-`values` evaluated, effects with `expr` as text plus `min`/`max`, `budget` and `compareValue`
-evaluated, `items` for `list` rows, `available` (the cost can be paid) and `active` (one of its states is
-on). `POST /api/v1/systems/dnd5e/characters/{id}/class-actions`
-`{ "classIndex", "row", "params"?: { "amount", "value", "slotLevel", "slotLevels", "target", "end" } }`
+subclass's, only those whose `minLevel`–`maxLevel` range holds the class level, resolved for the character:
+`label`/`text` in the request language, `uses` (`{ max, used }`; remaining = `max - used`) of the row's
+resource, `spend` (`"slider"` or the fixed amount per use, a number), `cost` (`{ resource, amount }`), `die`,
+`bonus` and `values` evaluated, effects with `expr` as text plus `min`/`max`, `budget` and `compareValue`
+evaluated, `available` (the cost can be paid) and `active` (one of its states is on). A `state` keeps its
+declared `rounds` in the effect; the server has no round clock, so it sends no rounds left and a state
+ends with `params.end`, another state's `clears` or a rest. `list` rows carry `items`
+(`[{ id, name, detail }]`, resolved by the server; the app does not query): `classFeatures` the
+options (`detail` empty), `spellbook` the spells (`detail` the spell level), `beasts` the catalog beasts
+within `max-cr`/`swim`/`fly`, by challenge rating (`detail` the challenge rating, `"1/4"`), `rollTables` none yet.
+`POST /api/v1/systems/dnd5e/characters/{id}/class-actions`
+`{ "classIndex", "row", "params"?: { "amount", "value", "slotLevel", "slotLevels", "target", "targetCharacterId", "end" } }`
 runs a `pool` or `action` row: its cost, then its effects. It returns `{ character, results }` (one result per
-effect: `kind`, `value`, `text`, `success`). 400 if the row does not exist at the class level, cannot run,
-or a resource, slot or rolled value is missing or out of range.
+effect: `kind`, `value`, `text`, `success`, `targetCharacterId`). With `target: "other"`, `targetCharacterId`
+(optional) names a character of the same campaign (400 otherwise); the server only reports it, since a player
+changes only their own characters. 400 if the row does not exist at the class level, cannot run, or a
+resource, slot or rolled value is missing or out of range.
 
 ### `Feat`
 

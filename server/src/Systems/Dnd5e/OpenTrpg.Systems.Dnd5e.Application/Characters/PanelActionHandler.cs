@@ -1,4 +1,5 @@
 using OpenTrpg.Core.Application.Abstractions;
+using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
@@ -6,7 +7,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogRepository catalog, IDateTimeProvider clock)
+public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogRepository catalog, ICharacterRepository characters, IDateTimeProvider clock)
 {
     public async Task<PanelActionResultDto> HandleAsync(Guid currentUserId, Guid characterId, PanelActionRequest request, CancellationToken cancellationToken = default)
     {
@@ -19,6 +20,12 @@ public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogReposit
         var row = (definition?.Panel ?? []).Concat(subclass?.Panel ?? []).FirstOrDefault(r => r.Id == request.Row && r.AppliesAt(entry.Level))
             ?? throw AppException.Validation("row", string.Format(Strings.CharPanelRowNotFound, request.Row));
         var parameters = request.Params ?? new PanelActionParams(null, null, null, null, null);
+        if (parameters.TargetCharacterId is { } targetId
+            && (parameters.Target != "other" || (await characters.GetOwnershipAsync(targetId, cancellationToken))?.CampaignId != character.CampaignId))
+        {
+            throw AppException.Validation("params.targetCharacterId", Strings.CharPanelTargetCharacterInvalid);
+        }
+
         var sheet = await tracker.SheetAsync(character, cancellationToken);
         var runner = new PanelEffectRunner(character, sheet, PanelResolver.Context(sheet, entry.Level), entry.ClassIndex, parameters, clock.UtcNow);
 

@@ -12,6 +12,8 @@ internal sealed class PackPanelRowJson
 
     public int? MinLevel { get; set; }
 
+    public int? MaxLevel { get; set; }
+
     public string? ActionKind { get; set; }
 
     public string? Icon { get; set; }

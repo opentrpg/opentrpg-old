@@ -516,6 +516,9 @@
   <data name="CharPanelSlotLevelRequired" xml:space="preserve">
     <value>Indica el nivel del espacio.</value>
   </data>
+  <data name="CharPanelTargetCharacterInvalid" xml:space="preserve">
+    <value>El personaje objetivo no está en esta campaña.</value>
+  </data>
   <data name="CharPanelTargetNotAllowed" xml:space="preserve">
     <value>Esta fila no admite ese objetivo.</value>
   </data>

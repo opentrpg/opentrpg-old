@@ -34,6 +34,7 @@ public sealed partial class CharacterSheetService
         await scope.UseCampaignAsync(character.CampaignId, cancellationToken);
         var sheetCatalog = await SheetCatalog.LoadAsync(catalog, [character], includeSpells: true, cancellationToken);
         var sheet = await CalculateAsync(character, sheetCatalog, cancellationToken);
+        var lists = PanelLists.NeedsBeasts(character, sheetCatalog) ? new PanelListData(await beasts.ListAsync(cancellationToken)) : PanelListData.Empty;
         var pendingRest = (await restRequests.ListPendingAsync([character.Id], cancellationToken)).FirstOrDefault();
         var templates = await InventoryView.LoadTemplatesAsync(itemTemplates, character.Items.Select(i => i.TemplateId), cancellationToken);
         var autoTemplates = AutoResourceTemplates(character, sheet)
@@ -157,7 +158,7 @@ public sealed partial class CharacterSheetService
             SpellSlots = SpellSlots(character, sheet),
             Sheet = ToDto(sheet),
             Inventory = InventoryView.Build(character.Character, templates, Dnd5eInventory.CarryingCapacity(sheet.Abilities[Abilities.Str].Score)),
-            Combat = CombatSummaryBuilder.Build(character, sheet, sheetCatalog, templates, resources),
+            Combat = CombatSummaryBuilder.Build(character, sheet, sheetCatalog, templates, resources, lists),
             ItemEnhancements = enhancedItems,
             ItemEnhancementFeature = enhancementGrant is null ? null : await enhancementPlanner.FeatureDtoAsync(enhancementGrant, cancellationToken),
             Grafts = grafts,

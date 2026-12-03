@@ -6,12 +6,13 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 public static class PanelResolver
 {
-    public static IReadOnlyList<PanelDto> Resolve(Dnd5eCharacter character, CharacterSheet sheet, SheetCatalog catalog, IReadOnlyList<CharacterResourceDto> resources)
+    public static IReadOnlyList<PanelDto> Resolve(Dnd5eCharacter character, CharacterSheet sheet, SheetCatalog catalog, IReadOnlyList<CharacterResourceDto> resources, PanelListData lists)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(sheet);
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(resources);
+        ArgumentNullException.ThrowIfNull(lists);
         var result = new List<PanelDto>();
         foreach (var entry in character.Classes.OrderBy(c => c.Order))
         {
@@ -19,7 +20,7 @@ public static class PanelResolver
             var subclass = catalog.Subclass(entry.SubclassIndex);
             var rows = (catalog.Class(entry.ClassIndex)?.Panel ?? []).Concat(subclass?.Panel ?? [])
                 .Where(r => r.AppliesAt(entry.Level))
-                .Select(r => Row(r, character, context, resources, entry.ClassIndex))
+                .Select(r => Row(r, character, context, resources, new PanelListContext(entry.ClassIndex, catalog, lists)))
                 .ToList();
             if (rows.Count > 0)
             {
@@ -39,11 +40,12 @@ public static class PanelResolver
     public static string Localized(string? text, IReadOnlyDictionary<string, string>? localized) =>
         localized?.GetValueOrDefault(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? text ?? string.Empty;
 
-    private static PanelRowDto Row(PanelRow row, Dnd5eCharacter character, PanelExprContext context, IReadOnlyList<CharacterResourceDto> resources, string classIndex)
+    private static PanelRowDto Row(PanelRow row, Dnd5eCharacter character, PanelExprContext context, IReadOnlyList<CharacterResourceDto> resources, PanelListContext list)
     {
         CharacterResourceDto? Resource(string? key) => key is null ? null : resources.FirstOrDefault(r => r.IsAuto && r.Key == key);
         var resource = Resource(row.Resource);
         var costResource = Resource(row.Cost?.Resource);
+        var values = row.Values?.ToDictionary(v => v.Key, v => Value(v.Value, context), StringComparer.Ordinal);
         var states = row.Effects?.Where(e => e.Kind == PanelEffectKinds.State && e.Key is not null).Select(e => e.Key!).ToList() ?? [];
         return new PanelRowDto(row.Id, row.Kind, row.Feature, row.ActionKind, row.Icon)
         {
@@ -51,17 +53,17 @@ public static class PanelResolver
             Text = row.Text is null ? null : Localized(row.Text, row.LocalizedText),
             Resource = row.Resource,
             Uses = resource is null ? null : new UsesDto(resource.Max, resource.Used),
-            Spend = row.Spend,
+            Spend = row.Spend is { } spend && int.TryParse(spend, NumberStyles.None, CultureInfo.InvariantCulture, out var fixedAmount) ? fixedAmount : row.Spend,
             Targets = row.Targets,
             Die = row.ByLevel is { } dice ? new PanelValue(dice, null).At(context.ClassLevel) : resource?.Dice,
             Bonus = row.Bonus is null ? null : PanelExpr.Evaluate(row.Bonus, context)?.Text,
             Crit = row.Crit,
             Cost = row.Cost is { } cost ? new PanelCostDto(cost.Resource, cost.Amount) : null,
             Effects = row.Effects?.Select(e => Effect(e, context)).ToList(),
-            Values = row.Values?.ToDictionary(v => v.Key, v => Value(v.Value, context), StringComparer.Ordinal),
+            Values = values,
             Source = row.Source,
             Filter = row.Filter,
-            Items = row.Kind == PanelKinds.List ? Items(row, character, classIndex) : null,
+            Items = row.Kind == PanelKinds.List ? PanelLists.Items(row, character, list, values) : null,
             Available = row.Cost is not { } needed || (costResource is not null && costResource.Max - costResource.Used >= needed.Amount),
             Active = states.Any(character.HasState),
         };
@@ -104,11 +106,4 @@ public static class PanelResolver
             BonusVs = effect.BonusVs,
         };
     }
-
-    private static IReadOnlyList<string> Items(PanelRow row, Dnd5eCharacter character, string classIndex) => row.Source switch
-    {
-        "classFeatures" => character.ActivePicks().Where(p => row.Filter is null || p.SetId == row.Filter).Select(p => p.Item.Index).Distinct(StringComparer.Ordinal).ToList(),
-        "spellbook" => character.Spells.Where(s => s.ClassIndex == classIndex).Select(s => s.SpellIndex).Distinct(StringComparer.Ordinal).ToList(),
-        _ => [],
-    };
 }

@@ -35,7 +35,7 @@ public sealed class PanelEffectRunner(
             healed = character.HitPointsCurrent - before;
         }
 
-        return [new PanelEffectResultDto(PanelKinds.Pool) { Value = amount, Text = target, Success = healed > 0 || target != "self" }];
+        return [new PanelEffectResultDto(PanelKinds.Pool) { Value = amount, Text = target, Success = healed > 0 || target != "self", TargetCharacterId = parameters.TargetCharacterId }];
     }
 
     public IReadOnlyList<PanelEffectResultDto> Action(PanelRow row)
@@ -89,7 +89,7 @@ public sealed class PanelEffectRunner(
             character.Heal(amount, sheet.HitPointsMax, now);
         }
 
-        return new PanelEffectResultDto(effect.Kind) { Value = amount, Text = effect.Target };
+        return new PanelEffectResultDto(effect.Kind) { Value = amount, Text = effect.Target, TargetCharacterId = effect.Target == "other" ? parameters.TargetCharacterId : null };
     }
 
     private int Rolled(string expr)

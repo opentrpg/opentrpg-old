@@ -110,7 +110,7 @@ public static partial class PanelExpr
 
     private static bool IsSymbol(string symbol) => symbol switch
     {
-        "prof" or "proficiencyBonus" or "classLevel" or "halfClassLevel" or "characterLevel" => true,
+        "prof" or "proficiencyBonus" or "classLevel" or "halfClassLevel" or "halfClassLevelUp" or "characterLevel" => true,
         _ when symbol.StartsWith("mod:max(", StringComparison.Ordinal) && symbol.EndsWith(')') =>
             symbol["mod:max(".Length..^1].Split(',') is { Length: >= 2 } abilities && abilities.All(Abilities.IsValid),
         _ when symbol.StartsWith("mod:", StringComparison.Ordinal) => Abilities.IsValid(symbol["mod:".Length..]),
@@ -123,6 +123,7 @@ public static partial class PanelExpr
         "prof" or "proficiencyBonus" => context.ProficiencyBonus,
         "classLevel" => context.ClassLevel,
         "halfClassLevel" => context.ClassLevel / 2,
+        "halfClassLevelUp" => (context.ClassLevel + 1) / 2,
         "characterLevel" => context.CharacterLevel,
         _ when symbol.StartsWith("mod:max(", StringComparison.Ordinal) =>
             symbol["mod:max(".Length..^1].Split(',').Max(context.Modifier),

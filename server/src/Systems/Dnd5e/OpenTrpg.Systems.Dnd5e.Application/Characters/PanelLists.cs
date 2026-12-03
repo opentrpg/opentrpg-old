@@ -1,0 +1,74 @@
+using System.Globalization;
+using OpenTrpg.Systems.Dnd5e.Application.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+
+namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
+
+public sealed record PanelListData(IReadOnlyList<BeastDto> Beasts)
+{
+    public static PanelListData Empty { get; } = new([]);
+}
+
+public sealed record PanelListContext(string ClassIndex, SheetCatalog Catalog, PanelListData Data);
+
+public static class PanelLists
+{
+    public static bool NeedsBeasts(Dnd5eCharacter character, SheetCatalog catalog)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(catalog);
+        return character.Classes.Any(entry => (catalog.Class(entry.ClassIndex)?.Panel ?? [])
+            .Concat(catalog.Subclass(entry.SubclassIndex)?.Panel ?? [])
+            .Any(r => r.Source == PanelKinds.Beasts && r.AppliesAt(entry.Level)));
+    }
+
+    public static IReadOnlyList<PanelItemDto> Items(PanelRow row, Dnd5eCharacter character, PanelListContext list, IReadOnlyDictionary<string, string>? values)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(list);
+        return row.Source switch
+        {
+            "classFeatures" => character.ActivePicks()
+                .Where(p => row.Filter is null || p.SetId == row.Filter)
+                .Select(p => p.Item.Index)
+                .Distinct(StringComparer.Ordinal)
+                .Select(index => new PanelItemDto(index, list.Catalog.Option(index)?.Name ?? index, null))
+                .ToList(),
+            "spellbook" => character.Spells
+                .Where(s => s.ClassIndex == list.ClassIndex)
+                .Select(s => s.SpellIndex)
+                .Distinct(StringComparer.Ordinal)
+                .Select(index => list.Catalog.Spell(index) is { } spell
+                    ? new PanelItemDto(index, spell.Name, spell.Level.ToString(CultureInfo.InvariantCulture))
+                    : new PanelItemDto(index, index, null))
+                .ToList(),
+            PanelKinds.Beasts => Beasts(list.Data.Beasts, values ?? new Dictionary<string, string>()),
+            _ => [],
+        };
+    }
+
+    private static List<PanelItemDto> Beasts(IReadOnlyList<BeastDto> beasts, IReadOnlyDictionary<string, string> values)
+    {
+        var maxCr = ChallengeRating(values.GetValueOrDefault("max-cr"));
+        var fly = values.GetValueOrDefault("fly") == "1";
+        var swim = values.GetValueOrDefault("swim") == "1";
+        return beasts
+            .Where(b => string.Equals(b.Type, BeastDto.BeastType, StringComparison.OrdinalIgnoreCase) && b.ChallengeRating <= maxCr)
+            .Where(b => fly || b.Speeds.GetValueOrDefault("fly") == 0)
+            .Where(b => swim || b.Speeds.GetValueOrDefault("swim") == 0)
+            .OrderBy(b => b.ChallengeRating)
+            .ThenBy(b => b.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(b => new PanelItemDto(b.Index, b.Name, b.ChallengeRatingText))
+            .ToList();
+    }
+
+    private static double ChallengeRating(string? text) => text?.Split('/') switch
+    {
+        [var whole] when double.TryParse(whole, NumberStyles.None, CultureInfo.InvariantCulture, out var value) => value,
+        [var top, var bottom] when int.TryParse(top, NumberStyles.None, CultureInfo.InvariantCulture, out var n)
+            && int.TryParse(bottom, NumberStyles.None, CultureInfo.InvariantCulture, out var d) && d > 0 => (double)n / d,
+        _ => -1,
+    };
+}

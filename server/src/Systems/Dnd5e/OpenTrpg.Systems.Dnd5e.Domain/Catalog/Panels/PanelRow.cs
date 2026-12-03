@@ -14,6 +14,8 @@ public sealed record PanelRow
 
     public int? MinLevel { get; init; }
 
+    public int? MaxLevel { get; init; }
+
     public string? ActionKind { get; init; }
 
     public string? Icon { get; init; }
@@ -69,7 +71,7 @@ public sealed record PanelRow
 
     public static string Serialize(IReadOnlyList<PanelRow> rows) => JsonSerializer.Serialize(rows, JsonOptions);
 
-    public bool AppliesAt(int classLevel) => classLevel >= (MinLevel ?? 1);
+    public bool AppliesAt(int classLevel) => classLevel >= (MinLevel ?? 1) && classLevel <= (MaxLevel ?? int.MaxValue);
 }
 
 public sealed record PanelCost(string Resource, int Amount);

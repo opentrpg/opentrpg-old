@@ -23,7 +23,9 @@ public class PanelPackTests(ContentPackApiFactory factory) : IClassFixture<Conte
               { "id": "d", "kind": "action", "label": "D", "effects": [{ "kind": "heal", "expr": "1d7+prof", "target": "self" }] },
               { "id": "d", "kind": "note", "text": "dup" },
               { "id": "f", "kind": "action", "label": "F", "effects": [{ "kind": "teleport" }] },
-              { "id": "g", "kind": "list", "source": "spellbook", "minLevel": 25 }
+              { "id": "g", "kind": "list", "source": "spellbook", "minLevel": 25 },
+              { "id": "h", "kind": "list", "source": "beasts", "values": { "max-cr": "1", "fly": "0" } },
+              { "id": "i", "kind": "note", "text": "x", "minLevel": 5, "maxLevel": 3 }
             ]
             """);
         var pack = CreationPack.Build();
@@ -47,6 +49,8 @@ public class PanelPackTests(ContentPackApiFactory factory) : IClassFixture<Conte
                      "classes[0].panel[5].id:",
                      "classes[0].panel[6].effects[0].kind:",
                      "classes[0].panel[7].minLevel:",
+                     "classes[0].panel[8].values.swim:",
+                     "classes[0].panel[9].maxLevel:",
                  })
         {
             Assert.Contains(errors, e => e.StartsWith(path, StringComparison.Ordinal));

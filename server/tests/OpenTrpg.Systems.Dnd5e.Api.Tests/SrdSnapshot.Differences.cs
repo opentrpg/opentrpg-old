@@ -82,11 +82,11 @@ internal static partial class SrdSnapshot
         ["ReferenceEntry/tools/woodcarvers-tools"] = ("c3899a26dda5cfd6", "1e5e597e0574a364", ToolDescriptions),
         ["ClassDefinition/barbarian"] = ("260cb312ceb591e0", "3377d1d6c1fb5968", Multiclassing + " " + Panel),
         ["ClassDefinition/bard"] = ("1103b0734b641ad8", "ccea1b2e4831c108", Multiclassing + " " + Spellcasting),
-        ["ClassDefinition/cleric"] = ("d3f105e2186ef8df", "c1f47f58383e523c", Multiclassing + " " + Spellcasting),
-        ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "b6ee04cd78d79e8a", Multiclassing + " " + Spellcasting),
+        ["ClassDefinition/cleric"] = ("d3f105e2186ef8df", "0da23028d97b11b4", Multiclassing + " " + Spellcasting + " " + Panel),
+        ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "aad3716f03f1c49c", Multiclassing + " " + Spellcasting + " " + Panel),
         ["ClassDefinition/fighter"] = ("cc90a97fa1dc181b", "602fda9b051f5002", Multiclassing + " " + Panel),
         ["ClassDefinition/monk"] = ("aa9b3735874041e6", "6549137ab4eab6fa", Multiclassing + " " + Panel),
-        ["ClassDefinition/paladin"] = ("3c5b164ecfb4a094", "b8314f14cadce36b", Multiclassing + " " + Spellcasting),
+        ["ClassDefinition/paladin"] = ("3c5b164ecfb4a094", "d8126fc4700473fe", Multiclassing + " " + Spellcasting + " " + Panel),
         ["ClassDefinition/ranger"] = ("e131ab36fbd0950b", "8dcd0bb028ad1970", Multiclassing + " " + Spellcasting),
         ["ClassDefinition/rogue"] = ("85e2fb9f313eff1e", "90078d29375822de", Multiclassing),
         ["ClassDefinition/sorcerer"] = ("72dd89500267ae0f", "96c7ac4e5d639c4a", Multiclassing + " " + Spellcasting),
@@ -116,6 +116,9 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/monk-unarmored-defense"] = ("dd467daa71fb9f54", "5866be5b749dc3af", ClassModifier),
         ["LevelChoiceRule/rogue/-/1/expertise"] = ("6c4f55f56b3cb196", "052d70141e0c2cc7", Spellcasting),
         ["LevelChoiceRule/rogue/-/6/expertise"] = ("b92e9914b860030c", "3ae463c44d5a6b0d", Spellcasting),
+        ["SubclassDefinition/devotion"] = ("512eefed0f6b143a", "47bb2e09d8f06bcd", Panel),
+        ["SubclassDefinition/land"] = ("9772a15019a7acd2", "a938bd9807a5b17c", Panel),
+        ["SubclassDefinition/life"] = ("a41035a56c0830b1", "a745c5eeb29ddc19", Panel),
         ["FeatureDefinition/bardic-inspiration-d10"] = ("43750690a5c29858", "d01500e159a2fa16", Trimmed),
         ["FeatureDefinition/bardic-inspiration-d12"] = ("0757ecc66882d78f", "c0998a7f4ee31046", Trimmed),
         ["FeatureDefinition/bardic-inspiration-d6"] = ("0891df495c19fb3f", "751263b31649f570", Trimmed + " " + ClassResource),
@@ -164,6 +167,7 @@ internal static partial class SrdSnapshot
         ["ClassDefinition.SpellbookStartingSpells"] = Spellcasting,
         ["LevelChoiceRule.FilterJson"] = Spellcasting,
         ["ClassDefinition.PanelJson"] = Panel,
+        ["SubclassDefinition.PanelJson"] = Panel,
     };
 
     private static JsonNode? WithoutAccepted(string table, JsonNode? row)

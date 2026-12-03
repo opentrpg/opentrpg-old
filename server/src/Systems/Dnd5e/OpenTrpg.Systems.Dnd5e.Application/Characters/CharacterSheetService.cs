@@ -46,6 +46,7 @@ public sealed partial class CharacterSheetService(
     IUserRepository users,
     IRestRequestRepository restRequests,
     IItemTemplateRepository itemTemplates,
+    Catalog.IBeastCatalog beasts,
     ICharacterCompanionRepository companions,
     CompanionPlanner companionPlanner,
     Items.ItemEnhancementPlanner enhancementPlanner,

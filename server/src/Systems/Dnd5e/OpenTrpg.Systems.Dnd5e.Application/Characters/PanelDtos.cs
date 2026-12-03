@@ -14,7 +14,7 @@ public sealed record PanelRowDto(string Id, string Kind, string? Feature, string
 
     public UsesDto? Uses { get; init; }
 
-    public string? Spend { get; init; }
+    public object? Spend { get; init; }
 
     public IReadOnlyList<string>? Targets { get; init; }
 
@@ -34,7 +34,7 @@ public sealed record PanelRowDto(string Id, string Kind, string? Feature, string
 
     public string? Filter { get; init; }
 
-    public IReadOnlyList<string>? Items { get; init; }
+    public IReadOnlyList<PanelItemDto>? Items { get; init; }
 
     public bool Available { get; init; } = true;
 
@@ -42,6 +42,8 @@ public sealed record PanelRowDto(string Id, string Kind, string? Feature, string
 }
 
 public sealed record PanelCostDto(string Resource, int Amount);
+
+public sealed record PanelItemDto(string Id, string Name, string? Detail);
 
 public sealed record PanelEffectDto(string Kind)
 {
@@ -90,7 +92,7 @@ public sealed record PanelEffectDto(string Kind)
     public string? BonusVs { get; init; }
 }
 
-public sealed record PanelActionParams(int? Amount, int? Value, int? SlotLevel, IReadOnlyList<int>? SlotLevels, string? Target, bool End = false);
+public sealed record PanelActionParams(int? Amount, int? Value, int? SlotLevel, IReadOnlyList<int>? SlotLevels, string? Target, bool End = false, Guid? TargetCharacterId = null);
 
 public sealed record PanelActionRequest(string ClassIndex, string Row, PanelActionParams? Params);
 
@@ -101,6 +103,8 @@ public sealed record PanelEffectResultDto(string Kind)
     public int? Value { get; init; }
 
     public bool? Success { get; init; }
+
+    public Guid? TargetCharacterId { get; init; }
 }
 
 public sealed record PanelActionResultDto(CharacterDetailDto Character, IReadOnlyList<PanelEffectResultDto> Results);

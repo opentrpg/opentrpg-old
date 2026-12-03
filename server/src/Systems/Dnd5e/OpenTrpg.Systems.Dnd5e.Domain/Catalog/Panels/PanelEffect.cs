@@ -64,7 +64,11 @@ public static class PanelKinds
 
     public static IReadOnlyList<string> Targets { get; } = ["self", "other"];
 
-    public static IReadOnlyList<string> ListSources { get; } = ["classFeatures", "rollTables", "spellbook", "beasts"];
+    public const string Beasts = "beasts";
+
+    public static IReadOnlyList<string> ListSources { get; } = ["classFeatures", "rollTables", "spellbook", Beasts];
+
+    public static IReadOnlyList<string> BeastValues { get; } = ["max-cr", "fly", "swim"];
 
     public static IReadOnlyList<string> Icons { get; } =
         ["rage", "heal", "shield", "sword", "fist", "wind", "star", "book", "flame", "moon", "eye", "music", "paw", "bolt", "dice", "clock"];

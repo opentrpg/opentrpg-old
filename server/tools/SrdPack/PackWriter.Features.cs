@@ -41,6 +41,7 @@ internal sealed partial class PackWriter
                 return Feature(f.Index, s.ClassIndex, s.Index, f.Level, withLevel: true);
             })));
         Put(json, "levelChoices", LevelChoices(s.ClassIndex, s.Index));
+        Put(json, "panel", SrdClassPanels.ForSubclass(s.Index));
         return json;
     }
 

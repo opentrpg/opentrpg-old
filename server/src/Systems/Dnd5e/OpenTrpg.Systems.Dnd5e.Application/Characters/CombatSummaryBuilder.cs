@@ -26,7 +26,8 @@ public static class CombatSummaryBuilder
         CharacterSheet sheet,
         SheetCatalog catalog,
         IReadOnlyDictionary<Guid, ItemTemplate> templates,
-        IReadOnlyList<CharacterResourceDto> resources)
+        IReadOnlyList<CharacterResourceDto> resources,
+        PanelListData lists)
     {
         var enhancementsOf = catalog.Enhancements(character);
         var items = character.Items
@@ -86,7 +87,7 @@ public static class CombatSummaryBuilder
 
         return new CombatSummaryDto(attacks, spellSlots, pactSlots, resources, quickConsumables, classPanels, onceSinceLongRest)
         {
-            Panels = PanelResolver.Resolve(character, sheet, catalog, resources),
+            Panels = PanelResolver.Resolve(character, sheet, catalog, resources, lists),
         };
     }
 

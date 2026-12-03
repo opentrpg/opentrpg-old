@@ -59,6 +59,7 @@ internal sealed partial class ContentPackValidator
         var actionKind = Closed($"{path}.actionKind", row.ActionKind, PanelKinds.ActionKinds, required: false);
         var icon = Closed($"{path}.icon", row.Icon, PanelKinds.Icons, required: false);
         var minLevel = OptionalInt($"{path}.minLevel", row.MinLevel, 1, MaxLevels);
+        var maxLevel = OptionalInt($"{path}.maxLevel", row.MaxLevel, minLevel ?? 1, MaxLevels);
         if (id is null || kind is null)
         {
             return null;
@@ -71,7 +72,7 @@ internal sealed partial class ContentPackValidator
             PanelKinds.Die => ["resource", "byLevel", "bonus", "crit"],
             PanelKinds.Action => ["label", "localizedLabel", "cost", "effects"],
             PanelKinds.Note => ["text", "localizedText", "values"],
-            _ => ["source", "filter"],
+            _ => ["source", "filter", "values"],
         };
         foreach (var (field, present) in PanelFields(row))
         {
@@ -87,6 +88,7 @@ internal sealed partial class ContentPackValidator
             Kind = kind,
             Feature = Reference($"{path}.feature", row.Feature),
             MinLevel = minLevel,
+            MaxLevel = maxLevel,
             ActionKind = actionKind,
             Icon = icon,
         };
@@ -113,12 +115,23 @@ internal sealed partial class ContentPackValidator
                 LocalizedText = Localized($"{path}.localizedText", row.LocalizedText, PanelTextMaxLength),
                 Values = PanelValues($"{path}.values", row.Values),
             },
-            _ => parsed with
-            {
-                Source = Closed($"{path}.source", row.Source, PanelKinds.ListSources, required: true),
-                Filter = Reference($"{path}.filter", row.Filter),
-            },
+            _ => ListRow(path, row, parsed),
         };
+    }
+
+    private PanelRow ListRow(string path, PackPanelRowJson row, PanelRow parsed)
+    {
+        var source = Closed($"{path}.source", row.Source, PanelKinds.ListSources, required: true);
+        var values = PanelValues($"{path}.values", row.Values);
+        if (source == PanelKinds.Beasts)
+        {
+            foreach (var name in PanelKinds.BeastValues.Where(n => values?.ContainsKey(n) != true))
+            {
+                AddError($"{path}.values.{name}", Strings.PackRequiredField);
+            }
+        }
+
+        return parsed with { Source = source, Filter = Reference($"{path}.filter", row.Filter), Values = values };
     }
 
     private static IEnumerable<(string Field, bool Present)> PanelFields(PackPanelRowJson row) =>

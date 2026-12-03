@@ -11,11 +11,25 @@ internal static partial class SrdClassPanels
         return row;
     }
 
+    private static JsonObject MaxLevel(int level, JsonObject row)
+    {
+        row["maxLevel"] = level;
+        return row;
+    }
+
     private static JsonObject Counter(string id, string feature, string resource, string icon) =>
         new() { ["id"] = id, ["kind"] = "counter", ["feature"] = feature, ["icon"] = icon, ["resource"] = resource };
 
-    private static JsonObject Note(string id, string feature, string text, JsonObject values) =>
-        new() { ["id"] = id, ["kind"] = "note", ["feature"] = feature, ["text"] = text, ["values"] = values };
+    private static JsonObject Note(string id, string feature, string text, JsonObject? values = null)
+    {
+        var row = new JsonObject { ["id"] = id, ["kind"] = "note", ["feature"] = feature, ["text"] = text };
+        if (values is not null)
+        {
+            row["values"] = values;
+        }
+
+        return row;
+    }
 
     private static JsonObject Action(string id, string feature, string label, string? actionKind, string icon, JsonObject? cost, params JsonObject[] effects)
     {
@@ -56,6 +70,17 @@ internal static partial class SrdClassPanels
     }
 
     private static JsonObject ByLevel(params (int Level, int Value)[] entries)
+    {
+        var table = new JsonObject();
+        foreach (var (level, value) in entries)
+        {
+            table[level.ToString(CultureInfo.InvariantCulture)] = value;
+        }
+
+        return new JsonObject { ["byLevel"] = table };
+    }
+
+    private static JsonObject Texts(params (int Level, string Value)[] entries)
     {
         var table = new JsonObject();
         foreach (var (level, value) in entries)

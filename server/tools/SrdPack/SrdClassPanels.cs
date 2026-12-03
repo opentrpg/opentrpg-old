@@ -9,6 +9,17 @@ internal static partial class SrdClassPanels
         "barbarian" => Barbarian(),
         "fighter" => Fighter(),
         "monk" => Monk(),
+        "paladin" => Paladin(),
+        "cleric" => Cleric(),
+        "druid" => Druid(),
+        _ => null,
+    };
+
+    public static JsonArray? ForSubclass(string subclassIndex) => subclassIndex switch
+    {
+        "devotion" => Devotion(),
+        "life" => Life(),
+        "land" => Land(),
         _ => null,
     };
 

@@ -38,21 +38,21 @@ public sealed partial class CharacterSheetService
 
         foreach (var c in character.OrderedClasses)
         {
-            Add(Types.ClassesType, c.ClassIndex, sheetCatalog.Class(c.ClassIndex)?.Name, c.Level, c.ClassIndex);
-            Add(Types.SubclassesType, c.SubclassIndex, sheetCatalog.Subclass(c.SubclassIndex)?.Name, c.Level, c.ClassIndex);
+            Add(Types.ClassesType, c.ClassIndex, sheetCatalog.Class(c.ClassIndex) is null ? null : sheetCatalog.ClassName(c.ClassIndex), c.Level, c.ClassIndex);
+            Add(Types.SubclassesType, c.SubclassIndex, sheetCatalog.SubclassName(c.SubclassIndex), c.Level, c.ClassIndex);
         }
 
-        Add(Types.RacesType, character.RaceIndex, sheetCatalog.Race(character.RaceIndex)?.Name);
-        Add(Types.SubracesType, character.SubraceIndex, sheetCatalog.Subrace(character.SubraceIndex)?.Name);
-        Add(Types.BackgroundsType, character.BackgroundIndex, sheetCatalog.Background(character.BackgroundIndex)?.Name);
+        Add(Types.RacesType, character.RaceIndex, sheetCatalog.RaceName(character.RaceIndex));
+        Add(Types.SubracesType, character.SubraceIndex, sheetCatalog.SubraceName(character.SubraceIndex));
+        Add(Types.BackgroundsType, character.BackgroundIndex, sheetCatalog.BackgroundName(character.BackgroundIndex));
         foreach (var s in character.Spells)
         {
-            Add(Types.SpellsType, s.SpellIndex, sheetCatalog.Spell(s.SpellIndex)?.Name, 0, s.ClassIndex == CharacterSpell.OriginClassIndex ? null : s.ClassIndex);
+            Add(Types.SpellsType, s.SpellIndex, sheetCatalog.Spell(s.SpellIndex) is { } spell ? sheetCatalog.Texts.Name(spell.Source, spell.LocalizedJson, spell.Name) : null, 0, s.ClassIndex == CharacterSpell.OriginClassIndex ? null : s.ClassIndex);
         }
 
         if (character.ConcentratingOnSpellIndex is { } concentration && Noted(Types.SpellsType, concentration))
         {
-            Add(Types.SpellsType, concentration, (await catalog.GetSpellAsync(concentration, cancellationToken))?.Name);
+            Add(Types.SpellsType, concentration, await catalog.GetSpellAsync(concentration, cancellationToken) is { } focus ? sheetCatalog.Texts.Name(focus.Source, focus.LocalizedJson, focus.Name) : null);
         }
 
         if (snapshots.Any(s => s.Type == Types.CreaturesType))
@@ -74,7 +74,7 @@ public sealed partial class CharacterSheetService
             var present = await catalog.ListPackElementIndexesAsync(pack.Key, Types.ItemsType, cancellationToken);
             foreach (var template in pack)
             {
-                uses.Add(new ContentUse(Types.ItemsType, template.Index!, template.Name, present.Contains(template.Index!)));
+                uses.Add(new ContentUse(Types.ItemsType, template.Index!, sheetCatalog.Texts.Name(template.Source, template.LocalizedJson, template.Name), present.Contains(template.Index!)));
             }
         }
 

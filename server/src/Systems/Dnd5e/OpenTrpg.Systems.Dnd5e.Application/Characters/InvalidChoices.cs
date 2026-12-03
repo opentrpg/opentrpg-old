@@ -47,7 +47,7 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
     public static bool IsReplacement(string key) => key.StartsWith(KeyPrefix, StringComparison.Ordinal);
 
     public static InvalidChoiceDto ToDto(InvalidChoice invalid) => new(
-        KeyPrefix + invalid.Item.Index, invalid.ClassIndex, invalid.Key, invalid.Level, invalid.Kind, invalid.SetId, ChoiceItemDto.From(invalid.Item), invalid.Reason, invalid.Code);
+        KeyPrefix + invalid.Item.Index, invalid.ClassIndex, invalid.Key, invalid.Level, invalid.Kind, invalid.SetId, ChoiceItemDto.From(invalid.ShownItem), invalid.Reason, invalid.Code);
 
     public async Task<IReadOnlyList<InvalidChoice>> FindAsync(Dnd5eCharacter character, CharacterSheet sheet, CancellationToken cancellationToken = default)
     {
@@ -97,7 +97,7 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
                     ClassIndex = i.ClassIndex ?? string.Empty,
                     Level = i.Level,
                     Key = KeyPrefix + i.Item.Index,
-                    Name = string.Format(Strings.CharInvalidReplaceName, i.Item.Name),
+                    Name = string.Format(Strings.CharInvalidReplaceName, i.ShownItem.Name),
                     Kind = i.IsFeat ? LevelChoiceKind.AsiOrFeat : LevelChoiceKind.OptionSet,
                     SetId = i.SetId,
                     Choose = 1,
@@ -105,7 +105,7 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
                         ? string.Format(Strings.CharInvalidReplaceNotePack, i.Reason)
                         : string.Format(Strings.CharInvalidReplaceNoteRequirements, i.Reason),
                 };
-                return new PlannedReplacement(i, new PlannedChoice(rule, options.Any(o => o.Eligible) ? 1 : 0, false, options, [i.Item]));
+                return new PlannedReplacement(i, new PlannedChoice(rule, options.Any(o => o.Eligible) ? 1 : 0, false, options, [i.ShownItem]));
             })
             .ToList();
     }

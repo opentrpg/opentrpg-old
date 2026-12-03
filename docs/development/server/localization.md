@@ -80,3 +80,8 @@
   `PlannedOption.LocalizedJson`), so the plan names them in the request language; a spell keeps one
   paragraph of description. The fixed items of an origin group and the name of a race trait choice
   resolve the same way (`PlannedOriginChoice.FixedTexts`, `NameLocalized`).
+- Invalid choices show the picked option by its name in the request language (`InvalidChoice.ShownName`,
+  filled by `ChoiceValidity.Find` from its name resolver), also in the "Replace «<option>»" choice; the
+  stored name is only the fallback when the option is gone. Content notices of the sheet (changed or
+  removed class, subclass, race, subrace, background, spell or item) name present content through
+  the request texts too.

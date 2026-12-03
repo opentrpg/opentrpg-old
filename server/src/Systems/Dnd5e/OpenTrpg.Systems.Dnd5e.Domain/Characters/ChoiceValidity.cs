@@ -10,6 +10,10 @@ public sealed record InvalidChoice(string? ClassIndex, string Key, int Level, st
 {
     public string? LinkedParent { get; init; }
 
+    public string? ShownName { get; init; }
+
+    public ChoiceItem ShownItem => ShownName is null ? Item : Item with { Name = ShownName };
+
     public bool IsFeat => SetId == OptionSets.Feats || Kind is nameof(LevelChoiceKind.AsiOrFeat) or OriginChoiceKeys.FeatKind;
 }
 
@@ -52,6 +56,7 @@ public static partial class ChoiceValidity
         var picks = character.ActivePicks();
         var snapshots = character.ContentSnapshots;
         var result = new List<InvalidChoice>();
+        void Add(InvalidChoice invalid) => result.Add(invalid with { ShownName = optionName?.Invoke(invalid.Item.Index) });
         foreach (var pick in picks.Where(p => p.SetId is not null && p.Key != CharacterChoice.GrantedKey))
         {
             var stale = snapshots.Any(s => s.Covers(pick));
@@ -59,11 +64,11 @@ public static partial class ChoiceValidity
             {
                 if (stale)
                 {
-                    result.Add(Invalid(pick, InvalidChoiceCodes.ContentRemovedReason, InvalidChoiceCodes.ContentRemoved));
+                    Add(Invalid(pick, InvalidChoiceCodes.ContentRemovedReason, InvalidChoiceCodes.ContentRemoved));
                 }
                 else if (isEnabled is not null)
                 {
-                    result.Add(Invalid(pick, InvalidChoiceCodes.PackDisabledReason, InvalidChoiceCodes.PackDisabled));
+                    Add(Invalid(pick, InvalidChoiceCodes.PackDisabledReason, InvalidChoiceCodes.PackDisabled));
                 }
 
                 continue;
@@ -71,19 +76,19 @@ public static partial class ChoiceValidity
 
             if (isEnabled is not null && !isEnabled(option.Source))
             {
-                result.Add(Invalid(pick, InvalidChoiceCodes.PackDisabledReason, InvalidChoiceCodes.PackDisabled));
+                Add(Invalid(pick, InvalidChoiceCodes.PackDisabledReason, InvalidChoiceCodes.PackDisabled));
                 continue;
             }
 
             if (stale)
             {
-                result.Add(Invalid(pick, InvalidChoiceCodes.ContentChangedReason, InvalidChoiceCodes.ContentChanged));
+                Add(Invalid(pick, InvalidChoiceCodes.ContentChangedReason, InvalidChoiceCodes.ContentChanged));
                 continue;
             }
 
             if (LinkedChange(pick, option, picks, findOption) is { } linked)
             {
-                result.Add(linked);
+                Add(linked);
                 continue;
             }
 
@@ -91,7 +96,7 @@ public static partial class ChoiceValidity
             var reason = WhyNot(option, character, sheet, pick.ClassIndex, picks.Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal), findOption, ownKey, optionName);
             if (reason is not null)
             {
-                result.Add(new InvalidChoice(pick.ClassIndex, pick.Key, pick.Level, pick.Kind, pick.SetId!, pick.Item, reason));
+                Add(new InvalidChoice(pick.ClassIndex, pick.Key, pick.Level, pick.Kind, pick.SetId!, pick.Item, reason));
             }
         }
 

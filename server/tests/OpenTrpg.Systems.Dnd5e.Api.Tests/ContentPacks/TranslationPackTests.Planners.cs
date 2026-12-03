@@ -45,6 +45,8 @@ public partial class TranslationPackTests
             hitPointsRolled = 6,
             choices = new object[] { new { key = "asi", selected = new { feat = "umbra-steady", ability = "con" } } },
         });
+        var chosen = (await s.Player.GetCharacterAsync(veteran.Id)).Choices.Single(c => c.Key == "asi" && c.Feat is not null).Feat!;
+        Assert.Equal(("umbra-steady", "Pulso firme"), (chosen.Index, chosen.Name));
         var retraining = await s.Dm.Client.GetFromJsonAsync<RetrainingDto>($"{ItemTestHelpers.Dnd5eCharacterUrl(veteran.Id)}/retraining");
         var retrain = retraining!.Choices.SelectMany(c => c.Feats).Single(f => f.Index == "umbra-steady");
         Assert.Equal(("Pulso firme", "Steady Hand"), (retrain.Name, retrain.OriginalName));

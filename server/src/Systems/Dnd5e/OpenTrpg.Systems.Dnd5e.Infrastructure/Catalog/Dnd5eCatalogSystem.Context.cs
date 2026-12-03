@@ -109,10 +109,11 @@ internal sealed partial class Dnd5eCatalogSystem
             .Where(x => reach.Contains(x.Source))
             .Select(x => new { x.ClassIndex, x.Level, x.Key, x.SetId, x.Source })
             .ToListAsync(cancellationToken);
-        var panels = await db.Set<ClassDefinition>().AsNoTracking()
+        var classPanels = await db.Set<ClassDefinition>().AsNoTracking()
             .Where(x => x.PanelJson != null && reach.Contains(x.Source) && x.Source != ownId)
-            .Select(x => x.PanelJson)
+            .Select(x => new { x.Index, x.PanelJson })
             .ToListAsync(cancellationToken);
+        var panels = classPanels.Select(x => x.PanelJson).ToList();
         panels.AddRange(await db.Set<SubclassDefinition>().AsNoTracking()
             .Where(x => x.PanelJson != null && reach.Contains(x.Source) && x.Source != ownId)
             .Select(x => x.PanelJson)
@@ -155,6 +156,7 @@ internal sealed partial class Dnd5eCatalogSystem
             Conditions = conditions.ToHashSet(StringComparer.Ordinal),
             Creatures = creatures.ToHashSet(StringComparer.Ordinal),
             PanelStates = ContentPackValidator.PanelStates(panels).ToHashSet(StringComparer.Ordinal),
+            ClassPanels = classPanels.ToDictionary(x => x.Index, x => x.PanelJson!, StringComparer.Ordinal),
             ItemModes = ContentPackValidator.ItemModeKeys(itemModes).ToHashSet(StringComparer.Ordinal),
             CounterKeys = await CounterKeysAsync(reach, ownId, cancellationToken),
             PlayerRestoreKeys = playerRestoreKeys,

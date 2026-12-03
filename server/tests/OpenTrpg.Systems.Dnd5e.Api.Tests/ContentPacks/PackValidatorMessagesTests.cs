@@ -1,9 +1,11 @@
+using System.Net;
 using System.Text;
+using OpenTrpg.Core.Api.Tests;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public class PackValidatorMessagesTests
+public class PackValidatorMessagesTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
 {
     private const string Head = """ "formatVersion": 1, "id": "sample-lamps", "name": "Sample Lamps", "version": "1", """;
 
@@ -29,6 +31,35 @@ public class PackValidatorMessagesTests
 
         Assert.Equal(["races[0].traits[0].localized.es.glow: Unknown property (check the name)."], errors);
     }
+
+    [Fact]
+    public async Task A_subclass_beasts_row_merged_into_the_class_row_gives_only_the_values_it_changes()
+    {
+        var pack = BeastsSubclass("wild-shape-forms");
+        var admin = await factory.CreateAdminClientAsync();
+        var response = await admin.PostAsync("/api/v1/admin/content-packs", new StringContent(pack, Encoding.UTF8, "application/json"));
+
+        Assert.Empty(await ValidateAsync(pack));
+        Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public async Task A_subclass_beasts_row_of_its_own_still_requires_every_beast_value()
+    {
+        var errors = await ValidateAsync(BeastsSubclass("sample-lamps-lamp-forms"));
+
+        Assert.Equal(
+            ["classes[0].subclasses[0].panel[0].values.fly: Required field.", "classes[0].subclasses[0].panel[0].values.swim: Required field."],
+            errors.Order(StringComparer.Ordinal));
+    }
+
+    private static string BeastsSubclass(string rowId) => $$"""
+        { {{Head}} "classes": [ { "extends": "druid", "subclasses": [ {
+          "index": "sample-lamps-circle-of-lamps", "name": "Circle of Lamps",
+          "panel": [ { "id": "{{rowId}}", "kind": "list", "source": "beasts",
+            "values": { "max-cr": { "byLevel": { "2": "1", "6": "2" } } },
+            "labels": { "max-cr": "Highest challenge rating" } } ] } ] } ] }
+        """;
 
     private static async Task<IReadOnlyList<string>> ValidateAsync(string json) =>
         await (await StandalonePackValidator.CreateAsync()).AddAsync(new MemoryStream(Encoding.UTF8.GetBytes(json)));

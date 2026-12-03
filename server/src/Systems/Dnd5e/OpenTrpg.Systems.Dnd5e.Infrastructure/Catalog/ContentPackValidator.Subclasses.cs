@@ -104,7 +104,7 @@ internal sealed partial class ContentPackValidator
                 ExpandedSpellListJson = expandedSpellList,
                 PrerequisitesJson = Prerequisites($"{subclassPath}.prerequisites", subclass.Prerequisites),
                 PrerequisitesText = PrerequisitesText($"{subclassPath}.prerequisitesText", subclass.PrerequisitesText, LevelChoiceRule.NoteMaxLength),
-                PanelJson = Panel($"{subclassPath}.panel", subclass.Panel),
+                PanelJson = Panel($"{subclassPath}.panel", subclass.Panel, ClassPanelRows(classIndex, rows)),
                 ProvenanceJson = Provenance(subclassPath, subclass.Provenance),
                 Source = _id,
             });

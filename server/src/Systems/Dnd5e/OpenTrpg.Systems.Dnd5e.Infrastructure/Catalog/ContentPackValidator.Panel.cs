@@ -13,7 +13,7 @@ internal sealed partial class ContentPackValidator
     private const int PanelMaxValues = 10;
     private const int PanelMaxEffects = 5;
 
-    private string? Panel(string path, List<PackPanelRowJson?>? rows)
+    private string? Panel(string path, List<PackPanelRowJson?>? rows, IReadOnlyList<PanelRow>? classRows = null)
     {
         if (rows is null)
         {
@@ -30,7 +30,7 @@ internal sealed partial class ContentPackValidator
         var ids = new HashSet<string>(StringComparer.Ordinal);
         ForEach(path, rows, (rowPath, row) =>
         {
-            if (PanelRowOf(rowPath, row) is not { } parsed)
+            if (PanelRowOf(rowPath, row, classRows?.FirstOrDefault(r => r.Id == row.Id?.Trim())) is not { } parsed)
             {
                 return;
             }
@@ -47,7 +47,10 @@ internal sealed partial class ContentPackValidator
         return result.Count == 0 ? null : PanelRow.Serialize(result);
     }
 
-    private PanelRow? PanelRowOf(string path, PackPanelRowJson row)
+    private IReadOnlyList<PanelRow> ClassPanelRows(string classIndex, ContentPackRows rows) =>
+        PanelRow.ParseAll(rows.Classes.FirstOrDefault(c => c.Index == classIndex)?.PanelJson ?? _context.ClassPanels?.GetValueOrDefault(classIndex));
+
+    private PanelRow? PanelRowOf(string path, PackPanelRowJson row, PanelRow? classRow)
     {
         var id = Reference($"{path}.id", row.Id);
         if (id is null)
@@ -114,17 +117,17 @@ internal sealed partial class ContentPackValidator
                 Text = RequiredText($"{path}.text", row.Text, PanelTextMaxLength),
                 Values = PanelValues($"{path}.values", row.Values),
             }),
-            _ => ListRow(path, row, parsed),
+            _ => ListRow(path, row, parsed, classRow),
         };
     }
 
-    private PanelRow ListRow(string path, PackPanelRowJson row, PanelRow parsed)
+    private PanelRow ListRow(string path, PackPanelRowJson row, PanelRow parsed, PanelRow? classRow)
     {
         var source = Closed($"{path}.source", row.Source, PanelKinds.ListSources, required: true);
         var values = PanelValues($"{path}.values", row.Values);
         if (source == PanelKinds.Beasts)
         {
-            foreach (var name in PanelKinds.BeastValues.Where(n => values?.ContainsKey(n) != true))
+            foreach (var name in PanelKinds.BeastValues.Where(n => values?.ContainsKey(n) != true && classRow?.Values?.ContainsKey(n) != true))
             {
                 AddError($"{path}.values.{name}", Strings.PackRequiredField);
             }

@@ -90,6 +90,7 @@ internal static class StandalonePackContext
             PanelStates = ContentPackValidator.PanelStates(classRows.Where(x => Other(x.Source)).Select(x => x.PanelJson)
                     .Concat(subclassRows.Where(x => Other(x.Source)).Select(x => x.PanelJson)))
                 .ToHashSet(StringComparer.Ordinal),
+            ClassPanels = classRows.Where(x => x.PanelJson != null && Other(x.Source)).ToDictionary(x => x.Index, x => x.PanelJson!, StringComparer.Ordinal),
         };
     }
 

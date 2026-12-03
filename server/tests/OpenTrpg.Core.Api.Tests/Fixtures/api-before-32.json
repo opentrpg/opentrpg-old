@@ -2198,7 +2198,7 @@
       "cost": 1500,
       "weight": 3.0,
       "description": [],
-      "isSrd": true,
+      "isCatalog": true,
       "createdAt": "<time>",
       "source": "srd",
       "system": {
@@ -40886,7 +40886,7 @@
             "| Superior healing | Rare | 8d4 + 8 |",
             "| Supreme healing | Very rare | 10d4 + 20 |"
           ],
-          "isSrd": true,
+          "isCatalog": true,
           "createdAt": "<time>",
           "source": "srd",
           "system": {
@@ -40941,7 +40941,7 @@
             "| Superior healing | Rare | 8d4 + 8 |",
             "| Supreme healing | Very rare | 10d4 + 20 |"
           ],
-          "isSrd": true,
+          "isCatalog": true,
           "createdAt": "<time>",
           "source": "srd",
           "system": {
@@ -41436,7 +41436,7 @@
               "| Superior healing | Rare | 8d4 + 8 |",
               "| Supreme healing | Very rare | 10d4 + 20 |"
             ],
-            "isSrd": true,
+            "isCatalog": true,
             "createdAt": "<time>",
             "source": "srd",
             "system": {
@@ -45620,7 +45620,7 @@
       "description": [
         "Una espada."
       ],
-      "isSrd": false,
+      "isCatalog": false,
       "createdAt": "<time>",
       "source": "homebrew",
       "system": {
@@ -46426,7 +46426,7 @@
       "description": [
         "Una espada."
       ],
-      "isSrd": false,
+      "isCatalog": false,
       "createdAt": "<time>",
       "source": "homebrew",
       "system": {
@@ -46470,7 +46470,7 @@
       "description": [
         "Una espada mejor."
       ],
-      "isSrd": false,
+      "isCatalog": false,
       "createdAt": "<time>",
       "source": "homebrew",
       "system": {
@@ -46514,7 +46514,7 @@
       "description": [
         "Una espada mejor."
       ],
-      "isSrd": false,
+      "isCatalog": false,
       "createdAt": "<time>",
       "source": "homebrew",
       "system": {

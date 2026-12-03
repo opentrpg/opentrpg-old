@@ -9,7 +9,7 @@ public static class ItemSources
 {
     public const string Homebrew = CatalogSources.Homebrew;
 
-    public static string Of(ItemTemplate item) => item.IsSrd ? item.Source : Homebrew;
+    public static string Of(ItemTemplate item) => item.IsCatalog ? item.Source : Homebrew;
 }
 
 public sealed record ItemSummaryDto(
@@ -42,7 +42,7 @@ public sealed record ItemDetailDto(
     int? Cost,
     decimal? Weight,
     IReadOnlyList<string> Description,
-    bool IsSrd,
+    bool IsCatalog,
     DateTimeOffset CreatedAt,
     string Source,
     JsonObject System)
@@ -50,7 +50,7 @@ public sealed record ItemDetailDto(
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
     public static ItemDetailDto From(ItemTemplate i, IItemSystem items) => new(
-        i.Id, i.CampaignId, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Cost, i.WeightLb, i.Description, i.IsSrd, i.CreatedAt,
+        i.Id, i.CampaignId, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Cost, i.WeightLb, i.Description, i.IsCatalog, i.CreatedAt,
         ItemSources.Of(i), items.DescribeTemplate(i))
     {
         LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),

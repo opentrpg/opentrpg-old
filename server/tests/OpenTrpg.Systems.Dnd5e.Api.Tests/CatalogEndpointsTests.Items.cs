@@ -31,7 +31,7 @@ public partial class CatalogEndpointsTests
         Assert.Equal(3m, longsword.WeightLb);
         Assert.Equal(("1d8", "Slashing", "1d10"), (longsword.DamageDice, longsword.DamageType, longsword.VersatileDice));
         Assert.Contains("versatile", longsword.Properties);
-        Assert.True(longsword.IsSrd);
+        Assert.True(longsword.IsCatalog);
         Assert.Null(longsword.Rarity);
     }
 

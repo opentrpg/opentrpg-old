@@ -601,7 +601,7 @@
     <value>El orden debe estar entre 0 y {0}.</value>
   </data>
   <data name="ItemSourceInvalid" xml:space="preserve">
-    <value>El origen debe ser all, srd o homebrew.</value>
+    <value>El origen debe ser all, catalog o homebrew.</value>
   </data>
   <data name="ItemStashCharacterNotInCampaign" xml:space="preserve">
     <value>El personaje no existe en la campaña.</value>

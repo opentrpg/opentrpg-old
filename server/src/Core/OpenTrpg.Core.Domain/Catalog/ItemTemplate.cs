@@ -35,7 +35,7 @@ public sealed class ItemTemplate : EntityBase
 
     public string? LocalizedNamesJson { get; private set; }
 
-    public bool IsSrd => CampaignId is null;
+    public bool IsCatalog => CampaignId is null;
 
     public bool IsVisibleIn(Guid campaignId) => CampaignId is null || CampaignId == campaignId;
 
@@ -55,9 +55,9 @@ public sealed class ItemTemplate : EntityBase
 
     public void UpdateHomebrew(ItemTemplateData data)
     {
-        if (IsSrd)
+        if (IsCatalog)
         {
-            throw DomainException.RuleViolation(Strings.CatalogSrdItemsReadOnly);
+            throw DomainException.RuleViolation(Strings.CatalogItemsReadOnly);
         }
 
         Apply(data);
@@ -76,11 +76,11 @@ public sealed class ItemTemplate : EntityBase
         LocalizedNamesJson = LocalizedNamesJson,
     };
 
-    public void UpdateSrd(ItemTemplateData data)
+    public void UpdateCatalog(ItemTemplateData data)
     {
-        if (!IsSrd)
+        if (!IsCatalog)
         {
-            throw DomainException.RuleViolation(Strings.CatalogOnlySrdItemsUpdatable);
+            throw DomainException.RuleViolation(Strings.CatalogOnlyCatalogItemsUpdatable);
         }
 
         Apply(data);
@@ -88,7 +88,7 @@ public sealed class ItemTemplate : EntityBase
 
     public void OverrideDescription(IReadOnlyList<string> description)
     {
-        if (!IsSrd)
+        if (!IsCatalog)
         {
             throw DomainException.RuleViolation(Strings.CatalogOnlyCatalogDescriptionOverridable);
         }

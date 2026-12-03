@@ -6,7 +6,7 @@ namespace OpenTrpg.Core.Application.Abstractions.Persistence;
 public enum ItemSource
 {
     All,
-    Srd,
+    Catalog,
     Homebrew,
 }
 

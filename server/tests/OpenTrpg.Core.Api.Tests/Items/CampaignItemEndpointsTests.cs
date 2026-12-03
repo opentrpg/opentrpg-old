@@ -34,7 +34,7 @@ public partial class CampaignItemEndpointsTests(CatalogApiFactory factory)
         var item = await s.Dm.CreateHomebrewAsync(s.CampaignId, Homebrew);
 
         var homebrew = await SearchAsync(s.Player, s.CampaignId, "source=homebrew");
-        var srdOnly = await SearchAsync(s.Player, s.CampaignId, "source=srd&search=espada");
+        var srdOnly = await SearchAsync(s.Player, s.CampaignId, "source=catalog&search=espada");
         var all = await SearchAsync(s.Player, s.CampaignId, "search=espada de la");
 
         var summary = Assert.Single(homebrew.Items);
@@ -70,7 +70,7 @@ public partial class CampaignItemEndpointsTests(CatalogApiFactory factory)
 
         Assert.Equal(HttpStatusCode.OK, asMember.StatusCode);
         var detail = (await asMember.Content.ReadFromJsonAsync<ItemDetailDto>())!;
-        Assert.Equal((item.Id, s.CampaignId, false), (detail.Id, detail.CampaignId, detail.IsSrd));
+        Assert.Equal((item.Id, s.CampaignId, false), (detail.Id, detail.CampaignId, detail.IsCatalog));
         Assert.Equal(HttpStatusCode.NotFound, asOutsider.StatusCode);
         Assert.Equal(HttpStatusCode.OK, srdAsOutsider.StatusCode);
     }

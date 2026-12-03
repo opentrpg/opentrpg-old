@@ -18,7 +18,7 @@ internal sealed class ItemTemplateRepository(AppDbContext db, IGameSystemRegistr
     {
         var query = source switch
         {
-            ItemSource.Srd => db.ItemTemplates.AsNoTracking().Where(x => x.CampaignId == null),
+            ItemSource.Catalog => db.ItemTemplates.AsNoTracking().Where(x => x.CampaignId == null),
             ItemSource.Homebrew => db.ItemTemplates.AsNoTracking().Where(x => x.CampaignId == campaignId),
             _ => db.ItemTemplates.AsNoTracking().Where(x => x.CampaignId == null || x.CampaignId == campaignId),
         };

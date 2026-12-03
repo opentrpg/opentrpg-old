@@ -32,6 +32,6 @@ internal sealed class ItemTemplateConfiguration : IEntityTypeConfiguration<ItemT
         builder.Property(x => x.SystemTags).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
 
-        builder.Ignore(x => x.IsSrd);
+        builder.Ignore(x => x.IsCatalog);
     }
 }

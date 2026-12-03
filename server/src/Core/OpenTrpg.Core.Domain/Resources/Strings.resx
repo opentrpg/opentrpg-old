@@ -99,11 +99,11 @@
   <data name="CatalogOnlyCatalogDescriptionOverridable" xml:space="preserve">
     <value>Only the description of catalog items can be overridden this way.</value>
   </data>
-  <data name="CatalogOnlySrdItemsUpdatable" xml:space="preserve">
-    <value>Only SRD items can be updated this way.</value>
+  <data name="CatalogOnlyCatalogItemsUpdatable" xml:space="preserve">
+    <value>Only catalog items can be updated this way.</value>
   </data>
-  <data name="CatalogSrdItemsReadOnly" xml:space="preserve">
-    <value>SRD items cannot be edited.</value>
+  <data name="CatalogItemsReadOnly" xml:space="preserve">
+    <value>Catalog items cannot be edited.</value>
   </data>
   <data name="ChangeRequestNotPending" xml:space="preserve">
     <value>The request is no longer pending.</value>

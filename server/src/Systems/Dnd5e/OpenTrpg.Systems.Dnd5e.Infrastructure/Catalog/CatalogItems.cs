@@ -22,7 +22,7 @@ internal static class CatalogItems
         {
             if (existing.TryGetValue(index, out var item))
             {
-                item.UpdateSrd(data);
+                item.UpdateCatalog(data);
             }
             else
             {

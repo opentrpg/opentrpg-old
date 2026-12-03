@@ -1,3 +1,4 @@
+from game import GAME
 from voices import fm, glide, noise, ping, tone
 
 BELL = ((1.0, 1.0, 1.0), (2.0, 0.3, 0.6), (2.76, 0.22, 0.4), (5.4, 0.06, 0.2))
@@ -125,4 +126,4 @@ CUES = (
     ('shop', 808, -9.0, shop),
     ('activation', 909, -8.5, activation),
     ('dice', 1010, -8.0, dice),
-)
+) + GAME

@@ -12,6 +12,12 @@ const soundCues = [
   'shop',
   'activation',
   'dice',
+  'spend',
+  'recover',
+  'damage',
+  'heal',
+  'down',
+  'concentration',
 ];
 
 void main() {

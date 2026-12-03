@@ -96,6 +96,12 @@ void main() {
         'shop',
         'activation',
         'dice',
+        'spend',
+        'recover',
+        'damage',
+        'heal',
+        'down',
+        'concentration',
       ],
     );
   });

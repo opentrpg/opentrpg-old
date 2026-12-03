@@ -8,7 +8,13 @@ enum AlertCue {
   turn('turn'),
   shop('shop'),
   activation('activation'),
-  dice('dice');
+  dice('dice'),
+  spend('spend'),
+  recover('recover'),
+  damage('damage'),
+  heal('heal'),
+  down('down'),
+  concentration('concentration');
 
   const AlertCue(this.id);
 

@@ -10,8 +10,8 @@ and caches the sounds; what plays and when stays in core alerts
   offline.
 - `GET .../catalog/event-sounds?campaignId=` -> `EventSound` (`event`, `sound`, `source`).
   `CampaignSounds.of` keeps only events whose name is an `AlertCue.id` (`level-up`, `rest`,
-  `message`, `request`, `approved`, `rejected`, `turn`, `shop`, `activation`, `dice`); other
-  names are ignored.
+  `message`, `request`, `approved`, `rejected`, `turn`, `shop`, `activation`, `dice`, `spend`,
+  `recover`, `damage`, `heal`, `down`, `concentration`); other names are ignored.
 - `GET .../catalog/sounds/{index}`: bytes; the strong ETag (quoted sha256) is the cache key;
   `If-None-Match` is sent only to revalidate a sound outside the campaign's list and a `304`
   keeps the cached file.

@@ -260,4 +260,17 @@ end, and quiet by default; none of them forces a screen or interrupts what the u
 - `activation`: a feature, item or spell is activated. A short rising shimmer.
 - `dice`: a dice roll. A short rattle that settles.
 
+Game cues follow what happens to a character in play. They are shorter and quieter than the
+others, so they can repeat during a fight without tiring the table.
+
+- `spend`: a class resource or a spell slot is spent. A tiny gem tick, under 0.15 s.
+- `recover`: resources come back (a rest applied to the sheet, a recovery feature). A soft rising
+  shimmer.
+- `damage`: the DM applies damage to your character. A dull low thud, never alarming.
+- `heal`: your character is healed. Two warm notes rising a fifth.
+- `down`: your character drops to 0 HP and must roll death saves. A low double heartbeat over a
+  falling tone; heavier than `damage`, never a scare.
+- `concentration`: a concentration save is failed and the effect ends. A held glassy tone that
+  cracks and fades.
+
 Don't use a sound as the only sign of an event; the screen always says it too.

@@ -13,7 +13,7 @@ wording and any settings screen belong to block 5.
   `AssetSoundPlayer` (`audioplayers`), which plays `assets/sounds/<cue id>.opus` only when the
   asset manifest lists it, so a cue without a file stays silent. Cue ids are fixed (`AlertCue.id`):
   `level-up`, `rest`, `message`, `request`, `approved`, `rejected`, `turn`, `shop`, `activation`,
-  `dice`.
+  `dice`, `spend`, `recover`, `damage`, `heal`, `down`, `concentration`.
 - The `.opus` files and the `assets/sounds/` declaration in both pubspecs come with the built-in
   sounds delivery (B4.5); the player only reads the asset manifest, so a missing file is silent.
 - `AlertSettings` (`alerts.*` preferences): enabled, sound, vibration, volume 0.7 and one flag

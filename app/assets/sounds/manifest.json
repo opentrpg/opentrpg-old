@@ -11,11 +11,35 @@
     "pcmSha256": "23ff1679da0efdd94d32422464062eb7bdde7cc28c79b334f452b9f7858d9c51",
     "peakDbfs": -7.5
   },
+  "concentration": {
+    "durationMs": 505,
+    "fileSha256": "03201b358442f1a1914b979a9f6bc5f56c5590742d4c7a05ba97e2858fb4fce8",
+    "pcmSha256": "0f5864909a6908b868352ee31dcc2b5228a0ef5a99e9ef4660e8ddc18a43c9a7",
+    "peakDbfs": -13.0
+  },
+  "damage": {
+    "durationMs": 265,
+    "fileSha256": "c5616a7d12cdc14d4bdd0760a49245fdd2d947e98f214b34a2e192a03255cb37",
+    "pcmSha256": "d9a6ae1af56678276f82b5fec795457157260578ea24f7c90d47f144041b16d4",
+    "peakDbfs": -11.0
+  },
   "dice": {
     "durationMs": 513,
     "fileSha256": "487a2b04b0de9ef4b1c59dda3c9d058ca60becb5a2bd1b5500ce970023dadb25",
     "pcmSha256": "2e01763e5c1f48c3043845d09931ad155f16cc8c93973e82fa49fd0914514e87",
     "peakDbfs": -8.0
+  },
+  "down": {
+    "durationMs": 785,
+    "fileSha256": "0a2bcf39ed78a7d1c0c6767a7ee933429e5b1cde8c9b74f01eb36ef1d6ef7b98",
+    "pcmSha256": "faca662cfd411f5c9141e6e8b26fdf6d7eee43a66cd5ad033d8ee5b526f2771e",
+    "peakDbfs": -10.5
+  },
+  "heal": {
+    "durationMs": 655,
+    "fileSha256": "c5c50615aae22322e5e82ee8ce91cb12d12a8ca5af1c4bd72ef246626808cb77",
+    "pcmSha256": "5feb8b1d6775f732d503a56f000e1f44cfaea6a3407c2629ba0082c05ffff9d9",
+    "peakDbfs": -12.0
   },
   "level-up": {
     "durationMs": 1505,
@@ -28,6 +52,12 @@
     "fileSha256": "ea48c98466c3cc71cc3e718e59db57b179b40987b248ff35dd5e5bd6ea7f2042",
     "pcmSha256": "e80601d00092ec6a7cc21f2ac16d3ed487f0988c25a40b544cbab86bce9027a1",
     "peakDbfs": -8.0
+  },
+  "recover": {
+    "durationMs": 465,
+    "fileSha256": "05e037dedc48dd632ab6e17418645892453ffa9bfd08c3f54612bcfc0357c409",
+    "pcmSha256": "d4fdf9105002c08ecc7ac155afdfab2d632e008b567456cf2d7f4e6b862c4e81",
+    "peakDbfs": -12.0
   },
   "rejected": {
     "durationMs": 685,
@@ -52,6 +82,12 @@
     "fileSha256": "c74edd94cbcbb8045731b54feef2280d407e3f06b92fb0fdc91931134440eeec",
     "pcmSha256": "167058bece47a3e08b68d41a5bffda41e9070b6df32ad5ecfbcf4a9fa04cc191",
     "peakDbfs": -9.0
+  },
+  "spend": {
+    "durationMs": 125,
+    "fileSha256": "94c1e59b56f7e363ad458304d69ee11633c18ad582eb773a339d126b93a3475a",
+    "pcmSha256": "7b42dae4ad0d566200db5b64fcb9a37e9fe44b4d0aee1052e6230a3b2f9aa763",
+    "peakDbfs": -14.0
   },
   "turn": {
     "durationMs": 955,

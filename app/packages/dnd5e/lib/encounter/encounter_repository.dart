@@ -19,6 +19,7 @@ class EncounterRepository {
   Future<Encounter> add(
     String campaignId, {
     String? characterId,
+    List<String>? characterIds,
     String? creatureIndex,
     int? count,
     int? initiative,
@@ -28,6 +29,7 @@ class EncounterRepository {
       '${path(campaignId)}/combatants',
       data: {
         'characterId': ?characterId,
+        'characterIds': ?characterIds,
         'creatureIndex': ?creatureIndex,
         'count': ?count,
         'initiative': ?initiative,

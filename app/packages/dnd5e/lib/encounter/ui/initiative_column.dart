@@ -31,8 +31,7 @@ class InitiativeColumn extends StatelessWidget {
     required this.onAddParty,
     required this.onEditInitiative,
     required this.onAddCreature,
-    required this.onAddNpc,
-    required this.onAddCharacter,
+    required this.onAddGroup,
   });
 
   final bool titled;
@@ -49,8 +48,7 @@ class InitiativeColumn extends StatelessWidget {
   final VoidCallback onAddParty;
   final ValueChanged<Combatant> onEditInitiative;
   final VoidCallback onAddCreature;
-  final VoidCallback onAddNpc;
-  final VoidCallback onAddCharacter;
+  final VoidCallback onAddGroup;
 
   @override
   Widget build(BuildContext context) {
@@ -161,23 +159,10 @@ class InitiativeColumn extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton(
-                    key: const Key('encounter-add-npc'),
-                    onPressed: canWrite ? onAddNpc : null,
+                    key: const Key('encounter-add-group'),
+                    onPressed: canWrite ? onAddGroup : null,
                     style: encounterAddButtonStyle,
-                    child: Text(l.encounterAddNpc, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton(
-                    key: const Key('encounter-add-character'),
-                    onPressed: canWrite ? onAddCharacter : null,
-                    style: encounterAddButtonStyle,
-                    child: Text(
-                      l.encounterAddCharacter,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    child: Text(l.encounterAddGroup, maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ),
               ],

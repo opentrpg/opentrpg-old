@@ -11,6 +11,7 @@ Future<FakeEncounterRepository> pumpEncounter(
   WidgetTester tester, {
   FakeEncounterRepository? encounter,
   Size size = wideScreen,
+  AppFakes? fakes,
 }) async {
   final repository =
       encounter ??
@@ -37,6 +38,7 @@ Future<FakeEncounterRepository> pumpEncounter(
     tester,
     location: '/campaigns/c1/encounter',
     size: size,
+    fakes: fakes,
     overrides: [encounterRepositoryProvider.overrideWithValue(repository)],
   );
   return repository;

@@ -505,10 +505,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get encounterAddCreature => '+ Monster';
 
   @override
-  String get encounterAddNpc => '+ NPC';
-
-  @override
-  String get encounterAddCharacter => '+ Character';
+  String get encounterAddGroup => '+ Whole party';
 
   @override
   String get encounterShortcutShiftT => 'Shift+T';
@@ -648,7 +645,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
       'opens its sheet on the right; Ctrl+click adds another and Shift+click, a range.';
 
   @override
-  String get toolRailHelpAdd => '+ Monster, + NPC, + Character';
+  String get toolRailHelpAdd => '+ Monster, + Whole party';
 
   @override
   String get toolRailHelpAddDoes => 'add combatants.';
@@ -1001,20 +998,22 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String addCharacterTitle(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {'npc': 'Add NPC', 'other': 'Add character'});
-    return '$_temp0';
-  }
-
-  @override
   String get addCharacterLoadError => 'The party could not be loaded.';
 
   @override
-  String addCharacterEmpty(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'npc': 'No active NPCs are left outside the combat. NPCs are the characters of the campaign without a player.',
-      'other': 'All the active characters are already in the combat.',
-    });
+  String get addGroupTitle => 'Add to the combat';
+
+  @override
+  String get addGroupEmpty => 'All the active characters are already in the combat.';
+
+  @override
+  String addGroupConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count',
+      zero: 'Add',
+    );
     return '$_temp0';
   }
 

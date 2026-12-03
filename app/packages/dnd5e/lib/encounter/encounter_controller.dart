@@ -35,6 +35,9 @@ class EncounterController extends AsyncNotifier<Encounter> {
 
   Future<void> addParty() => _write(() => _repository.add(campaignId, party: true));
 
+  Future<void> addCharacters(List<String> characterIds) =>
+      _write(() => _repository.add(campaignId, characterIds: characterIds));
+
   Future<void> addCharacter(String characterId) =>
       _write(() => _repository.add(campaignId, characterId: characterId));
 

@@ -7,6 +7,8 @@
 - A combatant is a creature of the compendium or a character of the campaign. A character
   without owner is an NPC. Players' characters are always allies; creatures start as enemies and
   NPCs as neutrals, and only those two can change attitude.
+- Several characters join in one write (`characterIds`); those already fighting are skipped, players
+  join as allies and NPCs as neutrals.
 - `initiative` is null until it is rolled. `isDown` means 0 hit points: a creature is dead, a
   character is dying.
 - A hit point change (`HitPointsChange`): a negative `delta` is damage (temporary hit points
@@ -62,6 +64,12 @@
   Shift selects a range from the last click. One selected combatant shows its sheet on the
   right; several show one hit point change for all of them. Rolling initiative uses d20 plus
   the bonus for creatures and NPCs; the players write their own roll on their row.
+
+## Adding combatants
+- "+ Whole party" lists the active characters out of the fight: the players (with an owner)
+  checked, then the NPCs unchecked. One confirm adds the chosen ones in a single request, so the
+  fight does not reorder while the DM chooses. "+ Monster" opens the creature search. An empty
+  fight's "Add the party" (or "Start combat") adds every player at once without asking.
 
 ## Windows
 - Characters: the players first, then the NPCs, with class, level and hit points. A click opens

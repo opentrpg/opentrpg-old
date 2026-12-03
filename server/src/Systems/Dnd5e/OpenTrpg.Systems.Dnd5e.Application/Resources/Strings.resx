@@ -1438,7 +1438,7 @@
     <value>The request content is not a valid sheet edit.</value>
   </data>
   <data name="EncounterAddTarget" xml:space="preserve">
-    <value>Specify a character, a creature or the party, only one of them.</value>
+    <value>Specify a character, several characters, a creature or the party, only one of them.</value>
   </data>
   <data name="EncounterAttitudeInvalid" xml:space="preserve">
     <value>The attitude must be {0}.</value>
@@ -1451,6 +1451,9 @@
   </data>
   <data name="EncounterChangeNull" xml:space="preserve">
     <value>The change cannot be null.</value>
+  </data>
+  <data name="EncounterCharacterIdsInvalid" xml:space="preserve">
+    <value>Pick between 1 and {0} different characters.</value>
   </data>
   <data name="EncounterCharacterInvalid" xml:space="preserve">
     <value>Specify a valid character.</value>
@@ -1501,7 +1504,7 @@
     <value>There is no fight in progress.</value>
   </data>
   <data name="EncounterPartyDefaults" xml:space="preserve">
-    <value>The party joins with its own names, no initiative and as allies.</value>
+    <value>A group joins with its own names and no initiative.</value>
   </data>
   <data name="EncounterPortraitInvalid" xml:space="preserve">
     <value>The image must be a portrait uploaded to this campaign.</value>

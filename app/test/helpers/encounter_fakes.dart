@@ -21,6 +21,7 @@ class FakeEncounterRepository implements EncounterRepository {
   Object? error;
   final List<List<HitPointsChange>> hitPointCalls = [];
   final List<String> added = [];
+  final List<List<String>> groups = [];
 
   List<Combatant> _ordered() {
     final list = [...combatants];
@@ -50,12 +51,20 @@ class FakeEncounterRepository implements EncounterRepository {
   Future<Encounter> add(
     String campaignId, {
     String? characterId,
+    List<String>? characterIds,
     String? creatureIndex,
     int? count,
     int? initiative,
     bool party = false,
   }) async {
     if (error != null) throw error!;
+    if (characterIds != null) {
+      groups.add(characterIds);
+      for (final id in characterIds) {
+        combatants.add(makeCharacterCombatant(id: id, characterId: id, name: id));
+      }
+      return _state;
+    }
     if (party) {
       for (final member in this.party) {
         if (combatants.every((c) => c.characterId != member.characterId)) combatants.add(member);

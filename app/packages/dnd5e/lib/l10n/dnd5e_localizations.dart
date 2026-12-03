@@ -831,17 +831,11 @@ abstract class Dnd5eLocalizations {
   /// **'+ Monster'**
   String get encounterAddCreature;
 
-  /// No description provided for @encounterAddNpc.
+  /// No description provided for @encounterAddGroup.
   ///
   /// In en, this message translates to:
-  /// **'+ NPC'**
-  String get encounterAddNpc;
-
-  /// No description provided for @encounterAddCharacter.
-  ///
-  /// In en, this message translates to:
-  /// **'+ Character'**
-  String get encounterAddCharacter;
+  /// **'+ Whole party'**
+  String get encounterAddGroup;
 
   /// No description provided for @encounterShortcutShiftT.
   ///
@@ -1092,7 +1086,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @toolRailHelpAdd.
   ///
   /// In en, this message translates to:
-  /// **'+ Monster, + NPC, + Character'**
+  /// **'+ Monster, + Whole party'**
   String get toolRailHelpAdd;
 
   /// No description provided for @toolRailHelpAddDoes.
@@ -1677,23 +1671,29 @@ abstract class Dnd5eLocalizations {
   /// **'Add {count}'**
   String addCreatureAddCount(int count);
 
-  /// No description provided for @addCharacterTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{kind, select, npc{Add NPC} other{Add character}}'**
-  String addCharacterTitle(String kind);
-
   /// No description provided for @addCharacterLoadError.
   ///
   /// In en, this message translates to:
   /// **'The party could not be loaded.'**
   String get addCharacterLoadError;
 
-  /// No description provided for @addCharacterEmpty.
+  /// No description provided for @addGroupTitle.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, npc{No active NPCs are left outside the combat. NPCs are the characters of the campaign without a player.} other{All the active characters are already in the combat.}}'**
-  String addCharacterEmpty(String kind);
+  /// **'Add to the combat'**
+  String get addGroupTitle;
+
+  /// No description provided for @addGroupEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'All the active characters are already in the combat.'**
+  String get addGroupEmpty;
+
+  /// No description provided for @addGroupConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Add} other{Add {count}}}'**
+  String addGroupConfirm(int count);
 
   /// No description provided for @addCharacterNpcClasses.
   ///

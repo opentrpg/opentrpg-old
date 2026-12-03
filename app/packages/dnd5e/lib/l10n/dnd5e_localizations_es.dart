@@ -515,10 +515,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterAddCreature => '+ Monstruo';
 
   @override
-  String get encounterAddNpc => '+ PNJ';
-
-  @override
-  String get encounterAddCharacter => '+ Personaje';
+  String get encounterAddGroup => '+ Todo el grupo';
 
   @override
   String get encounterShortcutShiftT => 'Mayús+T';
@@ -656,7 +653,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'abre su hoja a la derecha; Ctrl+clic suma otro y Mayús+clic, un tramo.';
 
   @override
-  String get toolRailHelpAdd => '+ Monstruo, + PNJ, + Personaje';
+  String get toolRailHelpAdd => '+ Monstruo, + Todo el grupo';
 
   @override
   String get toolRailHelpAddDoes => 'suman combatientes.';
@@ -1007,20 +1004,22 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String addCharacterTitle(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {'npc': 'Añadir PNJ', 'other': 'Añadir personaje'});
-    return '$_temp0';
-  }
-
-  @override
   String get addCharacterLoadError => 'No se pudo cargar el grupo.';
 
   @override
-  String addCharacterEmpty(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'npc': 'No quedan PNJ activos fuera del combate. Los PNJ son los personajes de la campaña sin jugador.',
-      'other': 'Todos los personajes activos ya están en el combate.',
-    });
+  String get addGroupTitle => 'Añadir al combate';
+
+  @override
+  String get addGroupEmpty => 'Todos los personajes activos ya están en el combate.';
+
+  @override
+  String addGroupConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Añadir $count',
+      zero: 'Añadir',
+    );
     return '$_temp0';
   }
 

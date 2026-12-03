@@ -37,7 +37,7 @@ public static class EncounterEndpoints
         group.MapPost("/combatants", async (Guid campaignId, AddCombatantRequest request, ClaimsPrincipal user, EncounterHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.AddAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("AddCombatant")
-            .WithSummary("Adds an active character ({ characterId }), a creature from the compendium ({ creatureIndex, count? }) or all the missing player characters ({ party: true }) with optional name, initiative and attitude. Creatures are Enemy by default, NPCs Neutral and player characters Ally. Requires at least DM.")
+            .WithSummary("Adds an active character ({ characterId }), a creature from the compendium ({ creatureIndex, count? }), several active characters at once ({ characterIds: [...] }; those already fighting are skipped) or all the missing player characters ({ party: true }); one character or creature takes an optional name, initiative and attitude. Creatures are Enemy by default, NPCs Neutral and player characters Ally. Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

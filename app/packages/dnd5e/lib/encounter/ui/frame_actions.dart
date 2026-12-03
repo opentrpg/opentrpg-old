@@ -94,11 +94,11 @@ mixin FrameActions on FrameDockLayout {
     await runTableAction(context, () => controller.addCreature(pick.index, count: pick.count));
   }
 
-  Future<void> addCharacter(Encounter encounter, {required bool npcs}) async {
+  Future<void> addGroup(Encounter encounter) async {
     final inFight = {for (final c in encounter.combatants) ?c.characterId};
-    final id = await pickCharacter(context, campaignId: campaignId, inFight: inFight, npcs: npcs);
-    if (id == null || !mounted) return;
-    await runTableAction(context, () => controller.addCharacter(id));
+    final ids = await pickGroup(context, campaignId: campaignId, inFight: inFight);
+    if (ids == null || ids.isEmpty || !mounted) return;
+    await runTableAction(context, () => controller.addCharacters(ids));
   }
 
   Future<void> rollInitiative(Encounter encounter) async {

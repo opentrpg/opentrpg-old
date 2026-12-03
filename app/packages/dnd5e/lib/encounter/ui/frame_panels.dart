@@ -129,8 +129,7 @@ mixin FramePanels on FrameWindows {
         onAddParty: () => runTableAction(context, controller.addParty),
         onEditInitiative: editInitiativeOf,
         onAddCreature: addCreature,
-        onAddNpc: () => addCharacter(encounter, npcs: true),
-        onAddCharacter: () => addCharacter(encounter, npcs: false),
+        onAddGroup: () => addGroup(encounter),
       );
     },
   );

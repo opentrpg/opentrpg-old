@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/session/ui/character_picker.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
-import 'package:opentrpg_dnd5e/encounter/ui/character_dialog.dart';
+import 'package:opentrpg_dnd5e/encounter/ui/group_dialog.dart';
 import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 import 'package:opentrpg_dnd5e/session/data/party_repository.dart';
 
@@ -60,15 +60,11 @@ void main() {
     expect(find.text('Elara'), findsOneWidget);
   });
 
-  for (final npcs in [false, true]) {
-    testWidgets('adding ${npcs ? 'an NPC' : 'a character'} to a fight shows class and level', (
-      tester,
-    ) async {
-      await _open(
-        tester,
-        (context) => pickCharacter(context, campaignId: 'c1', inFight: const {}, npcs: npcs),
-      );
-      expect(find.text(npcs ? 'NPC · Rogue 3' : 'Player · Fighter 3'), findsOneWidget);
-    });
-  }
+  testWidgets('adding the party to a fight shows class and level for players and NPCs', (
+    tester,
+  ) async {
+    await _open(tester, (context) => pickGroup(context, campaignId: 'c1', inFight: const {}));
+    expect(find.text('Player · Fighter 3'), findsOneWidget);
+    expect(find.text('NPC · Rogue 3'), findsOneWidget);
+  });
 }

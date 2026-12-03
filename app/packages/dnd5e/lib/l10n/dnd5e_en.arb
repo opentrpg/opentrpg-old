@@ -500,8 +500,7 @@
   "encounterNobodyMessage": "Start with the party, then add the monsters.",
   "encounterAddParty": "Add the party",
   "encounterAddCreature": "+ Monster",
-  "encounterAddNpc": "+ NPC",
-  "encounterAddCharacter": "+ Character",
+  "encounterAddGroup": "+ Whole party",
   "encounterShortcutShiftT": "Shift+T",
   "encounterShortcutShiftI": "Shift+I",
   "encounterHintGroupFight": "Combat",
@@ -560,7 +559,7 @@
   "toolRailHelpFilterDoes": "shows only the allies, the neutrals or the enemies.",
   "toolRailHelpRow": "A row",
   "toolRailHelpRowDoes": "opens its sheet on the right; Ctrl+click adds another and Shift+click, a range.",
-  "toolRailHelpAdd": "+ Monster, + NPC, + Character",
+  "toolRailHelpAdd": "+ Monster, + Whole party",
   "toolRailHelpAddDoes": "add combatants.",
   "toolRailHelpTurnsKey": "T / Shift+T",
   "toolRailHelpTurnsKeyDoes": "next turn / previous turn",
@@ -813,20 +812,14 @@
       }
     }
   },
-  "addCharacterTitle": "{kind, select, npc{Add NPC} other{Add character}}",
-  "@addCharacterTitle": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      }
-    }
-  },
   "addCharacterLoadError": "The party could not be loaded.",
-  "addCharacterEmpty": "{kind, select, npc{No active NPCs are left outside the combat. NPCs are the characters of the campaign without a player.} other{All the active characters are already in the combat.}}",
-  "@addCharacterEmpty": {
+  "addGroupTitle": "Add to the combat",
+  "addGroupEmpty": "All the active characters are already in the combat.",
+  "addGroupConfirm": "{count, plural, =0{Add} other{Add {count}}}",
+  "@addGroupConfirm": {
     "placeholders": {
-      "kind": {
-        "type": "String"
+      "count": {
+        "type": "int"
       }
     }
   },

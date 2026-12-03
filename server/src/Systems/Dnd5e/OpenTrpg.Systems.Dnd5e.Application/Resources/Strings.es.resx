@@ -1438,7 +1438,7 @@
     <value>El contenido de la solicitud no es una edición de hoja válida.</value>
   </data>
   <data name="EncounterAddTarget" xml:space="preserve">
-    <value>Indica un personaje, una criatura o el grupo, uno solo.</value>
+    <value>Indica un personaje, varios personajes, una criatura o el grupo, solo una opción.</value>
   </data>
   <data name="EncounterAttitudeInvalid" xml:space="preserve">
     <value>La actitud debe ser {0}.</value>
@@ -1451,6 +1451,9 @@
   </data>
   <data name="EncounterChangeNull" xml:space="preserve">
     <value>El cambio no puede ser nulo.</value>
+  </data>
+  <data name="EncounterCharacterIdsInvalid" xml:space="preserve">
+    <value>Elige entre 1 y {0} personajes distintos.</value>
   </data>
   <data name="EncounterCharacterInvalid" xml:space="preserve">
     <value>Indica un personaje válido.</value>
@@ -1501,7 +1504,7 @@
     <value>No hay un combate en curso.</value>
   </data>
   <data name="EncounterPartyDefaults" xml:space="preserve">
-    <value>El grupo entra con sus nombres, sin iniciativa y como aliado.</value>
+    <value>Un grupo entra con sus nombres y sin iniciativa.</value>
   </data>
   <data name="EncounterPortraitInvalid" xml:space="preserve">
     <value>La imagen debe ser un retrato subido a esta campaña.</value>

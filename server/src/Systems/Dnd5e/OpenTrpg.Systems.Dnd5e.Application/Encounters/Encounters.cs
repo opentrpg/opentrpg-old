@@ -45,7 +45,12 @@ public sealed record EncounterDto(int Round, Guid? ActiveCombatantId, IReadOnlyL
     public IReadOnlyList<Characters.Entities.EntityDamageOutcomeDto>? EntityDamage { get; init; }
 }
 
-public sealed record AddCombatantRequest(Guid? CharacterId, string? CreatureIndex, string? Name = null, int? Initiative = null, string? Attitude = null, int? Count = null, bool? Party = null);
+public sealed record AddCombatantRequest(Guid? CharacterId, string? CreatureIndex, string? Name = null, int? Initiative = null, string? Attitude = null, int? Count = null, bool? Party = null)
+{
+    public IReadOnlyList<Guid>? CharacterIds { get; init; }
+
+    internal bool IsGroup => Party == true || CharacterIds is not null;
+}
 
 public sealed class AddCombatantRequestValidator : AbstractValidator<AddCombatantRequest>
 {
@@ -54,7 +59,7 @@ public sealed class AddCombatantRequestValidator : AbstractValidator<AddCombatan
     public AddCombatantRequestValidator()
     {
         RuleFor(x => x)
-            .Must(x => (x.CharacterId is not null ? 1 : 0) + (x.CreatureIndex is not null ? 1 : 0) + (x.Party == true ? 1 : 0) == 1)
+            .Must(x => (x.CharacterId is not null ? 1 : 0) + (x.CreatureIndex is not null ? 1 : 0) + (x.Party == true ? 1 : 0) + (x.CharacterIds is not null ? 1 : 0) == 1)
             .WithMessage(_ => Strings.EncounterAddTarget)
             .OverridePropertyName("characterId");
         RuleFor(x => x.CharacterId).NotEqual(Guid.Empty).WithMessage(_ => Strings.EncounterCharacterInvalid);
@@ -66,9 +71,13 @@ public sealed class AddCombatantRequestValidator : AbstractValidator<AddCombatan
         RuleFor(x => x.Initiative).InclusiveBetween(EncounterCombatant.MinInitiative, EncounterCombatant.MaxInitiative).WithMessage(_ => EncounterRules.InitiativeMessage);
         RuleFor(x => x.Attitude).Must(EnumNames.IsValid<CombatantAttitude>).When(x => x.Attitude is not null).WithMessage(_ => EncounterRules.AttitudeMessage);
         RuleFor(x => x.Count).InclusiveBetween(1, MaxCount).WithMessage(_ => string.Format(Strings.EncounterCountRange, MaxCount));
-        RuleFor(x => x.Count).Null().When(x => x.CharacterId is not null || x.Party == true).WithMessage(_ => Strings.EncounterCharacterOnce);
-        RuleFor(x => x).Must(x => x.Name is null && x.Initiative is null && x.Attitude is null).When(x => x.Party == true)
+        RuleFor(x => x.Count).Null().When(x => x.CharacterId is not null || x.IsGroup).WithMessage(_ => Strings.EncounterCharacterOnce);
+        RuleFor(x => x).Must(x => x.Name is null && x.Initiative is null && x.Attitude is null).When(x => x.IsGroup)
             .WithMessage(_ => Strings.EncounterPartyDefaults).OverridePropertyName("party");
+        RuleFor(x => x.CharacterIds!)
+            .Must(ids => ids.Count is > 0 and <= Dnd5eEncounter.MaxCombatants && ids.All(id => id != Guid.Empty) && ids.Distinct().Count() == ids.Count)
+            .When(x => x.CharacterIds is not null)
+            .WithMessage(_ => string.Format(Strings.EncounterCharacterIdsInvalid, Dnd5eEncounter.MaxCombatants));
     }
 }
 

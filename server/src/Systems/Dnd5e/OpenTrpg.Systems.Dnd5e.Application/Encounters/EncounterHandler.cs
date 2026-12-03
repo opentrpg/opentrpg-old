@@ -41,15 +41,17 @@ public sealed partial class EncounterHandler(
         var encounter = await GetOrCreateAsync(campaignId, now, cancellationToken);
         var attitude = request.Attitude is null ? (CombatantAttitude?)null : EnumNames.Parse<CombatantAttitude>(request.Attitude);
 
-        if (request.Party == true)
+        if (request.IsGroup)
         {
-            var missing = characters
-                .Where(c => c.OwnerUserId is not null && encounter.Combatants.All(x => x.CharacterId != c.Id))
-                .ToList();
+            var chosen = request.Party == true
+                ? characters.Where(c => c.OwnerUserId is not null).ToList()
+                : Dnd5ePartyLoader.Select(characters, request.CharacterIds);
+            var missing = chosen.Where(c => encounter.Combatants.All(x => x.CharacterId != c.Id)).ToList();
             var bonuses = await sheets.CalculateManyAsync(missing, cancellationToken);
             foreach (var character in missing)
             {
-                encounter.AddCharacter(character.Id, character.Name, bonuses[character.Id].Initiative, CombatantAttitude.Ally, now);
+                var side = character.OwnerUserId is null ? CombatantAttitude.Neutral : CombatantAttitude.Ally;
+                encounter.AddCharacter(character.Id, character.Name, bonuses[character.Id].Initiative, side, now);
             }
 
             await entityCombatants.CloseSlotWindowsAsync([.. missing.Select(c => c.Id)], now, cancellationToken);

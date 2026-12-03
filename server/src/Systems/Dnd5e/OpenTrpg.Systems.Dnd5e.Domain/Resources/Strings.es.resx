@@ -21,6 +21,9 @@
   <data name="CatalogConditionNoArmor" xml:space="preserve">
     <value>sin armadura</value>
   </data>
+  <data name="CatalogConditionNoArmorNoShield" xml:space="preserve">
+    <value>sin armadura ni escudo</value>
+  </data>
   <data name="CatalogConditionOneHandedMelee" xml:space="preserve">
     <value>con un arma cuerpo a cuerpo a una mano y ninguna otra arma</value>
   </data>
@@ -908,9 +911,6 @@
   </data>
   <data name="SheetSourceUnarmored" xml:space="preserve">
     <value>Sin armadura</value>
-  </data>
-  <data name="SheetSourceUnarmoredDefense" xml:space="preserve">
-    <value>Defensa sin armadura ({0})</value>
   </data>
   <data name="SheetSourceUsesLimit" xml:space="preserve">
     <value>Límite de usos (999)</value>

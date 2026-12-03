@@ -98,7 +98,8 @@ public static partial class SheetCalculator
         bool FeatureApplies(FeatureModifier m) =>
             m.Condition is null
             || (m.Condition == ModifierConditions.WearingArmor && _gear.WearsArmor)
-            || (m.Condition == ModifierConditions.NoArmor && !_gear.WearsArmor);
+            || (m.Condition == ModifierConditions.NoArmor && !_gear.WearsArmor)
+            || (m.Condition == ModifierConditions.NoArmorNoShield && !_gear.WearsArmor && !_gear.HasShield);
 
         BreakdownBuilder Bonuses(BreakdownBuilder builder, ItemModifierKind kind, string? target = null)
         {

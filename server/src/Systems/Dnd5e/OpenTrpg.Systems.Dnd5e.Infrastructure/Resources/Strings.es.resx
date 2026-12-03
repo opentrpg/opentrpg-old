@@ -351,6 +351,9 @@
   <data name="PackLevelUsesObject" xml:space="preserve">
     <value>Debe ser un objeto { "nivel": usos }.</value>
   </data>
+  <data name="PackMartialArtsFieldsOnly" xml:space="preserve">
+    <value>dieByLevel, weapons y simpleMelee solo van con MartialArts.</value>
+  </data>
   <data name="PackMaxCharacters" xml:space="preserve">
     <value>No puede superar los {0} caracteres.</value>
   </data>
@@ -407,6 +410,9 @@
   </data>
   <data name="PackModifierNoTarget" xml:space="preserve">
     <value>Este tipo de modificador no admite objetivo.</value>
+  </data>
+  <data name="PackModifierNoValue" xml:space="preserve">
+    <value>Este tipo no lleva valor.</value>
   </data>
   <data name="PackMoreErrors" xml:space="preserve">
     <value>… y {0} errores más.</value>

@@ -35,8 +35,6 @@ public static partial class SheetCalculator
     private const string InvestigationSkill = "investigation";
     private const string InsightSkill = "insight";
 
-    private const string Barbarian = "barbarian";
-    private const string Monk = "monk";
     private const string Warlock = "warlock";
     private const string PerceptionSkill = "perception";
     private const string SkillProficiencyPrefix = "skill-";

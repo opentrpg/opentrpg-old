@@ -21,6 +21,9 @@
   <data name="CatalogConditionNoArmor" xml:space="preserve">
     <value>while wearing no armor</value>
   </data>
+  <data name="CatalogConditionNoArmorNoShield" xml:space="preserve">
+    <value>while wearing no armor and no shield</value>
+  </data>
   <data name="CatalogConditionOneHandedMelee" xml:space="preserve">
     <value>with a one-handed melee weapon and no other weapon</value>
   </data>
@@ -908,9 +911,6 @@
   </data>
   <data name="SheetSourceUnarmored" xml:space="preserve">
     <value>Unarmored</value>
-  </data>
-  <data name="SheetSourceUnarmoredDefense" xml:space="preserve">
-    <value>Unarmored Defense ({0})</value>
   </data>
   <data name="SheetSourceUsesLimit" xml:space="preserve">
     <value>Uses limit (999)</value>

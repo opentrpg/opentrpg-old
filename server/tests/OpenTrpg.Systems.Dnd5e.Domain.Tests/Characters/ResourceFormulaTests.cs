@@ -166,7 +166,7 @@ public class ResourceFormulaTests
         Assert.Equal(("tactics-dice", 5, ResourceRecharge.ShortRest, "d10", "Ventaja táctica (level 3)"), (template.Key, template.Max, template.Recharge, template.Dice, template.Source));
         Assert.Equal("5 = feature:Ventaja táctica (level 3), table from level 7 5", ItemModifierTests.Text(template.Breakdown!));
 
-        character.SyncAutoResources([.. TestClassResources.For(character), .. sheet.ChoiceResources]);
+        character.SyncAutoResources([.. SrdFeatures.Resources(character), .. sheet.ChoiceResources]);
         var resource = Assert.Single(character.Resources, r => r.Key == "tactics-dice");
         Assert.Equal((5, true), (resource.Max, resource.IsAuto));
     }
@@ -178,7 +178,7 @@ public class ResourceFormulaTests
     [InlineData(15, "d12")]
     public void Bardic_inspiration_carries_its_die(int level, string die)
     {
-        var template = Assert.Single(TestClassResources.For(NewCharacter(abilities: Scores(cha: 16), classes: [new ClassEntry("bard", null, level)])));
+        var template = Assert.Single(SrdFeatures.Resources(NewCharacter(abilities: Scores(cha: 16), classes: [new ClassEntry("bard", null, level)])));
 
         Assert.Equal(("bardic-inspiration", 3, die), (template.Key, template.Max, template.Dice));
     }

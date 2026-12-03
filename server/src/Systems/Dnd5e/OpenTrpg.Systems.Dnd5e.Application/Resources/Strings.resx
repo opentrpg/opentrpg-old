@@ -756,6 +756,9 @@
   <data name="CharPreviewInitiative" xml:space="preserve">
     <value>Initiative</value>
   </data>
+  <data name="CharPreviewMartialArts" xml:space="preserve">
+    <value>Martial arts die for unarmed strikes and its weapons</value>
+  </data>
   <data name="CharPreviewPassiveInsight" xml:space="preserve">
     <value>Passive Insight</value>
   </data>

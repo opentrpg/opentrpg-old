@@ -756,6 +756,9 @@
   <data name="CharPreviewInitiative" xml:space="preserve">
     <value>Iniciativa</value>
   </data>
+  <data name="CharPreviewMartialArts" xml:space="preserve">
+    <value>Dado de artes marciales para golpes sin armas y sus armas</value>
+  </data>
   <data name="CharPreviewPassiveInsight" xml:space="preserve">
     <value>Perspicacia pasiva</value>
   </data>

@@ -71,6 +71,7 @@ internal sealed partial class PackWriter
 
         json["description"] = Strings(feature.Description);
         Put(json, "resource", SrdClassResources.For(feature.Index));
+        Put(json, "modifiers", SrdClassModifiers.For(feature.Index));
         return json;
     }
 

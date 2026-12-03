@@ -4,17 +4,22 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-internal static class TestClassResources
+internal static class SrdFeatures
 {
-    private static readonly Lazy<IReadOnlyList<FeatureDefinition>> SrdFeatures = new(Load);
+    private static readonly Lazy<IReadOnlyList<FeatureDefinition>> Features = new(Load);
 
-    public static IReadOnlyList<ResourceTemplate> For(Dnd5eCharacter character)
+    public static ChoiceEffects Effects(Dnd5eCharacter character) => ChoiceEffects.None with
     {
-        var effects = ChoiceEffects.FeatureResources(character, SrdFeatures.Value);
+        Resources = [.. ChoiceEffects.FeatureResources(character, Features.Value)],
+        Modifiers = [.. ChoiceEffects.FeatureModifiers(character, Features.Value)],
+    };
+
+    public static IReadOnlyList<ResourceTemplate> Resources(Dnd5eCharacter character)
+    {
         var classes = TestCatalog.Classes
             .Concat(character.Classes.Where(c => TestCatalog.Classes.All(k => k.Index != c.ClassIndex)).Select(c => new ClassInfo { Index = c.ClassIndex, HitDie = 8 }))
             .ToList();
-        var sheet = SheetCalculator.Calculate(new SheetInput(character, classes, null, null, TestCatalog.Skills, null, ChoiceEffects.None with { Resources = [.. effects] }));
+        var sheet = SheetCalculator.Calculate(new SheetInput(character, classes, null, null, TestCatalog.Skills, null, Effects(character)));
         return sheet.ChoiceResources
             .GroupBy(t => t.Key, StringComparer.Ordinal)
             .Select(g => g.MaxBy(t => t.Max)!)
@@ -44,7 +49,7 @@ internal static class TestClassResources
         {
             foreach (var feature in level!["features"]?.AsArray() ?? [])
             {
-                if (feature!["resource"] is { } resource)
+                if (feature!["resource"] is not null || feature["modifiers"] is not null)
                 {
                     result.Add(new FeatureDefinition
                     {
@@ -53,7 +58,8 @@ internal static class TestClassResources
                         ClassIndex = classIndex,
                         SubclassIndex = subclassIndex,
                         Level = level["level"]!.GetValue<int>(),
-                        ResourceJson = resource.ToJsonString(),
+                        ResourceJson = feature["resource"]?.ToJsonString(),
+                        ModifiersJson = feature["modifiers"]?.ToJsonString(),
                     });
                 }
             }

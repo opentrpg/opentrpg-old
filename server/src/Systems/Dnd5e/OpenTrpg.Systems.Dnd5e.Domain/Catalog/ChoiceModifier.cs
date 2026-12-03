@@ -16,10 +16,13 @@ public sealed record ChoiceModifier(ItemModifierKind Kind, string? Target, int V
 
     public bool AllowShield { get; init; } = true;
 
+    public MartialArtsRule? MartialArts { get; init; }
+
     public bool Equals(ChoiceModifier? other) =>
         other is not null
         && (Kind, Target, Value, Condition, Formula, AllowShield) == (other.Kind, other.Target, other.Value, other.Condition, other.Formula, other.AllowShield)
-        && Abilities.SequenceEqual(other.Abilities, StringComparer.Ordinal);
+        && Abilities.SequenceEqual(other.Abilities, StringComparer.Ordinal)
+        && Equals(MartialArts, other.MartialArts);
 
     public override int GetHashCode() => HashCode.Combine(Kind, Target, Value, Condition, Formula, AllowShield, Abilities.Count);
 }

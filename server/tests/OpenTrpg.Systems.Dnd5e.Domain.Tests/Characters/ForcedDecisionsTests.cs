@@ -68,7 +68,7 @@ public partial class ForcedDecisionsTests
 
     private static Dnd5eCharacter WithResources(Dnd5eCharacter character)
     {
-        character.SyncAutoResources(TestClassResources.For(character));
+        character.SyncAutoResources(SrdFeatures.Resources(character));
         return character;
     }
 

@@ -19,7 +19,7 @@ public static partial class CombatCalculator
             var ranged = IsRanged(item);
             var firearm = HasProperty(item, FirearmProperty);
             var context = new WeaponContext(ranged, !ranged && HasProperty(item, TwoHanded), _equippedWeapons.Count > 1) { Firearm = firearm };
-            var monkWeapon = _martialArtsDie is not null && IsMonkWeapon(weapon);
+            var monkWeapon = _martialArts is not null && IsMonkWeapon(weapon, _martialArts);
             var useDex = IsRanged(item) || ((HasProperty(item, Finesse) || monkWeapon) && _dex > _str);
             var ability = useDex ? Abilities.Dex : Abilities.Str;
             var proficient = IsProficient(_weaponKeys, weapon);

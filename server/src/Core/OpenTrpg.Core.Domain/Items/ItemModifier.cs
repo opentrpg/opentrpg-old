@@ -47,6 +47,8 @@ public enum ItemModifierKind
     ResourceMaxBonus,
 
     PowerAttack,
+
+    MartialArts,
 }
 
 public sealed record ItemModifier(ItemModifierKind Kind, string? Target, int Value)

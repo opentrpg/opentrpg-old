@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.5",
+  "version": "5.1.6",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "skills": [
     {
@@ -3760,6 +3760,18 @@
               "name": "Unarmored Defense",
               "description": [
                 "While you are not wearing any armor, your Armor Class equals 10 + your Dexterity modifier + your Constitution modifier. You can use a shield and still gain this benefit."
+              ],
+              "modifiers": [
+                {
+                  "kind": "ArmorClassFormula",
+                  "value": 10,
+                  "abilities": [
+                    "dex",
+                    "con"
+                  ],
+                  "allowShield": true,
+                  "condition": "noArmor"
+                }
               ]
             }
           ],
@@ -8688,6 +8700,18 @@
               "name": "Unarmored Defense",
               "description": [
                 "Beginning at 1st level, while you are wearing no armor and not wielding a shield, your AC equals 10 + your Dexterity modifier + your Wisdom modifier."
+              ],
+              "modifiers": [
+                {
+                  "kind": "ArmorClassFormula",
+                  "value": 10,
+                  "abilities": [
+                    "dex",
+                    "wis"
+                  ],
+                  "allowShield": false,
+                  "condition": "noArmorNoShield"
+                }
               ]
             },
             {
@@ -8700,6 +8724,21 @@
                 "- You can roll a d4 in place of the normal damage of your unarmed strike or monk weapon. This die changes as you gain monk levels, as shown in the Martial Arts column of Table: The Monk.",
                 "- When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make one unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven't already taken a bonus action this turn.",
                 "Certain monasteries use specialized forms of the monk weapons. For example, you might use a club that is two lengths of wood connected by a short chain (called a nunchaku) or a sickle with a shorter, straighter blade (called a kama). Whatever name you use for a monk weapon, you can use the game statistics provided for the weapon."
+              ],
+              "modifiers": [
+                {
+                  "kind": "MartialArts",
+                  "dieByLevel": {
+                    "1": "d4",
+                    "5": "d6",
+                    "11": "d8",
+                    "17": "d10"
+                  },
+                  "weapons": [
+                    "shortsword"
+                  ],
+                  "simpleMelee": true
+                }
               ]
             }
           ],

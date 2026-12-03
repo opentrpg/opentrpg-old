@@ -91,6 +91,16 @@ internal sealed partial class ContentPackValidator
                 return;
             }
 
+            if (kind == ItemModifierKind.MartialArts)
+            {
+                MartialArts(modifierPath, modifier, entry);
+            }
+            else if (modifier.DieByLevel is not null || modifier.Weapons is not null || modifier.SimpleMelee is not null)
+            {
+                AddError(modifierPath, Strings.PackMartialArtsFieldsOnly);
+                return;
+            }
+
             result.Add(entry);
         });
 
@@ -104,7 +114,7 @@ internal sealed partial class ContentPackValidator
         switch (element)
         {
             case null or { ValueKind: JsonValueKind.Null or JsonValueKind.Undefined }:
-                if (kind == ItemModifierKind.HitDiceRecovery)
+                if (kind is ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts)
                 {
                     return true;
                 }
@@ -118,7 +128,7 @@ internal sealed partial class ContentPackValidator
                 var trimmed = text.GetString()?.Trim();
                 if (kind is ItemModifierKind.AbilityBonus or ItemModifierKind.AbilitySet or ItemModifierKind.AbilityMax
                     or ItemModifierKind.ArmorClassFormula or ItemModifierKind.CriticalRange or ItemModifierKind.DeathSaveFailures
-                    or ItemModifierKind.HitDiceRecovery)
+                    or ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts)
                 {
                     AddError(path, Strings.PackModifierNoFormulas);
                     return false;

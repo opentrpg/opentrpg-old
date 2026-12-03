@@ -39,6 +39,9 @@ internal static partial class SrdSnapshot
     private const string ClassResource = "The SRD feature carries the class resource it grants (ResourceJson); the old dataset left the "
         + "resources to a table in code.";
 
+    private const string ClassModifier = "The SRD feature carries its sheet rule as modifiers (unarmored defense as ArmorClassFormula, "
+        + "martial arts as MartialArts); the old dataset left them to code.";
+
     private static readonly Dictionary<string, (string Before, string Now, string Why)> AcceptedDifferences = new(StringComparer.Ordinal)
     {
         ["ReferenceEntry/tools/alchemists-supplies"] = ("900e9ad2ec29ee71", "d37841ae58b8bcf5", ToolDescriptions),
@@ -103,6 +106,9 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/rage"] = ("8bd956cc29e2bf81", "fbcdf65302115065", ClassResource),
         ["FeatureDefinition/second-wind"] = ("65a67986344dd5aa", "f59756fa4023e569", ClassResource),
         ["FeatureDefinition/wild-shape-cr-1-4-or-below-no-flying-or-swim-speed"] = ("67365de4389eeeb2", "1423710152fb942b", ClassResource),
+        ["FeatureDefinition/barbarian-unarmored-defense"] = ("b757c73feddfb22d", "edd075fce9aef27a", ClassModifier),
+        ["FeatureDefinition/martial-arts"] = ("7e1739fc249681b2", "ea41d91f181146cb", ClassModifier),
+        ["FeatureDefinition/monk-unarmored-defense"] = ("dd467daa71fb9f54", "5866be5b749dc3af", ClassModifier),
         ["FeatureDefinition/bardic-inspiration-d10"] = ("43750690a5c29858", "d01500e159a2fa16", Trimmed),
         ["FeatureDefinition/bardic-inspiration-d12"] = ("0757ecc66882d78f", "c0998a7f4ee31046", Trimmed),
         ["FeatureDefinition/bardic-inspiration-d6"] = ("0891df495c19fb3f", "751263b31649f570", Trimmed + " " + ClassResource),

@@ -23,12 +23,14 @@ public static class ModifierConditions
 
     public const string NoArmor = "noArmor";
 
+    public const string NoArmorNoShield = "noArmorNoShield";
+
     public const string Firearm = "firearm";
 
     public const string Cantrip = "cantrip";
 
     public static IReadOnlyList<string> All { get; } =
-        [WearingArmor, RangedWeapon, OneHandedMeleeNoOtherWeapon, TwoHandedMelee, TwoWeaponFighting, NoArmor, Firearm, Cantrip];
+        [WearingArmor, RangedWeapon, OneHandedMeleeNoOtherWeapon, TwoHandedMelee, TwoWeaponFighting, NoArmor, NoArmorNoShield, Firearm, Cantrip];
 
     public static bool IsValid(string? condition) => condition is null || All.Contains(condition, StringComparer.Ordinal);
 
@@ -40,6 +42,7 @@ public static class ModifierConditions
         TwoHandedMelee => Strings.CatalogConditionTwoHandedMelee,
         TwoWeaponFighting => Strings.CatalogConditionTwoWeaponFighting,
         NoArmor => Strings.CatalogConditionNoArmor,
+        NoArmorNoShield => Strings.CatalogConditionNoArmorNoShield,
         Firearm => Strings.CatalogConditionFirearm,
         Cantrip => Strings.CatalogConditionCantrip,
         _ => condition,

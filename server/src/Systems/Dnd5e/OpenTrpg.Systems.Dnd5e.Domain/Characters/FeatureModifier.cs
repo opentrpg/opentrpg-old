@@ -19,6 +19,8 @@ public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string
 
     public bool AllowShield { get; init; } = true;
 
+    public MartialArtsRule? MartialArts { get; init; }
+
     public IReadOnlyList<BreakdownPart> ValueParts => Parts ?? [new BreakdownPart(BreakdownSources.Feature, Label, Value)];
 
     public static FeatureModifier From(string label, ChoiceModifier modifier, string? classIndex)
@@ -30,6 +32,7 @@ public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string
             ClassIndex = classIndex,
             Abilities = modifier.Abilities,
             AllowShield = modifier.AllowShield,
+            MartialArts = modifier.MartialArts,
         };
     }
 }

@@ -83,9 +83,9 @@ public static partial class SheetCalculator
         return builder;
     }
 
-    private static BreakdownBuilder ArmorClass(List<ResolvedClass> classes, EquippedGear gear, Func<string, int> mod, IEnumerable<FeatureModifier> formulas)
+    private static BreakdownBuilder ArmorClass(EquippedGear gear, Func<string, int> mod, IEnumerable<FeatureModifier> formulas)
     {
-        var standard = StandardArmorClass(classes, gear, mod);
+        var standard = StandardArmorClass(gear, mod);
 
         foreach (var formula in formulas)
         {
@@ -109,7 +109,7 @@ public static partial class SheetCalculator
         return standard;
     }
 
-    private static BreakdownBuilder StandardArmorClass(List<ResolvedClass> classes, EquippedGear gear, Func<string, int> mod)
+    private static BreakdownBuilder StandardArmorClass(EquippedGear gear, Func<string, int> mod)
     {
         var dex = mod(Abilities.Dex);
         var shield = gear.HasShield ? gear.ShieldArmorClass : 0;
@@ -126,23 +126,6 @@ public static partial class SheetCalculator
         else
         {
             builder.Add(BreakdownSources.Base, BreakdownLabels.Unarmored, 10).Add(BreakdownSources.Ability, BreakdownLabels.Ability(Abilities.Dex), dex);
-
-            var bonus = 0;
-            string? bonusAbility = null;
-            if (classes.Any(c => c.Level.ClassIndex == Barbarian) && mod(Abilities.Con) > bonus)
-            {
-                (bonus, bonusAbility) = (mod(Abilities.Con), Abilities.Con);
-            }
-
-            if (!gear.HasShield && classes.Any(c => c.Level.ClassIndex == Monk) && mod(Abilities.Wis) > bonus)
-            {
-                (bonus, bonusAbility) = (mod(Abilities.Wis), Abilities.Wis);
-            }
-
-            if (bonusAbility is not null)
-            {
-                builder.Add(BreakdownSources.Class, BreakdownLabels.UnarmoredDefense(bonusAbility), bonus);
-            }
         }
 
         if (gear.HasShield)

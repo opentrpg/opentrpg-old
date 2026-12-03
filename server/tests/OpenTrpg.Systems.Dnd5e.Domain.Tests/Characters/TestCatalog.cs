@@ -88,7 +88,7 @@ internal static class TestCatalog
     }
 
     public static CharacterSheet Sheet(Dnd5eCharacter character, RaceInfo? race = null, SubraceInfo? subrace = null, EquippedGear? gear = null) =>
-        SheetCalculator.Calculate(new SheetInput(character, Classes, race, subrace, Skills, gear));
+        SheetCalculator.Calculate(new SheetInput(character, Classes, race, subrace, Skills, gear, SrdFeatures.Effects(character)));
 
     public static AbilityScores Scores(int str = 10, int dex = 10, int con = 10, int @int = 10, int wis = 10, int cha = 10) =>
         new(str, dex, con, @int, wis, cha);

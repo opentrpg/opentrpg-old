@@ -5,7 +5,7 @@
 - `OpenTrpg.Core.Domain.Tests` covers campaigns, lore, messages and sessions of the core domain.
 - `OpenTrpg.Systems.Dnd5e.Domain.Tests` covers the D&D 5e domain: characters, items and rule flags.
 - Large test classes are `partial` and split by topic (`CharacterTests.Combat.cs`, `ItemModifierTests.Sheet.cs`...). Fixtures and helpers stay in the main part of each class.
-- `TestClassResources` reads the class and subclass feature resources from `seed/srd-5.1.pack.json`, so resource tests check the shipped SRD data through the sheet calculation.
+- `SrdFeatures` reads the class and subclass feature resources and modifiers from `seed/srd-5.1.pack.json`; `TestCatalog.Sheet` passes them as choice effects, so sheet, combat and resource tests check the shipped SRD data (unarmored defense, martial arts, class resources).
 - `TestCatalog` holds SRD 5.1 catalog data the character tests need (full and multiclass caster tables, warlock levels 1-5); `TestItems` holds SRD-like item templates for the inventory and shop tests. Both ship small fixed dice rollers that cycle through the values they are given.
 - Test inputs written in Spanish (character and item names) are plain data.
 

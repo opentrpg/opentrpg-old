@@ -53,6 +53,7 @@ public sealed partial class LevelUpPlanner
             ItemModifierKind.PowerAttack => ("attacks", target == ModifierTargets.Ranged
                 ? Strings.CharPreviewPowerAttackRanged
                 : Strings.CharPreviewPowerAttackHeavy, null),
+            ItemModifierKind.MartialArts => ("attacks", Strings.CharPreviewMartialArts, null),
             _ => (null, modifier.Kind.ToString(), null),
         };
 
@@ -61,10 +62,10 @@ public sealed partial class LevelUpPlanner
             : modifier.Value;
         var additive = modifier.Kind is not (ItemModifierKind.ArmorClassFormula or ItemModifierKind.CriticalRange or ItemModifierKind.AbilityMax
             or ItemModifierKind.Speed or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery
-            or ItemModifierKind.PowerAttack);
+            or ItemModifierKind.PowerAttack or ItemModifierKind.MartialArts);
         var holds = modifier.Condition is null
             || (modifier.Condition == ModifierConditions.WearingArmor && sheet.WearsArmor)
-            || (modifier.Condition == ModifierConditions.NoArmor && !sheet.WearsArmor);
+            || (modifier.Condition is ModifierConditions.NoArmor or ModifierConditions.NoArmorNoShield && !sheet.WearsArmor);
         return new EffectPreviewDto(
             BreakdownSources.Feature,
             affected.Label,

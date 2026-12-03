@@ -102,6 +102,12 @@ internal sealed class PackChoiceModifierJson
     public List<string?>? Abilities { get; set; }
 
     public bool? AllowShield { get; set; }
+
+    public Dictionary<string, string?>? DieByLevel { get; set; }
+
+    public List<string?>? Weapons { get; set; }
+
+    public bool? SimpleMelee { get; set; }
 }
 
 internal sealed class PackAbilityIncreaseJson

@@ -1512,6 +1512,7 @@ The choices of an origin feat (race, subrace or background) are not asked for at
 | `twoHandedMelee` | "two-handed" melee weapon, or the two-handed damage of a versatile weapon | attacks |
 | `twoWeaponFighting` | second weapon when fighting with two weapons | text only (there is no attack line for the second weapon) |
 | `noArmor` | not wearing armor (a shield does not count) | sheet |
+| `noArmorNoShield` | not wearing armor and not wielding a shield | sheet |
 | `firearm` | attacking with a firearm (`firearm` property) | attacks |
 | `cantrip` | only in `SpellSaveDcBonus` and `SpellAttackBonus`: the DC and attack of cantrips | sheet |
 
@@ -1539,7 +1540,7 @@ In addition to the item types, these `kind` values are accepted:
 
 | `kind` | `target` | `value` | Effect |
 | --- | --- | --- | --- |
-| `ArmorClassFormula` | — | Base, 0–30 | AC = base + modifiers of `abilities` (≤ 3 abilities) + shield if `allowShield` (default `true`). It competes with the armor's AC and the SRD's unarmored defense: the highest wins (on a tie, the normal one) and the breakdown says which. `condition` only `noArmor`. |
+| `ArmorClassFormula` | — | Base, 0–30 | AC = base + modifiers of `abilities` (≤ 3 abilities) + shield if `allowShield` (default `true`). It competes with the armor's AC: the highest wins (on a tie, the normal one) and the breakdown says which. `condition` only `noArmor` or `noArmorNoShield`. The SRD unarmored defenses are two of these (barbarian: `dex` + `con`, `noArmor`; monk: `dex` + `wis`, `allowShield: false`, `noArmorNoShield`). |
 | `CriticalRange` | `weapon`, `spell` or none (both) | 2–19 | Minimum critical roll. Attacks carry `criticalRange` and `criticalRangeSource`, and the app highlights the critical on rolling. On weapons it accepts `rangedWeapon`, `firearm`, `oneHandedMeleeNoOtherWeapon` and `twoHandedMelee`. |
 | `SpellSaveDcBonus`, `SpellAttackBonus` | Class index or none (all) | −10 to 30 or formula | Adds to the spell DC or attack. With `condition: "cantrip"` only to cantrips: the sheet gives `cantripSaveDc` and `cantripAttackBonus` (breakdowns `spellSaveDc.<class>.cantrip`, `spellAttackBonus.<class>.cantrip`). |
 | `PassiveBonus` | `perception`, `investigation` or `insight` | −10 to 30 or formula | Adds to that passive score (the sheet also computes passive Investigation and Insight). |
@@ -1547,6 +1548,7 @@ In addition to the item types, these `kind` values are accepted:
 | `Speed` | `swim`, `climb` or `fly` | 0–200, formula or `"walk"` (equal to the walking speed) | Another speed, in the sheet's `speeds` (the highest wins) with its `speed.<mode>` breakdown. |
 | `DeathSaveFailures` | — | 3–10 | Death saving throw failures that kill (`deathSaveFailuresToDie`; the app draws those boxes). |
 | `HitDiceRecovery` | `all` | — (no `value`) | A long rest recovers **all** hit dice instead of half. |
+| `MartialArts` | — | — (no `value`) | Martial arts: `dieByLevel` (**required**, die per class level, `{ "1": "d4", "5": "d6" }`; highest entry not above the level), `weapons` (item indices that count, ≤ 20) and `simpleMelee` (`true`: also simple melee weapons that are neither heavy nor two-handed). Unarmed strikes deal the die; with those weapons the attack may use Dexterity and the weapon die is at least the martial arts die. With several, the largest die wins. These three fields are an error on any other `kind`. No `condition`. |
 | `PowerAttack` | `heavy` (heavy melee weapons) or `ranged` (ranged weapons) | 1–10 or formula | Power attack: with a **proficient** weapon of that kind, the player can subtract `value` from the attack roll to add double to the damage (5 → −5/+10, like Great Weapon Master or Sharpshooter; `"proficiencyBonus"` → −PB/+2·PB). Attacks carry `powerAttack` (`attackPenalty`, `damageBonus`, `source`) and the app shows a switch on the attack. No `condition`. |
 
 ```json
@@ -1560,7 +1562,8 @@ In addition to the item types, these `kind` values are accepted:
   {"kind": "Speed", "target": "swim", "value": "walk"},
   {"kind": "DeathSaveFailures", "value": 4},
   {"kind": "HitDiceRecovery", "target": "all"},
-  {"kind": "PowerAttack", "target": "heavy", "value": 5}
+  {"kind": "PowerAttack", "target": "heavy", "value": 5},
+  {"kind": "MartialArts", "dieByLevel": {"1": "d4", "5": "d6", "11": "d8", "17": "d10"}, "weapons": ["shortsword"], "simpleMelee": true}
 ]
 ```
 

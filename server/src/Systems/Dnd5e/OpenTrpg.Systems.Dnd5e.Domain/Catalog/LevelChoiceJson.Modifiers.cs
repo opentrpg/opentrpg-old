@@ -30,7 +30,7 @@ public static partial class LevelChoiceJson
 
                 var formula = Text(Property(entry, "formula"));
                 var value = Int(Property(entry, "value"));
-                if (value is null && formula is null && kind != ItemModifierKind.HitDiceRecovery)
+                if (value is null && formula is null && kind is not (ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts))
                 {
                     continue;
                 }
@@ -42,11 +42,25 @@ public static partial class LevelChoiceJson
                         ? Strings(abilities).Select(a => a.ToLowerInvariant()).Where(Abilities.IsValid).Distinct(StringComparer.Ordinal).ToList()
                         : [],
                     AllowShield = Property(entry, "allowShield") is not { ValueKind: JsonValueKind.False },
+                    MartialArts = kind == ItemModifierKind.MartialArts ? ParseMartialArts(entry) : null,
                 });
             }
 
             return result;
         }) ?? [];
+
+    private static MartialArtsRule? ParseMartialArts(JsonElement entry)
+    {
+        var dice = Property(entry, "dieByLevel") is { ValueKind: JsonValueKind.Object } table
+            ? LevelTable(table, e => RollOnRest.ParseDie(Text(e)))
+            : null;
+        return dice is { Count: > 0 }
+            ? new MartialArtsRule(
+                dice,
+                Property(entry, "weapons") is { ValueKind: JsonValueKind.Array } weapons ? Strings(weapons).ToList() : [],
+                Property(entry, "simpleMelee") is { ValueKind: JsonValueKind.True })
+            : null;
+    }
 
     public static AbilityIncrease? ParseAbilityIncrease(string? json) =>
         Parse<AbilityIncrease>(json, root =>

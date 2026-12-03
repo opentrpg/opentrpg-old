@@ -7,7 +7,7 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 public class SrdClassResourcesTests
 {
     private static IReadOnlyList<ResourceTemplate> At(string classIndex, int level, int cha = 10, string? subclass = null) =>
-        TestClassResources.For(NewCharacter(abilities: Scores(cha: cha), classes: [new ClassEntry(classIndex, subclass, level)]));
+        SrdFeatures.Resources(NewCharacter(abilities: Scores(cha: cha), classes: [new ClassEntry(classIndex, subclass, level)]));
 
     private static (string? Key, int Max, ResourceRecharge Recharge) Shape(ResourceTemplate t) => (t.Key, t.Max, t.Recharge);
 
@@ -93,7 +93,7 @@ public class SrdClassResourcesTests
     {
         var character = NewCharacter(classes: [new ClassEntry("cleric", null, 6), new ClassEntry("paladin", null, 3)]);
 
-        var templates = TestClassResources.For(character);
+        var templates = SrdFeatures.Resources(character);
 
         Assert.Equal(2, templates.Single(t => t.Key == ClassResourceRules.ChannelDivinity).Max);
         Assert.Equal(2, templates.Count);
@@ -104,7 +104,7 @@ public class SrdClassResourcesTests
     {
         var character = NewCharacter(classes: [new ClassEntry("barbarian", null, 3)]);
 
-        character.SyncAutoResources(TestClassResources.For(character));
+        character.SyncAutoResources(SrdFeatures.Resources(character));
 
         var rage = Assert.Single(character.Resources);
         Assert.Equal(("rage", 3, 0, true), (rage.Key, rage.Max, rage.Used, rage.IsAuto));
@@ -114,7 +114,7 @@ public class SrdClassResourcesTests
     public void SyncAutoResources_keeps_used_by_key_caps_it_and_removes_what_no_longer_applies()
     {
         var character = NewCharacter(classes: [new ClassEntry("fighter", null, 2)]);
-        character.SyncAutoResources(TestClassResources.For(character));
+        character.SyncAutoResources(SrdFeatures.Resources(character));
         var manual = character.AddManualResource("Varita", 7, ResourceRecharge.Dawn, Now);
         var secondWind = character.Resources.Single(r => r.Key == "second-wind");
         var actionSurge = character.Resources.Single(r => r.Key == "action-surge");
@@ -123,7 +123,7 @@ public class SrdClassResourcesTests
         character.SpendResource(manual.Id, 3, Now);
 
         character.ReplaceClasses([new ClassEntry("fighter", null, 17)], Now);
-        character.SyncAutoResources(TestClassResources.For(character));
+        character.SyncAutoResources(SrdFeatures.Resources(character));
 
         Assert.Same(secondWind, character.Resources.Single(r => r.Key == "second-wind"));
         Assert.Equal(1, secondWind.Used);
@@ -131,7 +131,7 @@ public class SrdClassResourcesTests
         Assert.Equal(0, character.Resources.Single(r => r.Key == "indomitable").Used);
 
         character.ReplaceClasses([new ClassEntry("wizard", null, 1)], Now);
-        character.SyncAutoResources(TestClassResources.For(character));
+        character.SyncAutoResources(SrdFeatures.Resources(character));
 
         Assert.Equal([null, "arcane-recovery"], character.Resources.Select(r => r.Key).Order());
         Assert.Equal(3, manual.Used);
@@ -141,12 +141,12 @@ public class SrdClassResourcesTests
     public void SyncAutoResources_caps_used_when_the_maximum_drops()
     {
         var character = NewCharacter(classes: [new ClassEntry("barbarian", null, 6)]);
-        character.SyncAutoResources(TestClassResources.For(character));
+        character.SyncAutoResources(SrdFeatures.Resources(character));
         var rage = character.Resources.Single();
         character.SpendResource(rage.Id, 4, Now);
 
         character.ReplaceClasses([new ClassEntry("barbarian", null, 1)], Now);
-        character.SyncAutoResources(TestClassResources.For(character));
+        character.SyncAutoResources(SrdFeatures.Resources(character));
 
         Assert.Equal((2, 2), (rage.Max, rage.Used));
     }

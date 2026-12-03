@@ -133,7 +133,7 @@ public class RestTests
     {
         var character = NewCharacter(abilities ?? Scores(con: 12), classes);
         sheet = Sheet(character);
-        character.SyncAutoResources(TestClassResources.For(character));
+        character.SyncAutoResources(SrdFeatures.Resources(character));
         character.Activate(sheet.HitPointsMax, Now);
         return character;
     }

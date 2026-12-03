@@ -97,7 +97,7 @@ public class SheetBreakdownTests
 
         Assert.All(sheet.Breakdowns.Values, b => Assert.Equal(b.Total, b.Parts.Sum(p => p.Value)));
         Assert.Equal(sheet.ArmorClass, sheet.Breakdowns["armorClass"].Total);
-        Assert.Contains(sheet.Breakdowns["armorClass"].Parts, p => p.Source == BreakdownSources.Class && p.Value == 4);
+        Assert.Contains(sheet.Breakdowns["armorClass"].Parts, p => p.Source == BreakdownSources.Ability && p.Label == BreakdownLabels.Ability("con") && p.Value == 4);
         Assert.Equal(sheet.HitPointsMax, sheet.Breakdowns["hitPointsMax"].Total);
         Assert.Equal(sheet.Initiative, sheet.Breakdowns["initiative"].Total);
         Assert.Equal(sheet.PassivePerception, sheet.Breakdowns["passivePerception"].Total);

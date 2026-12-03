@@ -122,7 +122,7 @@ public static partial class SheetCalculator
             _armorClass = Record(
                 OverrideFields.ArmorClass,
                 WithOverride(
-                    Bonuses(ArmorClass(_classes, _gear, Mod, _featureModifiers.Where(m => m.Kind == ItemModifierKind.ArmorClassFormula && FeatureApplies(m))), ItemModifierKind.ArmorClassBonus),
+                    Bonuses(ArmorClass(_gear, Mod, _featureModifiers.Where(m => m.Kind == ItemModifierKind.ArmorClassFormula && FeatureApplies(m))), ItemModifierKind.ArmorClassBonus),
                     OverrideFields.ArmorClass));
         }
 

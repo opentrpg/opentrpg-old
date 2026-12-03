@@ -39,6 +39,8 @@ internal sealed partial class ContentPackValidator
             ItemModifierKind.PowerAttack => target is null || !ModifierTargets.PowerAttack.Contains(target, StringComparer.Ordinal)
                 ? Strings.PackTargetHeavyOrRanged
                 : value is < 1 or > 10 ? Strings.PackAttackPenaltyRange : null,
+            ItemModifierKind.MartialArts => target is not null ? Strings.PackModifierNoTarget
+                : value is not null ? Strings.PackModifierNoValue : null,
             _ => Strings.PackModifierKindInvalid,
         };
 
@@ -53,7 +55,7 @@ internal sealed partial class ContentPackValidator
 
     private static IReadOnlyList<string>? ConditionsOf(ItemModifierKind kind, string? target) => kind switch
     {
-        ItemModifierKind.ArmorClassFormula => [ModifierConditions.NoArmor],
+        ItemModifierKind.ArmorClassFormula => [ModifierConditions.NoArmor, ModifierConditions.NoArmorNoShield],
         ItemModifierKind.CriticalRange when target == ModifierTargets.Spell => [],
         ItemModifierKind.CriticalRange =>
         [
@@ -63,7 +65,7 @@ internal sealed partial class ContentPackValidator
         ItemModifierKind.SpellSaveDcBonus or ItemModifierKind.SpellAttackBonus => [ModifierConditions.Cantrip],
         ItemModifierKind.PassiveBonus or ItemModifierKind.AbilityMax or ItemModifierKind.Speed
             or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery or ItemModifierKind.ResourceMaxBonus
-            or ItemModifierKind.PowerAttack => [],
+            or ItemModifierKind.PowerAttack or ItemModifierKind.MartialArts => [],
         _ => ModifierConditions.All.Where(c => c != ModifierConditions.Cantrip).ToList(),
     };
 

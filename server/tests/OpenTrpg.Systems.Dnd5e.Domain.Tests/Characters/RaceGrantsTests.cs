@@ -163,9 +163,9 @@ public sealed partial class RaceGrantsTests
             SpellNames = new Dictionary<string, string> { ["veil-of-dusk"] = "Veil of Dusk" },
         };
 
-        Assert.Empty(Sheet(Fighter(2), MountainFolk, subrace).ChoiceResources);
+        Assert.Empty(Sheet(Fighter(2), MountainFolk, subrace).ChoiceResources.Where(r => r.SourceKind != ResourceSourceKinds.Feature));
 
-        var resources = Sheet(Fighter(5), MountainFolk, subrace).ChoiceResources;
+        var resources = Sheet(Fighter(5), MountainFolk, subrace).ChoiceResources.Where(r => r.SourceKind != ResourceSourceKinds.Feature).ToList();
         Assert.Equal(2, resources.Count);
         Assert.Contains(new ResourceTemplate("race.veil-of-dusk", "Veil of Dusk", 1, ResourceRecharge.LongRest) { SourceKind = ResourceSourceKinds.Spell, SourceIndex = "veil-of-dusk" }, resources);
         Assert.Contains(new ResourceTemplate("race.deep-shadow", "deep-shadow", 2, ResourceRecharge.LongRest) { SourceKind = ResourceSourceKinds.Spell, SourceIndex = "deep-shadow" }, resources);

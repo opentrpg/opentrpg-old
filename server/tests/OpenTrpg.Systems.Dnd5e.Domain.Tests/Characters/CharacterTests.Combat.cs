@@ -78,7 +78,7 @@ public partial class CharacterTests
     public void Resources_are_spent_restored_and_only_manual_ones_removed()
     {
         var character = NewCharacter(classes: [new ClassEntry("barbarian", null, 1)]);
-        character.SyncAutoResources(TestClassResources.For(character));
+        character.SyncAutoResources(SrdFeatures.Resources(character));
         var rage = character.Resources.Single();
         var wand = character.AddManualResource("  Varita  ", 3, ResourceRecharge.Dawn, Now);
 

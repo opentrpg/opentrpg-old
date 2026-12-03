@@ -109,7 +109,6 @@ public static class BreakdownLabels
 
     public static string Level(int level) => string.Format(Strings.SheetSourceLevel, level);
 
-    public static string UnarmoredDefense(string ability) => string.Format(Strings.SheetSourceUnarmoredDefense, Ability(ability));
 }
 
 internal sealed class BreakdownBuilder

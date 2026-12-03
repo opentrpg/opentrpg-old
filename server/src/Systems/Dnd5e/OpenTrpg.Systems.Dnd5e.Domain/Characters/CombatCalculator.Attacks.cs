@@ -18,6 +18,7 @@ public static partial class CombatCalculator
         private readonly int _str;
         private readonly int _dex;
         private readonly int? _martialArtsDie;
+        private readonly MartialArtsRule? _martialArts;
         private readonly HashSet<string> _weaponKeys;
         private readonly List<BreakdownPart> _globalAttack;
         private readonly List<BreakdownPart> _globalDamage;
@@ -33,8 +34,7 @@ public static partial class CombatCalculator
             _sheet = sheet;
             _str = _sheet.Modifier(Abilities.Str);
             _dex = _sheet.Modifier(Abilities.Dex);
-            var monkLevel = ClassLevel(_character, Monk);
-            _martialArtsDie = MartialArtsDie(monkLevel);
+            (_martialArtsDie, _martialArts) = MartialArtsOf(_character, _sheet.FeatureModifiers);
             _weaponKeys = _character.Proficiencies
                 .Where(p => p.Type == ProficiencyType.Weapon)
                 .Select(p => Slug(p.Key))

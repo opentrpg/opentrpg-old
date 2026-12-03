@@ -23,12 +23,10 @@ public static partial class CombatCalculator
 
     public const int DivineSmiteMaxDice = 5;
 
-    private const string Monk = "monk";
     private const string Finesse = "finesse";
     private const string Ammunition = "ammunition";
     private const string Heavy = "heavy";
     private const string TwoHanded = "two-handed";
-    private const string Shortsword = "shortsword";
     private const string FirearmProperty = "firearm";
     private const string Reach = "reach";
 
@@ -48,14 +46,18 @@ public static partial class CombatCalculator
         _ => $"{dice}{bonus.ToString(CultureInfo.InvariantCulture)}",
     };
 
-    public static int? MartialArtsDie(int monkLevel) => monkLevel switch
+    public static (int? Die, MartialArtsRule? Rule) MartialArtsOf(Dnd5eCharacter character, IEnumerable<FeatureModifier> modifiers)
     {
-        <= 0 => null,
-        >= 17 => 10,
-        >= 11 => 8,
-        >= 5 => 6,
-        _ => 4,
-    };
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(modifiers);
+        return modifiers
+            .Where(m => m.Kind == ItemModifierKind.MartialArts && m.MartialArts is not null)
+            .Select(m => (Die: m.MartialArts!.DieAt(m.ClassIndex is { } classIndex ? ClassLevel(character, classIndex) : character.TotalLevel), Rule: m.MartialArts))
+            .Where(m => m.Die is not null)
+            .OrderByDescending(m => m.Die)
+            .Select(m => ((int?)m.Die, (MartialArtsRule?)m.Rule))
+            .FirstOrDefault();
+    }
 
     public static int RageDamageBonus(int barbarianLevel) => barbarianLevel >= 16 ? 4 : barbarianLevel >= 9 ? 3 : 2;
 
@@ -110,15 +112,16 @@ public static partial class CombatCalculator
         }
     }
 
-    private static bool IsMonkWeapon(EquippedWeapon weapon)
+    private static bool IsMonkWeapon(EquippedWeapon weapon, MartialArtsRule rule)
     {
         var item = weapon.Item;
-        if (weapon.TemplateIndex == Shortsword || Slug(item.Name) == Shortsword)
+        if (rule.Weapons.Contains(weapon.TemplateIndex ?? string.Empty, StringComparer.Ordinal) || rule.Weapons.Contains(Slug(item.Name), StringComparer.Ordinal))
         {
             return true;
         }
 
-        return string.Equals(item.Subcategory, "Simple Melee", StringComparison.OrdinalIgnoreCase)
+        return rule.SimpleMelee
+            && string.Equals(item.Subcategory, "Simple Melee", StringComparison.OrdinalIgnoreCase)
             && !HasProperty(item, Heavy)
             && !HasProperty(item, TwoHanded);
     }

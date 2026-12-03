@@ -112,7 +112,7 @@ Map<String, Object?> rangerJson({bool marking = false}) => panelJson('ranger', 6
     ],
   }),
   actionRowJson('hunters-mark', 'Hunter\'s Mark', [
-    effectJson('concentrate', {'spell': 'hunters-mark'}),
+    effectJson('concentrate', {'spell': 'hunters-mark', 'dice': '1d6'}),
   ], active: marking),
   rowJson('extra-attack', 'note', {
     'feature': 'ranger-extra-attack',

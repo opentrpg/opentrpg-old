@@ -55,10 +55,10 @@ class ControllerClassActionRunner implements ClassActionRunner {
 
   void _announce(String title, Map<String, Object?> params, List<PanelEffectResult> results) {
     final l = context.l5e;
-    final lines = [
+    final lines = {
       for (final r in results)
         ?panelResultMessage(l, r, title: title, ended: params['end'] == true),
-    ];
+    };
     if (lines.isNotEmpty) showCombatMessage(context, lines.join('\n'));
   }
 

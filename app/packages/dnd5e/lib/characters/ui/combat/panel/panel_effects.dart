@@ -63,6 +63,7 @@ class PanelEffect {
     this.key,
     this.rounds,
     this.spell,
+    this.dice,
     this.baseDice,
     this.dicePerLevel,
     this.cap,
@@ -102,6 +103,7 @@ class PanelEffect {
       key: o.optStr('key'),
       rounds: o.optInt('rounds'),
       spell: o.optStr('spell'),
+      dice: o.optStr('dice'),
       baseDice: o.optStr('baseDice'),
       dicePerLevel: o.optStr('dicePerLevel'),
       cap: o.optInt('cap'),
@@ -132,6 +134,7 @@ class PanelEffect {
   final String? key;
   final int? rounds;
   final String? spell;
+  final String? dice;
   final String? baseDice;
   final String? dicePerLevel;
   final int? cap;

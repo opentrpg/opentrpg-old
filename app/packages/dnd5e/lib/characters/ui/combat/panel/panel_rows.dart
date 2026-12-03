@@ -115,7 +115,8 @@ class ActionRow extends PanelRow {
   final PanelUses? uses;
   final List<PanelEffect> effects;
 
-  bool get endable => effects.any((e) => e.kind == PanelEffectKind.state);
+  bool get endable =>
+      effects.any((e) => e.kind == PanelEffectKind.state || e.kind == PanelEffectKind.concentrate);
   bool get needsChoice => effects.any((e) => e.needsChoice);
   bool get needsRolledValue => effects.any((e) => e.needsRolledValue);
 }

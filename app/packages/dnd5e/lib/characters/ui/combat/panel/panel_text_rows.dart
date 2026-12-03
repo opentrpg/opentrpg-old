@@ -10,15 +10,16 @@ import 'panel_effects.dart';
 import 'panel_frame.dart';
 import 'panel_row_widgets.dart';
 import 'panel_rows.dart';
-import 'spell_extra_damage.dart';
 
 Iterable<String> _concentrationSpells(ActionRow row) => [
   for (final e in row.effects)
     if (e.kind == PanelEffectKind.concentrate && e.spell != null) e.spell!,
 ];
 
-Iterable<String> _markedSpells(ActionRow row) =>
-    _concentrationSpells(row).where(spellExtraDamage.containsKey);
+Iterable<String> _concentrationDice(ActionRow row) => [
+  for (final e in row.effects)
+    if (e.kind == PanelEffectKind.concentrate && e.dice != null) e.dice!,
+];
 
 List<Widget> _modifierLines(BuildContext context, ActionRow row) {
   final l = context.l5e;
@@ -75,12 +76,8 @@ class _ActionRowViewState extends State<ActionRowView> {
       details: [
         if (row.active) Text(context.l5e.panelActive, key: Key('${row.id}-active')),
         if (row.active) ..._modifierLines(context, row),
-        for (final spell in _markedSpells(row))
-          CriticalDamageRoll(
-            expression: spellExtraDamage[spell]!,
-            label: panel.titleOf(row),
-            keyPrefix: row.id,
-          ),
+        for (final dice in _concentrationDice(row))
+          CriticalDamageRoll(expression: dice, label: panel.titleOf(row), keyPrefix: row.id),
       ],
       action: FilledButton(
         key: Key('${row.id}-use'),

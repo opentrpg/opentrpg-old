@@ -42,7 +42,8 @@ Widgets never call per-class endpoints. Each tap goes through
 (`kind`, `value`, `dice`, `target`, `success`), or `null` when the run failed. Results carry no
 text: the messages are the client's (`panel_result_messages.dart`, catalog keys `panelResult*`):
 roll success or failure with the value, heal and pool amount with the target, die dice, state
-started or ended (`params.end`), concentration started. Other kinds are silent.
+started, concentration started, and "ended" for a `state` or `concentrate` result after
+`params.end` (shown once). Other kinds are silent.
 
 A `die` row with a `resource` shows a spend button (`<id>-use`): it runs the row, then rolls the
 `dice` of the result locally and shows them. Rows without a resource only show the roll button.
@@ -80,9 +81,9 @@ reads no providers. `PanelView(rows:, panel:)` draws one widget per kind with ke
 - A `rollTables` list draws one button per item; the host opens the existing roll table sheet with
   the table's entries from the catalog (by the item id, the table key), or an entry-less table
   with the item's dice when the catalog has none.
-- An action row with a `concentrate` effect shows an info button for its spell. The critical hit
-  roll is client side from the spell: `spell_extra_damage.dart` maps the spell index to its extra
-  dice (only Hunter's Mark, `1d6`); the server row carries no dice for it.
+- An action row with a `concentrate` effect shows an info button for its spell, and a critical hit
+  roll when the effect carries `dice` (Hunter's Mark `1d6`). While the row is `active`, End sends
+  `end: true` and ends the concentration, as it ends `state` effects.
 
 ## Host (`panel_host/`)
 - `combat.panels[]` is parsed in `CombatSummary` (`models/combat_panels.dart`). A malformed element

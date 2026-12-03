@@ -143,6 +143,17 @@ void main() {
       expect(_text(tester, 'dice-result-total'), '8');
     });
 
+    testWidgets('a concentration without dice has no critical roll', (tester) async {
+      final json = rangerJson(marking: true);
+      final rows = (json['rows'] as List).cast<Map<String, Object?>>();
+      final mark = rows.firstWhere((r) => r['id'] == 'hunters-mark');
+      final effect = (mark['effects'] as List).single as Map<String, Object?>;
+      effect.remove('dice');
+      await pumpPanel(tester, json, FakeRunner());
+      expect(find.byKey(const Key('hunters-mark-roll')), findsNothing);
+      expect(find.byKey(const Key('hunters-mark-end')), findsOneWidget);
+    });
+
     testWidgets('an idle concentration row is not active', (tester) async {
       await pumpPanel(tester, rangerJson(), FakeRunner());
       expect(find.byKey(const Key('hunters-mark-active')), findsNothing);

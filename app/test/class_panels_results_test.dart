@@ -47,6 +47,7 @@ void main() {
     await pumpClassPanels(tester, characters: repo);
     await tapClassPanels(tester, 'wild-shape-use');
     expect(find.textContaining('started.'), findsOneWidget);
+    repo.results = const [PanelEffectResult(kind: 'state', success: false)];
     await tapClassPanels(tester, 'wild-shape-end');
     expect(find.textContaining('ended.'), findsOneWidget);
   });
@@ -57,6 +58,15 @@ void main() {
     await pumpClassPanels(tester, characters: repo);
     await tapClassPanels(tester, 'hunters-mark-use');
     expect(find.textContaining('Concentrating:'), findsOneWidget);
+  });
+
+  testWidgets('End on a concentration row ends it and says so once', (tester) async {
+    final repo = panelsRepo(rangerClasses, [rangerJson(marking: true)]);
+    repo.results = const [PanelEffectResult(kind: 'concentrate', success: false)];
+    await pumpClassPanels(tester, characters: repo);
+    await tapClassPanels(tester, 'hunters-mark-end');
+    expect(repo.runs.single.params, {'end': true});
+    expect(find.textContaining('ended.'), findsOneWidget);
   });
 
   testWidgets('results without a message stay silent', (tester) async {

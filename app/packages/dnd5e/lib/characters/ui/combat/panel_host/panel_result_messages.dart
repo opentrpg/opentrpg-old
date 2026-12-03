@@ -15,8 +15,8 @@ String? panelResultMessage(
     ),
     'heal' || 'pool' when value != null => l.panelResultHeal(result.target ?? 'self', value),
     'die' when result.dice != null => l.panelResultDie(result.dice!),
-    'state' when result.success != false =>
-      ended ? l.panelResultStateEnded(title) : l.panelResultStateStarted(title),
+    'state' || 'concentrate' when ended => l.panelResultStateEnded(title),
+    'state' when result.success != false => l.panelResultStateStarted(title),
     'concentrate' when result.success != false => l.panelResultConcentrating(title),
     _ => null,
   };

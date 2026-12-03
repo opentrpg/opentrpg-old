@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace OpenTrpg.Core.Api.Tests.Realtime;
 
-/// <summary>Rate limits with the real defaults: hub connection attempts per user, login per IP and per account.</summary>
 public sealed class RateLimitTests(RateLimitApiFactory factory) : IClassFixture<RateLimitApiFactory>
 {
     private const int HubLimit = 30;
@@ -26,10 +25,9 @@ public sealed class RateLimitTests(RateLimitApiFactory factory) : IClassFixture<
         Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
         Assert.Equal("application/problem+json", limited.Content.Headers.ContentType?.MediaType);
         var problem = (await limited.Content.ReadFromJsonAsync<ProblemDetails>())!;
-        Assert.Equal((429, "Demasiadas peticiones."), (problem.Status, problem.Title));
+        Assert.Equal((429, "Too many requests."), (problem.Status, problem.Title));
         Assert.True(limited.Headers.RetryAfter is not null);
 
-        // The limit is per user.
         Assert.Equal(HttpStatusCode.OK, (await NegotiateAsync(other)).StatusCode);
     }
 
@@ -68,7 +66,6 @@ public sealed class RateLimitTests(RateLimitApiFactory factory) : IClassFixture<
     private static async Task<HttpResponseMessage> NegotiateAsync(SignedInUser user) =>
         await user.Client.PostAsync("/hubs/campaign/negotiate?negotiateVersion=1", null);
 
-    /// <summary>Login as if forwarded by the proxy for <paramref name="address"/> (each address has its own IP limit).</summary>
     private async Task<HttpResponseMessage> LoginFromAsync(string address, string email)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/auth/login")
@@ -80,7 +77,6 @@ public sealed class RateLimitTests(RateLimitApiFactory factory) : IClassFixture<
     }
 }
 
-/// <summary>API host with the real (default) rate limits.</summary>
 public sealed class RateLimitApiFactory : ApiFactory
 {
     protected override bool RelaxLoginRateLimits => false;

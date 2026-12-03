@@ -3,13 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace OpenTrpg.Core.Application.Common;
 
-/// <summary>
-/// A request field that distinguishes "absent" (<see cref="IsSet"/> false) from an explicit value,
-/// including an explicit JSON <c>null</c>. Absent properties are never visited by the serializer, so
-/// they keep the default (unset) value. Declare the property with
-/// <c>[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]</c> so an unset value is also
-/// omitted when the request is serialized again (e.g. as a change request payload).
-/// </summary>
 [JsonConverter(typeof(OptionalJsonConverterFactory))]
 public readonly record struct Optional<T>
 {
@@ -19,16 +12,13 @@ public readonly record struct Optional<T>
         Value = value;
     }
 
-    /// <summary>True when the property was present in the JSON (even as <c>null</c>).</summary>
     public bool IsSet { get; }
 
-    /// <summary>The value when <see cref="IsSet"/>; default otherwise.</summary>
     public T Value { get; }
 
     public static implicit operator Optional<T>(T value) => new(value);
 }
 
-/// <summary>Creates the converter of each <see cref="Optional{T}"/> type.</summary>
 public sealed class OptionalJsonConverterFactory : JsonConverterFactory
 {
     public override bool CanConvert(Type typeToConvert) =>

@@ -9,10 +9,6 @@ namespace OpenTrpg.Core.Api.Hosting;
 
 public static class StartupTasks
 {
-    /// <summary>
-    /// Applies migrations (if enabled), loads the base pack of every game system (if enabled and not loaded yet; the
-    /// SRD in D&amp;D 5e) and registers the documents of the systems in the library (if the operator provided them).
-    /// </summary>
     public static async Task InitializeAsync(this WebApplication app, CancellationToken cancellationToken = default)
     {
         using var scope = app.Services.CreateScope();

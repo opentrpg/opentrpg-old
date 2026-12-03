@@ -9,14 +9,9 @@ public enum AppErrorKind
     Conflict,
     PayloadTooLarge,
 
-    /// <summary>The <c>If-Match</c> precondition of the request does not hold (412).</summary>
     PreconditionFailed,
 }
 
-/// <summary>
-/// Expected business error raised by a use case. The API maps it to a ProblemDetails response
-/// whose status depends on <see cref="Kind"/>. Messages are user-facing (Spanish).
-/// </summary>
 public sealed class AppException : Exception
 {
     private AppException(AppErrorKind kind, string message, IReadOnlyDictionary<string, string[]>? errors, string? code = null)
@@ -29,16 +24,13 @@ public sealed class AppException : Exception
 
     public AppErrorKind Kind { get; }
 
-    /// <summary>Stable machine-readable code of the case, sent as <c>code</c> in the ProblemDetails; null for most errors.</summary>
     public string? Code { get; }
 
-    /// <summary>Field errors keyed by camelCase field name, for validation-like failures.</summary>
     public IReadOnlyDictionary<string, string[]>? Errors { get; }
 
     public static AppException Validation(string field, string message, string? code = null) =>
         new(AppErrorKind.Validation, message, new Dictionary<string, string[]> { [field] = [message] }, code);
 
-    /// <summary>Several field errors at once (keys in camelCase); the message is the first one.</summary>
     public static AppException Validation(IReadOnlyDictionary<string, string[]> errors) =>
         new(AppErrorKind.Validation, errors.Values.First()[0], errors);
 

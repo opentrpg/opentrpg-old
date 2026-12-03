@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Api.Resources;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -7,18 +8,8 @@ using Npgsql;
 
 namespace OpenTrpg.Core.Api.Errors;
 
-/// <summary>
-/// Maps <see cref="AppException"/> and <see cref="DomainException"/> to a ProblemDetails (RFC 9457) response.
-/// A <see cref="DbUpdateConcurrencyException"/> (optimistic concurrency token changed by another
-/// request, e.g. two purchases of the last unit) becomes a 409, and so does a unique index violation
-/// (e.g. two sessions created at the same time getting the same number): the client retries.
-/// </summary>
 internal sealed class AppExceptionHandler(IProblemDetailsService problemDetailsService) : IExceptionHandler
 {
-    public const string UniqueViolationMessage = "Otra operación simultánea ha creado el mismo dato. Vuelve a intentarlo.";
-
-    public const string ConcurrencyMessage = "Los datos han cambiado mientras se procesaba la operación. Vuelve a intentarlo.";
-
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
         AppErrorKind kind;
@@ -38,11 +29,11 @@ internal sealed class AppExceptionHandler(IProblemDetailsService problemDetailsS
                 break;
             case DbUpdateConcurrencyException:
                 kind = AppErrorKind.Conflict;
-                detail = ConcurrencyMessage;
+                detail = Strings.ProblemConcurrencyDetail;
                 break;
             case DbUpdateException update when IsUniqueViolation(update):
                 kind = AppErrorKind.Conflict;
-                detail = UniqueViolationMessage;
+                detail = Strings.ProblemUniqueViolationDetail;
                 break;
             default:
                 return false;
@@ -50,14 +41,14 @@ internal sealed class AppExceptionHandler(IProblemDetailsService problemDetailsS
 
         var (status, title) = kind switch
         {
-            AppErrorKind.Validation => (StatusCodes.Status400BadRequest, "La solicitud no es válida."),
-            AppErrorKind.Unauthorized => (StatusCodes.Status401Unauthorized, "No autorizado."),
-            AppErrorKind.Forbidden => (StatusCodes.Status403Forbidden, "Acceso denegado."),
-            AppErrorKind.NotFound => (StatusCodes.Status404NotFound, "No encontrado."),
-            AppErrorKind.Conflict => (StatusCodes.Status409Conflict, "Conflicto."),
-            AppErrorKind.PayloadTooLarge => (StatusCodes.Status413PayloadTooLarge, "El fichero es demasiado grande."),
-            AppErrorKind.PreconditionFailed => (StatusCodes.Status412PreconditionFailed, "Los datos han cambiado."),
-            _ => (StatusCodes.Status500InternalServerError, "Error inesperado."),
+            AppErrorKind.Validation => (StatusCodes.Status400BadRequest, Strings.ProblemValidationTitle),
+            AppErrorKind.Unauthorized => (StatusCodes.Status401Unauthorized, Strings.ProblemUnauthorizedTitle),
+            AppErrorKind.Forbidden => (StatusCodes.Status403Forbidden, Strings.ProblemForbiddenTitle),
+            AppErrorKind.NotFound => (StatusCodes.Status404NotFound, Strings.ProblemNotFoundTitle),
+            AppErrorKind.Conflict => (StatusCodes.Status409Conflict, Strings.ProblemConflictTitle),
+            AppErrorKind.PayloadTooLarge => (StatusCodes.Status413PayloadTooLarge, Strings.ProblemPayloadTooLargeTitle),
+            AppErrorKind.PreconditionFailed => (StatusCodes.Status412PreconditionFailed, Strings.ProblemPreconditionFailedTitle),
+            _ => (StatusCodes.Status500InternalServerError, Strings.ProblemUnexpectedTitle),
         };
 
         ProblemDetails problem = errors is not null
@@ -80,7 +71,6 @@ internal sealed class AppExceptionHandler(IProblemDetailsService problemDetailsS
         });
     }
 
-    /// <summary>PostgreSQL error 23505, or the equivalent SQLite constraint failure (used by the tests).</summary>
     private static bool IsUniqueViolation(DbUpdateException exception) => exception.InnerException switch
     {
         PostgresException postgres => postgres.SqlState == PostgresErrorCodes.UniqueViolation,

@@ -6,10 +6,6 @@ using Microsoft.Extensions.Options;
 
 namespace OpenTrpg.Core.Api.Hosting;
 
-/// <summary>
-/// Background loop that sends the session reminders that are due. All the logic lives in
-/// <see cref="ReminderProcessor"/>; this class only wakes it up every <c>Reminders:PollSeconds</c>.
-/// </summary>
 internal sealed class ReminderDispatcher(
     IServiceScopeFactory scopes,
     IOptions<ReminderOptions> options,
@@ -41,7 +37,6 @@ internal sealed class ReminderDispatcher(
             }
             catch (Exception ex)
             {
-                // The loop must survive a failed tick (for example the database being unavailable).
                 logger.LogError(ex, "Reminder dispatcher tick failed");
             }
         }

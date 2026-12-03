@@ -25,15 +25,6 @@ comments server/src/Core/OpenTrpg.Core.Api/Endpoints/RestRequestEndpoints.cs
 comments server/src/Core/OpenTrpg.Core.Api/Endpoints/SessionEndpoints.cs
 comments server/src/Core/OpenTrpg.Core.Api/Endpoints/SetupEndpoints.cs
 comments server/src/Core/OpenTrpg.Core.Api/Endpoints/ShopEndpoints.cs
-comments server/src/Core/OpenTrpg.Core.Api/Errors/AppExceptionHandler.cs
-comments server/src/Core/OpenTrpg.Core.Api/Hosting/ForwardedHeadersSetup.cs
-comments server/src/Core/OpenTrpg.Core.Api/Hosting/LoggingSetup.cs
-comments server/src/Core/OpenTrpg.Core.Api/Hosting/PublicUrlProvider.cs
-comments server/src/Core/OpenTrpg.Core.Api/Hosting/RateLimitingSetup.cs
-comments server/src/Core/OpenTrpg.Core.Api/Hosting/ReminderDispatcher.cs
-comments server/src/Core/OpenTrpg.Core.Api/Hosting/ReminderOptions.cs
-comments server/src/Core/OpenTrpg.Core.Api/Hosting/StartupTasks.cs
-comments server/src/Core/OpenTrpg.Core.Api/Program.cs
 comments server/src/Core/OpenTrpg.Core.Api/Realtime/CampaignHub.cs
 comments server/src/Core/OpenTrpg.Core.Api/Realtime/ConnectionTracker.cs
 comments server/src/Core/OpenTrpg.Core.Api/Realtime/RealtimeOptions.cs
@@ -112,11 +103,6 @@ comments server/src/Core/OpenTrpg.Core.Application/Characters/ListCharacters.cs
 comments server/src/Core/OpenTrpg.Core.Application/Characters/RestRequests.cs
 comments server/src/Core/OpenTrpg.Core.Application/Characters/SetPortrait.cs
 comments server/src/Core/OpenTrpg.Core.Application/Characters/UpdateSheet.cs
-comments server/src/Core/OpenTrpg.Core.Application/Common/AmountRequest.cs
-comments server/src/Core/OpenTrpg.Core.Application/Common/AppException.cs
-comments server/src/Core/OpenTrpg.Core.Application/Common/CatalogQueryDefaults.cs
-comments server/src/Core/OpenTrpg.Core.Application/Common/EnumNames.cs
-comments server/src/Core/OpenTrpg.Core.Application/Common/Optional.cs
 comments server/src/Core/OpenTrpg.Core.Application/ContentPacks/CatalogScope.cs
 comments server/src/Core/OpenTrpg.Core.Application/ContentPacks/ContentPackDtos.cs
 comments server/src/Core/OpenTrpg.Core.Application/ContentPacks/ContentPackHandlers.cs
@@ -211,9 +197,6 @@ comments server/src/Core/OpenTrpg.Core.Domain/Characters/RestRequest.cs
 comments server/src/Core/OpenTrpg.Core.Domain/Characters/RestRequestStatus.cs
 comments server/src/Core/OpenTrpg.Core.Domain/Characters/SheetEditMode.cs
 comments server/src/Core/OpenTrpg.Core.Domain/Characters/ValueBreakdown.cs
-comments server/src/Core/OpenTrpg.Core.Domain/Common/ContentVisibility.cs
-comments server/src/Core/OpenTrpg.Core.Domain/Common/DomainException.cs
-comments server/src/Core/OpenTrpg.Core.Domain/Common/EntityBase.cs
 comments server/src/Core/OpenTrpg.Core.Domain/Files/FileKind.cs
 comments server/src/Core/OpenTrpg.Core.Domain/Files/StoredFile.cs
 comments server/src/Core/OpenTrpg.Core.Domain/Items/CharacterItem.cs
@@ -521,7 +504,6 @@ comments server/tests/OpenTrpg.Core.Api.Tests/Items/ShopConcurrencyTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Items/ShopEndpointsTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/PublicUrlTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Realtime/NotifierFailureTests.cs
-comments server/tests/OpenTrpg.Core.Api.Tests/Realtime/RateLimitTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Realtime/RealtimeTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Regression/ApiRegressionTests.cs
 comments server/tests/OpenTrpg.Core.Api.Tests/Releases/LoggingSetupTests.cs
@@ -606,7 +588,6 @@ comments server/tools/SrdPack/SrdBeasts.cs
 comments server/tools/SrdPack/SrdDataset.cs
 comments server/tools/SrdPack/SrdItemModifiers.cs
 comments server/tools/SrdPack/SrdSpellCategories.cs
-length server/src/Core/OpenTrpg.Core.Api/Program.cs
 length server/src/Core/OpenTrpg.Core.Application/Archive/CampaignArchiveReader.cs
 length server/src/Core/OpenTrpg.Core.Application/Archive/ExportCampaign.cs
 length server/src/Core/OpenTrpg.Core.Application/Archive/ImportCampaign.cs

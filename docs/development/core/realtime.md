@@ -57,6 +57,15 @@
   unlinks pins of others); the fog event refetches the map (new mask revision) and the players'
   pins depend on it; events of the campaign's game system arrive as `UnknownCampaignEvent` and go
   to `GameSystemUi.onRealtimeEvent`, ignored when the system does not know them.
+- An event about one character (`character.updated`, rest and change request events, level grants)
+  reloads that character's sheet and inventory, and refreshes only its line of the campaign character
+  list (`CharacterListEntries`, `GET /campaigns/{id}/characters/{characterId}`) when the list is
+  mounted. Requests for list lines wait one frame (16 ms): one character in that window fetches its
+  line; several characters, an event without a character, a line not in the list, a renamed one (the
+  server sorts by name) or a failed request reload the whole list. An older line response than the
+  last one asked for, or one that arrives after the list was rebuilt, is dropped. The offline cache
+  keeps the last full list. The inventory is still reloaded on every `character.updated` of the
+  character: inventory operations raise the same event, with nothing to tell them apart.
 - Events only carry ids; the app fetches again over HTTP whatever changed. `CampaignEvent.fromJson`
   matches keys ignoring case and gives `UnknownCampaignEvent` for a type the core does not know.
 

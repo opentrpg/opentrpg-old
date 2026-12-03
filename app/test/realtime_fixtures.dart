@@ -16,11 +16,25 @@ class CountingCharacters extends FakeCharactersRepository {
   CountingCharacters({super.characters, super.isDm});
 
   final List<String> reads = [];
+  final List<String> summaryReads = [];
+  int listReads = 0;
 
   @override
   Future<CharacterDetail> get(String id) {
     reads.add(id);
     return super.get(id);
+  }
+
+  @override
+  Future<List<CharacterSummary>> listByCampaign(String campaignId) {
+    listReads++;
+    return super.listByCampaign(campaignId);
+  }
+
+  @override
+  Future<CharacterSummary> summary(String campaignId, String id) {
+    summaryReads.add(id);
+    return super.summary(campaignId, id);
   }
 }
 
@@ -65,10 +79,11 @@ Future<RealtimePumped> pumpRealtimeShell(
   FakeMessagesRepository? messages,
   bool offline = false,
   bool lastRequestFailed = false,
+  List<Map<String, dynamic>>? party,
 }) async {
   final realtime = hub ?? FakeRealtimeHub();
   final characters = CountingCharacters(
-    characters: [makeCharacterJson(status: 'Active', combat: makeCombatJson())],
+    characters: party ?? [makeCharacterJson(status: 'Active', combat: makeCombatJson())],
     isDm: role.isAtLeastDm,
   );
   final stash = CountingStash();

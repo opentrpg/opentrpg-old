@@ -21,6 +21,9 @@
 - Detail and roster views merge the core fields with the fields the game system adds at the same
   JSON level; a system field that collides with a core field is dropped (the core one wins). Hit
   points in the roster are shown only to the owner and DMs.
+- One roster entry: `GET /campaigns/{campaignId}/characters/{characterId}` builds the same entry the
+  list gives the caller (same visibility rules, any campaign member); 404 when the character is not in
+  that campaign. The app uses it to refresh one line of the list on `character.updated`.
 - Rest requests: the owner of an active character asks for a rest of one of the system's kinds (one
   pending request per character, 409 otherwise). A DM approves it (the system applies it in the same
   transaction), rejects it, or makes it moot by resting the character directly, which cancels the

@@ -8,13 +8,15 @@ final campaignCharactersChangedProvider = Provider.autoDispose.family<Object, St
 );
 
 void refreshCampaignCharacters(Ref ref, String campaignId, String? characterId) {
+  final list = campaignCharactersControllerProvider(campaignId);
   if (characterId == null) {
     ref.invalidate(characterControllerProvider);
     ref.invalidate(inventoryControllerProvider);
+    ref.invalidate(list);
   } else {
     ref.invalidate(characterControllerProvider(characterId));
     ref.invalidate(inventoryControllerProvider(characterId));
+    if (ref.exists(list)) ref.read(list.notifier).refreshEntry(characterId);
   }
-  ref.invalidate(campaignCharactersControllerProvider(campaignId));
   ref.invalidate(campaignCharactersChangedProvider(campaignId));
 }

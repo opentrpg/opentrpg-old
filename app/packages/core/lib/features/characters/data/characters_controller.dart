@@ -1,19 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart';
+import 'character_list_entries.dart';
 import 'characters_repository.dart';
 
 Duration? _noRetry(int retryCount, Object error) => null;
 
-class CampaignCharactersController extends AsyncNotifier<List<CharacterSummary>> {
+class CampaignCharactersController extends AsyncNotifier<List<CharacterSummary>>
+    with CharacterListEntries {
   CampaignCharactersController(this.campaignId);
 
+  @override
   final String campaignId;
 
   CharactersRepository get _repository => ref.read(charactersRepositoryProvider);
 
   @override
-  Future<List<CharacterSummary>> build() => _repository.listByCampaign(campaignId);
+  Future<List<CharacterSummary>> build() {
+    resetEntries();
+    return _repository.listByCampaign(campaignId);
+  }
 
   Future<void> reload() async {
     state = await AsyncValue.guard(() => _repository.listByCampaign(campaignId));

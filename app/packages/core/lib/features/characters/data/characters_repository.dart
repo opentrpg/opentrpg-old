@@ -29,6 +29,10 @@ class CharactersRepository {
         parse: parseList(CharacterSummary.fromJson),
       )).data;
 
+  Future<CharacterSummary> summary(String campaignId, String id) async => CharacterSummary.fromJson(
+    await _json('GET', '$_api/campaigns/$campaignId/characters/$id'),
+  );
+
   Future<CharacterDetail> create(
     String campaignId, {
     required String name,

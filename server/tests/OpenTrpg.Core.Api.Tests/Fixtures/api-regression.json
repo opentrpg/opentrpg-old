@@ -9313,6 +9313,58 @@
     ]
   },
   {
+    "step": "character.summary.player",
+    "request": "GET /api/v1/campaigns/<campaign>/characters/<character>",
+    "status": 200,
+    "body": {
+      "id": "<character>",
+      "campaignId": "<campaign>",
+      "ownerUserId": "<player>",
+      "ownerDisplayName": "Player User",
+      "name": "Regresión",
+      "status": "Draft",
+      "portraitUrl": null,
+      "raceName": "Dwarf",
+      "classes": [
+        {
+          "classIndex": "wizard",
+          "className": "Wizard",
+          "subclassName": null,
+          "level": 1
+        }
+      ],
+      "level": 1,
+      "hitPointsCurrent": 9,
+      "hitPointsMax": 9
+    }
+  },
+  {
+    "step": "character.summary.dm",
+    "request": "GET /api/v1/campaigns/<campaign>/characters/<character>",
+    "status": 200,
+    "body": {
+      "id": "<character>",
+      "campaignId": "<campaign>",
+      "ownerUserId": "<player>",
+      "ownerDisplayName": "Player User",
+      "name": "Regresión",
+      "status": "Draft",
+      "portraitUrl": null,
+      "raceName": "Dwarf",
+      "classes": [
+        {
+          "classIndex": "wizard",
+          "className": "Wizard",
+          "subclassName": null,
+          "level": 1
+        }
+      ],
+      "level": 1,
+      "hitPointsCurrent": 9,
+      "hitPointsMax": 9
+    }
+  },
+  {
     "step": "character.submit",
     "request": "POST /api/v1/characters/<character>/submit",
     "status": 201,

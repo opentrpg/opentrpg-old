@@ -78,6 +78,8 @@ internal sealed partial class RegressionRun
         await Step("character.get.draft", _player, HttpMethod.Get, url);
         await Step("character.list.player", _player, HttpMethod.Get, $"/api/v1/campaigns/{c}/characters");
         await Step("character.list.dm", _dm, HttpMethod.Get, $"/api/v1/campaigns/{c}/characters");
+        await Step("character.summary.player", _player, HttpMethod.Get, $"/api/v1/campaigns/{c}/characters/{id}");
+        await Step("character.summary.dm", _dm, HttpMethod.Get, $"/api/v1/campaigns/{c}/characters/{id}");
 
         var submitted = await Step("character.submit", _player, HttpMethod.Post, $"{url}/submit");
         var activate = Id(submitted, "id");

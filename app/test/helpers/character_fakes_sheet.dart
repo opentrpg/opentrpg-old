@@ -3,6 +3,7 @@ import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'character_fakes_base.dart';
 import 'character_fakes_change_json.dart';
 import 'character_fakes_json.dart';
+import 'fakes.dart';
 
 mixin FakeCharacterSheetOps on FakeCharactersBase {
   @override
@@ -10,14 +11,23 @@ mixin FakeCharacterSheetOps on FakeCharactersBase {
     failIfConfigured();
     return [
       for (final json in characterJsons.values)
-        if (json['campaignId'] == campaignId)
-          CharacterSummary.fromJson({
-            ...json,
-            'hitPointsMax': (json['sheet'] as Map)['hitPointsMax'],
-            'hitPointsCurrent': json['hitPointsCurrent'],
-          }),
+        if (json['campaignId'] == campaignId) _summaryOf(json),
     ];
   }
+
+  @override
+  Future<CharacterSummary> summary(String campaignId, String id) async {
+    failIfConfigured();
+    final json = characterJson(id);
+    if (json['campaignId'] != campaignId) throw dioError(404);
+    return _summaryOf(json);
+  }
+
+  CharacterSummary _summaryOf(Map<String, dynamic> json) => CharacterSummary.fromJson({
+    ...json,
+    'hitPointsMax': (json['sheet'] as Map)['hitPointsMax'],
+    'hitPointsCurrent': json['hitPointsCurrent'],
+  });
 
   @override
   Future<CharacterDetail> create(

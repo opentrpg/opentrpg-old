@@ -35,6 +35,7 @@ public static partial class DependencyInjection
         services.AddScoped<CharacterActivation>();
         services.AddScoped<InventoryHooks>();
         services.AddScoped<ListCharactersHandler>();
+        services.AddScoped<GetCharacterSummaryHandler>();
         services.AddScoped<CharacterOwnerRules>();
         services.AddScoped<CreateCharacterHandler>();
         services.AddScoped<SetCharacterOwnerHandler>();

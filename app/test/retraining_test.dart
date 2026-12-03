@@ -96,14 +96,14 @@ void main() {
         characters: characters,
       ),
     );
-    expect(find.text('Level 4: +2 Fuerza'), findsOneWidget);
+    expect(find.text('Level 4: +2 Strength'), findsOneWidget);
     await _tapKey(tester, 'editor-retrain');
     expect(find.byKey(const Key('retraining')), findsOneWidget);
   });
 
   testWidgets('el jugador cambia su +2 por una dote y se lo manda al DM', (tester) async {
     final characters = await _pump(tester);
-    expect(find.text('+2 Fuerza'), findsOneWidget);
+    expect(find.text('+2 Strength'), findsOneWidget);
 
     await _tapKey(tester, 'retrain-edit-choice-4');
     FilledButton confirm() => tester.widget<FilledButton>(find.byKey(const Key('retrain-confirm')));

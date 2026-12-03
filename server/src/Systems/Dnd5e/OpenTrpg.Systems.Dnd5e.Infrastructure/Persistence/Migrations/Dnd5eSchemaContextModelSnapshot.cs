@@ -2000,8 +2000,17 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
 
-                    b.Property<bool>("Replaces")
-                        .HasColumnType("boolean");
+                    b.Property<int?>("ReplaceCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ReplaceLevelsJson")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ReplacePolicy")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ReplaceRest")
+                        .HasColumnType("text");
 
                     b.Property<string>("SetId")
                         .HasMaxLength(100)

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
@@ -29,20 +30,23 @@ internal sealed class PackBackgroundJson
 
 internal sealed class PackPersonalityJson
 {
-    public List<string?>? Traits { get; set; }
+    public List<PackTableEntryJson?>? Traits { get; set; }
 
-    public List<PackIdealJson?>? Ideals { get; set; }
+    public List<PackTableEntryJson?>? Ideals { get; set; }
 
-    public List<string?>? Bonds { get; set; }
+    public List<PackTableEntryJson?>? Bonds { get; set; }
 
-    public List<string?>? Flaws { get; set; }
+    public List<PackTableEntryJson?>? Flaws { get; set; }
 }
 
-internal sealed class PackIdealJson
+[JsonConverter(typeof(PackTableEntryConverter))]
+internal sealed class PackTableEntryJson
 {
     public string? Text { get; set; }
 
-    public string? Alignment { get; set; }
+    public Dictionary<string, string?>? Tags { get; set; }
+
+    public bool IsObject { get; set; }
 }
 
 internal sealed class PackBackgroundTableJson
@@ -51,7 +55,7 @@ internal sealed class PackBackgroundTableJson
 
     public string? Name { get; set; }
 
-    public List<string?>? Entries { get; set; }
+    public List<PackTableEntryJson?>? Entries { get; set; }
 }
 
 internal sealed class PackStartingEquipmentJson

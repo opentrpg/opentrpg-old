@@ -18,6 +18,7 @@ public sealed class Dnd5eRestSystem(
     Dnd5eCharacterParts parts,
     ICharacterSheetService sheets,
     CompanionPlanner companions,
+    RestReplacements replacements,
     IDiceRoller dice) : IRestSystem
 {
     public const int MaxClasses = 20;
@@ -62,14 +63,22 @@ public sealed class Dnd5eRestSystem(
             }
         }
 
-        return JsonNode.Parse(Dnd5eRestPayload.Serialize(Dnd5eRestPayload.Normalize(restKind, hitDice))) as JsonObject ?? [];
+        var resolved = await replacements.ResolveAsync(loaded, restKind, RestReplacements.Read(payload) ?? [], cancellationToken);
+        var normalized = Dnd5eRestPayload.Serialize(Dnd5eRestPayload.Normalize(restKind, hitDice), RestReplacements.ToPayload(resolved));
+        return JsonNode.Parse(normalized) as JsonObject ?? [];
     }
 
     public async Task ApplyAsync(CharacterRef character, string kind, JsonElement payload, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
+        var restKind = Parse(kind);
+        if (Dnd5eRestPayload.Replacements(payload) is { Count: > 0 } chosen)
+        {
+            await replacements.ApplyAsync(loaded, restKind, chosen, now, cancellationToken);
+        }
+
         var sheet = await sheets.CalculateAsync(loaded, cancellationToken);
-        if (Parse(kind) == RestKind.Short)
+        if (restKind == RestKind.Short)
         {
             loaded.ShortRest(loaded.ClampHitDiceToRemaining(ReadHitDice(payload) ?? []), sheet, dice, now);
         }

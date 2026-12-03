@@ -50,7 +50,7 @@ public sealed record LevelUpChoiceDto(
     string Kind,
     int Choose,
     int Required,
-    bool Replaces,
+    ChoiceReplaceDto? Replace,
     bool Cumulative,
     string Note,
     string? SubclassIndex,
@@ -64,6 +64,8 @@ public sealed record LevelUpChoiceDto(
 
     public OptionRequirementDto? Requires { get; init; }
 }
+
+public sealed record ChoiceReplaceDto(string Policy, IReadOnlyList<int>? Levels, string? Rest, int Count);
 
 public sealed record RemoveSavingThrowsDto(int Choose, IReadOnlyList<string> From);
 

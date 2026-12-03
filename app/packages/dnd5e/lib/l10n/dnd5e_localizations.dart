@@ -11493,6 +11493,54 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Background detail'**
   String get notesTabBackgroundDetail;
+
+  /// No description provided for @levelUpChoiceReplacePolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'{policy, select, everyLevel{You can replace {count, plural, =1{one} other{up to {count}}} at every level of this class.} whenGainingNew{You can replace {count, plural, =1{one} other{up to {count}}} at the levels where this choice gives new picks.} atLevels{You can replace {count, plural, =1{one} other{up to {count}}} at class levels {levels}.} onRest{You can replace {count, plural, =1{one} other{up to {count}}} after each {rest, select, short{short rest} long{long rest} other{{rest} rest}} the DM approves.} other{You can replace {count, plural, =1{one} other{up to {count}}}.}}'**
+  String levelUpChoiceReplacePolicy(String policy, String levels, String rest, int count);
+
+  /// No description provided for @restRequestReplacementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replacements'**
+  String get restRequestReplacementsTitle;
+
+  /// No description provided for @restRequestReplacementsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: swap one known pick of each choice for another. It is applied when the DM approves the rest.'**
+  String get restRequestReplacementsHint;
+
+  /// No description provided for @restRequestReplaceOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get restRequestReplaceOld;
+
+  /// No description provided for @restRequestReplaceNew.
+  ///
+  /// In en, this message translates to:
+  /// **'With'**
+  String get restRequestReplaceNew;
+
+  /// No description provided for @restRequestReplaceKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep all'**
+  String get restRequestReplaceKeep;
+
+  /// No description provided for @restDescriptionReplacement.
+  ///
+  /// In en, this message translates to:
+  /// **'{replaced} with {selected}'**
+  String restDescriptionReplacement(String replaced, String selected);
+
+  /// No description provided for @restDescriptionWithReplacements.
+  ///
+  /// In en, this message translates to:
+  /// **'{rest}; replaces {replacements}'**
+  String restDescriptionWithReplacements(String rest, String replacements);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

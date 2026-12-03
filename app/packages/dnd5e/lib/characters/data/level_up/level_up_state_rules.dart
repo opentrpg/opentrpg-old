@@ -104,7 +104,7 @@ extension LevelUpStateRules on LevelUpState {
       final available = choice.options.where((o) => o.eligible && isAvailable(o)).length;
       if (available < needed) needed = available;
     }
-    return needed + (selectionOf(choice.key).replaced == null ? 0 : 1);
+    return needed + selectionOf(choice.key).replaced.length;
   }
 }
 

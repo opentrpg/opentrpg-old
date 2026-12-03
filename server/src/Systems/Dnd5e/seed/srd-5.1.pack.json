@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.14",
+  "version": "5.1.15",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -4268,7 +4268,6 @@
           "name": "Primal Path",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -4278,7 +4277,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -4288,7 +4286,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -4298,7 +4295,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -4308,7 +4304,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -4318,7 +4313,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         }
@@ -5339,7 +5333,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5353,7 +5349,6 @@
           "name": "Expertise",
           "kind": "Expertise",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos habilidades con competencia; dobla el bonificador por competencia."
         },
@@ -5363,7 +5358,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5377,7 +5374,6 @@
           "name": "Bard College",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -5387,7 +5383,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -5397,7 +5392,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de bardo.",
           "filter": {
@@ -5411,7 +5405,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5425,7 +5421,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5439,7 +5437,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5453,7 +5453,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5467,7 +5469,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -5477,7 +5478,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5491,7 +5494,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5505,7 +5510,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de bardo.",
           "filter": {
@@ -5519,7 +5523,6 @@
           "name": "Expertise",
           "kind": "Expertise",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos habilidades con competencia más."
         },
@@ -5529,7 +5532,9 @@
           "name": "Magical Secrets",
           "kind": "SpellsKnown",
           "choose": 2,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Dos conjuros de cualquier clase (o trucos) de un nivel que puedas lanzar; cuentan como conjuros de bardo conocidos. La sustitución posterior usa la lista de bardo.",
           "filter": {
@@ -5543,7 +5548,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5557,7 +5564,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -5567,7 +5573,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5581,7 +5589,9 @@
           "name": "Magical Secrets",
           "kind": "SpellsKnown",
           "choose": 2,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Dos conjuros de cualquier clase (o trucos) de un nivel que puedas lanzar; cuentan como conjuros de bardo conocidos. La sustitución posterior usa la lista de bardo.",
           "filter": {
@@ -5595,7 +5605,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5609,7 +5621,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -5619,7 +5630,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de bardo de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -5633,7 +5646,9 @@
           "name": "Magical Secrets",
           "kind": "SpellsKnown",
           "choose": 2,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Dos conjuros de cualquier clase (o trucos) de un nivel que puedas lanzar; cuentan como conjuros de bardo conocidos. La sustitución posterior usa la lista de bardo.",
           "filter": {
@@ -5647,7 +5662,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         }
@@ -5714,7 +5728,6 @@
               "name": "Bonus Proficiencies",
               "kind": "Skill",
               "choose": 3,
-              "replaces": false,
               "cumulative": false,
               "note": "Competencia en tres habilidades a elegir."
             },
@@ -5724,7 +5737,6 @@
               "name": "Additional Magical Secrets",
               "kind": "SpellsKnown",
               "choose": 2,
-              "replaces": false,
               "cumulative": false,
               "note": "Dos conjuros de cualquier clase (o trucos); cuentan como de bardo pero no para conocidos.",
               "filter": {
@@ -6701,7 +6713,6 @@
           "name": "Divine Domain",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -6711,7 +6722,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -6721,7 +6731,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de clérigo.",
           "filter": {
@@ -6735,7 +6744,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -6745,7 +6753,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de clérigo.",
           "filter": {
@@ -6759,7 +6766,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -6769,7 +6775,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -6779,7 +6784,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         }
@@ -7757,7 +7761,6 @@
           "name": "Druid Circle",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -7767,7 +7770,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -7777,7 +7779,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de druida.",
           "filter": {
@@ -7791,7 +7792,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -7801,7 +7801,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de druida.",
           "filter": {
@@ -7815,7 +7814,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -7825,7 +7823,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -7835,7 +7832,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         }
@@ -8026,7 +8022,6 @@
               "name": "Bonus Cantrip",
               "kind": "CantripsKnown",
               "choose": 1,
-              "replaces": false,
               "cumulative": false,
               "note": "Un truco de druida adicional.",
               "filter": {
@@ -8041,7 +8036,6 @@
               "kind": "Custom",
               "setId": "druid-lands",
               "choose": 1,
-              "replaces": false,
               "cumulative": false,
               "note": "Tierra del círculo; determina los conjuros del círculo (siempre preparados) de los niveles 3, 5, 7 y 9. Se pide en el nivel 2."
             }
@@ -8807,7 +8801,6 @@
             "fighting-style-protection",
             "fighting-style-two-weapon-fighting"
           ],
-          "replaces": false,
           "cumulative": false,
           "note": "Un estilo de combate. No se puede repetir un estilo ya elegido."
         },
@@ -8817,7 +8810,6 @@
           "name": "Martial Archetype",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -8827,7 +8819,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -8837,7 +8828,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -8847,7 +8837,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -8857,7 +8846,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -8867,7 +8855,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -8877,7 +8864,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -8887,7 +8873,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         }
@@ -8978,7 +8963,6 @@
                 "fighting-style-protection",
                 "fighting-style-two-weapon-fighting"
               ],
-              "replaces": false,
               "cumulative": false,
               "note": "Segundo estilo de combate; no puede repetir el ya elegido."
             }
@@ -9779,7 +9763,6 @@
           "name": "Monastic Tradition",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -9789,7 +9772,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -9799,7 +9781,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -9809,7 +9790,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -9819,7 +9799,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -9829,7 +9808,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         }
@@ -10821,7 +10799,6 @@
             "fighting-style-great-weapon-fighting",
             "fighting-style-protection"
           ],
-          "replaces": false,
           "cumulative": false,
           "note": "Un estilo de combate de la lista del paladín."
         },
@@ -10831,7 +10808,6 @@
           "name": "Sacred Oath",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -10841,7 +10817,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -10851,7 +10826,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -10861,7 +10835,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -10871,7 +10844,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -10881,7 +10853,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         }
@@ -11919,7 +11890,6 @@
           "kind": "OptionSet",
           "setId": "favored-enemies",
           "choose": 1,
-          "replaces": false,
           "cumulative": true,
           "note": "Un enemigo predilecto más un idioma que hable, si habla alguno (el idioma se anota aparte)."
         },
@@ -11930,7 +11900,6 @@
           "kind": "OptionSet",
           "setId": "natural-explorer-terrains",
           "choose": 1,
-          "replaces": false,
           "cumulative": true,
           "note": "Un terreno predilecto."
         },
@@ -11947,7 +11916,6 @@
             "fighting-style-dueling",
             "fighting-style-two-weapon-fighting"
           ],
-          "replaces": false,
           "cumulative": false,
           "note": "Un estilo de combate de la lista del explorador."
         },
@@ -11957,7 +11925,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 2,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuros nuevos de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -11971,7 +11941,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -11985,7 +11957,6 @@
           "name": "Ranger Archetype",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -11995,7 +11966,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -12005,7 +11975,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -12020,7 +11992,6 @@
           "kind": "OptionSet",
           "setId": "favored-enemies",
           "choose": 1,
-          "replaces": false,
           "cumulative": true,
           "note": "Un enemigo predilecto más un idioma que hable, si habla alguno (el idioma se anota aparte)."
         },
@@ -12031,7 +12002,6 @@
           "kind": "OptionSet",
           "setId": "natural-explorer-terrains",
           "choose": 1,
-          "replaces": false,
           "cumulative": true,
           "note": "Un terreno predilecto."
         },
@@ -12041,7 +12011,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -12055,7 +12027,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -12065,7 +12036,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -12080,7 +12053,6 @@
           "kind": "OptionSet",
           "setId": "natural-explorer-terrains",
           "choose": 1,
-          "replaces": false,
           "cumulative": true,
           "note": "Un terreno predilecto."
         },
@@ -12090,7 +12062,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -12104,7 +12078,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -12114,7 +12087,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -12129,7 +12104,6 @@
           "kind": "OptionSet",
           "setId": "favored-enemies",
           "choose": 1,
-          "replaces": false,
           "cumulative": true,
           "note": "Un enemigo predilecto más un idioma que hable, si habla alguno (el idioma se anota aparte)."
         },
@@ -12139,7 +12113,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -12153,7 +12129,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -12163,7 +12138,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -12177,7 +12154,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -12187,7 +12163,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de explorador de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -12363,7 +12341,6 @@
               "kind": "OptionSet",
               "setId": "hunter-3",
               "choose": 1,
-              "replaces": false,
               "cumulative": false,
               "note": "Elige uno de los rasgos del Cazador."
             },
@@ -12374,7 +12351,6 @@
               "kind": "OptionSet",
               "setId": "hunter-7",
               "choose": 1,
-              "replaces": false,
               "cumulative": false,
               "note": "Elige uno de los rasgos del Cazador."
             },
@@ -12385,7 +12361,6 @@
               "kind": "OptionSet",
               "setId": "hunter-11",
               "choose": 1,
-              "replaces": false,
               "cumulative": false,
               "note": "Elige uno de los rasgos del Cazador."
             },
@@ -12396,7 +12371,6 @@
               "kind": "OptionSet",
               "setId": "hunter-15",
               "choose": 1,
-              "replaces": false,
               "cumulative": false,
               "note": "Elige uno de los rasgos del Cazador."
             }
@@ -13092,7 +13066,6 @@
             ]
           },
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos competencias en habilidades, o una habilidad y las herramientas de ladrón; dobla el bonificador por competencia."
         },
@@ -13102,7 +13075,6 @@
           "name": "Roguish Archetype",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -13112,7 +13084,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -13127,7 +13098,6 @@
             ]
           },
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos competencias más (habilidades o herramientas de ladrón)."
         },
@@ -13137,7 +13107,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -13147,7 +13116,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -13157,7 +13125,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -13167,7 +13134,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -13177,7 +13143,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         }
@@ -14569,7 +14534,6 @@
           "name": "Sorcerous Origin",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -14579,7 +14543,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14594,7 +14560,6 @@
           "kind": "OptionSet",
           "setId": "metamagic",
           "choose": 2,
-          "replaces": false,
           "cumulative": true,
           "note": "Dos opciones de metamagia."
         },
@@ -14604,7 +14569,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14618,7 +14585,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -14628,7 +14594,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de hechicero.",
           "filter": {
@@ -14642,7 +14607,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14656,7 +14623,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14670,7 +14639,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14684,7 +14655,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14698,7 +14671,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -14708,7 +14680,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14722,7 +14696,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14736,7 +14712,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de hechicero.",
           "filter": {
@@ -14751,7 +14726,6 @@
           "kind": "OptionSet",
           "setId": "metamagic",
           "choose": 1,
-          "replaces": false,
           "cumulative": true,
           "note": "Una opción de metamagia más."
         },
@@ -14761,7 +14735,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14775,7 +14751,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14789,7 +14767,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -14799,7 +14776,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14813,7 +14792,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14827,7 +14808,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -14838,7 +14818,6 @@
           "kind": "OptionSet",
           "setId": "metamagic",
           "choose": 1,
-          "replaces": false,
           "cumulative": true,
           "note": "Una opción de metamagia más."
         },
@@ -14848,7 +14827,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de hechicero de un nivel con espacios. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -14862,7 +14843,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         }
@@ -15035,7 +15015,6 @@
               "kind": "OptionSet",
               "setId": "dragon-ancestors",
               "choose": 1,
-              "replaces": false,
               "cumulative": false,
               "note": "Tipo de dragón ancestro; su tipo de daño lo usan rasgos posteriores."
             }
@@ -16255,7 +16234,6 @@
           "name": "Otherworldly Patron",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -16266,7 +16244,9 @@
           "kind": "OptionSet",
           "setId": "eldritch-invocations",
           "choose": 2,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": true,
           "note": "Dos invocaciones; hay que cumplir los prerrequisitos. Desde este nivel, en cada nivel de brujo se puede sustituir una invocación conocida por otra que se pudiera aprender en ese nivel."
         },
@@ -16276,7 +16256,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16291,7 +16273,6 @@
           "kind": "OptionSet",
           "setId": "pact-boons",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Un don del pacto. Con el Pacto del tomo se eligen además tres trucos de cualquier lista para el Libro de las sombras (no automatizado)."
         },
@@ -16301,7 +16282,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16315,7 +16298,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -16325,7 +16307,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de brujo.",
           "filter": {
@@ -16339,7 +16320,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16354,7 +16337,9 @@
           "kind": "OptionSet",
           "setId": "eldritch-invocations",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": true,
           "note": "Una invocación más (se suma a las conocidas)."
         },
@@ -16364,7 +16349,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16378,7 +16365,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16393,7 +16382,9 @@
           "kind": "OptionSet",
           "setId": "eldritch-invocations",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": true,
           "note": "Una invocación más (se suma a las conocidas)."
         },
@@ -16403,7 +16394,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16417,7 +16410,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -16427,7 +16419,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16442,7 +16436,9 @@
           "kind": "OptionSet",
           "setId": "eldritch-invocations",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": true,
           "note": "Una invocación más (se suma a las conocidas)."
         },
@@ -16452,7 +16448,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16466,7 +16464,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de brujo.",
           "filter": {
@@ -16480,7 +16477,6 @@
           "name": "Mystic Arcanum (6th level)",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Un conjuro de brujo de nivel 6; se lanza una vez sin espacio y se recupera con un descanso largo.",
           "filter": {
@@ -16496,7 +16492,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16510,7 +16508,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -16521,7 +16518,9 @@
           "kind": "OptionSet",
           "setId": "eldritch-invocations",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": true,
           "note": "Una invocación más (se suma a las conocidas)."
         },
@@ -16531,7 +16530,6 @@
           "name": "Mystic Arcanum (7th level)",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Un conjuro de brujo de nivel 7; se lanza una vez sin espacio y se recupera con un descanso largo.",
           "filter": {
@@ -16547,7 +16545,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16562,7 +16562,9 @@
           "kind": "OptionSet",
           "setId": "eldritch-invocations",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": true,
           "note": "Una invocación más (se suma a las conocidas)."
         },
@@ -16572,7 +16574,6 @@
           "name": "Mystic Arcanum (8th level)",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Un conjuro de brujo de nivel 8; se lanza una vez sin espacio y se recupera con un descanso largo.",
           "filter": {
@@ -16588,7 +16589,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16602,7 +16605,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -16612,7 +16614,6 @@
           "name": "Mystic Arcanum (9th level)",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Un conjuro de brujo de nivel 9; se lanza una vez sin espacio y se recupera con un descanso largo.",
           "filter": {
@@ -16628,7 +16629,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -16643,7 +16646,9 @@
           "kind": "OptionSet",
           "setId": "eldritch-invocations",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": true,
           "note": "Una invocación más (se suma a las conocidas)."
         },
@@ -16653,7 +16658,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -16663,7 +16667,9 @@
           "name": "Spells Known",
           "kind": "SpellsKnown",
           "choose": 1,
-          "replaces": true,
+          "replace": {
+            "policy": "everyLevel"
+          },
           "cumulative": false,
           "note": "Conjuro nuevo de la lista de brujo de un nivel con espacios. Incluye la lista ampliada del patrón. Desde este nivel, en cada nivel de la clase se puede sustituir un conjuro conocido.",
           "filter": {
@@ -17455,7 +17461,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17469,7 +17474,6 @@
           "name": "Arcane Tradition",
           "kind": "Subclass",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido."
         },
@@ -17479,7 +17483,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17493,7 +17496,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -17503,7 +17505,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de mago.",
           "filter": {
@@ -17517,7 +17518,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17531,7 +17531,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17545,7 +17544,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17559,7 +17557,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17573,7 +17570,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -17583,7 +17579,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17597,7 +17592,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17611,7 +17605,6 @@
           "name": "Cantrips Known",
           "kind": "CantripsKnown",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "Truco nuevo de la lista de mago.",
           "filter": {
@@ -17625,7 +17618,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17639,7 +17631,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17653,7 +17644,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -17663,7 +17653,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17677,7 +17666,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17691,7 +17679,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17705,7 +17692,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17719,7 +17705,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -17729,7 +17714,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17743,7 +17727,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17757,7 +17740,6 @@
           "name": "Spell Mastery",
           "kind": "Custom",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Un conjuro de nivel 1 y uno de nivel 2 del libro; se lanzan a voluntad a su nivel mínimo si están preparados. Se pueden cambiar con 8 horas de estudio.",
           "filter": {
@@ -17775,7 +17757,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17789,7 +17770,6 @@
           "name": "Ability Score Improvement",
           "kind": "AsiOrFeat",
           "choose": 1,
-          "replaces": false,
           "cumulative": false,
           "note": "+2 a una característica o +1 a dos (máximo 20), o una dote si el DM las permite."
         },
@@ -17799,7 +17779,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -17813,7 +17792,6 @@
           "name": "Signature Spells",
           "kind": "Custom",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de nivel 3 del libro; siempre preparados y una vez cada uno sin espacio por descanso corto o largo.",
           "filter": {
@@ -17830,7 +17808,6 @@
           "name": "Spellbook",
           "kind": "SpellbookSpells",
           "choose": 2,
-          "replaces": false,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "filter": {
@@ -37171,27 +37148,39 @@
         "ideals": [
           {
             "text": "Tradition. The ancient traditions of worship and sacrifice must be preserved and upheld.",
-            "alignment": "Lawful"
+            "tags": {
+              "alignment": "Lawful"
+            }
           },
           {
             "text": "Charity. I always try to help those in need, no matter what the personal cost.",
-            "alignment": "Good"
+            "tags": {
+              "alignment": "Good"
+            }
           },
           {
             "text": "Change. We must help bring about the changes the gods are constantly working in the world.",
-            "alignment": "Chaotic"
+            "tags": {
+              "alignment": "Chaotic"
+            }
           },
           {
             "text": "Power. I hope to one day rise to the top of my faith's religious hierarchy.",
-            "alignment": "Lawful"
+            "tags": {
+              "alignment": "Lawful"
+            }
           },
           {
             "text": "Faith. I trust that my deity will guide my actions. I have faith that if I work hard, things will go well.",
-            "alignment": "Lawful"
+            "tags": {
+              "alignment": "Lawful"
+            }
           },
           {
             "text": "Aspiration. I seek to prove myself worthy of my god's favor by matching my actions against his or her teachings.",
-            "alignment": "Any"
+            "tags": {
+              "alignment": "Any"
+            }
           }
         ],
         "bonds": [

@@ -34,11 +34,11 @@ public partial class RollTablePackTests(RollTablePackApiFactory factory) : IClas
                     personality = new
                     {
                         traits = new[] { "Rasgo A.", "Rasgo B.", "Rasgo C." },
-                        ideals = new object[] { new { text = "Ideal A.", alignment = "Lawful" }, new { text = "Ideal B." } },
+                        ideals = new object[] { new { text = "Ideal A.", tags = new { alignment = "Lawful", camino = "Ruta norte" } }, "Ideal B." },
                         bonds = new[] { "Vínculo A." },
                         flaws = new[] { "Defecto A.", "Defecto B." },
                     },
-                    optionalTables = new[] { new { key = "specialty", name = "Especialidad", entries = new[] { "Mapas de costa", "Mapas de cuevas" } } },
+                    optionalTables = new[] { new { key = "specialty", name = "Especialidad", entries = new object[] { "Mapas de costa", new { text = "Mapas de cuevas", tags = new { zona = "Subsuelo" } } } } },
                 },
             },
         };
@@ -48,10 +48,14 @@ public partial class RollTablePackTests(RollTablePackApiFactory factory) : IClas
 
         var backgrounds = await admin.GetFromJsonAsync<List<BackgroundDto>>("/api/v1/systems/dnd5e/catalog/backgrounds");
         var background = Assert.Single(backgrounds!, b => b.Index == "tablas-trasfondo-cartografo");
-        Assert.Equal(["Rasgo A.", "Rasgo B.", "Rasgo C."], background.Personality!.Traits);
-        Assert.Equal([("Ideal A.", (string?)"Lawful"), ("Ideal B.", null)], background.Personality.Ideals.Select(i => (i.Text, i.Alignment)));
+        Assert.Equal(["Rasgo A.", "Rasgo B.", "Rasgo C."], background.Personality!.Traits.Select(t => t.Text));
+        Assert.All(background.Personality.Traits, t => Assert.Empty(t.Tags));
+        Assert.Equal(["Ideal A.", "Ideal B."], background.Personality.Ideals.Select(i => i.Text));
+        Assert.Equal(("Lawful", "Ruta norte"), (background.Personality.Ideals[0].Tags["alignment"], background.Personality.Ideals[0].Tags["camino"]));
+        Assert.Empty(background.Personality.Ideals[1].Tags);
         var table = Assert.Single(background.OptionalTables);
         Assert.Equal(("specialty", "Especialidad", 2), (table.Key, table.Name, table.Entries.Count));
+        Assert.Equal(("Mapas de cuevas", "Subsuelo"), (table.Entries[1].Text, table.Entries[1].Tags["zona"]));
     }
 
     [Fact]
@@ -73,7 +77,7 @@ public partial class RollTablePackTests(RollTablePackApiFactory factory) : IClas
                     personality = new
                     {
                         traits = Array.Empty<string>(),
-                        ideals = new object[] { new { alignment = "Any" } },
+                        ideals = new object[] { new { tags = new { alignment = "Any" } }, new { text = "Ideal.", tags = new Dictionary<string, string> { ["Mal Clave"] = "x", ["vacia"] = "" } } },
                         bonds = Enumerable.Range(1, 21).Select(i => $"Vínculo {i}.").ToArray(),
                         flaws = new[] { new string('x', 501) },
                     },
@@ -91,6 +95,8 @@ public partial class RollTablePackTests(RollTablePackApiFactory factory) : IClas
         var errors = await ErrorsAsync(admin, pack);
         Assert.Contains(errors, e => e.StartsWith("backgrounds[0].personality.traits:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("backgrounds[0].personality.ideals[0].text:", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].personality.ideals[1].tags.Mal Clave:", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].personality.ideals[1].tags.vacia:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("backgrounds[0].personality.bonds:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("backgrounds[0].personality.flaws[0]:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("backgrounds[0].optionalTables[0].key:", StringComparison.Ordinal));

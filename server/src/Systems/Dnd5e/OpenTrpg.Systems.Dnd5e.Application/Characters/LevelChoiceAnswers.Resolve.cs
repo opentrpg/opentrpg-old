@@ -21,14 +21,14 @@ public static partial class LevelChoiceAnswers
             throw AppException.Validation("choices", string.Format(Strings.CharChoiceExpectsList, rule.Name));
         }
 
-        if (answer.Replaced.Count > 0 && !rule.Replaces)
+        if (answer.Replaced.Count > 0 && choice.Replace is null)
         {
             throw AppException.Validation("choices", string.Format(Strings.CharChoiceNoReplace, rule.Name));
         }
 
-        if (answer.Replaced.Count > 1)
+        if (choice.Replace is { } replace && answer.Replaced.Count > replace.Count)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceOneReplacePerLevel, rule.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceReplaceAtMost, rule.Name, replace.Count));
         }
 
         var replaced = new List<ChoiceItem>();
@@ -38,7 +38,8 @@ public static partial class LevelChoiceAnswers
                 ?? throw AppException.Validation("choices", string.Format(Strings.CharChoiceCannotReplaceNotOwned, index, rule.Name)));
         }
 
-        if (answer.Selected.Distinct(StringComparer.Ordinal).Count() != answer.Selected.Count)
+        if (answer.Selected.Distinct(StringComparer.Ordinal).Count() != answer.Selected.Count
+            || answer.Replaced.Distinct(StringComparer.Ordinal).Count() != answer.Replaced.Count)
         {
             throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, rule.Name));
         }

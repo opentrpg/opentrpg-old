@@ -1,7 +1,10 @@
 import 'character_choices.dart';
+import 'choice_replace.dart';
 import 'json_support.dart';
 import 'level_up_option.dart';
 import 'level_up_plan_parts.dart';
+
+export 'choice_replace.dart';
 
 class LevelUpChoice {
   const LevelUpChoice({
@@ -10,7 +13,7 @@ class LevelUpChoice {
     required this.kind,
     this.choose = 0,
     this.required = 0,
-    this.replaces = false,
+    this.replace,
     this.cumulative = false,
     this.note = '',
     this.subclassIndex,
@@ -28,7 +31,10 @@ class LevelUpChoice {
     kind: LevelChoiceKind.fromApi(json['kind']),
     choose: jsonInt(json['choose']) ?? 0,
     required: jsonInt(json['required']) ?? jsonInt(json['choose']) ?? 0,
-    replaces: jsonBool(json['replaces']),
+    replace: switch (jsonMap(json['replace'])) {
+      final r? => ChoiceReplace.fromJson(r),
+      null => null,
+    },
     cumulative: jsonBool(json['cumulative']),
     note: jsonStr(json['note']),
     subclassIndex: jsonStrOrNull(json['subclassIndex']),
@@ -50,7 +56,7 @@ class LevelUpChoice {
   final ({String choiceKey, String index})? requires;
   final int choose;
   final int required;
-  final bool replaces;
+  final ChoiceReplace? replace;
   final bool cumulative;
   final String note;
   final String? subclassIndex;

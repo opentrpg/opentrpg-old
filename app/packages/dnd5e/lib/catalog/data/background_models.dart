@@ -58,16 +58,26 @@ class Background {
   final CatalogProvenance? provenance;
 }
 
-class BackgroundIdeal {
-  const BackgroundIdeal({required this.text, this.alignment});
+class BackgroundTableEntry {
+  const BackgroundTableEntry({required this.text, this.tags = const {}});
 
-  factory BackgroundIdeal.fromJson(Map<String, dynamic> json) =>
-      BackgroundIdeal(text: jsonStr(json['text']), alignment: jsonStrOrNull(json['alignment']));
+  factory BackgroundTableEntry.fromJson(Map<String, dynamic> json) => BackgroundTableEntry(
+    text: jsonStr(json['text']),
+    tags: {
+      for (final e in (jsonMap(json['tags']) ?? const <String, dynamic>{}).entries)
+        e.key: jsonStr(e.value),
+    },
+  );
+
+  static const alignmentTag = 'alignment';
 
   final String text;
 
-  final String? alignment;
+  final Map<String, String> tags;
 }
+
+List<BackgroundTableEntry> _entries(Object? value) =>
+    jsonObjects(value, BackgroundTableEntry.fromJson);
 
 class BackgroundPersonality {
   const BackgroundPersonality({
@@ -78,16 +88,16 @@ class BackgroundPersonality {
   });
 
   factory BackgroundPersonality.fromJson(Map<String, dynamic> json) => BackgroundPersonality(
-    traits: jsonStrList(json['traits']),
-    ideals: jsonObjects(json['ideals'], BackgroundIdeal.fromJson),
-    bonds: jsonStrList(json['bonds']),
-    flaws: jsonStrList(json['flaws']),
+    traits: _entries(json['traits']),
+    ideals: _entries(json['ideals']),
+    bonds: _entries(json['bonds']),
+    flaws: _entries(json['flaws']),
   );
 
-  final List<String> traits;
-  final List<BackgroundIdeal> ideals;
-  final List<String> bonds;
-  final List<String> flaws;
+  final List<BackgroundTableEntry> traits;
+  final List<BackgroundTableEntry> ideals;
+  final List<BackgroundTableEntry> bonds;
+  final List<BackgroundTableEntry> flaws;
 }
 
 class BackgroundTable {
@@ -96,10 +106,10 @@ class BackgroundTable {
   factory BackgroundTable.fromJson(Map<String, dynamic> json) => BackgroundTable(
     key: jsonStr(json['key']),
     name: jsonStr(json['name'], jsonStr(json['key'])),
-    entries: jsonStrList(json['entries']),
+    entries: _entries(json['entries']),
   );
 
   final String key;
   final String name;
-  final List<String> entries;
+  final List<BackgroundTableEntry> entries;
 }

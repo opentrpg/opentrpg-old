@@ -44,6 +44,12 @@ public static partial class Dnd5eCharacterEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
+        group.MapGet("/rest-replacements", async (Guid id, string? kind, ClaimsPrincipal user, GetRestReplacementsHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, kind, ct)))
+            .WithName("GetRestReplacements")
+            .WithSummary("Choices that a rest of that kind (?kind=Short|Long) lets replace (replace policy onRest): { choices: [choice with known, choose 0] }. The rest request sends them as replacements: [{ key, selected, replaced }].")
+            .ProducesValidationProblem();
+
         group.MapGet("/retraining", async (Guid id, ClaimsPrincipal user, RetrainingHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.GetAsync(user.GetUserId(), id, ct)))
             .WithName("GetRetraining")

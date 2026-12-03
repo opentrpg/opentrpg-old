@@ -28,13 +28,23 @@ String? describeSelection(Dnd5eLocalizations l, LevelUpState state, LevelUpChoic
     for (final s in selection.selected)
       if (s.trim().isNotEmpty) choice.freeText ? s.trim() : (choice.option(s)?.name ?? s),
   ];
-  final replaced = selection.replaced == null
+  final replaced = selection.replaced.isEmpty
       ? null
-      : choice.known.where((k) => k.index == selection.replaced).map((k) => k.name).firstOrNull ??
-            selection.replaced;
+      : [
+          for (final index in selection.replaced)
+            choice.known.where((k) => k.index == index).map((k) => k.name).firstOrNull ?? index,
+        ].join(', ');
   if (names.isEmpty && replaced == null) return null;
   return [
     if (names.isNotEmpty) names.join(', '),
     if (replaced != null) l.levelUpReviewReplaces(replaced),
   ].join(' · ');
 }
+
+String replacePolicyText(Dnd5eLocalizations l, ChoiceReplace replace) =>
+    l.levelUpChoiceReplacePolicy(
+      replace.policy,
+      replace.levels.join(', '),
+      replace.rest ?? '',
+      replace.count,
+    );

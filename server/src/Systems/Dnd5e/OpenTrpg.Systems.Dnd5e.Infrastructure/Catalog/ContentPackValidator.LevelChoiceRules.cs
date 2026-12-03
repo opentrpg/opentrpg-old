@@ -8,7 +8,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed partial class ContentPackValidator
 {
-    private sealed record ParsedLevelChoice(int? Level, string Key, string Name, LevelChoiceKind? Kind, string? SetId, int? Choose, string? FromJson, string? Filter, string Note, string? After, string? AlsoFromJson, bool Replaces, bool Cumulative);
+    private sealed record ParsedLevelChoice(int? Level, string Key, string Name, LevelChoiceKind? Kind, string? SetId, int? Choose, string? FromJson, string? Filter, string Note, string? After, string? AlsoFromJson, ChoiceReplace? Replace, bool Cumulative);
 
     private ParsedLevelChoice ParseLevelChoice(string path, PackLevelChoiceJson rule, bool levelRequired, SubclassSpellcasting? spellcasting = null, IReadOnlyCollection<LevelChoiceKind>? allowedKinds = null)
     {
@@ -140,7 +140,7 @@ internal sealed partial class ContentPackValidator
             note,
             after,
             alsoFrom.Count == 0 ? null : LevelChoiceJson.Serialize(alsoFrom),
-            rule.Replaces ?? false,
+            Replace($"{path}.replace", rule.Replace),
             rule.Cumulative ?? false);
     }
 }

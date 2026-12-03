@@ -32,6 +32,11 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   level-up. A choice of an option only applies when that option is picked in the same level-up.
 - Invalid choices (options and feats whose prerequisites no longer hold) must be replaced; this is a
   forced step of the session screen and of every level-up.
+- Replacing a pick follows the rule's `replace` policy (`ChoiceReplace`): the planner only fills `known`
+  and the plan's `replace` when the policy allows it at that level-up. `onRest` rules are planned by
+  `LevelUpPlanner.BuildRestReplacementsAsync` (`GET /characters/{id}/rest-replacements`); the rest request
+  stores the resolved replacements (with names) in its payload, and `Dnd5eRestSystem.ApplyAsync` resolves
+  them again on approval and records them at the class's current level before the rest effects.
 - Multiclassing: the creation wizard only covers the first class, so the level-1 choices of a new
   caster class (cantrips, spells known, spellbook) are asked at level-up. Auxiliary levels (content
   packs) are taken once, never as the starting class, and use their own prerequisites.

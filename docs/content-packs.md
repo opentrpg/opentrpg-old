@@ -1081,15 +1081,26 @@ SRD brings those of the acolyte; the others only arrive through packs.
 
 | Field | Type | Rules |
 | --- | --- | --- |
-| `traits` | `string[]?` | 1..20 entries, each ≤ 500. |
-| `ideals` | `Ideal[]?` | 1..20 entries: `{ "text": string (required, ≤ 500), "alignment": string? (≤ 100) }`. |
-| `bonds` | `string[]?` | 1..20 entries, each ≤ 500. |
-| `flaws` | `string[]?` | 1..20 entries, each ≤ 500. |
+| `traits` | `TableEntry[]?` | 1..20 entries. |
+| `ideals` | `TableEntry[]?` | 1..20 entries. |
+| `bonds` | `TableEntry[]?` | 1..20 entries. |
+| `flaws` | `TableEntry[]?` | 1..20 entries. |
 
 At least one of the four lists must be given; a missing list is a table the background does not
-have (the wizard asks for the text to be typed). `alignment` is free text that the app shows next to the
-ideal; the SRD uses `Lawful`, `Chaotic`, `Good`, `Evil`, `Neutral` and `Any` (the app translates them), and
-any other text is shown as is.
+have (the wizard asks for the text to be typed).
+
+**`TableEntry`** (every entry of these lists and of `optionalTables[].entries`) is a string or an
+object:
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `text` | `string` | **Required**, ≤ 500. A plain string entry is this text without tags. |
+| `tags` | `object?` | ≤ 8 tags `{ "<key>": "<value>" }`. Key: lowercase letters, numbers and hyphens, ≤ 32; value: required, ≤ 100. |
+
+The app shows the tags as chips next to the entry. The `alignment` tag of an ideal is translated
+when it is one the SRD uses (`Lawful`, `Chaotic`, `Good`, `Evil`, `Neutral`, `Any` and the nine
+alignments); any other tag, and any other value, is shown as written. There is no `alignment`
+field: an ideal's alignment is `tags.alignment`.
 
 #### `BackgroundTable`
 
@@ -1097,10 +1108,10 @@ any other text is shown as is.
 | --- | --- | --- |
 | `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 100, unique within the background. |
 | `name` | `string` | **Required**, ≤ 200. It is the result prefix: "Especialidad". |
-| `entries` | `string[]` | **Required**, 1..20 entries, each ≤ 500. Implicit die = number of entries. |
+| `entries` | `TableEntry[]` | **Required**, 1..20 entries ([`TableEntry`](#personality)). Implicit die = number of entries. |
 
 The player keeps one entry, which is stored in the sheet as `backgroundDetail`
-(`"<name>: <entry>"`, ≤ 200).
+(`"<name>: <entry text>"`, ≤ 200).
 
 ```json
 "backgrounds": [
@@ -1109,21 +1120,22 @@ The player keeps one entry, which is stored in the sheet as `backgroundDetail`
     "personality": {
       "traits": ["Dibujo mapas de todo lo que veo (texto ficticio).", "Nunca me pierdo, o eso digo."],
       "ideals": [
-        { "text": "Precisión. Un mapa mal hecho mata (texto ficticio).", "alignment": "Lawful" },
-        { "text": "Curiosidad. Siempre hay otro camino.", "alignment": "Any" }
+        { "text": "Precisión. Un mapa mal hecho mata (texto ficticio).", "tags": { "alignment": "Lawful" } },
+        { "text": "Curiosidad. Siempre hay otro camino.", "tags": { "alignment": "Any", "ruta": "Costa" } }
       ],
       "bonds": ["Busco el mapa que perdió mi maestra (texto ficticio)."],
       "flaws": ["No sé decir que no a una ruta sin explorar."]
     },
     "optionalTables": [
-      { "key": "specialty", "name": "Especialidad", "entries": ["Costas", "Cuevas", "Ciudades"] }
+      { "key": "specialty", "name": "Especialidad", "entries": ["Costas", { "text": "Cuevas", "tags": { "zona": "Subsuelo" } }, "Ciudades"] }
     ]
   }
 ]
 ```
 
-`GET /api/v1/systems/dnd5e/catalog/backgrounds` returns `personality` (`{ traits, ideals: [{ text, alignment }],
-bonds, flaws }` or `null`) and `optionalTables` (`[{ key, name, entries }]`, empty if there are none).
+`GET /api/v1/systems/dnd5e/catalog/backgrounds` returns `personality` (`{ traits, ideals, bonds, flaws }` or
+`null`) and `optionalTables` (`[{ key, name, entries }]`, empty if there are none); every entry of
+those lists is an object `{ text, tags }` (`tags` is `{}` when the entry has none).
 
 #### `OriginChoices`
 
@@ -1813,6 +1825,8 @@ In the level-up plan, each `choices` choice appears with the key `<option index>
 that choice, also as the feat of an `AsiOrFeat` (`{"feat": "<index>"}`). Those in `levelChoices`
 appear on reaching their class `level` if the character has the option, with the same key form.
 The option index, the slash and the key cannot exceed 100 characters.
+`replace` works as in class choices ([Replacing a choice](#replacing-a-choice)); the `onRest` choices of the
+options the character has are offered at rests of that kind.
 
 ```json
 {
@@ -2042,7 +2056,7 @@ In `classes[].levelChoices` (choices of the class, complete or extended with `ex
 | `choose` | `int` | **Required**, 0–20: how many choices this level gives. In `SpellsKnown`/`CantripsKnown` of a subclass with `spellcasting` it can be omitted: the increase of its `spellsKnown`/`cantripsKnown` table over the previous level is used. |
 | `from` | `string[]?` | Allowed options or, in `Language`/`Tool`, the possible values. Without `from`, the whole set: in `Language`, the catalog languages (SRD and the packs' `reference.languages`), with those the character already speaks not selectable; in `Tool`, free text. In `Tool`, each value is the **index** of a catalog item (`thieves-tools`, `lute`; from the SRD, from the pack itself or from another installed one), never its name: the import rejects other values. The option carries the item's name, description and `itemId`, and the choice a `note` that explains once what the proficiency gives. In `OptionSet` and `Custom` with `setId`, the indices can be from **any** set of the catalog or the pack: a set can reuse options from another (SRD fighting styles alongside its own). |
 | `alsoFrom` | `string[]?` | `AsiOrFeat` and `OptionSet` only: other sets whose options are offered **as well**. In `AsiOrFeat`, the player can take an option from those sets instead of the improvement or the feat (sent as `{"feat": "<index>"}`). |
-| `replaces` | `bool?` | From this level on, at each class level a choice already made can be replaced. |
+| `replace` | `Replace?` | When a choice already made with this key can be replaced ([see below](#replacing-a-choice)). Absent: never. |
 | `cumulative` | `bool?` | Added to what was chosen at earlier levels. |
 | `note` | `string?` | ≤ 2000. Clarification for the interface. |
 | `filter` | `Filter?` | Spells: `spellList` (class or `any`), `spellLevels` (`[1, 2]`), `maxSpellLevelBySlots`, `source` (`list`, `spellbook` or `known`), `cantripsOnly`, `schools`, `schoolsExceptAt`, `ritualOnly` (only rituals and the class's `treatAsRitual`). `Expertise`: `tools` (item indices, ≤ 20: tool proficiencies the choice also offers, like the SRD rogue's `["thieves-tools"]`). |
@@ -2106,6 +2120,48 @@ chosen in the first step.
 ```
 
 An explicit `AsiOrFeat` at an improvement level replaces the one generated by the class.
+
+#### Replacing a choice
+
+`replace` (`{ "policy", "levels"?, "rest"?, "count"? }`) says when picks already made with the choice's key can
+be swapped for other options, and how many each time:
+
+| `policy` | Meaning |
+| --- | --- |
+| `everyLevel` | At every later level-up in that class (and at the level of the choice itself). |
+| `whenGainingNew` | Only at a level-up where the same key grants new picks (`choose` > 0 at the new level). |
+| `atLevels` | Only at a level-up to one of the class levels in `levels`. |
+| `onRest` | Never at level-up: one replacement per rest of kind `rest` that the DM approves. |
+
+- `levels` (`int[]`, class levels 1–20) is **required** with `atLevels` and not allowed with any other policy.
+- `rest` (`short` or `long`) is **required** with `onRest` and not allowed with any other policy.
+- `count` (1–5, default 1): how many picks can be replaced on each occasion (a level-up, or a rest of that kind).
+- The policy of the choice at the new level applies; a key that has no choice at the new level uses the policy of
+  its latest earlier choice that has one.
+- The SRD declares `everyLevel` on the warlock's invocations and spells known and on the spells known of
+  every class that knows its spells; the generated `SpellsKnown` choices carry it too.
+
+```json
+{ "level": 2, "key": "senas", "name": "Señas", "kind": "OptionSet", "setId": "mipaquete-senas", "choose": 1,
+  "replace": { "policy": "atLevels", "levels": [6, 10] } },
+{ "level": 3, "key": "canciones", "name": "Canciones", "kind": "OptionSet", "setId": "mipaquete-canciones", "choose": 1,
+  "replace": { "policy": "onRest", "rest": "long", "count": 2 } }
+```
+
+In the level-up plan (`GET .../level-up`) each choice carries `replace` (`{ policy, levels, rest, count }`) only when a
+replacement is allowed at that level-up, with `known` filled with the picks that can be replaced; otherwise
+`replace` is `null` and `known` is empty. The answer replaces with `replaced: ["<index>", ...]` (at most `count`
+entries) and adds one new option to `selected` for each.
+
+**Replacing on a rest.** `GET /api/v1/systems/dnd5e/characters/{id}/rest-replacements?kind=Short|Long` (owner or
+DM) returns `{ choices: [choice] }`: one per `onRest` choice of that rest kind that the character has, with
+`choose: 0`, `known` filled and the options eligible now. The rest request
+(`POST /api/v1/characters/{id}/rest-requests`) accepts `replacements: [{ "key", "selected": ["<new>", ...],
+"replaced": ["<old>", ...] }]` (optional; at most `count` replacements per choice); they are validated like level-up answers
+when the request is created and applied when the DM approves it, before the rest itself. The request and the
+character's `pendingRest` show them as `replacements: [{ key, name, selected: [{ index, name }], replaced:
+[{ index, name }] }]`. Rests the DM runs directly (`/rest/short`, `/rest/long`, party rest) carry no
+replacements.
 
 **School filter.** `filter.schools` (`["abjuration", "evocation"]`, lowercase SRD school indices:
 `abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`,

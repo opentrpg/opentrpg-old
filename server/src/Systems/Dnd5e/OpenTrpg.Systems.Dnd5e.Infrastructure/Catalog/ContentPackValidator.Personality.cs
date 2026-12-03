@@ -18,29 +18,9 @@ internal sealed partial class ContentPackValidator
         }
 
         var traits = TableEntries($"{path}.traits", personality.Traits);
+        var ideals = TableEntries($"{path}.ideals", personality.Ideals);
         var bonds = TableEntries($"{path}.bonds", personality.Bonds);
         var flaws = TableEntries($"{path}.flaws", personality.Flaws);
-
-        var ideals = new List<BackgroundIdeal>();
-        if (personality.Ideals is { } list)
-        {
-            if (list.Count is 0 or > TableMaxEntries)
-            {
-                AddError($"{path}.ideals", string.Format(Strings.PackEntriesRange, TableMaxEntries));
-            }
-            else
-            {
-                ForEach($"{path}.ideals", list, (idealPath, ideal) =>
-                {
-                    var text = RequiredText($"{idealPath}.text", ideal.Text, TableEntryMaxLength);
-                    var alignment = NullableText($"{idealPath}.alignment", ideal.Alignment, ShortTextMaxLength);
-                    if (text.Length > 0)
-                    {
-                        ideals.Add(new BackgroundIdeal(text, alignment));
-                    }
-                });
-            }
-        }
 
         var result = new BackgroundPersonality(traits, ideals, bonds, flaws);
         return result.IsEmpty ? null : result;
@@ -85,7 +65,7 @@ internal sealed partial class ContentPackValidator
         return result;
     }
 
-    private List<string> TableEntries(string path, List<string?>? entries, bool required = false)
+    private List<BackgroundTableEntry> TableEntries(string path, List<PackTableEntryJson?>? entries, bool required = false)
     {
         if (entries is null)
         {
@@ -103,18 +83,50 @@ internal sealed partial class ContentPackValidator
             return [];
         }
 
-        var result = new List<string>();
-        ForEachText(path, entries, (entryPath, text) =>
+        var result = new List<BackgroundTableEntry>();
+        ForEach(path, entries, (entryPath, entry) =>
         {
-            if (text.Length > TableEntryMaxLength)
+            var textPath = entry.IsObject ? $"{entryPath}.text" : entryPath;
+            var text = RequiredText(textPath, entry.Text, TableEntryMaxLength);
+            var tags = EntryTags($"{entryPath}.tags", entry.Tags);
+            if (text.Length is > 0 and <= TableEntryMaxLength)
             {
-                AddError(entryPath, string.Format(Strings.PackMaxCharacters, TableEntryMaxLength));
-            }
-            else
-            {
-                result.Add(text);
+                result.Add(new BackgroundTableEntry(text, tags));
             }
         });
+        return result;
+    }
+
+    private Dictionary<string, string> EntryTags(string path, Dictionary<string, string?>? tags)
+    {
+        var result = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (tags is null)
+        {
+            return result;
+        }
+
+        if (tags.Count > BackgroundTableEntry.MaxTags)
+        {
+            AddError(path, string.Format(Strings.PackMaxEntries, BackgroundTableEntry.MaxTags));
+            return result;
+        }
+
+        foreach (var (rawKey, rawValue) in tags)
+        {
+            var key = rawKey.Trim();
+            if (key.Length is 0 or > BackgroundTableEntry.TagKeyMaxLength || !IndexPattern().IsMatch(key))
+            {
+                AddError($"{path}.{rawKey}", string.Format(Strings.PackKeyLowercaseMax, BackgroundTableEntry.TagKeyMaxLength));
+                continue;
+            }
+
+            var value = RequiredText($"{path}.{key}", rawValue, ShortTextMaxLength);
+            if (value.Length is > 0 and <= ShortTextMaxLength)
+            {
+                result[key] = value;
+            }
+        }
+
         return result;
     }
 

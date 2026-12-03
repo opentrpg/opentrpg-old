@@ -23,6 +23,13 @@ Map<String, dynamic> levelUpOptionJson(
   'abilityIncrease': abilityIncrease,
 };
 
+const replaceEveryLevelJson = <String, dynamic>{
+  'policy': 'everyLevel',
+  'levels': null,
+  'rest': null,
+  'count': 1,
+};
+
 Map<String, dynamic> levelUpChoiceJson(
   String key,
   String name,
@@ -30,7 +37,7 @@ Map<String, dynamic> levelUpChoiceJson(
   int choose = 1,
   int? required,
   String? subclassIndex,
-  bool replaces = false,
+  Map<String, dynamic>? replace,
   List<Map<String, dynamic>> options = const [],
   List<Map<String, dynamic>> known = const [],
 }) => {
@@ -39,7 +46,7 @@ Map<String, dynamic> levelUpChoiceJson(
   'kind': kind,
   'choose': choose,
   'required': required ?? choose,
-  'replaces': replaces,
+  'replace': replace,
   'cumulative': false,
   'note': '',
   'subclassIndex': subclassIndex,

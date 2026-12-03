@@ -198,8 +198,8 @@
   <data name="CharChoiceNotAnOption" xml:space="preserve">
     <value>«{0}» no es una opción de «{1}».</value>
   </data>
-  <data name="CharChoiceOneReplacePerLevel" xml:space="preserve">
-    <value>En «{0}» solo se puede sustituir una elección por nivel.</value>
+  <data name="CharChoiceReplaceAtMost" xml:space="preserve">
+    <value>En «{0}» se pueden sustituir como mucho {1} elecciones cada vez.</value>
   </data>
   <data name="CharChoiceOnlyTexts" xml:space="preserve">
     <value>La elección '{0}' solo admite textos en selected.</value>
@@ -1172,6 +1172,9 @@
   </data>
   <data name="Dnd5eRestHitDiceFormat" xml:space="preserve">
     <value>Los dados de golpe deben indicar un número por clase.</value>
+  </data>
+  <data name="Dnd5eRestReplacementsFormat" xml:space="preserve">
+    <value>Las sustituciones deben ser una lista de { key, selected, replaced }.</value>
   </data>
   <data name="Dnd5eRestHitDiceRange" xml:space="preserve">
     <value>Cada clase debe indicar entre 0 y {0} dados de golpe.</value>

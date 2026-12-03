@@ -65,10 +65,27 @@ mixin LevelUpSelectionActions on Notifier<LevelUpState> {
     });
   }
 
-  void setReplaced(LevelUpChoice choice, String? index) {
+  void setReplaced(LevelUpChoice choice, String? index) => _setReplaced(choice, [?index]);
+
+  void toggleReplaced(LevelUpChoice choice, String index) {
+    final current = state.selectionOf(choice.key).replaced;
+    final count = choice.replace?.count ?? 1;
+    _setReplaced(
+      choice,
+      current.contains(index)
+          ? [...current.where((r) => r != index)]
+          : count <= 1
+          ? [index]
+          : current.length >= count
+          ? current
+          : [...current, index],
+    );
+  }
+
+  void _setReplaced(LevelUpChoice choice, List<String> replaced) {
     _update(choice.key, (s) {
-      final next = s.copyWith(replaced: index);
-      final needed = choice.required + (index == null ? 0 : 1);
+      final next = s.copyWith(replaced: replaced);
+      final needed = choice.required + replaced.length;
       if (choice.freeText || next.selected.length <= needed) return next;
       return next.copyWith(selected: next.selected.sublist(0, needed));
     });

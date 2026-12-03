@@ -10,7 +10,10 @@ public static class Dnd5eRestPayload
 {
     public const int MaxHitDicePerClass = 20;
 
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    {
+        DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
+    };
 
     public static string KindName(RestKind kind) => kind.ToString();
 
@@ -47,20 +50,40 @@ public static class Dnd5eRestPayload
         return dice;
     }
 
-    public static string Serialize(IReadOnlyDictionary<string, int> hitDice) =>
-        JsonSerializer.Serialize(new Payload(new Dictionary<string, int>(hitDice, StringComparer.Ordinal)), JsonOptions);
+    public static string Serialize(IReadOnlyDictionary<string, int> hitDice, IReadOnlyList<RestReplacement>? replacements = null) =>
+        JsonSerializer.Serialize(
+            new Payload(new Dictionary<string, int>(hitDice, StringComparer.Ordinal), replacements is { Count: > 0 } ? replacements.ToList() : null),
+            JsonOptions);
 
-    public static IReadOnlyDictionary<string, int> HitDice(RestRequest request)
+    public static IReadOnlyDictionary<string, int> HitDice(RestRequest request) => Read(request.PayloadJson)?.HitDice ?? [];
+
+    public static IReadOnlyList<RestReplacement> Replacements(RestRequest request) => Read(request.PayloadJson)?.Replacements ?? [];
+
+    public static IReadOnlyList<RestReplacement> Replacements(JsonElement payload)
     {
         try
         {
-            return JsonSerializer.Deserialize<Payload>(request.PayloadJson, JsonOptions)?.HitDice ?? [];
+            return payload.ValueKind == JsonValueKind.Object ? payload.Deserialize<Payload>(JsonOptions)?.Replacements ?? [] : [];
         }
         catch (JsonException)
         {
-            return new Dictionary<string, int>();
+            return [];
         }
     }
 
-    private sealed record Payload(Dictionary<string, int>? HitDice);
+    private static Payload? Read(string json)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<Payload>(json, JsonOptions);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private sealed record Payload(Dictionary<string, int>? HitDice, List<RestReplacement>? Replacements = null);
 }
+
+public sealed record RestReplacement(string Key, string Name, IReadOnlyList<ChoiceItem> Selected, IReadOnlyList<ChoiceItem> Replaced);

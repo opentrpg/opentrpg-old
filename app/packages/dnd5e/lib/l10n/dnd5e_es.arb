@@ -1898,5 +1898,13 @@
   "notesTabIdeal": "Ideal",
   "notesTabBond": "Vínculo",
   "notesTabFlaw": "Defecto",
-  "notesTabBackgroundDetail": "Detalle del trasfondo"
+  "notesTabBackgroundDetail": "Detalle del trasfondo",
+  "levelUpChoiceReplacePolicy": "{policy, select, everyLevel{Puedes sustituir {count, plural, =1{una} other{hasta {count}}} en cada nivel de esta clase.} whenGainingNew{Puedes sustituir {count, plural, =1{una} other{hasta {count}}} en los niveles en que esta elección da nuevas.} atLevels{Puedes sustituir {count, plural, =1{una} other{hasta {count}}} en los niveles de clase {levels}.} onRest{Puedes sustituir {count, plural, =1{una} other{hasta {count}}} tras cada {rest, select, short{descanso corto} long{descanso largo} other{descanso {rest}}} que apruebe el DM.} other{Puedes sustituir {count, plural, =1{una} other{hasta {count}}}.}}",
+  "restRequestReplacementsTitle": "Sustituciones",
+  "restRequestReplacementsHint": "Opcional: cambia una elección conocida de cada una por otra. Se aplica cuando el DM aprueba el descanso.",
+  "restRequestReplaceOld": "Sustituir",
+  "restRequestReplaceNew": "Por",
+  "restRequestReplaceKeep": "Mantener todas",
+  "restDescriptionReplacement": "{replaced} por {selected}",
+  "restDescriptionWithReplacements": "{rest}; sustituye {replacements}"
 }

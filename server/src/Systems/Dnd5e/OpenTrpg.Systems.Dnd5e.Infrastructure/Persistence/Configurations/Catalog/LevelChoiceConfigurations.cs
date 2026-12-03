@@ -72,5 +72,6 @@ internal sealed class LevelChoiceRuleConfiguration : IEntityTypeConfiguration<Le
         builder.Ignore(x => x.From);
         builder.Ignore(x => x.AlsoFrom);
         builder.Ignore(x => x.Filter);
+        builder.Ignore(x => x.Replace);
     }
 }

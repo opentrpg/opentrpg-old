@@ -105,7 +105,7 @@ mixin WizardBackgroundActions on WizardControllerBase {
     if (table.entries.isEmpty) return;
     final random = ref.read(wizardRandomProvider);
     setBackgroundDetail(
-      backgroundTableDetail(table, table.entries[random.nextInt(table.entries.length)]),
+      backgroundTableDetail(table, table.entries[random.nextInt(table.entries.length)].text),
     );
   }
 }

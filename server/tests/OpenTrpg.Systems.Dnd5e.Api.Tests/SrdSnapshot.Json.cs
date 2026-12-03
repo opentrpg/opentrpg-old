@@ -47,6 +47,8 @@ internal static partial class SrdSnapshot
                 WithRuleColumns(row, (ItemTemplate)entity);
             }
 
+            WithRenamedColumns(entityType.ClrType.Name, row);
+
             if (row["Source"] is { } source && source.GetValue<string>() != Dnd5eCatalogSources.Srd)
             {
                 continue;

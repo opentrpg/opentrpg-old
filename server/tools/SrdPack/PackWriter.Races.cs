@@ -142,17 +142,17 @@ internal sealed partial class PackWriter
         if (b.Personality is { } personality)
         {
             json["personality"] = Obj(
-                ("traits", Strings(personality.Traits)),
-                ("ideals", Array(personality.Ideals.Select(i =>
-                {
-                    var ideal = Obj(("text", i.Text));
-                    Put(ideal, "alignment", i.Alignment);
-                    return ideal;
-                }))),
-                ("bonds", Strings(personality.Bonds)),
-                ("flaws", Strings(personality.Flaws)));
+                ("traits", TableEntries(personality.Traits)),
+                ("ideals", TableEntries(personality.Ideals)),
+                ("bonds", TableEntries(personality.Bonds)),
+                ("flaws", TableEntries(personality.Flaws)));
         }
 
         return json;
     }
+
+    private static JsonArray TableEntries(IReadOnlyList<BackgroundTableEntry> entries) =>
+        Array(entries.Select(e => e.Tags.Count == 0
+            ? (JsonNode)JsonValue.Create(e.Text)
+            : Obj(("text", e.Text), ("tags", new JsonObject(e.Tags.OrderBy(t => t.Key, StringComparer.Ordinal).Select(t => KeyValuePair.Create(t.Key, (JsonNode?)t.Value)))))));
 }

@@ -146,7 +146,10 @@ CatalogLevelChoiceRules.Kind character varying(32) NO
 CatalogLevelChoiceRules.Level integer NO
 CatalogLevelChoiceRules.Name character varying(200) NO
 CatalogLevelChoiceRules.Note character varying(2000) NO
-CatalogLevelChoiceRules.Replaces boolean NO
+CatalogLevelChoiceRules.ReplaceCount integer YES
+CatalogLevelChoiceRules.ReplaceLevelsJson text YES
+CatalogLevelChoiceRules.ReplacePolicy text YES
+CatalogLevelChoiceRules.ReplaceRest text YES
 CatalogLevelChoiceRules.SetId character varying(100) YES
 CatalogLevelChoiceRules.Source character varying(60) NO
 CatalogLevelChoiceRules.SubclassIndex character varying(100) YES

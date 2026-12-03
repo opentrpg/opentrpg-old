@@ -122,10 +122,12 @@ public sealed partial class LevelUpPlanner
         }
 
         var replaceable = all
-            .Where(r => r.Replaces && r.Level < newLevel && (r.SubclassIndex is null || r.SubclassIndex == subclass))
+            .Where(r => r.Replace is not null && r.Level < newLevel && (r.SubclassIndex is null || r.SubclassIndex == subclass))
             .GroupBy(r => r.Key, StringComparer.Ordinal)
             .Where(g => result.All(r => r.Key != g.Key))
-            .Select(g => AtLevel(g.MaxBy(r => r.Level)!, newLevel, 0));
+            .Select(g => g.MaxBy(r => r.Level)!)
+            .Where(r => r.Replace?.AllowsAtLevelUp(newLevel, gainsNew: false) == true)
+            .Select(r => AtLevel(r, newLevel, 0));
         result.AddRange(replaceable);
         return result;
     }
@@ -143,7 +145,10 @@ public sealed partial class LevelUpPlanner
         Choose = choose,
         FromJson = rule.FromJson,
         FilterJson = rule.FilterJson,
-        Replaces = rule.Replaces,
+        ReplacePolicy = rule.ReplacePolicy,
+        ReplaceLevelsJson = rule.ReplaceLevelsJson,
+        ReplaceRest = rule.ReplaceRest,
+        ReplaceCount = rule.ReplaceCount,
         Cumulative = rule.Cumulative,
         Note = rule.Note,
         After = rule.After,

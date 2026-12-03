@@ -53,7 +53,7 @@ Map<String, dynamic> sequenceReplaceChoice(
   'kind': kind,
   'choose': 1,
   'required': 1,
-  'replaces': true,
+  'replace': null,
   'cumulative': false,
   'note': 'Ya no cumples sus requisitos.',
   'freeText': false,

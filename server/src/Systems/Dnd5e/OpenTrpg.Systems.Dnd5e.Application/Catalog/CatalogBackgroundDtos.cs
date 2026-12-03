@@ -37,19 +37,23 @@ public sealed record BackgroundDto(
             ? tools.From.Select(o => o.Index).ToList()
             : [],
         Personality = b.Personality is { } p
-            ? new BackgroundPersonalityDto(p.Traits, p.Ideals.Select(i => new BackgroundIdealDto(i.Text, i.Alignment)).ToList(), p.Bonds, p.Flaws)
+            ? new BackgroundPersonalityDto(BackgroundTableEntryDto.From(p.Traits), BackgroundTableEntryDto.From(p.Ideals), BackgroundTableEntryDto.From(p.Bonds), BackgroundTableEntryDto.From(p.Flaws))
             : null,
-        OptionalTables = b.OptionalTables.Select(t => new BackgroundTableDto(t.Key, t.Name, t.Entries)).ToList(),
+        OptionalTables = b.OptionalTables.Select(t => new BackgroundTableDto(t.Key, t.Name, BackgroundTableEntryDto.From(t.Entries))).ToList(),
         Provenance = CatalogProvenance.Parse(b.ProvenanceJson),
     };
 }
 
-public sealed record BackgroundIdealDto(string Text, string? Alignment);
+public sealed record BackgroundTableEntryDto(string Text, IReadOnlyDictionary<string, string> Tags)
+{
+    public static IReadOnlyList<BackgroundTableEntryDto> From(IReadOnlyList<BackgroundTableEntry> entries) =>
+        entries.Select(e => new BackgroundTableEntryDto(e.Text, new SortedDictionary<string, string>(e.Tags.ToDictionary(), StringComparer.Ordinal))).ToList();
+}
 
 public sealed record BackgroundPersonalityDto(
-    IReadOnlyList<string> Traits,
-    IReadOnlyList<BackgroundIdealDto> Ideals,
-    IReadOnlyList<string> Bonds,
-    IReadOnlyList<string> Flaws);
+    IReadOnlyList<BackgroundTableEntryDto> Traits,
+    IReadOnlyList<BackgroundTableEntryDto> Ideals,
+    IReadOnlyList<BackgroundTableEntryDto> Bonds,
+    IReadOnlyList<BackgroundTableEntryDto> Flaws);
 
-public sealed record BackgroundTableDto(string Key, string Name, IReadOnlyList<string> Entries);
+public sealed record BackgroundTableDto(string Key, string Name, IReadOnlyList<BackgroundTableEntryDto> Entries);

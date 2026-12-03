@@ -682,13 +682,7 @@
           "type": [
             "array",
             "null"
-          ],
-          "items": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
+          ]
         }
       },
       "additionalProperties": false
@@ -2691,27 +2685,6 @@
       },
       "additionalProperties": false
     },
-    "Ideal": {
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "text": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "alignment": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "additionalProperties": false
-    },
     "Item": {
       "type": [
         "object",
@@ -3139,11 +3112,8 @@
             ]
           }
         },
-        "replaces": {
-          "type": [
-            "boolean",
-            "null"
-          ]
+        "replace": {
+          "$ref": "#/$defs/Replace"
         },
         "cumulative": {
           "type": [
@@ -4244,46 +4214,25 @@
           "type": [
             "array",
             "null"
-          ],
-          "items": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
+          ]
         },
         "ideals": {
           "type": [
             "array",
             "null"
-          ],
-          "items": {
-            "$ref": "#/$defs/Ideal"
-          }
+          ]
         },
         "bonds": {
           "type": [
             "array",
             "null"
-          ],
-          "items": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
+          ]
         },
         "flaws": {
           "type": [
             "array",
             "null"
-          ],
-          "items": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
+          ]
         }
       },
       "additionalProperties": false
@@ -4840,6 +4789,49 @@
               "null"
             ]
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Replace": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "policy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "levels": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          }
+        },
+        "rest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "count": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
         }
       },
       "additionalProperties": false

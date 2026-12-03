@@ -27,16 +27,20 @@ internal static partial class SrdDataset
 
     private static BackgroundPersonality? Personality(BackgroundJson b)
     {
-        static List<string> Strings(PersonalityOptionSetJson? set) =>
+        static List<BackgroundTableEntry> Strings(PersonalityOptionSetJson? set) =>
             (set?.From?.Options ?? [])
                 .Select(o => (o.String ?? o.Desc)?.Trim())
                 .Where(t => !string.IsNullOrEmpty(t))
-                .Select(t => t!)
+                .Select(t => BackgroundTableEntry.Plain(t!))
                 .ToList();
+
+        static BackgroundTableEntry Ideal(string text, string? alignment) => alignment is null
+            ? BackgroundTableEntry.Plain(text)
+            : new BackgroundTableEntry(text, new Dictionary<string, string>(StringComparer.Ordinal) { [BackgroundTableEntry.AlignmentTag] = alignment });
 
         var ideals = (b.Ideals?.From?.Options ?? [])
             .Where(o => !string.IsNullOrWhiteSpace(o.Desc ?? o.String))
-            .Select(o => new BackgroundIdeal((o.Desc ?? o.String)!.Trim(), IdealAlignment(o.Alignments)))
+            .Select(o => Ideal((o.Desc ?? o.String)!.Trim(), IdealAlignment(o.Alignments)))
             .ToList();
         var personality = new BackgroundPersonality(Strings(b.PersonalityTraits), ideals, Strings(b.Bonds), Strings(b.Flaws));
         return personality.IsEmpty ? null : personality;

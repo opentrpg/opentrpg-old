@@ -17,7 +17,7 @@ internal sealed partial class ContentPackValidator
         ClassCasting? casting,
         ContentPackRows rows)
     {
-        void Add(int level, string key, string name, LevelChoiceKind kind, int choose, string? filter = null, bool replaces = false)
+        void Add(int level, string key, string name, LevelChoiceKind kind, int choose, string? filter = null, ChoiceReplace? replace = null)
         {
             var id = LevelChoiceRule.IdFor(classIndex, null, level, key);
             if ((_seen.TryGetValue("levelChoiceRules", out var seen) && seen.Contains(id))
@@ -38,7 +38,8 @@ internal sealed partial class ContentPackValidator
                 Kind = kind,
                 Choose = choose,
                 FilterJson = filter,
-                Replaces = replaces,
+                ReplacePolicy = replace?.Policy,
+                ReplaceCount = replace?.Count,
                 Note = string.Empty,
                 Source = _id,
             });
@@ -72,7 +73,7 @@ internal sealed partial class ContentPackValidator
             if (spellcasting.Info.Preparation == ClassSpellcastingInfo.Known && spells > 0)
             {
                 Add(level, "spells-known", "Spells Known", LevelChoiceKind.SpellsKnown, spells,
-                    $$"""{"spellList":"{{classIndex}}","maxSpellLevelBySlots":true}""", replaces: true);
+                    $$"""{"spellList":"{{classIndex}}","maxSpellLevelBySlots":true}""", replace: new ChoiceReplace(ChoiceReplace.EveryLevel));
             }
         }
     }

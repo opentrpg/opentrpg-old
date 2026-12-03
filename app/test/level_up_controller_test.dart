@@ -72,7 +72,7 @@ void main() {
               'Cantrips',
               'CantripsKnown',
               choose: 0,
-              replaces: true,
+              replace: replaceEveryLevelJson,
               options: [levelUpOptionJson('mage-hand', 'Mage Hand', spellLevel: 0)],
               known: [
                 {'index': 'light', 'name': 'Light'},
@@ -105,6 +105,41 @@ void main() {
 
       controller.setReplaced(cantrips, null);
       expect(state().selectionOf('cantrips').selected, isEmpty);
+    });
+
+    test('a replace count of 2 lets two known picks be replaced at once', () async {
+      final (container, _) = await load(
+        levelUpPlanJson(
+          choices: [
+            levelUpChoiceJson(
+              'cantrips',
+              'Cantrips',
+              'CantripsKnown',
+              choose: 0,
+              replace: {...replaceEveryLevelJson, 'count': 2},
+              options: [
+                levelUpOptionJson('mage-hand', 'Mage Hand', spellLevel: 0),
+                levelUpOptionJson('shocking-grasp', 'Shocking Grasp', spellLevel: 0),
+              ],
+              known: [
+                {'index': 'light', 'name': 'Light'},
+                {'index': 'message', 'name': 'Message'},
+                {'index': 'mending', 'name': 'Mending'},
+              ],
+            ),
+          ],
+        ),
+      );
+      final controller = container.read(levelUpControllerProvider('ch1').notifier);
+      LevelUpState state() => container.read(levelUpControllerProvider('ch1'));
+      final cantrips = state().choiceOf('cantrips')!;
+      controller.toggleReplaced(cantrips, 'light');
+      controller.toggleReplaced(cantrips, 'message');
+      controller.toggleReplaced(cantrips, 'mending');
+      expect(state().selectionOf('cantrips').replaced, ['light', 'message']);
+      expect(state().neededPicks(cantrips), 2);
+      controller.toggleReplaced(cantrips, 'light');
+      expect(state().selectionOf('cantrips').replaced, ['message']);
     });
 
     test('changing class requests the plan again', () async {

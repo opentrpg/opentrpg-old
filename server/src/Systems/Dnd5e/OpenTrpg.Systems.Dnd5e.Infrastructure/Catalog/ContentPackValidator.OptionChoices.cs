@@ -39,7 +39,10 @@ internal sealed partial class ContentPackValidator
             Choose = choose,
             FromJson = parsed.FromJson,
             FilterJson = parsed.Filter,
-            Replaces = parsed.Replaces,
+            ReplacePolicy = parsed.Replace?.Policy,
+            ReplaceLevelsJson = parsed.Replace?.LevelsJson,
+            ReplaceRest = parsed.Replace?.Rest,
+            ReplaceCount = parsed.Replace?.Count,
             Cumulative = parsed.Cumulative,
             Note = parsed.Note,
             After = parsed.After,
@@ -89,7 +92,7 @@ internal sealed partial class ContentPackValidator
                 return;
             }
 
-            result.Add(new OptionChoiceRule(parsed.Level, parsed.Key, parsed.Name, kind, parsed.SetId, choose, parsed.FromJson, parsed.Filter, parsed.Note, parsed.Replaces, parsed.Cumulative, parsed.AlsoFromJson));
+            result.Add(new OptionChoiceRule(parsed.Level, parsed.Key, parsed.Name, kind, parsed.SetId, choose, parsed.FromJson, parsed.Filter, parsed.Note, parsed.Replace, parsed.Cumulative, parsed.AlsoFromJson));
         });
 
         return result.Count == 0 ? null : OptionChoiceRule.Serialize(result);

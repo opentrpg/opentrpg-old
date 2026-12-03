@@ -7,6 +7,7 @@ import '../../characters/domain/character_format.dart' show skillLabel;
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/models.dart' hide Page;
 import 'detail_widgets.dart';
+import 'table_entry_tags.dart';
 
 String _choiceLabel(Dnd5eLocalizations l, String kind, int? languagesToChoose) => switch (kind) {
   'abilityBonuses' => l.catalogAbilityBonuses,
@@ -60,26 +61,26 @@ class BackgroundDetailPage extends StatelessWidget {
             ),
           ],
           for (final table in b.optionalTables)
-            if (table.entries.isNotEmpty) ...[SectionTitle(table.name), _Numbered(table.entries)],
+            if (table.entries.isNotEmpty) ...[
+              SectionTitle(table.name),
+              _Numbered(table.entries, keyPrefix: 'background-table-${table.key}'),
+            ],
           if (personality != null) ...[
             if (personality.traits.isNotEmpty) ...[
               SectionTitle(l.catalogBackgroundPersonalityTraits),
-              _Numbered(personality.traits),
+              _Numbered(personality.traits, keyPrefix: 'background-traits'),
             ],
             if (personality.ideals.isNotEmpty) ...[
               SectionTitle(l.catalogBackgroundIdeals),
-              _Numbered([
-                for (final i in personality.ideals)
-                  i.alignment == null ? i.text : '${i.text} (${i.alignment})',
-              ]),
+              _Numbered(personality.ideals, keyPrefix: 'background-ideals'),
             ],
             if (personality.bonds.isNotEmpty) ...[
               SectionTitle(l.catalogBackgroundBonds),
-              _Numbered(personality.bonds),
+              _Numbered(personality.bonds, keyPrefix: 'background-bonds'),
             ],
             if (personality.flaws.isNotEmpty) ...[
               SectionTitle(l.catalogBackgroundFlaws),
-              _Numbered(personality.flaws),
+              _Numbered(personality.flaws, keyPrefix: 'background-flaws'),
             ],
           ],
         ],
@@ -89,9 +90,11 @@ class BackgroundDetailPage extends StatelessWidget {
 }
 
 class _Numbered extends StatelessWidget {
-  const _Numbered(this.entries);
+  const _Numbered(this.entries, {required this.keyPrefix});
 
-  final List<String> entries;
+  final List<BackgroundTableEntry> entries;
+
+  final String keyPrefix;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -100,7 +103,17 @@ class _Numbered extends StatelessWidget {
       for (var i = 0; i < entries.length; i++)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Text('${i + 1}. ${entries[i]}'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${i + 1}. ${entries[i].text}'),
+              if (entries[i].tags.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4, left: 16),
+                  child: TableEntryTags(tags: entries[i].tags, keyPrefix: '$keyPrefix-$i-tag'),
+                ),
+            ],
+          ),
         ),
     ],
   );

@@ -7139,4 +7139,77 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get notesTabBackgroundDetail => 'Detalle del trasfondo';
+
+  @override
+  String levelUpChoiceReplacePolicy(String policy, String levels, String rest, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hasta $count',
+      one: 'una',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hasta $count',
+      one: 'una',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hasta $count',
+      one: 'una',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hasta $count',
+      one: 'una',
+    );
+    String _temp4 = intl.Intl.selectLogic(rest, {
+      'short': 'descanso corto',
+      'long': 'descanso largo',
+      'other': 'descanso $rest',
+    });
+    String _temp5 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hasta $count',
+      one: 'una',
+    );
+    String _temp6 = intl.Intl.selectLogic(policy, {
+      'everyLevel': 'Puedes sustituir $_temp0 en cada nivel de esta clase.',
+      'whenGainingNew': 'Puedes sustituir $_temp1 en los niveles en que esta elección da nuevas.',
+      'atLevels': 'Puedes sustituir $_temp2 en los niveles de clase $levels.',
+      'onRest': 'Puedes sustituir $_temp3 tras cada $_temp4 que apruebe el DM.',
+      'other': 'Puedes sustituir $_temp5.',
+    });
+    return '$_temp6';
+  }
+
+  @override
+  String get restRequestReplacementsTitle => 'Sustituciones';
+
+  @override
+  String get restRequestReplacementsHint =>
+      'Opcional: cambia una elección conocida de cada una por otra. Se aplica cuando el DM aprueba el descanso.';
+
+  @override
+  String get restRequestReplaceOld => 'Sustituir';
+
+  @override
+  String get restRequestReplaceNew => 'Por';
+
+  @override
+  String get restRequestReplaceKeep => 'Mantener todas';
+
+  @override
+  String restDescriptionReplacement(String replaced, String selected) {
+    return '$replaced por $selected';
+  }
+
+  @override
+  String restDescriptionWithReplacements(String rest, String replacements) {
+    return '$rest; sustituye $replacements';
+  }
 }

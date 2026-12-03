@@ -42,7 +42,7 @@ public partial class ForcedDecisionsEndpointsTests
 
         var forced = await s.Player.Client.GetFromJsonAsync<InvalidChoicesDto>($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/invalid-choices");
         var replacement = Assert.Single(forced!.Choices);
-        Assert.Equal(("replace.grappler", "AsiOrFeat", true), (replacement.Key, replacement.Kind, replacement.Replaces));
+        Assert.Equal(("replace.grappler", "AsiOrFeat", null), (replacement.Key, replacement.Kind, replacement.Replace));
         Assert.Equal("grappler", Assert.Single(replacement.Known).Index);
 
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PostAsJsonAsync($"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/party/grant-level", new { characterIds = new[] { hero.Id } })).StatusCode);

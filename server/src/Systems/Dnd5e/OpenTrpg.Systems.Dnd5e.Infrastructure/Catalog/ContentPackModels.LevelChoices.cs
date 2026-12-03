@@ -70,7 +70,7 @@ internal sealed class PackLevelChoiceJson
 
     public List<string?>? From { get; set; }
 
-    public bool? Replaces { get; set; }
+    public PackReplaceJson? Replace { get; set; }
 
     public bool? Cumulative { get; set; }
 
@@ -81,6 +81,17 @@ internal sealed class PackLevelChoiceJson
     public string? After { get; set; }
 
     public List<string?>? AlsoFrom { get; set; }
+}
+
+internal sealed class PackReplaceJson
+{
+    public string? Policy { get; set; }
+
+    public List<int?>? Levels { get; set; }
+
+    public string? Rest { get; set; }
+
+    public int? Count { get; set; }
 }
 
 internal sealed class PackChoiceFilterJson

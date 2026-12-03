@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/ui/selection_grid.dart';
 
+import 'package:opentrpg_dnd5e/catalog/ui/table_entry_tags.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_localizations.dart';
+
 import 'personality_roll_tables_fixtures.dart';
 
 void main() {
@@ -12,6 +15,9 @@ void main() {
       expect(find.text('Roll d2'), findsNWidgets(4));
       expect(find.text('Lawful'), findsOneWidget);
       expect(find.text('Any'), findsOneWidget);
+      expect(find.byKey(const Key('personality-ideal-0-tag-alignment')), findsOneWidget);
+      expect(find.byKey(const Key('personality-table-specialty-1-tag-zona')), findsOneWidget);
+      expect(find.text('Subsuelo'), findsOneWidget);
 
       await tapKeyPersonalityRollTables(tester, 'personality-roll-traits');
       expect(
@@ -67,6 +73,52 @@ void main() {
         '${traitsPersonalityRollTables[2]}\n${traitsPersonalityRollTables[1]}',
       );
     });
+    testWidgets('the background detail shows the entry tags as chips', (tester) async {
+      await toBackgroundPersonalityRollTables(tester, 'Cartógrafo de ejemplo');
+      await tapKeyPersonalityRollTables(tester, 'detail-background-pack-cartografo');
+      expect(find.byKey(const Key('background-detail-pack-cartografo')), findsOneWidget);
+      expect(find.text('1. Ideal ficticio uno.'), findsOneWidget);
+      expect(find.byKey(const Key('background-ideals-0-tag-alignment')), findsOneWidget);
+      expect(find.text('Lawful'), findsOneWidget);
+      expect(find.byKey(const Key('background-table-specialty-1-tag-zona')), findsOneWidget);
+      expect(find.text('Subsuelo'), findsOneWidget);
+      expect(find.byKey(const Key('background-traits-0-tag-alignment')), findsNothing);
+    });
+    testWidgets('an alignment tag "Any" is shown with its translated label', (tester) async {
+      await toPersonalityPersonalityRollTables(tester, 'Cartógrafo de ejemplo');
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('personality-ideal-1-tag-alignment')),
+          matching: find.text('Any'),
+        ),
+        findsOneWidget,
+      );
+      final es = lookupDnd5eLocalizations(const Locale('es'));
+      expect(tableEntryTagLabel(es, 'alignment', 'Any'), es.characterFormatIdealAny);
+      expect(tableEntryTagLabel(es, 'alignment', 'Any'), isNot('Any'));
+      expect(tableEntryTagLabel(es, 'zona', 'Any'), 'Any');
+    });
+
+    testWidgets('an entry without tags shows no tag chips', (tester) async {
+      await toPersonalityPersonalityRollTables(tester, 'Cartógrafo de ejemplo');
+      expect(find.byType(TableEntryTags), findsNWidgets(3));
+      for (final key in [
+        'personality-traits-0',
+        'personality-bond-0',
+        'personality-table-specialty-0',
+      ]) {
+        expect(
+          find.byWidgetPredicate(
+            (w) =>
+                w.key is ValueKey<String> &&
+                (w.key! as ValueKey<String>).value.startsWith('$key-tag'),
+          ),
+          findsNothing,
+          reason: key,
+        );
+      }
+    });
+
     testWidgets('without tables it only asks for text and "Siguiente" warns without blocking', (
       tester,
     ) async {

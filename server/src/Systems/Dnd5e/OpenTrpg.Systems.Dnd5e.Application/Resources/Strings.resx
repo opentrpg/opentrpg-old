@@ -198,8 +198,8 @@
   <data name="CharChoiceNotAnOption" xml:space="preserve">
     <value>«{0}» is not an option of «{1}».</value>
   </data>
-  <data name="CharChoiceOneReplacePerLevel" xml:space="preserve">
-    <value>In «{0}» only one choice can be replaced per level.</value>
+  <data name="CharChoiceReplaceAtMost" xml:space="preserve">
+    <value>In «{0}» at most {1} choices can be replaced each time.</value>
   </data>
   <data name="CharChoiceOnlyTexts" xml:space="preserve">
     <value>The choice '{0}' only accepts texts in selected.</value>
@@ -1172,6 +1172,9 @@
   </data>
   <data name="Dnd5eRestHitDiceFormat" xml:space="preserve">
     <value>Hit dice must specify a number per class.</value>
+  </data>
+  <data name="Dnd5eRestReplacementsFormat" xml:space="preserve">
+    <value>Replacements must be a list of { key, selected, replaced }.</value>
   </data>
   <data name="Dnd5eRestHitDiceRange" xml:space="preserve">
     <value>Each class must specify between 0 and {0} hit dice.</value>

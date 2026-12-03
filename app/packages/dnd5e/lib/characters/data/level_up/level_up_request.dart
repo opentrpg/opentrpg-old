@@ -75,8 +75,8 @@ extension LevelUpRequestBuilder on LevelUpState {
         for (final s in selection.selected)
           if (s.trim().isNotEmpty) choice.freeText ? s.trim() : s,
       ];
-      if (picks.isEmpty && selection.replaced == null && choice.required == 0) continue;
-      answers.add(LevelUpChoiceAnswer.picks(choice.key, picks, replaced: [?selection.replaced]));
+      if (picks.isEmpty && selection.replaced.isEmpty && choice.required == 0) continue;
+      answers.add(LevelUpChoiceAnswer.picks(choice.key, picks, replaced: selection.replaced));
     }
     return LevelUpRequest(
       classIndex: plan?.classIndex,

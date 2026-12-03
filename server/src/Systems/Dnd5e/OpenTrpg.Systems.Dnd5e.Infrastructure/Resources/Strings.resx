@@ -660,6 +660,9 @@
   <data name="PackRechargeTextRequired" xml:space="preserve">
     <value>Required when a recharge value is "Custom".</value>
   </data>
+  <data name="PackReplaceOnlyWithPolicy" xml:space="preserve">
+    <value>Only allowed with the policy {0}.</value>
+  </data>
   <data name="PackRequiredField" xml:space="preserve">
     <value>Required field.</value>
   </data>

@@ -82,9 +82,22 @@ internal sealed partial class PackWriter
             .Where(r => r["classIndex"]!.GetValue<string>() == classIndex && r["subclassIndex"]?.GetValue<string>() == subclassIndex)
             .Select(r =>
             {
-                var rule = Compact(r.DeepClone())!.AsObject();
-                rule.Remove("classIndex");
-                rule.Remove("subclassIndex");
+                var rule = new JsonObject();
+                foreach (var (name, value) in Compact(r.DeepClone())!.AsObject())
+                {
+                    if (name == "replaces")
+                    {
+                        if (value?.GetValue<bool>() == true)
+                        {
+                            rule["replace"] = Obj(("policy", ChoiceReplace.EveryLevel));
+                        }
+                    }
+                    else if (name is not ("classIndex" or "subclassIndex"))
+                    {
+                        rule[name] = value?.DeepClone();
+                    }
+                }
+
                 return rule;
             }));
 

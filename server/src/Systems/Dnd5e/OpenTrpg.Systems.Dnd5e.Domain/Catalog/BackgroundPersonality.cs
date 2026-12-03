@@ -5,13 +5,28 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-public sealed record BackgroundIdeal(string Text, string? Alignment);
+public sealed record BackgroundTableEntry(string Text, IReadOnlyDictionary<string, string> Tags)
+{
+    public const int MaxTags = 8;
+
+    public const int TagKeyMaxLength = 32;
+
+    public const string AlignmentTag = "alignment";
+
+    public static BackgroundTableEntry Plain(string text) => new(text, new Dictionary<string, string>(StringComparer.Ordinal));
+
+    internal static List<BackgroundTableEntry> Clean(IReadOnlyList<BackgroundTableEntry?>? entries) =>
+        (entries ?? [])
+            .Where(e => e is not null && !string.IsNullOrWhiteSpace(e.Text))
+            .Select(e => e! with { Tags = e.Tags ?? new Dictionary<string, string>(StringComparer.Ordinal) })
+            .ToList();
+}
 
 public sealed record BackgroundPersonality(
-    IReadOnlyList<string> Traits,
-    IReadOnlyList<BackgroundIdeal> Ideals,
-    IReadOnlyList<string> Bonds,
-    IReadOnlyList<string> Flaws)
+    IReadOnlyList<BackgroundTableEntry> Traits,
+    IReadOnlyList<BackgroundTableEntry> Ideals,
+    IReadOnlyList<BackgroundTableEntry> Bonds,
+    IReadOnlyList<BackgroundTableEntry> Flaws)
 {
     public const int MaxEntries = 20;
 
@@ -41,14 +56,11 @@ public sealed record BackgroundPersonality(
                 return null;
             }
 
-            static List<string> Clean(IReadOnlyList<string>? list) =>
-                (list ?? []).Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
-
             var result = new BackgroundPersonality(
-                Clean(stored.Traits),
-                (stored.Ideals ?? []).Where(i => i is not null && !string.IsNullOrWhiteSpace(i.Text)).ToList(),
-                Clean(stored.Bonds),
-                Clean(stored.Flaws));
+                BackgroundTableEntry.Clean(stored.Traits),
+                BackgroundTableEntry.Clean(stored.Ideals),
+                BackgroundTableEntry.Clean(stored.Bonds),
+                BackgroundTableEntry.Clean(stored.Flaws));
             return result.IsEmpty ? null : result;
         }
         catch (JsonException)
@@ -62,7 +74,7 @@ public sealed record BackgroundPersonality(
     }
 }
 
-public sealed record BackgroundTable(string Key, string Name, IReadOnlyList<string> Entries)
+public sealed record BackgroundTable(string Key, string Name, IReadOnlyList<BackgroundTableEntry> Entries)
 {
     public const int MaxTables = 20;
 
@@ -79,7 +91,7 @@ public sealed record BackgroundTable(string Key, string Name, IReadOnlyList<stri
         {
             return (JsonSerializer.Deserialize<List<BackgroundTable>>(json, BackgroundPersonality.Options) ?? [])
                 .Where(t => t is not null && !string.IsNullOrWhiteSpace(t.Key))
-                .Select(t => t with { Entries = (t.Entries ?? []).Where(e => !string.IsNullOrWhiteSpace(e)).ToList() })
+                .Select(t => t with { Entries = BackgroundTableEntry.Clean(t.Entries) })
                 .ToList();
         }
         catch (JsonException)

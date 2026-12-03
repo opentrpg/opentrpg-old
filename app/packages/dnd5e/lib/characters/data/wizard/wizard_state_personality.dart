@@ -1,3 +1,4 @@
+import '../../../catalog/data/models.dart' show BackgroundTableEntry;
 import '../../domain/device_l10n.dart';
 import 'wizard_enums.dart';
 import 'wizard_state.dart';
@@ -12,16 +13,20 @@ extension WizardStatePersonality on WizardState {
     return values.take(kind.slots).toList();
   }
 
-  List<String> personalityEntries(PersonalityKind kind) {
+  List<BackgroundTableEntry> personalityTable(PersonalityKind kind) {
     final tables = background?.personality;
     if (tables == null) return const [];
     return switch (kind) {
       PersonalityKind.traits => tables.traits,
-      PersonalityKind.ideal => [for (final i in tables.ideals) i.text],
+      PersonalityKind.ideal => tables.ideals,
       PersonalityKind.bond => tables.bonds,
       PersonalityKind.flaw => tables.flaws,
     };
   }
+
+  List<String> personalityEntries(PersonalityKind kind) => [
+    for (final e in personalityTable(kind)) e.text,
+  ];
 
   String? get personalityWarning {
     final l = deviceDnd5eL10n();

@@ -45,7 +45,7 @@ public partial class PrivateThirdPartyPackTests
                     continue;
                 }
 
-                if (choice.Warning is not null || choice.Required < choice.Choose && !choice.Replaces)
+                if (choice.Warning is not null || choice.Required < choice.Choose && choice.Replace is null)
                 {
                     (choice.Kind is "Skill" or "Expertise" ? notes : problems).Add($"{where}: {choice.Key} ({choice.Kind}) pide {choice.Choose} y solo admite {choice.Required}: {choice.Warning}");
                 }

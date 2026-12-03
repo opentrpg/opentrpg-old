@@ -33,11 +33,12 @@ public sealed partial class LevelUpPlanner
         IReadOnlyList<ClassDefinition> AllClasses,
         IReadOnlySet<string> PendingPicks,
         IReadOnlyDictionary<string, IReadOnlyList<string>>? PendingChoices,
-        IReadOnlyDictionary<string, IReadOnlySet<string>>? Own = null);
+        IReadOnlyDictionary<string, IReadOnlySet<string>>? Own = null,
+        string? Rest = null);
 
     private async Task<(List<PlannedChoice> Choices, IReadOnlyList<SpellDefinition> Spells)> PlanChoicesAsync(ChoicesInput input, CancellationToken cancellationToken)
     {
-        var (character, sheet, definition, currentSubclass, newLevel, _, rules, classLevel, subclasses, allClasses, pendingPicks, pendingChoices, _) = input;
+        var (character, sheet, definition, currentSubclass, newLevel, _, rules, classLevel, subclasses, allClasses, pendingPicks, pendingChoices, _, _) = input;
         var setIds = rules.Select(r => r.Kind == LevelChoiceKind.AsiOrFeat ? OptionSets.Feats : r.SetId).OfType<string>()
             .Concat(rules.SelectMany(r => r.AlsoFrom))
             .ToHashSet(StringComparer.Ordinal);
@@ -134,6 +135,7 @@ public sealed partial class LevelUpPlanner
             IsPactClass = c => allClasses.FirstOrDefault(d => d.Index == c)?.IsPactCaster ?? false,
             CharacterLevel = input.CharacterLevel,
             Own = input.Own ?? new Dictionary<string, IReadOnlySet<string>>(StringComparer.Ordinal),
+            Rest = input.Rest,
         };
         var choices = rules.Select(context.Plan).ToList();
 

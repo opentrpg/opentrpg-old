@@ -21,9 +21,10 @@ public class PersonalityEndpointsTests(CatalogApiFactory factory)
 
         var personality = acolyte.Personality!;
         Assert.Equal((8, 6, 6, 6), (personality.Traits.Count, personality.Ideals.Count, personality.Bonds.Count, personality.Flaws.Count));
-        Assert.Equal(["Lawful", "Good", "Chaotic", "Lawful", "Lawful", "Any"], personality.Ideals.Select(i => i.Alignment));
+        Assert.Equal(["Lawful", "Good", "Chaotic", "Lawful", "Lawful", "Any"], personality.Ideals.Select(i => i.Tags["alignment"]));
         Assert.StartsWith("Tradition.", personality.Ideals[0].Text, StringComparison.Ordinal);
-        Assert.All(personality.Traits.Concat(personality.Bonds).Concat(personality.Flaws), t => Assert.False(string.IsNullOrWhiteSpace(t)));
+        Assert.All(personality.Traits.Concat(personality.Bonds).Concat(personality.Flaws), t => Assert.False(string.IsNullOrWhiteSpace(t.Text)));
+        Assert.All(personality.Traits, t => Assert.Empty(t.Tags));
         Assert.Empty(acolyte.OptionalTables);
     }
 

@@ -9,6 +9,7 @@ import '../../models.dart';
 import 'level_up_feat_panel.dart';
 import 'level_up_improvement_picker.dart';
 import 'level_up_option_list.dart';
+import 'level_up_selection_text.dart';
 import 'level_up_widgets.dart';
 
 class LevelUpChoiceStep extends ConsumerWidget {
@@ -86,10 +87,16 @@ class LevelUpChoiceStep extends ConsumerWidget {
             selection: selection,
             controller: controller,
           ),
-        if (choice.replaces && choice.known.isNotEmpty && !choice.isReplacement) ...[
+        if (choice.replace case final replace?
+            when choice.known.isNotEmpty && !choice.isReplacement) ...[
           SectionHeader(
             l.levelUpChoiceReplaceKnown,
             padding: const EdgeInsets.symmetric(vertical: 12),
+          ),
+          Text(
+            replacePolicyText(l, replace),
+            key: Key('levelup-replace-policy-${choice.key}'),
+            style: theme.textTheme.bodySmall,
           ),
           Text(l.levelUpChoiceReplaceHint, style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
@@ -101,8 +108,8 @@ class LevelUpChoiceStep extends ConsumerWidget {
                 ChoiceChip(
                   key: Key('levelup-replace-${choice.key}-${known.index}'),
                   label: Text(known.name),
-                  selected: selection.replaced == known.index,
-                  onSelected: (on) => controller.setReplaced(choice, on ? known.index : null),
+                  selected: selection.replaced.contains(known.index),
+                  onSelected: (_) => controller.toggleReplaced(choice, known.index),
                 ),
             ],
           ),

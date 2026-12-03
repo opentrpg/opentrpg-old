@@ -3186,56 +3186,128 @@
         "toolProficiencies": [],
         "personality": {
           "traits": [
-            "I idolize a particular hero of my faith, and constantly refer to that person's deeds and example.",
-            "I can find common ground between the fiercest enemies, empathizing with them and always working toward peace.",
-            "I see omens in every event and action. The gods try to speak to us, we just need to listen.",
-            "Nothing can shake my optimistic attitude.",
-            "I quote (or misquote) sacred texts and proverbs in almost every situation.",
-            "I am tolerant (or intolerant) of other faiths and respect (or condemn) the worship of other gods.",
-            "I've enjoyed fine food, drink, and high society among my temple's elite. Rough living grates on me.",
-            "I've spent so long in the temple that I have little practical experience dealing with people in the outside world."
+            {
+              "text": "I idolize a particular hero of my faith, and constantly refer to that person's deeds and example.",
+              "tags": {}
+            },
+            {
+              "text": "I can find common ground between the fiercest enemies, empathizing with them and always working toward peace.",
+              "tags": {}
+            },
+            {
+              "text": "I see omens in every event and action. The gods try to speak to us, we just need to listen.",
+              "tags": {}
+            },
+            {
+              "text": "Nothing can shake my optimistic attitude.",
+              "tags": {}
+            },
+            {
+              "text": "I quote (or misquote) sacred texts and proverbs in almost every situation.",
+              "tags": {}
+            },
+            {
+              "text": "I am tolerant (or intolerant) of other faiths and respect (or condemn) the worship of other gods.",
+              "tags": {}
+            },
+            {
+              "text": "I've enjoyed fine food, drink, and high society among my temple's elite. Rough living grates on me.",
+              "tags": {}
+            },
+            {
+              "text": "I've spent so long in the temple that I have little practical experience dealing with people in the outside world.",
+              "tags": {}
+            }
           ],
           "ideals": [
             {
               "text": "Tradition. The ancient traditions of worship and sacrifice must be preserved and upheld.",
-              "alignment": "Lawful"
+              "tags": {
+                "alignment": "Lawful"
+              }
             },
             {
               "text": "Charity. I always try to help those in need, no matter what the personal cost.",
-              "alignment": "Good"
+              "tags": {
+                "alignment": "Good"
+              }
             },
             {
               "text": "Change. We must help bring about the changes the gods are constantly working in the world.",
-              "alignment": "Chaotic"
+              "tags": {
+                "alignment": "Chaotic"
+              }
             },
             {
               "text": "Power. I hope to one day rise to the top of my faith's religious hierarchy.",
-              "alignment": "Lawful"
+              "tags": {
+                "alignment": "Lawful"
+              }
             },
             {
               "text": "Faith. I trust that my deity will guide my actions. I have faith that if I work hard, things will go well.",
-              "alignment": "Lawful"
+              "tags": {
+                "alignment": "Lawful"
+              }
             },
             {
               "text": "Aspiration. I seek to prove myself worthy of my god's favor by matching my actions against his or her teachings.",
-              "alignment": "Any"
+              "tags": {
+                "alignment": "Any"
+              }
             }
           ],
           "bonds": [
-            "I would die to recover an ancient relic of my faith that was lost long ago.",
-            "I will someday get revenge on the corrupt temple hierarchy who branded me a heretic.",
-            "I owe my life to the priest who took me in when my parents died.",
-            "Everything I do is for the common people.",
-            "I will do anything to protect the temple where I served.",
-            "I seek to preserve a sacred text that my enemies consider heretical and seek to destroy."
+            {
+              "text": "I would die to recover an ancient relic of my faith that was lost long ago.",
+              "tags": {}
+            },
+            {
+              "text": "I will someday get revenge on the corrupt temple hierarchy who branded me a heretic.",
+              "tags": {}
+            },
+            {
+              "text": "I owe my life to the priest who took me in when my parents died.",
+              "tags": {}
+            },
+            {
+              "text": "Everything I do is for the common people.",
+              "tags": {}
+            },
+            {
+              "text": "I will do anything to protect the temple where I served.",
+              "tags": {}
+            },
+            {
+              "text": "I seek to preserve a sacred text that my enemies consider heretical and seek to destroy.",
+              "tags": {}
+            }
           ],
           "flaws": [
-            "I judge others harshly, and myself even more severely.",
-            "I put too much trust in those who wield power within my temple's hierarchy.",
-            "My piety sometimes leads me to blindly trust those that profess faith in my god.",
-            "I am inflexible in my thinking.",
-            "I am suspicious of strangers and expect the worst of them.",
-            "Once I pick a goal, I become obsessed with it to the detriment of everything else in my life."
+            {
+              "text": "I judge others harshly, and myself even more severely.",
+              "tags": {}
+            },
+            {
+              "text": "I put too much trust in those who wield power within my temple's hierarchy.",
+              "tags": {}
+            },
+            {
+              "text": "My piety sometimes leads me to blindly trust those that profess faith in my god.",
+              "tags": {}
+            },
+            {
+              "text": "I am inflexible in my thinking.",
+              "tags": {}
+            },
+            {
+              "text": "I am suspicious of strangers and expect the worst of them.",
+              "tags": {}
+            },
+            {
+              "text": "Once I pick a goal, I become obsessed with it to the detriment of everything else in my life.",
+              "tags": {}
+            }
           ]
         },
         "optionalTables": []
@@ -36330,7 +36402,7 @@
           "kind": "Subclass",
           "choose": 1,
           "required": 1,
-          "replaces": false,
+          "replace": null,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido.",
           "subclassIndex": null,
@@ -36373,7 +36445,7 @@
           "kind": "SpellbookSpells",
           "choose": 2,
           "required": 2,
-          "replaces": false,
+          "replace": null,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "subclassIndex": null,
@@ -37191,7 +37263,7 @@
           "kind": "Subclass",
           "choose": 1,
           "required": 1,
-          "replaces": false,
+          "replace": null,
           "cumulative": false,
           "note": "Elige la subclase. En el SRD solo hay una por clase; el resto llega por paquetes de contenido.",
           "subclassIndex": null,
@@ -37234,7 +37306,7 @@
           "kind": "SpellbookSpells",
           "choose": 2,
           "required": 2,
-          "replaces": false,
+          "replace": null,
           "cumulative": false,
           "note": "Dos conjuros de mago gratis para el libro, de un nivel con espacios.",
           "subclassIndex": null,

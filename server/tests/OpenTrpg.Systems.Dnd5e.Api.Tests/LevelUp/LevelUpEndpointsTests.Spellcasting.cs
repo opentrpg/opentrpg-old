@@ -19,7 +19,7 @@ public partial class LevelUpEndpointsTests
         var plan = await PlanAsync(s.Player, warlock.Id);
 
         var invocations = Assert.Single(plan.Choices, c => c.Key == "eldritch-invocations");
-        Assert.Equal(("OptionSet", 2, 2, true), (invocations.Kind, invocations.Choose, invocations.Required, invocations.Replaces));
+        Assert.Equal(("OptionSet", 2, 2, "everyLevel"), (invocations.Kind, invocations.Choose, invocations.Required, invocations.Replace?.Policy));
         var agonizing = Assert.Single(invocations.Options, o => o.Index == "eldritch-invocation-agonizing-blast");
         Assert.False(agonizing.Eligible);
         Assert.Contains("Eldritch Blast", agonizing.Reason);
@@ -87,7 +87,7 @@ public partial class LevelUpEndpointsTests
         var plan = await PlanAsync(s.Player, warlock.Id);
 
         var invocations = Assert.Single(plan.Choices, c => c.Key == "eldritch-invocations");
-        Assert.Equal((0, 0, true), (invocations.Choose, invocations.Required, invocations.Replaces));
+        Assert.Equal((0, 0, "everyLevel"), (invocations.Choose, invocations.Required, invocations.Replace?.Policy));
         Assert.Equal(["eldritch-invocation-armor-of-shadows", "eldritch-invocation-devils-sight"], invocations.Known.Select(k => k.Index).Order());
         Assert.DoesNotContain(invocations.Options, o => o.Index == "eldritch-invocation-armor-of-shadows");
         var boon = Assert.Single(plan.Choices, c => c.Key == "pact-boon");

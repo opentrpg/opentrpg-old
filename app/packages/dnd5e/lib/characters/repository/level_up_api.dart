@@ -2,6 +2,7 @@ import 'package:opentrpg_core/features/campaigns/domain/optional_rules.dart';
 
 import '../../session/campaign_rules.dart';
 import '../models.dart';
+import '../models/json_support.dart';
 import 'repository_base.dart';
 
 mixin CharacterLevelUpApi on Dnd5eRepositoryBase {
@@ -29,6 +30,14 @@ mixin CharacterLevelUpApi on Dnd5eRepositoryBase {
       queryParameters: {'classIndex': ?classIndex},
     );
     return LevelUpPlan.fromJson(response.data!);
+  }
+
+  Future<List<LevelUpChoice>> restReplacements(String id, String kind) async {
+    final response = await client.dio.get<Map<String, dynamic>>(
+      '$dnd5eRoot/characters/$id/rest-replacements',
+      queryParameters: {'kind': kind},
+    );
+    return jsonObjects(response.data?['choices'], LevelUpChoice.fromJson);
   }
 
   Future<CharacterDetail> applyLevelUp(String id, LevelUpRequest request) async =>

@@ -13,13 +13,70 @@ import 'helpers/fakes.dart';
 import 'helpers/item_fakes.dart';
 import 'helpers/wizard_score_helpers.dart';
 
-const traitsPersonalityRollTables = ['Rasgo ficticio A.', 'Rasgo ficticio B.', 'Rasgo ficticio C.'];
-const idealsPersonalityRollTables = [
-  BackgroundIdeal(text: 'Ideal ficticio uno.', alignment: 'Lawful'),
-  BackgroundIdeal(text: 'Ideal ficticio dos.', alignment: 'Any'),
+const cartographerJsonPersonalityRollTables = <String, dynamic>{
+  'index': 'pack-cartografo',
+  'name': 'Cartógrafo de ejemplo',
+  'featureName': '',
+  'featureDescription': [],
+  'skillProficiencies': [],
+  'startingEquipmentText': '',
+  'startingEquipment': null,
+  'source': 'pack',
+  'choices': null,
+  'toolProficiencies': [],
+  'personality': {
+    'traits': [
+      {'text': 'Rasgo ficticio A.', 'tags': {}},
+      {'text': 'Rasgo ficticio B.', 'tags': {}},
+      {'text': 'Rasgo ficticio C.', 'tags': {}},
+    ],
+    'ideals': [
+      {
+        'text': 'Ideal ficticio uno.',
+        'tags': {'alignment': 'Lawful'},
+      },
+      {
+        'text': 'Ideal ficticio dos.',
+        'tags': {'alignment': 'Any'},
+      },
+    ],
+    'bonds': [
+      {'text': 'Vínculo ficticio uno.', 'tags': {}},
+      {'text': 'Vínculo ficticio dos.', 'tags': {}},
+    ],
+    'flaws': [
+      {'text': 'Defecto ficticio uno.', 'tags': {}},
+      {'text': 'Defecto ficticio dos.', 'tags': {}},
+    ],
+  },
+  'optionalTables': [
+    {
+      'key': 'specialty',
+      'name': 'Especialidad',
+      'entries': [
+        {'text': 'Costas', 'tags': {}},
+        {
+          'text': 'Cuevas',
+          'tags': {'zona': 'Subsuelo'},
+        },
+      ],
+    },
+  ],
+};
+
+final cartographerPersonalityRollTables = Background.fromJson(
+  cartographerJsonPersonalityRollTables,
+);
+final traitsPersonalityRollTables = [
+  for (final e in cartographerPersonalityRollTables.personality!.traits) e.text,
 ];
-const bondsPersonalityRollTables = ['Vínculo ficticio uno.', 'Vínculo ficticio dos.'];
-const flawsPersonalityRollTables = ['Defecto ficticio uno.', 'Defecto ficticio dos.'];
+final idealsPersonalityRollTables = cartographerPersonalityRollTables.personality!.ideals;
+final bondsPersonalityRollTables = [
+  for (final e in cartographerPersonalityRollTables.personality!.bonds) e.text,
+];
+final flawsPersonalityRollTables = [
+  for (final e in cartographerPersonalityRollTables.personality!.flaws) e.text,
+];
 
 FakeCatalogRepository catalogPersonalityRollTables() => FakeCatalogRepository(
   classList: const [ClassSummary(index: 'fighter', name: 'Fighter', hitDie: 10)],
@@ -42,21 +99,9 @@ FakeCatalogRepository catalogPersonalityRollTables() => FakeCatalogRepository(
       languages: ['Common', 'Dwarvish'],
     ),
   },
-  backgroundList: const [
-    Background(
-      index: 'pack-cartografo',
-      name: 'Cartógrafo de ejemplo',
-      personality: BackgroundPersonality(
-        traits: traitsPersonalityRollTables,
-        ideals: idealsPersonalityRollTables,
-        bonds: bondsPersonalityRollTables,
-        flaws: flawsPersonalityRollTables,
-      ),
-      optionalTables: [
-        BackgroundTable(key: 'specialty', name: 'Especialidad', entries: ['Costas', 'Cuevas']),
-      ],
-    ),
-    Background(index: 'pack-vacio', name: 'Trasfondo sin tablas'),
+  backgroundList: [
+    cartographerPersonalityRollTables,
+    const Background(index: 'pack-vacio', name: 'Trasfondo sin tablas'),
   ],
 );
 
@@ -73,7 +118,7 @@ Future<void> tapKeyPersonalityRollTables(WidgetTester tester, String key) =>
 Future<void> nextPersonalityRollTables(WidgetTester tester) =>
     tapKeyPersonalityRollTables(tester, 'wizard-next');
 
-Future<FakeCharactersRepository> toPersonalityPersonalityRollTables(
+Future<FakeCharactersRepository> toBackgroundPersonalityRollTables(
   WidgetTester tester,
   String background,
 ) async {
@@ -100,6 +145,14 @@ Future<FakeCharactersRepository> toPersonalityPersonalityRollTables(
   await nextPersonalityRollTables(tester);
   await tapKeyPersonalityRollTables(tester, 'wizard-background');
   await tapPersonalityRollTables(tester, find.text(background).last);
+  return characters;
+}
+
+Future<FakeCharactersRepository> toPersonalityPersonalityRollTables(
+  WidgetTester tester,
+  String background,
+) async {
+  final characters = await toBackgroundPersonalityRollTables(tester, background);
   await tapKeyPersonalityRollTables(tester, 'skill-athletics');
   await tapKeyPersonalityRollTables(tester, 'skill-survival');
   await nextPersonalityRollTables(tester);

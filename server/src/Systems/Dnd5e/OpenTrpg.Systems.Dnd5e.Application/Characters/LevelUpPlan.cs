@@ -48,6 +48,8 @@ public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool Free
 
     public OptionRequirementDto? Requires { get; init; }
 
+    public ChoiceReplace? Replace { get; init; }
+
     public PlannedOption? Option(string index) => Options.FirstOrDefault(o => o.Index == index);
 
     public string? Warning =>
@@ -61,7 +63,7 @@ public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool Free
         Rule.Kind.ToString(),
         Rule.Choose,
         Required,
-        Rule.Replaces,
+        Replace is { } replace ? new ChoiceReplaceDto(replace.Policy, replace.Levels, replace.Rest, replace.Count) : null,
         Rule.Cumulative,
         Note,
         Rule.SubclassIndex,

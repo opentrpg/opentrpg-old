@@ -77,3 +77,30 @@ internal sealed class PackTraitConverter : JsonConverter<PackTraitJson>
         public PackProvenanceJson? Provenance { get; set; }
     }
 }
+
+internal sealed class PackTableEntryConverter : JsonConverter<PackTableEntryJson>
+{
+    public override PackTableEntryJson? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        switch (reader.TokenType)
+        {
+            case JsonTokenType.Null:
+                return null;
+            case JsonTokenType.String:
+                return new PackTableEntryJson { Text = reader.GetString() };
+            default:
+                var shape = JsonSerializer.Deserialize<Shape>(ref reader, options);
+                return shape is null ? null : new PackTableEntryJson { Text = shape.Text, Tags = shape.Tags, IsObject = true };
+        }
+    }
+
+    public override void Write(Utf8JsonWriter writer, PackTableEntryJson value, JsonSerializerOptions options) =>
+        JsonSerializer.Serialize(writer, new Shape { Text = value.Text, Tags = value.Tags }, options);
+
+    private sealed class Shape
+    {
+        public string? Text { get; set; }
+
+        public Dictionary<string, string?>? Tags { get; set; }
+    }
+}

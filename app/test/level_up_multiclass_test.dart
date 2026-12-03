@@ -62,7 +62,7 @@ void main() {
             'replace.grappler',
             'Sustituir «Grappler»',
             'AsiOrFeat',
-            replaces: true,
+            replace: replaceEveryLevelJson,
             options: [
               levelUpOptionJson(
                 'sturdy',
@@ -113,7 +113,7 @@ void main() {
             'replace.dueling',
             'Sustituir «Dueling»',
             'OptionSet',
-            replaces: true,
+            replace: replaceEveryLevelJson,
             options: [levelUpOptionJson('defense', 'Defense')],
             known: [
               {'index': 'dueling', 'name': 'Dueling'},

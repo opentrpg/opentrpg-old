@@ -36,7 +36,7 @@ enum ImprovementMode { asi, feat }
 class LevelUpSelection {
   const LevelUpSelection({
     this.selected = const [],
-    this.replaced,
+    this.replaced = const [],
     this.mode = ImprovementMode.asi,
     this.asi = const {},
     this.feat,
@@ -46,7 +46,7 @@ class LevelUpSelection {
 
   final List<String> selected;
 
-  final String? replaced;
+  final List<String> replaced;
   final ImprovementMode mode;
 
   final Map<String, int> asi;
@@ -59,11 +59,11 @@ class LevelUpSelection {
   int get asiTotal => asi.values.fold(0, (sum, v) => sum + v);
 
   bool get isEmpty =>
-      selected.every((s) => s.trim().isEmpty) && replaced == null && asiTotal == 0 && feat == null;
+      selected.every((s) => s.trim().isEmpty) && replaced.isEmpty && asiTotal == 0 && feat == null;
 
   LevelUpSelection copyWith({
     List<String>? selected,
-    Object? replaced = levelUpUnset,
+    List<String>? replaced,
     ImprovementMode? mode,
     Map<String, int>? asi,
     Object? feat = levelUpUnset,
@@ -72,7 +72,7 @@ class LevelUpSelection {
   }) => LevelUpSelection(
     removedSavingThrows: removedSavingThrows ?? this.removedSavingThrows,
     selected: selected ?? this.selected,
-    replaced: replaced == levelUpUnset ? this.replaced : replaced as String?,
+    replaced: replaced ?? this.replaced,
     mode: mode ?? this.mode,
     asi: asi ?? this.asi,
     feat: feat == levelUpUnset ? this.feat : feat as String?,

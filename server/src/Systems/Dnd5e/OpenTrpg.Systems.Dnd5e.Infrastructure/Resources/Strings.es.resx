@@ -660,6 +660,9 @@
   <data name="PackRechargeTextRequired" xml:space="preserve">
     <value>Obligatorio cuando un valor de recarga es "Custom".</value>
   </data>
+  <data name="PackReplaceOnlyWithPolicy" xml:space="preserve">
+    <value>Solo se admite con la política {0}.</value>
+  </data>
   <data name="PackRequiredField" xml:space="preserve">
     <value>Campo obligatorio.</value>
   </data>

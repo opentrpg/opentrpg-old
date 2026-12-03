@@ -9,6 +9,11 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 public sealed record PendingRestDto(Guid Id, string Kind, IReadOnlyDictionary<string, int> HitDice, DateTimeOffset RequestedAt)
 {
+    public IReadOnlyList<PendingRestReplacementDto> Replacements { get; init; } = [];
+
     public static PendingRestDto From(RestRequest request) =>
-        new(request.Id, request.Kind, Dnd5eRestPayload.HitDice(request), request.RequestedAt);
+        new(request.Id, request.Kind, Dnd5eRestPayload.HitDice(request), request.RequestedAt)
+        {
+            Replacements = Dnd5eRestPayload.Replacements(request).Select(PendingRestReplacementDto.From).ToList(),
+        };
 }

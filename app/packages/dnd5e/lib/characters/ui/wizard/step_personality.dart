@@ -37,9 +37,7 @@ class PersonalityStep extends ConsumerWidget {
           PersonalityBlock(
             kind: kind,
             entries: state.personalityEntries(kind),
-            alignments: kind == PersonalityKind.ideal
-                ? [for (final i in background?.personality?.ideals ?? const []) i.alignment]
-                : const [],
+            tags: [for (final e in state.personalityTable(kind)) e.tags],
             values: state.personalityOf(kind),
             onRoll: () => controller.rollPersonality(kind),
             onToggle: (entry) => controller.togglePersonalityEntry(kind, entry),

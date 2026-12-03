@@ -44,7 +44,7 @@ public sealed record OptionChoiceRule(
     string? FromJson,
     string? FilterJson,
     string Note,
-    bool Replaces,
+    ChoiceReplace? Replace,
     bool Cumulative,
     string? AlsoFromJson)
 {
@@ -69,7 +69,10 @@ public sealed record OptionChoiceRule(
         Choose = Choose,
         FromJson = FromJson,
         FilterJson = FilterJson,
-        Replaces = Replaces,
+        ReplacePolicy = Replace?.Policy,
+        ReplaceLevelsJson = Replace?.LevelsJson,
+        ReplaceRest = Replace?.Rest,
+        ReplaceCount = Replace?.Count,
         Cumulative = Cumulative,
         Note = Note,
         AlsoFromJson = AlsoFromJson,
@@ -125,7 +128,13 @@ public sealed class LevelChoiceRule
 
     public string? FilterJson { get; init; }
 
-    public bool Replaces { get; init; }
+    public string? ReplacePolicy { get; init; }
+
+    public string? ReplaceLevelsJson { get; init; }
+
+    public string? ReplaceRest { get; init; }
+
+    public int? ReplaceCount { get; init; }
 
     public bool Cumulative { get; init; }
 
@@ -142,6 +151,8 @@ public sealed class LevelChoiceRule
     public IReadOnlyList<string> AlsoFrom => LevelChoiceJson.ParseStringList(AlsoFromJson) ?? [];
 
     public ChoiceFilter Filter => LevelChoiceJson.ParseFilter(FilterJson);
+
+    public ChoiceReplace? Replace => ChoiceReplace.From(ReplacePolicy, ReplaceLevelsJson, ReplaceRest, ReplaceCount);
 
     public static string IdFor(string classIndex, string? subclassIndex, int level, string key) =>
         $"{classIndex}/{subclassIndex ?? "-"}/{level}/{key}";

@@ -7,7 +7,9 @@ import 'package:opentrpg_core/features/characters/data/characters_controller.dar
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../dnd5e_characters_controller.dart';
+import '../../dnd5e_characters_repository.dart';
 import '../../models.dart';
+import 'combat_errors.dart';
 import 'combat_support.dart';
 import 'recovery_reminder.dart';
 import 'rest_section.dart';
@@ -58,24 +60,55 @@ mixin RestActions on ConsumerState<RestSection> {
     await runCombat(context, () => controller.longRest(), success: l.restLongDone);
   }
 
+  Future<List<LevelUpChoice>?> _replacementChoices(String kind) async {
+    try {
+      return await ref.read(dnd5eCharactersRepositoryProvider).restReplacements(character.id, kind);
+    } on Object catch (error) {
+      if (mounted) showCombatMessage(context, describeCombatError(error));
+      return null;
+    }
+  }
+
+  Future<RestRequestAnswer?> _requestSheet(String kind, List<LevelUpChoice> choices) =>
+      showModalBottomSheet<RestRequestAnswer>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (_) => RestRequestSheet(character: character, kind: kind, choices: choices),
+      );
+
+  Map<String, Object?> _payload(RestRequestAnswer answer, {bool hitDice = true}) => {
+    if (hitDice) 'hitDice': answer.hitDice,
+    if (answer.replacements.isNotEmpty) 'replacements': answer.replacements,
+  };
+
   Future<void> requestShort() async {
     final l = context.l5e;
-    final spent = await showModalBottomSheet<Map<String, int>>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => RestRequestSheet(character: character),
-    );
-    if (spent == null || !mounted) return;
+    final choices = await _replacementChoices(Dnd5eRest.short);
+    if (choices == null || !mounted) return;
+    final answer = await _requestSheet(Dnd5eRest.short, choices);
+    if (answer == null || !mounted) return;
     await runCombat(
       context,
-      () => core.requestRest(Dnd5eRest.short, payload: {'hitDice': spent}),
+      () => core.requestRest(Dnd5eRest.short, payload: _payload(answer)),
       success: l.restRequestShortSent,
     );
   }
 
   Future<void> requestLong() async {
     final l = context.l5e;
+    final choices = await _replacementChoices(Dnd5eRest.long);
+    if (choices == null || !mounted) return;
+    if (choices.isNotEmpty) {
+      final answer = await _requestSheet(Dnd5eRest.long, choices);
+      if (answer == null || !mounted) return;
+      await runCombat(
+        context,
+        () => core.requestRest(Dnd5eRest.long, payload: _payload(answer, hitDice: false)),
+        success: l.restRequestLongSent,
+      );
+      return;
+    }
     final confirmed = await confirmAction(
       context,
       title: l.restRequestLongTitle,

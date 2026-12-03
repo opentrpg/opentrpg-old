@@ -89,7 +89,7 @@ Map<String, dynamic> hiddenLevelUpChoice(
   'kind': kind,
   'choose': choose,
   'required': choose,
-  'replaces': false,
+  'replace': null,
   'cumulative': false,
   'note': note,
   'subclassIndex': subclassIndex,

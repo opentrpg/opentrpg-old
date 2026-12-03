@@ -185,7 +185,7 @@ public sealed partial class CharacterSheetService
                 .ThenBy(c => c.Level)
                 .Select(CharacterChoiceDto.From)
                 .ToList(),
-            Feats = Feats(character, sheet, sheetCatalog, resources),
+            Feats = Feats(character, sheet, sheetCatalog, resources, await texts.GetAsync(cancellationToken)),
             Features = await FeaturesAsync(character, sheetCatalog, resources, cancellationToken),
             OptionCosts = optionCosts,
             Companion = companionDtos.FirstOrDefault(),

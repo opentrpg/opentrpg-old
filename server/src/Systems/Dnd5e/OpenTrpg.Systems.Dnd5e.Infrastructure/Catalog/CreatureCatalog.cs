@@ -8,7 +8,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-internal sealed class CreatureCatalog(AppDbContext db, CatalogScopeContext scope) : ICreatureCatalog
+internal sealed class CreatureCatalog(AppDbContext db, CatalogScopeContext scope, IContentTextSource texts) : ICreatureCatalog
 {
     internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -38,17 +38,21 @@ internal sealed class CreatureCatalog(AppDbContext db, CatalogScopeContext scope
             : entry.Creature;
     }
 
-    public static CreatureDto? ToDto(CreatureDefinition row)
+    public static CreatureDto? ToDto(CreatureDefinition row, ContentTexts texts)
     {
         try
         {
+            var t = texts.For(row.Source, row.LocalizedJson);
             return JsonSerializer.Deserialize<CreatureDto>(row.DataJson, JsonOptions) is { } creature
                 ? creature with
                 {
                     Index = row.Index,
-                    Name = row.Name,
+                    Name = t.Text("name", row.Name),
                     Type = row.Type,
-                    Subtype = row.Subtype,
+                    Subtype = t.NullableText("subtype", row.Subtype),
+                    Description = Paragraphs(t, creature.Description),
+                    Language = t.Language,
+                    Original = t.Original,
                     CompanionOnly = row.CompanionOnly,
                     SameAs = null,
                     Source = row.Source,
@@ -62,15 +66,27 @@ internal sealed class CreatureCatalog(AppDbContext db, CatalogScopeContext scope
         }
     }
 
-    public static CreatureDefinition ToRow(CreatureDto creature, string source, string? provenanceJson, string? sameAs = null) => new()
+    private static string DataJson(CreatureDto creature)
+    {
+        var node = JsonSerializer.SerializeToNode(creature, JsonOptions)!.AsObject();
+        node.Remove("language");
+        node.Remove("original");
+        return node.ToJsonString(JsonOptions);
+    }
+
+    private static string? Paragraphs(TextResolution t, string? description) =>
+        t.Paragraphs("description", description?.Split("\n\n") ?? []) is { Count: > 0 } paragraphs ? string.Join("\n\n", paragraphs) : null;
+
+    public static CreatureDefinition ToRow(CreatureDto creature, string source, string? provenanceJson, string localizedJson, string? sameAs = null) => new()
     {
         Index = creature.Index,
         Name = creature.Name,
+        LocalizedJson = localizedJson,
         Type = creature.Type,
         Subtype = creature.Subtype,
         Size = creature.Size,
         ChallengeRating = creature.ChallengeRating,
-        DataJson = JsonSerializer.Serialize(creature with { Source = source, SameAs = null }, JsonOptions),
+        DataJson = DataJson(creature with { Source = source, SameAs = null }),
         Source = source,
         ProvenanceJson = provenanceJson,
         CompanionOnly = creature.CompanionOnly,
@@ -85,8 +101,9 @@ internal sealed class CreatureCatalog(AppDbContext db, CatalogScopeContext scope
         if (_all is null)
         {
             var rows = await db.Set<CreatureDefinition>().AsNoTracking().ToListAsync(cancellationToken);
+            var resolved = await texts.GetAsync(cancellationToken);
             _all = rows
-                .Select(r => ToDto(r) is { } creature ? new Entry(creature, r.SameAs) : null)
+                .Select(r => ToDto(r, resolved) is { } creature ? new Entry(creature, r.SameAs) : null)
                 .OfType<Entry>()
                 .OrderBy(e => e.Creature.Name, StringComparer.OrdinalIgnoreCase)
                 .ToList();

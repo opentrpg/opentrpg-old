@@ -1116,4 +1116,10 @@
   <data name="PackCounterUntilAfterAt" xml:space="preserve">
     <value>until must be greater than at.</value>
   </data>
+  <data name="PackLocalizedOwnLanguage" xml:space="preserve">
+    <value>The pack is written in this language: put these texts in the main fields.</value>
+  </data>
+  <data name="PackLocalizedLabelCount" xml:space="preserve">
+    <value>Must have {0} entries, like the original.</value>
+  </data>
 </root>

@@ -20,7 +20,9 @@ public sealed record RaceSummaryDto(
 {
     public CatalogProvenance? Provenance { get; init; }
 
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 }
 
 public sealed record SubraceDto(
@@ -32,7 +34,9 @@ public sealed record SubraceDto(
 {
     public CatalogProvenance? Provenance { get; init; }
 
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 
     public RaceChoicesDto? Choices { get; init; }
 
@@ -178,7 +182,9 @@ public sealed record RaceDetailDto(
 {
     public CatalogProvenance? Provenance { get; init; }
 
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 
     public RaceChoicesDto? Choices { get; init; }
 

@@ -34,7 +34,7 @@ internal sealed partial class ContentPackValidator
                 Index = index,
                 Kind = kind,
                 Name = name,
-                LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", rule.LocalizedNames),
+                LocalizedJson = Localized(path, rule, rule.Localized),
                 Description = description,
                 ParametersJson = OptionalRuleParameter.Serialize(parameters),
                 ProvenanceJson = Provenance(path, rule.Provenance),
@@ -61,7 +61,7 @@ internal sealed partial class ContentPackValidator
             }
 
             var name = RequiredText($"{parameterPath}.name", parameter.Name, NameMaxLength);
-            var localized = LocalizedNames($"{parameterPath}.localizedNames", parameter.LocalizedNames);
+            var localized = Localized(parameterPath, parameter, parameter.Localized);
             var min = RequiredInt($"{parameterPath}.min", parameter.Min, 0, Dnd5eCharacter.MaxPoints);
             var max = RequiredInt($"{parameterPath}.max", parameter.Max, min ?? 0, Dnd5eCharacter.MaxPoints);
             var value = RequiredInt($"{parameterPath}.default", parameter.Default, min ?? 0, max ?? Dnd5eCharacter.MaxPoints);
@@ -73,7 +73,7 @@ internal sealed partial class ContentPackValidator
                     return;
                 }
 
-                result.Add(new OptionalRuleParameter(index, min.Value, max.Value, value.Value) { Name = name, LocalizedNames = CatalogLocalizedNames.Parse(localized) });
+                result.Add(new OptionalRuleParameter(index, min.Value, max.Value, value.Value) { Name = name, Localized = localized == LocalizedText.Empty ? null : System.Text.Json.Nodes.JsonNode.Parse(localized)!.AsObject() });
             }
         });
         return result;

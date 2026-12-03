@@ -12,6 +12,7 @@ internal sealed partial class ContentPackValidator
         {
             Index = index ?? string.Empty,
             Name = RequiredText($"{path}.name", background.Name, NameMaxLength),
+            LocalizedJson = Localized(path, background, background.Localized),
             FeatureName = OptionalText($"{path}.featureName", background.FeatureName, NameMaxLength),
             FeatureDescription = Paragraphs($"{path}.featureDescription", background.FeatureDescription),
             StartingEquipmentText = OptionalText($"{path}.startingEquipmentText", background.StartingEquipmentText, LongTextMaxLength, TextKind.Rich),

@@ -146,7 +146,7 @@ internal sealed partial class ContentPackValidator
         {
             Index = index,
             Name = name,
-            LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", definition.LocalizedNames),
+            LocalizedJson = Localized(path, definition, definition.Localized),
             HitDie = hitDie ?? 8,
             SavingThrows = savingThrows,
             ProficiencyNames = proficiencies,

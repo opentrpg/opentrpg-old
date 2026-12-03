@@ -30,18 +30,29 @@ public sealed record SpellSummaryDto(
 
     public string? Trigger { get; init; }
 
-    public static SpellSummaryDto From(SpellDefinition s, IReadOnlyList<SpellExpansionDto>? expandedBy = null) => new(
-        s.Index, s.Name, s.Level, s.School, s.CastingTime, s.Range, s.Components, s.Duration, s.IsConcentration, s.IsRitual, s.ClassIndexes, s.Source, s.Category.ToString(), expandedBy ?? [])
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
+
+    public static SpellSummaryDto From(SpellDefinition s, ContentTexts texts, IReadOnlyList<SpellExpansionDto>? expandedBy = null)
     {
-        Tags = s.Tags,
-        Trigger = ElementConditions.Trigger(s.Trigger),
-        Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
-    };
+        var t = texts.For(s.Source, s.LocalizedJson);
+        return new(
+            s.Index, t.Text("name", s.Name), s.Level, s.School, s.CastingTime, s.Range, s.Components, s.Duration, s.IsConcentration, s.IsRitual, s.ClassIndexes,
+            s.Source, s.Category.ToString(), expandedBy ?? [])
+        {
+            Tags = s.Tags,
+            Trigger = ElementConditions.Trigger(t.NullableText("trigger", s.Trigger)),
+            Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
+        };
+    }
 }
 
 public sealed record SpellExpansionDto(string SubclassIndex, string SubclassName, string ClassIndex, string Source)
 {
-    public static ILookup<string, SpellExpansionDto> Lookup(IEnumerable<SubclassDefinition> subclasses, IEnumerable<SpellDefinition>? spells = null)
+    public static ILookup<string, SpellExpansionDto> Lookup(IEnumerable<SubclassDefinition> subclasses, ContentTexts texts, IEnumerable<SpellDefinition>? spells = null)
     {
         var list = subclasses.ToList();
         var tagged = (spells ?? []).Where(s => s.Tags.Count > 0).ToList();
@@ -49,7 +60,7 @@ public sealed record SpellExpansionDto(string SubclassIndex, string SubclassName
             .SelectMany(sc => sc.ExpandedSpellList.Select(e => e.Index)
                 .Concat(sc.ExpandedSpellTags.Count == 0 ? [] : tagged.Where(sc.Expands).Select(s => s.Index))
                 .Distinct(StringComparer.Ordinal)
-                .Select(index => (Index: index, Dto: new SpellExpansionDto(sc.Index, sc.Name, sc.ClassIndex, sc.Source))))
+                .Select(index => (Index: index, Dto: new SpellExpansionDto(sc.Index, texts.Name(sc.Source, sc.LocalizedJson, sc.Name), sc.ClassIndex, sc.Source))))
             .ToLookup(x => x.Index, x => x.Dto, StringComparer.Ordinal);
     }
 }
@@ -91,55 +102,8 @@ public sealed record SpellDetailDto(
     public IReadOnlyList<string> Tags { get; init; } = [];
 
     public string? Trigger { get; init; }
-}
 
-public sealed record ConditionDto(string Index, string Name, IReadOnlyList<string> Description)
-{
-    public CatalogProvenance? Provenance { get; init; }
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
 
-    public string Source { get; init; } = Dnd5eCatalogSources.Srd;
-
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
-
-    public static ConditionDto From(ConditionDefinition c) => new(c.Index, c.Name, c.Description)
-    {
-        Source = c.Source,
-        LocalizedNames = CatalogLocalizedNames.Parse(c.LocalizedNamesJson),
-        Provenance = CatalogProvenance.Parse(c.ProvenanceJson),
-    };
-}
-
-public sealed record RuleSummaryDto(string Index, string Title, string Category, IReadOnlyList<string> Tags, string Source)
-{
-    public CatalogProvenance? Provenance { get; init; }
-
-    public static RuleSummaryDto From(RuleDefinition r) => new(r.Index, r.Title, r.Category, r.Tags, r.Source)
-    {
-        Provenance = CatalogProvenance.Parse(r.ProvenanceJson),
-    };
-}
-
-public sealed record RuleDto(string Index, string Title, string Category, IReadOnlyList<string> Body, IReadOnlyList<string> Tags, string Source)
-{
-    public CatalogProvenance? Provenance { get; init; }
-
-    public static RuleDto From(RuleDefinition r) => new(r.Index, r.Title, r.Category, r.Body, r.Tags, r.Source)
-    {
-        Provenance = CatalogProvenance.Parse(r.ProvenanceJson),
-    };
-}
-
-public sealed record ReferenceEntryDto(string Kind, string Index, string Name, IReadOnlyList<string> Description, string Source)
-{
-    public CatalogProvenance? Provenance { get; init; }
-
-    public static ReferenceEntryDto From(ReferenceEntry e) => new(e.Kind, e.Index, e.Name, CatalogJson.StringList(e.DescriptionJson), e.Source)
-    {
-        Provenance = CatalogProvenance.Parse(e.ProvenanceJson),
-    };
-}
-
-public sealed record SkillDto(string Index, string Name, string AbilityIndex, IReadOnlyList<string> Description)
-{
-    public static SkillDto From(SkillDefinition s) => new(s.Index, s.Name, s.AbilityIndex, s.Description);
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 }

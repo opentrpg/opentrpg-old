@@ -26,4 +26,8 @@ public sealed record PackImportResult(string Id, string Name, string Version, IR
     public IReadOnlyList<string> Requires { get; init; } = [];
 
     public string ElementsJson { get; init; } = "{}";
+
+    public string Language { get; init; } = Domain.Catalog.LocalizedText.DefaultLanguage;
+
+    public string LocalizedJson { get; init; } = Domain.Catalog.LocalizedText.Empty;
 }

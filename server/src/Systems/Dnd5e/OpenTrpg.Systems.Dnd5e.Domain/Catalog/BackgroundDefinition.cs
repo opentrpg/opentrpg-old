@@ -8,6 +8,8 @@ public sealed class BackgroundDefinition
 
     public required string Name { get; init; }
 
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
+
     public string FeatureName { get; init; } = string.Empty;
 
     public IReadOnlyList<string> FeatureDescription { get; init; } = [];

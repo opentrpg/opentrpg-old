@@ -10,6 +10,8 @@ public sealed class OptionSetDefinition
 
     public required string Name { get; init; }
 
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
+
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 
     public string? ProvenanceJson { get; init; }
@@ -22,6 +24,8 @@ public sealed class OptionDefinition
     public required string SetId { get; init; }
 
     public required string Name { get; init; }
+
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public IReadOnlyList<string> Description { get; init; } = [];
 

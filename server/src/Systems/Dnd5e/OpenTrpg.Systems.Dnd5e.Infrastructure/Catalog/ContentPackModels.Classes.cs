@@ -11,7 +11,7 @@ internal sealed class PackClassJson
 
     public string? Name { get; set; }
 
-    public Dictionary<string, string?>? LocalizedNames { get; set; }
+    public Dictionary<string, PackClassTextsJson?>? Localized { get; set; }
 
     public int? HitDie { get; set; }
 

@@ -64,8 +64,8 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
         var imported = await admin.PostAsync(PacksUrl, new StringContent(Pack(PackId, """
             [
               { "index": "reglas-casa-inspiracion", "kind": "inspirationStack", "name": "Stacked inspiration",
-                "localizedNames": { "es": "Inspiración acumulable" }, "description": ["Inspiration stacks."],
-                "parameters": [{ "index": "max", "name": "Maximum", "localizedNames": { "es": "Máximo" }, "min": 2, "max": 10, "default": 3 }] }
+                "localized": { "es": { "name": "Inspiración acumulable" } }, "description": ["Inspiration stacks."],
+                "parameters": [{ "index": "max", "name": "Maximum", "localized": { "es": { "name": "Máximo" } }, "min": 2, "max": 10, "default": 3 }] }
             ]
             """).ToJsonString(), Encoding.UTF8, "application/json"));
         Assert.True(imported.IsSuccessStatusCode, await imported.Content.ReadAsStringAsync());

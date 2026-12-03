@@ -8,7 +8,7 @@ internal sealed class PackOptionalRuleJson
 
     public string? Name { get; set; }
 
-    public Dictionary<string, string?>? LocalizedNames { get; set; }
+    public Dictionary<string, PackNamedTextsJson?>? Localized { get; set; }
 
     public List<string?>? Description { get; set; }
 
@@ -23,7 +23,7 @@ internal sealed class PackOptionalRuleParameterJson
 
     public string? Name { get; set; }
 
-    public Dictionary<string, string?>? LocalizedNames { get; set; }
+    public Dictionary<string, PackNameTextsJson?>? Localized { get; set; }
 
     public int? Min { get; set; }
 
@@ -40,7 +40,7 @@ internal sealed class PackAbilityScoreMethodJson
 
     public string? Name { get; set; }
 
-    public Dictionary<string, string?>? LocalizedNames { get; set; }
+    public Dictionary<string, PackNamedTextsJson?>? Localized { get; set; }
 
     public List<string?>? Description { get; set; }
 
@@ -69,7 +69,7 @@ internal sealed class PackHitPointModeJson
 
     public string? Name { get; set; }
 
-    public Dictionary<string, string?>? LocalizedNames { get; set; }
+    public Dictionary<string, PackNameTextsJson?>? Localized { get; set; }
 
     public PackProvenanceJson? Provenance { get; set; }
 }

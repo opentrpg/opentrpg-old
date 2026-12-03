@@ -33,7 +33,7 @@ public sealed class ItemTemplate : EntityBase
 
     public string SystemTags { get; private set; } = string.Empty;
 
-    public string? LocalizedNamesJson { get; private set; }
+    public string LocalizedJson { get; private set; } = LocalizedText.Empty;
 
     public string? ProvenanceJson { get; private set; }
 
@@ -75,7 +75,7 @@ public sealed class ItemTemplate : EntityBase
         Description = Description,
         SystemJson = SystemJson,
         SystemTags = SystemTags,
-        LocalizedNamesJson = LocalizedNamesJson,
+        LocalizedJson = LocalizedJson,
         ProvenanceJson = ProvenanceJson,
     };
 
@@ -117,7 +117,7 @@ public sealed class ItemTemplate : EntityBase
         Subcategory = data.Subcategory;
         Cost = data.Cost;
         Weight = data.Weight;
-        LocalizedNamesJson = data.LocalizedNamesJson;
+        LocalizedJson = data.LocalizedJson;
         ProvenanceJson = data.ProvenanceJson;
         Description = data.Description;
         SystemJson = string.IsNullOrWhiteSpace(data.SystemJson) ? "{}" : data.SystemJson;

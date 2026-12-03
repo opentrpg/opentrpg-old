@@ -29,7 +29,7 @@ internal sealed partial class ContentPackValidator
                  {
                      ("index", extension.Index is not null),
                      ("name", extension.Name is not null),
-                     ("localizedNames", extension.LocalizedNames is not null),
+                     ("localized", extension.Localized is not null),
                      ("hitDie", extension.HitDie is not null),
                      ("savingThrows", extension.SavingThrows is not null),
                      ("proficiencies", extension.Proficiencies is not null),
@@ -97,7 +97,7 @@ internal sealed partial class ContentPackValidator
                 Index = index,
                 ClassIndex = classIndex,
                 Name = name,
-                LocalizedNamesJson = LocalizedNames($"{subclassPath}.localizedNames", subclass.LocalizedNames),
+                LocalizedJson = Localized(subclassPath, subclass, subclass.Localized),
                 Flavor = subclassFlavor.Length > 0 ? subclassFlavor : flavor,
                 Description = description,
                 SpellcastingJson = spellcasting?.ToJson(),
@@ -175,6 +175,7 @@ internal sealed partial class ContentPackValidator
             {
                 Index = featureIndex,
                 Name = featureName,
+                LocalizedJson = Localized(featurePath, feature, feature.Localized),
                 ClassIndex = classIndex,
                 SubclassIndex = subclassIndex,
                 Level = level.Value,

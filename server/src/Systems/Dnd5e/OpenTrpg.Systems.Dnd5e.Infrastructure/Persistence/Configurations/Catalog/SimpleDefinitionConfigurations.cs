@@ -12,6 +12,7 @@ internal sealed class ConditionDefinitionConfiguration : IEntityTypeConfiguratio
     public void Configure(EntityTypeBuilder<ConditionDefinition> builder)
     {
         builder.ToTable("CatalogConditions");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Name).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();
@@ -27,6 +28,7 @@ internal sealed class CreatureDefinitionConfiguration : IEntityTypeConfiguration
     public void Configure(EntityTypeBuilder<CreatureDefinition> builder)
     {
         builder.ToTable("Dnd5eCreatures");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Name).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();
@@ -47,6 +49,7 @@ internal sealed class RuleDefinitionConfiguration : IEntityTypeConfiguration<Rul
     public void Configure(EntityTypeBuilder<RuleDefinition> builder)
     {
         builder.ToTable("Dnd5eRules");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Title).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();
@@ -64,6 +67,7 @@ internal sealed class ReferenceEntryConfiguration : IEntityTypeConfiguration<Ref
     public void Configure(EntityTypeBuilder<ReferenceEntry> builder)
     {
         builder.ToTable("Dnd5eReferenceEntries");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => new { x.Kind, x.Index });
         builder.Property(x => x.Kind).HasMaxLength(ReferenceEntry.KindMaxLength);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
@@ -79,6 +83,7 @@ internal sealed class SkillDefinitionConfiguration : IEntityTypeConfiguration<Sk
     public void Configure(EntityTypeBuilder<SkillDefinition> builder)
     {
         builder.ToTable("CatalogSkills");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Name).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();
@@ -93,6 +98,7 @@ internal sealed class BackgroundDefinitionConfiguration : IEntityTypeConfigurati
     public void Configure(EntityTypeBuilder<BackgroundDefinition> builder)
     {
         builder.ToTable("CatalogBackgrounds");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Name).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();

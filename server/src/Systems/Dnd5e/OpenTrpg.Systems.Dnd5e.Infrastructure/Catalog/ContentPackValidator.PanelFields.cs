@@ -120,7 +120,7 @@ internal sealed partial class ContentPackValidator
         var result = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var (language, value) in texts)
         {
-            if (!CatalogLocalizedNames.IsLanguage(language))
+            if (!LocalizedText.IsLanguage(language))
             {
                 AddError($"{path}.{language}", Strings.PackLanguageCodeInvalid);
                 continue;

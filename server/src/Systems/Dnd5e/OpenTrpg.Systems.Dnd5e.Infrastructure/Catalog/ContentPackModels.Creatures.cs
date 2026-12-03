@@ -7,6 +7,8 @@ internal sealed class PackCreatureJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackCreatureTextsJson?>? Localized { get; set; }
+
     public string? Size { get; set; }
 
     public string? Type { get; set; }
@@ -116,7 +118,7 @@ internal sealed class PackConditionDefinitionJson
 
     public string? Name { get; set; }
 
-    public Dictionary<string, string?>? LocalizedNames { get; set; }
+    public Dictionary<string, PackNamedTextsJson?>? Localized { get; set; }
 
     public List<string?>? Description { get; set; }
 
@@ -128,6 +130,8 @@ internal sealed class PackRuleJson
     public string? Index { get; set; }
 
     public string? Title { get; set; }
+
+    public Dictionary<string, PackRuleTextsJson?>? Localized { get; set; }
 
     public string? Category { get; set; }
 
@@ -162,6 +166,8 @@ internal sealed class PackReferenceEntryJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    public Dictionary<string, PackNamedTextsJson?>? Localized { get; set; }
 
     public List<string?>? Description { get; set; }
 

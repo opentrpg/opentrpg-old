@@ -10,7 +10,7 @@ public sealed class SubraceDefinition
 
     public required string Name { get; init; }
 
-    public string? LocalizedNamesJson { get; init; }
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public string Description { get; init; } = string.Empty;
 

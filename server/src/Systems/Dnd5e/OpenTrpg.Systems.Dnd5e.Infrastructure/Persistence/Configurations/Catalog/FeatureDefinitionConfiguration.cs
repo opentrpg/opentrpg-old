@@ -12,6 +12,7 @@ internal sealed class FeatureDefinitionConfiguration : IEntityTypeConfiguration<
     public void Configure(EntityTypeBuilder<FeatureDefinition> builder)
     {
         builder.ToTable("CatalogFeatures");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Source).HasMaxLength(CatalogSources.MaxLength).IsRequired();
         builder.HasIndex(x => x.Source);

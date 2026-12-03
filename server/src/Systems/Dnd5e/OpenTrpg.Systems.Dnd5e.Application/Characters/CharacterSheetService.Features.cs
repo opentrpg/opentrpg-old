@@ -26,7 +26,8 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 public sealed partial class CharacterSheetService
 {
-    private static List<CharacterFeatDto> Feats(Dnd5eCharacter character, CharacterSheet sheet, SheetCatalog sheetCatalog, IReadOnlyList<CharacterResourceDto> resources)
+    private static List<CharacterFeatDto> Feats(
+        Dnd5eCharacter character, CharacterSheet sheet, SheetCatalog sheetCatalog, IReadOnlyList<CharacterResourceDto> resources, ContentTexts resolved)
     {
         var picks = character.ActivePicks().Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal);
         return character.Choices
@@ -36,7 +37,7 @@ public sealed partial class CharacterSheetService
             .Select(c =>
             {
                 var definition = sheetCatalog.Option(c.Selection.Feat!.Index);
-                var dto = CharacterFeatDto.From(c, definition);
+                var dto = CharacterFeatDto.From(c, definition, resolved);
                 if (definition is null)
                 {
                     return dto;
@@ -60,6 +61,7 @@ public sealed partial class CharacterSheetService
         CancellationToken cancellationToken)
     {
         var result = new List<CharacterFeatureDto>();
+        var resolved = await texts.GetAsync(cancellationToken);
         foreach (var entry in character.OrderedClasses)
         {
             if (sheetCatalog.Class(entry.ClassIndex) is not { } definition)
@@ -67,8 +69,11 @@ public sealed partial class CharacterSheetService
                 continue;
             }
 
-            var className = BreakdownLabels.Class(entry.ClassIndex) is { } label && label != entry.ClassIndex ? label : definition.Name;
+            var className = BreakdownLabels.Class(entry.ClassIndex) is { } label && label != entry.ClassIndex
+                ? label
+                : resolved.Name(definition.Source, definition.LocalizedJson, definition.Name);
             var subclass = sheetCatalog.Subclass(entry.SubclassIndex);
+            var subclassName = subclass is null ? null : resolved.Name(subclass.Source, subclass.LocalizedJson, subclass.Name);
             var levels = await catalog.ListClassLevelsAsync(entry.ClassIndex, cancellationToken);
             var subclassLevels = subclass is null ? [] : await catalog.ListSubclassLevelsAsync([subclass.Index], cancellationToken);
             var features = (await catalog.ListFeaturesByClassAsync(entry.ClassIndex, cancellationToken))
@@ -86,18 +91,20 @@ public sealed partial class CharacterSheetService
                     continue;
                 }
 
+                var t = resolved.For(feature.Source, feature.LocalizedJson);
+                var ownerName = owner is null ? null : subclassName;
                 result.Add(new CharacterFeatureDto(
                     feature.Index,
-                    feature.Name,
+                    t.Text("name", feature.Name),
                     entry.ClassIndex,
                     className,
                     owner?.Index,
-                    owner?.Name,
+                    ownerName,
                     level,
                     feature.Source)
                 {
-                    Requirements = [Dnd5eRequirements.Level(level, entry.Level, className, owner?.Name)],
-                    Trigger = ElementConditions.Trigger(feature.Trigger),
+                    Requirements = [Dnd5eRequirements.Level(level, entry.Level, className, ownerName)],
+                    Trigger = ElementConditions.Trigger(t.NullableText("trigger", feature.Trigger)),
                     Uses = level <= entry.Level ? Dnd5eRequirements.UsesOf(resources, ResourceSourceKinds.Feature, feature.Index) : null,
                 });
             }

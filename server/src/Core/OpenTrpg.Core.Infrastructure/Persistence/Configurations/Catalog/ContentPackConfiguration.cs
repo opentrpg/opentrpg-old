@@ -22,6 +22,8 @@ internal sealed class ContentPackConfiguration : IEntityTypeConfiguration<Conten
         builder.Property(x => x.ImportedAt).IsRequired();
         builder.Property(x => x.CountsJson).IsRequired();
         builder.Property(x => x.ElementsJson).IsRequired();
+        builder.Property(x => x.Language).HasMaxLength(LocalizedText.LanguageMaxLength).IsRequired().HasDefaultValue(LocalizedText.DefaultLanguage);
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.Property(x => x.Requires).HasJsonListConversion();
     }
 }

@@ -12,6 +12,7 @@ internal sealed class OptionSetDefinitionConfiguration : IEntityTypeConfiguratio
     public void Configure(EntityTypeBuilder<OptionSetDefinition> builder)
     {
         builder.ToTable("CatalogOptionSets");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.SetId);
         builder.Property(x => x.SetId).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Name).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();
@@ -25,6 +26,7 @@ internal sealed class OptionDefinitionConfiguration : IEntityTypeConfiguration<O
     public void Configure(EntityTypeBuilder<OptionDefinition> builder)
     {
         builder.ToTable("CatalogOptions");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.SetId).HasMaxLength(CatalogColumns.IndexMaxLength).IsRequired();
@@ -60,6 +62,7 @@ internal sealed class LevelChoiceRuleConfiguration : IEntityTypeConfiguration<Le
     public void Configure(EntityTypeBuilder<LevelChoiceRule> builder)
     {
         builder.ToTable("CatalogLevelChoiceRules");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).HasMaxLength(CatalogColumns.IndexMaxLength * 3 + 8);
         builder.Property(x => x.ClassIndex).HasMaxLength(CatalogColumns.IndexMaxLength).IsRequired();

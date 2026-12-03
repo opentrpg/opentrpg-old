@@ -99,6 +99,7 @@ internal sealed partial class ContentPackValidator
         {
             Index = index ?? string.Empty,
             Name = name,
+            LocalizedJson = Localized(path, spell, spell.Localized),
             Level = level ?? 0,
             School = school.Length == 0 ? string.Empty : CultureInfo.InvariantCulture.TextInfo.ToTitleCase(school),
             CastingTime = castingTime,

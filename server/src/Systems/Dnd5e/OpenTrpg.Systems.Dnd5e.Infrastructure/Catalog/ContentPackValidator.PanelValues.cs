@@ -85,7 +85,7 @@ internal sealed partial class ContentPackValidator
         foreach (var (language, names) in row.LocalizedLabels ?? [])
         {
             var languagePath = $"{path}.localizedLabels.{language}";
-            if (!CatalogLocalizedNames.IsLanguage(language))
+            if (!LocalizedText.IsLanguage(language))
             {
                 AddError(languagePath, Strings.PackLanguageCodeInvalid);
                 continue;

@@ -36,6 +36,7 @@ internal sealed partial class ContentPackValidator
                 Source = _id,
                 Key = key,
                 Name = name,
+                LocalizedJson = Localized(path, table, table.Localized),
                 Dice = $"d{faces}",
                 ClassIndex = classIndex,
                 SubclassIndex = subclassIndex,

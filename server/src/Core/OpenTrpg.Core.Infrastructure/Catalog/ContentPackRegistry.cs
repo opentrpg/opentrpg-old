@@ -64,6 +64,8 @@ internal sealed partial class ContentPackRegistry(
                 CountsJson = JsonSerializer.Serialize(result.Counts),
                 ElementsJson = result.ElementsJson,
                 Requires = result.Requires,
+                Language = result.Language,
+                LocalizedJson = result.LocalizedJson,
             };
             if (existing is null)
             {
@@ -101,6 +103,8 @@ internal sealed partial class ContentPackRegistry(
                 Requires = x.Requires,
                 Edition = x.Edition,
                 ReleasedOn = x.ReleasedOn,
+                Language = x.Language,
+                LocalizedJson = x.LocalizedJson,
             })
             .OrderByDescending(x => x.IsBase)
             .ThenBy(x => x.Name, StringComparer.CurrentCultureIgnoreCase)

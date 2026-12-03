@@ -8,6 +8,8 @@ internal sealed class PackOptionSetJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackNameTextsJson?>? Localized { get; set; }
+
     public List<PackOptionJson?>? Options { get; set; }
 
     public PackProvenanceJson? Provenance { get; set; }
@@ -18,6 +20,8 @@ internal sealed class PackOptionJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    public Dictionary<string, PackOptionTextsJson?>? Localized { get; set; }
 
     public string? Trigger { get; set; }
 

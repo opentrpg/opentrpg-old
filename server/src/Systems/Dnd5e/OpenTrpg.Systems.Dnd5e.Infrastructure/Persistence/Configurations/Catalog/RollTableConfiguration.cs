@@ -11,6 +11,7 @@ internal sealed class RollTableConfiguration : IEntityTypeConfiguration<RollTabl
     public void Configure(EntityTypeBuilder<RollTable> builder)
     {
         builder.ToTable("CatalogRollTables");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => new { x.Source, x.Key });
         builder.Property(x => x.Source).HasMaxLength(CatalogSources.MaxLength);
         builder.Property(x => x.Key).HasMaxLength(RollTable.KeyMaxLength);

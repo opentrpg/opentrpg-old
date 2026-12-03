@@ -26,16 +26,27 @@ public sealed record BackgroundDto(
 
     public IReadOnlyList<BackgroundTableDto> OptionalTables { get; init; } = [];
 
-    public static BackgroundDto From(BackgroundDefinition b, StartingEquipmentDto? startingEquipment) => new(
-        b.Index, b.Name, b.FeatureName, b.FeatureDescription, b.StartingEquipmentText, startingEquipment, b.Source)
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
+
+    public static BackgroundDto From(BackgroundDefinition b, StartingEquipmentDto? startingEquipment, ContentTexts texts)
     {
-        Choices = RaceChoicesDto.From(b.Choices),
-        Personality = b.Personality is { } p
-            ? new BackgroundPersonalityDto(BackgroundTableEntryDto.From(p.Traits), BackgroundTableEntryDto.From(p.Ideals), BackgroundTableEntryDto.From(p.Bonds), BackgroundTableEntryDto.From(p.Flaws))
-            : null,
-        OptionalTables = b.OptionalTables.Select(t => new BackgroundTableDto(t.Key, t.Name, BackgroundTableEntryDto.From(t.Entries))).ToList(),
-        Provenance = CatalogProvenance.Parse(b.ProvenanceJson),
-    };
+        var t = texts.For(b.Source, b.LocalizedJson);
+        return new(
+            b.Index, t.Text("name", b.Name), t.Text("featureName", b.FeatureName), t.Paragraphs("featureDescription", b.FeatureDescription),
+            t.Text("startingEquipmentText", b.StartingEquipmentText), startingEquipment, b.Source)
+        {
+            Choices = RaceChoicesDto.From(b.Choices),
+            Personality = b.Personality is { } p
+                ? new BackgroundPersonalityDto(BackgroundTableEntryDto.From(p.Traits), BackgroundTableEntryDto.From(p.Ideals), BackgroundTableEntryDto.From(p.Bonds), BackgroundTableEntryDto.From(p.Flaws))
+                : null,
+            OptionalTables = b.OptionalTables.Select(o => new BackgroundTableDto(o.Key, o.Name, BackgroundTableEntryDto.From(o.Entries))).ToList(),
+            Provenance = CatalogProvenance.Parse(b.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
+        };
+    }
 }
 
 public sealed record BackgroundTableEntryDto(string Text, IReadOnlyDictionary<string, string> Tags)

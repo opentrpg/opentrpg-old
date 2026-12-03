@@ -8,6 +8,8 @@ internal sealed class PackSpellJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackSpellTextsJson?>? Localized { get; set; }
+
     public string? Trigger { get; set; }
 
     public int? Level { get; set; }
@@ -71,7 +73,7 @@ internal sealed class PackRaceJson
 
     public string? Name { get; set; }
 
-    public Dictionary<string, string?>? LocalizedNames { get; set; }
+    public Dictionary<string, PackRaceTextsJson?>? Localized { get; set; }
 
     public int? Speed { get; set; }
 
@@ -119,7 +121,7 @@ internal sealed class PackSubraceJson
 
     public string? Name { get; set; }
 
-    public Dictionary<string, string?>? LocalizedNames { get; set; }
+    public Dictionary<string, PackSubraceTextsJson?>? Localized { get; set; }
 
     public string? Description { get; set; }
 

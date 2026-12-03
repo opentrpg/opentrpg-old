@@ -1,13 +1,14 @@
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Application;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-public sealed class GetRaceHandler(ICatalogRepository catalog)
+public sealed class GetRaceHandler(ICatalogRepository catalog, IContentTextSource texts)
 {
     public async Task<RaceDetailDto> HandleAsync(string index, CancellationToken cancellationToken = default)
     {
@@ -19,42 +20,51 @@ public sealed class GetRaceHandler(ICatalogRepository catalog)
         var heightWeight = extensions.Select(e => e.HeightWeight).LastOrDefault(t => t is not null) ?? race.HeightWeight;
         var traitIndexes = raceTraits.Concat(subraces.SelectMany(s => s.TraitIndexes)).Distinct().ToList();
         var traits = (await catalog.ListTraitsAsync(traitIndexes, cancellationToken)).ToDictionary(t => t.Index);
+        var resolved = await texts.GetAsync(cancellationToken);
+        var t = resolved.For(race.Source, race.LocalizedJson);
 
         return new RaceDetailDto(
             race.Index,
-            race.Name,
+            t.Text("name", race.Name),
             race.Speed,
             race.Size,
-            race.SizeDescription,
+            t.Text("sizeDescription", race.SizeDescription),
             CatalogJson.AbilityBonuses(race.AbilityBonusesJson),
             race.Languages,
-            race.Age,
-            race.Alignment,
-            Traits(raceTraits, traits),
-            subraces
-                .Select(s => new SubraceDto(s.Index, s.Name, s.Description, CatalogJson.AbilityBonuses(s.AbilityBonusesJson), Traits(s.TraitIndexes, traits))
-                {
-                    LocalizedNames = CatalogLocalizedNames.Parse(s.LocalizedNamesJson),
-                    Choices = RaceChoicesDto.From(s.Choices),
-                    Resistances = s.Resistances,
-                    Speed = s.Speed,
-                    Grants = OriginGrantsDto.From(s.Grants),
-                    HeightWeight = HeightWeightDto.From(s.HeightWeight),
-                    Source = s.Source,
-                    Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
-                })
-                .ToList(),
+            t.Text("age", race.Age),
+            t.Text("alignment", race.Alignment),
+            Traits(raceTraits, traits, resolved),
+            subraces.Select(s => Subrace(s, traits, resolved)).ToList(),
             race.Source)
         {
-            LocalizedNames = CatalogLocalizedNames.Parse(race.LocalizedNamesJson),
             Choices = RaceChoicesDto.From(race.Choices),
             Resistances = race.Resistances,
             Grants = OriginGrantsDto.From(grants),
             HeightWeight = HeightWeightDto.From(heightWeight),
             Provenance = CatalogProvenance.Parse(race.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
         };
     }
 
-    private static List<TraitDto> Traits(IEnumerable<string> indexes, IReadOnlyDictionary<string, TraitDefinition> traits) =>
-        indexes.Select(i => traits.GetValueOrDefault(i)).OfType<TraitDefinition>().Select(TraitDto.From).ToList();
+    private static SubraceDto Subrace(SubraceDefinition s, IReadOnlyDictionary<string, TraitDefinition> traits, ContentTexts resolved)
+    {
+        var t = resolved.For(s.Source, s.LocalizedJson);
+        return new SubraceDto(
+            s.Index, t.Text("name", s.Name), t.Text("description", s.Description), CatalogJson.AbilityBonuses(s.AbilityBonusesJson), Traits(s.TraitIndexes, traits, resolved))
+        {
+            Choices = RaceChoicesDto.From(s.Choices),
+            Resistances = s.Resistances,
+            Speed = s.Speed,
+            Grants = OriginGrantsDto.From(s.Grants),
+            HeightWeight = HeightWeightDto.From(s.HeightWeight),
+            Source = s.Source,
+            Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
+        };
+    }
+
+    private static List<TraitDto> Traits(IEnumerable<string> indexes, IReadOnlyDictionary<string, TraitDefinition> traits, ContentTexts resolved) =>
+        indexes.Select(i => traits.GetValueOrDefault(i)).OfType<TraitDefinition>().Select(t => TraitDto.From(t, resolved)).ToList();
 }

@@ -29,15 +29,23 @@ public sealed record ClassSummaryDto(
 
     public bool Auxiliary { get; init; }
 
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
 
-    public static ClassSummaryDto From(ClassDefinition c) => new(
-        c.Index, c.Name, c.HitDie, c.SavingThrows, c.SpellcastingAbility, c.IsSpellcaster, c.SpellcastingLevel, c.IsPactCaster, c.SubclassFlavor, c.Source)
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
+
+    public static ClassSummaryDto From(ClassDefinition c, ContentTexts texts)
     {
-        Auxiliary = c.IsAuxiliary,
-        LocalizedNames = CatalogLocalizedNames.Parse(c.LocalizedNamesJson),
-        Provenance = CatalogProvenance.Parse(c.ProvenanceJson),
-    };
+        var t = texts.For(c.Source, c.LocalizedJson);
+        return new(
+            c.Index, t.Text("name", c.Name), c.HitDie, c.SavingThrows, c.SpellcastingAbility, c.IsSpellcaster, c.SpellcastingLevel, c.IsPactCaster,
+            t.Text("subclassFlavor", c.SubclassFlavor), c.Source)
+        {
+            Auxiliary = c.IsAuxiliary,
+            Provenance = CatalogProvenance.Parse(c.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
+        };
+    }
 }
 
 public sealed record FeatureDto(
@@ -52,11 +60,21 @@ public sealed record FeatureDto(
 
     public string? Trigger { get; init; }
 
-    public static FeatureDto From(FeatureDefinition f) => new(f.Index, f.Name, f.ClassIndex, f.SubclassIndex, f.Level, f.Description)
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
+
+    public static FeatureDto From(FeatureDefinition f, ContentTexts texts)
     {
-        Trigger = ElementConditions.Trigger(f.Trigger),
-        Provenance = CatalogProvenance.Parse(f.ProvenanceJson),
-    };
+        var t = texts.For(f.Source, f.LocalizedJson);
+        return new(f.Index, t.Text("name", f.Name), f.ClassIndex, f.SubclassIndex, f.Level, t.Paragraphs("description", f.Description))
+        {
+            Trigger = ElementConditions.Trigger(t.NullableText("trigger", f.Trigger)),
+            Provenance = CatalogProvenance.Parse(f.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
+        };
+    }
 }
 
 public sealed record ClassLevelDto(
@@ -83,7 +101,9 @@ public sealed record SubclassDto(
 
     public string? PrerequisitesText { get; init; }
 
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 
     public IReadOnlyList<PanelRow> Panel { get; init; } = [];
 }
@@ -109,7 +129,9 @@ public sealed record ClassDetailDto(
 
     public string Source { get; init; } = "srd";
 
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 
     public IReadOnlyList<string> ToolProficiencies { get; init; } = [];
 
@@ -140,8 +162,18 @@ public sealed record TraitDto(string Index, string Name, IReadOnlyList<string> D
 {
     public CatalogProvenance? Provenance { get; init; }
 
-    public static TraitDto From(TraitDefinition t) => new(t.Index, t.Name, t.Description)
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
+
+    public static TraitDto From(TraitDefinition trait, ContentTexts texts)
     {
-        Provenance = CatalogProvenance.Parse(t.ProvenanceJson),
-    };
+        var t = texts.For(trait.Source, trait.LocalizedJson);
+        return new(trait.Index, t.Text("name", trait.Name), t.Paragraphs("description", trait.Description))
+        {
+            Provenance = CatalogProvenance.Parse(trait.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
+        };
+    }
 }

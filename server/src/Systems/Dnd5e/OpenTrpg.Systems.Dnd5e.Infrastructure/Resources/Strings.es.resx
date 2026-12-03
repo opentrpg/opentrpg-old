@@ -1116,4 +1116,10 @@
   <data name="PackCounterUntilAfterAt" xml:space="preserve">
     <value>until debe ser mayor que at.</value>
   </data>
+  <data name="PackLocalizedOwnLanguage" xml:space="preserve">
+    <value>El paquete está escrito en este idioma: pon estos textos en los campos principales.</value>
+  </data>
+  <data name="PackLocalizedLabelCount" xml:space="preserve">
+    <value>Debe tener {0} entradas, como el original.</value>
+  </data>
 </root>

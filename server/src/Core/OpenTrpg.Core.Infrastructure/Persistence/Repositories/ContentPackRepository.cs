@@ -9,6 +9,9 @@ internal sealed class ContentPackRepository(AppDbContext db) : IContentPackRepos
     public async Task<IReadOnlyList<ContentPack>> ListBySystemAsync(string systemId, CancellationToken cancellationToken = default) =>
         await db.ContentPacks.AsNoTracking().Where(x => x.SystemId == systemId).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyDictionary<string, string>> ListLanguagesAsync(CancellationToken cancellationToken = default) =>
+        await db.ContentPacks.AsNoTracking().ToDictionaryAsync(x => x.Id, x => x.Language, StringComparer.Ordinal, cancellationToken);
+
     public async Task<IReadOnlyList<string>> ListEnabledAsync(Guid campaignId, CancellationToken cancellationToken = default) =>
         await db.CampaignContentPacks.AsNoTracking().Where(x => x.CampaignId == campaignId).Select(x => x.PackId).ToListAsync(cancellationToken);
 

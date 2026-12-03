@@ -60,6 +60,8 @@ public sealed record OptionChoiceRule(
 
     public ChoiceLink? LinkedTo { get; init; }
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
     public static string KeyFor(string optionIndex, string key) => $"{optionIndex}/{key}";
 
     public LevelChoiceRule ToRule(string optionIndex, string classIndex, string? subclassIndex, int level) => new()
@@ -70,6 +72,7 @@ public sealed record OptionChoiceRule(
         Level = level,
         Key = KeyFor(optionIndex, Key),
         Name = Name,
+        LocalizedJson = LocalizedText.ToJson(Localized),
         Kind = Kind,
         SetId = SetId,
         Choose = Choose,
@@ -126,6 +129,8 @@ public sealed class LevelChoiceRule
     public required string Key { get; init; }
 
     public required string Name { get; init; }
+
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public LevelChoiceKind Kind { get; init; }
 

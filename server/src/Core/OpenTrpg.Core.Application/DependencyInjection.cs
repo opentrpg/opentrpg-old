@@ -78,11 +78,13 @@ public static partial class DependencyInjection
         services.AddScoped<ListCampaignContentPacksHandler>();
         services.AddScoped<SetCampaignContentPacksHandler>();
         services.AddScoped<CatalogScopeContext>();
+        services.AddScoped<IContentTextSource, ContentTextSource>();
         services.AddScoped<ImportContentPackHandler>();
         services.AddScoped<DeleteContentPackHandler>();
 
         services.AddSingleton<ICampaignNotifier, NoopCampaignNotifier>();
         services.AddSingleton<IRequestLanguage, NoRequestLanguage>();
+        services.AddSingleton<IContentLanguages, NoContentLanguages>();
         services.AddSingleton<IRealtimeConnections, NoopRealtimeConnections>();
 
         AddGameplayServices(services);

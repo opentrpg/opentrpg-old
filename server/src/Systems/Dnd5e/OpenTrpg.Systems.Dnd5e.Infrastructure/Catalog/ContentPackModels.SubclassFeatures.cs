@@ -6,7 +6,7 @@ internal sealed class PackSubclassJson
 
     public string? Name { get; set; }
 
-    public Dictionary<string, string?>? LocalizedNames { get; set; }
+    public Dictionary<string, PackSubclassTextsJson?>? Localized { get; set; }
 
     public List<PackPanelRowJson?>? Panel { get; set; }
 
@@ -71,6 +71,8 @@ internal sealed class PackFeatureJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    public Dictionary<string, PackFeatureTextsJson?>? Localized { get; set; }
 
     public string? Trigger { get; set; }
 

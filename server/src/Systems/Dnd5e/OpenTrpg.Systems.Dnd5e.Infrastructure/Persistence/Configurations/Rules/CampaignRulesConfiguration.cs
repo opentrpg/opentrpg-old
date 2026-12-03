@@ -28,6 +28,7 @@ internal sealed class OptionalRuleDefinitionConfiguration : IEntityTypeConfigura
     public void Configure(EntityTypeBuilder<OptionalRuleDefinition> builder)
     {
         builder.ToTable("CatalogOptionalRules");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Kind).HasMaxLength(CatalogColumns.IndexMaxLength).IsRequired();

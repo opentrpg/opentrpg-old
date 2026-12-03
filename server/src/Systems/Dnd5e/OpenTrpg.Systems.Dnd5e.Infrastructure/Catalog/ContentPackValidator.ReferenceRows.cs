@@ -17,7 +17,7 @@ internal sealed partial class ContentPackValidator
             {
                 Index = index,
                 Name = name,
-                LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", condition.LocalizedNames),
+                LocalizedJson = Localized(path, condition, condition.Localized),
                 Description = description,
                 ProvenanceJson = Provenance(path, condition.Provenance),
                 Source = _id,
@@ -39,7 +39,7 @@ internal sealed partial class ContentPackValidator
         var tags = TextList($"{path}.tags", rule.Tags, RuleDefinition.MaxTags, ShortTextMaxLength);
         if (index is not null)
         {
-            rows.Rules.Add(new RuleDefinition { Index = index, Title = title, Category = category, Body = body, Tags = tags, ProvenanceJson = Provenance(path, rule.Provenance), Source = _id });
+            rows.Rules.Add(new RuleDefinition { Index = index, Title = title, LocalizedJson = Localized(path, rule, rule.Localized), Category = category, Body = body, Tags = tags, ProvenanceJson = Provenance(path, rule.Provenance), Source = _id });
         }
     }
 
@@ -98,6 +98,7 @@ internal sealed partial class ContentPackValidator
                         Kind = kind,
                         Index = index,
                         Name = name,
+                        LocalizedJson = Localized(path, entry, entry.Localized),
                         DescriptionJson = JsonSerializer.Serialize(description),
                         ProvenanceJson = Provenance(path, entry.Provenance),
                         Source = _id,

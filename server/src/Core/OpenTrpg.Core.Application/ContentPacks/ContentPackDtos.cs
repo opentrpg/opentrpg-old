@@ -18,6 +18,11 @@ public sealed record ContentPackDto(
     public string? Edition { get; init; }
 
     public DateOnly? ReleasedOn { get; init; }
+
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 }
 
 public sealed record ContentPackImportResultDto(string Id, string Name, string Version, IReadOnlyDictionary<string, int> Counts)
@@ -34,6 +39,10 @@ public sealed record CatalogSourceDto(string Id, string Name, string? Version)
     public bool IsBase { get; init; }
 
     public bool? Enabled { get; init; }
+
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 }
 
 public sealed record CampaignContentPackDto(string Id, string Name, string Version, bool IsBase, bool Enabled, IReadOnlyList<string> Requires)

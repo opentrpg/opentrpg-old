@@ -12,6 +12,7 @@ internal sealed class SubclassDefinitionConfiguration : IEntityTypeConfiguration
     public void Configure(EntityTypeBuilder<SubclassDefinition> builder)
     {
         builder.ToTable("CatalogSubclasses");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Source).HasMaxLength(CatalogSources.MaxLength).IsRequired();
         builder.HasIndex(x => x.Source);

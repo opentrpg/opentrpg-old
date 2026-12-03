@@ -42,7 +42,7 @@ internal sealed partial class ContentPackValidator
             }
 
             _skills[index] = name;
-            rows.Skills.Add(new SkillDefinition { Index = index, Name = name, AbilityIndex = ability, Description = description });
+            rows.Skills.Add(new SkillDefinition { Index = index, Name = name, LocalizedJson = Localized(path, skill, skill.Localized), AbilityIndex = ability, Description = description });
         });
     }
 
@@ -84,6 +84,7 @@ internal sealed partial class ContentPackValidator
             {
                 Index = index,
                 Name = name,
+                LocalizedJson = Localized(path, trait, trait.Localized),
                 Description = description,
                 RaceIndexes = races,
                 SubraceIndexes = subraces,

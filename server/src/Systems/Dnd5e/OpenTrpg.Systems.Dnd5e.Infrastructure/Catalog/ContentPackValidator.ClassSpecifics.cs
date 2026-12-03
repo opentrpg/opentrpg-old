@@ -150,6 +150,7 @@ internal sealed partial class ContentPackValidator
             {
                 Index = feat.Index,
                 Name = feat.Name,
+                Localized = feat.Localized,
                 Trigger = feat.Trigger,
                 Description = feat.Description,
                 PrerequisitesText = feat.PrerequisitesText,

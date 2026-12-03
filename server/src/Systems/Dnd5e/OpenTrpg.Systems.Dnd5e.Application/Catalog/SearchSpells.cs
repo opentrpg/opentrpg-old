@@ -2,6 +2,7 @@ using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using FluentValidation;
 using OpenTrpg.Core.Application;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
@@ -35,7 +36,7 @@ public sealed class SearchSpellsQueryValidator : AbstractValidator<SearchSpellsQ
     }
 }
 
-public sealed class SearchSpellsHandler(ICatalogRepository catalog)
+public sealed class SearchSpellsHandler(ICatalogRepository catalog, IContentTextSource texts)
 {
     public async Task<PagedResult<SpellSummaryDto>> HandleAsync(SearchSpellsQuery query, CancellationToken cancellationToken = default)
     {
@@ -53,7 +54,8 @@ public sealed class SearchSpellsHandler(ICatalogRepository catalog)
         };
 
         var (items, total) = await catalog.SearchSpellsAsync(filter, (page - 1) * pageSize, pageSize, cancellationToken);
-        var expansions = SpellExpansionDto.Lookup(await catalog.ListSubclassesWithExpandedSpellsAsync(cancellationToken), items);
-        return new PagedResult<SpellSummaryDto>(items.Select(s => SpellSummaryDto.From(s, expansions[s.Index].ToList())).ToList(), total, page, pageSize);
+        var resolved = await texts.GetAsync(cancellationToken);
+        var expansions = SpellExpansionDto.Lookup(await catalog.ListSubclassesWithExpandedSpellsAsync(cancellationToken), resolved, items);
+        return new PagedResult<SpellSummaryDto>(items.Select(s => SpellSummaryDto.From(s, resolved, expansions[s.Index].ToList())).ToList(), total, page, pageSize);
     }
 }

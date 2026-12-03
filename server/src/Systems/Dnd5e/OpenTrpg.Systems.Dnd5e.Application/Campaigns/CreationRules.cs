@@ -9,9 +9,13 @@ using OpenTrpg.Systems.Dnd5e.Domain.Rules;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Campaigns;
 
-public sealed record AbilityScoreMethodDto(string Index, string Kind, string Name, IReadOnlyDictionary<string, string>? LocalizedNames, IReadOnlyList<string> Description, string Source)
+public sealed record AbilityScoreMethodDto(string Index, string Kind, string Name, IReadOnlyList<string> Description, string Source)
 {
     public CatalogProvenance? Provenance { get; init; }
+
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 
     public int? Count { get; init; }
 
@@ -29,11 +33,12 @@ public sealed record AbilityScoreMethodDto(string Index, string Kind, string Nam
 
     public IReadOnlyDictionary<int, int>? Costs { get; init; }
 
-    public static AbilityScoreMethodDto From(AbilityScoreMethodDefinition m)
+    public static AbilityScoreMethodDto From(AbilityScoreMethodDefinition m, ContentTexts texts)
     {
         ArgumentNullException.ThrowIfNull(m);
         var data = m.Data;
-        return new AbilityScoreMethodDto(m.Index, m.Kind, m.Name, CatalogLocalizedNames.Parse(m.LocalizedNamesJson), m.Description, m.Source)
+        var t = texts.For(m.Source, m.LocalizedJson);
+        return new AbilityScoreMethodDto(m.Index, m.Kind, t.Text("name", m.Name), t.Paragraphs("description", m.Description), m.Source)
         {
             Count = data.Count,
             Sides = data.Sides,
@@ -44,36 +49,51 @@ public sealed record AbilityScoreMethodDto(string Index, string Kind, string Nam
             Max = data.Max,
             Costs = data.Costs,
             Provenance = CatalogProvenance.Parse(m.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
         };
     }
 }
 
-public sealed record HitPointModeDto(string Index, string Kind, string Name, IReadOnlyDictionary<string, string>? LocalizedNames, string Source)
+public sealed record HitPointModeDto(string Index, string Kind, string Name, string Source)
 {
     public CatalogProvenance? Provenance { get; init; }
 
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
+
     public bool Allowed { get; init; } = true;
 
-    public static HitPointModeDto From(HitPointModeDefinition m)
+    public static HitPointModeDto From(HitPointModeDefinition m, ContentTexts texts)
     {
         ArgumentNullException.ThrowIfNull(m);
-        return new HitPointModeDto(m.Index, m.Kind, m.Name, CatalogLocalizedNames.Parse(m.LocalizedNamesJson), m.Source)
+        var t = texts.For(m.Source, m.LocalizedJson);
+        return new HitPointModeDto(m.Index, m.Kind, t.Text("name", m.Name), m.Source)
         {
             Provenance = CatalogProvenance.Parse(m.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
         };
     }
 }
 
-public sealed class ListAbilityScoreMethodsHandler(ICatalogRepository catalog)
+public sealed class ListAbilityScoreMethodsHandler(ICatalogRepository catalog, IContentTextSource texts)
 {
-    public async Task<IReadOnlyList<AbilityScoreMethodDto>> HandleAsync(CancellationToken cancellationToken = default) =>
-        (await catalog.ListAbilityScoreMethodsAsync(cancellationToken)).Select(AbilityScoreMethodDto.From).ToList();
+    public async Task<IReadOnlyList<AbilityScoreMethodDto>> HandleAsync(CancellationToken cancellationToken = default)
+    {
+        var resolved = await texts.GetAsync(cancellationToken);
+        return (await catalog.ListAbilityScoreMethodsAsync(cancellationToken)).Select(m => AbilityScoreMethodDto.From(m, resolved)).ToList();
+    }
 }
 
-public sealed class ListHitPointModesHandler(ICatalogRepository catalog)
+public sealed class ListHitPointModesHandler(ICatalogRepository catalog, IContentTextSource texts)
 {
-    public async Task<IReadOnlyList<HitPointModeDto>> HandleAsync(CancellationToken cancellationToken = default) =>
-        (await catalog.ListHitPointModesAsync(cancellationToken)).Select(HitPointModeDto.From).ToList();
+    public async Task<IReadOnlyList<HitPointModeDto>> HandleAsync(CancellationToken cancellationToken = default)
+    {
+        var resolved = await texts.GetAsync(cancellationToken);
+        return (await catalog.ListHitPointModesAsync(cancellationToken)).Select(m => HitPointModeDto.From(m, resolved)).ToList();
+    }
 }
 
 public sealed class CreationRulesChecker(ICatalogRepository catalog, ICampaignRulesRepository rules, CatalogScopeContext scope)

@@ -29,7 +29,7 @@ internal sealed class ItemTemplateRepository(AppDbContext db, IGameSystemRegistr
             var also = filter.SearchIndexes ?? [];
             var localized = search.Length >= ItemFilter.LocalizedSearchMinLength;
             query = query.Where(x => x.Name.ToLower().Contains(search)
-                || (localized && x.LocalizedNamesJson != null && x.LocalizedNamesJson.ToLower().Contains(search))
+                || (localized && x.LocalizedJson.ToLower().Contains(search))
                 || (x.Index != null && also.Contains(x.Index)));
         }
 

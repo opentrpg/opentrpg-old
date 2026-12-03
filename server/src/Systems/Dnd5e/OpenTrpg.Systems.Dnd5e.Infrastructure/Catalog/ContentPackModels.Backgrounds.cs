@@ -9,6 +9,8 @@ internal sealed class PackBackgroundJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackBackgroundTextsJson?>? Localized { get; set; }
+
     public string? FeatureName { get; set; }
 
     public List<string?>? FeatureDescription { get; set; }

@@ -8,6 +8,8 @@ public sealed class SkillDefinition
 
     public required string Name { get; init; }
 
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
+
     public required string AbilityIndex { get; init; }
 
     public IReadOnlyList<string> Description { get; init; } = [];

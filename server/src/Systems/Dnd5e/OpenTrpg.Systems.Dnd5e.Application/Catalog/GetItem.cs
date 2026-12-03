@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Items;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Systems.Dnd5e.Application;
@@ -9,7 +10,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-public sealed class GetItemHandler(IItemTemplateRepository templates, ICampaignAccess access, Dnd5eItemSystem items)
+public sealed class GetItemHandler(IItemTemplateRepository templates, ICampaignAccess access, Dnd5eItemSystem items, IContentTextSource texts)
 {
     public async Task<ItemDetailDto> HandleAsync(Guid currentUserId, Guid id, CancellationToken cancellationToken = default)
     {
@@ -19,6 +20,6 @@ public sealed class GetItemHandler(IItemTemplateRepository templates, ICampaignA
             throw CatalogErrors.ItemNotFound();
         }
 
-        return ItemDetailDto.From(template, items);
+        return ItemDetailDto.From(template, items, await texts.GetAsync(cancellationToken));
     }
 }

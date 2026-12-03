@@ -99,6 +99,8 @@ internal sealed class PackFeatJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackOptionTextsJson?>? Localized { get; set; }
+
     public string? Trigger { get; set; }
 
     public PackPrerequisitesJson? Prerequisites { get; set; }

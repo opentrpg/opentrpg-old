@@ -29,19 +29,20 @@ public sealed record CharacterFeatDto(
 
     public ElementUsesDto? Uses { get; init; }
 
-    public static CharacterFeatDto From(CharacterChoice choice, OptionDefinition? definition)
+    public static CharacterFeatDto From(CharacterChoice choice, OptionDefinition? definition, ContentTexts texts)
     {
         var feat = choice.Selection.Feat!;
+        var t = texts.For(definition?.Source, definition?.LocalizedJson);
         return new CharacterFeatDto(
             feat.Index,
-            definition?.Name ?? feat.Name,
-            definition?.Description ?? [],
-            definition?.PrerequisitesText,
+            definition is null ? feat.Name : t.Text("name", definition.Name),
+            definition is null ? [] : t.Paragraphs("description", definition.Description),
+            definition is null ? null : t.NullableText("prerequisitesText", definition.PrerequisitesText),
             choice.Selection.Ability,
             choice.Level,
             choice.ClassIndex)
         {
-            Trigger = ElementConditions.Trigger(definition?.Trigger),
+            Trigger = ElementConditions.Trigger(definition is null ? null : t.NullableText("trigger", definition.Trigger)),
         };
     }
 }

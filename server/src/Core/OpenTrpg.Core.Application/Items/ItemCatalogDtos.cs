@@ -23,16 +23,22 @@ public sealed record ItemSummaryDto(
     string Source,
     JsonObject System)
 {
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 
     public CatalogProvenance? Provenance { get; init; }
 
-    public static ItemSummaryDto From(ItemTemplate i, IItemSystem items) => new(
-        i.Id, i.Index, i.Name, i.Category, i.Subcategory, i.Cost, i.Weight, ItemSources.Of(i), items.DescribeSummary(i))
+    public static ItemSummaryDto From(ItemTemplate i, IItemSystem items, ContentTexts texts)
     {
-        LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),
-        Provenance = CatalogProvenance.Parse(i.ProvenanceJson),
-    };
+        var t = texts.For(i.Source, i.LocalizedJson);
+        return new(i.Id, i.Index, t.Text("name", i.Name), i.Category, t.Text("subcategory", i.Subcategory), i.Cost, i.Weight, ItemSources.Of(i), items.DescribeSummary(i))
+        {
+            Provenance = CatalogProvenance.Parse(i.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
+        };
+    }
 }
 
 public sealed record ItemDetailDto(
@@ -50,17 +56,24 @@ public sealed record ItemDetailDto(
     string Source,
     JsonObject System)
 {
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 
     public CatalogProvenance? Provenance { get; init; }
 
-    public static ItemDetailDto From(ItemTemplate i, IItemSystem items) => new(
-        i.Id, i.CampaignId, i.Index, i.Name, i.Category, i.Subcategory, i.Cost, i.Weight, i.Description, i.IsCatalog, i.CreatedAt,
-        ItemSources.Of(i), items.DescribeTemplate(i))
+    public static ItemDetailDto From(ItemTemplate i, IItemSystem items, ContentTexts texts)
     {
-        LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),
-        Provenance = CatalogProvenance.Parse(i.ProvenanceJson),
-    };
+        var t = texts.For(i.Source, i.LocalizedJson);
+        return new(
+            i.Id, i.CampaignId, i.Index, t.Text("name", i.Name), i.Category, t.Text("subcategory", i.Subcategory), i.Cost, i.Weight,
+            t.Paragraphs("description", i.Description), i.IsCatalog, i.CreatedAt, ItemSources.Of(i), items.DescribeTemplate(i))
+        {
+            Provenance = CatalogProvenance.Parse(i.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
+        };
+    }
 
     public ItemDetailDto WithoutNullSystemValues() => this with { System = SystemData.WithoutNulls(System) };
 }

@@ -36,6 +36,21 @@
         "null"
       ]
     },
+    "localized": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/PackTexts"
+      }
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "version": {
       "type": [
         "string",
@@ -371,16 +386,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/NamedTexts"
           }
         },
         "description": {
@@ -542,6 +554,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/BackgroundTexts"
+          }
+        },
         "featureName": {
           "type": [
             "string",
@@ -611,6 +632,45 @@
         "entries": {
           "type": [
             "array",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "BackgroundTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "featureName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "featureDescription": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "startingEquipmentText": {
+          "type": [
+            "string",
             "null"
           ]
         }
@@ -966,16 +1026,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/ClassTexts"
           }
         },
         "hitDie": {
@@ -1529,6 +1586,51 @@
               "null"
             ]
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ClassTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "subclassFlavor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "startingEquipmentText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prerequisitesText": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -2238,16 +2340,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/NamedTexts"
           }
         },
         "description": {
@@ -2522,6 +2621,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/CreatureTexts"
+          }
         },
         "size": {
           "type": [
@@ -2886,6 +2994,39 @@
             "string",
             "null"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreatureTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subtype": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       },
       "additionalProperties": false
@@ -4086,6 +4227,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/OptionTexts"
+          }
+        },
         "trigger": {
           "type": [
             "string",
@@ -4247,6 +4397,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/FeatureTexts"
+          }
+        },
         "trigger": {
           "type": [
             "string",
@@ -4332,6 +4491,39 @@
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "FeatureTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "trigger": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -4713,16 +4905,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/NameTexts"
           }
         },
         "provenance": {
@@ -4749,16 +4938,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/ItemTexts"
           }
         },
         "category": {
@@ -5199,6 +5385,39 @@
       },
       "additionalProperties": false
     },
+    "ItemTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "subcategory": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "LevelChoice": {
       "type": [
         "object",
@@ -5224,6 +5443,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/LevelChoiceTexts"
+          }
         },
         "kind": {
           "type": [
@@ -5313,6 +5541,33 @@
         },
         "linkedTo": {
           "$ref": "#/$defs/LinkedTo"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LevelChoiceTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -5498,6 +5753,48 @@
       },
       "additionalProperties": false
     },
+    "NameTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "NamedTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "NaturalWeapon": {
       "type": [
         "object",
@@ -5665,6 +5962,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/OptionTexts"
+          }
         },
         "trigger": {
           "type": [
@@ -5849,6 +6155,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NameTexts"
+          }
+        },
         "options": {
           "type": [
             "array",
@@ -5860,6 +6175,45 @@
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OptionTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "trigger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prerequisitesText": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -5888,16 +6242,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/NamedTexts"
           }
         },
         "description": {
@@ -5945,16 +6296,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/NameTexts"
           }
         },
         "min": {
@@ -6034,6 +6382,27 @@
           "items": {
             "$ref": "#/$defs/TraitOptionChoice"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "PackTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -6775,16 +7144,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/RaceTexts"
           }
         },
         "speed": {
@@ -6881,6 +7247,39 @@
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RaceTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "age": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alignment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sizeDescription": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -7006,6 +7405,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NamedTexts"
+          }
         },
         "description": {
           "type": [
@@ -7298,6 +7706,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NameTexts"
+          }
+        },
         "dice": {
           "type": [
             "string",
@@ -7380,6 +7797,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/RuleTexts"
+          }
+        },
         "category": {
           "type": [
             "string",
@@ -7416,6 +7842,45 @@
       },
       "additionalProperties": false
     },
+    "RuleTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "body": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "tags": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "SharedTrait": {
       "type": [
         "object",
@@ -7433,6 +7898,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NamedTexts"
+          }
         },
         "description": {
           "type": [
@@ -7533,6 +8007,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NamedTexts"
+          }
+        },
         "ability": {
           "type": [
             "string",
@@ -7596,6 +8079,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/SpellTexts"
+          }
         },
         "trigger": {
           "type": [
@@ -7828,6 +8320,57 @@
       },
       "additionalProperties": false
     },
+    "SpellTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "higherLevel": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "trigger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "material": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "Spellbook": {
       "type": [
         "object",
@@ -8034,16 +8577,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/SubclassTexts"
           }
         },
         "panel": {
@@ -8228,6 +8768,45 @@
       },
       "additionalProperties": false
     },
+    "SubclassTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "flavor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "prerequisitesText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "Subrace": {
       "type": [
         "object",
@@ -8246,16 +8825,13 @@
             "null"
           ]
         },
-        "localizedNames": {
+        "localized": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/$defs/SubraceTexts"
           }
         },
         "description": {
@@ -8313,6 +8889,27 @@
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SubraceTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false

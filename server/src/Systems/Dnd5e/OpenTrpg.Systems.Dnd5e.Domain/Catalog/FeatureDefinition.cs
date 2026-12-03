@@ -8,6 +8,8 @@ public sealed class FeatureDefinition
 
     public required string Name { get; init; }
 
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
+
     public required string ClassIndex { get; init; }
 
     public string? SubclassIndex { get; init; }

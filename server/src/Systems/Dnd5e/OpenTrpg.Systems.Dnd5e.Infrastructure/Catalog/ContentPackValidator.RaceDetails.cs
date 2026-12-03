@@ -32,7 +32,7 @@ internal sealed partial class ContentPackValidator
                 Index = subraceIndex,
                 RaceIndex = raceIndex,
                 Name = subraceName,
-                LocalizedNamesJson = LocalizedNames($"{subracePath}.localizedNames", subrace.LocalizedNames),
+                LocalizedJson = Localized(subracePath, subrace, subrace.Localized),
                 Description = description,
                 AbilityBonusesJson = bonuses,
                 TraitIndexes = subraceTraits,
@@ -125,6 +125,7 @@ internal sealed partial class ContentPackValidator
             {
                 Index = index,
                 Name = name,
+                LocalizedJson = Localized(traitPath, trait, trait.Localized),
                 Description = description,
                 RaceIndexes = raceIndex is null ? [] : [raceIndex],
                 SubraceIndexes = subraceIndex is null ? [] : [subraceIndex],

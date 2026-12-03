@@ -23,6 +23,10 @@ public sealed record CreatureSummaryDto(
     public string Type { get; init; } = CreatureDto.BeastType;
 
     public string Source { get; init; } = "srd";
+
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 }
 
 public sealed record CreatureDamageDto(string Dice, string? Type);
@@ -96,10 +100,17 @@ public sealed record CreatureDto(
 
     public string Source { get; init; } = "srd";
 
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
+
     public bool IsBeast => string.Equals(Type, BeastType, StringComparison.OrdinalIgnoreCase);
 
     public CreatureSummaryDto ToSummary() =>
-        new(Index, Name, Size, ChallengeRating, ChallengeRatingText, ArmorClass, HitPoints, Speeds) { Type = Type, Source = Source, Provenance = Provenance };
+        new(Index, Name, Size, ChallengeRating, ChallengeRatingText, ArmorClass, HitPoints, Speeds)
+        {
+            Type = Type, Source = Source, Provenance = Provenance, Language = Language, Original = Original,
+        };
 
     public static string FormatChallengeRating(double cr) => cr switch
     {

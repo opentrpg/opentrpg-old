@@ -70,6 +70,8 @@ internal sealed partial class Dnd5eCatalogSystem(
                 ImportedAt = clock.UtcNow,
                 CountsJson = JsonSerializer.Serialize(result.Counts),
                 ElementsJson = result.ElementsJson,
+                Language = result.Language,
+                LocalizedJson = result.LocalizedJson,
             });
             await db.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
@@ -151,6 +153,8 @@ internal sealed partial class Dnd5eCatalogSystem(
             Edition = validator.Edition,
             ReleasedOn = validator.ReleasedOn,
             ElementsJson = ContentPackElements.Serialize(validator.Elements),
+            Language = validator.Language,
+            LocalizedJson = validator.LocalizedJson,
         };
     }
 }

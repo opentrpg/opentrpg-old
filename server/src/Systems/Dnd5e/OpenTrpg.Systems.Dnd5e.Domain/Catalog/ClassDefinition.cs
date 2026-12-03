@@ -9,7 +9,7 @@ public sealed class ClassDefinition
 
     public required string Name { get; init; }
 
-    public string? LocalizedNamesJson { get; init; }
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public int HitDie { get; init; }
 

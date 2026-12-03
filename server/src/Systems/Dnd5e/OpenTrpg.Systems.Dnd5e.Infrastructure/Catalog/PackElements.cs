@@ -70,6 +70,7 @@ internal static class PackElements
 
         var content = element.DeepClone().AsObject();
         content.Remove("index");
+        WithoutLocalized(content);
         var hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(content.ToJsonString(Canonical)))[..8]);
         if (!result.TryGetValue(type, out var section))
         {
@@ -78,6 +79,25 @@ internal static class PackElements
         }
 
         section.TryAdd(index, new ContentPackElement(hash, Text(element, "name") ?? index));
+    }
+
+    private static void WithoutLocalized(JsonNode? node)
+    {
+        if (node is JsonObject obj)
+        {
+            obj.Remove("localized");
+            foreach (var (_, value) in obj)
+            {
+                WithoutLocalized(value);
+            }
+        }
+        else if (node is JsonArray array)
+        {
+            foreach (var item in array)
+            {
+                WithoutLocalized(item);
+            }
+        }
     }
 
     private static string? Text(JsonObject element, string property) =>

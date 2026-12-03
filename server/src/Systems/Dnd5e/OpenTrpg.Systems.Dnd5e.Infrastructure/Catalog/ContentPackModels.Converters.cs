@@ -61,6 +61,7 @@ internal sealed class PackTraitConverter : JsonConverter<PackTraitJson>
                 {
                     Index = shape.Index,
                     Name = shape.Name,
+                    Localized = shape.Localized,
                     Description = shape.Description,
                     Resource = shape.Resource,
                     Triggers = shape.Triggers,
@@ -79,6 +80,7 @@ internal sealed class PackTraitConverter : JsonConverter<PackTraitJson>
             {
                 Index = value.Index,
                 Name = value.Name,
+                Localized = value.Localized,
                 Description = value.Description,
                 Resource = value.Resource,
                 Triggers = value.Triggers,
@@ -94,6 +96,8 @@ internal sealed class PackTraitConverter : JsonConverter<PackTraitJson>
         public string? Index { get; set; }
 
         public string? Name { get; set; }
+
+        public Dictionary<string, PackNamedTextsJson?>? Localized { get; set; }
 
         public List<string?>? Description { get; set; }
 

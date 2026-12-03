@@ -35,6 +35,7 @@ internal sealed partial class ContentPackValidator
             Level = level,
             Key = key,
             Name = parsed.Name,
+            LocalizedJson = Localized(path, rule, rule.Localized),
             Kind = kind,
             SetId = parsed.SetId,
             Choose = choose,
@@ -99,6 +100,7 @@ internal sealed partial class ContentPackValidator
                 Fixed = OptionChoiceFixed($"{rulePath}.fixed", rule.Fixed, kind),
                 Label = NullableText($"{rulePath}.label", rule.Label, NameMaxLength),
                 LinkedTo = LinkOf($"{rulePath}.linkedTo", rule.LinkedTo),
+                Localized = LocalizedNode($"{rulePath}.localized", rule, rule.Localized),
             };
             result.Add(option);
             linked.Add((rulePath, option));

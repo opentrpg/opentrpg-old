@@ -38,7 +38,7 @@ internal sealed partial class ContentPackValidator
         {
             Index = index ?? string.Empty,
             Name = name,
-            LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", race.LocalizedNames),
+            LocalizedJson = Localized(path, race, race.Localized),
             Speed = speed ?? 0,
             Size = size,
             AbilityBonusesJson = AbilityBonuses($"{path}.abilityBonuses", race.AbilityBonuses),
@@ -90,7 +90,7 @@ internal sealed partial class ContentPackValidator
                  {
                      ("speed", race.Speed is not null),
                      ("size", race.Size is not null),
-                     ("localizedNames", race.LocalizedNames is not null),
+                     ("localized", race.Localized is not null),
                      ("abilityBonuses", race.AbilityBonuses is not null),
                      ("languages", race.Languages is not null),
                      ("provenance", race.Provenance is not null),

@@ -56,6 +56,7 @@ public sealed partial class CharacterSheetService(
     Entities.EntityInsideBuilder inside,
     CharacterViews views,
     CatalogScopeContext scope,
+    IContentTextSource texts,
     Dnd5eSystem system,
     IDateTimeProvider clock) : ICharacterSheetService
 {

@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Catalog;
@@ -20,7 +21,7 @@ public static class ItemErrors
         AppException.Validation("templateId", Strings.ItemUnknownTemplate);
 }
 
-public sealed class SearchCampaignItemsHandler(ICampaignAccess access, IItemTemplateRepository templates, CampaignSystems systems)
+public sealed class SearchCampaignItemsHandler(ICampaignAccess access, IItemTemplateRepository templates, CampaignSystems systems, IContentTextSource texts)
 {
     public async Task<PagedResult<ItemSummaryDto>> HandleAsync(Guid currentUserId, Guid campaignId, SearchCampaignItemsQuery query, CancellationToken cancellationToken = default)
     {
@@ -53,18 +54,19 @@ public sealed class SearchCampaignItemsHandler(ICampaignAccess access, IItemTemp
         };
         var source = CatalogQueryDefaults.TryParseEnum<ItemSource>(query.Source, out var parsed) ? parsed : ItemSource.All;
 
+        var resolved = await texts.GetAsync(cancellationToken);
         var (found, total) = await templates.SearchAsync(campaignId, filter, source, (page - 1) * pageSize, pageSize, cancellationToken);
-        return new PagedResult<ItemSummaryDto>(found.Select(i => ItemSummaryDto.From(i, items)).ToList(), total, page, pageSize);
+        return new PagedResult<ItemSummaryDto>(found.Select(i => ItemSummaryDto.From(i, items, resolved)).ToList(), total, page, pageSize);
     }
 }
 
-public sealed class GetCampaignItemHandler(ICampaignAccess access, IItemTemplateRepository templates, CampaignSystems systems)
+public sealed class GetCampaignItemHandler(ICampaignAccess access, IItemTemplateRepository templates, CampaignSystems systems, IContentTextSource texts)
 {
     public async Task<ItemDetailDto> HandleAsync(Guid currentUserId, Guid campaignId, Guid templateId, CancellationToken cancellationToken = default)
     {
         await access.RequireAsync(campaignId, currentUserId, CampaignRole.Player, cancellationToken);
         var template = await templates.GetVisibleAsync(campaignId, templateId, cancellationToken) ?? throw ItemErrors.ItemNotFound();
-        return ItemDetailDto.From(template, (await systems.ForCampaignAsync(campaignId, cancellationToken)).Items);
+        return ItemDetailDto.From(template, (await systems.ForCampaignAsync(campaignId, cancellationToken)).Items, await texts.GetAsync(cancellationToken));
     }
 }
 
@@ -82,7 +84,7 @@ public sealed class CreateHomebrewItemHandler(
         var template = ItemTemplate.CreateHomebrew(campaignId, input.ToData(items), clock.UtcNow);
         templates.Add(template);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        return ItemDetailDto.From(template, items);
+        return ItemDetailDto.From(template, items, ContentTexts.Originals);
     }
 }
 
@@ -109,7 +111,7 @@ public sealed class UpdateHomebrewItemHandler(
 
         template.UpdateHomebrew(merged.ToData(items));
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        return ItemDetailDto.From(template, items);
+        return ItemDetailDto.From(template, items, ContentTexts.Originals);
     }
 }
 

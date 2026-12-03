@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using System.Text.Json;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Rules;
@@ -12,7 +13,7 @@ public sealed class OptionalRuleDefinition
 
     public required string Name { get; init; }
 
-    public string? LocalizedNamesJson { get; init; }
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public IReadOnlyList<string> Description { get; init; } = [];
 
@@ -29,7 +30,7 @@ public sealed record OptionalRuleParameter(string Index, int Min, int Max, int D
 {
     public string Name { get; init; } = string.Empty;
 
-    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 

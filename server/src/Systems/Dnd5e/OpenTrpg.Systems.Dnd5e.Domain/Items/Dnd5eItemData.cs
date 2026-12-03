@@ -50,7 +50,7 @@ public sealed record Dnd5eItemData
 
     public string? SystemDataJson { get; init; }
 
-    public string? LocalizedNamesJson { get; init; }
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public Dnd5eItem ToRules()
     {
@@ -91,7 +91,7 @@ public sealed record Dnd5eItemData
             Cost = Cost,
             Weight = WeightLb,
             Description = Description,
-            LocalizedNamesJson = LocalizedNamesJson,
+            LocalizedJson = LocalizedJson,
             SystemJson = rules.ToJson().ToJsonString(),
             SystemTags = rules.Tags(),
         };

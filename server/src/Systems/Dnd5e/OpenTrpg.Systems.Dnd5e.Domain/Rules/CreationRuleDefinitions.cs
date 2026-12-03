@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using System.Text.Json;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
@@ -11,7 +12,7 @@ public sealed class AbilityScoreMethodDefinition
 
     public required string Name { get; init; }
 
-    public string? LocalizedNamesJson { get; init; }
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public IReadOnlyList<string> Description { get; init; } = [];
 
@@ -96,7 +97,7 @@ public sealed class HitPointModeDefinition
 
     public required string Name { get; init; }
 
-    public string? LocalizedNamesJson { get; init; }
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public required string Source { get; init; }
 

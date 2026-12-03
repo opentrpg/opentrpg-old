@@ -132,6 +132,8 @@ internal sealed class PackTraitJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackNamedTextsJson?>? Localized { get; set; }
+
     public List<string?>? Description { get; set; }
 
     public PackResourceJson? Resource { get; set; }

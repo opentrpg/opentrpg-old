@@ -12,6 +12,7 @@ internal sealed class RaceDefinitionConfiguration : IEntityTypeConfiguration<Rac
     public void Configure(EntityTypeBuilder<RaceDefinition> builder)
     {
         builder.ToTable("CatalogRaces");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Source).HasMaxLength(CatalogSources.MaxLength).IsRequired();
         builder.HasIndex(x => x.Source);

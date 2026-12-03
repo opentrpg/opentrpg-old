@@ -1,5 +1,4 @@
 using System.Globalization;
-using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
@@ -7,43 +6,6 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed partial class ContentPackValidator
 {
-    private string? LocalizedNames(string path, Dictionary<string, string?>? names)
-    {
-        if (names is null || names.Count == 0)
-        {
-            return null;
-        }
-
-        if (names.Count > CatalogLocalizedNames.MaxLanguages)
-        {
-            AddError(path, string.Format(Strings.PackMaxLanguages, CatalogLocalizedNames.MaxLanguages));
-            return null;
-        }
-
-        var result = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var (language, value) in names)
-        {
-            var entryPath = $"{path}.{language}";
-            if (!CatalogLocalizedNames.IsLanguage(language))
-            {
-                AddError(entryPath, Strings.PackLanguageCodeInvalid);
-                continue;
-            }
-
-            var text = RequiredText(entryPath, value, CatalogLocalizedNames.NameMaxLength);
-            if (text.IndexOfAny(['\n', '\r']) >= 0)
-            {
-                AddError(entryPath, Strings.PackSingleLine);
-            }
-            else if (text.Length > 0)
-            {
-                result[language] = text;
-            }
-        }
-
-        return CatalogLocalizedNames.ToJson(result);
-    }
-
     private string? Trigger(string path, string? value)
     {
         var text = NullableText(path, value, SpellFlags.TriggerMaxLength);

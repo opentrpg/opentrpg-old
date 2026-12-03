@@ -52,6 +52,7 @@ internal sealed partial class ContentPackValidator
             _id = id;
         }
 
+        PackLanguage(pack);
         Name = RequiredText("name", pack.Name, NameMaxLength);
         Version = RequiredText("version", pack.Version, VersionMaxLength);
         PackProvenance(pack);
@@ -71,6 +72,7 @@ internal sealed partial class ContentPackValidator
         }
 
         NullableText("attribution", pack.Attribution, LongTextMaxLength);
+        LocalizedJson = Localized(string.Empty, pack, pack.Localized);
         foreach (var damageType in pack.Reference?.DamageTypes ?? [])
         {
             if (damageType?.Index?.Trim() is { Length: > 0 } damageIndex)
@@ -179,6 +181,7 @@ internal sealed partial class ContentPackValidator
         CheckStartingEquipmentReferences(rows);
         CheckSharedTraitReferences(rows);
         RenamesOf(pack);
+        CheckLocalizedLimits(pack);
         return rows;
     }
 }

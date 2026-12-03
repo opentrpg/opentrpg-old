@@ -23,6 +23,8 @@ public sealed class RollTable
 
     public required string Name { get; init; }
 
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
+
     public required string Dice { get; init; }
 
     public string? ClassIndex { get; init; }

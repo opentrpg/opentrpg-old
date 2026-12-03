@@ -50,7 +50,7 @@ internal sealed partial class ContentPackValidator
             }
 
             _declaredSets.Add(id);
-            rows.OptionSets.Add(new OptionSetDefinition { SetId = id, Name = name, ProvenanceJson = Provenance(path, set.Provenance), Source = _id });
+            rows.OptionSets.Add(new OptionSetDefinition { SetId = id, Name = name, LocalizedJson = Localized(path, set, set.Localized), ProvenanceJson = Provenance(path, set.Provenance), Source = _id });
         }
 
         ForEach($"{path}.options", set.Options, (optionPath, option) => Option(optionPath, option, setId, rows));
@@ -65,6 +65,7 @@ internal sealed partial class ContentPackValidator
             Index = index ?? string.Empty,
             SetId = setId,
             Name = name,
+            LocalizedJson = Localized(path, option, option.Localized),
             Description = Paragraphs($"{path}.description", option.Description),
             Trigger = Trigger($"{path}.trigger", option.Trigger),
             PrerequisitesText = PrerequisitesText($"{path}.prerequisitesText", option.PrerequisitesText, LevelChoiceRule.NoteMaxLength),

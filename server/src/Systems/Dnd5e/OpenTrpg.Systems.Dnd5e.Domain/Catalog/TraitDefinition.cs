@@ -8,6 +8,8 @@ public sealed class TraitDefinition
 
     public required string Name { get; init; }
 
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
+
     public IReadOnlyList<string> Description { get; init; } = [];
 
     public IReadOnlyList<string> RaceIndexes { get; init; } = [];

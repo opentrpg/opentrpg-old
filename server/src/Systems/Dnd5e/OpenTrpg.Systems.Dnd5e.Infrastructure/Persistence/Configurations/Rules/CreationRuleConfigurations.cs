@@ -12,6 +12,7 @@ internal sealed class AbilityScoreMethodConfiguration : IEntityTypeConfiguration
     public void Configure(EntityTypeBuilder<AbilityScoreMethodDefinition> builder)
     {
         builder.ToTable("CatalogAbilityScoreMethods");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Kind).HasMaxLength(CatalogColumns.IndexMaxLength).IsRequired();
@@ -29,6 +30,7 @@ internal sealed class HitPointModeConfiguration : IEntityTypeConfiguration<HitPo
     public void Configure(EntityTypeBuilder<HitPointModeDefinition> builder)
     {
         builder.ToTable("CatalogHitPointModes");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Kind).HasMaxLength(CatalogColumns.IndexMaxLength).IsRequired();

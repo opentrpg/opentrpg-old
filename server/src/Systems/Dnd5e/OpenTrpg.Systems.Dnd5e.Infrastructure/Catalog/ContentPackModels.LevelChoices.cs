@@ -77,6 +77,8 @@ internal sealed class PackLevelChoiceJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackLevelChoiceTextsJson?>? Localized { get; set; }
+
     public string? Kind { get; set; }
 
     public string? SetId { get; set; }

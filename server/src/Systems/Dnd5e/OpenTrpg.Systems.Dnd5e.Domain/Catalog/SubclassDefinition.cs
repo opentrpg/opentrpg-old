@@ -10,7 +10,7 @@ public sealed class SubclassDefinition
 
     public required string Name { get; init; }
 
-    public string? LocalizedNamesJson { get; init; }
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public string Flavor { get; init; } = string.Empty;
 

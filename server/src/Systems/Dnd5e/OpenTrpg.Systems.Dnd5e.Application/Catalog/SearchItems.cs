@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Catalog;
@@ -68,7 +69,7 @@ public sealed class SearchItemsQueryValidator : AbstractValidator<SearchItemsQue
     }
 }
 
-public sealed class SearchItemsHandler(ICatalogRepository catalog, Dnd5eItemSystem itemSystem)
+public sealed class SearchItemsHandler(ICatalogRepository catalog, Dnd5eItemSystem itemSystem, IContentTextSource texts)
 {
     public async Task<PagedResult<ItemSummaryDto>> HandleAsync(SearchItemsQuery query, CancellationToken cancellationToken = default)
     {
@@ -82,7 +83,8 @@ public sealed class SearchItemsHandler(ICatalogRepository catalog, Dnd5eItemSyst
         };
         filter = ItemGroups.Apply(filter, query.Group) with { SearchIndexes = SearchCampaignItemsQuery.SearchIndexesOf(query.AlsoIndexes) };
 
+        var resolved = await texts.GetAsync(cancellationToken);
         var (items, total) = await catalog.SearchSrdItemsAsync(filter, (page - 1) * pageSize, pageSize, cancellationToken);
-        return new PagedResult<ItemSummaryDto>(items.Select(i => ItemSummaryDto.From(i, itemSystem)).ToList(), total, page, pageSize);
+        return new PagedResult<ItemSummaryDto>(items.Select(i => ItemSummaryDto.From(i, itemSystem, resolved)).ToList(), total, page, pageSize);
     }
 }

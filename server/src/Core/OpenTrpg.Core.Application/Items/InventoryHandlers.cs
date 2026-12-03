@@ -5,6 +5,7 @@ using OpenTrpg.Core.Application.ChangeRequests;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Resources;
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Application.Systems;
@@ -53,7 +54,7 @@ public sealed class AddInventoryItemHandler(
 
         var (template, _) = await operations.ResolveAddAsync(character.CampaignId, request, cancellationToken);
         var items = await reader.ItemsAsync(character.CampaignId, cancellationToken);
-        var before = template is null ? null : new { template = ItemDetailDto.From(template, items).WithoutNullSystemValues() };
+        var before = template is null ? null : new { template = ItemDetailDto.From(template, items, ContentTexts.Originals).WithoutNullSystemValues() };
         var payload = request with { Overrides = request.Overrides?.WithoutNullSystemValues() };
         var changeRequest = await operations.RequestAsync(character, currentUserId, InventoryOperations.AddRequestType(request, items), payload, cancellationToken, before);
         return new InventoryChangeResult(null, null, changeRequest);

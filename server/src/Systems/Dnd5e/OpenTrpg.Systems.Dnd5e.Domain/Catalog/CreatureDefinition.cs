@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 public sealed class CreatureDefinition
@@ -7,6 +8,8 @@ public sealed class CreatureDefinition
     public required string Index { get; init; }
 
     public required string Name { get; init; }
+
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public required string Type { get; init; }
 
@@ -35,6 +38,8 @@ public sealed class RuleDefinition
     public required string Index { get; init; }
 
     public required string Title { get; init; }
+
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public required string Category { get; init; }
 
@@ -67,6 +72,8 @@ public sealed class ReferenceEntry
     public required string Index { get; init; }
 
     public required string Name { get; init; }
+
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
     public string DescriptionJson { get; init; } = "[]";
 

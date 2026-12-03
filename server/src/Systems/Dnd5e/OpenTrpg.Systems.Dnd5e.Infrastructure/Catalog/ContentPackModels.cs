@@ -15,6 +15,10 @@ internal sealed class PackJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackPackTextsJson?>? Localized { get; set; }
+
+    public string? Language { get; set; }
+
     public string? Version { get; set; }
 
     public List<string?>? Requires { get; set; }
@@ -101,6 +105,8 @@ internal sealed class PackSkillJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackNamedTextsJson?>? Localized { get; set; }
+
     public string? Ability { get; set; }
 
     public List<string?>? Description { get; set; }
@@ -111,6 +117,8 @@ internal sealed class PackSharedTraitJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    public Dictionary<string, PackNamedTextsJson?>? Localized { get; set; }
 
     public List<string?>? Description { get; set; }
 
@@ -136,6 +144,8 @@ internal sealed class PackRollTableJson
     public string? Key { get; set; }
 
     public string? Name { get; set; }
+
+    public Dictionary<string, PackNameTextsJson?>? Localized { get; set; }
 
     public string? Dice { get; set; }
 

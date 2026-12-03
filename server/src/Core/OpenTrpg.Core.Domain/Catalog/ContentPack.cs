@@ -21,6 +21,10 @@ public sealed class ContentPack
 
     public string? Edition { get; init; }
 
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public string LocalizedJson { get; init; } = LocalizedText.Empty;
+
     public DateOnly? ReleasedOn { get; init; }
 
     public bool IsBase { get; init; }

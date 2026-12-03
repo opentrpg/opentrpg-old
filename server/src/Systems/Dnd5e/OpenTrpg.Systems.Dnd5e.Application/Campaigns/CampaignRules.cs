@@ -22,7 +22,6 @@ public sealed record OptionalRuleDto(
     string Index,
     string Kind,
     string Name,
-    IReadOnlyDictionary<string, string>? LocalizedNames,
     IReadOnlyList<string> Description,
     string Source,
     IReadOnlyList<OptionalRuleParameterDto> Parameters,
@@ -30,15 +29,23 @@ public sealed record OptionalRuleDto(
     IReadOnlyDictionary<string, int> Values)
 {
     public CatalogProvenance? Provenance { get; init; }
+
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
 }
 
 public sealed record OptionalRuleParameterDto(string Index, string Name, int Min, int Max, int Default)
 {
-    public static OptionalRuleParameterDto From(OptionalRuleParameter p)
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
+
+    public static OptionalRuleParameterDto From(OptionalRuleParameter p, string source, ContentTexts texts)
     {
         ArgumentNullException.ThrowIfNull(p);
-        var name = p.LocalizedNames?.GetValueOrDefault(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? p.Name;
-        return new OptionalRuleParameterDto(p.Index, name, p.Min, p.Max, p.Default);
+        var t = texts.For(source, p.Localized?.ToJsonString());
+        return new OptionalRuleParameterDto(p.Index, t.Text("name", p.Name), p.Min, p.Max, p.Default) { Language = t.Language, Original = t.Original };
     }
 }
 
@@ -51,6 +58,7 @@ public sealed class CampaignRulesHandler(
     ICampaignRulesRepository rules,
     ICatalogRepository catalog,
     CatalogScopeContext scope,
+    IContentTextSource texts,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -104,27 +112,35 @@ public sealed class CampaignRulesHandler(
     {
         await scope.UseCampaignAsync(campaignId, cancellationToken);
         var allowedModes = current?.HitPointModes;
+        var resolved = await texts.GetAsync(cancellationToken);
         var modes = (await catalog.ListHitPointModesAsync(cancellationToken))
-            .Select(m => HitPointModeDto.From(m) with { Allowed = allowedModes is null || allowedModes.Contains(m.Kind) })
+            .Select(m => HitPointModeDto.From(m, resolved) with { Allowed = allowedModes is null || allowedModes.Contains(m.Kind) })
             .ToList();
         var available = await catalog.ListOptionalRulesAsync(cancellationToken);
         var enabled = OptionalRuleValues.Enabled(available, current).ToDictionary(e => e.Definition.Index, e => e.Values, StringComparer.Ordinal);
         return new CampaignRulesDto
         {
-            OptionalRules = available.Select(r => new OptionalRuleDto(
-                r.Index,
-                r.Kind,
-                r.Name,
-                CatalogLocalizedNames.Parse(r.LocalizedNamesJson),
-                r.Description,
-                r.Source,
-                r.Parameters.Select(OptionalRuleParameterDto.From).ToList(),
-                enabled.ContainsKey(r.Index),
-                enabled.GetValueOrDefault(r.Index) ?? OptionalRuleValues.Resolve(r, null))
-            {
-                Provenance = CatalogProvenance.Parse(r.ProvenanceJson),
-            }).ToList(),
+            OptionalRules = available.Select(r => OptionalRule(r, resolved, enabled)).ToList(),
             HitPointModes = modes,
+        };
+    }
+
+    private static OptionalRuleDto OptionalRule(OptionalRuleDefinition r, ContentTexts resolved, IReadOnlyDictionary<string, IReadOnlyDictionary<string, int>> enabled)
+    {
+        var t = resolved.For(r.Source, r.LocalizedJson);
+        return new OptionalRuleDto(
+            r.Index,
+            r.Kind,
+            t.Text("name", r.Name),
+            t.Paragraphs("description", r.Description),
+            r.Source,
+            r.Parameters.Select(p => OptionalRuleParameterDto.From(p, r.Source, resolved)).ToList(),
+            enabled.ContainsKey(r.Index),
+            enabled.GetValueOrDefault(r.Index) ?? OptionalRuleValues.Resolve(r, null))
+        {
+            Provenance = CatalogProvenance.Parse(r.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
         };
     }
 

@@ -12,6 +12,7 @@ internal sealed class ClassDefinitionConfiguration : IEntityTypeConfiguration<Cl
     public void Configure(EntityTypeBuilder<ClassDefinition> builder)
     {
         builder.ToTable("CatalogClasses");
+        builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Name).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();

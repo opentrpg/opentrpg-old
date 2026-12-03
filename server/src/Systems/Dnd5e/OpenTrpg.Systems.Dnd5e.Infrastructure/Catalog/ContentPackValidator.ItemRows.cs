@@ -44,7 +44,7 @@ internal sealed partial class ContentPackValidator
         var data = new Dnd5eItemData
         {
             Name = name,
-            LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", item.LocalizedNames),
+            LocalizedJson = Localized(path, item, item.Localized),
             Category = category,
             Subcategory = OptionalText($"{path}.subcategory", item.Subcategory, ItemLimits.SubcategoryMaxLength),
             Rarity = rarity,

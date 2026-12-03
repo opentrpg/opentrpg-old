@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
-import 'shop_catalog_labels.dart';
-import 'shop_presets.dart';
 
 PreferredSizeWidget shopCatalogAppBar(
   BuildContext context, {
   required int count,
+  required List<ShopPreset> presets,
   required ValueChanged<ShopPreset> onPreset,
   required VoidCallback onClear,
 }) {
@@ -20,12 +20,8 @@ PreferredSizeWidget shopCatalogAppBar(
         icon: const Icon(Icons.storefront_outlined),
         onSelected: onPreset,
         itemBuilder: (_) => [
-          for (final p in ShopPreset.values)
-            PopupMenuItem(
-              key: Key('shop-preset-${p.name}'),
-              value: p,
-              child: Text(shopPresetLabel(l, p)),
-            ),
+          for (final p in presets)
+            PopupMenuItem(key: Key('shop-preset-${p.id}'), value: p, child: Text(p.label)),
         ],
       ),
       if (count > 0)

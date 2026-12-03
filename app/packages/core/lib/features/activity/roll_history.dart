@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/systems/game_system_ui.dart';
+import '../../core/systems/system_registry.dart';
 import '../../core/theme/app_icon.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/tokens.dart';
@@ -25,6 +27,7 @@ class RollHistoryList extends ConsumerWidget {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final history = ref.watch(activityHistoryProvider(campaignId));
+    final outcomes = ref.watch(campaignSystemUiProvider(campaignId)).rollOutcomes;
     Widget message(String text) => Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
@@ -61,7 +64,7 @@ class RollHistoryList extends ConsumerWidget {
           padding: EdgeInsets.zero,
           itemCount: shown.length,
           separatorBuilder: (_, _) => Divider(height: 1, color: tokens.rune),
-          itemBuilder: (context, i) => _RollTile(entry: shown[i]),
+          itemBuilder: (context, i) => _RollTile(entry: shown[i], outcomes: outcomes),
         );
       },
     );
@@ -69,16 +72,17 @@ class RollHistoryList extends ConsumerWidget {
 }
 
 class _RollTile extends StatelessWidget {
-  const _RollTile({required this.entry});
+  const _RollTile({required this.entry, required this.outcomes});
 
   final ActivityEntry entry;
+  final List<RollOutcome> outcomes;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    final roll = RollDetail.parse(entry.detail);
-    final rest = roll.describe(context.l10n);
+    final roll = RollDetail.parse(entry.detail, outcomes);
+    final rest = roll.describe();
     final at = entry.at;
     return Padding(
       key: Key('roll-${entry.id}'),
@@ -114,7 +118,11 @@ class _RollTile extends StatelessWidget {
           Text(
             roll.total,
             style: theme.textTheme.titleLarge?.copyWith(
-              color: roll.critical ? tokens.oldGold : (roll.fumble ? tokens.blood : tokens.bone),
+              color: switch (roll.outcome?.tone) {
+                RollTone.success => tokens.oldGold,
+                RollTone.failure => tokens.blood,
+                null => tokens.bone,
+              },
               fontWeight: FontWeight.w700,
             ),
           ),

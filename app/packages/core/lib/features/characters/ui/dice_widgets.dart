@@ -59,7 +59,7 @@ class DiceFab extends StatelessWidget {
         child: ResinSurface(
           key: const Key('dice-fab-resin'),
           shape: _shape,
-          child: Center(child: AppIcon(AppIcons.d20, size: 30, color: tokens.bone)),
+          child: Center(child: AppIcon(AppIcons.dice, size: 30, color: tokens.bone)),
         ),
       ),
     );

@@ -54,10 +54,10 @@ void main() {
   testWidgets('los paquetes cargan un icono SVG del anfitrión', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(body: AppIcon(AppIcons.d20, key: Key('host-icon'))),
+        home: Scaffold(body: AppIcon(AppIcons.dice, key: Key('host-icon'))),
       ),
     );
-    await tester.runAsync(() => rootBundle.load(AppIcons.d20.assetPath));
+    await tester.runAsync(() => rootBundle.load(AppIcons.dice.assetPath));
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

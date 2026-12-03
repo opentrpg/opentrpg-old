@@ -85,7 +85,7 @@ RestRequest makeRestRequest({
   String id = 'rr1',
   String characterId = 'ch1',
   String characterName = 'Thorin',
-  RestKind kind = RestKind.short,
+  String kind = 'short',
   Map<String, int> hitDice = const {'fighter': 2},
   DateTime? requestedAt,
 }) => RestRequest(
@@ -95,7 +95,7 @@ RestRequest makeRestRequest({
   characterName: characterName,
   requestedByDisplayName: 'Usuario Demo',
   kind: kind,
-  hitDice: hitDice,
+  payload: {'hitDice': hitDice},
   requestedAt: requestedAt,
 );
 

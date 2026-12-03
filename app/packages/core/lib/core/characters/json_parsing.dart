@@ -34,11 +34,3 @@ T enumFromApi<T extends Enum>(List<T> values, String Function(T) apiOf, Object? 
   }
   return fallback;
 }
-
-Map<String, int> hitDiceMap(Object? value) {
-  final dice = jsonMap(value) ?? const {};
-  return {
-    for (final e in dice.entries)
-      if ((jsonInt(e.value) ?? 0) > 0) e.key: jsonInt(e.value)!,
-  };
-}

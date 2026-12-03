@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../../l10n/core_l10n.dart';
 import '../data/dice_controller.dart';
-import '../domain/dice_expression.dart';
 import 'dice_history_tile.dart';
 
 List<Widget> diceHistoryChildren(
   BuildContext context, {
   required DiceState state,
   required DiceController controller,
-  required void Function(String expression, {String? label, RollKind kind}) onRoll,
+  required void Function(String expression, {String? label, String kind}) onRoll,
 }) {
   final l = context.l10n;
   final theme = Theme.of(context);

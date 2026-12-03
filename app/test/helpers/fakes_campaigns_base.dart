@@ -1,6 +1,5 @@
 import 'package:opentrpg_core/features/campaigns/data/campaigns_repository.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
-import 'package:opentrpg_core/features/systems/domain/game_system.dart';
 
 import 'fakes_auth.dart';
 
@@ -26,7 +25,7 @@ CampaignDetail makeCampaign({
   String timeZoneId = 'Europe/Madrid',
   List<int> reminderOffsetsMinutes = const [1440, 120],
   bool playersCanTakeFromStash = false,
-  String systemId = defaultGameSystemId,
+  String systemId = 'dnd5e',
 }) {
   final list =
       members ??
@@ -114,7 +113,7 @@ abstract class FakeCampaignsBase implements CampaignsRepository {
       name: name,
       description: description,
       members: [makeMember(userId: currentUserId, role: CampaignRole.owner)],
-      systemId: systemId ?? defaultGameSystemId,
+      systemId: systemId ?? 'dnd5e',
     );
     campaigns.add(created);
     return created;

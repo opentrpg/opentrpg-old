@@ -6,17 +6,18 @@ import 'fakes.dart';
 import 'character_fakes_base.dart';
 
 mixin FakeRestLevelUpOps on FakeCharactersBase {
-  final List<({RestKind kind, Map<String, int> hitDice})> restRequests = [];
+  final List<({String kind, Map<String, int> hitDice})> restRequests = [];
   int restCancellations = 0;
 
   @override
   Future<RestRequest> requestRest(
     String id,
-    RestKind kind, {
-    Map<String, int> hitDice = const {},
+    String kind, {
+    Map<String, Object?> payload = const {},
   }) async {
     failIfConfigured();
-    restRequests.add((kind: kind, hitDice: Map<String, int>.of(hitDice)));
+    final hitDice = Map<String, int>.of(payload['hitDice'] as Map<String, int>? ?? const {});
+    restRequests.add((kind: kind, hitDice: hitDice));
     final json = characterJson(id);
     if (json['pendingRest'] != null) throw dioError(409);
     final request = RestRequest(
@@ -24,11 +25,11 @@ mixin FakeRestLevelUpOps on FakeCharactersBase {
       campaignId: json['campaignId'] as String,
       characterId: id,
       kind: kind,
-      hitDice: hitDice,
+      payload: {'hitDice': hitDice},
     );
     json['pendingRest'] = {
       'id': request.id,
-      'kind': kind.apiValue,
+      'kind': '${kind[0].toUpperCase()}${kind.substring(1)}',
       'hitDice': hitDice,
       'requestedAt': DateTime.utc(2026, 10, 1, 20).toIso8601String(),
     };

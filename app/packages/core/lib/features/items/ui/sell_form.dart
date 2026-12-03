@@ -1,3 +1,5 @@
+import '../../../core/systems/game_system_ui.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -85,7 +87,7 @@ class SellForm extends ConsumerWidget {
         const SizedBox(height: 8),
         if (item.attuned)
           Text(
-            l.sellAttuned,
+            system.bindingLabel(BindingText.cannotSell),
             key: const Key('sell-attuned'),
             style: TextStyle(color: theme.colorScheme.error),
           )

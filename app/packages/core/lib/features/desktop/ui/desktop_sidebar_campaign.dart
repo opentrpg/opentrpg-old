@@ -20,8 +20,9 @@ List<Widget> desktopCampaignEntries(
   CoreLocalizations l10n,
   String campaignId,
   CampaignRole role,
-  DesktopSidebarEntry item,
-) => [
+  DesktopSidebarEntry item, {
+  required bool usesMoney,
+}) => [
   if (role.isAtLeastDm)
     item(
       'role',
@@ -47,11 +48,12 @@ List<Widget> desktopCampaignEntries(
       DesktopPlace.table,
     ),
   for (final section in CampaignSection.values)
-    item(
-      section.path,
-      section.icon,
-      section == CampaignSection.library ? l10n.desktopSidebarDocuments : section.labelIn(l10n),
-      AppRoutes.campaignSection(campaignId, section),
-      placeOfSection(section),
-    ),
+    if (section != CampaignSection.shops || usesMoney)
+      item(
+        section.path,
+        section.icon,
+        section == CampaignSection.library ? l10n.desktopSidebarDocuments : section.labelIn(l10n),
+        AppRoutes.campaignSection(campaignId, section),
+        placeOfSection(section),
+      ),
 ];

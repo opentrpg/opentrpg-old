@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/realtime/realtime_events.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
-import 'package:opentrpg_dnd5e/characters/models.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/fake_realtime_hub.dart';
@@ -20,7 +19,7 @@ void main() {
             id: 'rr2',
             characterId: 'ch2',
             characterName: 'Elara',
-            kind: RestKind.long,
+            kind: 'long',
             hitDice: const {},
             requestedAt: DateTime.now().subtract(const Duration(minutes: 20)),
           ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_router.dart';
+import '../../../../core/systems/system_registry.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/theme/tokens.dart';
@@ -22,6 +23,7 @@ class CampaignGeneralPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final campaign = ref.watch(campaignDetailControllerProvider(campaignId)).value;
     if (campaign == null) return const Center(child: CircularProgressIndicator());
+    final usesMoney = ref.watch(campaignSystemUiProvider(campaignId)).usesMoney;
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = (constraints.maxWidth / 180).floor().clamp(2, 5);
@@ -40,7 +42,8 @@ class CampaignGeneralPage extends ConsumerWidget {
               childAspectRatio: 1.25,
               children: [
                 for (final section in CampaignSection.values)
-                  if (section != CampaignSection.characters)
+                  if (section != CampaignSection.characters &&
+                      (section != CampaignSection.shops || usesMoney))
                     _SectionCard(
                       section: section,
                       onTap: () => context.push(AppRoutes.campaignSection(campaign.id, section)),
@@ -64,7 +67,11 @@ class _Intro extends ConsumerWidget {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final description = campaign.description.trim();
-    final systemName = gameSystemName(ref.watch(systemsProvider).value, campaign.systemId);
+    final systemName = gameSystemName(
+      ref.watch(systemsProvider).value,
+      campaign.systemId,
+      fallback: ref.watch(hostGameSystemsProvider),
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
       child: Column(

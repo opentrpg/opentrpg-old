@@ -40,7 +40,7 @@ void main() {
 
   group('AppIcon', () {
     testWidgets('renders the bundled SVG', (tester) async {
-      await tester.pumpWidget(themed(AppTheme.light(), const AppIcon(AppIcons.d20, size: 32)));
+      await tester.pumpWidget(themed(AppTheme.light(), const AppIcon(AppIcons.dice, size: 32)));
       await tester.pumpAndSettle();
 
       expect(find.byType(SvgPicture), findsOneWidget);
@@ -73,7 +73,7 @@ void main() {
     test('the set has every glyph of the contract', () {
       const required = [
         'barbarian', 'bard', 'cleric', 'druid', 'fighter', 'monk', 'paladin', 'ranger', //
-        'rogue', 'sorcerer', 'warlock', 'wizard', 'd20', 'heart', 'shield', 'sword', 'bow',
+        'rogue', 'sorcerer', 'warlock', 'wizard', 'dice', 'heart', 'shield', 'sword', 'bow',
         'staff', 'flame', 'bolt', 'moon', 'campfire', 'sun', 'scroll', 'book', 'quill', 'map',
         'compass', 'crown', 'hood', 'envelope', 'treasure', 'backpack', 'coins', 'calendar',
         'anvil', 'potion', 'skull', 'eye', 'chains', 'sparkles', 'seal', 'rune', 'levelUp',

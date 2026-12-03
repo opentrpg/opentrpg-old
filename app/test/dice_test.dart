@@ -2,12 +2,15 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
+import 'package:opentrpg_dnd5e/dice/d20_rolls.dart';
 
 import 'helpers/dice_helpers.dart';
 
 export 'helpers/dice_helpers.dart';
 
 void main() {
+  final syntax = dnd5eDiceSyntax;
+
   group('DiceExpression.parse', () {
     test('2d6+3 da entre 5 y 15 con un generador fijo y con uno aleatorio', () {
       final fixed = DiceExpression.parse('2d6+3').roll(SequenceRandom.always(4));
@@ -37,17 +40,19 @@ void main() {
     });
 
     test('adv muestra dos d20 y toma el mayor; dis, el menor', () {
-      final adv = DiceExpression.parse('adv').roll(SequenceRandom([5, 17]));
+      final adv = DiceExpression.parse('adv', syntax).roll(SequenceRandom([5, 17]));
       final dice = adv.pieces.single.dice;
       expect(dice.map((d) => d.value), [5, 17]);
       expect(dice.map((d) => d.sides), [20, 20]);
       expect(adv.total, 17);
       expect(dice.firstWhere((d) => d.kept).value, 17);
 
-      final dis = DiceExpression.parse('dis+2').roll(SequenceRandom([5, 17]));
+      final dis = DiceExpression.parse('dis+2', syntax).roll(SequenceRandom([5, 17]));
       expect(dis.total, 7);
-      expect(DiceExpression.parse('adv-1').toString(), 'adv-1');
-      expect(DiceExpression.parse('1d20adv').toString(), 'adv');
+      expect(DiceExpression.parse('adv-1', syntax).toString(), 'adv-1');
+      expect(DiceExpression.parse('1d20adv', syntax).toString(), 'adv');
+      expect(() => DiceExpression.parse('adv'), throwsFormatException);
+      expect(() => DiceExpression.parse('1d20adv'), throwsFormatException);
     });
 
     test('r2 repite una vez los 1 y los 2', () {
@@ -92,7 +97,7 @@ void main() {
       };
       for (final entry in cases.entries) {
         expect(
-          () => DiceExpression.parse(entry.key),
+          () => DiceExpression.parse(entry.key, syntax),
           throwsA(
             isA<FormatException>().having((e) => e.message, 'message', contains(entry.value)),
           ),
@@ -105,42 +110,47 @@ void main() {
 
     test('crítico y pifia solo con un único d20', () {
       DiceResult roll(String text, List<int> faces) =>
-          DiceExpression.parse(text).roll(SequenceRandom(faces));
+          DiceExpression.parse(text, syntax).roll(SequenceRandom(faces));
 
-      expect(roll('1d20+5', [20]).isCritical, isTrue);
-      expect(roll('1d20+5', [1]).isFumble, isTrue);
-      expect(roll('1d20+5', [10]).isCritical, isFalse);
-      expect(roll('adv', [3, 20]).isCritical, isTrue);
-      expect(roll('adv', [1, 1]).isFumble, isTrue);
-      expect(roll('adv', [1, 12]).isFumble, isFalse);
-      expect(roll('dis', [1, 20]).isFumble, isTrue);
-      expect(roll('1d20+1d4', [20, 2]).isCritical, isTrue);
-      expect(roll('2d20', [20, 20]).isCritical, isFalse);
-      expect(roll('1d20+1d20', [20, 20]).isCritical, isFalse);
-      expect(roll('1d12', [12]).isCritical, isFalse);
-      expect(roll('1d20+5', [19]).isCriticalFrom(19), isTrue);
-      expect(roll('1d20+5', [19]).isCriticalFrom(20), isFalse);
-      expect(roll('1d20+5', [18]).isCriticalFrom(19), isFalse);
-      expect(roll('2d20', [19, 19]).isCriticalFrom(19), isFalse);
+      expect(isNaturalCritical(roll('1d20+5', [20])), isTrue);
+      expect(isNaturalFumble(roll('1d20+5', [1])), isTrue);
+      expect(isNaturalCritical(roll('1d20+5', [10])), isFalse);
+      expect(isNaturalCritical(roll('adv', [3, 20])), isTrue);
+      expect(isNaturalFumble(roll('adv', [1, 1])), isTrue);
+      expect(isNaturalFumble(roll('adv', [1, 12])), isFalse);
+      expect(isNaturalFumble(roll('dis', [1, 20])), isTrue);
+      expect(isNaturalCritical(roll('1d20+1d4', [20, 2])), isTrue);
+      expect(isNaturalCritical(roll('2d20', [20, 20])), isFalse);
+      expect(isNaturalCritical(roll('1d20+1d20', [20, 20])), isFalse);
+      expect(isNaturalCritical(roll('1d12', [12])), isFalse);
+      expect(isNaturalCritical(roll('1d20+5', [19]), 19), isTrue);
+      expect(isNaturalCritical(roll('1d20+5', [19]), 20), isFalse);
+      expect(isNaturalCritical(roll('1d20+5', [18]), 19), isFalse);
+      expect(isNaturalCritical(roll('2d20', [19, 19]), 19), isFalse);
     });
 
     test('doubleDice duplica los dados y deja las constantes', () {
       expect(DiceExpression.parse('1d8+3').doubleDice().toString(), '2d8+3');
       expect(DiceExpression.parse('1d8+1d6+2').doubleDice().toString(), '2d8+2d6+2');
       expect(DiceExpression.parse('2d6r2').doubleDice().toString(), '4d6r2');
-      expect(DiceExpression.parse('adv').doubleDice().toString(), 'adv');
+      expect(DiceExpression.parse('adv', syntax).doubleDice().toString(), 'adv');
     });
 
     test('withAdvantage cambia el primer 1d20 y d20Expression compone ataques', () {
       expect(
-        DiceExpression.parse('1d20+5').withAdvantage(AdvantageMode.advantage).toString(),
+        DiceExpression.parse('1d20+5').withAdvantage(AdvantageMode.advantage, syntax).toString(),
         'adv+5',
       );
       expect(
-        DiceExpression.parse('1d20+1d4').withAdvantage(AdvantageMode.disadvantage).toString(),
+        DiceExpression.parse('1d20+1d4')
+            .withAdvantage(AdvantageMode.disadvantage, syntax)
+            .toString(),
         'dis+1d4',
       );
-      expect(DiceExpression.parse('2d6').withAdvantage(AdvantageMode.advantage).toString(), '2d6');
+      expect(
+        DiceExpression.parse('2d6').withAdvantage(AdvantageMode.advantage, syntax).toString(),
+        '2d6',
+      );
       expect(d20Expression(5), '1d20+5');
       expect(d20Expression(-1, mode: AdvantageMode.disadvantage), 'dis-1');
       expect(d20Expression(0, mode: AdvantageMode.advantage), 'adv');

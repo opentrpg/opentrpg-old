@@ -1,42 +1,52 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/motion/glitter_burst.dart';
+import '../../../core/systems/game_system_ui.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
-import '../../../l10n/core_l10n.dart';
 import '../domain/dice_expression.dart';
 
 class DiceResultView extends StatelessWidget {
   const DiceResultView({
     super.key,
     required this.result,
+    required this.system,
     this.label,
-    this.kind = RollKind.check,
-    this.criticalRange = 20,
+    this.kind = plainRollKind,
+    this.criticalRange,
   });
 
   final DiceResult result;
+  final GameSystemUi system;
   final String? label;
-  final RollKind kind;
-  final int criticalRange;
+  final String kind;
+  final int? criticalRange;
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final tokens = context.tokens;
-    final natural = result.d20Value;
-    final high =
-        kind.hasNaturalEffects &&
-        (kind == RollKind.attack ? result.isCriticalFrom(criticalRange) : result.isCritical);
-    final low = kind.hasNaturalEffects && result.isFumble;
-    final color = high
-        ? tokens.mossText
-        : low
-        ? scheme.error
-        : scheme.onSurface;
+    final tone = system.rollOutcome(result, kind: kind, criticalRange: criticalRange)?.tone;
+    final color = switch (tone) {
+      RollTone.success => tokens.mossText,
+      RollTone.failure => scheme.error,
+      null => scheme.onSurface,
+    };
     final highBackground = Color.alphaBlend(tokens.moss.withValues(alpha: 0.3), tokens.stone);
+    Widget badge(RollBadge badge) => switch (badge.tone) {
+      null => Text(
+        badge.label,
+        key: Key(badge.key),
+        style: theme.textTheme.labelLarge?.merge(AppTypography.numeric),
+      ),
+      final tone => Chip(
+        key: Key(badge.key),
+        avatar: Icon(badge.icon, size: 18),
+        label: Text(badge.label),
+        backgroundColor: tone == RollTone.success ? highBackground : scheme.errorContainer,
+      ),
+    };
     return Column(
       key: const Key('dice-result'),
       mainAxisSize: MainAxisSize.min,
@@ -49,7 +59,7 @@ class DiceResultView extends StatelessWidget {
         KeyedSubtree(
           key: ObjectKey(result),
           child: _maybeGlitter(
-            natural == 20,
+            system.rollOutcome(result)?.tone == RollTone.success,
             TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: 1),
               duration: const Duration(milliseconds: 450),
@@ -69,40 +79,8 @@ class DiceResultView extends StatelessWidget {
             ),
           ),
         ),
-        if (natural != null)
-          Text(
-            l.diceNatural(natural),
-            key: const Key('dice-natural'),
-            style: theme.textTheme.labelLarge?.merge(AppTypography.numeric),
-          ),
-        if (high && kind == RollKind.attack)
-          Chip(
-            key: const Key('dice-critical'),
-            avatar: const Icon(Icons.auto_awesome, size: 18),
-            label: Text(l.diceCritical),
-            backgroundColor: highBackground,
-          ),
-        if (low && kind == RollKind.attack)
-          Chip(
-            key: const Key('dice-fumble'),
-            avatar: const Icon(Icons.warning_amber, size: 18),
-            label: Text(l.diceFumble),
-            backgroundColor: scheme.errorContainer,
-          ),
-        if (high && kind == RollKind.deathSave)
-          Chip(
-            key: const Key('dice-death-save-revive'),
-            avatar: const Icon(Icons.favorite, size: 18),
-            label: Text(l.diceDeathSaveRevive),
-            backgroundColor: highBackground,
-          ),
-        if (low && kind == RollKind.deathSave)
-          Chip(
-            key: const Key('dice-death-save-double-failure'),
-            avatar: const Icon(Icons.warning_amber, size: 18),
-            label: Text(l.diceDeathSaveDoubleFailure),
-            backgroundColor: scheme.errorContainer,
-          ),
+        for (final b in system.rollBadges(result, kind: kind, criticalRange: criticalRange))
+          badge(b),
         const SizedBox(height: 8),
         Text(
           result.breakdown,
@@ -115,7 +93,7 @@ class DiceResultView extends StatelessWidget {
   }
 }
 
-Widget _maybeGlitter(bool natural20, Widget child) => natural20
+Widget _maybeGlitter(bool glitter, Widget child) => glitter
     ? ClipRect(
         key: const Key('dice-natural-20-clip'),
         child: GlitterBurst(

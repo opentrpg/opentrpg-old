@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/ui/app_message.dart';
@@ -9,7 +10,10 @@ import '../data/dice_controller.dart';
 import '../domain/dice_expression.dart';
 
 DiceResult? rollVirtualDice(WidgetRef ref, String expression, {String? label}) {
-  final parsed = DiceExpression.tryParse(expression);
+  final parsed = DiceExpression.tryParse(
+    expression,
+    ref.read(defaultGameSystemUiProvider).diceSyntax,
+  );
   if (parsed == null) return null;
   final result = parsed.roll(ref.read(diceRandomProvider));
   ref.read(diceControllerProvider.notifier).record(result, label: label);
@@ -38,7 +42,7 @@ class RollInputButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return IconButton(
       tooltip: context.l10n.rollInputTooltip(expression),
-      icon: const AppIcon(AppIcons.d20),
+      icon: const AppIcon(AppIcons.dice),
       onPressed: enabled
           ? () {
               final result = rollVirtualDice(ref, expression, label: label);

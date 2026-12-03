@@ -1,11 +1,15 @@
 import 'package:flutter/widgets.dart' show Locale;
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
+import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_dnd5e/characters/domain/combat_math.dart';
 import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
+import 'package:opentrpg_dnd5e/dice/d20_rolls.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/dice_helpers.dart';
@@ -111,18 +115,22 @@ void main() {
         final controller = container.read(diceControllerProvider.notifier);
         final one = DiceExpression.parse('1d20+5').roll(SequenceRandom.always(1));
         controller.record(one, label: 'Iniciativa');
-        controller.record(one, label: 'Ataque: Espada', kind: RollKind.attack);
+        controller.record(one, label: 'Ataque: Espada', kind: Dnd5eRollKind.attack);
         final history = container.read(diceControllerProvider).history;
-        expect(history[1].kind, RollKind.check);
-        expect(history[1].fumble, isTrue);
-        expect(history[1].showsFumble, isFalse);
-        expect(history[1].natural, 1);
-        expect(history[0].kind, RollKind.attack);
-        expect(history[0].showsFumble, isTrue);
+        expect(history[1].kind, Dnd5eRollKind.check);
+        expect(history[1].tone, isNull);
+        expect(history[1].badges.single.key, 'dice-natural');
+        expect(history[1].badges.single.values, {'natural': 1});
+        expect(history[1].system, 'dnd5e');
+        expect(history[0].kind, Dnd5eRollKind.attack);
+        expect(history[0].tone, RollTone.failure);
+        expect(history[0].outcome, 'fumble');
 
         final restored = DiceHistoryEntry.tryFromJson(history[0].toJson())!;
-        expect(restored.kind, RollKind.attack);
-        expect(restored.natural, 1);
+        expect(restored.kind, Dnd5eRollKind.attack);
+        expect(restored.tone, RollTone.failure);
+        expect(restored.badges.single.values, {'natural': 1});
+        expect(jsonEncode(history[0].toJson()), isNot(contains('Natural')));
       },
     );
 
@@ -134,8 +142,8 @@ void main() {
         ],
       });
       final history = container.read(diceControllerProvider).history;
-      expect(history.map((e) => e.kind), [RollKind.check, RollKind.check]);
-      expect(history.map((e) => e.showsFumble || e.showsCritical), [false, false]);
+      expect(history.map((e) => e.kind), [Dnd5eRollKind.check, Dnd5eRollKind.check]);
+      expect(history.map((e) => e.tone), [null, null]);
     });
 
     test('corrupt history lines are skipped and the rest is kept', () async {

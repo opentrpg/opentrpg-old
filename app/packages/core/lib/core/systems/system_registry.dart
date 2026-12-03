@@ -17,11 +17,15 @@ final gameSystemUiProvider = Provider.family<GameSystemUi, String>((ref, systemI
 
 final defaultGameSystemUiProvider = Provider<GameSystemUi>((ref) {
   final systems = ref.watch(gameSystemsProvider);
-  for (final system in systems) {
-    if (system.id == defaultGameSystemId) return system;
-  }
-  return systems.isEmpty ? const UnsupportedSystemUi(defaultGameSystemId) : systems.first;
+  return systems.isEmpty ? const UnsupportedSystemUi('') : systems.first;
 });
+
+final hostGameSystemsProvider = Provider<List<GameSystem>>(
+  (ref) => [
+    for (final (i, system) in ref.watch(gameSystemsProvider).indexed)
+      GameSystem(id: system.id, name: system.name, isDefault: i == 0),
+  ],
+);
 
 final campaignSystemUiProvider = Provider.autoDispose.family<GameSystemUi, String>((
   ref,
@@ -30,7 +34,7 @@ final campaignSystemUiProvider = Provider.autoDispose.family<GameSystemUi, Strin
   final systemId = ref.watch(
     campaignDetailControllerProvider(campaignId).select((campaign) => campaign.value?.systemId),
   );
-  return systemId == null
+  return systemId == null || systemId.isEmpty
       ? ref.watch(defaultGameSystemUiProvider)
       : ref.watch(gameSystemUiProvider(systemId));
 });

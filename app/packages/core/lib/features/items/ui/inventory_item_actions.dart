@@ -1,3 +1,5 @@
+import '../../../core/systems/game_system_ui.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -38,7 +40,9 @@ Future<void> handleInventoryItemAction(
         await runItemAction(
           context,
           () => controller().patch(item.id, const InventoryPatch(attuned: false)),
-          success: l.inventoryAttunementRemoved,
+          success: ref
+              .read(campaignSystemUiProvider(character.campaignId))
+              .bindingLabel(BindingText.unbound),
         );
       } else {
         await ref

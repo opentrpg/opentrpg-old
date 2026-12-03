@@ -6,12 +6,14 @@ import '../../l10n/core_l10n.dart';
 import '../../l10n/device_locale.dart';
 import '../characters/models.dart';
 import 'game_system_ui.dart';
+import 'unsupported_system_capabilities.dart';
 import 'unsupported_system_defaults.dart';
 import 'unsupported_system_notice.dart';
 
 export 'unsupported_system_notice.dart';
 
-class UnsupportedSystemUi extends GameSystemUi with UnsupportedSystemDefaults {
+class UnsupportedSystemUi extends GameSystemUi
+    with UnsupportedSystemDefaults, UnsupportedSystemCapabilities {
   const UnsupportedSystemUi(this.id);
 
   @override

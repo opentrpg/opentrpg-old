@@ -2,21 +2,6 @@ import 'dart:math';
 
 enum AdvantageMode { normal, advantage, disadvantage }
 
-enum RollKind {
-  attack,
-  deathSave,
-  check;
-
-  static RollKind? fromStorage(Object? value) {
-    for (final kind in values) {
-      if (kind.name == value) return kind;
-    }
-    return null;
-  }
-
-  bool get hasNaturalEffects => this != check;
-}
-
 const maxDicePerPiece = 100;
 const maxDieSides = 1000;
 const maxDicePieces = 20;
@@ -41,12 +26,12 @@ class DicePiece {
     this.advantage = AdvantageMode.normal,
   }) : constant = 0;
 
-  factory DicePiece.advantage(AdvantageMode mode, {int sign = 1}) {
+  factory DicePiece.advantage(AdvantageMode mode, {required int sides, int sign = 1}) {
     assert(mode != AdvantageMode.normal);
     final adv = mode == AdvantageMode.advantage;
     return DicePiece.dice(
       count: 2,
-      sides: 20,
+      sides: sides,
       sign: sign,
       keepHighest: adv ? 1 : null,
       keepLowest: adv ? null : 1,
@@ -66,8 +51,6 @@ class DicePiece {
   bool get isConstant => sides == 0;
 
   int get keptCount => keepHighest ?? keepLowest ?? count;
-
-  bool get isD20Roll => sides == 20 && keptCount == 1;
 
   String get body {
     if (isConstant) return '$constant';

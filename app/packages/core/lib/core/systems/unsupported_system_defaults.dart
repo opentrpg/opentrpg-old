@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable, ProviderOrFamily;
 import 'package:go_router/go_router.dart';
 
-import '../../features/dice/domain/dice_expression.dart';
 import '../../features/items/data/models.dart';
 import '../../l10n/core_l10n.dart';
 import '../catalog/catalog_models.dart';
@@ -50,6 +49,13 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   List<Widget> characterBadges(CharacterDetail character) => const [];
 
   @override
+  List<Widget> characterActions(
+    BuildContext context,
+    CharacterDetail character, {
+    required bool isDm,
+  }) => const [];
+
+  @override
   Widget? notesFacts(CharacterDetail character) => null;
 
   @override
@@ -77,6 +83,21 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
 
   @override
   List<String> itemSummaryFacts(ItemSummary item) => const [];
+
+  @override
+  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) => name;
+
+  @override
+  String itemSubcategoryLabel(String subcategory) => subcategory;
+
+  @override
+  List<String> itemSearchIndexes(String search) => const [];
+
+  @override
+  List<ItemSubcategoryFilter> itemSubcategoryFilters(String? category) => const [];
+
+  @override
+  List<({String value, String label})> get itemRarities => const [];
 
   @override
   Widget itemExtras(EffectiveItem item) => const SizedBox.shrink();
@@ -111,6 +132,9 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
       false;
 
   @override
+  Widget mapTable(BuildContext context, String campaignId, {required Widget table}) => table;
+
+  @override
   Widget? campaignRulesSection(String campaignId) => null;
 
   @override
@@ -132,16 +156,13 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   String? staleScope(String campaignId) => null;
 
   @override
-  SystemAccent? get sampleAccent => null;
-
-  @override
-  RollClass classifyRoll(DiceResult result) => RollClass.normal;
-
-  @override
   String formatMoney(int minorUnits) => '$minorUnits';
 
   @override
   String formatPrice(int minorUnits) => '$minorUnits';
+
+  @override
+  String formatShortfall(int missing, int price) => formatMoney(missing);
 
   @override
   String moneyInputText(int minorUnits) => '$minorUnits';

@@ -48,7 +48,7 @@ class AppearancePage extends ConsumerWidget {
               AppearancePreview(
                 settings: settings,
                 brightness: brightness,
-                sample: ref.watch(defaultGameSystemUiProvider).sampleAccent,
+                system: ref.watch(defaultGameSystemUiProvider),
               ),
               Expanded(
                 child: ListView(

@@ -14,7 +14,7 @@ enum AppIcons {
   sorcerer('sorcerer', Icons.local_fire_department),
   warlock('warlock', Icons.remove_red_eye),
   wizard('wizard', Icons.auto_fix_high),
-  d20('d20', Icons.casino),
+  dice('dice', Icons.casino),
   heart('heart', Icons.favorite),
   shield('shield', Icons.shield_outlined),
   scroll('scroll', Icons.description),

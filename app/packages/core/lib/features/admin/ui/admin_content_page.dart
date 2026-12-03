@@ -1,3 +1,5 @@
+import '../../../core/systems/system_registry.dart';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,7 +68,11 @@ class _AdminContentPageState extends ConsumerState<AdminContentPage> {
     if (!mounted) return;
 
     if (result != null) {
-      final summary = contentPackCountsSummary(result.counts, context.l10n);
+      final summary = contentPackCountsSummary(
+        result.counts,
+        ref.read(defaultGameSystemUiProvider),
+        context.l10n,
+      );
       _showMessage(
         summary.isEmpty
             ? context.l10n.adminContentImported(result.name)

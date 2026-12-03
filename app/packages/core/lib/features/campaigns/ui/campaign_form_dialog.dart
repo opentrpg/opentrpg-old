@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../l10n/core_l10n.dart';
 import '../../systems/data/systems_repository.dart';
@@ -45,7 +46,7 @@ class _CampaignFormDialogState extends ConsumerState<CampaignFormDialog> {
 
   List<GameSystem> _systems() {
     final loaded = ref.watch(systemsProvider).value;
-    return (loaded == null || loaded.isEmpty) ? fallbackGameSystems : loaded;
+    return (loaded == null || loaded.isEmpty) ? ref.watch(hostGameSystemsProvider) : loaded;
   }
 
   String _systemId(List<GameSystem> systems) {
@@ -53,6 +54,7 @@ class _CampaignFormDialogState extends ConsumerState<CampaignFormDialog> {
     if (fixed != null) return fixed;
     final picked = _pickedSystemId;
     if (picked != null && systems.any((s) => s.id == picked)) return picked;
+    if (systems.isEmpty) return '';
     return systems.firstWhere((s) => s.isDefault, orElse: () => systems.first).id;
   }
 

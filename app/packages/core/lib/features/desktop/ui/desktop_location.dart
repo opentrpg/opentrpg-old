@@ -50,7 +50,7 @@ DesktopLocation describeLocation(String location, [CoreLocalizations? l10n]) {
     case 'compendium':
       return DesktopLocation(AppIcons.book, l.desktopLocationCompendium, DesktopPlace.compendium);
     case 'dice':
-      return DesktopLocation(AppIcons.d20, l.desktopLocationDice, DesktopPlace.dice);
+      return DesktopLocation(AppIcons.dice, l.desktopLocationDice, DesktopPlace.dice);
     case 'library':
       return s.length > 1
           ? DesktopLocation(AppIcons.scroll, l.desktopLocationDocument, DesktopPlace.library)

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_core/core/characters/models.dart' show PendingRest, RestKind;
+import 'package:opentrpg_core/core/characters/models.dart' show PendingRest;
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/core/theme/reserved_gold.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
@@ -79,7 +79,7 @@ AppFakes _fakes({required CampaignRole role}) => AppFakes(
   party: FakePartyRepository(
     members: [
       makePartyMember(
-        pendingRest: const PendingRest(id: 'rr1', kind: RestKind.short),
+        pendingRest: const PendingRest(id: 'rr1', kind: 'short'),
         pendingLevelUpTo: 4,
       ),
       makePartyMember(id: 'ch2', name: 'Elara', hitPointsCurrent: 5, classIndex: 'wizard'),

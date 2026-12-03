@@ -6,7 +6,6 @@ import '../../../core/ui/infinite_scroll_list.dart';
 import '../../../core/ui/source_chip.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
-import '../domain/items_format.dart';
 import 'item_feedback.dart';
 
 class CatalogSelection {
@@ -72,9 +71,11 @@ class ShopCatalogList extends StatelessWidget {
                 ),
                 subtitle: Text(
                   [
-                    itemCategoryLabel(item.category, l),
+                    system.itemCategoryLabel(item.category ?? ''),
                     ...system.itemSummaryFacts(item),
-                    price == null ? l.shopCatalogNoPrice : system.formatPrice(price),
+                    price == null
+                        ? l.shopCatalogNoPrice(system.moneyInputUnit)
+                        : system.formatPrice(price),
                   ].where((e) => e.isNotEmpty).join(' · '),
                 ),
               );

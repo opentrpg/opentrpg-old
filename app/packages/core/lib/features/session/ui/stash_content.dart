@@ -7,7 +7,6 @@ import '../../../core/theme/icons.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
-import '../../items/domain/items_format.dart';
 import '../data/models.dart';
 
 enum _StashAction { edit, giveTo, remove }
@@ -47,37 +46,38 @@ class StashContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            const AppIcon(AppIcons.coins, size: 20),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                system.formatMoney(stash.copperPieces),
-                key: const Key('stash-gold'),
-                style: theme.textTheme.titleSmall?.merge(AppTypography.numeric),
-              ),
-            ),
-            if (isDm) ...[
-              OfflineAware(
-                builder: (context, canWrite) => IconButton(
-                  key: const Key('stash-gold-add'),
-                  tooltip: strings.sessionStashGoldAdd,
-                  onPressed: canWrite ? onAdjustGold : null,
-                  icon: const AppIcon(AppIcons.coins),
+        if (system.usesMoney)
+          Row(
+            children: [
+              const AppIcon(AppIcons.coins, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  system.formatMoney(stash.copperPieces),
+                  key: const Key('stash-gold'),
+                  style: theme.textTheme.titleSmall?.merge(AppTypography.numeric),
                 ),
               ),
-              OfflineAware(
-                builder: (context, canWrite) => IconButton(
-                  key: const Key('stash-gold-split'),
-                  tooltip: strings.sessionStashSplitTitle,
-                  onPressed: canWrite && stash.copperPieces > 0 ? onSplitGold : null,
-                  icon: const AppIcon(AppIcons.users),
+              if (isDm) ...[
+                OfflineAware(
+                  builder: (context, canWrite) => IconButton(
+                    key: const Key('stash-gold-add'),
+                    tooltip: strings.sessionStashGoldAdd,
+                    onPressed: canWrite ? onAdjustGold : null,
+                    icon: const AppIcon(AppIcons.coins),
+                  ),
                 ),
-              ),
+                OfflineAware(
+                  builder: (context, canWrite) => IconButton(
+                    key: const Key('stash-gold-split'),
+                    tooltip: strings.sessionStashSplitTitle,
+                    onPressed: canWrite && stash.copperPieces > 0 ? onSplitGold : null,
+                    icon: const AppIcon(AppIcons.users),
+                  ),
+                ),
+              ],
             ],
-          ],
-        ),
+          ),
         if (isDm)
           OfflineAware(
             builder: (context, canWrite) => SwitchListTile(
@@ -107,7 +107,7 @@ class StashContent extends StatelessWidget {
     final strings = context.l10n;
     final theme = Theme.of(context);
     final details = [
-      itemCategoryLabel(item.item.category),
+      system.itemCategoryLabel(item.item.category),
       if (item.charges != null)
         strings.sessionStashCharges(item.charges!, item.chargesMax ?? item.charges!),
       ?item.notes,

@@ -22,9 +22,11 @@
   are tolerant: missing fields fall back to neutral values.
 - Files: `character_summary`, `character_detail`, `change_request`, `rest_models`,
   `character_enums`, `json_parsing` (internal helpers); `models.dart` only re-exports the models.
-- Enum labels (`CharacterStatus`, `ChangeRequestType`, `ChangeRequestStatus`, `RestKind`) and
-  `PendingRest.description` have no `BuildContext`, so they resolve their text through the device
-  language (`characterStrings()`).
+- Enum labels (`CharacterStatus`, `ChangeRequestType`, `ChangeRequestStatus`) have no
+  `BuildContext`, so they resolve their text through the device language (`characterStrings()`).
+- A rest kind is an opaque key (the API value in lower case); the whole JSON of the request is kept
+  as `payload` for the system. Labels and descriptions come from `GameSystemUi.restOptions` and
+  `describeRest`; the core only runs the request and approval flow.
 - `ChangeDetail` is the readable detail of a change request. The core declares the variants every
   system shares (removing an item, money adjustments, plain payload lines); a system adds its own
   (D&D 5e: sheet edits) through `GameSystemUi.describeChangeRequest`. `changeSummary` sums a

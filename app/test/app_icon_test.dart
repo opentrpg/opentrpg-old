@@ -50,14 +50,14 @@ Rect _pathBounds(String svg) {
 
 void main() {
   testWidgets('AppIcon mide 24 por defecto y toma el tamaño del IconTheme', (tester) async {
-    await tester.pumpWidget(_host(const AppIcon(AppIcons.d20, key: Key('plain'))));
+    await tester.pumpWidget(_host(const AppIcon(AppIcons.dice, key: Key('plain'))));
     expect(tester.getSize(find.byKey(const Key('plain'))), const Size.square(24));
 
     await tester.pumpWidget(
       _host(
         const IconTheme(
           data: IconThemeData(size: 18),
-          child: AppIcon(AppIcons.d20, key: Key('themed')),
+          child: AppIcon(AppIcons.dice, key: Key('themed')),
         ),
       ),
     );
@@ -67,7 +67,7 @@ void main() {
       _host(
         const IconTheme(
           data: IconThemeData(size: 18),
-          child: AppIcon(AppIcons.d20, key: Key('explicit'), size: 32),
+          child: AppIcon(AppIcons.dice, key: Key('explicit'), size: 32),
         ),
       ),
     );

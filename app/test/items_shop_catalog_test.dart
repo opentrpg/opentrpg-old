@@ -2,7 +2,7 @@ import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
-import 'package:opentrpg_core/features/items/ui/shop_catalog_page.dart';
+import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 import 'helpers/item_fakes.dart';
 import 'items_fixtures.dart';
@@ -109,7 +109,8 @@ void main() {
       await tapItems(tester, find.byKey(const Key('shop-catalog-presets')));
       await tapItems(tester, find.byKey(const Key('shop-preset-alchemist')));
 
-      expect(catalog.queries.last.indexes, ShopPreset.alchemist.items.keys.toList());
+      final alchemist = const Dnd5eUi().shopPresets.singleWhere((p) => p.id == 'alchemist');
+      expect(catalog.queries.last.indexes, alchemist.items.keys.toList());
       expect(find.text('Alchemist: 2 items selected.'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('shop-catalog-submit')));
 

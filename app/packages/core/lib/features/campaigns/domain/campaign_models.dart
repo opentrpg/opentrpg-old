@@ -1,5 +1,3 @@
-import '../../systems/domain/game_system.dart';
-
 export 'campaign_detail.dart';
 export 'campaign_invitations.dart';
 export 'campaign_role_labels.dart';
@@ -79,7 +77,7 @@ class CampaignSummary {
     required this.myRole,
     required this.memberCount,
     required this.createdAt,
-    this.systemId = defaultGameSystemId,
+    this.systemId = '',
   });
 
   factory CampaignSummary.fromJson(Map<String, dynamic> json) => CampaignSummary(
@@ -91,7 +89,7 @@ class CampaignSummary {
     myRole: CampaignRole.fromApi(json['myRole'] as String),
     memberCount: json['memberCount'] as int,
     createdAt: DateTime.parse(json['createdAt'] as String),
-    systemId: json['systemId'] as String? ?? defaultGameSystemId,
+    systemId: json['systemId'] as String? ?? '',
   );
 
   final String id;

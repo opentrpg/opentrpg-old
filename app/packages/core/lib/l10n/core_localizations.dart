@@ -957,36 +957,6 @@ abstract class CoreLocalizations {
   /// **'Cancelled'**
   String get changeRequestStatusCancelled;
 
-  /// No description provided for @restKindShort.
-  ///
-  /// In en, this message translates to:
-  /// **'short'**
-  String get restKindShort;
-
-  /// No description provided for @restKindLong.
-  ///
-  /// In en, this message translates to:
-  /// **'long'**
-  String get restKindLong;
-
-  /// No description provided for @restDescriptionShort.
-  ///
-  /// In en, this message translates to:
-  /// **'short rest'**
-  String get restDescriptionShort;
-
-  /// No description provided for @restDescriptionLong.
-  ///
-  /// In en, this message translates to:
-  /// **'long rest'**
-  String get restDescriptionLong;
-
-  /// No description provided for @restDescriptionShortDice.
-  ///
-  /// In en, this message translates to:
-  /// **'short rest ({count, plural, =1{1 die} other{{count} dice}})'**
-  String restDescriptionShortDice(int count);
-
   /// No description provided for @changeSummaryMore.
   ///
   /// In en, this message translates to:
@@ -1190,12 +1160,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Nobody has rolled yet. Rolls made from character sheets appear here.'**
   String get rollHistoryEmpty;
-
-  /// No description provided for @dmFeedHitPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'{before} → {after} / {max} HP ({delta})'**
-  String dmFeedHitPoints(int before, int after, int max, String delta);
 
   /// No description provided for @attributionPageTitle.
   ///
@@ -1653,83 +1617,17 @@ abstract class CoreLocalizations {
   /// **'units'**
   String get unsupportedSystemMoneyUnit;
 
-  /// No description provided for @contentPackCountClasses.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 class} other{{count} classes}}'**
-  String contentPackCountClasses(int count);
-
-  /// No description provided for @contentPackCountSubclasses.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 subclass} other{{count} subclasses}}'**
-  String contentPackCountSubclasses(int count);
-
-  /// No description provided for @contentPackCountFeatures.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 class feature} other{{count} class features}}'**
-  String contentPackCountFeatures(int count);
-
   /// No description provided for @contentPackCountItems.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 item} other{{count} items}}'**
   String contentPackCountItems(int count);
 
-  /// No description provided for @contentPackCountSpells.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 spell} other{{count} spells}}'**
-  String contentPackCountSpells(int count);
-
-  /// No description provided for @contentPackCountRaces.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 race} other{{count} races}}'**
-  String contentPackCountRaces(int count);
-
-  /// No description provided for @contentPackCountSubraces.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 subrace} other{{count} subraces}}'**
-  String contentPackCountSubraces(int count);
-
-  /// No description provided for @contentPackCountRaceExtensions.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 extended race} other{{count} extended races}}'**
-  String contentPackCountRaceExtensions(int count);
-
-  /// No description provided for @contentPackCountTraits.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 racial trait} other{{count} racial traits}}'**
-  String contentPackCountTraits(int count);
-
-  /// No description provided for @contentPackCountBackgrounds.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 background} other{{count} backgrounds}}'**
-  String contentPackCountBackgrounds(int count);
-
-  /// No description provided for @contentPackCountFeats.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 feat} other{{count} feats}}'**
-  String contentPackCountFeats(int count);
-
   /// No description provided for @contentPackCountCreatures.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 creature} other{{count} creatures}}'**
   String contentPackCountCreatures(int count);
-
-  /// No description provided for @contentPackCountConditions.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 condition} other{{count} conditions}}'**
-  String contentPackCountConditions(int count);
 
   /// No description provided for @contentPackCountRules.
   ///
@@ -1742,12 +1640,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 glossary entry} other{{count} glossary entries}}'**
   String contentPackCountReference(int count);
-
-  /// No description provided for @contentPackCountTrinkets.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 trinket} other{{count} trinkets}}'**
-  String contentPackCountTrinkets(int count);
 
   /// No description provided for @mapsPinIconPlace.
   ///
@@ -3884,78 +3776,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Details'**
   String get appearanceDotDetails;
-
-  /// No description provided for @appearancePreviewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample character'**
-  String get appearancePreviewTitle;
-
-  /// No description provided for @appearancePreviewClass.
-  ///
-  /// In en, this message translates to:
-  /// **'Wizard · level 5'**
-  String get appearancePreviewClass;
-
-  /// No description provided for @appearancePreviewArmorShort.
-  ///
-  /// In en, this message translates to:
-  /// **'AC '**
-  String get appearancePreviewArmorShort;
-
-  /// No description provided for @appearancePreviewArmorTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Armor class'**
-  String get appearancePreviewArmorTitle;
-
-  /// No description provided for @appearancePreviewBase.
-  ///
-  /// In en, this message translates to:
-  /// **'Base'**
-  String get appearancePreviewBase;
-
-  /// No description provided for @appearancePreviewDexterity.
-  ///
-  /// In en, this message translates to:
-  /// **'Dexterity'**
-  String get appearancePreviewDexterity;
-
-  /// No description provided for @appearancePreviewRing.
-  ///
-  /// In en, this message translates to:
-  /// **'Ring of protection'**
-  String get appearancePreviewRing;
-
-  /// No description provided for @appearancePreviewHp.
-  ///
-  /// In en, this message translates to:
-  /// **'HP'**
-  String get appearancePreviewHp;
-
-  /// No description provided for @appearancePreviewHealing.
-  ///
-  /// In en, this message translates to:
-  /// **'+8 healing'**
-  String get appearancePreviewHealing;
-
-  /// No description provided for @appearancePreviewDamage.
-  ///
-  /// In en, this message translates to:
-  /// **'−5 damage'**
-  String get appearancePreviewDamage;
-
-  /// No description provided for @appearancePreviewMagic.
-  ///
-  /// In en, this message translates to:
-  /// **'magic'**
-  String get appearancePreviewMagic;
-
-  /// No description provided for @appearancePreviewAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Cast spell'**
-  String get appearancePreviewAction;
 
   /// No description provided for @libraryCategoryRules.
   ///
@@ -7899,12 +7719,6 @@ abstract class CoreLocalizations {
   /// **'\"r{reroll}\" must be between 1 and {max} in \"{term}\".'**
   String diceErrorRerollRange(int reroll, int max, String term);
 
-  /// No description provided for @diceErrorAdvantageOnlyD20.
-  ///
-  /// In en, this message translates to:
-  /// **'Advantage and disadvantage only apply to a d20.'**
-  String get diceErrorAdvantageOnlyD20;
-
   /// No description provided for @diceTitle.
   ///
   /// In en, this message translates to:
@@ -8019,48 +7833,6 @@ abstract class CoreLocalizations {
   /// **'The d{sides} of the pack is missing face {value}.'**
   String dicePackDieMissingFace(int sides, int value);
 
-  /// No description provided for @diceNatural.
-  ///
-  /// In en, this message translates to:
-  /// **'Natural d20: {value}'**
-  String diceNatural(int value);
-
-  /// No description provided for @diceCritical.
-  ///
-  /// In en, this message translates to:
-  /// **'Critical!'**
-  String get diceCritical;
-
-  /// No description provided for @diceFumble.
-  ///
-  /// In en, this message translates to:
-  /// **'Fumble!'**
-  String get diceFumble;
-
-  /// No description provided for @rollCritical.
-  ///
-  /// In en, this message translates to:
-  /// **'Critical!'**
-  String get rollCritical;
-
-  /// No description provided for @rollFumble.
-  ///
-  /// In en, this message translates to:
-  /// **'Fumble'**
-  String get rollFumble;
-
-  /// No description provided for @diceDeathSaveRevive.
-  ///
-  /// In en, this message translates to:
-  /// **'You regain 1 HP!'**
-  String get diceDeathSaveRevive;
-
-  /// No description provided for @diceDeathSaveDoubleFailure.
-  ///
-  /// In en, this message translates to:
-  /// **'Two failures'**
-  String get diceDeathSaveDoubleFailure;
-
   /// No description provided for @diceExpressionLabel.
   ///
   /// In en, this message translates to:
@@ -8090,12 +7862,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Disadvantage'**
   String get diceModeDisadvantage;
-
-  /// No description provided for @diceAdvantageNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Advantage and disadvantage apply to the first 1d20 of the expression.'**
-  String get diceAdvantageNote;
 
   /// No description provided for @diceRoll.
   ///
@@ -8240,114 +8006,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get quantityDialogMore;
-
-  /// No description provided for @itemCategoryPluralWeapon.
-  ///
-  /// In en, this message translates to:
-  /// **'Weapons'**
-  String get itemCategoryPluralWeapon;
-
-  /// No description provided for @itemCategoryPluralArmor.
-  ///
-  /// In en, this message translates to:
-  /// **'Armor'**
-  String get itemCategoryPluralArmor;
-
-  /// No description provided for @itemCategoryPluralShield.
-  ///
-  /// In en, this message translates to:
-  /// **'Shields'**
-  String get itemCategoryPluralShield;
-
-  /// No description provided for @itemCategoryPluralAdventuringGear.
-  ///
-  /// In en, this message translates to:
-  /// **'Adventuring gear'**
-  String get itemCategoryPluralAdventuringGear;
-
-  /// No description provided for @itemCategoryPluralTool.
-  ///
-  /// In en, this message translates to:
-  /// **'Tools'**
-  String get itemCategoryPluralTool;
-
-  /// No description provided for @itemCategoryPluralMount.
-  ///
-  /// In en, this message translates to:
-  /// **'Mounts and vehicles'**
-  String get itemCategoryPluralMount;
-
-  /// No description provided for @itemCategoryPluralConsumable.
-  ///
-  /// In en, this message translates to:
-  /// **'Consumables'**
-  String get itemCategoryPluralConsumable;
-
-  /// No description provided for @itemCategoryPluralMagicItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Magic items'**
-  String get itemCategoryPluralMagicItem;
-
-  /// No description provided for @itemCategoryPluralOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get itemCategoryPluralOther;
-
-  /// No description provided for @itemCategoryWeapon.
-  ///
-  /// In en, this message translates to:
-  /// **'Weapon'**
-  String get itemCategoryWeapon;
-
-  /// No description provided for @itemCategoryArmor.
-  ///
-  /// In en, this message translates to:
-  /// **'Armor'**
-  String get itemCategoryArmor;
-
-  /// No description provided for @itemCategoryShield.
-  ///
-  /// In en, this message translates to:
-  /// **'Shield'**
-  String get itemCategoryShield;
-
-  /// No description provided for @itemCategoryAdventuringGear.
-  ///
-  /// In en, this message translates to:
-  /// **'Adventuring gear'**
-  String get itemCategoryAdventuringGear;
-
-  /// No description provided for @itemCategoryTool.
-  ///
-  /// In en, this message translates to:
-  /// **'Tool'**
-  String get itemCategoryTool;
-
-  /// No description provided for @itemCategoryMount.
-  ///
-  /// In en, this message translates to:
-  /// **'Mount or vehicle'**
-  String get itemCategoryMount;
-
-  /// No description provided for @itemCategoryConsumable.
-  ///
-  /// In en, this message translates to:
-  /// **'Consumable'**
-  String get itemCategoryConsumable;
-
-  /// No description provided for @itemCategoryMagicItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Magic item'**
-  String get itemCategoryMagicItem;
-
-  /// No description provided for @itemCategoryOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get itemCategoryOther;
 
   /// No description provided for @itemSourceAll.
   ///
@@ -8757,12 +8415,6 @@ abstract class CoreLocalizations {
   /// **'Weight {weight} / {capacity} lb'**
   String inventoryWeight(String weight, String capacity);
 
-  /// No description provided for @inventoryAttuned.
-  ///
-  /// In en, this message translates to:
-  /// **'Attuned {count}/{max}'**
-  String inventoryAttuned(int count, int max);
-
   /// No description provided for @inventoryEmptyTitle.
   ///
   /// In en, this message translates to:
@@ -8810,12 +8462,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'This item cannot be equipped.'**
   String get inventoryCannotEquip;
-
-  /// No description provided for @inventoryAttunementRemoved.
-  ///
-  /// In en, this message translates to:
-  /// **'Attunement removed.'**
-  String get inventoryAttunementRemoved;
 
   /// No description provided for @inventoryUsed.
   ///
@@ -8871,12 +8517,6 @@ abstract class CoreLocalizations {
   /// **'Equipped'**
   String get inventoryChipEquipped;
 
-  /// No description provided for @inventoryChipAttuned.
-  ///
-  /// In en, this message translates to:
-  /// **'Attuned'**
-  String get inventoryChipAttuned;
-
   /// No description provided for @inventoryChipCharges.
   ///
   /// In en, this message translates to:
@@ -8906,18 +8546,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Equip'**
   String get inventoryMenuEquip;
-
-  /// No description provided for @inventoryMenuUnattune.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove attunement'**
-  String get inventoryMenuUnattune;
-
-  /// No description provided for @inventoryMenuAttune.
-  ///
-  /// In en, this message translates to:
-  /// **'Attune'**
-  String get inventoryMenuAttune;
 
   /// No description provided for @inventoryMenuUse.
   ///
@@ -9038,12 +8666,6 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Shop'**
   String get sellShop;
-
-  /// No description provided for @sellAttuned.
-  ///
-  /// In en, this message translates to:
-  /// **'You cannot sell an attuned item.'**
-  String get sellAttuned;
 
   /// No description provided for @sellNoPayout.
   ///
@@ -9345,77 +8967,11 @@ abstract class CoreLocalizations {
   /// **'Item added to the shop.'**
   String get shopItemAdded;
 
-  /// No description provided for @shopCatalogFilterSimpleWeapons.
-  ///
-  /// In en, this message translates to:
-  /// **'Simple weapons'**
-  String get shopCatalogFilterSimpleWeapons;
-
-  /// No description provided for @shopCatalogFilterMartialWeapons.
-  ///
-  /// In en, this message translates to:
-  /// **'Martial weapons'**
-  String get shopCatalogFilterMartialWeapons;
-
-  /// No description provided for @shopCatalogFilterArmor.
-  ///
-  /// In en, this message translates to:
-  /// **'Armor'**
-  String get shopCatalogFilterArmor;
-
-  /// No description provided for @shopCatalogFilterAdventuringGear.
-  ///
-  /// In en, this message translates to:
-  /// **'Adventuring gear'**
-  String get shopCatalogFilterAdventuringGear;
-
-  /// No description provided for @shopCatalogFilterTools.
-  ///
-  /// In en, this message translates to:
-  /// **'Tools'**
-  String get shopCatalogFilterTools;
-
-  /// No description provided for @shopCatalogFilterMounts.
-  ///
-  /// In en, this message translates to:
-  /// **'Mounts and vehicles'**
-  String get shopCatalogFilterMounts;
-
-  /// No description provided for @shopCatalogFilterPotions.
-  ///
-  /// In en, this message translates to:
-  /// **'Potions'**
-  String get shopCatalogFilterPotions;
-
   /// No description provided for @shopCatalogFilterAll.
   ///
   /// In en, this message translates to:
   /// **'All'**
   String get shopCatalogFilterAll;
-
-  /// No description provided for @shopPresetSmithy.
-  ///
-  /// In en, this message translates to:
-  /// **'Smithy'**
-  String get shopPresetSmithy;
-
-  /// No description provided for @shopPresetArmory.
-  ///
-  /// In en, this message translates to:
-  /// **'Armory'**
-  String get shopPresetArmory;
-
-  /// No description provided for @shopPresetGeneralStore.
-  ///
-  /// In en, this message translates to:
-  /// **'General store'**
-  String get shopPresetGeneralStore;
-
-  /// No description provided for @shopPresetAlchemist.
-  ///
-  /// In en, this message translates to:
-  /// **'Alchemist'**
-  String get shopPresetAlchemist;
 
   /// No description provided for @shopCatalogPresetSelected.
   ///
@@ -9462,8 +9018,8 @@ abstract class CoreLocalizations {
   /// No description provided for @shopCatalogNoPrice.
   ///
   /// In en, this message translates to:
-  /// **'No list price (0 gp)'**
-  String get shopCatalogNoPrice;
+  /// **'No list price (0 {unit})'**
+  String shopCatalogNoPrice(String unit);
 
   /// No description provided for @projectorWindowTitle.
   ///

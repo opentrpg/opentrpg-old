@@ -1,5 +1,3 @@
-const defaultGameSystemId = 'dnd5e';
-
 class GameSystem {
   const GameSystem({
     required this.id,
@@ -21,12 +19,12 @@ class GameSystem {
   final bool isDefault;
 }
 
-const fallbackGameSystems = [
-  GameSystem(id: defaultGameSystemId, name: 'Dungeons & Dragons 5e', isDefault: true),
-];
-
-String gameSystemName(List<GameSystem>? systems, String id) {
-  for (final system in [...?systems, ...fallbackGameSystems]) {
+String gameSystemName(
+  List<GameSystem>? systems,
+  String id, {
+  List<GameSystem> fallback = const [],
+}) {
+  for (final system in [...?systems, ...fallback]) {
     if (system.id == id) return system.name;
   }
   return id;

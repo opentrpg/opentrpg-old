@@ -62,7 +62,7 @@ class AppShell extends ConsumerWidget {
           ),
           AdaptiveDestination(
             key: const Key('nav-dice'),
-            icon: const AppIcon(AppIcons.d20),
+            icon: const AppIcon(AppIcons.dice),
             label: l.appShellDice,
           ),
           AdaptiveDestination(

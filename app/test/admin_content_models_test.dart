@@ -7,6 +7,7 @@ import 'package:opentrpg_core/features/admin/data/content_packs_controller.dart'
 import 'package:opentrpg_core/features/admin/data/content_packs_repository.dart';
 import 'package:opentrpg_core/features/admin/domain/content_pack.dart';
 import 'package:opentrpg_core/features/admin/ui/admin_content_page.dart';
+import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/content_pack_fakes.dart';
@@ -56,8 +57,11 @@ void main() {
       'counts': {'subclasses': 1, 'features': 4, 'items': 0, 'traits': 2, 'backgrounds': 1},
     });
     expect(pack.importedAt, DateTime.utc(2026, 3, 14, 12));
-    expect(pack.countsSummary, '1 subclass · 4 class features · 2 racial traits · 1 background');
-    expect(contentPackCountsSummary(const {}), isEmpty);
+    expect(
+      contentPackCountsSummary(pack.counts, const Dnd5eUi()),
+      '1 subclass · 4 class features · 2 racial traits · 1 background',
+    );
+    expect(contentPackCountsSummary(const {}, const Dnd5eUi()), isEmpty);
   });
 
   group('navegación', () {

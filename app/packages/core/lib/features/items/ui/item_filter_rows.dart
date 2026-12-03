@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
-import '../domain/items_format.dart';
 
 const itemMagicCategory = 'magic';
 
@@ -49,14 +48,19 @@ List<Widget> itemFilterRows(
       ChoiceChip(key: Key(key), label: Text(label), selected: selected, onSelected: (_) => onTap());
   return [
     row('item-filter-categories', l.itemFilterCategory, [
-      for (final MapEntry(key: value, value: label) in itemCategoryPlurals(l).entries)
-        if (value != 'MagicItem')
-          chip('item-category-$value', label, category == value, () {
+      for (final value in system.itemCategories)
+        chip(
+          'item-category-$value',
+          system.itemCategoryLabel(value, plural: true),
+          category == value,
+          () {
             onCategory(category == value ? null : value);
-          }),
-      chip('item-category-magic', l.itemFilterMagic, magic, () {
-        onCategory(magic ? null : itemMagicCategory);
-      }),
+          },
+        ),
+      if (system.hasMagicItems)
+        chip('item-category-magic', l.itemFilterMagic, magic, () {
+          onCategory(magic ? null : itemMagicCategory);
+        }),
     ]),
     if (subcategories.isNotEmpty)
       row('item-filter-subcategories', l.itemFilterType, [

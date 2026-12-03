@@ -489,29 +489,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get changeRequestStatusCancelled => 'Cancelada';
 
   @override
-  String get restKindShort => 'corto';
-
-  @override
-  String get restKindLong => 'largo';
-
-  @override
-  String get restDescriptionShort => 'descanso corto';
-
-  @override
-  String get restDescriptionLong => 'descanso largo';
-
-  @override
-  String restDescriptionShortDice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dados',
-      one: '1 dado',
-    );
-    return 'descanso corto ($_temp0)';
-  }
-
-  @override
   String changeSummaryMore(int count) {
     return '+$count más';
   }
@@ -629,11 +606,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   @override
   String get rollHistoryEmpty =>
       'Todavía nadie tiró. Las tiradas hechas desde las hojas de los personajes aparecen acá.';
-
-  @override
-  String dmFeedHitPoints(int before, int after, int max, String delta) {
-    return '$before → $after / $max PG ($delta)';
-  }
 
   @override
   String get attributionPageTitle => 'Atribuciones';
@@ -885,39 +857,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get unsupportedSystemMoneyUnit => 'unidades';
 
   @override
-  String contentPackCountClasses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count clases',
-      one: '1 clase',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountSubclasses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count subclases',
-      one: '1 subclase',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountFeatures(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count rasgos de clase',
-      one: '1 rasgo de clase',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String contentPackCountItems(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -929,100 +868,12 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
-  String contentPackCountSpells(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count conjuros',
-      one: '1 conjuro',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountRaces(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count razas',
-      one: '1 raza',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountSubraces(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count subrazas',
-      one: '1 subraza',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountRaceExtensions(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count razas ampliadas',
-      one: '1 raza ampliada',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountTraits(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count rasgos raciales',
-      one: '1 rasgo racial',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountBackgrounds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count trasfondos',
-      one: '1 trasfondo',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountFeats(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dotes',
-      one: '1 dote',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String contentPackCountCreatures(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count criaturas',
       one: '1 criatura',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountConditions(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count condiciones',
-      one: '1 condición',
     );
     return '$_temp0';
   }
@@ -1045,17 +896,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
       locale: localeName,
       other: '$count entradas de vocabulario',
       one: '1 entrada de vocabulario',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String contentPackCountTrinkets(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count baratijas',
-      one: '1 baratija',
     );
     return '$_temp0';
   }
@@ -2243,42 +2083,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get appearanceDotDetails => 'Detalles';
-
-  @override
-  String get appearancePreviewTitle => 'Personaje de ejemplo';
-
-  @override
-  String get appearancePreviewClass => 'Mago · nivel 5';
-
-  @override
-  String get appearancePreviewArmorShort => 'CA ';
-
-  @override
-  String get appearancePreviewArmorTitle => 'Clase de armadura';
-
-  @override
-  String get appearancePreviewBase => 'Base';
-
-  @override
-  String get appearancePreviewDexterity => 'Destreza';
-
-  @override
-  String get appearancePreviewRing => 'Anillo de protección';
-
-  @override
-  String get appearancePreviewHp => 'PG';
-
-  @override
-  String get appearancePreviewHealing => '+8 curación';
-
-  @override
-  String get appearancePreviewDamage => '−5 daño';
-
-  @override
-  String get appearancePreviewMagic => 'magia';
-
-  @override
-  String get appearancePreviewAction => 'Lanzar conjuro';
 
   @override
   String get libraryCategoryRules => 'Reglas';
@@ -4529,9 +4333,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
-  String get diceErrorAdvantageOnlyD20 => 'Ventaja y desventaja solo se aplican a un d20.';
-
-  @override
   String get diceTitle => 'Dados';
 
   @override
@@ -4601,29 +4402,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
-  String diceNatural(int value) {
-    return 'd20 natural: $value';
-  }
-
-  @override
-  String get diceCritical => '¡Crítico!';
-
-  @override
-  String get diceFumble => '¡Pifia!';
-
-  @override
-  String get rollCritical => '¡crítico!';
-
-  @override
-  String get rollFumble => 'pifia';
-
-  @override
-  String get diceDeathSaveRevive => '¡Recuperas 1 PG!';
-
-  @override
-  String get diceDeathSaveDoubleFailure => 'Dos fallos';
-
-  @override
   String get diceExpressionLabel => 'Expresión';
 
   @override
@@ -4637,9 +4415,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get diceModeDisadvantage => 'Desventaja';
-
-  @override
-  String get diceAdvantageNote => 'Ventaja y desventaja se aplican al primer 1d20 de la expresión.';
 
   @override
   String get diceRoll => 'Tirar';
@@ -4714,60 +4489,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get quantityDialogMore => 'Más';
-
-  @override
-  String get itemCategoryPluralWeapon => 'Armas';
-
-  @override
-  String get itemCategoryPluralArmor => 'Armaduras';
-
-  @override
-  String get itemCategoryPluralShield => 'Escudos';
-
-  @override
-  String get itemCategoryPluralAdventuringGear => 'Equipo de aventura';
-
-  @override
-  String get itemCategoryPluralTool => 'Herramientas';
-
-  @override
-  String get itemCategoryPluralMount => 'Monturas y vehículos';
-
-  @override
-  String get itemCategoryPluralConsumable => 'Consumibles';
-
-  @override
-  String get itemCategoryPluralMagicItem => 'Objetos mágicos';
-
-  @override
-  String get itemCategoryPluralOther => 'Otros';
-
-  @override
-  String get itemCategoryWeapon => 'Arma';
-
-  @override
-  String get itemCategoryArmor => 'Armadura';
-
-  @override
-  String get itemCategoryShield => 'Escudo';
-
-  @override
-  String get itemCategoryAdventuringGear => 'Equipo de aventura';
-
-  @override
-  String get itemCategoryTool => 'Herramienta';
-
-  @override
-  String get itemCategoryMount => 'Montura o vehículo';
-
-  @override
-  String get itemCategoryConsumable => 'Consumible';
-
-  @override
-  String get itemCategoryMagicItem => 'Objeto mágico';
-
-  @override
-  String get itemCategoryOther => 'Otro';
 
   @override
   String get itemSourceAll => 'Todos';
@@ -4998,11 +4719,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
-  String inventoryAttuned(int count, int max) {
-    return 'Sintonizados $count/$max';
-  }
-
-  @override
   String get inventoryEmptyTitle => 'La mochila está vacía';
 
   @override
@@ -5026,9 +4742,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get inventoryCannotEquip => 'Este objeto no se puede equipar.';
-
-  @override
-  String get inventoryAttunementRemoved => 'Sintonía eliminada.';
 
   @override
   String inventoryUsed(String name) {
@@ -5062,9 +4775,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get inventoryChipEquipped => 'Equipado';
 
   @override
-  String get inventoryChipAttuned => 'Sintonizado';
-
-  @override
   String inventoryChipCharges(int current, int max) {
     return 'Cargas $current/$max';
   }
@@ -5080,12 +4790,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get inventoryMenuEquip => 'Equipar';
-
-  @override
-  String get inventoryMenuUnattune => 'Quitar sintonía';
-
-  @override
-  String get inventoryMenuAttune => 'Sintonizar';
 
   @override
   String get inventoryMenuUse => 'Usar';
@@ -5158,9 +4862,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get sellShop => 'Tienda';
-
-  @override
-  String get sellAttuned => 'No puedes vender un objeto sintonizado.';
 
   @override
   String get sellNoPayout => 'No se puede calcular el importe: lo fijará la tienda.';
@@ -5335,40 +5036,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get shopItemAdded => 'Objeto añadido a la tienda.';
 
   @override
-  String get shopCatalogFilterSimpleWeapons => 'Armas sencillas';
-
-  @override
-  String get shopCatalogFilterMartialWeapons => 'Armas marciales';
-
-  @override
-  String get shopCatalogFilterArmor => 'Armaduras';
-
-  @override
-  String get shopCatalogFilterAdventuringGear => 'Equipo de aventurero';
-
-  @override
-  String get shopCatalogFilterTools => 'Herramientas';
-
-  @override
-  String get shopCatalogFilterMounts => 'Monturas y vehículos';
-
-  @override
-  String get shopCatalogFilterPotions => 'Pociones';
-
-  @override
   String get shopCatalogFilterAll => 'Todo';
-
-  @override
-  String get shopPresetSmithy => 'Herrería';
-
-  @override
-  String get shopPresetArmory => 'Armería';
-
-  @override
-  String get shopPresetGeneralStore => 'Tienda general';
-
-  @override
-  String get shopPresetAlchemist => 'Alquimista';
 
   @override
   String shopCatalogPresetSelected(String preset, int count) {
@@ -5398,7 +5066,9 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
-  String get shopCatalogNoPrice => 'Sin precio de lista (0 po)';
+  String shopCatalogNoPrice(String unit) {
+    return 'Sin precio de lista (0 $unit)';
+  }
 
   @override
   String projectorWindowTitle(String app) {

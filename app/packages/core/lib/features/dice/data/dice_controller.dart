@@ -9,6 +9,7 @@ import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../domain/dice_expression.dart';
 import '../three_d/dice_throw.dart';
+import 'roll_badge_json.dart';
 
 const diceHistoryLimit = 100;
 
@@ -22,28 +23,32 @@ class DiceHistoryEntry {
     required this.detail,
     required this.at,
     this.label,
-    this.critical = false,
-    this.fumble = false,
-    this.kind = RollKind.check,
-    this.natural,
+    this.kind = plainRollKind,
+    this.outcome,
+    this.tone,
+    this.system = '',
+    this.badges = const [],
   });
 
   factory DiceHistoryEntry.fromResult(
     DiceResult result, {
     String? label,
     DateTime? at,
-    RollKind kind = RollKind.check,
-    RollClass rollClass = RollClass.normal,
+    String kind = plainRollKind,
+    RollOutcome? outcome,
+    String system = '',
+    List<RollBadgeData> badges = const [],
   }) => DiceHistoryEntry(
     expression: result.expression.toString(),
     total: result.total,
     detail: result.breakdown,
     at: at ?? DateTime.now(),
     label: label,
-    critical: rollClass == RollClass.critical,
-    fumble: rollClass == RollClass.fumble,
     kind: kind,
-    natural: result.d20Value,
+    outcome: outcome?.key,
+    tone: outcome?.tone,
+    system: system,
+    badges: badges,
   );
 
   static DiceHistoryEntry? tryFromJson(Object? raw) {
@@ -51,17 +56,19 @@ class DiceHistoryEntry {
     final expression = raw['expression'];
     final total = raw['total'];
     if (expression is! String || total is! num) return null;
-    final label = raw['label'];
+    String? text(String key) =>
+        raw[key] is String && (raw[key] as String).isNotEmpty ? raw[key] as String : null;
     return DiceHistoryEntry(
       expression: expression,
       total: total.toInt(),
-      detail: raw['detail'] is String ? raw['detail'] as String : '',
-      at: DateTime.tryParse(raw['at'] is String ? raw['at'] as String : '') ?? DateTime.now(),
-      label: label is String && label.isNotEmpty ? label : null,
-      critical: raw['critical'] == true,
-      fumble: raw['fumble'] == true,
-      kind: RollKind.fromStorage(raw['kind']) ?? RollKind.check,
-      natural: raw['natural'] is num ? (raw['natural'] as num).toInt() : null,
+      detail: text('detail') ?? '',
+      at: DateTime.tryParse(text('at') ?? '') ?? DateTime.now(),
+      label: text('label'),
+      kind: text('kind') ?? plainRollKind,
+      outcome: text('outcome'),
+      tone: RollTone.values.where((t) => t.name == raw['tone']).firstOrNull,
+      system: text('system') ?? '',
+      badges: rollBadgesFromJson(raw['badges']),
     );
   }
 
@@ -73,16 +80,13 @@ class DiceHistoryEntry {
 
   final String? label;
 
-  final bool critical;
-  final bool fumble;
+  final String kind;
 
-  final RollKind kind;
+  final String? outcome;
+  final RollTone? tone;
 
-  final int? natural;
-
-  bool get showsCritical => critical && kind.hasNaturalEffects;
-
-  bool get showsFumble => fumble && kind.hasNaturalEffects;
+  final String system;
+  final List<RollBadgeData> badges;
 
   Map<String, dynamic> toJson() => {
     'expression': expression,
@@ -90,10 +94,14 @@ class DiceHistoryEntry {
     'detail': detail,
     'at': at.toIso8601String(),
     'label': ?label,
-    if (critical) 'critical': true,
-    if (fumble) 'fumble': true,
-    'kind': kind.name,
-    'natural': ?natural,
+    'kind': kind,
+    'outcome': ?outcome,
+    'tone': ?tone?.name,
+    if (system.isNotEmpty) 'system': system,
+    if (badges.isNotEmpty)
+      'badges': [
+        for (final b in badges) {'key': b.key, 'values': b.values},
+      ],
   };
 }
 
@@ -138,14 +146,23 @@ class DiceController extends Notifier<DiceState> {
     prefs.setStringList(_favoritesKey, state.favorites).ignore();
   }
 
-  void record(DiceResult result, {String? label, RollKind kind = RollKind.check}) {
+  void record(DiceResult result, {String? label, String kind = plainRollKind, String? campaignId}) {
+    final system = campaignId == null
+        ? ref.read(defaultGameSystemUiProvider)
+        : ref.read(campaignSystemUiProvider(campaignId));
+    final badges = [
+      for (final badge in system.rollBadges(result, kind: kind))
+        if (badge.tone == null) badge.data,
+    ];
     state = DiceState(
       history: [
         DiceHistoryEntry.fromResult(
           result,
           label: label,
           kind: kind,
-          rollClass: ref.read(defaultGameSystemUiProvider).classifyRoll(result),
+          outcome: system.rollOutcome(result, kind: kind),
+          system: system.id,
+          badges: badges,
         ),
         ...state.history,
       ].take(diceHistoryLimit).toList(),

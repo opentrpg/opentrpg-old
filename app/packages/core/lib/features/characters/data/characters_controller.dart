@@ -78,8 +78,8 @@ class CharacterController extends AsyncNotifier<CharacterDetail> {
     if (campaignId != null) _invalidateLists(campaignId);
   }
 
-  Future<void> requestRest(RestKind kind, {Map<String, int> hitDice = const {}}) async {
-    await _repository.requestRest(id, kind, hitDice: hitDice);
+  Future<void> requestRest(String kind, {Map<String, Object?> payload = const {}}) async {
+    await _repository.requestRest(id, kind, payload: payload);
     await reload();
   }
 

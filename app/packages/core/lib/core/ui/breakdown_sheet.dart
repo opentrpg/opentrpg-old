@@ -21,12 +21,6 @@ Widget breakdownSourceIcon(
       return AppIcon(AppIcons.users, size: size, color: color);
     case 'item':
       return AppIcon(AppIcons.treasure, size: size, color: color);
-    case 'proficiency':
-    case 'expertise':
-      return AppIcon(AppIcons.d20, size: size, color: color);
-    case 'armor':
-    case 'shield':
-      return AppIcon(AppIcons.shield, size: size, color: color);
     case 'override':
       return Icon(Icons.edit, size: size, color: color);
     case 'class':

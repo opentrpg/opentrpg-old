@@ -14,11 +14,12 @@ class DmFeedOverlay extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final hitPoints = ref.watch(campaignSystemUiProvider(campaignId)).partyHitPoints(campaignId);
-    if (hitPoints != null) {
-      final now = ref.watch(hitPoints);
+    final system = ref.watch(campaignSystemUiProvider(campaignId));
+    final meters = system.partyMeters(campaignId);
+    if (meters != null) {
+      final now = ref.watch(meters);
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted) ref.read(dmFeedProvider.notifier).onHitPoints(campaignId, now);
+        if (context.mounted) ref.read(dmFeedProvider.notifier).onMeters(campaignId, now, system);
       });
     }
     final notices = ref.watch(dmFeedProvider);

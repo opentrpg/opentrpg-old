@@ -1,3 +1,5 @@
+import '../../../core/systems/game_system_ui.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -33,7 +35,7 @@ class InventoryItemTile extends ConsumerWidget {
         (campaign.myRole.isAtLeastDm || campaign.playersCanTakeFromStash);
     final chips = <Widget>[
       if (item.equipped) InventoryChip(l.inventoryChipEquipped),
-      if (item.attuned) InventoryChip(l.inventoryChipAttuned),
+      if (item.attuned) InventoryChip(system.bindingLabel(BindingText.chip)),
       if (item.charges != null)
         InventoryChip(l.inventoryChipCharges(item.charges!, item.chargesMax ?? item.charges!)),
     ];
@@ -60,7 +62,7 @@ class InventoryItemTile extends ConsumerWidget {
         runSpacing: 2,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text(itemCategoryLabel(e.category, l), style: theme.textTheme.bodySmall),
+          Text(system.itemCategoryLabel(e.category), style: theme.textTheme.bodySmall),
           if (chips.isNotEmpty)
             Wrap(
               key: Key('inv-chips-${item.id}'),
@@ -91,7 +93,9 @@ class InventoryItemTile extends ConsumerWidget {
               if (system.requiresAttunement(e) || item.attuned)
                 PopupMenuItem(
                   value: InventoryItemAction.attune,
-                  child: Text(item.attuned ? l.inventoryMenuUnattune : l.inventoryMenuAttune),
+                  child: Text(
+                    system.bindingLabel(item.attuned ? BindingText.unbind : BindingText.bind),
+                  ),
                 ),
               if (canUse(item))
                 PopupMenuItem(value: InventoryItemAction.use, child: Text(l.inventoryMenuUse)),

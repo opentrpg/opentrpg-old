@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/ui/source_chip.dart';
-import '../../../l10n/core_l10n.dart';
 import '../data/models.dart' show ItemSummary;
-import '../domain/items_format.dart';
 
 class ItemResultTile extends StatelessWidget {
   const ItemResultTile({
@@ -35,7 +33,7 @@ class ItemResultTile extends StatelessWidget {
       ),
       subtitle: Text(
         [
-          itemCategoryLabel(item.category, context.l10n),
+          if (item.category case final category?) system.itemCategoryLabel(category),
           if (showFilters && (item.subcategory ?? '').isNotEmpty)
             system.itemSubcategoryLabel(item.subcategory!),
           ...system.itemSummaryFacts(item),

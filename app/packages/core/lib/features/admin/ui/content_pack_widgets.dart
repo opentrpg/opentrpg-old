@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/systems/system_registry.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../content_packs/ui/base_pack_chip.dart';
 import '../../sessions/domain/session_dates.dart';
 import '../domain/content_pack.dart';
 
-class ContentPackTile extends StatelessWidget {
+class ContentPackTile extends ConsumerWidget {
   const ContentPackTile({super.key, required this.pack, required this.onDelete});
 
   final ContentPack pack;
   final ValueChanged<ContentPack> onDelete;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final imported = pack.importedAt;
     final strings = context.l10n;
     final details = [
@@ -26,7 +28,10 @@ class ContentPackTile extends StatelessWidget {
           formatNumericDate(imported.toLocal(), Localizations.localeOf(context)),
         ),
     ].join(' · ');
-    final counts = contentPackCountsSummary(pack.counts, strings);
+    final system = pack.systemId.isEmpty
+        ? ref.watch(defaultGameSystemUiProvider)
+        : ref.watch(gameSystemUiProvider(pack.systemId));
+    final counts = contentPackCountsSummary(pack.counts, system, strings);
     final requires = pack.requires.isEmpty
         ? null
         : strings.adminContentRequires(pack.requires.join(', '));

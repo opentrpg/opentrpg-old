@@ -1,0 +1,68 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
+
+import '../../features/dice/domain/dice_expression.dart';
+import '../characters/rest_models.dart';
+import 'game_system_ui.dart';
+
+mixin UnsupportedSystemCapabilities on GameSystemUi {
+  @override
+  List<RollOutcome> get rollOutcomes => const [];
+
+  @override
+  RollOutcome? rollOutcome(DiceResult result, {String? kind, int? criticalRange}) => null;
+
+  @override
+  List<RollBadge> rollBadges(DiceResult result, {String? kind, int? criticalRange}) => const [];
+
+  @override
+  String rollBadgeLabel(RollBadgeData badge) => '';
+
+  @override
+  bool get supportsAdvantage => false;
+
+  @override
+  DiceSyntax get diceSyntax => const DiceSyntax.plain();
+
+  @override
+  ProviderListenable<Map<String, PartyMeter>>? partyMeters(String campaignId) => null;
+
+  @override
+  String formatMeterChange(int before, int after, int max) => '$before → $after / $max';
+
+  @override
+  List<RestOption> get restOptions => const [];
+
+  @override
+  String describeRest(PendingRest rest) => rest.kind;
+
+  @override
+  bool get usesMoney => false;
+
+  @override
+  String bindingLabel(BindingText text, {int count = 0, int max = 0}) => '';
+
+  @override
+  String itemCategoryLabel(String category, {bool plural = false}) => category;
+
+  @override
+  List<String> get itemCategories => const [];
+
+  @override
+  bool get hasMagicItems => false;
+
+  @override
+  List<ShopPreset> get shopPresets => const [];
+
+  @override
+  List<ShopCatalogFilter> get shopCatalogFilters => const [];
+
+  @override
+  Widget appearanceSample(BuildContext context) => const SizedBox.shrink();
+
+  @override
+  String contentTypeLabel(String type, int count) => '';
+
+  @override
+  List<String> get contentTypeOrder => const [];
+}

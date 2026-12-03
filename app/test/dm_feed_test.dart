@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/activity/activity_repository.dart';
+import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/core/systems/system_registry.dart';
 import 'package:opentrpg_core/features/activity/activity_scope.dart';
 import 'package:opentrpg_core/features/activity/dm_feed.dart';
 import 'package:opentrpg_core/features/activity/roll_history.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_core/l10n/core_localizations.dart';
+import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 class _FakeActivity implements ActivityRepository {
   final entries = <ActivityEntry>[];
@@ -33,13 +36,14 @@ void main() {
     );
     addTearDown(container.dispose);
     final feed = container.read(dmFeedProvider.notifier);
+    const system = Dnd5eUi();
 
-    feed.onHitPoints('c', {'k': (name: 'Karl', current: 30, max: 40)});
+    feed.onMeters('c', {'k': const PartyMeter(name: 'Karl', current: 30, max: 40)}, system);
     expect(container.read(dmFeedProvider), isEmpty);
 
-    feed.onHitPoints('c', {'k': (name: 'Karl', current: 21, max: 40)});
-    feed.onHitPoints('c', {'k': (name: 'Karl', current: 21, max: 40)});
-    feed.onHitPoints('c', {'k': (name: 'Karl', current: 25, max: 40)});
+    feed.onMeters('c', {'k': const PartyMeter(name: 'Karl', current: 21, max: 40)}, system);
+    feed.onMeters('c', {'k': const PartyMeter(name: 'Karl', current: 21, max: 40)}, system);
+    feed.onMeters('c', {'k': const PartyMeter(name: 'Karl', current: 25, max: 40)}, system);
     var notices = container.read(dmFeedProvider);
     expect(notices.map((n) => n.kind), [DmNoticeKind.damage, DmNoticeKind.healing]);
     expect(notices.first.title, 'Karl');
@@ -55,8 +59,8 @@ void main() {
         characterName: 'Karl',
       ),
     );
-    await feed.onActivity('c', 'e1');
-    await feed.onActivity('c', 'e1'); // the same entry is shown once
+    await feed.onActivity('c', 'e1', system.rollOutcomes);
+    await feed.onActivity('c', 'e1', system.rollOutcomes);
     notices = container.read(dmFeedProvider);
     expect(notices.last.title, 'Karl · Ataque: Greatsword');
     expect(notices.last.body, '18');
@@ -70,7 +74,10 @@ void main() {
     final activity = _FakeActivity();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [activityRepositoryProvider.overrideWithValue(activity)],
+        overrides: [
+          activityRepositoryProvider.overrideWithValue(activity),
+          gameSystemsProvider.overrideWithValue(const [Dnd5eUi()]),
+        ],
         child: MaterialApp(
           localizationsDelegates: CoreLocalizations.localizationsDelegates,
           home: Scaffold(
@@ -141,7 +148,10 @@ void main() {
       ]);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [activityRepositoryProvider.overrideWithValue(activity)],
+        overrides: [
+          activityRepositoryProvider.overrideWithValue(activity),
+          gameSystemsProvider.overrideWithValue(const [Dnd5eUi()]),
+        ],
         child: const MaterialApp(
           localizationsDelegates: CoreLocalizations.localizationsDelegates,
           home: Scaffold(body: RollHistoryList(campaignId: 'c')),

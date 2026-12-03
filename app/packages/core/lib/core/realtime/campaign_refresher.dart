@@ -65,7 +65,8 @@ class CampaignRefresher {
             : ref.invalidate(mapDetailControllerProvider(entityId));
       case ActivityLogged(:final entityId):
         ref.invalidate(activityHistoryProvider(campaignId));
-        unawaited(ref.read(dmFeedProvider.notifier).onActivity(campaignId, entityId));
+        final outcomes = ref.read(campaignSystemUiProvider(campaignId)).rollOutcomes;
+        unawaited(ref.read(dmFeedProvider.notifier).onActivity(campaignId, entityId, outcomes));
       case UnknownCampaignEvent():
         ref.read(campaignSystemUiProvider(campaignId)).onRealtimeEvent(ref, event);
     }

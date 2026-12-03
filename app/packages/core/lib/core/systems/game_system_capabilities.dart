@@ -1,0 +1,58 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
+
+import '../../features/dice/domain/dice_expression.dart';
+import '../characters/rest_models.dart';
+import 'binding_text.dart';
+import 'party_meter.dart';
+import 'rest_option.dart';
+import 'roll_types.dart';
+import 'shop_preset.dart';
+
+export 'binding_text.dart';
+export 'party_meter.dart';
+export 'rest_option.dart';
+export 'roll_types.dart';
+export 'shop_preset.dart';
+
+mixin GameSystemCapabilities {
+  List<RollOutcome> get rollOutcomes;
+
+  RollOutcome? rollOutcome(DiceResult result, {String? kind, int? criticalRange});
+
+  List<RollBadge> rollBadges(DiceResult result, {String? kind, int? criticalRange});
+
+  String rollBadgeLabel(RollBadgeData badge);
+
+  bool get supportsAdvantage;
+
+  DiceSyntax get diceSyntax;
+
+  ProviderListenable<Map<String, PartyMeter>>? partyMeters(String campaignId);
+
+  String formatMeterChange(int before, int after, int max);
+
+  List<RestOption> get restOptions;
+
+  String describeRest(PendingRest rest);
+
+  bool get usesMoney;
+
+  String bindingLabel(BindingText text, {int count = 0, int max = 0});
+
+  String itemCategoryLabel(String category, {bool plural = false});
+
+  List<String> get itemCategories;
+
+  bool get hasMagicItems;
+
+  List<ShopPreset> get shopPresets;
+
+  List<ShopCatalogFilter> get shopCatalogFilters;
+
+  Widget appearanceSample(BuildContext context);
+
+  String contentTypeLabel(String type, int count);
+
+  List<String> get contentTypeOrder;
+}

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/reserved_gold.dart';
@@ -111,7 +112,13 @@ class DesktopSidebar extends ConsumerWidget {
                   ),
                   if (campaignId != null && role != null) ...[
                     const SizedBox(height: 4),
-                    ...desktopCampaignEntries(l10n, campaignId, role, item),
+                    ...desktopCampaignEntries(
+                      l10n,
+                      campaignId,
+                      role,
+                      item,
+                      usesMoney: ref.watch(campaignSystemUiProvider(campaignId)).usesMoney,
+                    ),
                   ],
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
@@ -128,7 +135,7 @@ class DesktopSidebar extends ConsumerWidget {
                   ),
                   item(
                     'dice',
-                    AppIcons.d20,
+                    AppIcons.dice,
                     l10n.desktopSidebarDice,
                     AppRoutes.dice,
                     DesktopPlace.dice,

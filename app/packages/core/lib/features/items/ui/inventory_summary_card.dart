@@ -31,32 +31,33 @@ class InventorySummaryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                const Icon(Icons.savings_outlined),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    system.formatMoney(inventory.copperPieces),
-                    key: const Key('inventory-money'),
-                    style: theme.textTheme.titleMedium?.merge(
-                      AppTypography.numeric.copyWith(
-                        fontWeight: FontWeight.w700,
-                        fontVariations: const [FontVariation.weight(700)],
+            if (system.usesMoney)
+              Row(
+                children: [
+                  const Icon(Icons.savings_outlined),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      system.formatMoney(inventory.copperPieces),
+                      key: const Key('inventory-money'),
+                      style: theme.textTheme.titleMedium?.merge(
+                        AppTypography.numeric.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontVariations: const [FontVariation.weight(700)],
+                        ),
                       ),
                     ),
                   ),
-                ),
-                OfflineAware(
-                  builder: (context, canWrite) => IconButton(
-                    key: const Key('inventory-money-edit'),
-                    tooltip: l.inventoryMoneyEdit,
-                    onPressed: !canWrite ? null : onEditMoney,
-                    icon: const Icon(Icons.edit_outlined),
+                  OfflineAware(
+                    builder: (context, canWrite) => IconButton(
+                      key: const Key('inventory-money-edit'),
+                      tooltip: l.inventoryMoneyEdit,
+                      onPressed: !canWrite ? null : onEditMoney,
+                      icon: const Icon(Icons.edit_outlined),
+                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
             Text(
               l.inventoryWeight(
                 formatPlainNumber(inventory.totalWeightLb),
@@ -69,7 +70,11 @@ class InventorySummaryCard extends StatelessWidget {
             ),
             if (system.maxAttunedItems > 0)
               Text(
-                l.inventoryAttuned(inventory.attunedCount, system.maxAttunedItems),
+                system.bindingLabel(
+                  BindingText.summary,
+                  count: inventory.attunedCount,
+                  max: system.maxAttunedItems,
+                ),
                 key: const Key('inventory-attuned'),
                 style: theme.textTheme.bodyMedium,
               ),

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/catalog/catalog_models.dart' show Page;
 import '../../../core/network/api_error.dart';
+import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
@@ -14,11 +15,7 @@ import '../data/models.dart';
 import 'item_feedback.dart';
 import 'shop_catalog_bars.dart';
 import 'shop_catalog_filter_bar.dart';
-import 'shop_catalog_labels.dart';
 import 'shop_catalog_list.dart';
-import 'shop_presets.dart';
-
-export 'shop_presets.dart';
 
 class ShopCatalogAddPage extends ConsumerStatefulWidget {
   const ShopCatalogAddPage({super.key, required this.campaignId, required this.shopId});
@@ -114,7 +111,7 @@ class _ShopCatalogAddPageState extends ConsumerState<ShopCatalogAddPage> {
   }
 
   void _setFilter(ShopCatalogFilter? filter) {
-    if (_filter == filter) return;
+    if (_filter?.id == filter?.id) return;
     _filter = filter;
     _reload();
   }
@@ -139,10 +136,7 @@ class _ShopCatalogAddPageState extends ConsumerState<ShopCatalogAddPage> {
           _selected[item.id] = CatalogSelection(item, preset.items[item.index]);
         }
       });
-      showAppMessageWith(
-        messenger,
-        l.shopCatalogPresetSelected(shopPresetLabel(l, preset), page.items.length),
-      );
+      showAppMessageWith(messenger, l.shopCatalogPresetSelected(preset.label, page.items.length));
     } catch (error) {
       showAppMessageWith(messenger, describeItemError(error));
     }
@@ -167,20 +161,26 @@ class _ShopCatalogAddPageState extends ConsumerState<ShopCatalogAddPage> {
   @override
   Widget build(BuildContext context) {
     final count = _selected.length;
+    final system = ref.watch(campaignSystemUiProvider(widget.campaignId));
     return Scaffold(
       appBar: shopCatalogAppBar(
         context,
         count: count,
+        presets: system.shopPresets,
         onPreset: _applyPreset,
         onClear: () => setState(_selected.clear),
       ),
       body: Column(
         children: [
           ShopCatalogSearchField(onChanged: _onSearch),
-          ShopCatalogFilterBar(filter: _filter, onChanged: _setFilter),
+          ShopCatalogFilterBar(
+            filters: system.shopCatalogFilters,
+            filter: _filter,
+            onChanged: _setFilter,
+          ),
           Expanded(
             child: ShopCatalogList(
-              system: ref.watch(campaignSystemUiProvider(widget.campaignId)),
+              system: system,
               items: _items,
               selected: _selected,
               loading: _loading,

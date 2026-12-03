@@ -6,6 +6,7 @@ import '../../../../core/characters/change_detail.dart';
 import '../../../../core/characters/models.dart';
 import '../../../../core/motion/rest_celebration.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../core/systems/game_system_ui.dart';
 import '../../../../core/systems/system_registry.dart';
 import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/icons.dart';
@@ -35,7 +36,11 @@ class DmPendingApprovalsCard extends ConsumerWidget {
       () => ref.read(restRequestsControllerProvider(campaignId).notifier).approve(request),
       success: context.l10n.sessionDmRestApproved(request.characterName),
     );
-    if (done && context.mounted) showRestCelebration(context, request.kind);
+    final option = restOptionOf(
+      ref.read(campaignSystemUiProvider(campaignId)).restOptions,
+      request.kind,
+    );
+    if (done && context.mounted && option != null) showRestCelebration(context, option);
   }
 
   Future<void> _rejectRest(BuildContext context, WidgetRef ref, RestRequest request) =>
@@ -51,7 +56,7 @@ class DmPendingApprovalsCard extends ConsumerWidget {
       builder: (dialogContext) => AlertDialog(
         key: Key('rest-review-dialog-${request.id}'),
         title: Text(request.characterName),
-        content: Text(request.description),
+        content: Text(ref.read(campaignSystemUiProvider(campaignId)).describeRest(request.pending)),
         actions: [
           TextButton(
             key: Key('rest-reject-${request.id}'),
@@ -96,10 +101,10 @@ class DmPendingApprovalsCard extends ConsumerWidget {
       for (final request in rests)
         DmPendingRow(
           key: Key('rest-petition-${request.id}'),
-          icon: request.kind == RestKind.short ? AppIcons.campfire : AppIcons.moon,
+          icon: restOptionOf(system.restOptions, request.kind)?.icon ?? AppIcons.moon,
           title: request.characterName,
           summary: [
-            request.description,
+            system.describeRest(request.pending),
             if (request.requestedAt case final at?) describeDataAge(at.toLocal(), DateTime.now()),
           ].join(' · '),
           reviewKey: Key('rest-review-${request.id}'),

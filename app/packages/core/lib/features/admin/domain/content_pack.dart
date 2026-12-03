@@ -1,3 +1,4 @@
+import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../../l10n/device_locale.dart';
 
@@ -40,8 +41,6 @@ class ContentPack {
   final DateTime? importedAt;
 
   final Map<String, int> counts;
-
-  String get countsSummary => contentPackCountsSummary(counts);
 }
 
 List<String> parseContentPackIds(Object? json) => json is List
@@ -58,30 +57,28 @@ Map<String, int> parseContentPackCounts(Object? json) => json is Map
       }
     : const {};
 
-String contentPackCountsSummary(Map<String, int> counts, [CoreLocalizations? l10n]) {
+String contentPackCountsSummary(
+  Map<String, int> counts,
+  GameSystemUi system, [
+  CoreLocalizations? l10n,
+]) {
   final strings = l10n ?? lookupCoreLocalizations(deviceLocale());
-  final labels = <String, String Function(int)>{
-    'classes': strings.contentPackCountClasses,
-    'subclasses': strings.contentPackCountSubclasses,
-    'features': strings.contentPackCountFeatures,
+  final generic = <String, String Function(int)>{
     'items': strings.contentPackCountItems,
-    'spells': strings.contentPackCountSpells,
-    'races': strings.contentPackCountRaces,
-    'subraces': strings.contentPackCountSubraces,
-    'raceExtensions': strings.contentPackCountRaceExtensions,
-    'traits': strings.contentPackCountTraits,
-    'backgrounds': strings.contentPackCountBackgrounds,
-    'feats': strings.contentPackCountFeats,
     'creatures': strings.contentPackCountCreatures,
-    'conditions': strings.contentPackCountConditions,
     'rules': strings.contentPackCountRules,
     'reference': strings.contentPackCountReference,
-    'trinkets': strings.contentPackCountTrinkets,
   };
+  final order = [
+    ...system.contentTypeOrder,
+    for (final type in generic.keys)
+      if (!system.contentTypeOrder.contains(type)) type,
+  ];
   return [
-    for (final entry in labels.entries)
-      if ((counts[entry.key] ?? 0) > 0) entry.value(counts[entry.key]!),
-  ].join(' · ');
+    for (final type in order)
+      if ((counts[type] ?? 0) > 0)
+        generic[type]?.call(counts[type]!) ?? system.contentTypeLabel(type, counts[type]!),
+  ].where((label) => label.isNotEmpty).join(' · ');
 }
 
 class ContentPackImportResult {
@@ -103,6 +100,4 @@ class ContentPackImportResult {
   final String name;
   final String version;
   final Map<String, int> counts;
-
-  String get countsSummary => contentPackCountsSummary(counts);
 }

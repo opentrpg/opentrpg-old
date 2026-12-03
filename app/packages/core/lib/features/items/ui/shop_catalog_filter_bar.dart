@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
-import 'shop_catalog_labels.dart';
-import 'shop_presets.dart';
 
 class ShopCatalogFilterBar extends StatelessWidget {
-  const ShopCatalogFilterBar({super.key, required this.filter, required this.onChanged});
+  const ShopCatalogFilterBar({
+    super.key,
+    required this.filters,
+    required this.filter,
+    required this.onChanged,
+  });
 
+  final List<ShopCatalogFilter> filters;
   final ShopCatalogFilter? filter;
   final ValueChanged<ShopCatalogFilter?> onChanged;
 
@@ -27,13 +32,13 @@ class ShopCatalogFilterBar extends StatelessWidget {
               onSelected: (_) => onChanged(null),
             ),
           ),
-          for (final f in ShopCatalogFilter.values)
+          for (final f in filters)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: ChoiceChip(
-                key: Key('shop-catalog-filter-${f.name}'),
-                label: Text(shopCatalogFilterLabel(l, f)),
-                selected: filter == f,
+                key: Key('shop-catalog-filter-${f.id}'),
+                label: Text(f.label),
+                selected: filter?.id == f.id,
                 onSelected: (_) => onChanged(f),
               ),
             ),

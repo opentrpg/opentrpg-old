@@ -1,7 +1,5 @@
 import '../data/models.dart';
 
-export 'item_category_labels.dart';
-
 int sellPayoutCp({required int unitCp, required int quantity, required int buybackPercent}) =>
     unitCp * quantity * buybackPercent ~/ 100;
 

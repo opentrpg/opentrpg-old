@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/systems/game_system_ui.dart';
+import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/app_message.dart';
 import '../../activity/activity_repository.dart' show ActivityKind;
 import '../../activity/activity_scope.dart';
@@ -9,23 +11,40 @@ import '../domain/dice_expression.dart';
 import '../domain/roll_detail.dart';
 import 'dice_result_view.dart';
 
+String? rollCampaignOf(BuildContext context) =>
+    context.getInheritedWidgetOfExactType<ActivityScope>()?.campaignId;
+
+GameSystemUi rollSystemOf(BuildContext context) {
+  final container = ProviderScope.containerOf(context, listen: false);
+  final campaignId = rollCampaignOf(context);
+  return campaignId == null
+      ? container.read(defaultGameSystemUiProvider)
+      : container.read(campaignSystemUiProvider(campaignId));
+}
+
 Future<DiceResult?> rollAndShow(
   BuildContext context,
   String expression, {
   String? label,
-  RollKind kind = RollKind.check,
-  int criticalRange = 20,
+  String kind = plainRollKind,
+  int? criticalRange,
   void Function(DiceResult result)? onResult,
 }) async {
   final container = ProviderScope.containerOf(context);
+  final system = rollSystemOf(context);
   final DiceResult result;
   try {
-    result = DiceExpression.parse(expression).roll(container.read(diceRandomProvider));
+    result = DiceExpression.parse(
+      expression,
+      system.diceSyntax,
+    ).roll(container.read(diceRandomProvider));
   } on FormatException catch (error) {
     showAppMessage(context, error.message);
     return null;
   }
-  container.read(diceControllerProvider.notifier).record(result, label: label, kind: kind);
+  container
+      .read(diceControllerProvider.notifier)
+      .record(result, label: label, kind: kind, campaignId: rollCampaignOf(context));
   reportActivity(
     context,
     kind: ActivityKind.roll,
@@ -33,8 +52,7 @@ Future<DiceResult?> rollAndShow(
     detail: RollDetail.build(
       total: result.total,
       breakdown: '${result.expression} → ${result.breakdown}',
-      critical: result.isCriticalFrom(criticalRange),
-      fumble: !result.isCriticalFrom(criticalRange) && result.isFumble,
+      outcome: system.rollOutcome(result, criticalRange: criticalRange)?.key,
     ),
   );
   onResult?.call(result);
@@ -48,6 +66,7 @@ Future<DiceResult?> rollAndShow(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: DiceResultView(
           result: result,
+          system: system,
           label: label,
           kind: kind,
           criticalRange: criticalRange,

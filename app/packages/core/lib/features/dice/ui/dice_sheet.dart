@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/systems/game_system_ui.dart';
 import '../../../core/theme/components.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/dice_controller.dart';
 import '../domain/dice_expression.dart';
 import '../domain/dice_expression_edit.dart';
+import 'dice_advantage_row.dart';
 import 'dice_history_section.dart';
 import 'dice_result_view.dart';
+import 'dice_roll.dart';
 
 export 'dice_result_view.dart';
 export 'dice_roll.dart';
@@ -35,7 +38,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
   final _controller = TextEditingController();
   AdvantageMode _mode = AdvantageMode.normal;
   DiceResult? _last;
-  RollKind _lastKind = RollKind.check;
+  String _lastKind = plainRollKind;
   String? _error;
 
   @override
@@ -51,15 +54,20 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
     });
   }
 
-  void _roll(String text, {String? label, RollKind kind = RollKind.check}) {
+  void _roll(String text, {String? label, String kind = plainRollKind}) {
     if (text.trim().isEmpty) {
       setState(() => _error = context.l10n.diceErrorEmpty);
       return;
     }
     try {
-      final expression = DiceExpression.parse(text).withAdvantage(_mode);
+      final system = rollSystemOf(context);
+      final syntax = system.diceSyntax;
+      final mode = system.supportsAdvantage ? _mode : AdvantageMode.normal;
+      final expression = DiceExpression.parse(text, syntax).withAdvantage(mode, syntax);
       final result = expression.roll(ref.read(diceRandomProvider));
-      ref.read(diceControllerProvider.notifier).record(result, label: label, kind: kind);
+      ref
+          .read(diceControllerProvider.notifier)
+          .record(result, label: label, kind: kind, campaignId: rollCampaignOf(context));
       setState(() {
         _last = result;
         _lastKind = kind;
@@ -108,6 +116,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
     DiceController controller,
   ) {
     final l = context.l10n;
+    final system = rollSystemOf(context);
     return [
       Wrap(
         spacing: 8,
@@ -130,7 +139,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
         textInputAction: TextInputAction.done,
         decoration: InputDecoration(
           labelText: l.diceExpressionLabel,
-          hintText: '2d6+3, 4d6kh3, adv+5…',
+          hintText: system.supportsAdvantage ? '2d6+3, 4d6kh3, adv+5…' : '2d6+3, 4d6kh3…',
           errorText: _error,
           suffixIcon: IconButton(
             tooltip: l.diceClear,
@@ -143,22 +152,13 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
         ),
         onSubmitted: _roll,
       ),
-      const SizedBox(height: 8),
-      SegmentedButton<AdvantageMode>(
-        key: const Key('dice-advantage'),
-        showSelectedIcon: false,
-        segments: [
-          ButtonSegment(value: AdvantageMode.normal, label: Text(l.diceModeNormal)),
-          ButtonSegment(value: AdvantageMode.advantage, label: Text(l.diceModeAdvantage)),
-          ButtonSegment(value: AdvantageMode.disadvantage, label: Text(l.diceModeDisadvantage)),
-        ],
-        selected: {_mode},
-        onSelectionChanged: (s) => setState(() => _mode = s.first),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(top: 4),
-        child: Text(l.diceAdvantageNote, style: theme.textTheme.bodySmall),
-      ),
+      if (system.supportsAdvantage)
+        ...diceAdvantageRow(
+          context,
+          note: system.diceSyntax.advantageNote,
+          mode: _mode,
+          onChanged: (mode) => setState(() => _mode = mode),
+        ),
       const SizedBox(height: 12),
       Row(
         children: [
@@ -175,7 +175,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
             key: const Key('dice-favorite-add'),
             tooltip: l.diceFavoriteSave,
             onPressed: () {
-              final parsed = DiceExpression.tryParse(_controller.text);
+              final parsed = DiceExpression.tryParse(_controller.text, system.diceSyntax);
               if (parsed == null) {
                 setState(() => _error = l.diceFavoriteInvalid);
                 return;
@@ -191,7 +191,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
       if (_last != null)
         Padding(
           padding: const EdgeInsets.only(top: 16),
-          child: DiceResultView(result: _last!, kind: _lastKind),
+          child: DiceResultView(result: _last!, system: system, kind: _lastKind),
         ),
       ...diceHistoryChildren(context, state: state, controller: controller, onRoll: _roll),
     ];

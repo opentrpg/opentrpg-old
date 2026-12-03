@@ -32,6 +32,7 @@ Future<FakeContentPacksRepository> pumpContentPage(
         authControllerProvider.overrideWith(() => FixedAuthController(AuthSignedIn(contentAdmin))),
         contentPacksRepositoryProvider.overrideWithValue(repository),
         contentPackPickerProvider.overrideWithValue(fakePackPicker(picked)),
+        dnd5eSystemsOverride(),
       ],
       child: const MaterialApp(home: AdminContentPage()),
     ),

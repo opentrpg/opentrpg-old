@@ -2,9 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/systems/game_system_ui.dart' show PartyHitPoints;
-import '../../l10n/core_localizations.dart';
-import '../../l10n/device_locale.dart';
+import '../../core/systems/game_system_ui.dart';
 import '../dice/domain/roll_detail.dart';
 import 'activity_repository.dart';
 
@@ -23,7 +21,7 @@ class DmFeedController extends Notifier<List<DmNotice>> {
   static const lifetime = Duration(seconds: 8);
   static const maxVisible = 5;
 
-  final Map<String, Map<String, PartyHitPoints>> _hitPoints = {};
+  final Map<String, Map<String, PartyMeter>> _meters = {};
   final Set<String> _shownEntries = {};
   final Map<String, Timer> _timers = {};
   var _seq = 0;
@@ -55,7 +53,7 @@ class DmFeedController extends Notifier<List<DmNotice>> {
     ];
   }
 
-  Future<void> onActivity(String campaignId, String? entryId) async {
+  Future<void> onActivity(String campaignId, String? entryId, List<RollOutcome> outcomes) async {
     final List<ActivityEntry> entries;
     try {
       entries = await ref.read(activityRepositoryProvider).list(campaignId);
@@ -72,18 +70,17 @@ class DmFeedController extends Notifier<List<DmNotice>> {
           kind: e.kind == ActivityKind.roll ? DmNoticeKind.roll : DmNoticeKind.ability,
           title: who == null ? e.title : '$who · ${e.title}',
           body: e.kind == ActivityKind.roll
-              ? RollDetail.parse(e.detail)
-                    .describeWithTotal(lookupCoreLocalizations(deviceLocale()))
+              ? RollDetail.parse(e.detail, outcomes).describeWithTotal()
               : e.detail,
         ),
       );
     }
   }
 
-  void onHitPoints(String campaignId, Map<String, PartyHitPoints> now) {
+  void onMeters(String campaignId, Map<String, PartyMeter> now, GameSystemUi system) {
     if (now.isEmpty) return;
-    final before = _hitPoints[campaignId];
-    _hitPoints[campaignId] = now;
+    final before = _meters[campaignId];
+    _meters[campaignId] = now;
     if (before == null) return;
     for (final MapEntry(key: id, value: hp) in now.entries) {
       final old = before[id];
@@ -94,12 +91,7 @@ class DmFeedController extends Notifier<List<DmNotice>> {
           id: 'hp-${_seq++}',
           kind: delta < 0 ? DmNoticeKind.damage : DmNoticeKind.healing,
           title: hp.name,
-          body: lookupCoreLocalizations(deviceLocale()).dmFeedHitPoints(
-            old.current,
-            hp.current,
-            hp.max,
-            '${delta > 0 ? '+' : '−'}${delta.abs()}',
-          ),
+          body: system.formatMeterChange(old.current, hp.current, hp.max),
         ),
       );
     }

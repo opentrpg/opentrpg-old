@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable, ProviderOrFamily;
 import 'package:go_router/go_router.dart';
 
-import '../../features/dice/domain/dice_expression.dart';
 import '../../features/items/data/models.dart';
 import '../catalog/catalog_models.dart';
 import '../characters/change_detail.dart';
@@ -12,11 +11,13 @@ import '../realtime/realtime_events.dart';
 import '../theme/icons.dart';
 import '../ui/breakdown.dart';
 
+import 'game_system_capabilities.dart';
 import 'system_ui_types.dart';
 
+export 'game_system_capabilities.dart';
 export 'system_ui_types.dart';
 
-abstract class GameSystemUi {
+abstract class GameSystemUi with GameSystemCapabilities {
   const GameSystemUi();
 
   String get id;
@@ -56,7 +57,7 @@ abstract class GameSystemUi {
     BuildContext context,
     CharacterDetail character, {
     required bool isDm,
-  }) => const [];
+  });
 
   Widget? notesFacts(CharacterDetail character);
 
@@ -74,15 +75,15 @@ abstract class GameSystemUi {
 
   List<String> itemSummaryFacts(ItemSummary item);
 
-  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) => name;
+  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw});
 
-  String itemSubcategoryLabel(String subcategory) => subcategory;
+  String itemSubcategoryLabel(String subcategory);
 
-  List<String> itemSearchIndexes(String search) => const [];
+  List<String> itemSearchIndexes(String search);
 
-  List<ItemSubcategoryFilter> itemSubcategoryFilters(String? category) => const [];
+  List<ItemSubcategoryFilter> itemSubcategoryFilters(String? category);
 
-  List<({String value, String label})> get itemRarities => const [];
+  List<({String value, String label})> get itemRarities;
 
   Widget itemExtras(EffectiveItem item);
 
@@ -108,13 +109,11 @@ abstract class GameSystemUi {
 
   Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns});
 
-  Widget mapTable(BuildContext context, String campaignId, {required Widget table}) => table;
+  Widget mapTable(BuildContext context, String campaignId, {required Widget table});
 
   Widget? campaignRulesSection(String campaignId);
 
   ProviderListenable<List<TableCharacter>> tableCharacters(String campaignId);
-
-  ProviderListenable<Map<String, PartyHitPoints>>? partyHitPoints(String campaignId) => null;
 
   List<ProviderOrFamily> tableProviders(String campaignId);
 
@@ -126,15 +125,11 @@ abstract class GameSystemUi {
 
   String? staleScope(String campaignId);
 
-  SystemAccent? get sampleAccent;
-
-  RollClass classifyRoll(DiceResult result);
-
   String formatMoney(int minorUnits);
 
   String formatPrice(int minorUnits);
 
-  String formatShortfall(int missing, int price) => formatMoney(missing);
+  String formatShortfall(int missing, int price);
 
   String get moneyInputUnit;
 

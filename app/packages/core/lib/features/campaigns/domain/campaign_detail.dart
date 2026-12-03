@@ -1,4 +1,3 @@
-import '../../systems/domain/game_system.dart';
 import 'campaign_models.dart';
 
 const defaultCampaignTimeZone = 'UTC';
@@ -19,7 +18,7 @@ class CampaignDetail {
     this.timeZoneId = defaultCampaignTimeZone,
     this.reminderOffsetsMinutes = defaultReminderOffsets,
     this.playersCanTakeFromStash = false,
-    this.systemId = defaultGameSystemId,
+    this.systemId = '',
   });
 
   factory CampaignDetail.fromJson(Map<String, dynamic> json) => CampaignDetail(
@@ -40,7 +39,7 @@ class CampaignDetail {
         (o as num).toInt(),
     ],
     playersCanTakeFromStash: json['playersCanTakeFromStash'] as bool? ?? false,
-    systemId: json['systemId'] as String? ?? defaultGameSystemId,
+    systemId: json['systemId'] as String? ?? '',
   );
 
   final String id;

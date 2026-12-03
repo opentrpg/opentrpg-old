@@ -68,14 +68,10 @@ class CharactersRepository {
 
   Future<RestRequest> requestRest(
     String id,
-    RestKind kind, {
-    Map<String, int> hitDice = const {},
+    String kind, {
+    Map<String, Object?> payload = const {},
   }) async => RestRequest.fromJson(
-    await _json(
-      'POST',
-      '$_api/characters/$id/rest-requests',
-      data: {'kind': kind.requestValue, if (kind == RestKind.short) 'hitDice': hitDice},
-    ),
+    await _json('POST', '$_api/characters/$id/rest-requests', data: {'kind': kind, ...payload}),
   );
 
   Future<void> cancelRestRequest(String id) async {

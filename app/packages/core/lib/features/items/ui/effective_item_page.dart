@@ -5,7 +5,6 @@ import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/detail_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
-import '../domain/items_format.dart';
 import 'override_badge.dart';
 
 export 'override_badge.dart';
@@ -102,7 +101,7 @@ class EffectiveItemPage extends ConsumerWidget {
               Expanded(
                 child: Text(
                   [
-                    itemCategoryLabel(i.category, l),
+                    system.itemCategoryLabel(i.category),
                     if (i.subcategory case final sub?) system.itemSubcategoryLabel(sub),
                   ].where((e) => e.isNotEmpty).join(' · '),
                   style: theme.textTheme.titleSmall,

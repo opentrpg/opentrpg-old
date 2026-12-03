@@ -1,8 +1,9 @@
 import '../../../l10n/core_l10n.dart';
 import '../../../l10n/device_locale.dart';
 import 'dice_piece.dart';
+import 'dice_syntax.dart';
 
-List<DicePiece> parseDicePieces(String input) {
+List<DicePiece> parseDicePieces(String input, [DiceSyntax syntax = const DiceSyntax.plain()]) {
   final l = lookupCoreLocalizations(deviceLocale());
   final text = input.toLowerCase().replaceAll(RegExp(r'\s+'), '');
   if (text.isEmpty) throw FormatException(l.diceErrorEmpty);
@@ -21,7 +22,7 @@ List<DicePiece> parseDicePieces(String input) {
       }
       throw FormatException(l.diceErrorIncomplete);
     }
-    pieces.add(_parsePiece(l, term, sign));
+    pieces.add(_parsePiece(l, syntax, term, sign));
     if (!atEnd) sign = text[i] == '-' ? -1 : 1;
     start = i + 1;
   }
@@ -29,7 +30,7 @@ List<DicePiece> parseDicePieces(String input) {
   return pieces;
 }
 
-DicePiece _parsePiece(CoreLocalizations l, String term, int sign) {
+DicePiece _parsePiece(CoreLocalizations l, DiceSyntax syntax, String term, int sign) {
   if (RegExp(r'^\d+$').hasMatch(term)) {
     final value = int.tryParse(term);
     if (value == null || value > maxDiceConstant) {
@@ -37,8 +38,11 @@ DicePiece _parsePiece(CoreLocalizations l, String term, int sign) {
     }
     return DicePiece.constant(value, sign: sign);
   }
-  if (term == 'adv') return DicePiece.advantage(AdvantageMode.advantage, sign: sign);
-  if (term == 'dis') return DicePiece.advantage(AdvantageMode.disadvantage, sign: sign);
+  final advantageSides = syntax.advantageSides;
+  if (advantageSides != null && (term == 'adv' || term == 'dis')) {
+    final mode = term == 'adv' ? AdvantageMode.advantage : AdvantageMode.disadvantage;
+    return DicePiece.advantage(mode, sides: advantageSides, sign: sign);
+  }
 
   final match = RegExp(r'^(\d*)d(\d+)(.*)$').firstMatch(term);
   if (match == null) throw FormatException(l.diceErrorInvalidPart(term));
@@ -56,7 +60,7 @@ DicePiece _parsePiece(CoreLocalizations l, String term, int sign) {
   int? reroll;
   var advantage = AdvantageMode.normal;
   var rest = match.group(3)!;
-  final modifier = RegExp(r'^(kh|kl|r|adv|dis)(\d*)');
+  final modifier = RegExp(advantageSides == null ? r'^(kh|kl|r)(\d*)' : r'^(kh|kl|r|adv|dis)(\d*)');
   while (rest.isNotEmpty) {
     final m = modifier.firstMatch(rest);
     if (m == null) throw FormatException(l.diceErrorUnknownModifier(term, rest));
@@ -95,10 +99,10 @@ DicePiece _parsePiece(CoreLocalizations l, String term, int sign) {
     throw FormatException(l.diceErrorRerollRange(reroll, sides - 1, term));
   }
   if (advantage != AdvantageMode.normal) {
-    if (count != 1 || sides != 20 || keep != null || reroll != null) {
-      throw FormatException(l.diceErrorAdvantageOnlyD20);
+    if (count != 1 || sides != advantageSides || keep != null || reroll != null) {
+      throw FormatException(syntax.advantageError);
     }
-    return DicePiece.advantage(advantage, sign: sign);
+    return DicePiece.advantage(advantage, sides: sides, sign: sign);
   }
   return DicePiece.dice(
     count: count,

@@ -3,20 +3,23 @@ import 'dart:math';
 import 'dice_parser.dart';
 import 'dice_piece.dart';
 import 'dice_result.dart';
+import 'dice_syntax.dart';
 
 export 'dice_piece.dart';
 export 'dice_result.dart';
+export 'dice_syntax.dart';
 
 class DiceExpression {
   const DiceExpression(this.pieces);
 
   final List<DicePiece> pieces;
 
-  factory DiceExpression.parse(String input) => DiceExpression(parseDicePieces(input));
+  factory DiceExpression.parse(String input, [DiceSyntax syntax = const DiceSyntax.plain()]) =>
+      DiceExpression(parseDicePieces(input, syntax));
 
-  static DiceExpression? tryParse(String input) {
+  static DiceExpression? tryParse(String input, [DiceSyntax syntax = const DiceSyntax.plain()]) {
     try {
-      return DiceExpression.parse(input);
+      return DiceExpression.parse(input, syntax);
     } on FormatException {
       return null;
     }
@@ -36,8 +39,6 @@ class DiceExpression {
     }
     return buffer.toString();
   }
-
-  bool get hasD20Roll => pieces.any((p) => p.isD20Roll);
 
   DiceResult roll([Random? random]) {
     final rng = random ?? Random();
@@ -94,11 +95,12 @@ class DiceExpression {
 
   DiceExpression doubleDice() => DiceExpression([for (final p in pieces) p.doubled()]);
 
-  DiceExpression withAdvantage(AdvantageMode mode) {
-    if (mode == AdvantageMode.normal) return this;
+  DiceExpression withAdvantage(AdvantageMode mode, DiceSyntax syntax) {
+    final sides = syntax.advantageSides;
+    if (mode == AdvantageMode.normal || sides == null) return this;
     final index = pieces.indexWhere(
       (p) =>
-          p.sides == 20 &&
+          p.sides == sides &&
           p.count == 1 &&
           p.advantage == AdvantageMode.normal &&
           p.rerollAtMost == null,
@@ -106,18 +108,9 @@ class DiceExpression {
     if (index < 0) return this;
     return DiceExpression([
       for (var i = 0; i < pieces.length; i++)
-        i == index ? DicePiece.advantage(mode, sign: pieces[i].sign) : pieces[i],
+        i == index ? DicePiece.advantage(mode, sides: sides, sign: pieces[i].sign) : pieces[i],
     ]);
   }
 }
 
 String bonusSuffix(int bonus) => bonus == 0 ? '' : (bonus > 0 ? '+$bonus' : '$bonus');
-
-String d20Expression(int bonus, {AdvantageMode mode = AdvantageMode.normal}) {
-  final base = switch (mode) {
-    AdvantageMode.normal => '1d20',
-    AdvantageMode.advantage => 'adv',
-    AdvantageMode.disadvantage => 'dis',
-  };
-  return '$base${bonusSuffix(bonus)}';
-}

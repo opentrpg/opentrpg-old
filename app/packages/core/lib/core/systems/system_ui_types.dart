@@ -29,8 +29,6 @@ class CompendiumTab {
   Key get tabKey => Key('tab-$id');
 }
 
-enum RollClass { normal, critical, fumble }
-
 @immutable
 class SystemAttribution {
   const SystemAttribution({
@@ -108,8 +106,6 @@ typedef ItemModifiersView = ({Widget? view, List<String> fields});
 
 typedef TableCharacter = ({String id, String name});
 
-typedef PartyHitPoints = ({String name, int current, int max});
-
 @immutable
 class CampaignEventNotice {
   const CampaignEventNotice({
@@ -123,17 +119,6 @@ class CampaignEventNotice {
   final String text;
   final AppIcons? icon;
   final bool openSession;
-}
-
-@immutable
-class SystemAccent {
-  const SystemAccent({required this.icon, required this.light, required this.dark});
-
-  final AppIcons icon;
-  final Color light;
-  final Color dark;
-
-  Color of(Brightness brightness) => brightness == Brightness.dark ? dark : light;
 }
 
 typedef PartyColumnsBuilder = Widget Function(Widget roster, Widget actions);

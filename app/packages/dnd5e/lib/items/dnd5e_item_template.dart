@@ -1,6 +1,5 @@
 import 'package:opentrpg_core/features/items/data/models.dart';
 
-import '../catalog/data/models.dart' show ItemModifier;
 import 'dnd5e_item.dart';
 
 class ItemTemplateInput {

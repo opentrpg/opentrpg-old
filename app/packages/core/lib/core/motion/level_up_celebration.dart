@@ -16,7 +16,7 @@ class LevelUpCelebration extends StatefulWidget {
     required this.level,
     required this.onDismiss,
     this.enabled = true,
-    this.title,
+    required this.title,
   });
 
   static const duration = Duration(milliseconds: 1800);
@@ -24,7 +24,7 @@ class LevelUpCelebration extends StatefulWidget {
   final int level;
   final VoidCallback onDismiss;
   final bool enabled;
-  final String? title;
+  final String title;
 
   @override
   State<LevelUpCelebration> createState() => _LevelUpCelebrationState();
@@ -88,7 +88,7 @@ class _LevelUpCelebrationState extends State<LevelUpCelebration>
                       Opacity(
                         opacity: _numberFade.transform(t),
                         child: Text(
-                          widget.title ?? context.l10n.levelUpTitle,
+                          widget.title,
                           textAlign: TextAlign.center,
                           style: theme.textTheme.headlineSmall?.copyWith(color: tokens.bone),
                         ),
@@ -128,7 +128,11 @@ class _LevelUpCelebrationState extends State<LevelUpCelebration>
   }
 }
 
-Future<void> showLevelUpCelebration(BuildContext context, {required int level, String? title}) {
+Future<void> showLevelUpCelebration(
+  BuildContext context, {
+  required int level,
+  required String title,
+}) {
   final reduced = MotionScope.reducedOf(context);
   return showGeneralDialog<void>(
     context: context,

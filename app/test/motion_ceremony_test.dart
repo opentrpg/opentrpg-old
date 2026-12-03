@@ -51,7 +51,7 @@ void main() {
         await motionPump(
           tester,
           ValueNotifier(0),
-          (_) => LevelUpCelebration(level: 5, onDismiss: () => dismissed++),
+          (_) => LevelUpCelebration(level: 5, title: 'Well done', onDismiss: () => dismissed++),
           reduced: reduced,
           fullScreen: true,
         );
@@ -86,7 +86,7 @@ void main() {
               child: Builder(
                 builder: (context) => Scaffold(
                   body: TextButton(
-                    onPressed: () => showLevelUpCelebration(context, level: 3),
+                    onPressed: () => showLevelUpCelebration(context, level: 3, title: 'Well done'),
                     child: const Text('subir'),
                   ),
                 ),

@@ -2328,9 +2328,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get libraryPdfClose => 'Cerrar (Esc)';
 
   @override
-  String get levelUpTitle => '¡Subes de nivel!';
-
-  @override
   String get levelUpContinue => 'Continuar';
 
   @override

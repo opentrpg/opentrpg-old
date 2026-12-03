@@ -4215,12 +4215,6 @@ abstract class CoreLocalizations {
   /// **'Close (Esc)'**
   String get libraryPdfClose;
 
-  /// No description provided for @levelUpTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Level up!'**
-  String get levelUpTitle;
-
   /// No description provided for @levelUpContinue.
   ///
   /// In en, this message translates to:

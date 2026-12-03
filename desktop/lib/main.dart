@@ -11,6 +11,7 @@ import 'package:opentrpg_core/core/projector/table_projector.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_localizations.dart';
 
 import 'projector/multi_window_projector.dart';
 import 'projector/projector_app.dart';
@@ -40,7 +41,7 @@ Future<void> main(List<String> args) async {
         projectorOutputProvider.overrideWith((ref) => MultiWindowProjectorOutput(ref)),
         desktopUiProvider.overrideWithValue(true),
       ],
-      child: const OpenTrpgApp(),
+      child: const OpenTrpgApp(localizationsDelegates: [Dnd5eLocalizations.delegate]),
     ),
   );
 }

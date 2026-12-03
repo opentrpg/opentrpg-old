@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/app/host_bootstrap.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_localizations.dart';
 
 import 'app.dart';
 
@@ -13,7 +14,7 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: await hostOverrides(systems: hostGameSystems),
-      child: const OpenTrpgApp(),
+      child: const OpenTrpgApp(localizationsDelegates: [Dnd5eLocalizations.delegate]),
     ),
   );
 }
